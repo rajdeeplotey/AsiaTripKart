@@ -1,63 +1,32 @@
-// Builds public/maps/asia-dotted.svg: a dotted map of Asia with orange pins at our destinations.
-// Run with `npm run gen:map` and commit the SVG; nothing runs at page load.
-// Used as a background decoration by components/home/TrendingDestinations.tsx.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import DottedMap from 'dotted-map';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { feature } from 'topojson-client';
+import { geoMercator, geoPath } from 'd3-geo';
 
-// Site tokens (packages/tokens/src/tokens.css). Hex values because an SVG loaded via <img> can't read CSS variables.
-const GOLD = '#E8B84A'; // --brand-gold
-const ORANGE = '#F26B3A'; // --brand-accent
+const require = createRequire(import.meta.url);
+const topo = require('world-atlas/countries-50m.json');
 
-const PINS = [
-  { name: 'Dubai', lat: 25.2, lng: 55.27 },
-  { name: 'Maldives', lat: 4.18, lng: 73.51 },
-  { name: 'Sri Lanka', lat: 7.29, lng: 80.63 },
-  { name: 'Bangkok', lat: 13.76, lng: 100.5 },
-  { name: 'Hanoi', lat: 21.03, lng: 105.85 },
-  { name: 'Singapore', lat: 1.35, lng: 103.82 },
-  { name: 'Bali', lat: -8.41, lng: 115.19 },
-  { name: 'Tokyo', lat: 35.68, lng: 139.69 },
-];
+// ISO 3166 numeric codes: Middle East, Central, South, South-East and East Asia (Russia excluded)
+const ASIA = new Set([4,51,31,48,50,64,96,116,156,196,268,356,360,364,368,376,392,400,398,414,417,418,422,458,462,496,104,524,408,512,586,275,608,634,682,702,410,144,760,158,762,764,626,792,795,784,860,704,887]);
 
-const map = new DottedMap({
-  height: 64,
-  grid: 'diagonal',
-  region: { lat: { min: -12, max: 56 }, lng: { min: 25, max: 150 } },
-});
+const all = feature(topo, topo.objects.countries);
+const fc = { type: 'FeatureCollection', features: all.features.filter(f => ASIA.has(Number(f.id))) };
 
-// dotted-map's own getSVG writes one <circle> per dot (~290 KB here). Draw the same dots as one round-capped
-// path instead (a zero-length segment per dot), and add the pins ourselves so each gets a soft pulse ring.
-const DOT_R = 0.24;
-const { width, height } = map.getSVG({}).match(/viewBox="0 0 (?<width>[\d.]+) (?<height>[\d.]+)"/).groups;
-const dots = map.getPoints();
+const W = 1200, H = 860, GOLD = '#C9A15A', ORANGE = '#E8743B';
+const proj = geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], fc);
+const path = geoPath(proj).digits(1);
 
-for (const p of PINS) map.addPin({ lat: p.lat, lng: p.lng, svgOptions: { color: ORANGE, radius: 0.42 }, data: p.name });
-const pins = map.getPoints().filter((pt) => pt.data);
+const countries = fc.features.map(f => `<path d="${path(f)}"/>`).join('');
 
-const fmt = (n) => Number(n.toFixed(3));
-const dotPath = dots.map((pt) => `M${fmt(pt.x)} ${fmt(pt.y)}h0`).join('');
-const pinMarkup = pins
-  .map(
-    (pt) =>
-      `<g aria-label="${pt.data}"><circle class="ring" cx="${fmt(pt.x)}" cy="${fmt(pt.y)}" r="0.42" fill="none" stroke="${ORANGE}" stroke-width="0.12"/>` +
-      `<circle cx="${fmt(pt.x)}" cy="${fmt(pt.y)}" r="0.42" fill="${ORANGE}"/></g>`,
-  )
-  .join('');
+// Destinations we sell: [label, lng, lat]
+const DEST = [['Dubai',55.27,25.2],['Maldives',73.5,4.2],['Sri Lanka',80.7,7.9],['India',78.9,22.5],['Thailand',100.9,15.5],['Vietnam',106.5,16.5],['Singapore',103.8,1.35],['Bali',115.2,-8.4],['Japan',138.5,36.5]];
+const dots = DEST.map(([n, lng, lat]) => { const [x, y] = proj([lng, lat]); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${ORANGE}" fill-opacity=".55"/><text x="${(x + 9).toFixed(1)}" y="${(y + 4).toFixed(1)}">${n}</text>`; }).join('');
 
-// Slow, subtle pulse on the pins; off when the visitor prefers reduced motion.
-const style =
-  '<style>.ring{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-out infinite;opacity:0}' +
-  '@keyframes pulse{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(3.2);opacity:0}}' +
-  '@media (prefers-reduced-motion:reduce){.ring{animation:none}}</style>';
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" fill="none">
+<g fill="${GOLD}" fill-opacity=".18" stroke="${GOLD}" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round">${countries}</g>
+<g font-family="Poppins, sans-serif" font-size="15" font-weight="500" fill="${GOLD}" fill-opacity=".85">${dots}</g>
+</svg>`;
 
-const svg =
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${style}` +
-  `<path d="${dotPath}" fill="none" stroke="${GOLD}" stroke-width="${DOT_R * 2}" stroke-linecap="round"/>` +
-  `${pinMarkup}</svg>`;
-
-const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'maps', 'asia-dotted.svg');
-mkdirSync(dirname(out), { recursive: true });
-writeFileSync(out, svg);
-console.log(`Wrote ${out} (${(svg.length / 1024).toFixed(1)} KB, ${pins.length} pins)`);
+mkdirSync('public/maps', { recursive: true });
+writeFileSync('public/maps/asia-watermark.svg', svg);
+console.log('Wrote public/maps/asia-watermark.svg', (svg.length / 1024).toFixed(0) + ' KB');
