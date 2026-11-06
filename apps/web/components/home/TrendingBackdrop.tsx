@@ -7,15 +7,9 @@ import { photo } from '@/lib/images';
  * and always below the content (z-0 vs the content's z-[1]). Styles live in trending-destinations.css (.td-*).
  */
 export function TrendingBackdrop() {
-  const map = '/images/asia-real-day.webp';
   const karst = photo('deal_vietnam');
   return (
     <div aria-hidden className="td-deco">
-      {/* Faint map texture behind the heading */}
-      <div className="td-map">
-        <Image src={map} alt="" fill sizes="100vw" className="object-cover object-[50%_35%]" />
-      </div>
-
       {/* Plane with a looping dashed flight path that curves down towards the tabs */}
       <div className="td-flight">
         <svg className="td-path" viewBox="0 0 300 170" fill="none">

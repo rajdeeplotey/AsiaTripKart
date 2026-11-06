@@ -82,31 +82,36 @@ export function TrendingDestinations() {
       <TrendingBackdrop />
 
       <div className="container-av relative z-[1]">
-        <header className="text-center">
-          <h2 id="td-title" className="td-title font-display text-ink-900">
-            Where travellers are <em className="text-accent">heading</em>
-          </h2>
-          <p className="mt-2 text-[clamp(15px,0.85rem+0.45vw,19px)] text-ink-600">Discover the world&rsquo;s most popular destinations</p>
-        </header>
+        {/* Header + tabs share one isolated layer so the dotted Asia map (z -1) sits behind them and nothing else. */}
+        <div className="td-top">
+          <Image className="td-asia" src="/maps/asia-dotted.svg" alt="" aria-hidden width={1010} height={640} unoptimized />
 
-        <div role="group" aria-label="Filter destinations by region" className="no-scrollbar -mx-4 mt-6 flex gap-2.5 overflow-x-auto px-4 py-1 md:mx-0 md:mt-7 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
-          {TRENDING_TABS.map((t) => {
-            const on = t.id === tab;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setTab(t.id)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-pill border px-4 py-2.5 text-[13.5px] transition-colors duration-200 ${
-                  on ? 'border-primary-800 bg-primary-800 font-semibold text-white shadow-card' : 'border-line bg-surface font-medium text-ink-900 hover:border-line-strong'
-                }`}
-              >
-                <Globe aria-hidden className="h-4 w-4" strokeWidth={1.75} />
-                {t.label}
-              </button>
-            );
-          })}
+          <header className="text-center">
+            <h2 id="td-title" className="td-title font-display text-ink-900">
+              Where travellers are <em className="text-accent">heading</em>
+            </h2>
+            <p className="mt-2 text-[clamp(15px,0.85rem+0.45vw,19px)] text-ink-600">Discover the world&rsquo;s most popular destinations</p>
+          </header>
+
+          <div role="group" aria-label="Filter destinations by region" className="no-scrollbar -mx-4 mt-6 flex gap-2.5 overflow-x-auto px-4 py-1 md:mx-0 md:mt-7 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
+            {TRENDING_TABS.map((t) => {
+              const on = t.id === tab;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setTab(t.id)}
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-pill border px-4 py-2.5 text-[13.5px] transition-colors duration-200 ${
+                    on ? 'border-primary-800 bg-primary-800 font-semibold text-white shadow-card' : 'border-line bg-surface font-medium text-ink-900 hover:border-line-strong'
+                  }`}
+                >
+                  <Globe aria-hidden className="h-4 w-4" strokeWidth={1.75} />
+                  {t.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="relative mt-5 md:mt-7">

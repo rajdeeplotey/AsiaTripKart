@@ -185,21 +185,32 @@
   }
 }
 
+/* ---------- Dotted Asia map behind the header and tabs (public/maps/asia-dotted.svg, from npm run gen:map) ---------- */
+
+.td-top { position: relative; isolation: isolate; }
+.td-asia {
+  position: absolute;
+  z-index: -1;
+  top: -1rem;
+  left: 50%;
+  width: 100vw; /* mobile: the full screen width (the section clips overflow, so no sideways scroll) */
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  opacity: 0.3;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+}
+@media (min-width: 768px) { .td-asia { top: -2.75rem; width: min(1040px, 100vw); opacity: 0.42; } }
+/* Dark theme (tokens.css, behind a flag): lift the dots so they read lighter, at a lower opacity. */
+:root[data-theme='dark'] .td-asia { opacity: 0.16; filter: brightness(1.6) saturate(0.6); }
+
 /* ---------- Decorations (never above content, never interactive) ---------- */
 
-/* No z-index here: a stacking context would isolate the map texture's multiply blend from the page background. */
 .td-deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 
-.td-map {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 620px;
-  opacity: 0.07;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(65% 70% at 50% 28%, #000 30%, transparent 78%);
-  mask-image: radial-gradient(65% 70% at 50% 28%, #000 30%, transparent 78%);
-}
-.td-map img { filter: grayscale(1) invert(1) contrast(1.3); }
 
 .td-flight {
   position: absolute;
