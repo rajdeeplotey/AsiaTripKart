@@ -1,0 +1,162 @@
+# Images already used by the site (generated 2026-11-06).
+# New photos must not repeat any of these, including the same source photo at another size or crop.
+
+## 1. Local image files under public/
+public/brand/asiatripkart-horizontal-white.png
+public/brand/asiatripkart-horizontal.png
+public/brand/asiatripkart-stacked-white.png
+public/brand/asiatripkart-stacked.png
+public/images/1.png
+public/images/a-roof-of-a-building-at-the-grand-palace-bangkok-sunrise-2017.jpg
+public/images/al-khazneh-the-treasury-2-petra-jordan.jpg
+public/images/angkor-wat-sunrise-209237385.jpg
+public/images/asia-clouds.webp
+public/images/asia-real-day.webp
+public/images/asia-real-night.webp
+public/images/bali-rice-terraces-indonesia.jpg
+public/images/banks/axis.svg
+public/images/banks/hdfc.svg
+public/images/banks/icici.svg
+public/images/banks/sbi-card.svg
+public/images/boudha-stupa-2018-04.jpg
+public/images/chureito-pagoda-mount-fuji-japan.jpg
+public/images/deals/bali-ubud-rice-terraces.jpg
+public/images/deals/bali.jpg
+public/images/deals/dubai-marina-skyline.jpg
+public/images/deals/dubai.jpg
+public/images/deals/japan-mount-fuji-cherry-blossom.jpg
+public/images/deals/japan.jpg
+public/images/deals/maldives-water-villas-aerial.jpg
+public/images/deals/maldives.jpg
+public/images/deals/thailand-phang-nga-bay-lagoon.jpg
+public/images/deals/thailand.jpg
+public/images/deals/vietnam-ha-long-bay-panorama.jpg
+public/images/deals/vietnam.jpg
+public/images/desert-safari-dubai.jpg
+public/images/dubai-skyline-burj-khalifa-blue-hour.jpg
+public/images/dubai-skyline-burj-khalifa-dusk.jpg
+public/images/empty-shikara-on-dal-lake-srinagar-india-2013-08-23-flickr-9967093983.jpg
+public/images/four-ladies-wearing-a-yukata-in-front-of-the-north-gate-of-kiyomizu-de.jpg
+public/images/gyeonghoeru-royal-banquet-hall-at-gyeongbokgung-palace-seoul.jpg
+public/images/ha-long-bay-junk-boat-vietnam.jpg
+public/images/himalaya-sunrise.jpg
+public/images/hot-air-balloon-at-sunrise-over-cappadocia-turkey.jpg
+public/images/ice-cave-on-olkhon-island.jpg
+public/images/kelingking-beach-t-rex-bay-of-nusa-penida-bali-2025-img-08.jpg
+public/images/kerala-backwaters-houseboats-india.jpg
+public/images/lan-ha-bay-karst-cliffs-vietnam.jpg
+public/images/lanterns-in-hoi-an-3.jpg
+public/images/maldives-overwater-villas.jpg
+public/images/maldives-turquoise-lagoon-beach.jpg
+public/images/maldives.jpg
+public/images/marina-bay-sands-helix-bridge-singapore.jpg
+public/images/mount-fuji-autumn-maple-lake-kawaguchi-japan.jpg
+public/images/nine-arch-bridge-in-sri-lanka.jpg
+public/images/offers/offer-dubai-safari.webp
+public/images/offers/offer-early-bird.webp
+public/images/offers/offer-group.webp
+public/images/offers/offer-hoi-an-classes.webp
+public/images/offers/offer-honeymoon.webp
+public/images/offers/offer-kids-free.webp
+public/images/offers/offer-kyoto-ryokan.webp
+public/images/offers/offer-maldives-villas.webp
+public/images/offers/offer-singapore-gardens.webp
+public/images/offers/offer-singapore-hotels.webp
+public/images/offers/offer-visa-free.webp
+public/images/offers/originals/offer-dubai-safari.jpg
+public/images/offers/originals/offer-early-bird.jpg
+public/images/offers/originals/offer-group.jpg
+public/images/offers/originals/offer-hoi-an-classes.jpg
+public/images/offers/originals/offer-honeymoon.jpg
+public/images/offers/originals/offer-kids-free.jpg
+public/images/offers/originals/offer-kyoto-ryokan.jpg
+public/images/offers/originals/offer-maldives-villas.jpg
+public/images/offers/originals/offer-singapore-gardens.jpg
+public/images/offers/originals/offer-singapore-hotels.jpg
+public/images/offers/originals/offer-visa-free.jpg
+public/images/old-tbilisi-armenian-quarter.jpg
+public/images/old-town-of-bukhara-02.jpg
+public/images/pangong-tso-2.jpg
+public/images/paro-taktsang-bhutan-edited.jpg
+public/images/phi-phi-islands-aerial-thailand.jpg
+public/images/playa-maya-ko-phi-phi-tailandia-2013-08-19-dd-13.jpg
+public/images/pura-ulun-danu-bratan-temple-bali.jpg
+public/images/registan-square-samarkand-uzbekistan.jpg
+public/images/seoul-175734251.jpg
+public/images/skylines-of-the-central-business-district-singapore-at-dusk.jpg
+public/images/supertree-grove-gardens-by-the-bay-singapore1.jpg
+public/images/taj-mahal-agra-india.jpg
+public/images/torii-path-with-lantern-at-fushimi-inari-taisha-shrine-kyoto-japan.jpg
+public/images/trang-an-landscape-ninh-binh-vietnam.jpg
+public/images/yasaka-pagoda-kyoto-japan.jpg
+public/maps/asia-watermark.svg
+
+## 2. Source photos behind data/images.json (key | file | photographer | source page)
+phiphi | /images/phi-phi-islands-aerial-thailand.jpg | Jakob Owens jakobowens1 | https://commons.wikimedia.org/wiki/File:Phi_Phi_From_Above_(Unsplash).jpg
+bali | /images/bali-rice-terraces-indonesia.jpg | Vyacheslav Argenberg | https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg
+halong | /images/ha-long-bay-junk-boat-vietnam.jpg | Romain Pontida | https://commons.wikimedia.org/wiki/File:Traditional_junk,_Halong_Bay,_Quang_Ninh,_Vietnam_-_V%E1%BB%8Bnh_H%E1%BA%A1_Long,_Qu%E1%BA%A3ng_Ninh,_Vi%E1%BB%87t_Nam_(10226220073).jpg
+fuji | /images/chureito-pagoda-mount-fuji-japan.jpg | Stjepko Krehula | https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji_2023-03-07.jpg
+maldives | /images/maldives-overwater-villas.jpg | Martin Falbisoner | https://commons.wikimedia.org/wiki/File:Diamonds_Thudufushi_Beach_and_Water_Villas,_May_2017_-04.jpg
+dubai | /images/dubai-skyline-burj-khalifa-dusk.jpg | Tim Reckmann from Hamm, Deutschland | https://commons.wikimedia.org/wiki/File:Dubai_Skyline_mit_Burj_Khalifa_(18241030269).jpg
+r_sea | /images/angkor-wat-sunrise-209237385.jpg | Reinhard Onasch | https://commons.wikimedia.org/wiki/File:Angkor_Wat_Sunrise_(209237385).jpeg
+r_south | /images/himalaya-sunrise.jpg | Ali Sabbagh | https://commons.wikimedia.org/wiki/File:Himalaya_sunrise.jpg
+r_east | /images/four-ladies-wearing-a-yukata-in-front-of-the-north-gate-of-kiyomizu-de.jpg | Basile Morin | https://commons.wikimedia.org/wiki/File:Four_ladies_wearing_a_yukata_in_front_of_the_North_Gate_of_Kiyomizu-dera_temple_Kyoto_Japan.jpg
+r_central | /images/registan-square-samarkand-uzbekistan.jpg | Kraftabbas | https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%BA%D0%B0%D0%BD%D0%B4._%D0%9F%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C-%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D0%B0%D0%BD.jpg
+r_west | /images/hot-air-balloon-at-sunrise-over-cappadocia-turkey.jpg | MusikAnimal | https://commons.wikimedia.org/wiki/File:Hot_air_balloon_at_sunrise_over_Cappadocia,_Turkey.JPG
+r_north | /images/ice-cave-on-olkhon-island.jpg | Sergey Pesterev | https://commons.wikimedia.org/wiki/File:Ice_cave_on_Olkhon_island.jpg
+singapore | /images/skylines-of-the-central-business-district-singapore-at-dusk.jpg | Basile Morin | https://commons.wikimedia.org/wiki/File:Skylines_of_the_Central_Business_District,_Singapore_at_dusk.jpg
+srilanka | /images/nine-arch-bridge-in-sri-lanka.jpg | Ravindu Thaksara | https://commons.wikimedia.org/wiki/File:Nine-Arch_Bridge_in_Sri_Lanka.jpg
+bhutan | /images/paro-taktsang-bhutan-edited.jpg | Original: Nina R from Africa Derivative work: UnpetitproleX | https://commons.wikimedia.org/wiki/File:Paro_Taktsang,_Bhutan_(edited).jpg
+georgia | /images/old-tbilisi-armenian-quarter.jpg | Ian.Climacus | https://commons.wikimedia.org/wiki/File:Old_Tbilisi_--_Armenian_Quarter.jpg
+seoul | /images/gyeonghoeru-royal-banquet-hall-at-gyeongbokgung-palace-seoul.jpg | Frank Schulenburg | https://commons.wikimedia.org/wiki/File:Gyeonghoeru_(Royal_Banquet_Hall)_at_Gyeongbokgung_Palace,_Seoul.jpg
+kashmir | /images/empty-shikara-on-dal-lake-srinagar-india-2013-08-23-flickr-9967093983.jpg | Fulvio Spada from Torino, Italy | https://commons.wikimedia.org/wiki/File:Empty_shikara_on_Dal_Lake,_Srinagar,_India_2013-08-23_(flickr_9967093983).jpg
+kerala | /images/kerala-backwaters-houseboats-india.jpg | Vyacheslav Argenberg | https://commons.wikimedia.org/wiki/File:Kerala_backwaters,_Houseboats,_India.jpg
+nepal | /images/boudha-stupa-2018-04.jpg | Nabin K. Sapkota | https://commons.wikimedia.org/wiki/File:Boudha_Stupa_2018_04.jpg
+krabi | /images/playa-maya-ko-phi-phi-tailandia-2013-08-19-dd-13.jpg | Diego Delso | https://commons.wikimedia.org/wiki/File:Playa_Maya,_Ko_Phi_Phi,_Tailandia,_2013-08-19,_DD_13.JPG
+hoian | /images/lanterns-in-hoi-an-3.jpg | Christophe95 | https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_3.jpg
+act_gardens | /images/supertree-grove-gardens-by-the-bay-singapore1.jpg | Mustang Joe | https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore1.jpg
+act_desert | /images/desert-safari-dubai.jpg | :en:Siddeshindia (talk | contribs) | https://commons.wikimedia.org/wiki/File:Desert_Safari_-_Dubai.JPG
+act_inari | /images/torii-path-with-lantern-at-fushimi-inari-taisha-shrine-kyoto-japan.jpg | Basile Morin | https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg
+act_nusa | /images/kelingking-beach-t-rex-bay-of-nusa-penida-bali-2025-img-08.jpg | Chainwit. | https://commons.wikimedia.org/wiki/File:Kelingking_Beach_(T-Rex_Bay)_of_Nusa_Penida,_Bali_(2025)_-_img_08.jpg
+act_bangkok | /images/a-roof-of-a-building-at-the-grand-palace-bangkok-sunrise-2017.jpg | Bjørn Erik Pedersen | https://commons.wikimedia.org/wiki/File:A_roof_of_a_building_at_the_Grand_Palace,_Bangkok,_sunrise,_2017.jpg
+act_seoul | /images/seoul-175734251.jpg | Joon Kyu Park | https://commons.wikimedia.org/wiki/File:Seoul_(175734251).jpeg
+plan | /images/pangong-tso-2.jpg | KennyOMG | https://commons.wikimedia.org/wiki/File:Pangong_Tso_2.jpg
+jordan | /images/al-khazneh-the-treasury-2-petra-jordan.jpg | Vyacheslav Argenberg | https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg
+uzbek | /images/old-town-of-bukhara-02.jpg | Davide Mauro | https://commons.wikimedia.org/wiki/File:Old_town_of_Bukhara_02.jpg
+hero_japan | /images/mount-fuji-autumn-maple-lake-kawaguchi-japan.jpg | Alpsdake | https://commons.wikimedia.org/wiki/File:Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg
+hero_taj | /images/taj-mahal-agra-india.jpg | Yann; edited by King of Hearts | https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg
+hero_vietnam | /images/lan-ha-bay-karst-cliffs-vietnam.jpg | Christophe95 | https://commons.wikimedia.org/wiki/File:Lan_Ha_Bay_05.jpg
+hero_maldives | /images/maldives-turquoise-lagoon-beach.jpg | dronepicr | https://commons.wikimedia.org/wiki/File:Strand_Malediven_(28825238783).jpg
+hero_dubai | /images/dubai-skyline-burj-khalifa-blue-hour.jpg | Robert Bock | https://commons.wikimedia.org/wiki/File:Dubai_skyline_unsplash.jpg
+hero_singapore | /images/marina-bay-sands-helix-bridge-singapore.jpg | Diego Delso | https://commons.wikimedia.org/wiki/File:Puente_Helix,_museo_ArtScience_y_hotel_Marina_Bay_Sands,_Marina_Bay,_Singapur,_2023-08-17,_DD_67-69_HDR.jpg
+deal_maldives | /images/deals/maldives-water-villas-aerial.jpg | Dr. Ondřej Havelka (cestovatel) | https://commons.wikimedia.org/wiki/File:Aerial_shot,_Maldives.jpg
+deal_japan | /images/deals/japan-mount-fuji-cherry-blossom.jpg | Midori | https://commons.wikimedia.org/wiki/File:Lake_Kawaguchiko_Sakura_Mount_Fuji_3.JPG
+deal_bali | /images/deals/bali-ubud-rice-terraces.jpg | Vyacheslav Argenberg | https://commons.wikimedia.org/wiki/File:Rice_terraces,_Ubud,_Bali.jpg
+deal_vietnam | /images/deals/vietnam-ha-long-bay-panorama.jpg | Mustang Joe | https://commons.wikimedia.org/wiki/File:H%E1%BA%A1_Long_Bay_Panorama,_Vietnam.jpg
+deal_dubai | /images/deals/dubai-marina-skyline.jpg | Norlando Pobre | https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline.jpg
+deal_thailand | /images/deals/thailand-phang-nga-bay-lagoon.jpg | Vyacheslav Argenberg | https://commons.wikimedia.org/wiki/File:Emerald_tropical_lagoon_in_Phang_Nga_Bay,_Thailand.jpg
+
+## 3. Source photos from credits files
+### public/images/banks/SOURCES.md
+| HDFC Bank | hdfc.svg (178×35) | Full-colour (HDFC does not publish a reversed version). The mark has its own navy block, white wordmark and white outline, so it reads on navy as-is. | The logo HDFC Bank's official site serves in its header on https://www.hdfc.bank.in/, https://www.hdfc.bank.in/about-us/investor-relations and https://www.hdfc.bank.in/news-room. File: https://s7ap1.scene7.com/is/content/hdfcbankPWS/hdfc-bank-logo (HDFC Bank's own asset account on Adobe Scene7, its image CDN, not an hdfc.bank.in address; served as SVG). |
+| ICICI Bank | icici.svg (194×40) | On-dark (colour emblem, white wordmark) | ICICI Bank's official site footer, https://www.icici.bank.in/ — https://www.icici.bank.in/content/dam/icicibank-revamp/images/footer-images/icici-footer-logo.svg |
+| Axis Bank | axis.svg (150×38) | Reversed (white) | Axis Bank's official site header, https://www.axis.bank.in/ — https://www.axis.bank.in/assets/images/logo.svg |
+| SBI Card | sbi-card.svg (148×28) | On-dark (white wordmark, cyan accents) | SBI Card's official site footer, https://www.sbicard.com/ — https://www.sbicard.com/static-resources/img/footer-logo.svg. (The full-colour logo for light backgrounds is in SBI Card's media kit: https://www.sbicard.com/en/who-we-are/media.page.) |
+### public/images/offers/CREDITS.md
+| offer-early-bird.webp | Unsplash | Nathalie Lays (@nath_lays) | https://unsplash.com/photos/2JEEwLUo5Sc | Unsplash License |
+| offer-kids-free.webp | Unsplash | Dewang Gupta (@dewang) | https://unsplash.com/photos/family-standing-on-a-beach-by-the-ocean-0fiHXcY9euY | Unsplash License |
+| offer-visa-free.webp | Unsplash | Levi Ventura (@leviventura_) | https://unsplash.com/photos/person-holding-passport-IOffoLkBmig | Unsplash License |
+| offer-honeymoon.webp | Unsplash | Vows on the Move (@vowsonthemove) | https://unsplash.com/photos/silhouette-of-two-people-dancing-p0vZplFhKYI | Unsplash License |
+| offer-group.webp | Unsplash | evelynn mi (@ttrathachdao) | https://unsplash.com/photos/i_SZUNV1Qjg | Unsplash License |
+| offer-maldives-villas.webp | Unsplash | Abhinav (@fujiguy_) | https://unsplash.com/photos/an-overwater-bungalow-silhouetted-against-a-vibrant-sunset-sky-xSauGEgwbjI | Unsplash License |
+| offer-singapore-hotels.webp | Unsplash | Will Truettner (@willy_teee) | https://unsplash.com/photos/group-of-people-at-the-swimming-pool-under-white-clouds-7ZZ_FmVelQY | Unsplash License |
+| offer-kyoto-ryokan.webp | Unsplash | Viviana Nysaether (@viviana_nysaether) | https://unsplash.com/photos/_bpLpkLWVxU | Unsplash License |
+| offer-dubai-safari.webp | Unsplash | RASHNI PARICHHA (@parichha_rashni) | https://unsplash.com/photos/GEKOliyPWPY | Unsplash License |
+| offer-singapore-gardens.webp | Unsplash | Wai Hsuen Chan (@waihsuen) | https://unsplash.com/photos/a-sandy-beach-with-palm-trees-and-umbrellas-wcJul2d9sVY | Unsplash License |
+| offer-hoi-an-classes.webp | Unsplash | Jean Papillon (@jeanpapillon) | https://unsplash.com/photos/people-sitting-on-brown-wooden-chair-surrounded-by-green-vegetables-during-daytime-0tLquA5qMrw | Unsplash License |
+
+## 4. Remote image / photo-page URLs referenced in code
+(none: the only remote URLs in code are the Commons source pages already listed in section 2)
+
+## 5. Files with no recorded source (compare new picks visually)
+public/images/deals/{bali,dubai,japan,maldives,thailand,vietnam}.jpg (used by data/journey.ts), public/images/1.png, public/images/maldives.jpg

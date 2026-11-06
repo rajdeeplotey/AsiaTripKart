@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import { TRENDING, TRENDING_TABS, trendingHref, type BadgeIcon, type TrendingDestination } from '@/data/trending';
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
-import { photo } from '@/lib/images';
 import { TrendingBackdrop } from './TrendingBackdrop';
 import './trending-destinations.css';
 
@@ -174,19 +173,19 @@ export function TrendingDestinations() {
 }
 
 function Card({ d, rank }: { d: TrendingDestination; rank: number }) {
-  const p = photo(d.image);
   const badge = BADGE_ICONS[d.badgeIcon];
   return (
     <li className="td-item">
       <Link href={trendingHref(d)} className="td-card group">
         <span aria-hidden className={`td-rank ${rank === 1 ? 'is-first' : ''}`}>{rank}</span>
         <span className="td-photo">
+          {/* Card widths: ~250px from 1280px, a third of the row on tablets, ~65% of the screen on phones. */}
           <Image
-            src={p.src}
-            alt={p.alt}
+            src={d.image}
+            alt={d.alt}
             fill
-            sizes="(min-width:1440px) 280px, (min-width:1280px) 240px, (min-width:768px) 31vw, 68vw"
-            style={d.focus ? { objectPosition: d.focus } : undefined}
+            quality={80}
+            sizes="(min-width:1280px) 260px, (min-width:768px) 32vw, 66vw"
             className="object-cover transition-transform duration-700 ease-standard motion-safe:group-hover:scale-[1.06]"
           />
           <span className="td-shade" />

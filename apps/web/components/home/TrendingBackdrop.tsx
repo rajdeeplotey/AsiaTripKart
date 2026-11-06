@@ -1,13 +1,11 @@
 import Image from 'next/image';
 import { Plane } from 'lucide-react';
-import { photo } from '@/lib/images';
 
 /**
  * Background art for the "Where travellers are heading" section. Purely decorative: aria-hidden, no pointer events,
  * and always below the content (z-0 vs the content's z-[1]). Styles live in trending-destinations.css (.td-*).
  */
 export function TrendingBackdrop() {
-  const karst = photo('deal_vietnam');
   return (
     <div aria-hidden className="td-deco">
       {/* Plane with a looping dashed flight path that curves down towards the tabs */}
@@ -24,12 +22,13 @@ export function TrendingBackdrop() {
         <Plane className="td-plane" fill="currentColor" strokeWidth={1} />
       </div>
 
-      {/* Tropical karst scenery fading in from the far edges, behind the cards */}
+      {/* Soft scenery fading in from the far edges, behind the cards (desktop only; credits in public/images/trending/CREDITS.md).
+          Left: Railay Beach, Thailand. Right: Li River karsts, Guilin, China. */}
       <div className="td-side td-side--l">
-        <Image src={karst.src} alt="" fill sizes="300px" className="object-cover object-[30%_100%]" />
+        <Image src="/images/trending/side-left.webp" alt="" fill sizes="320px" className="object-cover object-[45%_35%]" />
       </div>
       <div className="td-side td-side--r">
-        <Image src={karst.src} alt="" fill sizes="300px" className="object-cover object-[75%_100%]" />
+        <Image src="/images/trending/side-right.webp" alt="" fill sizes="320px" className="object-cover object-[30%_50%]" />
       </div>
 
       <Skyline />

@@ -200,46 +200,62 @@
   opacity: 0.35;
   pointer-events: none;
   user-select: none;
-  /* Mask centred on the upper third (the header), not the image middle, so the map reads behind the text and fades out before the cards. */
-  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 32%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 60% 60% at 50% 32%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 65%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 65%, transparent 100%);
 }
-@media (min-width: 768px) { .td-asia { top: -2.75rem; width: 1100px; opacity: 0.55; } }
+/* Tablet and up: ~18% smaller than before (900px, was 1100px), top edge in the space above the heading.
+   The map is taller (~645px) than the heading + tabs (~290px), so a second mask fades its lower part out
+   before the cards begin: nothing on the map, labels included, sits behind or touches a card.
+   The radial mask only softens the outer edges; everything above the fade line shows fully. */
+@media (min-width: 768px) {
+  .td-asia {
+    top: -2.5rem;
+    width: 900px;
+    opacity: 0.75;
+    -webkit-mask-image: linear-gradient(to bottom, #000 34%, transparent 44%), radial-gradient(ellipse 75% 85% at 50% 40%, #000 70%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, #000 34%, transparent 44%), radial-gradient(ellipse 75% 85% at 50% 40%, #000 70%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 1024px) { .td-asia { top: -4.5rem; } }
 /* Dark theme (tokens.css, behind a flag): lighter lines at a lower opacity. */
-:root[data-theme='dark'] .td-asia { opacity: 0.18; filter: brightness(1.5) saturate(0.6); }
+:root[data-theme='dark'] .td-asia { opacity: 0.22; filter: brightness(1.5) saturate(0.6); }
 
 /* ---------- Decorations (never above content, never interactive) ---------- */
 
 .td-deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 
-
+/* Sits up and right of the map so the dashed path stays clear of the Japan pin. */
 .td-flight {
   position: absolute;
-  top: 3.25rem;
-  right: 3%;
+  top: 1.75rem;
+  right: 1.5%;
   display: none;
-  width: 290px;
+  width: 260px;
   aspect-ratio: 300 / 170;
   color: var(--brand-primary-800);
 }
 .td-path { width: 100%; height: 100%; opacity: 0.5; }
 .td-plane { position: absolute; left: calc(86% - 4px); top: calc(28% - 26px); width: 34px; height: 34px; }
 
+/* Edge scenery: each image fades towards the centre (--td-side-dir) and at top and bottom into the section background. */
 .td-side {
+  --td-side-dir: to right;
   position: absolute;
   top: 38%;
   bottom: 30%;
   display: none;
   width: clamp(150px, 17vw, 320px);
   opacity: 0.42;
-  filter: saturate(0.75) contrast(0.92);
-  -webkit-mask-image: linear-gradient(to right, #000 20%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
+  filter: saturate(0.8) contrast(0.92);
+  -webkit-mask-image: linear-gradient(var(--td-side-dir), #000 20%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, #000 20%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
+  mask-image: linear-gradient(var(--td-side-dir), #000 20%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
   mask-composite: intersect;
 }
 .td-side--l { left: 0; }
-.td-side--r { right: 0; transform: scaleX(-1); }
+.td-side--r { right: 0; --td-side-dir: to left; }
 
 .td-skyline {
   position: absolute;

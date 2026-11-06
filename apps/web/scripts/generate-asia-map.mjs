@@ -23,7 +23,7 @@ const DEST = [['Dubai',55.27,25.2],['Maldives',73.5,4.2],['Sri Lanka',80.7,7.9],
 const dots = DEST.map(([n, lng, lat]) => { const [x, y] = proj([lng, lat]); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${ORANGE}" fill-opacity=".55"/><text x="${(x + 9).toFixed(1)}" y="${(y + 4).toFixed(1)}">${n}</text>`; }).join('');
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" fill="none">
-<g fill="${GOLD}" fill-opacity=".18" stroke="${GOLD}" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round">${countries}</g>
+<g fill="${GOLD}" fill-opacity=".22" stroke="${GOLD}" stroke-opacity=".8" stroke-width="1.1" stroke-linejoin="round">${countries}</g>
 <g font-family="Poppins, sans-serif" font-size="15" font-weight="500" fill="${GOLD}" fill-opacity=".85">${dots}</g>
 </svg>`;
 
