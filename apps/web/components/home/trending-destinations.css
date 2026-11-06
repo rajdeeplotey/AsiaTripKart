@@ -23,6 +23,8 @@
   text-wrap: balance;
 }
 .td-title em { font-style: italic; font-weight: 500; }
+/* Soft glow in the page background colour so the heading stays crisp over the map. */
+.td-title { text-shadow: 0 0 24px var(--surface-warm), 0 0 10px var(--surface-warm); }
 
 /* ---------- Card row ---------- */
 
@@ -185,42 +187,71 @@
   }
 }
 
-/* ---------- Asia watermark map behind the header and tabs (public/maps/asia-watermark.svg, from npm run gen:map) ---------- */
+/* ---------- Asia watermark map behind the header and tabs (public/maps/asia-watermark.svg, from npm run gen:map) ----------
+   The whole map always shows at its real 1200:860 shape (width set, height from aspect-ratio, never both).
+   Tablet and up: .td-top is made tall enough to hold the entire map, the map is centred in it, the heading sits
+   in the map's upper part and the tabs along its bottom edge. That keeps every destination label clear of the
+   heading, subheading and tabs, and the map ends ~50px above the cards' number badges. */
 
-.td-top { position: relative; isolation: isolate; }
-.td-asia {
+.td-top {
+  position: relative;
+  isolation: isolate;
+  /* Phones: tall enough for the whole full-width map (100vw at 1200:860), tabs along its bottom edge. */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vw * 860 / 1200);
+}
+
+.td-map {
   position: absolute;
   z-index: -1;
-  top: -1rem;
+  top: -0.5rem;
   left: 50%;
-  width: 100%; /* mobile: the screen width inside the page gutter */
-  max-width: 100%;
-  height: auto;
+  width: 100vw; /* phones: the full screen width; the section clips sideways overflow, so no horizontal scroll */
+  aspect-ratio: 1200 / 860;
   transform: translateX(-50%);
-  opacity: 0.35;
+  opacity: 0.5;
   pointer-events: none;
   user-select: none;
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 65%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 65%, transparent 100%);
+  /* Gentle: only the outer corners fade. */
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at center, #000 80%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 75% at center, #000 80%, transparent 100%);
 }
-/* Tablet and up: ~18% smaller than before (900px, was 1100px), top edge in the space above the heading.
-   The map is taller (~645px) than the heading + tabs (~290px), so a second mask fades its lower part out
-   before the cards begin: nothing on the map, labels included, sits behind or touches a card.
-   The radial mask only softens the outer edges; everything above the fade line shows fully. */
+.td-map img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Destination labels (positions in data/asiaMapPins.json); the matching dots are in the SVG. Hidden on phones. */
+.td-pin {
+  position: absolute;
+  display: none;
+  transform: translate(0.55rem, -50%);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--brand-gold) 72%, var(--ink-900));
+}
+/* Thailand sits just left of Vietnam, so its label goes on the left of its dot. */
+.td-pin[data-pin='Thailand'] { transform: translate(calc(-100% - 0.55rem), -50%); }
+
 @media (min-width: 768px) {
-  .td-asia {
-    top: -2.5rem;
-    width: 900px;
-    opacity: 0.75;
-    -webkit-mask-image: linear-gradient(to bottom, #000 34%, transparent 44%), radial-gradient(ellipse 75% 85% at 50% 40%, #000 70%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to bottom, #000 34%, transparent 44%), radial-gradient(ellipse 75% 85% at 50% 40%, #000 70%, transparent 100%);
-    mask-composite: intersect;
+  .td-top {
+    --map-w: min(90vw, 900px);
+    --map-gap: 20px; /* space above and below the map inside .td-top */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(var(--map-w) * 860 / 1200 + 2 * var(--map-gap));
+    /* Heading starts ~14% down the map: below its top edge, above the Japan label. */
+    padding-top: calc(var(--map-gap) + var(--map-w) * 860 / 1200 * 0.14);
   }
+  .td-map { top: 50%; width: var(--map-w); transform: translate(-50%, -50%); opacity: 0.75; }
+  .td-pin { display: block; }
 }
-@media (min-width: 1024px) { .td-asia { top: -4.5rem; } }
+@media (min-width: 1024px) { .td-top { --map-w: min(760px, 70vw); } }
+
 /* Dark theme (tokens.css, behind a flag): lighter lines at a lower opacity. */
-:root[data-theme='dark'] .td-asia { opacity: 0.22; filter: brightness(1.5) saturate(0.6); }
+:root[data-theme='dark'] .td-map { opacity: 0.22; filter: brightness(1.5) saturate(0.6); }
 
 /* ---------- Decorations (never above content, never interactive) ---------- */
 

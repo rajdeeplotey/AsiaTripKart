@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Dubai",
+    "left": 25.06,
+    "top": 52.13
+  },
+  {
+    "name": "Maldives",
+    "left": 39.97,
+    "top": 77.08
+  },
+  {
+    "name": "Sri Lanka",
+    "left": 45.87,
+    "top": 72.83
+  },
+  {
+    "name": "India",
+    "left": 44.39,
+    "top": 55.5
+  },
+  {
+    "name": "Thailand",
+    "left": 62.4,
+    "top": 63.96
+  },
+  {
+    "name": "Vietnam",
+    "left": 66.98,
+    "top": 62.77
+  },
+  {
+    "name": "Singapore",
+    "left": 64.77,
+    "top": 80.34
+  },
+  {
+    "name": "Bali",
+    "left": 74.1,
+    "top": 91.51
+  },
+  {
+    "name": "Japan",
+    "left": 93.17,
+    "top": 37.06
+  }
+]

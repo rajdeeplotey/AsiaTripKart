@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { TRENDING, TRENDING_TABS, trendingHref, type BadgeIcon, type TrendingDestination } from '@/data/trending';
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
+import MAP_PINS from '@/data/asiaMapPins.json';
 import { TrendingBackdrop } from './TrendingBackdrop';
 import './trending-destinations.css';
 
@@ -81,9 +82,17 @@ export function TrendingDestinations() {
       <TrendingBackdrop />
 
       <div className="container-av relative z-[1]">
-        {/* Header + tabs share one isolated layer so the Asia watermark map (z -1) sits behind them and nothing else. */}
+        {/* Header + tabs share one isolated layer (.td-top) tall enough for the whole Asia map, which sits behind them at z -1. */}
         <div className="td-top">
-          <Image className="td-asia" src="/maps/asia-watermark.svg" alt="" aria-hidden width={1200} height={860} unoptimized />
+          {/* Whole map at its real 1200:860 shape, centred behind the header. Labels are HTML so each can be hidden on its own. */}
+          <div className="td-map" aria-hidden>
+            <Image src="/maps/asia-watermark.svg" alt="" width={1200} height={860} unoptimized />
+            {MAP_PINS.map((p) => (
+              <span key={p.name} className="td-pin" data-pin={p.name} style={{ left: `${p.left}%`, top: `${p.top}%` }}>
+                {p.name}
+              </span>
+            ))}
+          </div>
 
           <header className="text-center">
             <h2 id="td-title" className="td-title font-display text-ink-900">

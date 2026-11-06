@@ -1,4 +1,3 @@
-import { AsiaJourney } from '@/components/AsiaJourney';
 import { HandpickedDeals } from '@/components/HandpickedDeals';
 import { OffersThemedPasses } from '@/components/OffersThemedPasses';
 import { OFFERS } from '@/data/offers';
@@ -24,15 +23,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <RegionTiles />
+      <TrendingDestinations />
       <div id="offers">
         <OffersThemedPasses offers={OFFERS} title="Offers For You" subtitle="Handpicked savings on holidays, hotels and experiences across Asia." viewAllHref="/offers" />
       </div>
-      <AsiaJourney offersHref="#offers" />
-      <div id="handpicked-deals">
-        <HandpickedDeals />
-      </div>
-      <TrendingDestinations />
+      <HandpickedDeals />
+      <RegionTiles />
       <BestSellers />
       <ThemeChips />
       <DealsBanner />

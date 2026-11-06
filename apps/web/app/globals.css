@@ -10,12 +10,6 @@ html {
   --font-body: var(--font-jakarta), Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-/* Asia Journey: height of the fixed site header, so the sticky map stage sits below it.
-   Measured: 4rem below lg, 5rem from lg, and 5rem at 110% root size from 1440px. */
-.aj { --aj-header: 64px; }
-@media (min-width: 1024px) { .aj { --aj-header: 80px; } }
-@media (min-width: 1440px) { .aj { --aj-header: 88px; } }
-
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   /* Large desktops: scale all rem-based type, spacing and layout by 10%. */

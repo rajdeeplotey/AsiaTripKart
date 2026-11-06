@@ -21,6 +21,7 @@ None of them appears in `scripts/used-images.txt` (the images the site already u
 | kerala.webp | Houseboat on a palm-lined backwater canal, Kerala | Praneeth Kv | https://www.pexels.com/photo/boat-on-a-water-cannal-between-coconut-trees-12962171/ | Pexels License |
 | kashmir.webp | Houseboats on Dal Lake below the mountains, Srinagar | Tauseef Khaliq | https://www.pexels.com/photo/tourists-on-a-shikara-boat-12750077/ | Pexels License |
 | jordan.webp | Al-Khazneh (the Treasury), Petra | AXP Photography | https://www.pexels.com/photo/the-treasury-in-petra-in-jordan-18717329/ | Pexels License |
+| malaysia.webp | Petronas Twin Towers and the Kuala Lumpur skyline | Suhail Azmi | https://www.pexels.com/photo/full-shot-of-petronas-towers-5904675/ | Pexels License |
 | side-left.webp | Railay Beach and its limestone peaks, Krabi, Thailand (left-edge scenery) | Una Baufala | https://www.pexels.com/photo/a-beautiful-view-of-the-railay-beach-in-thailand-4024726/ | Pexels License |
 | side-right.webp | Karst cliffs along the Li River, Guilin, China (right-edge scenery) | fei wang | https://www.pexels.com/photo/cliffs-by-li-river-in-china-24246271/ | Pexels License |
 
