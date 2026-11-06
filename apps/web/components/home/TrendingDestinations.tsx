@@ -82,9 +82,9 @@ export function TrendingDestinations() {
       <TrendingBackdrop />
 
       <div className="container-av relative z-[1]">
-        {/* Header + tabs share one isolated layer so the dotted Asia map (z -1) sits behind them and nothing else. */}
+        {/* Header + tabs share one isolated layer so the Asia watermark map (z -1) sits behind them and nothing else. */}
         <div className="td-top">
-          <Image className="td-asia" src="/maps/asia-dotted.svg" alt="" aria-hidden width={1010} height={640} unoptimized />
+          <Image className="td-asia" src="/maps/asia-watermark.svg" alt="" aria-hidden width={1200} height={860} unoptimized />
 
           <header className="text-center">
             <h2 id="td-title" className="td-title font-display text-ink-900">

@@ -185,7 +185,7 @@
   }
 }
 
-/* ---------- Dotted Asia map behind the header and tabs (public/maps/asia-dotted.svg, from npm run gen:map) ---------- */
+/* ---------- Asia watermark map behind the header and tabs (public/maps/asia-watermark.svg, from npm run gen:map) ---------- */
 
 .td-top { position: relative; isolation: isolate; }
 .td-asia {
@@ -193,19 +193,20 @@
   z-index: -1;
   top: -1rem;
   left: 50%;
-  width: 100vw; /* mobile: the full screen width (the section clips overflow, so no sideways scroll) */
-  max-width: none;
+  width: 100%; /* mobile: the screen width inside the page gutter */
+  max-width: 100%;
   height: auto;
   transform: translateX(-50%);
-  opacity: 0.3;
+  opacity: 0.35;
   pointer-events: none;
   user-select: none;
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  /* Mask centred on the upper third (the header), not the image middle, so the map reads behind the text and fades out before the cards. */
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 32%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 32%, #000 55%, transparent 100%);
 }
-@media (min-width: 768px) { .td-asia { top: -2.75rem; width: min(1040px, 100vw); opacity: 0.42; } }
-/* Dark theme (tokens.css, behind a flag): lift the dots so they read lighter, at a lower opacity. */
-:root[data-theme='dark'] .td-asia { opacity: 0.16; filter: brightness(1.6) saturate(0.6); }
+@media (min-width: 768px) { .td-asia { top: -2.75rem; width: 1100px; opacity: 0.55; } }
+/* Dark theme (tokens.css, behind a flag): lighter lines at a lower opacity. */
+:root[data-theme='dark'] .td-asia { opacity: 0.18; filter: brightness(1.5) saturate(0.6); }
 
 /* ---------- Decorations (never above content, never interactive) ---------- */
 
