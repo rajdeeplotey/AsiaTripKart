@@ -1,0 +1,662 @@
+.hd-head {
+  max-width: 42rem;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+/* Same face as the hero headline. */
+.hd-heading {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* Short rules either side of the eyebrow frame the centred heading. */
+.hd-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.hd-eyebrow::before,
+.hd-eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.hd-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  overflow: clip;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* The percentage widths and transform are the pre-hydration layout; once measured, inline pixel values take over. */
+.hd-track {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+  touch-action: pan-y;
+  transform: translateX(calc(6% - var(--hd-pos) * (88% + 3px)));
+}
+
+.hd-track[data-animate='true'] {
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hd-track[data-dragging='true'] {
+  cursor: grabbing;
+  transition: none;
+}
+
+.hd-slide {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--hd-slide-w, 88%);
+  height: var(--hd-slide-h, auto);
+  aspect-ratio: 2.45;
+  overflow: hidden;
+  border-radius: 0;
+  container: hd-slide / inline-size;
+}
+
+.hd-slide:focus-visible {
+  border-radius: 0;
+  outline-offset: -4px;
+}
+
+.hd-image {
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* ---------- Banner designs: shared pieces ---------- */
+
+.hd-ad {
+  position: absolute;
+  inset: 0;
+  color: var(--hd-ink);
+  font-family: var(--hd-condensed), 'Arial Narrow', sans-serif;
+  pointer-events: none;
+}
+
+.hd-ad--dark {
+  --hd-ink: #fff;
+  --hd-accent: #ffd43b;
+  --hd-box-bg: #fff;
+  --hd-box-ink: #0e2a63;
+  --hd-veil: 6, 14, 30;
+}
+
+.hd-ad--light {
+  --hd-ink: #0e2a63;
+  --hd-accent: #0e2a63;
+  --hd-box-bg: #0e2a63;
+  --hd-box-ink: #fff;
+  --hd-veil: 255, 255, 255;
+}
+
+.hd-scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.hd-headline,
+.hd-tagline {
+  display: block;
+}
+
+.hd-headline {
+  color: var(--hd-accent);
+}
+
+.hd-line2 {
+  font-weight: 700;
+}
+
+.hd-highlight {
+  padding: 0.5cqw 1.3cqw;
+  background: var(--hd-box-bg);
+  color: var(--hd-box-ink);
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-shadow: none;
+}
+
+.hd-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5cqw;
+  padding: 0.6cqw 1.2cqw;
+  background: #ffe01b;
+  color: #0e2a63;
+  font-family: var(--hd-condensed), 'Arial Narrow', sans-serif;
+  font-size: 1.8cqw;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow: none;
+}
+
+.hd-price-amount {
+  font-size: 2.5cqw;
+  font-weight: 700;
+}
+
+.hd-price-suffix {
+  font-size: 1.3cqw;
+}
+
+.hd-offer {
+  padding: 0.45cqw 0.9cqw;
+  border-left: 0.35cqw solid #d7262e;
+  background: #fff;
+  color: #111827;
+  font-family: var(--font-body);
+  font-size: 1.05cqw;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  text-shadow: none;
+}
+
+.hd-cta {
+  padding: 0.45cqw 1.5cqw;
+  border: 0.12cqw solid currentColor;
+  font-size: 1.9cqw;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.hd-badge {
+  position: absolute;
+  top: 2.4cqw;
+  padding: 0.45cqw 1.1cqw;
+  border-radius: 5cqw;
+  background: #fff;
+  color: #0e2a63;
+  font-size: 1.2cqw;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+.hd-ad--right .hd-badge {
+  left: 2.4cqw;
+}
+
+.hd-ad--left .hd-badge {
+  right: 2.4cqw;
+}
+
+.hd-terms {
+  font-size: 0.95cqw;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---------- Poster: Barlow Condensed, centred and loud ---------- */
+
+.hd-ad--poster.hd-ad--dark {
+  text-shadow: 0 0.1cqw 0.8cqw rgba(0, 0, 0, 0.5);
+}
+
+.hd-ad--poster .hd-scrim {
+  background: radial-gradient(ellipse 62% 95% at 50% 50%, rgba(var(--hd-veil), 0.74), rgba(var(--hd-veil), 0.42) 62%, rgba(var(--hd-veil), 0.08) 100%);
+}
+
+.hd-ad--poster .hd-badge {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hd-poster-column {
+  position: absolute;
+  top: 52%;
+  right: 21%;
+  left: 21%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9cqw;
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.hd-ad--poster .hd-headline {
+  font-size: 11cqw;
+  font-weight: 700;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.hd-ad--poster .hd-tagline {
+  font-size: 2.8cqw;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.hd-ad--poster .hd-highlight {
+  font-size: 3.2cqw;
+  transform: skewX(-8deg);
+}
+
+.hd-ad--poster .hd-terms {
+  position: absolute;
+  right: 0;
+  bottom: 1.2cqw;
+  left: 0;
+  text-align: center;
+}
+
+/* ---------- Stacked: Josefin Sans, split across the top and bottom of one side ---------- */
+
+.hd-ad--stacked {
+  font-family: var(--hd-sans), 'Century Gothic', sans-serif;
+}
+
+.hd-ad--stacked.hd-ad--dark {
+  text-shadow: 0 0.1cqw 0.7cqw rgba(0, 0, 0, 0.55);
+}
+
+.hd-ad--stacked .hd-scrim {
+  background:
+    linear-gradient(to bottom, rgba(var(--hd-veil), 0.82) 0%, rgba(var(--hd-veil), 0.5) 26%, rgba(var(--hd-veil), 0) 46%),
+    linear-gradient(to top, rgba(var(--hd-veil), 0.72) 0%, rgba(var(--hd-veil), 0) 38%);
+}
+
+.hd-stack-top,
+.hd-stack-bottom {
+  position: absolute;
+  display: flex;
+  max-width: 62cqw;
+}
+
+.hd-stack-top {
+  top: 2.6cqw;
+  flex-direction: column;
+  gap: 0.5cqw;
+}
+
+.hd-stack-bottom {
+  bottom: 2.6cqw;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8cqw;
+}
+
+.hd-ad--stacked.hd-ad--right .hd-stack-top,
+.hd-ad--stacked.hd-ad--right .hd-stack-bottom {
+  right: 4.6cqw;
+  align-items: flex-end;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.hd-ad--stacked.hd-ad--left .hd-stack-top,
+.hd-ad--stacked.hd-ad--left .hd-stack-bottom {
+  left: 4.6cqw;
+}
+
+.hd-ad--stacked.hd-ad--right .hd-stack-bottom {
+  align-items: center;
+}
+
+.hd-ad--stacked .hd-headline {
+  font-size: 6cqw;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hd-ad--stacked .hd-tagline {
+  font-size: 2.3cqw;
+  font-weight: 300;
+  line-height: 1.15;
+}
+
+.hd-ad--stacked .hd-highlight {
+  font-size: 2.2cqw;
+}
+
+.hd-ad--stacked .hd-cta {
+  font-size: 1.6cqw;
+}
+
+.hd-ad--stacked .hd-terms {
+  position: absolute;
+  bottom: 0.9cqw;
+}
+
+.hd-ad--stacked.hd-ad--right .hd-terms {
+  right: 4.6cqw;
+}
+
+.hd-ad--stacked.hd-ad--left .hd-terms {
+  left: 4.6cqw;
+}
+
+/* ---------- Split: DM Serif Display on a solid angled panel ---------- */
+
+.hd-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 40%;
+  padding-top: 2.8cqw;
+  padding-bottom: 1.4cqw;
+}
+
+.hd-ad--dark .hd-panel {
+  background: #0e2a63;
+}
+
+.hd-ad--light .hd-panel {
+  background: #fff;
+}
+
+.hd-ad--right .hd-panel {
+  right: 0;
+  padding-right: 3.2cqw;
+  padding-left: 5.4cqw;
+  clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.hd-ad--left .hd-panel {
+  left: 0;
+  padding-right: 5.4cqw;
+  padding-left: 3.2cqw;
+  clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%);
+}
+
+.hd-panel-top,
+.hd-panel-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hd-panel-top {
+  gap: 0.5cqw;
+}
+
+.hd-panel-bottom {
+  gap: 0.6cqw;
+}
+
+.hd-ad--split .hd-headline {
+  font-family: var(--hd-serif), Georgia, serif;
+  font-size: 6cqw;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.hd-ad--split .hd-tagline {
+  font-size: 2.3cqw;
+  line-height: 1.15;
+}
+
+.hd-ad--split .hd-highlight {
+  font-size: 2.2cqw;
+}
+
+.hd-ad--split .hd-terms {
+  margin-top: 0.2cqw;
+}
+
+/* ---------- Editorial: Cinzel Decorative masthead with a strip of offer details ---------- */
+
+.hd-ad--editorial {
+  font-family: var(--hd-sans), 'Century Gothic', sans-serif;
+}
+
+.hd-ad--editorial .hd-scrim {
+  background: linear-gradient(to bottom, rgba(var(--hd-veil), 0.72) 0%, rgba(var(--hd-veil), 0.35) 28%, rgba(var(--hd-veil), 0) 44%);
+}
+
+.hd-masthead {
+  position: absolute;
+  top: 2.2cqw;
+  right: 25%;
+  left: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5cqw;
+  text-align: center;
+}
+
+.hd-ad--editorial .hd-badge {
+  position: static;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.2cqw;
+  letter-spacing: 0.3em;
+}
+
+.hd-ad--editorial .hd-headline {
+  font-family: var(--hd-deco), Georgia, serif;
+  font-size: 6.4cqw;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.hd-rule {
+  width: 8cqw;
+  height: 0.1cqw;
+  background: currentColor;
+}
+
+.hd-ad--editorial .hd-tagline {
+  font-size: 2cqw;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.hd-strip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  padding: 0.9cqw 4.6cqw;
+  background: rgba(var(--hd-veil), 0.88);
+}
+
+.hd-ad--editorial .hd-highlight {
+  font-size: 2cqw;
+}
+
+.hd-ad--editorial .hd-offer {
+  border-left-width: 0.25cqw;
+}
+
+.hd-ad--editorial .hd-cta {
+  font-size: 1.6cqw;
+}
+
+/* ---------- Small banners (phones): only the title and price ---------- */
+
+@container hd-slide (max-width: 619.98px) {
+  .hd-tagline,
+  .hd-highlight,
+  .hd-offer,
+  .hd-cta,
+  .hd-badge,
+  .hd-rule,
+  .hd-terms {
+    display: none;
+  }
+
+  .hd-price {
+    padding: 1cqw 1.8cqw;
+    font-size: 3.4cqw;
+  }
+
+  .hd-price-amount {
+    font-size: 4.4cqw;
+  }
+
+  .hd-price-suffix {
+    font-size: 2.6cqw;
+  }
+
+  .hd-ad--poster .hd-headline {
+    font-size: 15cqw;
+  }
+
+  .hd-poster-column {
+    top: 50%;
+    gap: 2cqw;
+  }
+
+  .hd-ad--stacked .hd-headline {
+    font-size: 8.6cqw;
+  }
+
+  .hd-stack-top {
+    top: 4cqw;
+    max-width: 91cqw;
+  }
+
+  .hd-stack-bottom {
+    bottom: 4cqw;
+  }
+
+  .hd-panel {
+    width: 46%;
+    padding-top: 5cqw;
+    padding-bottom: 5cqw;
+  }
+
+  .hd-ad--right .hd-panel {
+    padding-right: 3cqw;
+    padding-left: 6cqw;
+  }
+
+  .hd-ad--left .hd-panel {
+    padding-right: 6cqw;
+    padding-left: 3cqw;
+  }
+
+  .hd-ad--split .hd-headline {
+    font-size: 8cqw;
+  }
+
+  /* The label and amount won't fit on one line in the narrower panel. */
+  .hd-ad--split .hd-price {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .hd-masthead {
+    top: 4cqw;
+    right: 5%;
+    left: 5%;
+  }
+
+  .hd-ad--editorial .hd-headline {
+    font-size: 8.6cqw;
+  }
+
+  .hd-strip {
+    padding: 1.4cqw 3cqw;
+  }
+}
+
+/* Above the content, so side banners stay washed out including their text. */
+.hd-overlay {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hd-track[data-animate='true'] .hd-overlay {
+  transition: opacity 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hd-slide--centre .hd-overlay {
+  opacity: 0;
+}
+
+.hd-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: none; /* phones swipe instead, so arrows never cover the banner text */
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111827; /* not --ink-900: that token turns light in the dark theme, but this button stays white */
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.hd-arrow:focus-visible {
+  border-radius: 50%;
+}
+
+.hd-arrow--prev {
+  left: 25.2%;
+}
+
+.hd-arrow--next {
+  left: 74.8%;
+}
+
+.hd-arrow-icon {
+  width: 20px;
+  height: 20px;
+}
+
+@media (hover: hover) {
+  .hd-arrow:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@media (min-width: 768px) {
+  .hd-head {
+    margin-bottom: 40px;
+  }
+
+  .hd-track {
+    transform: translateX(calc(12.55% - var(--hd-pos) * (74.9% + 3px)));
+  }
+
+  .hd-slide {
+    width: var(--hd-slide-w, 74.9%);
+  }
+
+  .hd-arrow {
+    display: grid;
+  }
+}

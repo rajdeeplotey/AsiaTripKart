@@ -201,18 +201,18 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
       }}
       type="button"
       onClick={() => setSheet(field)}
-      className="flex w-full min-w-0 items-center gap-2.5 rounded-xl bg-[#F6F3EF] px-3.5 py-[0.6875rem] text-left"
+      className="flex w-full min-w-0 items-center gap-2 rounded-lg bg-[#F6F3EF] px-3 py-2 text-left"
     >
-      <Icon aria-hidden size={20} strokeWidth={2} className="shrink-0 text-[#C4401A]" />
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <span className="text-[0.6875rem] font-bold uppercase leading-tight tracking-[0.06em] text-[#5E564E]">{label}</span>
-        <span className="truncate text-[1rem] font-semibold leading-snug text-[#14110F]">{value}</span>
+      <Icon aria-hidden size={18} strokeWidth={2} className="shrink-0 text-[#C4401A]" />
+      <span className="flex min-w-0 flex-col">
+        <span className="text-[0.625rem] font-bold uppercase leading-tight tracking-[0.06em] text-[#5E564E]">{label}</span>
+        <span className="truncate text-[0.9375rem] font-semibold leading-snug text-[#14110F]">{value}</span>
       </span>
     </button>
   );
 
   return (
-    <div className="mt-6 text-left [font-family:var(--font-manrope)] md:mt-8">
+    <div className="mt-5 text-left [font-family:var(--font-manrope)] md:mt-6">
       <form
         role="search"
         aria-label="Search packages"
@@ -223,7 +223,7 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
         className="[--focus-ring:#14110F]"
       >
         {/* Desktop bar */}
-        <div className="relative mx-auto hidden max-w-[58.75rem] grid-cols-[1.5fr_1fr_1fr_auto] items-stretch rounded-[1.125rem] bg-white p-2 shadow-[0_24px_60px_rgba(0,0,0,0.30)] lg:grid">
+        <div className="relative mx-auto hidden max-w-[52rem] grid-cols-[1.5fr_1fr_1fr_auto] items-stretch rounded-[1.125rem] bg-white p-2 shadow-[0_24px_60px_rgba(0,0,0,0.30)] lg:grid">
           <div data-search-field className="relative min-w-0" {...fieldEvents('where')}>
             <DestinationCombobox
               ref={(el) => {
@@ -248,14 +248,14 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
             {popupField('travellers', Users, 'Travellers', describeTravellers(search.travellers))}
             {openField === 'travellers' && <TravellersPopover value={search.travellers} onChange={(travellers) => setSearch((s) => ({ ...s, travellers }))} onDone={() => closePopover(true)} />}
           </div>
-          <button type="submit" className="ml-2 flex min-h-[3.75rem] min-w-[12.75rem] flex-col items-center justify-center whitespace-nowrap rounded-xl bg-[#C4401A] px-7 text-white transition-[background-color,transform] duration-150 hover:bg-[#A8361A] active:scale-[0.98]">
-            <span className="text-[1rem] font-bold leading-tight">{primaryLabel}</span>
-            {priceLabel && <span className="mt-0.5 text-[0.75rem] font-semibold leading-tight text-[#FFF1EB]">{priceLabel}</span>}
+          <button type="submit" className="ml-2 flex min-h-[3.25rem] min-w-[11rem] flex-col items-center justify-center whitespace-nowrap rounded-xl bg-[#C4401A] px-6 text-white transition-[background-color,transform] duration-150 hover:bg-[#A8361A] active:scale-[0.98]">
+            <span className="text-[0.9375rem] font-bold leading-tight">{primaryLabel}</span>
+            {priceLabel && <span className="mt-0.5 text-[0.6875rem] font-semibold leading-tight text-[#FFF1EB]">{priceLabel}</span>}
           </button>
         </div>
 
         {/* Mobile card */}
-        <div className="mx-1 grid gap-2 rounded-[1.125rem] bg-white p-2 shadow-[0_24px_60px_rgba(0,0,0,0.30)] lg:hidden">
+        <div className="mx-3 grid gap-1.5 rounded-2xl bg-white p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.30)] lg:hidden">
           {mobileField(
             'where',
             MapPin,
@@ -263,14 +263,14 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
             <>
               {search.destinationText}
               {!search.destinationText && <span className="sr-only">Search destinations</span>}
-              <TypewriterPlaceholder active={!search.destinationText} paused={!!sheet} onWordChange={onWordChange} className="block text-[1rem]" />
+              <TypewriterPlaceholder active={!search.destinationText} paused={!!sheet} onWordChange={onWordChange} className="block text-[0.9375rem]" />
             </>,
           )}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-1.5">
             {mobileField('when', Calendar, 'When', describeWhen(search.when))}
             {mobileField('travellers', Users, 'Travellers', describeTravellers(search.travellers))}
           </div>
-          <button type="submit" className="flex h-[3.375rem] items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-[#C4401A] px-3 text-[1rem] font-bold text-white transition-[background-color,transform] duration-150 hover:bg-[#A8361A] active:scale-[0.98]">
+          <button type="submit" className="flex h-11 items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-[#C4401A] px-3 text-[0.9375rem] font-bold text-white transition-[background-color,transform] duration-150 hover:bg-[#A8361A] active:scale-[0.98]">
             {primaryLabel}
             {priceLabel && <span className="font-semibold text-[#FFF1EB] max-[359px]:hidden">· {priceLabel}</span>}
           </button>

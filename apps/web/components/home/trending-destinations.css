@@ -1,0 +1,259 @@
+/* "Where travellers are heading" (components/home/TrendingDestinations.tsx).
+   Built on the site tokens only. The section has no fill of its own: it sits on the page's --surface-warm and adds
+   soft glows that fade to transparent before the edges, so it joins the sections above and below without a seam. */
+
+.td {
+  --td-gap: 14px;
+  background-image:
+    radial-gradient(60% 34% at 50% 16%, rgb(var(--surface-rgb) / 0.75), transparent 72%),
+    radial-gradient(42% 36% at 8% 52%, color-mix(in srgb, var(--brand-gold) 11%, transparent), transparent 72%),
+    radial-gradient(42% 36% at 92% 58%, color-mix(in srgb, var(--brand-accent) 7%, transparent), transparent 72%),
+    radial-gradient(70% 30% at 50% 88%, color-mix(in srgb, var(--brand-gold) 8%, transparent), transparent 75%);
+  padding: 3rem 0 5.5rem;
+}
+@media (min-width: 768px) { .td { --td-gap: 18px; } }
+@media (min-width: 1024px) { .td { padding: 5rem 0 7rem; } }
+@media (min-width: 1280px) { .td { --td-gap: 22px; } }
+
+.td-title {
+  font-size: clamp(2rem, 1.15rem + 2.9vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.td-title em { font-style: italic; font-weight: 500; }
+
+/* ---------- Card row ---------- */
+
+.td-row {
+  display: flex;
+  gap: var(--td-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  /* room for the rank circle above, the hover lift and shadow below, and focus rings at the sides */
+  padding: 20px 16px 28px;
+  margin-inline: -16px;
+  scroll-padding-inline: 16px;
+}
+@media (min-width: 768px) {
+  .td-row { padding-inline: 4px; margin-inline: -4px; scroll-padding-inline: 4px; }
+}
+
+.td-item {
+  flex: 0 0 calc((100% - var(--td-gap)) / 1.4); /* mobile: 1.4 cards, the next one peeks */
+  scroll-snap-align: start;
+  container-type: inline-size;
+}
+@media (min-width: 768px) { .td-item { flex-basis: calc((100% - 2 * var(--td-gap)) / 3); } }
+@media (min-width: 1280px) { .td-item { flex-basis: calc((100% - 4 * var(--td-gap)) / 5); } }
+
+/* Arch: a full semicircle on top (50cqw = half the card width), slightly rounded at the bottom.
+   Thin gold frame, a small white gap, then the photo. */
+.td-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 0.62;
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 70%, transparent);
+  border-radius: 50cqw 50cqw 20px 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s var(--ease-standard), box-shadow 0.35s var(--ease-standard);
+}
+.td-card:hover { box-shadow: var(--shadow-card-hover); }
+.td-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 50cqw 50cqw 20px 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  .td-card:hover { transform: translateY(-6px); }
+}
+
+.td-photo {
+  position: absolute;
+  inset: 5px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: calc(50cqw - 6px) calc(50cqw - 6px) 15px 15px;
+  background: var(--line);
+}
+
+.td-rank {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid var(--brand-gold);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-900);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgb(var(--ink-900-rgb) / 0.12);
+}
+.td-rank.is-first { border-color: var(--brand-accent-700); background: var(--brand-accent-700); color: var(--cta-label); }
+
+.td-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(var(--ink-900-rgb) / 0.92) 0%, rgb(var(--ink-900-rgb) / 0.68) 30%, rgb(var(--ink-900-rgb) / 0) 60%);
+}
+
+.td-body {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 7.5cqw 6cqw;
+  color: #fff;
+}
+
+.td-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: var(--radius-pill);
+  background: rgb(var(--ink-900-rgb) / 0.55);
+  backdrop-filter: blur(6px);
+  font-size: clamp(10.5px, 4.4cqw, 12px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.td-name {
+  margin-top: 3cqw;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 12.5cqw, 34px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.td-price {
+  margin-top: 1.5cqw;
+  font-size: clamp(12px, 5.2cqw, 14.5px);
+  color: rgb(255 255 255 / 0.92);
+}
+.td-price b { color: var(--brand-gold); font-size: clamp(17px, 8.4cqw, 23px); font-weight: 700; }
+
+.td-incl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4cqw;
+  padding-top: 3.5cqw;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  font-size: clamp(10.5px, 4.3cqw, 12px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.td-incl > span { display: inline-flex; align-items: center; gap: 5px; }
+.td-sep { width: 1px; height: 12px; background: rgb(255 255 255 / 0.3); }
+.td-incl svg { width: 13px; height: 13px; flex: none; }
+
+.td-arrow:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 50%; }
+
+/* ---------- Trust strip ---------- */
+
+.td-trust {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--line);
+  box-shadow: var(--shadow-card);
+}
+.td-trust > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 1024px) {
+  .td-trust { display: flex; gap: 0; background: var(--surface); }
+  .td-trust > li { position: relative; flex: 1 1 0; }
+  .td-trust > li + li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 24%;
+    bottom: 24%;
+    width: 1px;
+    background: var(--line);
+  }
+}
+
+/* ---------- Decorations (never above content, never interactive) ---------- */
+
+/* No z-index here: a stacking context would isolate the map texture's multiply blend from the page background. */
+.td-deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.td-map {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 620px;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(65% 70% at 50% 28%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(65% 70% at 50% 28%, #000 30%, transparent 78%);
+}
+.td-map img { filter: grayscale(1) invert(1) contrast(1.3); }
+
+.td-flight {
+  position: absolute;
+  top: 3.25rem;
+  right: 3%;
+  display: none;
+  width: 290px;
+  aspect-ratio: 300 / 170;
+  color: var(--brand-primary-800);
+}
+.td-path { width: 100%; height: 100%; opacity: 0.5; }
+.td-plane { position: absolute; left: calc(86% - 4px); top: calc(28% - 26px); width: 34px; height: 34px; }
+
+.td-side {
+  position: absolute;
+  top: 38%;
+  bottom: 30%;
+  display: none;
+  width: clamp(150px, 17vw, 320px);
+  opacity: 0.42;
+  filter: saturate(0.75) contrast(0.92);
+  -webkit-mask-image: linear-gradient(to right, #000 20%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, #000 20%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
+  mask-composite: intersect;
+}
+.td-side--l { left: 0; }
+.td-side--r { right: 0; transform: scaleX(-1); }
+
+.td-skyline {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(88vw, 420px);
+  height: auto;
+  opacity: 0.35;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
+  mask-image: linear-gradient(to right, transparent, #000 22%);
+}
+
+.td-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(90vw, 820px);
+  height: auto;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent);
+  mask-image: linear-gradient(to right, #000 55%, transparent);
+}
+
+@media (min-width: 768px) {
+  .td-skyline { width: min(52vw, 680px); opacity: 0.5; }
+  .td-wave { width: min(62vw, 820px); opacity: 0.65; }
+}
+@media (min-width: 1024px) { .td-side { display: block; } }
+@media (min-width: 1280px) { .td-flight { display: block; } }

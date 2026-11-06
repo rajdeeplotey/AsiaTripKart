@@ -9,9 +9,9 @@ import { CurrencyLanguageButton } from './CurrencyLanguageButton';
 import { MegaMenu } from './MegaMenu';
 import { MobileDrawer } from './MobileDrawer';
 import { Logo } from '@/components/ui/Logo';
+import { WHATSAPP_HREF } from '@/lib/content';
 
 const SOLID_AFTER_PX = 80;
-const WHATSAPP_HREF = 'https://wa.me/911800000000';
 
 /**
  * `transparent` overlays a hero and turns solid after scrolling; `solid` is white from the start.

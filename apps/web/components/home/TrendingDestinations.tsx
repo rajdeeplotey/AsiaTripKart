@@ -1,0 +1,209 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  ArrowRight, Building2, ChevronLeft, ChevronRight, CreditCard, Flame, Globe, Headset, Heart, IdCard, Plane, Star,
+  ThumbsUp, TrendingUp, type LucideIcon,
+} from 'lucide-react';
+import { TRENDING, TRENDING_TABS, trendingHref, type BadgeIcon, type TrendingDestination } from '@/data/trending';
+import { formatINR, WHATSAPP_HREF } from '@/lib/content';
+import { photo } from '@/lib/images';
+import { TrendingBackdrop } from './TrendingBackdrop';
+import './trending-destinations.css';
+
+type TabId = (typeof TRENDING_TABS)[number]['id'];
+
+const BADGE_ICONS: Record<BadgeIcon, { Icon: LucideIcon; tone: string; filled: boolean }> = {
+  flame: { Icon: Flame, tone: 'text-accent', filled: true },
+  star: { Icon: Star, tone: 'text-gold', filled: true },
+  heart: { Icon: Heart, tone: 'text-danger', filled: true },
+  'thumbs-up': { Icon: ThumbsUp, tone: 'text-gold', filled: true },
+  trending: { Icon: TrendingUp, tone: 'text-gold', filled: false },
+};
+
+// Only claims the site already makes elsewhere (lib/content.ts valueProps, data/deals.ts, data/offers.ts).
+const TRUST: Array<{ icon: LucideIcon; title: string; sub: string }> = [
+  // TODO: add back once the tour-operator registration is real (heroTrust.iataNumber is still a placeholder):
+  // { icon: ShieldCheck, title: 'Registered Tour Operator', sub: 'Trusted & Certified' },
+  { icon: IdCard, title: 'Visa Assistance', sub: 'End-to-End Support' },
+  { icon: Headset, title: '24×7 Travel Support', sub: 'Always Here for You' },
+  { icon: CreditCard, title: 'No-Cost EMI', sub: 'Travel Now, Pay Later' },
+  // TODO: add back once family & group discounts are an actual offer:
+  // { icon: Users, title: 'Family & Group Discounts', sub: 'Travel Together, Save More' },
+];
+
+function listFor(tab: TabId): TrendingDestination[] {
+  if (tab === 'trending') {
+    return TRENDING.filter((d) => d.trendingRank !== undefined).sort((a, b) => a.trendingRank! - b.trendingRank!);
+  }
+  return TRENDING.filter((d) => d.region === tab);
+}
+
+/* 3 · Trending destinations */
+export function TrendingDestinations() {
+  const [tab, setTab] = useState<TabId>('trending');
+  const [row, setRow] = useState<HTMLUListElement | null>(null);
+  const [edges, setEdges] = useState({ start: true, end: true });
+  const reduce = useReducedMotion();
+  const list = listFor(tab);
+
+  const measure = useCallback(() => {
+    if (!row) return;
+    const max = row.scrollWidth - row.clientWidth;
+    setEdges({ start: row.scrollLeft <= 4, end: row.scrollLeft >= max - 4 });
+  }, [row]);
+
+  useEffect(() => {
+    if (!row) return;
+    measure();
+    row.addEventListener('scroll', measure, { passive: true });
+    const ro = new ResizeObserver(measure);
+    ro.observe(row);
+    return () => {
+      row.removeEventListener('scroll', measure);
+      ro.disconnect();
+    };
+  }, [row, measure]);
+
+  const step = (dir: 1 | -1) => {
+    if (!row) return;
+    const card = row.querySelector('li');
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    row.scrollBy({ left: dir * ((card?.offsetWidth ?? row.clientWidth) + gap), behavior: reduce ? 'auto' : 'smooth' });
+  };
+
+  const arrow = 'td-arrow absolute top-1/2 z-[2] hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-pill bg-surface text-ink-900 shadow-card transition-[opacity,visibility,box-shadow] duration-200 hover:shadow-card-hover md:grid';
+
+  return (
+    <section aria-labelledby="td-title" className="td relative overflow-x-clip [font-family:var(--aj-sans),var(--font-body)]">
+      <TrendingBackdrop />
+
+      <div className="container-av relative z-[1]">
+        <header className="text-center">
+          <h2 id="td-title" className="td-title font-display text-ink-900">
+            Where travellers are <em className="text-accent">heading</em>
+          </h2>
+          <p className="mt-2 text-[clamp(15px,0.85rem+0.45vw,19px)] text-ink-600">Discover the world&rsquo;s most popular destinations</p>
+        </header>
+
+        <div role="group" aria-label="Filter destinations by region" className="no-scrollbar -mx-4 mt-6 flex gap-2.5 overflow-x-auto px-4 py-1 md:mx-0 md:mt-7 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
+          {TRENDING_TABS.map((t) => {
+            const on = t.id === tab;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setTab(t.id)}
+                className={`inline-flex shrink-0 items-center gap-2 rounded-pill border px-4 py-2.5 text-[13.5px] transition-colors duration-200 ${
+                  on ? 'border-primary-800 bg-primary-800 font-semibold text-white shadow-card' : 'border-line bg-surface font-medium text-ink-900 hover:border-line-strong'
+                }`}
+              >
+                <Globe aria-hidden className="h-4 w-4" strokeWidth={1.75} />
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="relative mt-5 md:mt-7">
+          <button type="button" aria-label="Previous destinations" onClick={() => step(-1)} className={`${arrow} left-1 lg:-left-5 ${edges.start ? 'invisible opacity-0' : ''}`}>
+            <ChevronLeft aria-hidden className="h-5 w-5" />
+          </button>
+
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={tab}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, x: -24 }}
+              transition={{ duration: reduce ? 0.12 : 0.28, ease: [0.2, 0, 0, 1] }}
+            >
+              <ul ref={setRow} className="td-row no-scrollbar" aria-label={`${TRENDING_TABS.find((t) => t.id === tab)!.label} destinations`}>
+                {list.map((d, i) => (
+                  <Card key={d.slug} d={d} rank={i + 1} />
+                ))}
+              </ul>
+            </motion.div>
+          </AnimatePresence>
+
+          <button type="button" aria-label="Next destinations" onClick={() => step(1)} className={`${arrow} right-1 lg:-right-5 ${edges.end ? 'invisible opacity-0' : ''}`}>
+            <ChevronRight aria-hidden className="h-5 w-5" />
+          </button>
+        </div>
+
+        <ul className="td-trust mt-4 md:mt-6" aria-label="Why book with us">
+          {TRUST.map(({ icon: I, title, sub }) => (
+            <li key={title} className="flex items-center gap-3 bg-surface px-4 py-4 lg:justify-center lg:px-6 lg:py-5">
+              <I aria-hidden className="h-7 w-7 shrink-0 text-primary-800 lg:h-8 lg:w-8" strokeWidth={1.4} />
+              <span className="min-w-0">
+                <span className="block text-[13.5px] font-semibold leading-snug text-ink-900">{title}</span>
+                <span className="block text-[12px] leading-snug text-ink-500">{sub}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-7 flex flex-col items-stretch gap-3 md:mt-8 md:flex-row md:items-center md:justify-center">
+          <Link
+            href="/tour-packages"
+            className="inline-flex items-center justify-center gap-2 rounded-pill bg-primary-800 px-7 py-3.5 text-[14.5px] font-semibold text-white shadow-card transition-colors duration-200 hover:bg-primary"
+          >
+            Browse all holiday packages <ArrowRight aria-hidden className="h-4 w-4" />
+          </Link>
+          <a
+            href={WHATSAPP_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-pill border border-primary-800 bg-surface px-7 py-3.5 text-[14.5px] font-semibold text-primary-800 transition-colors duration-200 hover:bg-primary-50"
+          >
+            <Headset aria-hidden className="h-[18px] w-[18px]" /> Talk to a travel expert
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Card({ d, rank }: { d: TrendingDestination; rank: number }) {
+  const p = photo(d.image);
+  const badge = BADGE_ICONS[d.badgeIcon];
+  return (
+    <li className="td-item">
+      <Link href={trendingHref(d)} className="td-card group">
+        <span aria-hidden className={`td-rank ${rank === 1 ? 'is-first' : ''}`}>{rank}</span>
+        <span className="td-photo">
+          <Image
+            src={p.src}
+            alt={p.alt}
+            fill
+            sizes="(min-width:1440px) 280px, (min-width:1280px) 240px, (min-width:768px) 31vw, 68vw"
+            style={d.focus ? { objectPosition: d.focus } : undefined}
+            className="object-cover transition-transform duration-700 ease-standard motion-safe:group-hover:scale-[1.06]"
+          />
+          <span className="td-shade" />
+          <span className="td-body">
+            <span className="td-badge">
+              <badge.Icon aria-hidden className={`h-3.5 w-3.5 ${badge.tone}`} fill={badge.filled ? 'currentColor' : 'none'} strokeWidth={badge.filled ? 1.5 : 2.25} />
+              {d.badge}
+            </span>
+            <span className="td-name">{d.name}</span>
+            <span className="td-price">
+              from <b>{formatINR(d.priceFrom)}</b> / person
+            </span>
+            <span className="td-incl">
+              <span><Plane aria-hidden />{d.nights}N/{d.nights + 1}D</span>
+              <i aria-hidden className="td-sep" />
+              <span><Building2 aria-hidden />Hotel</span>
+              <i aria-hidden className="td-sep" />
+              <span><ArrowRight aria-hidden />Transfers</span>
+            </span>
+          </span>
+        </span>
+      </Link>
+    </li>
+  );
+}

@@ -1,0 +1,306 @@
+/* Offers For You: themed passes. Page chrome uses the site tokens; every pass carries its own fixed print palette and
+   typeface (like a printed voucher), so those colours stay the same in light and dark mode.
+   Each theme sets --p paper, --i ink, --a accent. Contrast: body text is at least 4.5:1 on every theme, which is why a
+   few accents fall back to the ink colour (kids, honey) and fine print is a little stronger on the light themes. */
+
+.otp {
+  --otp-bg: var(--surface-warm);
+  --otp-serif: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  --otp-sans: var(--aj-sans), 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --otp-condensed: var(--hd-condensed), 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  background: var(--otp-bg);
+  font-family: var(--otp-sans);
+}
+
+/* Header and tabs */
+.otp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 28px; }
+.otp-title { margin: 0; font-family: var(--font-marcellus), var(--otp-serif); font-weight: 400; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.15; color: rgb(var(--ink-900-rgb)); }
+.otp-sub { margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-600); }
+.otp-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgb(var(--surface-rgb)); box-shadow: var(--shadow-card); }
+.otp-tab { padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink-600); transition: background-color .2s, color .2s; }
+.otp-tab:hover { color: rgb(var(--ink-900-rgb)); }
+.otp-tab[aria-selected='true'] { background: var(--brand-primary); color: #fff; }
+
+/* Grid: the 28px row gap keeps the notches of stacked passes apart */
+.otp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+@media (max-width: 1000px) { .otp-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Pass ─────────────────────────────────────────────────────────── */
+.otp-pass {
+  --notch: 12px;
+  --fine-o: .62;
+  position: relative; display: grid; grid-template-columns: 30% minmax(0, 1fr) 128px; min-height: 210px;
+  background: var(--p); color: var(--i); border-radius: 16px; isolation: isolate;
+  box-shadow: 0 16px 34px -24px rgba(20, 25, 25, .6); transition: transform .3s, box-shadow .3s;
+}
+.otp-pass:hover, .otp-card:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -24px rgba(20, 25, 25, .65); }
+
+/* The whole pass is one link, stretched under the content; Copy and T&Cs sit above it. */
+.otp-link { position: absolute; inset: 0; z-index: 1; border-radius: 16px; }
+.otp-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+.otp-photo { position: relative; overflow: hidden; border-radius: 16px 0 0 16px; }
+.otp-photo img { object-fit: cover; }
+.otp-ph { position: absolute; inset: 0; background: linear-gradient(160deg, color-mix(in srgb, var(--a) 55%, var(--p)), color-mix(in srgb, var(--a) 20%, var(--p))); }
+.otp-timer { position: absolute; left: 10px; top: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; background: #E0352B; color: #fff; font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; box-shadow: 0 6px 14px -6px rgba(224, 53, 43, .7); }
+.otp-timer::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: otp-blink 1.2s infinite; }
+@keyframes otp-blink { 50% { opacity: .2; } }
+
+.otp-main { position: relative; container: otp-main / inline-size; display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 16px 18px; overflow: hidden; }
+.otp-kick { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 11px; font-weight: 700; line-height: 1.3; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; color: var(--kick, var(--a)); }
+.otp-kick::before { content: ''; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--a); }
+.is-featured .otp-kick { padding-right: 96px; }
+.otp-pre { margin: 6px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; opacity: .75; }
+.otp-big { margin: 0; line-height: .92; }
+.otp-headline { margin: 4px 0 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.otp-desc { margin: 2px 0 0; font-size: 12.5px; line-height: 1.45; opacity: .78; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* blended with color-mix, not opacity: opacity would start a stacking context and trap the T&Cs button under the card link */
+.otp-fine { margin: auto 0 0; padding-top: 8px; font-size: 11px; line-height: 1.45; color: color-mix(in srgb, var(--i) calc(var(--fine-o) * 100%), var(--p)); }
+
+/* Narrow text column (two columns just above 1000px, and phones): tighter kicker, and the ribbon gets its own row */
+@container otp-main (max-width: 250px) {
+  .otp-kick { letter-spacing: .1em; }
+  .is-featured .otp-kick { padding-right: 0; margin-top: 26px; }
+}
+
+.otp-ribbon { position: absolute; right: -6px; top: 14px; z-index: 3; padding: 5px 12px 5px 10px; background: var(--a); color: var(--p); font-size: 11px; font-weight: 800; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; pointer-events: none; clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%); }
+
+/* Stub: dashed tear line with half-circle notches cut in the page colour. The notches are half circles drawn inside the
+   pass, so nothing paints over the card's shadow outside it (full circles there showed as pale discs). */
+.otp-stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px 10px; border-left: 2px dashed color-mix(in srgb, var(--i) 25%, transparent); text-align: center; }
+.otp-stub::before, .otp-stub::after { content: ''; position: absolute; left: calc(var(--notch) * -1 - 1px); width: calc(var(--notch) * 2); height: var(--notch); background: var(--otp-bg); }
+.otp-stub::before { top: 0; border-radius: 0 0 var(--notch) var(--notch); }
+.otp-stub::after { bottom: 0; border-radius: var(--notch) var(--notch) 0 0; }
+.otp-stub small { font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; opacity: .78; }
+.otp-code { font-family: var(--otp-mono), 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; font-weight: 700; letter-spacing: .05em; padding: 6px 8px; border: 1.5px dashed var(--a); border-radius: 6px; max-width: 100%; overflow-wrap: anywhere; }
+.otp-copy { position: relative; z-index: 2; min-width: 72px; border: 0; padding: 6px 14px; border-radius: 99px; background: var(--copy-bg, var(--a)); color: var(--copy-fg, var(--p)); font-size: 12px; font-weight: 700; cursor: pointer; }
+.otp-copy:focus-visible { outline: 2px solid var(--i); outline-offset: 2px; }
+.otp-auto { font-size: 12px; font-weight: 700; line-height: 1.35; color: var(--kick, var(--a)); }
+
+/* ── Themes ───────────────────────────────────────────────────────── */
+.otp--early { --p: #1D2350; --i: #F6F1FF; --a: #FF9EB8; }
+.otp--early .otp-big { font-family: var(--otp-serif); font-weight: 800; font-size: min(54px, 24cqi); letter-spacing: -.02em; }
+.otp--early .otp-big span { color: var(--a); }
+.otp--early .otp-main::after { content: '✿'; position: absolute; right: 14px; bottom: -14px; z-index: -1; font-size: 90px; line-height: 1; color: var(--a); opacity: .14; }
+
+.otp--kids { --p: #FFD84A; --i: #2A2208; --a: #E2462F; --kick: var(--i); --copy-bg: var(--i); --copy-fg: var(--p); --fine-o: .7; }
+.otp--kids .otp-big { font-family: var(--otp-fredoka), 'Fredoka', var(--otp-sans); font-weight: 700; font-size: min(52px, 22cqi); letter-spacing: -.01em; }
+.otp--kids .otp-big span { display: inline-block; margin-left: 4px; padding: 0 10px; border-radius: 10px; background: var(--a); color: #fff; transform: rotate(-4deg); }
+.otp--kids .otp-main { background: radial-gradient(circle at 92% 18%, rgba(226, 70, 47, .18) 0 7px, transparent 8px), radial-gradient(circle at 78% 70%, rgba(41, 120, 200, .18) 0 5px, transparent 6px), radial-gradient(circle at 60% 22%, rgba(41, 160, 90, .2) 0 4px, transparent 5px); }
+
+.otp--visa { --p: #F3E6CC; --i: #2B2316; --a: #9C2B1E; --fine-o: .7; }
+.otp--visa .otp-big { font-family: var(--otp-bebas), 'Bebas Neue', var(--otp-condensed); font-weight: 400; font-size: min(60px, 27cqi); letter-spacing: .02em; white-space: nowrap; }
+/* stamp sits in the empty space to the right of the big value, clear of the text */
+.otp-stamp { position: absolute; right: 14px; top: 46px; padding: 10px 12px; border: 3px double var(--a); border-radius: 50%; color: var(--a); font-family: var(--otp-bebas), 'Bebas Neue', var(--otp-condensed); font-size: 20px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-14deg); opacity: .55; pointer-events: none; }
+.otp--visa:has(.otp-stamp) .otp-headline, .otp--visa:has(.otp-stamp) .otp-big { padding-right: 112px; }
+@container otp-main (max-width: 330px) { .otp-stamp { display: none; } .otp--visa:has(.otp-stamp) .otp-headline, .otp--visa:has(.otp-stamp) .otp-big { padding-right: 0; } }
+
+.otp--honey { --p: #FBE7E4; --i: #4A1F28; --a: #C2405A; --kick: var(--i); --copy-fg: #fff; --fine-o: .7; }
+.otp--honey .otp-big { font-family: var(--otp-condensed); font-weight: 800; font-size: min(60px, 28cqi); color: var(--a); }
+.otp-script { margin: -4px 0 0; font-family: var(--otp-script), 'Great Vibes', cursive; font-size: 30px; line-height: 1.1; color: var(--i); }
+.otp--honey .otp-main::after { content: '♥'; position: absolute; right: 18px; top: 18px; z-index: -1; font-size: 40px; line-height: 1; color: var(--a); opacity: .2; }
+
+.otp--group { --p: #0F4A3E; --i: #EAF7F1; --a: #7BE0B5; }
+.otp--group .otp-big { font-family: var(--otp-condensed); font-weight: 800; font-size: min(58px, 30cqi); }
+.otp-people { display: flex; gap: 3px; margin-top: 12px; }
+.otp-people i { position: relative; width: 12px; height: 16px; border-radius: 6px 6px 3px 3px; background: var(--a); opacity: .85; }
+.otp-people i::before { content: ''; position: absolute; left: 2px; top: -8px; width: 8px; height: 8px; border-radius: 50%; background: var(--a); }
+
+/* ── Bank offer: a credit card instead of a pass ──────────────────── */
+.otp-card { --p: #183A8C; --i: #F2F5FF; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 128px; min-height: 210px; border-radius: 16px; color: #F2F5FF; background: linear-gradient(135deg, #0B1F4D 0%, #183A8C 55%, #0B1F4D 100%); box-shadow: 0 16px 34px -24px rgba(10, 20, 60, .8); overflow: hidden; isolation: isolate; transition: transform .3s, box-shadow .3s; }
+.otp-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 80% at 90% 0%, rgba(255, 255, 255, .18), transparent 50%), repeating-linear-gradient(115deg, rgba(255, 255, 255, .03) 0 2px, transparent 2px 14px); }
+.otp-card .otp-link { border-radius: 16px; }
+.otp-card .otp-fine { --fine-o: .72; }
+.otp-card__main { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px 18px; }
+.otp-card__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+/* Bank logos sit straight on the navy: each file is the bank's own on-dark version. The name (white text) shows if a file is missing. */
+.otp-card__logo { display: inline-flex; align-items: center; min-height: 26px; font-size: 13px; font-weight: 700; color: #fff; }
+.otp-bank-logo { display: block; width: auto; height: 26px; max-width: none; }
+.otp-card__chip { position: relative; flex: none; width: 38px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #E8C66B, #B48A2C); }
+.otp-card__chip::after { content: ''; position: absolute; inset: 7px 9px; border: 1px solid rgba(0, 0, 0, .25); border-radius: 3px; }
+.otp-card .otp-pre { margin-top: 4px; }
+.otp-card__big { margin: 0; font-family: var(--otp-condensed); font-weight: 800; font-size: 60px; line-height: .9; background: linear-gradient(90deg, #FFE7A3, #F5C04E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.otp-card__title { margin: 2px 0 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.otp-card__num { margin-top: 6px; font-family: var(--otp-mono), 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; letter-spacing: .22em; opacity: .7; }
+.otp-card .otp-fine { margin-top: auto; }
+.otp-card__side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-left: 1px solid rgba(255, 255, 255, .15); text-align: center; }
+.otp-card__perk { padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, .12); font-size: 12px; font-weight: 700; line-height: 1.3; }
+.otp-card__side small { font-size: 11px; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; opacity: .72; }
+.otp-card__banks { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.otp-card__banks > span { display: flex; }
+.otp-card__bank { display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; line-height: 1.2; color: #fff; }
+.otp-card__bank .otp-bank-logo { height: 18px; }
+.otp-card__auto { font-size: 12px; font-weight: 700; line-height: 1.35; color: #FFE7A3; }
+
+/* ── Footer and toast ─────────────────────────────────────────── */
+.otp-all-row { margin-top: 28px; text-align: center; }
+.otp-all { font-size: 14px; font-weight: 600; color: var(--brand-primary); text-underline-offset: 4px; }
+.otp-all:hover { text-decoration: underline; }
+
+.otp-toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; margin: 0; padding: 10px 16px; border-radius: 10px; background: rgb(var(--ink-900-rgb)); color: var(--otp-bg); font-size: 13px; opacity: 0; transform: translate(-50%, 20px); transition: opacity .3s, transform .3s; pointer-events: none; }
+.otp-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 1023px) { .otp-toast { bottom: calc(4rem + 16px + env(safe-area-inset-bottom, 0px)); } }
+
+
+/* ── Phones: the stub becomes a row under the pass ────────────────── */
+@media (max-width: 620px) {
+  .otp-pass { grid-template-columns: 34% minmax(0, 1fr); }
+  .otp-photo { border-radius: 16px 0 0 0; }
+  .otp-stub { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding: 12px 16px; border-left: 0; border-top: 2px dashed color-mix(in srgb, var(--i) 25%, transparent); }
+  .otp-stub::before, .otp-stub::after { top: calc(var(--notch) * -1 - 1px); bottom: auto; width: var(--notch); height: calc(var(--notch) * 2); }
+  .otp-stub::before { left: 0; border-radius: 0 var(--notch) var(--notch) 0; }
+  .otp-stub::after { left: auto; right: 0; border-radius: var(--notch) 0 0 var(--notch); }
+  .otp-stub small { display: none; }
+  .otp--early .otp-big, .otp--kids .otp-big { font-size: min(40px, 24cqi); }
+  .otp--visa .otp-big, .otp--honey .otp-big, .otp--group .otp-big { font-size: min(46px, 28cqi); }
+  .otp-card__big { font-size: 46px; }
+  .otp-stamp { display: none; }
+  .otp--visa:has(.otp-stamp) .otp-headline, .otp--visa:has(.otp-stamp) .otp-big { padding-right: 0; }
+  .otp-card { grid-template-columns: minmax(0, 1fr); }
+  .otp-card__side { flex-direction: row; flex-wrap: wrap; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otp-pass, .otp-card, .otp-toast { transition: none; }
+  .otp-pass:hover, .otp-card:hover { transform: none; }
+  .otp-timer::before { animation: none; }
+}
+
+/* ── Phones (≤ 620px): compact coupons, three per page, in a native swipe pager ─────────────────
+   Swiping is the browser's own touch scrolling with mandatory snap: nothing here or in the component blocks it, and
+   touch-action keeps vertical page scrolling working with a finger on the coupons. */
+.otp-phead { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.otp-hint { margin: 4px 0 0; font-size: 13px; color: var(--ink-600); }
+.otp-count { flex: none; padding-bottom: 2px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: rgb(var(--ink-900-rgb)); }
+.otp-phead + .otp-tabs { margin-bottom: 16px; }
+
+.otp-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 14px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: auto;
+  touch-action: pan-x pan-y; scrollbar-width: none;
+  padding: 2px 0 14px; /* room for the coupon shadows, which the scroll box would otherwise clip */
+}
+.otp-track::-webkit-scrollbar { display: none; }
+.otp-page { display: flex; flex-direction: column; gap: 12px; scroll-snap-align: start; scroll-snap-stop: always; min-width: 0; }
+
+.otp-progress { height: 2px; margin-top: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.otp-progress__fill { display: block; height: 100%; width: 100%; background: var(--brand-primary); transform-origin: 0 50%; animation: otp-progress 5s linear forwards; }
+@keyframes otp-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.otp-pdots { display: flex; justify-content: center; gap: 2px; margin-top: 6px; }
+.otp-pdot { display: grid; place-items: center; height: 24px; padding: 0 3px; }
+.otp-pdot span { display: block; width: 8px; height: 8px; border-radius: 99px; background: var(--line-strong); opacity: .45; transition: width .25s, background-color .25s, opacity .25s; }
+.otp-pdot.is-on span { width: 24px; background: var(--brand-primary); opacity: 1; }
+
+/* Coupon: main | 30% side, in the offer's own theme colours */
+.otp-coupon {
+  --notch: 9px;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 30%; min-height: 118px;
+  border-radius: 16px; background: var(--p); color: var(--i); isolation: isolate;
+  box-shadow: 0 10px 22px -16px rgba(20, 25, 25, .6);
+}
+/* half-circle notches cut in the page colour where the tear line meets the edges (drawn inside the coupon) */
+.otp-coupon::before, .otp-coupon::after { content: ''; position: absolute; z-index: 1; left: calc(70% - var(--notch) - 1px); width: calc(var(--notch) * 2); height: var(--notch); background: var(--otp-bg); pointer-events: none; }
+.otp-coupon::before { top: 0; border-radius: 0 0 var(--notch) var(--notch); }
+.otp-coupon::after { bottom: 0; border-radius: var(--notch) var(--notch) 0 0; }
+.otp-coupon__main { container: otp-coupon / inline-size; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; padding: 12px 14px; }
+.otp-coupon__pre { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; font-size: 11px; font-weight: 600; line-height: 1.3; letter-spacing: .02em; }
+.otp-timer--inline { position: static; padding: 2px 7px; font-size: 11px; line-height: 1.3; box-shadow: none; }
+.otp-timer--inline::before { width: 5px; height: 5px; }
+.otp-coupon .otp-coupon__big { margin: 2px 0 0; font-size: clamp(32px, 19cqi, 40px); line-height: .95; white-space: nowrap; }
+.otp-coupon.otp--kids .otp-coupon__big span { padding: 0 7px; border-radius: 8px; }
+.otp-coupon__title { width: 100%; margin: 2px 0 0; overflow: hidden; font-size: 12px; font-weight: 600; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; }
+.otp-coupon__script { width: 100%; margin: 0; overflow: hidden; font-size: 22px; line-height: 1.15; white-space: nowrap; text-overflow: ellipsis; }
+.otp-coupon__code {
+  position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; margin-top: auto; padding: 4px 10px;
+  border-radius: 99px; background: var(--copy-bg, var(--a)); color: var(--copy-fg, var(--p));
+  font-family: var(--otp-mono), 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+}
+.otp-coupon__code:focus-visible { outline: 2px solid var(--i); outline-offset: 2px; }
+.otp-coupon__auto { margin-top: auto; padding-top: 4px; font-size: 12px; font-weight: 700; line-height: 1.3; color: var(--kick, var(--a)); }
+.otp-coupon__side { position: relative; overflow: hidden; border-left: 2px dashed color-mix(in srgb, var(--i) 25%, transparent); border-radius: 0 16px 16px 0; }
+.otp-coupon__side img { object-fit: cover; }
+.otp-coupon__symbol { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--sym, var(--i)); font-size: 14px; font-weight: 800; line-height: 1; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .45); }
+.otp-coupon.otp--early { --sym: var(--p); }
+.otp-coupon.otp--kids { --sym: var(--i); }
+.otp-coupon.otp--visa, .otp-coupon.otp--honey { --sym: var(--a); }
+.otp-coupon.otp--group { --sym: var(--p); }
+.otp-coupon .otp-link { border-radius: 16px; }
+
+/* Bank coupon: the navy card, with the chip and the bank's official on-dark logo instead of a photo */
+.otp-coupon--bank { --p: #183A8C; --i: #F2F5FF; --kick: #FFE7A3; background: linear-gradient(135deg, #0B1F4D 0%, #183A8C 55%, #0B1F4D 100%); box-shadow: 0 10px 22px -16px rgba(10, 20, 60, .8); }
+.otp-coupon--bank::before, .otp-coupon--bank::after { content: none; }
+.otp-coupon--bank .otp-coupon__big { font-family: var(--otp-condensed); font-weight: 800; }
+.otp-coupon--bank .otp-coupon__side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 10px 8px; border-left: 1px solid rgba(255, 255, 255, .15); }
+.otp-coupon__logo { display: flex; justify-content: center; width: 100%; font-size: 12px; font-weight: 700; color: #fff; text-align: center; }
+.otp-coupon__logo .otp-bank-logo { width: 100%; max-width: 96px; height: auto; }
+
+/* no hover effects on phones */
+@media (hover: none), (max-width: 620px) {
+  .otp-pass:hover { transform: none; box-shadow: 0 16px 34px -24px rgba(20, 25, 25, .6); }
+  .otp-card:hover { transform: none; box-shadow: 0 16px 34px -24px rgba(10, 20, 60, .8); }
+}
+@media (prefers-reduced-motion: reduce) { .otp-pdot span { transition: none; } }
+
+/* ── Offer details popup: bottom sheet on phones, centred modal from 700px ─────────────────────── */
+.otp-link { cursor: pointer; }
+.otp-od { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+.otp-od[hidden] { display: none; }
+.otp-od__backdrop { position: absolute; inset: 0; background: rgba(8, 12, 12, .55); animation: otp-od-fade .25s ease-out; }
+.otp-od__panel {
+  position: relative; width: 100%; max-width: 480px; max-height: calc(100vh - 48px); overflow-y: auto; overscroll-behavior: contain;
+  border-radius: 22px; background: rgb(var(--surface-rgb)); color: var(--ink-600); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .55);
+  animation: otp-od-pop .28s cubic-bezier(.2, 0, 0, 1);
+}
+@keyframes otp-od-fade { from { opacity: 0; } }
+@keyframes otp-od-pop { from { opacity: 0; transform: scale(.96); } }
+@keyframes otp-od-up { from { transform: translateY(100%); } }
+
+/* header band in the offer's own theme colours, with its photo faintly behind */
+.otp-od__head { position: relative; isolation: isolate; overflow: hidden; padding: 22px 56px 20px 22px; background: var(--p); color: var(--i); }
+.otp-od__photo { z-index: -1; object-fit: cover; opacity: .3; }
+.otp-od.otp--bank .otp-od__head { background: linear-gradient(135deg, #0B1F4D 0%, #183A8C 55%, #0B1F4D 100%); color: #F2F5FF; }
+.otp-od__grab { display: none; }
+.otp-od__close {
+  position: absolute; right: 14px; top: 14px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px;
+  border-radius: 50%; background: rgba(255, 255, 255, .92); color: #14211F; font-size: 24px; line-height: 1; box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .4);
+}
+.otp-od__close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.otp-od__pre { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .03em; }
+.otp-od__head .otp-od__big { margin: 6px 0 0; font-size: clamp(42px, 11vw, 50px); line-height: .95; white-space: nowrap; }
+.otp-od.otp--kids .otp-od__big span { padding: 0 9px; border-radius: 9px; }
+.otp-od__title { margin: 8px 0 0; font-family: var(--otp-sans); font-size: 17px; font-weight: 700; line-height: 1.3; color: inherit; }
+
+/* body */
+.otp-od__body { padding: 18px 22px 22px; }
+.otp-od__points { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.otp-od__points li { position: relative; padding-left: 28px; font-size: 14px; line-height: 1.5; color: rgb(var(--ink-900-rgb)); }
+.otp-od__points li::before {
+  content: '✓'; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 19px; height: 19px;
+  border-radius: 50%; background: var(--brand-primary); color: #fff; font-size: 11px; font-weight: 800;
+}
+.otp-od__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 0; }
+.otp-od__facts div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.otp-od__facts dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-500); }
+.otp-od__facts dd { margin: 3px 0 0; font-size: 14px; font-weight: 600; line-height: 1.35; color: rgb(var(--ink-900-rgb)); }
+.otp-od__code { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 12px 14px; border: 1.5px dashed var(--line-strong); border-radius: 12px; }
+.otp-od__code > div { display: flex; flex-direction: column; min-width: 0; }
+.otp-od__code-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-500); }
+.otp-od__code-value { margin-top: 2px; font-family: var(--otp-mono), 'JetBrains Mono', ui-monospace, monospace; font-size: 18px; font-weight: 700; letter-spacing: .06em; color: rgb(var(--ink-900-rgb)); overflow-wrap: anywhere; }
+.otp-od__copy { flex: none; min-height: 40px; padding: 0 16px; border-radius: 99px; background: var(--brand-primary); color: #fff; font-size: 13px; font-weight: 700; }
+.otp-od__copy:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.otp-od__fine { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-500); }
+.otp-od__fine a { color: var(--brand-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* phones: a bottom sheet */
+@media (max-width: 699px) {
+  .otp-od { align-items: flex-end; padding: 0; }
+  .otp-od__panel { max-width: none; max-height: 88vh; border-radius: 22px 22px 0 0; animation: otp-od-up .38s ease-out; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .otp-od__panel.is-dragging { transition: none; }
+  .otp-od__head { padding-top: 26px; }
+  .otp-od__grab { position: absolute; left: 50%; top: 8px; z-index: 1; display: block; width: 40px; height: 5px; margin-left: -20px; border-radius: 99px; background: currentColor; opacity: .45; }
+}
+.otp-toast { z-index: 1100; }
+
+@media (prefers-reduced-motion: reduce) {
+  .otp-od__backdrop, .otp-od__panel { animation: none; }
+}

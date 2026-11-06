@@ -10,7 +10,6 @@ import {
   destinations,
   formatINR,
   MONTHS,
-  packages,
   regions,
   reviews,
   stories,
@@ -21,7 +20,6 @@ import { photo } from '@/lib/images';
 import { Carousel } from '@/components/ui/Carousel';
 import { Countdown } from '@/components/ui/Countdown';
 import { Rating, SectionHeading } from '@/components/ui/Primitives';
-import { PackageCard } from './PackageCard';
 
 // Icon keys come from CMS data (themes, value props); unknown keys fall back to Sparkles.
 const ICONS: Record<string, LucideIcon> = {
@@ -64,50 +62,11 @@ export function RegionTiles() {
   );
 }
 
-/* 3 · Trending destinations */
-export function TrendingDestinations() {
-  return (
-    <section className="section relative bg-ink-900" aria-label="Trending destinations">
-      <Image src="/images/1.png" alt="" fill sizes="100vw" className="object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-b from-ink-900/75 via-ink-900/40 to-ink-900/60" />
-      <div className="container-av relative">
-        <SectionHeading tone="dark" eyebrow="Trending now" title="Where travellers are heading" action={{ label: 'See all', href: '/tour-packages' }} />
-        <Carousel label="Trending destinations">
-          {destinations.slice(0, 11).map((d) => {
-            const p = photo(d.photo);
-            return (
-              <Link key={d.name} href={`/tour-packages?q=${encodeURIComponent(d.name)}`} className="group relative aspect-[3/4] w-[13.75rem] shrink-0 snap-start overflow-hidden rounded-card lg:w-[16.25rem]">
-                <Image src={p.src} alt={p.alt} fill sizes="260px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-900/85 via-transparent to-transparent" />
-                <span className="absolute left-3 top-3 rounded-pill bg-surface/95 px-2.5 py-1 text-micro font-semibold text-ink-900">{d.packages} packages</span>
-                <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                  <p className="text-micro font-semibold uppercase tracking-wider text-white/85">{d.country}</p>
-                  <h3 className="font-display text-h3 text-white">{d.name}</h3>
-                  <p className="mt-1 text-small">from <span className="font-bold">{formatINR(d.from)}</span></p>
-                </div>
-              </Link>
-            );
-          })}
-        </Carousel>
-      </div>
-    </section>
-  );
-}
+/* 3 · Trending destinations: a client component, for its region tabs and card row */
+export { TrendingDestinations } from './TrendingDestinations';
 
-/* 4 · Best-selling packages */
-export function BestSellers() {
-  const list = [...packages].sort((a, b) => (b.bookedThisWeek ?? 0) - (a.bookedThisWeek ?? 0)).slice(0, 6);
-  return (
-    <section id="packages" className="section container-av" aria-label="Best-selling packages">
-      <SectionHeading eyebrow="Best sellers" title="Holiday packages travellers love" subtitle="Hotels, transfers, sightseeing and breakfast included. Flights optional." action={{ label: 'View all packages', href: '/tour-packages' }} />
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {list.map((p) => (
-          <PackageCard key={p.slug} pkg={p} />
-        ))}
-      </div>
-    </section>
-  );
-}
+/* 4 · Best-selling packages: a client component, for its filter chips */
+export { BestSellers } from './BestSellers';
 
 /* 5 · Travel by theme */
 export function ThemeChips() {

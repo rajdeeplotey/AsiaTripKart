@@ -202,10 +202,10 @@ export const DestinationCombobox = forwardRef<
   return (
     <>
       <label className={fieldClass(active)}>
-        <MapPin aria-hidden size={20} strokeWidth={2} className="shrink-0 text-[#C4401A]" />
+        <MapPin aria-hidden size={18} strokeWidth={2} className="shrink-0 text-[#C4401A]" />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className={FIELD_LABEL}>Where to</span>
-          {input(FIELD_VALUE, 'text-[1.0625rem]')}
+          {input(FIELD_VALUE, 'text-[1rem]')}
         </span>
       </label>
       {(hasList || noResults) && <SearchPanel className="left-0 w-[26.25rem]">{panelBody}</SearchPanel>}

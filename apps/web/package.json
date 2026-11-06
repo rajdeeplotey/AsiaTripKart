@@ -4,12 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev --port 3000",
-    "build": "next build",
+    "build": "node scripts/convert-offer-images.mjs && next build",
+    "images:offers": "node scripts/convert-offer-images.mjs",
     "start": "next start --port 3000",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@asiavoyage/tokens": "workspace:*",
+    "framer-motion": "^14.9.0",
     "lucide-react": "1.64.0",
     "next": "15.5.28",
     "react": "19.1.10",

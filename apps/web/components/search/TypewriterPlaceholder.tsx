@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTypewriter } from '@/hooks/useTypewriter';
 import { TYPEWRITER_WORDS } from '@/lib/search-config';
 
-const TIMING = { typeMs: 110, deleteMs: 55, holdMs: 1600, gapMs: 350 };
+const TIMING = { typeMs: 110, deleteMs: 55, holdMs: 2600, gapMs: 350 };
 
 /**
  * Animated `Search "Japan"` text for an empty WHERE TO field. Purely visual: the field supplies its own label for assistive tech.

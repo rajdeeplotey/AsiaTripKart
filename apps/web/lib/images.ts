@@ -50,6 +50,12 @@ const ALT: Record<string, string> = {
   hero_maldives: 'Palm-lined white sand beach curving around a clear turquoise lagoon, Maldives',
   hero_dubai: 'Dubai skyline and the Burj Khalifa reflected in still water at blue hour, UAE',
   hero_singapore: 'Marina Bay Sands, the ArtScience Museum and the lit Helix Bridge above Marina Bay at blue hour, Singapore',
+  deal_maldives: 'Aerial view of overwater villas and a white sandbar in a turquoise lagoon, Maldives',
+  deal_japan: 'Cherry blossom branches framing snow-capped Mount Fuji above Lake Kawaguchi, Japan',
+  deal_bali: 'Palm trees and bright green rice terraces near Ubud, Bali',
+  deal_vietnam: 'Limestone islands rising from calm blue water in Ha Long Bay, Vietnam',
+  deal_dubai: 'Dubai Marina skyscrapers against a pink and orange sunset sky, UAE',
+  deal_thailand: 'Emerald lagoon, limestone cliffs and a white beach with moored boats in Phang Nga Bay, Thailand',
 };
 
 export function photo(key: string): Photo {

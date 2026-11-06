@@ -7,7 +7,7 @@ import { photo } from '@/lib/images';
 import { HeroSearch } from '@/components/search/HeroSearch';
 import { HeroTrustBar } from './HeroTrustBar';
 
-const ROTATE_MS = 6000;
+const ROTATE_MS = 10000;
 
 export function Hero() {
   const [slide, setSlide] = useState(0);
@@ -55,7 +55,7 @@ export function Hero() {
             sizes="100vw"
             quality={80}
             style={{ objectPosition: s.focus }}
-            className={`object-cover transition-opacity duration-[600ms] ${i === slide ? 'opacity-100' : 'opacity-0'}`}
+            className={`object-cover transition-opacity duration-[900ms] ${i === slide ? 'opacity-100' : 'opacity-0'}`}
           />
         );
       })}
@@ -64,8 +64,8 @@ export function Hero() {
 
       <div className="flex flex-1 items-center pb-6">
         <div className="container-av text-center">
-        <h1 className="mx-auto max-w-3xl text-display font-normal text-white [font-family:var(--font-marcellus)] [text-wrap:balance] [text-shadow:0_2px_16px_rgba(17,24,39,0.45)]">Discover <span className="text-[#FEB112]">Asia,</span> Crafted Around You</h1>
-        <p className="mx-auto mt-3 max-w-xl text-body leading-relaxed text-white [text-shadow:0_1px_10px_rgba(17,24,39,0.6)] md:text-[1.125rem]">
+        <h1 className="mx-auto max-w-3xl text-[clamp(2.125rem,1.4rem+2.9vw,3.25rem)] font-normal leading-[1.1] text-white [font-family:var(--font-marcellus)] [text-wrap:balance] [text-shadow:0_2px_16px_rgba(17,24,39,0.45)]">Discover <span className="text-[#FEB112]">Asia,</span> Crafted Around You</h1>
+        <p className="mx-auto mt-3 max-w-xl text-body leading-relaxed text-white [text-shadow:0_1px_10px_rgba(17,24,39,0.6)] md:text-[1.0625rem]">
           Handpicked holidays across 48 countries, planned by local experts and supported 24×7.
         </p>
         <HeroSearch onWordChange={onWordChange} />

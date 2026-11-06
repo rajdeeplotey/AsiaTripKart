@@ -10,6 +10,9 @@ export type NavPromo =
   | { kind: 'countdown'; title: string; subtitle: string; endsAt: string; href: string };
 export type NavItem = { id: string; label: string; href: string; columns?: NavColumn[]; promo?: NavPromo };
 
+/** Talk-to-an-expert action used by the header and homepage CTAs. */
+export const WHATSAPP_HREF = 'https://wa.me/911800000000';
+
 export const DEAL_ENDS_AT = '2026-11-15T23:59:59+05:30';
 
 export const navigation: NavItem[] = [
@@ -163,6 +166,7 @@ export const destinations: Destination[] = [
   { name: 'Kerala', country: 'India', photo: 'kerala', from: 21999, packages: 69, bestMonths: [10, 11, 12, 1, 2, 3] },
   { name: 'Nepal', country: 'South Asia', photo: 'nepal', from: 27999, packages: 47, bestMonths: [10, 11, 3, 4] },
   { name: 'Jordan', country: 'Middle East', photo: 'jordan', from: 94999, packages: 15, bestMonths: [3, 4, 10, 11] },
+  { name: 'South Korea', country: 'East Asia', photo: 'seoul', from: 98999, packages: 26, bestMonths: [4, 5, 9, 10] },
 ];
 
 export type Inclusion = 'hotel' | 'meals' | 'transfers' | 'sightseeing' | 'flights';
@@ -179,6 +183,8 @@ export type Package = {
   price: number;
   compareAt: number;
   themes: string[];
+  /** Homepage filter group: beaches & islands, city breaks, mountains & culture. */
+  type: 'beach' | 'city' | 'mountain';
   badge?: 'Best seller' | 'Trending';
   bookedThisWeek?: number;
 };
@@ -196,73 +202,73 @@ export function matchesQuery(p: Package, q?: string) {
 
 export const packages: Package[] = [
   {
-    slug: 'phuket-krabi-island-hopper', title: 'Phuket & Krabi Island Hopper', country: 'Thailand', nights: 5,
+    slug: 'phuket-krabi-island-hopper', title: 'Phuket & Krabi Island Hopper', country: 'Thailand', nights: 5, type: 'beach',
     route: [{ city: 'Phuket', nights: 3 }, { city: 'Krabi', nights: 2 }], photos: ['phiphi', 'krabi', 'act_bangkok'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing'], rating: 4.7, reviews: 1284, price: 32999, compareAt: 41999,
     themes: ['honeymoon', 'family', 'budget'], badge: 'Best seller', bookedThisWeek: 41,
   },
   {
-    slug: 'bali-ubud-seminyak-escape', title: 'Bali: Ubud & Seminyak Escape', country: 'Bali Indonesia', nights: 6,
+    slug: 'bali-ubud-seminyak-escape', title: 'Bali: Ubud & Seminyak Escape', country: 'Bali Indonesia', nights: 6, type: 'beach',
     route: [{ city: 'Ubud', nights: 3 }, { city: 'Seminyak', nights: 3 }], photos: ['bali', 'act_nusa'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing', 'flights'], rating: 4.8, reviews: 962, price: 48999, compareAt: 58999,
     themes: ['honeymoon', 'wellness'], badge: 'Trending', bookedThisWeek: 27,
   },
   {
-    slug: 'vietnam-hanoi-halong-hoian', title: 'Vietnam: Hanoi, Ha Long Bay & Hoi An', country: 'Vietnam', nights: 7,
+    slug: 'vietnam-hanoi-halong-hoian', title: 'Vietnam: Hanoi, Ha Long Bay & Hoi An', country: 'Vietnam', nights: 7, type: 'city',
     route: [{ city: 'Hanoi', nights: 2 }, { city: 'Ha Long', nights: 1 }, { city: 'Hoi An', nights: 4 }], photos: ['halong', 'hoian'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing'], rating: 4.8, reviews: 418, price: 54999, compareAt: 64999,
     themes: ['family', 'adventure'], bookedThisWeek: 19,
   },
   {
-    slug: 'japan-cherry-blossom-trail', title: 'Japan Cherry Blossom Trail', country: 'Japan', nights: 8,
+    slug: 'japan-cherry-blossom-trail', title: 'Japan Cherry Blossom Trail', country: 'Japan', nights: 8, type: 'city',
     route: [{ city: 'Tokyo', nights: 3 }, { city: 'Hakone', nights: 1 }, { city: 'Kyoto', nights: 3 }, { city: 'Osaka', nights: 1 }], photos: ['fuji', 'act_inari', 'r_east'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing'], rating: 4.9, reviews: 233, price: 164999, compareAt: 184999,
     themes: ['luxury', 'festival'], badge: 'Trending', bookedThisWeek: 12,
   },
   {
-    slug: 'maldives-water-villa-retreat', title: 'Maldives Water Villa Retreat', country: 'Maldives', nights: 4,
+    slug: 'maldives-water-villa-retreat', title: 'Maldives Water Villa Retreat', country: 'Maldives', nights: 4, type: 'beach',
     route: [{ city: 'South Malé Atoll', nights: 4 }], photos: ['maldives'],
     inclusions: ['hotel', 'meals', 'transfers'], rating: 4.9, reviews: 541, price: 89999, compareAt: 109999,
     themes: ['honeymoon', 'luxury'], badge: 'Best seller', bookedThisWeek: 33,
   },
   {
-    slug: 'dubai-city-desert-getaway', title: 'Dubai City & Desert Getaway', country: 'Dubai UAE', nights: 4,
+    slug: 'dubai-city-desert-getaway', title: 'Dubai City & Desert Getaway', country: 'Dubai UAE', nights: 4, type: 'city',
     route: [{ city: 'Dubai', nights: 4 }], photos: ['dubai', 'act_desert'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing', 'flights'], rating: 4.6, reviews: 2210, price: 41999, compareAt: 49999,
     themes: ['family', 'luxury'], badge: 'Best seller', bookedThisWeek: 58,
   },
   {
-    slug: 'sri-lanka-hill-country-coast', title: 'Sri Lanka: Hill Country & South Coast', country: 'Sri Lanka', nights: 6,
+    slug: 'sri-lanka-hill-country-coast', title: 'Sri Lanka: Hill Country & South Coast', country: 'Sri Lanka', nights: 6, type: 'mountain',
     route: [{ city: 'Kandy', nights: 2 }, { city: 'Ella', nights: 2 }, { city: 'Bentota', nights: 2 }], photos: ['srilanka'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing'], rating: 4.7, reviews: 307, price: 39999, compareAt: 46999,
     themes: ['family', 'wildlife'], bookedThisWeek: 14,
   },
   {
-    slug: 'silk-road-samarkand-bukhara', title: 'Silk Road: Tashkent, Samarkand & Bukhara', country: 'Uzbekistan', nights: 7,
+    slug: 'silk-road-samarkand-bukhara', title: 'Silk Road: Tashkent, Samarkand & Bukhara', country: 'Uzbekistan', nights: 7, type: 'mountain',
     route: [{ city: 'Tashkent', nights: 2 }, { city: 'Samarkand', nights: 3 }, { city: 'Bukhara', nights: 2 }], photos: ['r_central', 'uzbek'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing'], rating: 4.8, reviews: 96, price: 79999, compareAt: 92999,
     themes: ['adventure', 'luxury'], bookedThisWeek: 7,
   },
   {
-    slug: 'kashmir-paradise-on-earth', title: 'Kashmir: Srinagar, Gulmarg & Pahalgam', country: 'Kashmir India', nights: 5,
+    slug: 'kashmir-paradise-on-earth', title: 'Kashmir: Srinagar, Gulmarg & Pahalgam', country: 'Kashmir India', nights: 5, type: 'mountain',
     route: [{ city: 'Srinagar', nights: 2 }, { city: 'Gulmarg', nights: 1 }, { city: 'Pahalgam', nights: 2 }], photos: ['kashmir', 'plan'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing'], rating: 4.6, reviews: 1890, price: 24999, compareAt: 31999,
     themes: ['honeymoon', 'family'], bookedThisWeek: 46,
   },
   {
-    slug: 'bhutan-happiness-trail', title: "Bhutan: Thimphu, Punakha & Tiger's Nest", country: 'Bhutan', nights: 6,
+    slug: 'bhutan-happiness-trail', title: "Bhutan: Thimphu, Punakha & Tiger's Nest", country: 'Bhutan', nights: 6, type: 'mountain',
     route: [{ city: 'Thimphu', nights: 2 }, { city: 'Punakha', nights: 2 }, { city: 'Paro', nights: 2 }], photos: ['bhutan'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing'], rating: 4.9, reviews: 178, price: 68999, compareAt: 76999,
     themes: ['pilgrimage', 'adventure', 'wellness'], bookedThisWeek: 9,
   },
   {
-    slug: 'nepal-kathmandu-pokhara', title: 'Nepal: Kathmandu & Pokhara', country: 'Nepal', nights: 5,
+    slug: 'nepal-kathmandu-pokhara', title: 'Nepal: Kathmandu & Pokhara', country: 'Nepal', nights: 5, type: 'mountain',
     route: [{ city: 'Kathmandu', nights: 2 }, { city: 'Pokhara', nights: 3 }], photos: ['nepal', 'r_south'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing'], rating: 4.6, reviews: 402, price: 27999, compareAt: 33999,
     themes: ['pilgrimage', 'adventure', 'budget'], bookedThisWeek: 16,
   },
   {
-    slug: 'kerala-backwaters-hills', title: 'Kerala: Munnar, Thekkady & Backwaters', country: 'Kerala India', nights: 5,
+    slug: 'kerala-backwaters-hills', title: 'Kerala: Munnar, Thekkady & Backwaters', country: 'Kerala India', nights: 5, type: 'mountain',
     route: [{ city: 'Munnar', nights: 2 }, { city: 'Thekkady', nights: 1 }, { city: 'Alleppey', nights: 2 }], photos: ['kerala'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing'], rating: 4.7, reviews: 1120, price: 21999, compareAt: 26999,
     themes: ['family', 'wellness', 'honeymoon'], bookedThisWeek: 22,
