@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { matchesQuery, packages, themes } from '@/lib/content';
 import { PackageCard } from '@/components/home/PackageCard';
 
@@ -10,9 +11,17 @@ export const metadata: Metadata = {
 
 type Search = { q?: string; theme?: string; max?: string };
 
+// Countries with their own redesigned listing. Only the exact country search moves there (e.g. the "Thailand" links in
+// the header, footer and homepage); every other search keeps this page.
+const COUNTRY_PAGES: Record<string, { href: string; styles: string[] }> = {
+  thailand: { href: '/destinations/thailand', styles: ['honeymoon', 'family', 'budget', 'luxury', 'festival'] },
+};
+
 // Minimal listing so header and hero search have somewhere to land. Full filter rail, sort and map arrive in Phase 2.
 export default async function TourPackagesPage({ searchParams }: { searchParams: Promise<Search> }) {
   const { q, theme, max } = await searchParams;
+  const country = q ? COUNTRY_PAGES[q.trim().toLowerCase()] : undefined;
+  if (country) redirect(theme && country.styles.includes(theme) ? `${country.href}?style=${theme}` : country.href);
   const maxPrice = max ? Number(max) : undefined;
   const results = packages.filter(
     (p) => matchesQuery(p, q) && (!theme || p.themes.includes(theme)) && (!maxPrice || p.price <= maxPrice),

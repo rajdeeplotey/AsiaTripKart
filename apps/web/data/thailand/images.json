@@ -1,0 +1,418 @@
+{
+  "hero-phi-phi-sunrise": {
+    "src": "/images/thailand/hero-phi-phi-sunrise.webp",
+    "width": 2000,
+    "height": 1333,
+    "alt": "Golden sunrise over the twin bays of Koh Phi Phi Don, boats moored below green limestone hills",
+    "caption": "Phi Phi Islands",
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQAgCdASoQAAsAA4BaJbACdEfqgekALtSJEYAA/sjm1rJKhdqdGbngziINxeIVSkluRBcYGvI7p5jHPfmXv9z9hQN/DmdVPIKJHkiTnoKRxkC5xQFdsmKrWLa1icpxGBDrFZdGspAAAA==",
+    "credit": {
+      "photographer": "Evan Krause",
+      "profile": "https://unsplash.com/@evankrause_",
+      "source": "https://unsplash.com/photos/BU6lABNbTpA"
+    }
+  },
+  "phang-nga-james-bond-island": {
+    "src": "/images/thailand/phang-nga-james-bond-island.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The limestone pinnacle of James Bond Island (Khao Tapu) in Phang Nga Bay",
+    "caption": "James Bond Island, Phang Nga Bay",
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAAsAA4BaJYgCw7EVxaA5V8XAAPyP+E4epav0s+/eEDu/L+4uRXktxhQ917INHD4SoT2Ivm3RJeB9wantCoJ7kxe9INEjsVfxvlvWl7Tz+/9vh2RpEAVMMzKpoAAA",
+    "credit": {
+      "photographer": "Martti Salmi",
+      "profile": "https://unsplash.com/@marttisalmi",
+      "source": "https://unsplash.com/photos/9mhfEEjKIm8"
+    }
+  },
+  "phang-nga-bay-karst": {
+    "src": "/images/thailand/phang-nga-bay-karst.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "A forested limestone karst rising from the green water of Phang Nga Bay",
+    "caption": "Phang Nga Bay",
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAwAA4BaJZgCdAEVz5omScnEoAD+8oXltuFNeGEhNjpsrkpqq49W3TX2giJVdAb4bjeyKUnnGE48pfGwEhzHj+cuwKRIoJ3zA3onmtzNAAAA",
+    "credit": {
+      "photographer": "Jo Barnes",
+      "profile": "https://unsplash.com/@yourlifestylebusiness",
+      "source": "https://unsplash.com/photos/2TOzUrb_m0k"
+    }
+  },
+  "maya-bay-boats": {
+    "src": "/images/thailand/maya-bay-boats.webp",
+    "width": 1600,
+    "height": 1199,
+    "alt": "Boats on the turquoise water of Maya Bay between limestone cliffs",
+    "caption": "Maya Bay, Phi Phi Leh",
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAwAA4BaJbACdADC9ps4bgAA/u6UDNr1ZZNiKL2wImARqSm5S5IatB0We1RYImX74UNPNiBojF5rUkdzz4E6YX94mp7gPuVaAnskZzP/CHTYAAA=",
+    "credit": {
+      "photographer": "Mulberry Digital",
+      "profile": "https://unsplash.com/@mulberrydigital",
+      "source": "https://unsplash.com/photos/TejFa7VW5e4"
+    }
+  },
+  "maya-bay-beach": {
+    "src": "/images/thailand/maya-bay-beach.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Visitors walking on the white sand of Maya Bay with the Phi Phi cliffs behind",
+    "caption": "Maya Bay, Phi Phi Leh",
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoQAAsAA4BaJbACdAEQN4MQxB0SAAD+SgTtXap71r+mc8DVtfLPBwWoIU0yakRxmjA2vZXtc5b0d7puoMq93G/vO8zXEWsDeCoPkoULC36xB0CgLdxGHYJEOZ9ogAAA",
+    "credit": {
+      "photographer": "Lucas Hemingway",
+      "profile": "https://unsplash.com/@lucasmahrk",
+      "source": "https://unsplash.com/photos/J7cEYPMEDT4"
+    }
+  },
+  "phi-phi-ley-cliffs": {
+    "src": "/images/thailand/phi-phi-ley-cliffs.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "A boat in the clear water between the sheer cliffs of Koh Phi Phi Leh",
+    "caption": "Koh Phi Phi Leh",
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAAkAA4BaJbACdAEYBetQp41XAAD+wAC9HTVr1Q66kAmBNkK8iR+roUhZmNG+l/eQW3GsPdrj1aJA7su56tbQIxtfwwAkMwAAAA==",
+    "credit": {
+      "photographer": "Miltiadis Fragkidis",
+      "profile": "https://unsplash.com/@_miltiadis_",
+      "source": "https://unsplash.com/photos/qRJXGU3Ten4"
+    }
+  },
+  "grand-palace": {
+    "src": "/images/thailand/grand-palace.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The golden chedi and red-and-green roofs of the Grand Palace in Bangkok",
+    "caption": "Grand Palace, Bangkok",
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQAQCdASoQAAsAA4BaJbACdABVrAAA+oopYczdxjXFdChePvOkXwCfpsyU/G7XkA/4+WuFSGr52J510fHwZR2DVnsS6e5hrfapddfsYbX+o84vrTqDaClPAAA=",
+    "credit": {
+      "photographer": "Sung Shin",
+      "profile": "https://unsplash.com/@ironstagram",
+      "source": "https://unsplash.com/photos/KipWnQeqUhc"
+    }
+  },
+  "grand-palace-hall": {
+    "src": "/images/thailand/grand-palace-hall.webp",
+    "width": 1600,
+    "height": 2400,
+    "alt": "An ornate throne hall of the Grand Palace, Bangkok, behind clipped topiary",
+    "caption": "Grand Palace, Bangkok",
+    "blurDataURL": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JQAB8fjusi4Xbgee8ovWWxhQA/P9bUKizIq3gsrPmWLqFu7Vwa5TJSlblTZNw0nAVZ3EwRQ+83Z6QsAfKAApvbYS6DnZCPJfZeGv4qaeepK7ZrQVLp5p4cLHc0ruoFmg/QD2kG0aXKnJ+rhJ8Hu/fQXCCrp13WDy2yKbhf+XYzdTgBsacJO67vnvU2lgA",
+    "credit": {
+      "photographer": "Rowan Heuvel",
+      "profile": "https://unsplash.com/@insolitus",
+      "source": "https://unsplash.com/photos/7iXUMw0BG5s"
+    }
+  },
+  "wat-arun": {
+    "src": "/images/thailand/wat-arun.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The central prang of Wat Arun on the bank of the Chao Phraya river in Bangkok",
+    "caption": "Wat Arun, Bangkok",
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAsAA4BaJZQC7AEf/Dp1J4sAAP7nVa8/UWz9EyIaEaQBlRGgb9ApTAmgR8NOk0DGzuDuY5RRvdl7EtjA4ol/AaQwAA==",
+    "credit": {
+      "photographer": "Anantachai Saothong",
+      "profile": "https://unsplash.com/@thisismanta",
+      "source": "https://unsplash.com/photos/0DKDTSFBXc8"
+    }
+  },
+  "wat-arun-sunset": {
+    "src": "/images/thailand/wat-arun-sunset.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Wat Arun lit up at sunset across the Chao Phraya river",
+    "caption": "Wat Arun, Bangkok",
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAwAA4BaJZgCdAEQLzlr0QAA/rAbU3PZsleIf/gqxg3S6QwQBy41tKYbYZ2dqY9y1eXgVd1t+a6papIADZ1017dqTnaIQGTAAA==",
+    "credit": {
+      "photographer": "Haley Hong",
+      "profile": "https://unsplash.com/@hong_amateurish",
+      "source": "https://unsplash.com/photos/MKVGJ4d3E6c"
+    }
+  },
+  "bangkok-skyline": {
+    "src": "/images/thailand/bangkok-skyline.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The Bangkok skyline around Sukhumvit Road at twilight",
+    "caption": "Bangkok",
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAsAA4BaJYwCdACyx9TyJYAA+TDgVzmKNPNiSRXNo1dNIOjpUo9bBBUnZVoeOt8arwWx3q9kvzqDA4XtA4AA",
+    "credit": {
+      "photographer": "Andreas Brücker",
+      "profile": "https://unsplash.com/@andreasbruecker",
+      "source": "https://unsplash.com/photos/g5Uh7nP60FA"
+    }
+  },
+  "floating-market": {
+    "src": "/images/thailand/floating-market.webp",
+    "width": 1600,
+    "height": 2400,
+    "alt": "A vendor in a boat loaded with bananas at Damnoen Saduak Floating Market",
+    "caption": "Damnoen Saduak Floating Market",
+    "blurDataURL": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JQBhQMZAZ5T5ICKCqoNqQAPVTuS6VdnNXwl3Zpr+ORrBb14do2nIae88UbZOW7ZIgEHuXpeHILvjH5OPjYBoCroIybljmeOunYeB02vSD33Vc82DE9F4fvtMCfqDWuzdfo24dmQa0NqbwjqCrT5+6erSIDAAA",
+    "credit": {
+      "photographer": "Giusi Borrasi",
+      "profile": "https://unsplash.com/@giusiborrasi",
+      "source": "https://unsplash.com/photos/zyXbRgPOW70"
+    }
+  },
+  "pattaya-beach": {
+    "src": "/images/thailand/pattaya-beach.webp",
+    "width": 1600,
+    "height": 2133,
+    "alt": "A boat in the bay off Pattaya Beach with the city skyline behind",
+    "caption": "Pattaya Beach",
+    "blurDataURL": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACxG1ABkdgdMfQpLnEdRgAA+QiTMj145njwoQ3UapSEbTosGWzGJCuf0ar9flvlxGiZ5s/1IRk5TFKDaY12C7W5hszSy+Pxz5G1F2VKYZZrOmL4DtKzAJ6ANFiQH4rhMD9yQAA=",
+    "credit": {
+      "photographer": "Hadi Mazumder",
+      "profile": "https://unsplash.com/@hadimazumderbd",
+      "source": "https://unsplash.com/photos/Q6dB5Z6hJqA"
+    }
+  },
+  "pattaya-aerial": {
+    "src": "/images/thailand/pattaya-aerial.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Aerial view of the curve of Pattaya Beach and the city",
+    "caption": "Pattaya Beach",
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQAAsAA4BaJZACdAEUr5okCEZAAP7tRUspgjkTDzRVqmiMQwMYWSS4iN468/O7JZG79Rys7aKxk74G0rxN3V7QAAA=",
+    "credit": {
+      "photographer": "Ryutaro Uozumi",
+      "profile": "https://unsplash.com/@ryutarouozumi",
+      "source": "https://unsplash.com/photos/QayxhLotMvM"
+    }
+  },
+  "pattaya-viewpoint": {
+    "src": "/images/thailand/pattaya-viewpoint.webp",
+    "width": 1600,
+    "height": 1201,
+    "alt": "Pattaya bay seen from the Pattaya View Point on Pratumnak Hill",
+    "caption": "Pattaya View Point",
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQAAwAA4BaJbACdAEQ96eMxDOoAAD+7Qg8KRWIaPrJieCAcAvhPPajSXeBD3DzyKlbLdfIwBkxLCzXaILt4C9Pod20iExD6L6TRT7AAAA=",
+    "credit": {
+      "photographer": "Prashant",
+      "profile": "https://unsplash.com/@prashantbrahmbhatt",
+      "source": "https://unsplash.com/photos/4FdJe2l3Y_s"
+    }
+  },
+  "sanctuary-of-truth": {
+    "src": "/images/thailand/sanctuary-of-truth.webp",
+    "width": 1600,
+    "height": 1986,
+    "alt": "The carved wooden spires of the Sanctuary of Truth in Pattaya",
+    "caption": "Sanctuary of Truth, Pattaya",
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoQABQAPu1iqk2ppaQiMAgBMB2JYwCdACG50ECtifYxoWZUAP6uuIaTFaa5YU6siOLsrFdqJq5kh++nZE/KfGKZbx9vwDZm2qW0d0ra6as6zrT1vZkkUdYWCgAAAA==",
+    "credit": {
+      "photographer": "Vishal Chokkala",
+      "profile": "https://unsplash.com/@vishalcross36",
+      "source": "https://unsplash.com/photos/CNgtP83Ymy4"
+    }
+  },
+  "sanctuary-of-truth-carvings": {
+    "src": "/images/thailand/sanctuary-of-truth-carvings.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Hand-carved wooden figures inside the Sanctuary of Truth, Pattaya",
+    "caption": "Sanctuary of Truth, Pattaya",
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAsAA4BaJbACdAD2LH0ZOwAA/u9IleoF+HsEFLeawtTqgDHcmjpk3vi6FWnNLS5d6bfHa7zZGXzg16qO2l40Z92douiiAAA=",
+    "credit": {
+      "photographer": "Els Lavina",
+      "profile": "https://unsplash.com/@elslavina",
+      "source": "https://unsplash.com/photos/Uf3kBtJFdxQ"
+    }
+  },
+  "phuket-big-buddha": {
+    "src": "/images/thailand/phuket-big-buddha.webp",
+    "width": 1600,
+    "height": 537,
+    "alt": "The white marble Big Buddha on its hilltop above Karon, Phuket",
+    "caption": "Big Buddha, Phuket",
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAUAA4BaJQBOgBtddgUAAP1426WOdc9diuv27rXfRM3dVlbsfb65DYpExW1IMM11G/pMAAA=",
+    "credit": {
+      "photographer": "Dominic Trier",
+      "profile": "https://unsplash.com/@domint",
+      "source": "https://unsplash.com/photos/q8cKhznDHtY"
+    }
+  },
+  "phuket-big-buddha-coast": {
+    "src": "/images/thailand/phuket-big-buddha-coast.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "The Big Buddha of Phuket looking out over the Andaman coastline",
+    "caption": "Big Buddha, Phuket",
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAkAA4BaJagCdH8AF/WyzjIAAP5b0pgsocXWgyz5H5+lFpxRpFKmms1us4JOQxEGbD8HKrUBJN5H3Mr7YAAA",
+    "credit": {
+      "photographer": "Aleksandr Galichkin",
+      "profile": "https://unsplash.com/@axga",
+      "source": "https://unsplash.com/photos/zUaHwkdSe0A"
+    }
+  },
+  "phuket-old-town": {
+    "src": "/images/thailand/phuket-old-town.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Colourful Sino-Portuguese shophouses in Phuket Old Town",
+    "caption": "Phuket Old Town",
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoQAAsAA4BaJZgC7ADje2wNw768gAD+9AvKL/m0cpVLkEAbqNqYoJLeN1j6/ePsl+irt6WX6zMe8nmi/03Lvvl1MWi7nljUNrsUh44AJ6O8NILwOMn/wUiqybwY3T/kAAA=",
+    "credit": {
+      "photographer": "Sadiq Ahmad",
+      "profile": "https://unsplash.com/@dearsadiq",
+      "source": "https://unsplash.com/photos/4fHhzdafw_k"
+    }
+  },
+  "railay-beach": {
+    "src": "/images/thailand/railay-beach.webp",
+    "width": 1600,
+    "height": 971,
+    "alt": "Longtail boats on Railay Beach, Krabi, below towering limestone cliffs",
+    "caption": "Railay Beach, Krabi",
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAoAA4BaJbACdAC9PN4JSbgA/XBqLcOTBaiyXZJq2QzrsCWdKWZWFVa+Y7Qju+k4bgT03OodrIYFjOjvYL6QVlWuxIAA",
+    "credit": {
+      "photographer": "Steven Watson",
+      "profile": "https://unsplash.com/@ottz0",
+      "source": "https://unsplash.com/photos/TAU5HLTy8eg"
+    }
+  },
+  "chiang-mai-temple": {
+    "src": "/images/thailand/chiang-mai-temple.webp",
+    "width": 1600,
+    "height": 1993,
+    "alt": "A Lanna-style temple hall with tiered roofs in Chiang Mai",
+    "caption": "Chiang Mai",
+    "blurDataURL": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZAAAXJGF+aDyz+4EqxCI8AD+79IsZJxebOFrErJXXf2gG1Bl+bGiLq3XThloL/BH82QgA+urMIqIq26/RG/bD8la2q5Nzb8r55za+xjhfCmzEoR7iiUxcAtlP3SpPE79xmGrkd1Ru+4x+xgraguJCRRqXbCfxgAAAA==",
+    "credit": {
+      "photographer": "Reiseuhu",
+      "profile": "https://unsplash.com/@reiseuhu",
+      "source": "https://unsplash.com/photos/onM72DaBLrA"
+    }
+  },
+  "chiang-mai-chedi": {
+    "src": "/images/thailand/chiang-mai-chedi.webp",
+    "width": 1600,
+    "height": 2400,
+    "alt": "A woman walking past an old golden-topped chedi in Chiang Mai",
+    "caption": "Chiang Mai",
+    "blurDataURL": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoQABgAPu1krU6ppaSiMAgBMB2JZAC7MoADTrnrCLmBt8k8H/bbjgAA/uqEkmUOQWmxVAunAAE/rVKD69/VSl7ZvYa+89DG7FPP0vSIs1J8ByMaQQDzCrFT+4boAoMQdAZu5CiZtQEPj+5fMecpaj6BaRCqrMOH02lG/eBkEziQf3tsSvCh8wAA",
+    "credit": {
+      "photographer": "Teodor Kuduschiev",
+      "profile": "https://unsplash.com/@teodorpk",
+      "source": "https://unsplash.com/photos/-sLWN5J-AWI"
+    }
+  },
+  "doi-suthep": {
+    "src": "/images/thailand/doi-suthep.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The golden chedi of Wat Phra That Doi Suthep framed by a temple archway",
+    "caption": "Doi Suthep, Chiang Mai",
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQAgCdASoQAAsAA4BaJYgCdIExgnyp1Py7LIAA+WMi0S+ScljX/KDvTFZlet/sVucRLp67kQRIsz+VkLvbZTxzj5oNd4W8hiNoo5sFb/TzAnPMqSam1Ul+XmpFrDdf/6yYuoDAAAA=",
+    "credit": {
+      "photographer": "Nat Weerawong",
+      "profile": "https://unsplash.com/@nathadej",
+      "source": "https://unsplash.com/photos/ZmvuHreuHdo"
+    }
+  },
+  "white-temple": {
+    "src": "/images/thailand/white-temple.webp",
+    "width": 1600,
+    "height": 2400,
+    "alt": "The white spires of Wat Rong Khun, the White Temple, in Chiang Rai",
+    "caption": "White Temple, Chiang Rai",
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYwABHuzj3E0te5CPXVmoLKAA/vzXGN72NjHDvZgq5Qx3iP/+9R5a6nX13hPQK03s+fgvGS8DuKo83EAO/vgGxfxFIlbI4iF13oUwOtL8OeqHbZf3t/RAAAA=",
+    "credit": {
+      "photographer": "Sacha Jittananusart",
+      "profile": null,
+      "source": "https://unsplash.com/photos/1PEHFdZrZ-k"
+    }
+  },
+  "elephants-chiang-mai": {
+    "src": "/images/thailand/elephants-chiang-mai.webp",
+    "width": 1600,
+    "height": 1280,
+    "alt": "A visitor walking beside a mother elephant and calf at a sanctuary near Chiang Mai",
+    "caption": "Elephant sanctuary, Chiang Mai",
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAA0AA4BaJZACdAED/6k7rPMAAP6VDmyOlZnfnzIPHcQSOQ5JYVZmLxI3zJBs0d4D/BOXGZ/+gmJhlsWBg2cg55kYKzJ2awf1Q4OuJl2jIQBAAAA=",
+    "credit": {
+      "photographer": "Craig McKay",
+      "profile": "https://unsplash.com/@ccmckay91",
+      "source": "https://unsplash.com/photos/3OhyP0pRGZM"
+    }
+  },
+  "elephants-river": {
+    "src": "/images/thailand/elephants-river.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Two elephants by the water at an elephant sanctuary near Chiang Mai",
+    "caption": "Elephant sanctuary, Chiang Mai",
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAgCdASoQAAsAA4BaJYgCdAEXw2T2oVQxcAAA/dWihHsRPyXDsftJyhNta1ZHIBdLTrfyPwalLbroNUBFmSCFA6tVPfsz7G6jUZGEnRq0WwAA",
+    "credit": {
+      "photographer": "Kym Ellis",
+      "profile": "https://unsplash.com/@kymellis",
+      "source": "https://unsplash.com/photos/i_OQaKriglk"
+    }
+  },
+  "koh-samui-beach": {
+    "src": "/images/thailand/koh-samui-beach.webp",
+    "width": 1600,
+    "height": 2400,
+    "alt": "Turquoise water lapping a white-sand beach on Koh Samui",
+    "caption": "Koh Samui",
+    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoADRnM0rzy1zCnAAPxkAx/dorY8zhXaaxY2T444DWRHHseetwaseaJb9/GtqS4LO+/v5aF+i/Fg6KUH0JPHX35DCKPOMX+2Lk7dNLZwdFhPooAA",
+    "credit": {
+      "photographer": "Seongjin Park",
+      "profile": "https://unsplash.com/@parkseongjin",
+      "source": "https://unsplash.com/photos/w4c3iyofCuo"
+    }
+  },
+  "koh-samui-coast": {
+    "src": "/images/thailand/koh-samui-coast.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Palm-backed sand and calm sea on the Koh Samui coast",
+    "caption": "Koh Samui",
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAsAA4BaJbACsADv9ZWfJgAA/uGnjkXWiPb11LRQOA57ltsiAPpEwiNadoIH/sI7x4JBHL66rumil7JAs1knML8qLLGwn45Z2qwA",
+    "credit": {
+      "photographer": "Yavor Punchev",
+      "profile": "https://unsplash.com/@yavor",
+      "source": "https://unsplash.com/photos/EerfoqyC7aM"
+    }
+  },
+  "songkran": {
+    "src": "/images/thailand/songkran.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "Crowds in a street water fight during the Songkran festival in Bangkok",
+    "caption": "Songkran, Bangkok",
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAwAA4BaJZQAD4xw/szRdbpAAPabLjVLCCSLOwOkjNOWEQOcWbYgKn93tse9szbpimqNyoIltJ8h67Rkd56nSCaaw8RYh7MIilJFvseG7YMB+nVj2WmxAAA=",
+    "credit": {
+      "photographer": "CJ",
+      "profile": "https://unsplash.com/@c_j_",
+      "source": "https://unsplash.com/photos/vI5K-7FVK-8"
+    }
+  },
+  "loy-krathong": {
+    "src": "/images/thailand/loy-krathong.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Flower krathongs floating on the water for Loy Krathong in Chiang Mai",
+    "caption": "Loy Krathong, Chiang Mai",
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAsAA4BaJQBOgBnTv7JoMAAA/sA2W0fAtH18Jz9pIsEfOxwBB7ZLtp/bFRXBumHruZ6gJfAx8t4jBOl4BfcFqDAicAAA",
+    "credit": {
+      "photographer": "Fabio & Muri",
+      "profile": "https://unsplash.com/@fabio2304",
+      "source": "https://unsplash.com/photos/PGpnr2dSPWE"
+    }
+  },
+  "street-food": {
+    "src": "/images/thailand/street-food.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A cook preparing dishes at a Thai street-food stall",
+    "caption": "Thai street food",
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQAgCdASoQAAsAA4BaJbACsAYs3wkB/2+FnUAA/on+HGsr9eEtvDGuob8JGov/fL77lH+vK1X9w9rFZvFD1qVRsPkFcyAEwsXKZ4aJzZlAuuqXmHd3IyG5v+26DwQ7Bgw4wW8zFqucAA==",
+    "credit": {
+      "photographer": "Kelvin Zyteng",
+      "profile": "https://unsplash.com/@zyteng",
+      "source": "https://unsplash.com/photos/9P-VpIoLc8c"
+    }
+  }
+}
