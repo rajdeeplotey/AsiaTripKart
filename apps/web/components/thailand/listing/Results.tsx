@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, LayoutGrid, List, X } from 'lucide-react';
+import { CheckCircle2, LayoutGrid, List, X } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { SEASONAL_BANNERS, STYLE_LABELS } from '@/data/thailand/config';
 import type { InclusionKey, Package } from '@/data/thailand/types';
@@ -12,6 +12,7 @@ import { durationLabel, filterPackages, fromPrice, img, inr, packageHref, PACKAG
 import { INCLUSION_META, PackageCard } from '../PackageCard';
 import { ContactFields, EMPTY_CONTACT, type Contact } from '../ui/ContactFields';
 import { Dialog } from '../ui/Dialog';
+import { BuildYourOwnCard } from './BuildYourOwnCard';
 import { ActiveChips, FilterBar, MobileFilters } from './Filters';
 import { useListing } from './ListingState';
 import u from '../ui/ui.module.css';
@@ -54,24 +55,6 @@ function LeadCard() {
           <button type="submit" className={`${u.btn} ${s.leadBtn}`} disabled={busy}>{busy ? 'Sending…' : 'Get a callback'}</button>
         </form>
       )}
-    </section>
-  );
-}
-
-/** "Build your own Thailand trip" promo after the 8th result (opens the quote drawer: no customise flow exists yet). */
-function PromoCard({ onOpen }: { onOpen: () => void }) {
-  const im = img('phang-nga-bay-karst');
-  return (
-    <section className={s.promo} aria-labelledby="promo-title">
-      <div className={`${s.promoImg} ${u.shimmer}`}>
-        <Image src={im.src} alt={im.alt} fill sizes="(min-width: 1024px) 320px, 100vw" placeholder="blur" blurDataURL={im.blurDataURL} />
-      </div>
-      <div className={s.promoText}>
-        <p className={u.kicker}>Tailor-made</p>
-        <h3 id="promo-title" className={s.promoTitle}>Build your own Thailand trip in <em>10 minutes</em></h3>
-        <p>Pick your cities, nights and hotel style; we’ll price it and send it to you, free and with no obligation.</p>
-        <button type="button" className={`${u.btn} ${u.btnPrimary} ${u.btnArrow}`} onClick={onOpen}>Start building <ArrowRight aria-hidden size={17} /></button>
-      </div>
     </section>
   );
 }
@@ -217,7 +200,7 @@ export function Results() {
       </div>,
     );
     if (i === leadAfter) items.push(<div key="lead" className={s.span}><LeadCard /></div>);
-    if (i === promoAfter) items.push(<div key="promo" className={s.span}><PromoCard onOpen={() => openQuote('listing-build-your-own')} /></div>);
+    if (i === promoAfter) items.push(<div key="promo" className={s.promoSpan}><BuildYourOwnCard onOpen={() => openQuote('listing-build-your-own')} /></div>);
   });
 
   const chip = (id: string, label: string, n: number, on: boolean, onClick: () => void) => (

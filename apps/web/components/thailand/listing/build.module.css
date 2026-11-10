@@ -1,0 +1,97 @@
+/* "Build your own Thailand trip" card: the one dark card in the results (site tokens only). */
+
+.card {
+  --gold-line: color-mix(in srgb, var(--brand-gold) 70%, transparent);
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); grid-template-areas: 'text arch' 'steps steps' 'actions actions'; grid-template-rows: auto 1fr auto; align-items: center; gap: 12px 12px;
+  /* stretches to the grid row (the margin keeps the arch's 24px overflow inside the row, beside a package card);
+     the top band stays at the top so the arch always rises 24px above the card, extra height goes above the steps */
+  margin-top: 24px; padding: 34px 28px 30px 36px; border-radius: 22px; cursor: pointer;
+  /* deep brand green, darker towards the bottom right; the text side stays on the darkest-but-richest green */
+  background:
+    radial-gradient(70% 90% at 92% 0%, color-mix(in srgb, var(--brand-primary) 70%, transparent), transparent 70%),
+    linear-gradient(135deg, var(--brand-primary-800) 0%, color-mix(in srgb, var(--brand-primary-800) 72%, #000) 100%);
+  color: #fff; font-family: var(--aj-sans), var(--font-body);
+  box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--brand-gold) 70%, transparent), 0 10px 24px -14px rgb(11 82 71 / .55);
+  transition: opacity .6s var(--ease-standard), transform .6s var(--ease-standard);
+}
+/* fade + rise once when it scrolls into view (only hidden after JS knows it is below the fold) */
+.wait { opacity: 0; transform: translateY(18px); }
+.in { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:not(.wait):hover { transform: translateY(-4px); }
+  .card:hover .archPhoto img { transform: scale(1.04); }
+}
+/* thin gold hairline, inset 8px */
+.frame { position: absolute; inset: 8px; z-index: -1; border: 1px solid var(--gold-line); border-radius: 16px; pointer-events: none; }
+
+/* ── Decorative layer ─────────────────────────────────────────────── */
+.deco { position: absolute; inset: 0; z-index: -2; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.map { position: absolute; right: 30%; top: -6%; height: 120%; opacity: .2; fill: var(--brand-gold); }
+.mapLine { fill: none; stroke: var(--brand-gold); stroke-width: 1.2; opacity: .8; }
+.flight { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+.route { fill: none; stroke: var(--brand-gold); stroke-width: 2; stroke-dasharray: 7 9; stroke-linecap: round; }
+.plane { fill: var(--brand-gold); }
+
+/* ── Text ─────────────────────────────────────────────────────────── */
+.text { grid-area: text; min-width: 0; }
+.actions { grid-area: actions; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--brand-gold); }
+.kicker::before { content: ''; width: 24px; height: 1px; background: var(--brand-gold); }
+.title { margin: 10px 0 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem); font-weight: 500; line-height: 1.1; letter-spacing: -.01em; }
+.title em { font-style: italic; color: var(--brand-gold); }
+.sub { max-width: 46ch; margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: rgb(255 255 255 / .8); }
+.steps { grid-area: steps; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 10px 0 0; padding: 0; list-style: none; }
+.steps li { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid rgb(255 255 255 / .16); border-radius: var(--radius-pill); background: rgb(255 255 255 / .12); font-size: 13px; font-weight: 600; color: #fff; }
+.steps li span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-gold); color: rgb(var(--ink-900-rgb)); font-size: 12px; font-weight: 700; }
+/* gold arrow between steps */
+.steps li + li::before { content: '→'; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); color: var(--brand-gold); font-weight: 700; }
+
+.cta {
+  position: relative; display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 16px 30px; border-radius: var(--radius-pill);
+  background: var(--brand-accent-700); color: var(--cta-label); font-size: 16px; font-weight: 700; line-height: 1;
+  box-shadow: 0 10px 24px -10px rgb(196 71 27 / .7); transition: transform .2s var(--ease-standard), background-color .2s;
+}
+.cta:hover { background: var(--brand-accent-800); }
+.cta svg { transition: transform .25s var(--ease-standard); }
+.cta:focus-visible { outline: 3px solid var(--brand-gold); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cta:hover { transform: translateY(-2px); }
+  .cta:hover svg { transform: translateX(5px); }
+}
+/* gentle pulse ring every 4s */
+.pulse { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-accent) 60%, transparent); animation: pulse 4s ease-out infinite; pointer-events: none; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-accent) 60%, transparent); } 30%, 100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--brand-accent) 0%, transparent); } }
+.ticks { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: rgb(255 255 255 / .75); }
+.ticks li { display: inline-flex; align-items: center; gap: 5px; }
+.ticks svg { color: var(--brand-gold); }
+
+/* ── Arch photo (same shape as the homepage "Where travellers are heading" arches) ── */
+.archWrap { grid-area: arch; position: relative; align-self: start; justify-self: center; width: min(100%, 270px); margin-top: -58px; }
+.arch { padding: 6px; border: 1px solid var(--brand-gold); border-radius: 999px 999px 20px 20px; background: var(--surface); box-shadow: 0 18px 36px -16px rgb(0 0 0 / .45); }
+.archPhoto { position: relative; aspect-ratio: .74; overflow: hidden; border-radius: 999px 999px 15px 15px; background: color-mix(in srgb, var(--brand-gold) 15%, var(--surface)); contain: paint; }
+.archPhoto img { object-fit: cover; transition: transform .7s var(--ease-standard); }
+.chip {
+  position: absolute; left: 50%; bottom: 18px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; transform: translateX(-50%);
+  border-radius: var(--radius-pill); background: var(--surface); box-shadow: 0 8px 20px -8px rgb(0 0 0 / .4);
+  font-size: 12.5px; font-weight: 700; white-space: nowrap; color: rgb(var(--ink-900-rgb));
+}
+.chip svg { color: var(--brand-primary-800); }
+
+/* ── Phones: photo on top (overlapping the top edge), then text, stacked steps, full-width button ── */
+@media (max-width: 640px) {
+  .card { grid-template-columns: 1fr; grid-template-areas: 'arch' 'text' 'steps' 'actions'; grid-template-rows: none; gap: 14px; margin-top: 40px; padding: 0 20px 24px; }
+  .archWrap { width: 70%; margin-top: -40px; }
+  .archPhoto { aspect-ratio: 1.05; }
+  .map { right: -10%; height: 90%; top: 10%; }
+  .title { font-size: 1.7rem; }
+  .sub { font-size: 14.5px; }
+  .steps { flex-direction: column; align-items: stretch; gap: 6px; }
+  .steps li + li::before { content: none; }
+  .cta { justify-content: center; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { opacity: 1; transform: none; transition: none; }
+  .pulse { animation: none; }
+  .cta, .cta svg, .archPhoto img { transition: none; }
+}

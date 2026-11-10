@@ -246,15 +246,10 @@
 .leadBtn:hover { background: color-mix(in srgb, var(--brand-gold) 85%, #fff); }
 .leadDone { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; }
 
-/* Inserted: build-your-own promo */
-.promo { display: grid; overflow: hidden; border: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-card); }
-@media (min-width: 768px) { .promo { grid-template-columns: 38% 1fr; } }
-.promoImg { position: relative; min-height: 200px; }
-.promoImg img { object-fit: cover; }
-.promoText { padding: clamp(22px, 3vw, 32px); }
-.promoText p:not(:first-child) { margin: 10px 0 18px; font-size: 14.5px; line-height: 1.6; color: var(--ink-600); }
-.promoTitle { margin: 6px 0 0; font-family: var(--font-playfair), var(--font-display); font-size: clamp(1.5rem, 1.25rem + .9vw, 2rem); font-weight: 500; line-height: 1.15; }
-.promoTitle em { font-style: italic; color: var(--brand-accent-text); }
+/* Inserted: "Build your own trip" card (styles in build.module.css). On the 3-column grid it spans 2 columns,
+   sitting beside a package card like a featured tile; otherwise full width. */
+.promoSpan { grid-column: 1 / -1; }
+@media (min-width: 1280px) { .grid:not(.gridList) .promoSpan { grid-column: span 2; } }
 
 /* Seasonal banner */
 .season { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 180px; margin-top: 20px; padding: 24px; border-radius: 20px; color: #fff; isolation: isolate; }
