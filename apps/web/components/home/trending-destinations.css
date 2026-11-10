@@ -189,51 +189,34 @@
 }
 
 /* ---------- Asia watermark map behind the header and tabs (public/maps/asia-watermark.svg, from npm run gen:map) ----------
-   The header keeps its natural height. The map is anchored to the top (20px above the heading), centred, and
-   always whole at its real 1200:860 shape (width set, height from aspect-ratio). Its width is chosen so its bottom
-   edge (Indonesia/Bali) ends in the gap below the tabs, ~10px above the cards' number badges, never under a card:
-   the heading + subheading + tabs are only ~170-190px tall, which limits how big the whole map can be. */
+   No names on the map, only small destination dots. Centred, whole, top edge ~30px above the heading, no mask (the SVG
+   has its own transparent margin, so Turkey and Japan stay whole). Width and height are set separately: the map is
+   stretched wider than its 1200:860 shape (~1.3x on tablet/desktop, a little on phones; the SVG uses
+   preserveAspectRatio=none) because the heading, subheading and tabs are only ~210-250px tall and the bottom edge
+   (Indonesia) has to end just below the tabs, clear of the cards' number badges. */
 
 .td-top { position: relative; isolation: isolate; }
 
 .td-map {
   position: absolute;
   z-index: -1;
-  top: -20px;
+  top: -30px;
   left: 50%;
-  width: 84vw; /* phones */
-  aspect-ratio: 1200 / 860;
+  width: 94vw; /* phones */
+  height: 250px;
   transform: translateX(-50%);
-  opacity: 0.45;
+  opacity: 0.5;
   pointer-events: none;
   user-select: none;
-  /* Gentle: only the outer corners fade. */
-  -webkit-mask-image: radial-gradient(ellipse 75% 75% at center, #000 80%, transparent 100%);
-  mask-image: radial-gradient(ellipse 75% 75% at center, #000 80%, transparent 100%);
 }
-.td-map img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.td-map img { display: block; width: 100%; height: 100%; object-fit: fill; }
 
-/* Destination labels (positions in data/asiaMapPins.json); the matching dots are in the SVG. Hidden on phones.
-   A label behind the heading text, subheading text or a tab button gets [data-covered] (set in the component). */
-.td-pin {
-  position: absolute;
-  display: none;
-  transform: translate(0.45rem, -50%);
-  font-size: 10.5px;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  color: color-mix(in srgb, var(--brand-gold) 72%, var(--ink-900));
+/* From ~400px the subheading fits on one line, so the header is shorter and the map must be too. */
+@media (min-width: 400px) { .td-map { width: 92vw; height: 222px; } }
+@media (min-width: 768px) { .td-map { width: 400px; height: 222px; opacity: 0.8; } }
+@media (min-width: 1024px) {
+  .td-map { width: clamp(410px, 9.6vw + 312px, 450px); height: clamp(226px, 5.3vw + 172px, 248px); }
 }
-/* Thailand sits just left of Vietnam, so its label goes on the left of its dot. */
-.td-pin[data-pin='Thailand'] { transform: translate(calc(-100% - 0.45rem), -50%); }
-.td-pin[data-covered] { visibility: hidden; }
-
-@media (min-width: 768px) {
-  .td-map { width: 290px; opacity: 0.7; }
-  .td-pin { display: block; }
-}
-@media (min-width: 1024px) { .td-map { width: clamp(310px, 16vw + 105px, 335px); } }
 
 /* Dark theme (tokens.css, behind a flag): lighter lines at a lower opacity. */
 :root[data-theme='dark'] .td-map { opacity: 0.22; filter: brightness(1.5) saturate(0.6); }

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, Building2, ChevronLeft, ChevronRight, CreditCard, Flame, Globe, Headset, Heart, IdCard, Plane, Star,
@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import { TRENDING, TRENDING_TABS, trendingHref, type BadgeIcon, type TrendingDestination } from '@/data/trending';
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
-import MAP_PINS from '@/data/asiaMapPins.json';
 import { TrendingBackdrop } from './TrendingBackdrop';
 import './trending-destinations.css';
 
@@ -47,7 +46,6 @@ export function TrendingDestinations() {
   const [tab, setTab] = useState<TabId>('trending');
   const [row, setRow] = useState<HTMLUListElement | null>(null);
   const [edges, setEdges] = useState({ start: true, end: true });
-  const topRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const list = listFor(tab);
 
@@ -69,32 +67,6 @@ export function TrendingDestinations() {
     };
   }, [row, measure]);
 
-  // Hide any map label that sits behind the heading text, the subheading text or a tab button (re-checked on resize).
-  useEffect(() => {
-    const top = topRef.current;
-    if (!top) return;
-    const update = () => {
-      const blocks: DOMRect[] = [];
-      top.querySelectorAll('h2, header p').forEach((el) => {
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        blocks.push(...Array.from(range.getClientRects()));
-      });
-      top.querySelectorAll('[role="group"] button').forEach((b) => blocks.push(b.getBoundingClientRect()));
-      top.querySelectorAll<HTMLElement>('.td-pin').forEach((pin) => {
-        pin.removeAttribute('data-covered');
-        if (getComputedStyle(pin).display === 'none') return;
-        const p = pin.getBoundingClientRect();
-        if (blocks.some((b) => p.left < b.right && p.right > b.left && p.top < b.bottom && p.bottom > b.top)) pin.setAttribute('data-covered', '');
-      });
-    };
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(top);
-    document.fonts?.ready.then(update);
-    return () => ro.disconnect();
-  }, [tab]);
-
   const step = (dir: 1 | -1) => {
     if (!row) return;
     const card = row.querySelector('li');
@@ -110,15 +82,10 @@ export function TrendingDestinations() {
 
       <div className="container-av relative z-[1]">
         {/* Header + tabs share one isolated layer (.td-top); the Asia map sits behind them at z -1. */}
-        <div ref={topRef} className="td-top">
-          {/* Whole map at its real 1200:860 shape, centred behind the header. Labels are HTML so each can be hidden on its own. */}
+        <div className="td-top">
+          {/* Whole map at its real 1200:860 shape, centred behind the header. No names on it, only small destination dots. */}
           <div className="td-map" aria-hidden>
             <Image src="/maps/asia-watermark.svg" alt="" width={1200} height={860} unoptimized />
-            {MAP_PINS.map((p) => (
-              <span key={p.name} className="td-pin" data-pin={p.name} style={{ left: `${p.left}%`, top: `${p.top}%` }}>
-                {p.name}
-              </span>
-            ))}
           </div>
 
           <header className="text-center">
