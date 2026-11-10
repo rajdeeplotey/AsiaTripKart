@@ -11,7 +11,7 @@ import { Stepper } from './ui/Stepper';
 import u from './ui/ui.module.css';
 import s from './quote.module.css';
 
-export type TripPrefill = { style?: TripStyle; hotel?: string; tier?: string; roomType?: string; estimate?: number; adults?: number; children?: number };
+export type TripPrefill = { style?: TripStyle; hotel?: string; tier?: string; roomType?: string; estimate?: number; adults?: number; children?: number; /** Shown in the form and sent with the lead, e.g. the saved trips it is about. */ note?: string };
 
 const hoursLine = `${THAILAND.enquiryHours.from}–${THAILAND.enquiryHours.to} ${THAILAND.enquiryHours.tz}`;
 
@@ -72,7 +72,7 @@ export function QuoteForm({ source, packageSlug, prefill, onDone }: { source: st
     const res = await sendLead({
       kind: 'quote', source, packageSlug,
       name: contact.name, countryCode: contact.countryCode, mobile: contact.mobile, email: contact.email,
-      whatsapp: contact.whatsapp, consent: contact.consent, company: contact.company,
+      whatsapp: contact.whatsapp, consent: contact.consent, company: contact.company, message: prefill?.note,
       trip: {
         adults: trip.adults, children: trip.children, infants: trip.infants, style: trip.style || undefined,
         month: trip.when === 'month' ? trip.month || undefined : undefined,
@@ -111,6 +111,7 @@ export function QuoteForm({ source, packageSlug, prefill, onDone }: { source: st
         <li className={step >= 2 ? s.on : ''} aria-current={step === 2 ? 'step' : undefined}><span>2</span> Your details</li>
       </ol>
 
+      {prefill?.note && <p className={s.note}>{prefill.note}</p>}
       {step === 1 ? (
         <div className={s.fields}>
           <Stepper label="Adults" hint="12+ years" value={trip.adults} min={1} max={30} onChange={(n) => setTrip({ ...trip, adults: n })} />

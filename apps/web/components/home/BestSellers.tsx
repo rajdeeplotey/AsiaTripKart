@@ -2,7 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Heart, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { HeartButton } from '@/components/wishlist/HeartButton';
+import { wishFromContent } from '@/lib/wishlist-content';
 import { useState, type MouseEvent } from 'react';
 import { discountPercent, formatINR, packages, type Inclusion, type Package } from '@/lib/content';
 import { photo } from '@/lib/images';
@@ -82,7 +84,6 @@ export function BestSellers() {
 
 function BestSellerCard({ pkg, showBooked }: { pkg: Package; showBooked: boolean }) {
   const [i, setI] = useState(0);
-  const [saved, setSaved] = useState(false);
   const p = photo(pkg.photos[i]!);
   const many = pkg.photos.length > 1;
   const includes = pkg.inclusions.map((k) => INCLUDES[k]).filter(Boolean);
@@ -129,15 +130,7 @@ function BestSellerCard({ pkg, showBooked }: { pkg: Package; showBooked: boolean
             </div>
           </>
         )}
-        <button
-          type="button"
-          aria-label="Save to wishlist"
-          aria-pressed={saved}
-          onClick={stop(() => setSaved((s) => !s))}
-          className="absolute right-3 top-3 z-[2] grid h-[34px] w-[34px] place-items-center rounded-pill bg-white text-[#111827] shadow-card transition-transform hover:scale-105"
-        >
-          <Heart aria-hidden className={`h-4 w-4 ${saved ? 'fill-danger text-danger' : ''}`} />
-        </button>
+        <HeartButton item={wishFromContent(pkg)} size={16} className="absolute right-3 top-3 z-[2] grid h-[34px] w-[34px] place-items-center rounded-pill bg-white text-[#111827] shadow-card transition-transform hover:scale-105" />
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 pt-3.5">

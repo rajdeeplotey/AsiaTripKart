@@ -84,7 +84,6 @@
 .navTools button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; color: var(--ink-600); }
 .navTools button:hover { background: var(--surface-warm); color: rgb(var(--ink-900-rgb)); }
 .navTools button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.savedHeart { color: var(--danger); }
 @media (max-width: 767px) { .navTools span { display: none; } }
 
 /* ── Layout: main + sticky price card ────────────────────────────── */

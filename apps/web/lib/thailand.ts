@@ -173,3 +173,22 @@ export const priceBounds = (all: Package[] = PACKAGES) => {
 export const packageHref = (p: Package) => `/destinations/thailand/${p.slug}`;
 export const getPackage = (slug: string) => PACKAGES.find((p) => p.slug === slug);
 export { PACKAGES };
+
+/** Wishlist snapshot of a Thailand package (lib/wishlist.ts). */
+export function wishFromThailand(p: Package) {
+  const im = img(p.images[0]!);
+  return {
+    id: `th:${p.slug}`,
+    slug: p.slug,
+    country: 'Thailand',
+    title: p.title,
+    image: im.src,
+    imageAlt: im.alt,
+    nights: p.nights,
+    days: p.days,
+    cities: p.cities.map((c) => c.name),
+    priceFrom: fromPrice(p),
+    badge: p.badge,
+    href: packageHref(p),
+  };
+}

@@ -1,0 +1,58 @@
+/* /wishlist: site theme (cream, Playfair headings, Poppins text, green buttons, gold hairlines). */
+.page { min-height: 70vh; padding-block: clamp(32px, 5vw, 64px) clamp(56px, 7vw, 96px); background: var(--surface-warm); font-family: var(--aj-sans), var(--font-body); color: rgb(var(--ink-900-rgb)); }
+.head { padding-bottom: 20px; border-bottom: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent); }
+.title { margin: 8px 0 0; color: rgb(var(--ink-900-rgb)); font-family: var(--font-playfair), var(--font-display); font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); font-weight: 500; line-height: 1.05; }
+.title em { font-style: italic; color: var(--brand-accent-text); }
+.count { margin: 8px 0 0; font-size: 15px; color: var(--ink-600); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+.sort { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; font-size: 14px; font-weight: 600; }
+.sort select { min-height: 40px; width: auto; border-radius: var(--radius-pill); font-size: 14px; }
+.clear { border-color: var(--line); background: var(--surface); color: var(--danger); }
+.clear:hover { background: var(--danger-bg); }
+.quoteDesktop { display: none; }
+@media (min-width: 1024px) { .quoteDesktop { display: inline-flex; } }
+.hint { margin: 10px 0 0; font-size: 13px; color: var(--ink-500); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 20px; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.skeleton { height: 420px; border-radius: 20px; }
+
+/* Card wrapper with the swipe-to-remove action behind it */
+.swipe { position: relative; display: flex; border-radius: 20px; }
+.swipe > article { flex: 1; }
+.cardInner { position: relative; z-index: 1; touch-action: pan-y; transition: transform .25s var(--ease-standard); }
+.swipeAction {
+  position: absolute; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 112px; padding-left: 16px; border-radius: 20px; background: var(--danger); color: #fff; font-size: 13px; font-weight: 700;
+}
+.swipeAction:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.leaving { animation: leave .28s var(--ease-standard) forwards; pointer-events: none; }
+@keyframes leave { to { opacity: 0; transform: scale(.92); } }
+
+.shared { margin-top: 24px; padding: 20px; border: 1px dashed color-mix(in srgb, var(--brand-gold) 70%, transparent); border-radius: 22px; background: var(--surface); }
+.sharedHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.sharedHead h2 { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: 1.5rem; font-weight: 500; }
+.sharedHead p { margin: 4px 0 0; font-size: 14px; color: var(--ink-600); }
+
+.empty { display: grid; justify-items: center; gap: 10px; margin-top: 40px; padding: 48px 20px; border-radius: 24px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--brand-gold) 40%, transparent); text-align: center; }
+.emptyArt { margin-bottom: 4px; }
+.empty h2 { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: 1.8rem; font-weight: 500; }
+.empty > p { margin: 0 0 8px; font-size: 15px; color: var(--ink-600); }
+.popularLabel { margin: 18px 0 0 !important; font-size: 12px !important; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-500) !important; }
+.popular { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.popular a { display: inline-flex; min-height: 38px; align-items: center; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface-warm); font-size: 13.5px; font-weight: 600; }
+.popular a:hover { border-color: var(--brand-primary); color: var(--brand-primary-800); }
+
+.tray { z-index: 46; }
+.confirmFoot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.danger { background: var(--danger); color: #fff; }
+.danger:hover { background: #B91C1C; }
+
+/* Sticky "Get a quote" on phones/tablets, above the site's bottom tab bar */
+.cta { position: fixed; left: 0; right: 0; bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); z-index: 40; padding: 10px 16px; background: rgb(var(--surface-rgb) / .97); border-top: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent); box-shadow: 0 -8px 24px rgb(17 24 39 / .08); }
+.ctaSpacer { height: 68px; }
+@media (min-width: 1024px) { .cta, .ctaSpacer { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { .cardInner { transition: none; } .leaving { animation: none; } }

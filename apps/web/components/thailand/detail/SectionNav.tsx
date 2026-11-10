@@ -1,9 +1,10 @@
 'use client';
 
-import { Check, Download, Heart, Share2 } from 'lucide-react';
+import { Check, Download, Share2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
-import { useWishlist } from '../PackageCard';
+import { HeartButton } from '@/components/wishlist/HeartButton';
+import { wishFromThailand } from '@/lib/thailand';
 import { useDetail } from './DetailState';
 import s from './detail.module.css';
 
@@ -32,7 +33,6 @@ export function SectionNav({ hasReviews = false }: { hasReviews?: boolean }) {
   const [shown, setShown] = useState(false);
   const [active, setActive] = useState('overview');
   const [copied, setCopied] = useState(false);
-  const [saved, toggleSaved] = useWishlist(pkg.slug);
   const sections = hasReviews ? [...SECTIONS, { id: 'reviews', label: 'Reviews' }] : SECTIONS;
   const tabs = useRef<HTMLDivElement>(null);
 
@@ -98,9 +98,7 @@ export function SectionNav({ hasReviews = false }: { hasReviews?: boolean }) {
           <button type="button" onClick={pdf} aria-label="Download PDF itinerary">
             <Download aria-hidden size={18} /><span>PDF</span>
           </button>
-          <button type="button" onClick={toggleSaved} aria-pressed={saved} aria-label={saved ? 'Remove from saved trips' : 'Save this trip'}>
-            <Heart aria-hidden size={18} fill={saved ? 'currentColor' : 'none'} className={saved ? s.savedHeart : undefined} /><span>Save</span>
-          </button>
+          <HeartButton item={wishFromThailand(pkg)} stop={false}><span>Save</span></HeartButton>
         </div>
       </div>
       <p role="status" className="sr-only">{copied ? 'Link copied to clipboard' : ''}</p>

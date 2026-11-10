@@ -2,7 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Camera, ChevronLeft, ChevronRight, Heart, Hotel, Plane, Car, Utensils } from 'lucide-react';
+import { Camera, ChevronLeft, ChevronRight, Hotel, Plane, Car, Utensils } from 'lucide-react';
+import { HeartButton } from '@/components/wishlist/HeartButton';
+import { wishFromContent } from '@/lib/wishlist-content';
 import { useState } from 'react';
 import type { Inclusion, Package } from '@/lib/content';
 import { photo } from '@/lib/images';
@@ -18,7 +20,6 @@ const INCLUSION = {
 
 export function PackageCard({ pkg }: { pkg: Package }) {
   const [i, setI] = useState(0);
-  const [saved, setSaved] = useState(false);
   const p = photo(pkg.photos[i]!);
   const many = pkg.photos.length > 1;
 
@@ -33,15 +34,7 @@ export function PackageCard({ pkg }: { pkg: Package }) {
             </span>
             {pkg.badge && <span className="rounded-pill bg-gold px-2.5 py-1 text-micro font-bold text-ink-900">{pkg.badge}</span>}
           </div>
-          <button
-            type="button"
-            aria-pressed={saved}
-            aria-label={saved ? `Remove ${pkg.title} from wishlist` : `Save ${pkg.title} to wishlist`}
-            onClick={() => setSaved((s) => !s)}
-            className="grid h-9 w-9 place-items-center rounded-pill bg-surface/95 text-ink-900 shadow-card transition-transform hover:scale-105"
-          >
-            <Heart className={`h-[1.125rem] w-[1.125rem] ${saved ? 'fill-danger text-danger' : ''}`} />
-          </button>
+          <HeartButton item={wishFromContent(pkg)} size={18} className="grid h-9 w-9 place-items-center rounded-pill bg-surface/95 text-ink-900 shadow-card transition-transform hover:scale-105" />
         </div>
         {many && (
           <>

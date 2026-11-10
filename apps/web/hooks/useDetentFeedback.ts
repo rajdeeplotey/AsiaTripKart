@@ -67,20 +67,20 @@ function playClick() {
   tone(120, 0.03, 0.02);
 }
 
-function buzz() {
+function buzz(ms = 8) {
   try {
     // Browsers only allow vibration after the visitor has interacted with the page; skip it before that instead of
     // letting the browser log a blocked call.
     const activation = (navigator as ActivationNavigator).userActivation;
-    if ('vibrate' in navigator && (!activation || activation.hasBeenActive)) navigator.vibrate(8);
+    if ('vibrate' in navigator && (!activation || activation.hasBeenActive)) navigator.vibrate(ms);
   } catch {
     /* not supported (e.g. iPhone Safari) */
   }
 }
 
-function play() {
+function play(vibrateMs?: number) {
   if (!interacted) return;
-  buzz();
+  buzz(vibrateMs);
   playClick();
 }
 
@@ -89,6 +89,7 @@ export function useDetentFeedback() {
   const mutedRef = useRef(false);
   const lastPlayed = useRef(-Infinity);
   const pending = useRef(0); // ticks waiting to be played
+  const vibrateMs = useRef<number | undefined>(undefined);
   const timer = useRef<number | undefined>(undefined);
 
   // After mount: the server can't read localStorage or the motion preference.
@@ -128,14 +129,15 @@ export function useDetentFeedback() {
     }
     pending.current--;
     lastPlayed.current = performance.now();
-    if (!mutedRef.current) play();
+    if (!mutedRef.current) play(vibrateMs.current);
     if (pending.current) timer.current = window.setTimeout(drain, MIN_GAP_MS);
   }, []);
 
   /** One detent per column passed; several are played one after another, at least 35ms apart. */
   const tick = useCallback(
-    (count = 1) => {
+    (count = 1, vibrate?: number) => {
       if (mutedRef.current || count < 1) return;
+      vibrateMs.current = vibrate;
       pending.current = Math.min(MAX_QUEUED, pending.current + count);
       if (timer.current === undefined) drain();
     },

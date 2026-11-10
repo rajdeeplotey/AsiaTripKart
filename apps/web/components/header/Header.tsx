@@ -10,6 +10,7 @@ import { MegaMenu } from './MegaMenu';
 import { MobileDrawer } from './MobileDrawer';
 import { Logo } from '@/components/ui/Logo';
 import { WHATSAPP_HREF } from '@/lib/content';
+import { useWishBadge, WishlistHost, wishlistStyles as ws } from '@/components/wishlist/WishlistHost';
 
 const SOLID_AFTER_PX = 80;
 
@@ -18,6 +19,9 @@ const SOLID_AFTER_PX = 80;
  * With no `variant`, the home page gets `transparent` and every other page gets `solid`.
  */
 export function Header({ variant, savedCount = 0, userName }: { variant?: 'transparent' | 'solid'; savedCount?: number; userName?: string }) {
+  // Wishlist count from the shared store (lib/wishlist); bumps when a saved trip's thumbnail lands here.
+  const wish = useWishBadge();
+  const saved = Math.max(wish.count, savedCount);
   const isHome = usePathname() === '/';
   const resolved = variant ?? (isHome ? 'transparent' : 'solid');
   const scrolled = useScrolled(SOLID_AFTER_PX);
@@ -77,11 +81,11 @@ export function Header({ variant, savedCount = 0, userName }: { variant?: 'trans
             <MegaMenu inverted={transparent} onOpenChange={onMenuOpenChange} />
 
             <div className={`hidden shrink-0 items-center gap-3 lg:flex ${manrope}`}>
-              <Link href="/#wishlist" aria-label={savedCount > 0 ? `Saved trips, ${savedCount} saved` : 'Saved trips'} className={`${round} ${savedColors}`}>
-                <Heart aria-hidden size={18} />
-                {savedCount > 0 && (
-                  <span aria-hidden className="absolute -right-0.5 -top-0.5 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-[#C4401A] px-1 text-[0.6875rem] font-bold leading-none text-white">
-                    {savedCount}
+              <Link href="/wishlist" data-wishlist-target="header" aria-label={saved > 0 ? `Wishlist, ${saved} saved` : 'Wishlist'} className={`${round} ${savedColors}`}>
+                <Heart key={wish.bump} aria-hidden size={18} className={wish.bump ? ws.bounce : undefined} />
+                {saved > 0 && (
+                  <span key={`b${wish.bump}`} aria-hidden className={`absolute -right-0.5 -top-0.5 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-[#C4401A] px-1 text-[0.6875rem] font-bold leading-none text-white ${wish.bump ? ws.bounce : ''}`}>
+                    {saved > 9 ? '9+' : saved}
                   </span>
                 )}
               </Link>
@@ -107,6 +111,8 @@ export function Header({ variant, savedCount = 0, userName }: { variant?: 'trans
         </div>
       </header>
       <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      {/* Wishlist burst, flying thumbnail, toast and live region: one per page (the header is on every page). */}
+      <WishlistHost />
     </>
   );
 }

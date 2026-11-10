@@ -2,11 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Bed, Bus, Camera, ChevronLeft, ChevronRight, Heart, Plane, Stamp, UserRound, Utensils } from 'lucide-react';
+import { ArrowRight, Bed, Bus, Camera, ChevronLeft, ChevronRight, Plane, Stamp, UserRound, Utensils } from 'lucide-react';
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import type { InclusionKey, Package } from '@/data/thailand/types';
 import { track } from '@/lib/analytics';
-import { beforeDiscount, durationLabel, fromPrice, img, inr, packageHref, routeParts, TIER_LABEL, TIER_STARS, tiersOf } from '@/lib/thailand';
+import { HeartButton } from '@/components/wishlist/HeartButton';
+import { beforeDiscount, durationLabel, fromPrice, img, inr, packageHref, routeParts, TIER_LABEL, TIER_STARS, tiersOf, wishFromThailand } from '@/lib/thailand';
 import u from './ui/ui.module.css';
 import s from './card.module.css';
 
@@ -19,23 +20,6 @@ export const INCLUSION_META: Record<InclusionKey, { label: string; Icon: Compone
   tourManager: { label: 'Tour manager', Icon: UserRound },
 };
 
-const WISHLIST_KEY = 'atk:wishlist';
-function readWishlist(): string[] {
-  try { return JSON.parse(localStorage.getItem(WISHLIST_KEY) ?? '[]'); } catch { return []; }
-}
-/** Saved packages (per browser). Returns [saved, toggle]. */
-export function useWishlist(slug: string): [boolean, () => void] {
-  const [saved, setSaved] = useState(false);
-  useEffect(() => setSaved(readWishlist().includes(slug)), [slug]);
-  const toggle = () => {
-    const list = readWishlist();
-    const next = list.includes(slug) ? list.filter((x) => x !== slug) : [...list, slug];
-    try { localStorage.setItem(WISHLIST_KEY, JSON.stringify(next)); } catch { /* storage blocked: keep in memory */ }
-    setSaved(next.includes(slug));
-    track('wishlist_toggle', { package: slug, saved: next.includes(slug) });
-  };
-  return [saved, toggle];
-}
 
 /** Photo carousel: native swipe (scroll-snap), round arrows on hover, dots. Index updates only when it changes. */
 function Gallery({ pkg, eager, sizes }: { pkg: Package; eager: boolean; sizes: string }) {
@@ -105,7 +89,6 @@ type Props = {
 };
 
 export function PackageCard({ pkg, view = 'grid', eager = false, compare, position }: Props) {
-  const [saved, toggleSaved] = useWishlist(pkg.slug);
   const price = fromPrice(pkg);
   const tiers = tiersOf(pkg);
   const { shown, extra } = routeParts(pkg);
@@ -120,9 +103,7 @@ export function PackageCard({ pkg, view = 'grid', eager = false, compare, positi
       <div className={s.media}>
         <Gallery pkg={pkg} eager={eager} sizes={sizes} />
         {pkg.badge && <span className={s.badge}>{pkg.badge}</span>}
-        <button type="button" className={`${s.heart} ${saved ? s.heartOn : ''}`} aria-pressed={saved} aria-label={saved ? `Remove ${pkg.title} from saved trips` : `Save ${pkg.title}`} onClick={toggleSaved}>
-          <Heart aria-hidden size={18} fill={saved ? 'currentColor' : 'none'} />
-        </button>
+        <HeartButton item={wishFromThailand(pkg)} className={s.heart} />
       </div>
 
       <div className={s.body}>
