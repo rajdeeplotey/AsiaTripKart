@@ -1,0 +1,52 @@
+'use client';
+
+import { ChevronDown } from 'lucide-react';
+import { useId, useState, type ReactNode } from 'react';
+import { MAP_CITIES } from '@/data/thailand/config';
+import { cityCounts } from '@/lib/thailand';
+import { ThailandMap } from '../ThailandMap';
+import { useListing } from './ListingState';
+import s from './listing.module.css';
+
+/** Extra paragraphs that open smoothly (grid-rows animation) behind a "Read more" button. */
+export function ReadMore({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <>
+      <div id={id} className={`${s.more} ${open ? s.moreOpen : ''}`} inert={!open}>
+        <div>{children}</div>
+      </div>
+      <button type="button" className={s.moreBtn} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        {open ? 'Read less' : 'Read more'} <ChevronDown aria-hidden size={16} className={open ? s.flip : undefined} />
+      </button>
+    </>
+  );
+}
+
+const COUNTS = cityCounts();
+
+/** "Where you'll go": hover a dot for how many packages stay there; click to filter the results by that city. */
+export function DiscoverMap() {
+  const { filters, update, scrollToResults } = useListing();
+  return (
+    <div className={s.where}>
+      <div>
+        <h3 className={s.whereTitle}>Where you’ll go</h3>
+        <p className={s.whereText}>Tap a place to see the trips that stay there.</p>
+        {filters.cities.length > 0 && (
+          <button type="button" className={s.whereReset} onClick={() => update({ cities: [] })}>Show all places</button>
+        )}
+      </div>
+      <ThailandMap
+        className={s.whereMap}
+        label="Map of Thailand with the places our packages visit"
+        dots={MAP_CITIES.map((c) => ({ city: c, label: `${c} · ${COUNTS[c] ?? 0} ${COUNTS[c] === 1 ? 'package' : 'packages'}`, active: filters.cities.includes(c) }))}
+        onPick={(city) => {
+          update({ cities: filters.cities.includes(city) ? filters.cities.filter((c) => c !== city) : [city] });
+          if (!filters.cities.includes(city)) scrollToResults();
+        }}
+      />
+    </div>
+  );
+}
