@@ -156,18 +156,14 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   };
   const behavior = (): ScrollBehavior => (reducedMotion ? 'auto' : 'smooth');
   const scrollColumns = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * columnStep(), behavior: behavior() });
-  // Desktop: scroll just far enough to bring the card inside the content container. Up to 1000px: snap it to the start.
-  // (The track is the cards' offset parent, so offsetLeft is a card's position in the scrolled content.)
+  // Scroll a faded card (on either side) into the content container: up to 1000px it is centred in it (as the snap does);
+  // on desktop it moves just far enough to fit inside, which is also a column position (2 columns fill the container).
   const revealCard = (card: HTMLElement) => {
     const el = track.current, area = box.current;
     if (!el || !area) return;
-    if (window.matchMedia(NARROW_MQ).matches) {
-      const pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
-      el.scrollTo({ left: card.offsetLeft - pad, behavior: behavior() });
-      return;
-    }
     const r = card.getBoundingClientRect(), c = area.getBoundingClientRect();
-    const by = r.right > c.right ? r.right - c.right : r.left < c.left ? r.left - c.left : 0;
+    const by = window.matchMedia(NARROW_MQ).matches ? (r.left + r.right) / 2 - (c.left + c.right) / 2
+      : r.right > c.right ? r.right - c.right : r.left < c.left ? r.left - c.left : 0;
     if (by) el.scrollBy({ left: by, behavior: behavior() });
   };
   const onTrackKey = (e: KeyboardEvent<HTMLDivElement>) => {

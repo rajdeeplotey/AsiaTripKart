@@ -24,20 +24,23 @@
 
 /* ── Slider ───────────────────────────────────────────────────────────
    Two rows that fill column by column (top, bottom, next column), scrolled sideways by hand only, and one row of
-   86%-wide cards up to 1000px. The 28px row gap keeps the notches of stacked passes apart. The rail is padded (and
-   pulled back by the same amount) so the hover lift, shadows and the Best deal ribbon are not clipped by the scroll box.
-   From 1001px: .otp-slider is exactly the content container's width and holds 2 full columns; the rail bleeds past it
-   to the screen's right edge, so the next column shows outside the container (the section clips the page sideways). */
+   86%-wide cards up to 1000px. The 28px row gap keeps the notches of stacked passes apart.
+   .otp-slider is exactly the content container's width (2 full columns from 1001px). The rail bleeds to both screen
+   edges: --bleed is the gutter between the screen edge and the container (100cqw = the slider's width), used as the
+   rail's negative margin, its padding and its scroll padding. So at the start the first column sits on the container's
+   left edge, every snap lines a column up with it, and cards scrolled past either edge stay visible (faded) in the
+   gutters. The section clips the page sideways. The vertical padding (pulled back by the margin) keeps the hover
+   lift, shadows and the Best deal ribbon from being clipped by the scroll box. */
 .otp-slider { position: relative; container-type: inline-size; }
 .otp-rail {
-  --pad-x: 8px;
+  --bleed: calc(50vw - 50cqw);
   position: relative; /* offset parent of the cards, for scrolling one into view */
   display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto);
-  grid-auto-columns: calc((100% - 20px) / 2.25);
+  grid-auto-columns: calc((100cqw - 20px) / 2);
   column-gap: 20px; row-gap: 28px;
-  margin: -6px calc(var(--pad-x) * -1) -22px; padding: 6px var(--pad-x) 22px;
+  margin: -6px calc(var(--bleed) * -1) -22px; padding: 6px var(--bleed) 22px;
   overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-padding-inline: var(--pad-x);
+  scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-padding-inline: var(--bleed);
   scrollbar-width: none;
 }
 .otp-rail::-webkit-scrollbar { display: none; }
@@ -53,14 +56,6 @@
 /* 1–2 offers: a single row of two, no arrows, no fades. */
 .otp-rail.is-single { grid-template-rows: auto; }
 
-@media (min-width: 1001px) {
-  .otp-rail, .otp-rail.is-single {
-    grid-auto-columns: calc((100cqw - 20px) / 2);
-    margin-right: calc(50% - 50vw);
-    padding-right: calc(50vw - 50%); /* at the end, the last column lines up with the container's right edge */
-  }
-}
-
 /* Arrows: brand circles with a white chevron, centred on the track's edges, overlapping the cards a little. */
 .otp-arrow {
   position: absolute; top: 50%; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px;
@@ -73,8 +68,11 @@
 .otp-arrow--prev { left: -14px; }
 .otp-arrow--next { right: -14px; }
 
+/* One row up to 1000px: the card in view is centred in the content area (86% of its width), so the previous and next
+   cards both peek in, faded. The extra 7% padding lets the first and last cards centre too (scrollLeft 0 = first card). */
 @media (max-width: 1000px) {
-  .otp-rail, .otp-rail.is-single { grid-template-rows: 1fr; grid-auto-columns: 86%; }
+  .otp-rail, .otp-rail.is-single { grid-template-rows: 1fr; grid-auto-columns: 86cqw; padding-inline: calc(var(--bleed) + 7cqw); }
+  .otp-rail > * { scroll-snap-align: center; }
   .otp-rail > .is-out { opacity: .5; }
 }
 /* touch screens and tablet/phone widths: swipe only */
