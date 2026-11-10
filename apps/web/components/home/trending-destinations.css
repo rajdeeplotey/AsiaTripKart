@@ -9,10 +9,11 @@
     radial-gradient(42% 36% at 8% 52%, color-mix(in srgb, var(--brand-gold) 11%, transparent), transparent 72%),
     radial-gradient(42% 36% at 92% 58%, color-mix(in srgb, var(--brand-accent) 7%, transparent), transparent 72%),
     radial-gradient(70% 30% at 50% 88%, color-mix(in srgb, var(--brand-gold) 8%, transparent), transparent 75%);
-  padding: 3rem 0 5.5rem;
+  padding: 48px 0 5.5rem; /* top: section edge to heading */
 }
 @media (min-width: 768px) { .td { --td-gap: 18px; } }
-@media (min-width: 1024px) { .td { padding: 5rem 0 7rem; } }
+@media (min-width: 768px) { .td { padding-top: 60px; } }
+@media (min-width: 1024px) { .td { padding: 72px 0 7rem; } }
 @media (min-width: 1280px) { .td { --td-gap: 22px; } }
 
 .td-title {
@@ -188,30 +189,22 @@
 }
 
 /* ---------- Asia watermark map behind the header and tabs (public/maps/asia-watermark.svg, from npm run gen:map) ----------
-   The whole map always shows at its real 1200:860 shape (width set, height from aspect-ratio, never both).
-   Tablet and up: .td-top is made tall enough to hold the entire map, the map is centred in it, the heading sits
-   in the map's upper part and the tabs along its bottom edge. That keeps every destination label clear of the
-   heading, subheading and tabs, and the map ends ~50px above the cards' number badges. */
+   The header keeps its natural height. The map is anchored to the top (20px above the heading), centred, and
+   always whole at its real 1200:860 shape (width set, height from aspect-ratio). Its width is chosen so its bottom
+   edge (Indonesia/Bali) ends in the gap below the tabs, ~10px above the cards' number badges, never under a card:
+   the heading + subheading + tabs are only ~170-190px tall, which limits how big the whole map can be. */
 
-.td-top {
-  position: relative;
-  isolation: isolate;
-  /* Phones: tall enough for the whole full-width map (100vw at 1200:860), tabs along its bottom edge. */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: calc(100vw * 860 / 1200);
-}
+.td-top { position: relative; isolation: isolate; }
 
 .td-map {
   position: absolute;
   z-index: -1;
-  top: -0.5rem;
+  top: -20px;
   left: 50%;
-  width: 100vw; /* phones: the full screen width; the section clips sideways overflow, so no horizontal scroll */
+  width: 84vw; /* phones */
   aspect-ratio: 1200 / 860;
   transform: translateX(-50%);
-  opacity: 0.5;
+  opacity: 0.45;
   pointer-events: none;
   user-select: none;
   /* Gentle: only the outer corners fade. */
@@ -220,35 +213,27 @@
 }
 .td-map img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-/* Destination labels (positions in data/asiaMapPins.json); the matching dots are in the SVG. Hidden on phones. */
+/* Destination labels (positions in data/asiaMapPins.json); the matching dots are in the SVG. Hidden on phones.
+   A label behind the heading text, subheading text or a tab button gets [data-covered] (set in the component). */
 .td-pin {
   position: absolute;
   display: none;
-  transform: translate(0.55rem, -50%);
-  font-size: 11.5px;
+  transform: translate(0.45rem, -50%);
+  font-size: 10.5px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   color: color-mix(in srgb, var(--brand-gold) 72%, var(--ink-900));
 }
 /* Thailand sits just left of Vietnam, so its label goes on the left of its dot. */
-.td-pin[data-pin='Thailand'] { transform: translate(calc(-100% - 0.55rem), -50%); }
+.td-pin[data-pin='Thailand'] { transform: translate(calc(-100% - 0.45rem), -50%); }
+.td-pin[data-covered] { visibility: hidden; }
 
 @media (min-width: 768px) {
-  .td-top {
-    --map-w: min(90vw, 900px);
-    --map-gap: 20px; /* space above and below the map inside .td-top */
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: calc(var(--map-w) * 860 / 1200 + 2 * var(--map-gap));
-    /* Heading starts ~14% down the map: below its top edge, above the Japan label. */
-    padding-top: calc(var(--map-gap) + var(--map-w) * 860 / 1200 * 0.14);
-  }
-  .td-map { top: 50%; width: var(--map-w); transform: translate(-50%, -50%); opacity: 0.75; }
+  .td-map { width: 290px; opacity: 0.7; }
   .td-pin { display: block; }
 }
-@media (min-width: 1024px) { .td-top { --map-w: min(760px, 70vw); } }
+@media (min-width: 1024px) { .td-map { width: clamp(310px, 16vw + 105px, 335px); } }
 
 /* Dark theme (tokens.css, behind a flag): lighter lines at a lower opacity. */
 :root[data-theme='dark'] .td-map { opacity: 0.22; filter: brightness(1.5) saturate(0.6); }

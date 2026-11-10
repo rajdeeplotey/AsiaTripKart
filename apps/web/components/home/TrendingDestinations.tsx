@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, Building2, ChevronLeft, ChevronRight, CreditCard, Flame, Globe, Headset, Heart, IdCard, Plane, Star,
@@ -47,6 +47,7 @@ export function TrendingDestinations() {
   const [tab, setTab] = useState<TabId>('trending');
   const [row, setRow] = useState<HTMLUListElement | null>(null);
   const [edges, setEdges] = useState({ start: true, end: true });
+  const topRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const list = listFor(tab);
 
@@ -68,6 +69,32 @@ export function TrendingDestinations() {
     };
   }, [row, measure]);
 
+  // Hide any map label that sits behind the heading text, the subheading text or a tab button (re-checked on resize).
+  useEffect(() => {
+    const top = topRef.current;
+    if (!top) return;
+    const update = () => {
+      const blocks: DOMRect[] = [];
+      top.querySelectorAll('h2, header p').forEach((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        blocks.push(...Array.from(range.getClientRects()));
+      });
+      top.querySelectorAll('[role="group"] button').forEach((b) => blocks.push(b.getBoundingClientRect()));
+      top.querySelectorAll<HTMLElement>('.td-pin').forEach((pin) => {
+        pin.removeAttribute('data-covered');
+        if (getComputedStyle(pin).display === 'none') return;
+        const p = pin.getBoundingClientRect();
+        if (blocks.some((b) => p.left < b.right && p.right > b.left && p.top < b.bottom && p.bottom > b.top)) pin.setAttribute('data-covered', '');
+      });
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(top);
+    document.fonts?.ready.then(update);
+    return () => ro.disconnect();
+  }, [tab]);
+
   const step = (dir: 1 | -1) => {
     if (!row) return;
     const card = row.querySelector('li');
@@ -82,8 +109,8 @@ export function TrendingDestinations() {
       <TrendingBackdrop />
 
       <div className="container-av relative z-[1]">
-        {/* Header + tabs share one isolated layer (.td-top) tall enough for the whole Asia map, which sits behind them at z -1. */}
-        <div className="td-top">
+        {/* Header + tabs share one isolated layer (.td-top); the Asia map sits behind them at z -1. */}
+        <div ref={topRef} className="td-top">
           {/* Whole map at its real 1200:860 shape, centred behind the header. Labels are HTML so each can be hidden on its own. */}
           <div className="td-map" aria-hidden>
             <Image src="/maps/asia-watermark.svg" alt="" width={1200} height={860} unoptimized />
@@ -98,10 +125,10 @@ export function TrendingDestinations() {
             <h2 id="td-title" className="td-title font-display text-ink-900">
               Where travellers are <em className="text-accent">heading</em>
             </h2>
-            <p className="mt-2 text-[clamp(15px,0.85rem+0.45vw,19px)] text-ink-600">Discover the world&rsquo;s most popular destinations</p>
+            <p className="mt-2.5 text-[clamp(15px,0.85rem+0.45vw,19px)] text-ink-600">Discover the world&rsquo;s most popular destinations</p>
           </header>
 
-          <div role="group" aria-label="Filter destinations by region" className="no-scrollbar -mx-4 mt-6 flex gap-2.5 overflow-x-auto px-4 py-1 md:mx-0 md:mt-7 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
+          <div role="group" aria-label="Filter destinations by region" className="no-scrollbar -mx-4 mt-4 flex gap-2.5 overflow-x-auto px-4 py-1 md:mx-0 md:mt-6 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
             {TRENDING_TABS.map((t) => {
               const on = t.id === tab;
               return (
@@ -122,7 +149,8 @@ export function TrendingDestinations() {
           </div>
         </div>
 
-        <div className="relative mt-5 md:mt-7">
+        {/* Tabs to the cards' number badges: 32px phones, 40px tablets, 48px desktop (margin + 4px tab padding + 20px row padding - 15px half badge). */}
+        <div className="relative mt-[23px] md:mt-[31px] lg:mt-[39px]">
           <button type="button" aria-label="Previous destinations" onClick={() => step(-1)} className={`${arrow} left-1 lg:-left-5 ${edges.start ? 'invisible opacity-0' : ''}`}>
             <ChevronLeft aria-hidden className="h-5 w-5" />
           </button>
