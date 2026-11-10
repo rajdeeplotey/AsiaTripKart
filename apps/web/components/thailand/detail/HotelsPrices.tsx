@@ -211,7 +211,7 @@ export function PriceCard() {
     track('callback_submit', { source: 'package-price-card', package: pkg.slug });
   };
   return (
-    <aside className={s.priceCard} aria-label="Price and enquiry">
+    <section className={s.priceCard} aria-label="Price and enquiry">
       {tiersOf(pkg).length > 1 && (
         <div className={u.field}>
           <label className={u.label} htmlFor={`${id}-tier`}>Hotel tier</label>
@@ -242,6 +242,6 @@ export function PriceCard() {
         </form>
       )}
       <a className={s.pcWa} href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden size={18} /> Chat on WhatsApp</a>
-    </aside>
+    </section>
   );
 }

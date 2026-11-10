@@ -48,9 +48,11 @@ export function ThailandMap({
         </span>
       ))}
       {dots?.map((d) => (
+        // Mouse shortcut only: some southern dots sit a few pixels apart, so the accessible control is the list of
+        // place buttons the parent renders next to the map (bigger targets, keyboard reachable).
         <button
           key={d.city} type="button" className={`${s.dot} ${d.active ? s.dotOn : ''}`} style={pct(P[d.city])}
-          aria-label={d.label} aria-pressed={d.active} onClick={() => onPick?.(d.city)}
+          tabIndex={-1} aria-hidden onClick={() => onPick?.(d.city)}
         >
           <span className={`${s.dotTip} ${P[d.city].x > MAP.width * 0.55 ? s.left : ''}`} aria-hidden>{d.label}</span>
         </button>

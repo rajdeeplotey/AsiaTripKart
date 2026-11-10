@@ -82,7 +82,7 @@ const D = {
 const days = (...list: DayT[]): ItineraryDay[] => list.map((d, i) => ({ ...d, day: i + 1 }));
 
 const BASE_INCLUDED = ['Hotel stay on twin sharing with daily breakfast', 'Airport and inter-city transfers as listed', 'Sightseeing in the itinerary with an English-speaking guide', 'All applicable hotel taxes'];
-const BASE_EXCLUDED = ['International and domestic flights (optional, quoted on request)', 'Visa fees unless marked as included', 'National park and entry fees payable locally where mentioned', 'Personal expenses, drinks and laundry', 'Tips for guides and drivers', 'Travel insurance', 'GST and TCS as applicable'];
+const BASE_EXCLUDED = ['International flights (optional, quoted on request)', 'Visa fees unless marked as included', 'National park and entry fees payable locally where mentioned', 'Personal expenses, drinks and laundry', 'Tips for guides and drivers', 'Travel insurance', 'GST and TCS as applicable'];
 
 const FAQ_FLIGHTS = { q: 'Are flights included?', a: 'No. Our packages cover everything on the ground. We can add flights from your city on request, or you can book your own.' };
 

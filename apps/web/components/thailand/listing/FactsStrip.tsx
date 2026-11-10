@@ -17,11 +17,8 @@ export function FactsStrip() {
       <dl className={s.facts}>
         {facts.map(({ Icon, label, value }) => (
           <div key={label} className={s.fact}>
-            <Icon aria-hidden size={22} strokeWidth={1.6} />
-            <div>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
+            <dt><Icon aria-hidden size={22} strokeWidth={1.6} />{label}</dt>
+            <dd>{value}</dd>
           </div>
         ))}
       </dl>

@@ -65,11 +65,11 @@ function Gallery({ pkg, eager, sizes }: { pkg: Package; eager: boolean; sizes: s
   };
   return (
     <div className={s.gallery}>
-      <div ref={track$} className={s.slides} aria-label={`${pkg.title}: photos`} role="group">
+      <div ref={track$} className={s.slides} aria-label={`${pkg.title}: photos`} role="group" tabIndex={0}>
         {pkg.images.map((key, i) => {
           const im = img(key);
           return (
-            <div key={key} className={`${s.slide} ${u.shimmer}`} aria-roledescription="slide" aria-label={`${i + 1} of ${count}: ${im.caption}`}>
+            <div key={key} className={`${s.slide} ${u.shimmer}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}: ${im.caption}`}>
               <Image
                 src={im.src} alt={i === 0 ? im.alt : ''} fill sizes={sizes} placeholder="blur" blurDataURL={im.blurDataURL}
                 loading={eager && i === 0 ? 'eager' : 'lazy'} className={i === 0 ? s.mainPhoto : undefined}

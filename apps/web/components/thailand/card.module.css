@@ -23,6 +23,7 @@
 .gallery, .slides { position: absolute; inset: 0; }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
 .slides::-webkit-scrollbar { display: none; }
+.slides:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 .slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; contain: layout paint; }
 .slide img { object-fit: cover; }
 .mainPhoto { transition: transform .6s var(--ease-standard); }

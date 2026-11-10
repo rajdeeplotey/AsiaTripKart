@@ -12,7 +12,7 @@ import s from './quote.module.css';
 /** Sticky "Get your free quote" card for the right column (desktop). */
 export function QuoteCard({ fromPrice, source, packageSlug, prefill }: { fromPrice: number; source: string; packageSlug?: string; prefill?: TripPrefill }) {
   return (
-    <aside className={s.card} aria-labelledby="quote-card-title">
+    <section className={s.card} aria-labelledby="quote-card-title">
       <div className={s.cardHead}>
         <h2 id="quote-card-title" className={s.cardTitle}>Get your free <em>quote</em></h2>
         <p className={s.cardFrom}>From <strong>{inr(fromPrice)}</strong> per person</p>
@@ -20,7 +20,7 @@ export function QuoteCard({ fromPrice, source, packageSlug, prefill }: { fromPri
       <div className={s.cardBody}>
         <QuoteForm source={source} packageSlug={packageSlug} prefill={prefill} />
       </div>
-    </aside>
+    </section>
   );
 }
 

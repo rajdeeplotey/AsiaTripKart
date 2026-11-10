@@ -84,7 +84,7 @@ function SeasonalBanner() {
   if (!banner) return null;
   const im = img(banner.image);
   return (
-    <aside className={s.season} aria-label={banner.title}>
+    <section className={s.season} aria-label={banner.title}>
       <Image src={im.src} alt="" fill sizes="(min-width: 1024px) 800px, 100vw" className={s.seasonImg} placeholder="blur" blurDataURL={im.blurDataURL} />
       <div className={s.seasonText}>
         <p className={`${u.kicker} ${u.kickerGold}`}>This season</p>
@@ -92,7 +92,7 @@ function SeasonalBanner() {
         <p>{banner.body}</p>
         {banner.style && <button type="button" className={`${u.btn} ${u.btnGold} ${u.btnSm}`} onClick={() => { update({ style: banner.style }); scrollToResults(); }}>See {STYLE_LABELS[banner.style].toLowerCase()} trips</button>}
       </div>
-    </aside>
+    </section>
   );
 }
 

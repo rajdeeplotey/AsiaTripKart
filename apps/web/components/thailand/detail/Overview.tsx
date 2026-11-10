@@ -81,7 +81,7 @@ function Lightbox({ keys, start, open, onClose }: { keys: ImageKey[]; start: num
   return (
     <Dialog open={open} onClose={onClose} title={`Photo ${index + 1} of ${keys.length}`} variant="full">
       <div className={s.lb}>
-        <div ref={track} className={s.lbTrack} aria-live="polite">
+        <div ref={track} className={s.lbTrack} aria-live="polite" tabIndex={0} aria-label="Photos: swipe or use the arrow keys">
           {keys.map((k, i) => {
             const im = img(k);
             return (

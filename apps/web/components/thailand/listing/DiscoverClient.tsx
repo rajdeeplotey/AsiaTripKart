@@ -29,11 +29,24 @@ const COUNTS = cityCounts();
 /** "Where you'll go": hover a dot for how many packages stay there; click to filter the results by that city. */
 export function DiscoverMap() {
   const { filters, update, scrollToResults } = useListing();
+  const pick = (city: (typeof MAP_CITIES)[number]) => {
+    update({ cities: filters.cities.includes(city) ? filters.cities.filter((c) => c !== city) : [city] });
+    if (!filters.cities.includes(city)) scrollToResults();
+  };
   return (
     <div className={s.where}>
       <div>
         <h3 className={s.whereTitle}>Where you’ll go</h3>
-        <p className={s.whereText}>Tap a place to see the trips that stay there.</p>
+        <p className={s.whereText}>Pick a place to see the trips that stay there.</p>
+        <ul className={s.places} aria-label="Places">
+          {MAP_CITIES.map((c) => (
+            <li key={c}>
+              <button type="button" aria-pressed={filters.cities.includes(c)} onClick={() => pick(c)}>
+                {c} <span>{COUNTS[c] ?? 0}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
         {filters.cities.length > 0 && (
           <button type="button" className={s.whereReset} onClick={() => update({ cities: [] })}>Show all places</button>
         )}
@@ -42,10 +55,7 @@ export function DiscoverMap() {
         className={s.whereMap}
         label="Map of Thailand with the places our packages visit"
         dots={MAP_CITIES.map((c) => ({ city: c, label: `${c} · ${COUNTS[c] ?? 0} ${COUNTS[c] === 1 ? 'package' : 'packages'}`, active: filters.cities.includes(c) }))}
-        onPick={(city) => {
-          update({ cities: filters.cities.includes(city) ? filters.cities.filter((c) => c !== city) : [city] });
-          if (!filters.cities.includes(city)) scrollToResults();
-        }}
+        onPick={pick}
       />
     </div>
   );

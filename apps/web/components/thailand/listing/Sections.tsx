@@ -15,7 +15,7 @@ export function BestTime() {
     <section className={`container-av ${s.section}`} aria-labelledby="best-time-title">
       <p className={u.kicker}>When to go</p>
       <h2 id="best-time-title" className={u.h2}>Best time to visit <em>Thailand</em></h2>
-      <ol className={s.months} aria-label="Month by month">
+      <ol className={s.months} aria-label="Month by month" tabIndex={0}>
         {BEST_TIME.map((m) => {
           const { label, Icon } = LEVEL[m.level];
           return (
