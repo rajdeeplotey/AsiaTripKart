@@ -2,8 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Check, Copy } from 'lucide-react';
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { MAX_OFFERS_PER_TAB, OFFER_TABS, type BankRef, type Offer, type OfferTab } from '@/data/offers';
 import { formatOfferDate } from '@/lib/offer-terms';
 import { OfferDetails } from './OfferDetails';
@@ -12,19 +12,8 @@ import './offers-themed-passes.css';
 const DAY = 86_400_000;
 const SOON_DAYS = 7;
 const COPIED_MS = 1500;
-// Phones: compact coupons, three per page, in a swipeable pager that also advances on its own.
-const PHONE_MQ = '(max-width: 620px)';
-const PER_PAGE = 3;
-const ADVANCE_MS = 5000; // the progress line's animation length; the page turns when it ends
-const RESUME_MS = 1500;
-// A swipe counts as "next/previous page" once it is mostly sideways and either this long, or this long and quick.
-const SWIPE_PX = 40;
-const FLICK_PX = 20;
-const FLICK_MS = 250;
-
-/** Symbol in the round badge on each coupon's photo: the offer's own, else "6+" for a group size, else the theme's. */
-const SYMBOL: Record<Offer['theme'], string> = { early: '₹', kids: '★', visa: '✓', honey: '♥', group: '%', bank: '' };
-const symbolFor = (o: Offer) => o.symbol ?? (o.minGroup ? `${o.minGroup}+` : SYMBOL[o.theme]);
+// A card counts as fully visible in the slider from 95% in view; below that it is a faded "peek" card.
+const FULL_RATIO = 0.95;
 
 /** Whole days left (0 = ends today), counting to the end of the offer's last day in the visitor's time zone. */
 const daysLeft = (ends: string, now: number) => {
@@ -51,7 +40,11 @@ type Props = {
 export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, available, fontClass }: Props) {
   const tabs = useMemo(() => OFFER_TABS.filter((t) => offers.some((o) => o.tab === t.id)), [offers]);
   const [tab, setTab] = useState<OfferTab | undefined>(tabs[0]?.id);
-  const list = useMemo(() => offers.filter((o) => o.tab === tab).slice(0, MAX_OFFERS_PER_TAB), [offers, tab]);
+  // The featured (Best deal) offer always comes first, so it sits top-left in the slider.
+  const list = useMemo(
+    () => offers.filter((o) => o.tab === tab).sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).slice(0, MAX_OFFERS_PER_TAB),
+    [offers, tab],
+  );
   const has = useMemo(() => new Set(available), [available]);
   const baseId = useId();
 
@@ -71,134 +64,141 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   const [detail, setDetail] = useState<Offer | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const openDetails = (o: Offer) => (e: MouseEvent<HTMLElement>) => {
+    // A faded (partly visible) card only scrolls fully into view; a click once it is fully visible opens the offer.
+    if (peek.has(o.id)) {
+      const card = e.currentTarget.closest('article');
+      if (card) revealCard(card);
+      return;
+    }
     opener.current = e.currentTarget;
     setDetail(o);
   };
 
-  // ── Phone pager ──
-  const [phone, setPhone] = useState(false);
+  // ── Slider: two rows on desktop, one row up to 1000px. Moved by hand only: swipe, trackpad, shift + wheel, keys, arrows. ──
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [pageHidden, setPageHidden] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia(PHONE_MQ);
     const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => {
-      setPhone(mq.matches);
-      setReducedMotion(rm.matches);
-    };
-    const onVisibility = () => setPageHidden(document.hidden);
+    const sync = () => setReducedMotion(rm.matches);
     sync();
-    onVisibility();
-    mq.addEventListener('change', sync);
     rm.addEventListener('change', sync);
-    document.addEventListener('visibilitychange', onVisibility);
-    return () => {
-      mq.removeEventListener('change', sync);
-      rm.removeEventListener('change', sync);
-      document.removeEventListener('visibilitychange', onVisibility);
-    };
+    return () => rm.removeEventListener('change', sync);
   }, []);
 
-  const pages = useMemo(() => {
-    const out: Offer[][] = [];
-    for (let i = 0; i < list.length; i += PER_PAGE) out.push(list.slice(i, i + PER_PAGE));
-    return out;
-  }, [list]);
   const track = useRef<HTMLDivElement>(null);
-  const [page, setPage] = useState(0);
+  // 1–2 offers: one row, no arrows, no fades.
+  const single = list.length <= 2;
+  const [edges, setEdges] = useState({ start: true, end: true });
+  const [peek, setPeek] = useState<Set<string>>(() => new Set());
 
-  // A new tab or crossing the breakpoint rebuilds the pager on its first page.
-  useEffect(() => {
-    setPage(0);
-    if (track.current) track.current.scrollLeft = 0;
-  }, [tab, phone]);
-
-  /** Distance between two pages (page width + gap). */
-  const pageStep = () => {
-    const el = track.current;
-    const a = el?.children[0] as HTMLElement | undefined;
-    const b = el?.children[1] as HTMLElement | undefined;
-    return el && a && b ? b.offsetLeft - a.offsetLeft : el?.clientWidth ?? 1;
-  };
-  // Native scrolling moves the pages; this only reads which page is showing, so counter and dots update as soon as it changes.
-  const onTrackScroll = () => {
+  const measure = useCallback(() => {
     const el = track.current;
     if (!el) return;
-    const p = Math.min(pages.length - 1, Math.max(0, Math.round(el.scrollLeft / pageStep())));
-    setPage((prev) => (prev === p ? prev : p));
-  };
-  const goToPage = (p: number) => {
-    track.current?.scrollTo({ left: p * pageStep(), behavior: reducedMotion ? 'auto' : 'smooth' });
-    setPage(p);
-  };
+    const max = el.scrollWidth - el.clientWidth;
+    setEdges((prev) => {
+      const next = { start: el.scrollLeft <= 2, end: el.scrollLeft >= max - 2 };
+      return prev.start === next.start && prev.end === next.end ? prev : next;
+    });
+  }, []);
 
-  // Auto-advance: paused while a finger or focus is on the track, then a fresh 5s countdown 1.5s after release.
-  // Android cancels the pointer as soon as a swipe starts, so a live touch is tracked separately and keeps it paused.
-  const [held, setHeld] = useState(false);
-  const [cycle, setCycle] = useState(0);
-  const touching = useRef(false);
-  const touchStart = useRef<{ x: number; y: number; t: number; page: number } | null>(null);
-  const resumeTimer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(resumeTimer.current), []);
-  const hold = () => {
-    window.clearTimeout(resumeTimer.current);
-    setHeld(true);
-  };
-  const resumeSoon = () => {
-    if (touching.current) return;
-    window.clearTimeout(resumeTimer.current);
-    resumeTimer.current = window.setTimeout(() => {
-      setHeld(false);
-      setCycle((c) => c + 1);
-    }, RESUME_MS);
-  };
-  const [inView, setInView] = useState(false);
+  // A new tab starts at the beginning; edges and fades are worked out again for its cards.
   useEffect(() => {
     const el = track.current;
-    if (!phone || !el) return;
-    const io = new IntersectionObserver(([e]) => setInView(!!e?.isIntersecting), { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [phone, pages.length]);
-  const advancing = phone && pages.length > 1 && inView && !reducedMotion && !pageHidden && !held && !detail;
-  const trackEvents = {
-    onScroll: onTrackScroll,
-    onTouchStart: (e: React.TouchEvent) => {
-      touching.current = true;
-      const t = e.touches[0];
-      touchStart.current = t ? { x: t.clientX, y: t.clientY, t: performance.now(), page } : null;
-      hold();
-    },
-    // The finger drags the native scroll; on release, a sideways swipe or quick flick always lands on the next or
-    // previous page, even if it was too short for momentum to carry it past half-way (snap would pull it back).
-    onTouchEnd: (e: React.TouchEvent) => {
-      touching.current = false;
-      const from = touchStart.current, t = e.changedTouches[0];
-      touchStart.current = null;
-      if (from && t) {
-        const dx = t.clientX - from.x, dy = t.clientY - from.y, dt = performance.now() - from.t;
-        const sideways = Math.abs(dx) > Math.abs(dy) * 1.2;
-        if (sideways && (Math.abs(dx) >= SWIPE_PX || (Math.abs(dx) >= FLICK_PX && dt <= FLICK_MS))) {
-          const target = Math.min(pages.length - 1, Math.max(0, from.page + (dx < 0 ? 1 : -1)));
-          if (target !== from.page) goToPage(target);
-        }
-      }
-      resumeSoon();
-    },
-    onTouchCancel: () => {
-      touching.current = false;
-      resumeSoon();
-    },
-    onPointerDown: hold,
-    onPointerUp: resumeSoon,
-    onPointerCancel: resumeSoon,
-    // keyboard focus pauses it; focus put back on a card after the popup closes (from a tap) does not
-    onFocus: (e: React.FocusEvent) => {
-      if ((e.target as HTMLElement).matches(':focus-visible')) hold();
-    },
-    onBlur: (e: React.FocusEvent) => {
-      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) resumeSoon();
-    },
+    if (!el) return;
+    el.scrollLeft = 0;
+    setPeek(new Set());
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    if (single) return () => ro.disconnect();
+    const io = new IntersectionObserver(
+      (entries) =>
+        setPeek((prev) => {
+          const next = new Set(prev);
+          for (const e of entries) {
+            const id = (e.target as HTMLElement).dataset.offer;
+            if (!id) continue;
+            if (e.intersectionRatio < FULL_RATIO) next.add(id);
+            else next.delete(id);
+          }
+          return next.size === prev.size && [...next].every((id) => prev.has(id)) ? prev : next;
+        }),
+      { root: el, threshold: [0, FULL_RATIO] },
+    );
+    el.querySelectorAll('[data-offer]').forEach((c) => io.observe(c));
+    return () => {
+      ro.disconnect();
+      io.disconnect();
+    };
+  }, [list, single, measure]);
+
+  /** One column: a card's width plus the column gap. */
+  const columnStep = () => {
+    const el = track.current;
+    const card = el?.querySelector<HTMLElement>('[data-offer]');
+    if (!el || !card) return 0;
+    return card.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
+  };
+  const behavior = (): ScrollBehavior => (reducedMotion ? 'auto' : 'smooth');
+  const scrollColumns = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * columnStep(), behavior: behavior() });
+  // The track is the cards' offset parent, so offsetLeft is a card's position in the scrolled content.
+  const revealCard = (card: HTMLElement) => {
+    const el = track.current;
+    if (!el) return;
+    const pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
+    el.scrollTo({ left: card.offsetLeft - pad, behavior: behavior() });
+  };
+  const onTrackKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return; // keys on a card, Copy or T&Cs keep their own behaviour
+    const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    scrollColumns(dir);
+  };
+
+  // Mouse drag: grab the slider with the cursor and swipe it, in one or two rows. Touch keeps the browser's own swipe.
+  // While dragging, snap and smooth scrolling are switched off inline (React doesn't manage the rail's style); on release
+  // it settles on a column, going on to the next one in the drag direction once it is dragged past 20% of a column.
+  const drag = useRef<{ x: number; left: number; id: number; moved: boolean } | null>(null);
+  const dragged = useRef(false);
+  const DRAG_START_PX = 6;
+  const onRailPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragged.current = false;
+    const el = track.current;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !el || el.scrollWidth <= el.clientWidth) return;
+    drag.current = { x: e.clientX, left: el.scrollLeft, id: e.pointerId, moved: false };
+  };
+  const onRailPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current, el = track.current;
+    if (!d || !el) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved) {
+      if (Math.abs(dx) < DRAG_START_PX) return;
+      d.moved = true;
+      el.setPointerCapture(d.id);
+      Object.assign(el.style, { scrollSnapType: 'none', scrollBehavior: 'auto', cursor: 'grabbing', userSelect: 'none' });
+      window.getSelection()?.removeAllRanges();
+    }
+    el.scrollLeft = d.left - dx;
+  };
+  const onRailPointerEnd = () => {
+    const d = drag.current, el = track.current;
+    drag.current = null;
+    if (!d?.moved || !el) return;
+    dragged.current = true; // the click that follows this release must not open or copy anything
+    if (el.hasPointerCapture(d.id)) el.releasePointerCapture(d.id);
+    const step = columnStep() || el.clientWidth;
+    const pos = el.scrollLeft / step;
+    const col = el.scrollLeft > d.left ? Math.ceil(pos - 0.2) : Math.floor(pos + 0.2);
+    const left = Math.min(el.scrollWidth - el.clientWidth, Math.max(0, col * step));
+    Object.assign(el.style, { scrollSnapType: '', cursor: '', userSelect: '' });
+    el.scrollTo({ left, behavior: behavior() });
+    el.style.scrollBehavior = '';
+  };
+  const onRailClickCapture = (e: MouseEvent<HTMLDivElement>) => {
+    if (!dragged.current) return;
+    dragged.current = false;
+    e.preventDefault();
+    e.stopPropagation();
   };
 
   // Copy and T&Cs sit above the card's link, so they must never open the offer.
@@ -229,7 +229,6 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
 
   const closeDetails = useCallback(() => {
     setDetail(null);
-    setCycle((c) => c + 1);
     requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
   }, []);
 
@@ -291,7 +290,7 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   const pass = (o: Offer) => {
     const days = soonDays(o);
     return (
-      <article key={o.id} className={`otp-pass otp--${o.theme}${o.featured ? ' is-featured' : ''}`}>
+      <article key={o.id} data-offer={o.id} className={`otp-pass otp--${o.theme}${o.featured ? ' is-featured' : ''}${peek.has(o.id) ? ' is-peek' : ''}`}>
         {cardLink(o)}
         {o.featured && <span className="otp-ribbon" aria-hidden>Best deal</span>}
         <div className="otp-photo">
@@ -336,7 +335,7 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   };
 
   const bankCard = (o: Offer) => (
-    <article key={o.id} className="otp-card">
+    <article key={o.id} data-offer={o.id} className={`otp-card${peek.has(o.id) ? ' is-peek' : ''}`}>
       {cardLink(o)}
       <div className="otp-card__main">
         <div className="otp-card__top">
@@ -362,53 +361,6 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
     </article>
   );
 
-  // ── Phones: compact coupon ──
-  const coupon = (o: Offer) => {
-    const days = soonDays(o);
-    const bank = o.theme === 'bank';
-    return (
-      <article key={o.id} className={`otp-coupon otp--${o.theme}${bank ? ' otp-coupon--bank' : ''}`}>
-        {cardLink(o)}
-        <div className="otp-coupon__main">
-          <p className="otp-coupon__pre">
-            {o.pre}
-            {days !== null && <span className="otp-timer otp-timer--inline">{endsLabel(days)}</span>}
-          </p>
-          <p className={bank ? 'otp-coupon__big otp-card__big' : 'otp-coupon__big otp-big'}>{bigValue(o)}</p>
-          {o.script ? <p className="otp-script otp-coupon__script">{o.script}</p> : <p className="otp-coupon__title">{o.cardLine ?? o.title}</p>}
-          {o.code ? (
-            <button type="button" className="otp-coupon__code" onClick={own(() => copy(o.code!))} aria-label={`Copy code ${o.code}`}>
-              <span>{o.code}</span>
-              {copied === o.code ? <Check aria-hidden size={13} strokeWidth={2.5} /> : <Copy aria-hidden size={13} strokeWidth={2.2} />}
-            </button>
-          ) : (
-            <span className="otp-coupon__auto">✓ {bank ? 'Applied at payment' : 'No code needed'}</span>
-          )}
-        </div>
-        <div className="otp-coupon__side">
-          {bank ? (
-            <>
-              <span className="otp-card__chip" aria-hidden />
-              {o.bank && bankMark(o.bank, 'otp-coupon__logo')}
-            </>
-          ) : (
-            <>
-              {o.image && has.has(o.image) ? (
-                <Image src={o.image} alt={o.imageAlt ?? ''} fill sizes="140px" style={{ objectPosition: o.imageFocus ?? 'center' }} />
-              ) : (
-                <div className="otp-ph" aria-hidden />
-              )}
-              <span className="otp-coupon__symbol" aria-hidden>{symbolFor(o)}</span>
-            </>
-          )}
-        </div>
-      </article>
-    );
-  };
-
-  const first = page * PER_PAGE + 1;
-  const last = Math.min(list.length, first + PER_PAGE - 1);
-
   const tabList = tabs.length > 1 && (
     <div className="otp-tabs" role="tablist" aria-label="Offer type">
       {tabs.map((t, i) => (
@@ -433,57 +385,50 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   return (
     <section className={`otp section ${fontClass}`} aria-labelledby={`${baseId}-title`}>
       <div className="container-av">
-        {phone ? (
-          <>
-            <div className="otp-phead">
-              <div>
-                <h2 id={`${baseId}-title`} className="otp-title">{title}</h2>
-                <p className="otp-hint">Tap a code to copy it.</p>
-              </div>
-              <span className="otp-count">{first === last ? first : `${first}–${last}`} of {list.length}</span>
-            </div>
-            {tabList}
-            <div ref={track} id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} className="otp-track" {...trackEvents}>
-              {pages.map((group, p) => (
-                <div key={p} className="otp-page" role="group" aria-label={`Offers ${p * PER_PAGE + 1} to ${p * PER_PAGE + group.length}`}>
-                  {group.map(coupon)}
-                </div>
-              ))}
-            </div>
-            {pages.length > 1 && (
-              <>
-                <div className="otp-progress" aria-hidden>
-                  {advancing && <span key={`${page}-${cycle}`} className="otp-progress__fill" style={{ animationDuration: `${ADVANCE_MS}ms` }} onAnimationEnd={() => goToPage((page + 1) % pages.length)} />}
-                </div>
-                <div className="otp-pdots">
-                  {pages.map((_, p) => (
-                    <button key={p} type="button" className={`otp-pdot${p === page ? ' is-on' : ''}`} aria-label={`Show offers page ${p + 1} of ${pages.length}`} aria-current={p === page || undefined} onClick={() => goToPage(p)}>
-                      <span />
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-          </>
-        ) : (
-          <>
-            <div className="otp-head">
-              <div className="max-w-2xl">
-                <h2 id={`${baseId}-title`} className="otp-title">{title}</h2>
-                {subtitle && <p className="otp-sub">{subtitle}</p>}
-              </div>
-              {tabList}
-            </div>
-            <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} className="otp-grid">
-              {list.map((o) => (o.theme === 'bank' ? bankCard(o) : pass(o)))}
-            </div>
-          </>
-        )}
+        <div className="otp-head">
+          <div className="max-w-2xl">
+            <h2 id={`${baseId}-title`} className="otp-title">{title}</h2>
+            {subtitle && <p className="otp-sub">{subtitle}</p>}
+          </div>
+          {tabList}
+        </div>
+        <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} className="otp-slider">
+          <div
+            ref={track}
+            role="region"
+            aria-label="Offers"
+            tabIndex={0}
+            className={`otp-rail${single ? ' is-single' : ''}${!single && !edges.start ? ' fade-left' : ''}${!single && !edges.end ? ' fade-right' : ''}${!edges.start || !edges.end ? ' can-drag' : ''}`}
+            onScroll={measure}
+            onKeyDown={onTrackKey}
+            onPointerDown={onRailPointerDown}
+            onPointerMove={onRailPointerMove}
+            onPointerUp={onRailPointerEnd}
+            onPointerCancel={onRailPointerEnd}
+            onClickCapture={onRailClickCapture}
+            onDragStart={(e) => e.preventDefault()}
+          >
+            {list.map((o) => (o.theme === 'bank' ? bankCard(o) : pass(o)))}
+          </div>
+          {!single && (
+            <>
+              <button type="button" className="otp-arrow otp-arrow--prev" aria-label="Previous offers" hidden={edges.start} onClick={() => scrollColumns(-1)}>
+                <ChevronLeft aria-hidden size={22} strokeWidth={2.25} />
+              </button>
+              <button type="button" className="otp-arrow otp-arrow--next" aria-label="Next offers" hidden={edges.end} onClick={() => scrollColumns(1)}>
+                <ChevronRight aria-hidden size={22} strokeWidth={2.25} />
+              </button>
+            </>
+          )}
+        </div>
 
         {viewAllHref && (
           <div className="otp-all-row">
-            <Link href={viewAllHref} className="otp-all">
-              View all offers <span aria-hidden>→</span>
+            <Link
+              href={viewAllHref}
+              className="inline-flex items-center justify-center gap-2 rounded-pill bg-primary-800 px-7 py-3.5 text-[14.5px] font-semibold text-white shadow-card transition-colors duration-200 hover:bg-primary"
+            >
+              View All <ArrowUpRight aria-hidden className="h-4 w-4" />
             </Link>
           </div>
         )}

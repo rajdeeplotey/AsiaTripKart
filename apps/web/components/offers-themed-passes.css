@@ -10,6 +10,7 @@
   --otp-condensed: var(--hd-condensed), 'Barlow Condensed', 'Arial Narrow', sans-serif;
   background: var(--otp-bg);
   font-family: var(--otp-sans);
+  overflow-x: clip;
 }
 
 /* Header and tabs */
@@ -21,9 +22,68 @@
 .otp-tab:hover { color: rgb(var(--ink-900-rgb)); }
 .otp-tab[aria-selected='true'] { background: var(--brand-primary); color: #fff; }
 
-/* Grid: the 28px row gap keeps the notches of stacked passes apart */
-.otp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
-@media (max-width: 1000px) { .otp-grid { grid-template-columns: minmax(0, 1fr); } }
+/* ── Slider ───────────────────────────────────────────────────────────
+   Two rows that fill column by column (top, bottom, next column), scrolled sideways by hand only. 2.25 columns show
+   from 1280px, 1.6 from 1001px, and one row of 86%-wide cards up to 1000px. The 28px row gap keeps the notches of
+   stacked passes apart. The rail is padded (and pulled back by the same amount) so the hover lift, shadows and the
+   Best deal ribbon are not clipped by the scroll box. */
+.otp-slider { position: relative; }
+.otp-rail {
+  --pad-x: 8px;
+  position: relative; /* offset parent of the cards, for scrolling one into view */
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto);
+  grid-auto-columns: calc((100% - 20px) / 2.25);
+  column-gap: 20px; row-gap: 28px;
+  margin: -6px calc(var(--pad-x) * -1) -22px; padding: 6px var(--pad-x) 22px;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-padding-inline: var(--pad-x);
+  scrollbar-width: none;
+}
+.otp-rail::-webkit-scrollbar { display: none; }
+.otp-rail:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 18px; }
+.otp-rail > * { scroll-snap-align: start; min-width: 0; }
+/* Mouse users can grab and drag the slider (component: onRailPointer*); the cards keep their pointer cursor. */
+@media (hover: hover) and (pointer: fine) { .otp-rail.can-drag { cursor: grab; } }
+
+/* Cards that are only partly in view are faded (class set from an IntersectionObserver in the component). */
+.otp-rail > .otp-pass, .otp-rail > .otp-card { transition: transform .3s, box-shadow .3s, opacity .35s ease, filter .35s ease; }
+.otp-rail > .is-peek { opacity: .45; filter: saturate(.85); }
+
+/* Soft edge fade, only on the side(s) with more cards. */
+.otp-rail.fade-left.fade-right {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 64px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 64px), transparent 100%);
+}
+.otp-rail.fade-right:not(.fade-left) {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent 100%);
+}
+.otp-rail.fade-left:not(.fade-right) {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px);
+  mask-image: linear-gradient(to right, transparent 0, #000 24px);
+}
+
+/* 1–2 offers: a single row of two, no arrows, no fades. */
+.otp-rail.is-single { grid-template-rows: auto; grid-auto-columns: calc((100% - 20px) / 2); }
+
+/* Arrows: brand circles with a white chevron, centred on the track's edges, overlapping the cards a little. */
+.otp-arrow {
+  position: absolute; top: 50%; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 50%; background: var(--brand-primary); color: #fff;
+  box-shadow: 0 8px 20px -8px rgba(10, 30, 25, .55); transform: translateY(-50%); transition: background-color .2s, box-shadow .2s;
+}
+.otp-arrow:hover { background: var(--brand-primary-800); box-shadow: 0 10px 24px -8px rgba(10, 30, 25, .65); }
+.otp-arrow:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.otp-arrow[hidden] { display: none; }
+.otp-arrow--prev { left: -14px; }
+.otp-arrow--next { right: -14px; }
+
+@media (max-width: 1279px) { .otp-rail { grid-auto-columns: calc((100% - 20px) / 1.6); } }
+@media (max-width: 1000px) {
+  .otp-rail, .otp-rail.is-single { grid-template-rows: 1fr; grid-auto-columns: 86%; }
+}
+/* touch screens and tablet/phone widths: swipe only */
+@media (max-width: 1000px), (hover: none) and (pointer: coarse) { .otp-arrow { display: none; } }
 
 /* ── Pass ─────────────────────────────────────────────────────────── */
 .otp-pass {
@@ -133,9 +193,7 @@
 .otp-card__auto { font-size: 12px; font-weight: 700; line-height: 1.35; color: #FFE7A3; }
 
 /* ── Footer and toast ─────────────────────────────────────────── */
-.otp-all-row { margin-top: 28px; text-align: center; }
-.otp-all { font-size: 14px; font-weight: 600; color: var(--brand-primary); text-underline-offset: 4px; }
-.otp-all:hover { text-decoration: underline; }
+.otp-all-row { margin-top: 32px; text-align: center; }
 
 .otp-toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; margin: 0; padding: 10px 16px; border-radius: 10px; background: rgb(var(--ink-900-rgb)); color: var(--otp-bg); font-size: 13px; opacity: 0; transform: translate(-50%, 20px); transition: opacity .3s, transform .3s; pointer-events: none; }
 .otp-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
@@ -161,85 +219,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .otp-pass, .otp-card, .otp-toast { transition: none; }
+  .otp-pass, .otp-card, .otp-toast, .otp-rail > .otp-pass, .otp-rail > .otp-card, .otp-arrow { transition: none; }
+  .otp-rail { scroll-behavior: auto; }
   .otp-pass:hover, .otp-card:hover { transform: none; }
   .otp-timer::before { animation: none; }
 }
 
-/* ── Phones (≤ 620px): compact coupons, three per page, in a native swipe pager ─────────────────
-   Swiping is the browser's own touch scrolling with mandatory snap: nothing here or in the component blocks it, and
-   touch-action keeps vertical page scrolling working with a finger on the coupons. */
-.otp-phead { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.otp-hint { margin: 4px 0 0; font-size: 13px; color: var(--ink-600); }
-.otp-count { flex: none; padding-bottom: 2px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: rgb(var(--ink-900-rgb)); }
-.otp-phead + .otp-tabs { margin-bottom: 16px; }
-
-.otp-track {
-  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 14px;
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: auto;
-  touch-action: pan-x pan-y; scrollbar-width: none;
-  padding: 2px 0 14px; /* room for the coupon shadows, which the scroll box would otherwise clip */
-}
-.otp-track::-webkit-scrollbar { display: none; }
-.otp-page { display: flex; flex-direction: column; gap: 12px; scroll-snap-align: start; scroll-snap-stop: always; min-width: 0; }
-
-.otp-progress { height: 2px; margin-top: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
-.otp-progress__fill { display: block; height: 100%; width: 100%; background: var(--brand-primary); transform-origin: 0 50%; animation: otp-progress 5s linear forwards; }
-@keyframes otp-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.otp-pdots { display: flex; justify-content: center; gap: 2px; margin-top: 6px; }
-.otp-pdot { display: grid; place-items: center; height: 24px; padding: 0 3px; }
-.otp-pdot span { display: block; width: 8px; height: 8px; border-radius: 99px; background: var(--line-strong); opacity: .45; transition: width .25s, background-color .25s, opacity .25s; }
-.otp-pdot.is-on span { width: 24px; background: var(--brand-primary); opacity: 1; }
-
-/* Coupon: main | 30% side, in the offer's own theme colours */
-.otp-coupon {
-  --notch: 9px;
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 30%; min-height: 118px;
-  border-radius: 16px; background: var(--p); color: var(--i); isolation: isolate;
-  box-shadow: 0 10px 22px -16px rgba(20, 25, 25, .6);
-}
-/* half-circle notches cut in the page colour where the tear line meets the edges (drawn inside the coupon) */
-.otp-coupon::before, .otp-coupon::after { content: ''; position: absolute; z-index: 1; left: calc(70% - var(--notch) - 1px); width: calc(var(--notch) * 2); height: var(--notch); background: var(--otp-bg); pointer-events: none; }
-.otp-coupon::before { top: 0; border-radius: 0 0 var(--notch) var(--notch); }
-.otp-coupon::after { bottom: 0; border-radius: var(--notch) var(--notch) 0 0; }
-.otp-coupon__main { container: otp-coupon / inline-size; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; padding: 12px 14px; }
-.otp-coupon__pre { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; font-size: 11px; font-weight: 600; line-height: 1.3; letter-spacing: .02em; }
+/* Small "Ends in N days" timer, inline in text (used by the offer details popup) */
 .otp-timer--inline { position: static; padding: 2px 7px; font-size: 11px; line-height: 1.3; box-shadow: none; }
 .otp-timer--inline::before { width: 5px; height: 5px; }
-.otp-coupon .otp-coupon__big { margin: 2px 0 0; font-size: clamp(32px, 19cqi, 40px); line-height: .95; white-space: nowrap; }
-.otp-coupon.otp--kids .otp-coupon__big span { padding: 0 7px; border-radius: 8px; }
-.otp-coupon__title { width: 100%; margin: 2px 0 0; overflow: hidden; font-size: 12px; font-weight: 600; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; }
-.otp-coupon__script { width: 100%; margin: 0; overflow: hidden; font-size: 22px; line-height: 1.15; white-space: nowrap; text-overflow: ellipsis; }
-.otp-coupon__code {
-  position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; margin-top: auto; padding: 4px 10px;
-  border-radius: 99px; background: var(--copy-bg, var(--a)); color: var(--copy-fg, var(--p));
-  font-family: var(--otp-mono), 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .04em;
-}
-.otp-coupon__code:focus-visible { outline: 2px solid var(--i); outline-offset: 2px; }
-.otp-coupon__auto { margin-top: auto; padding-top: 4px; font-size: 12px; font-weight: 700; line-height: 1.3; color: var(--kick, var(--a)); }
-.otp-coupon__side { position: relative; overflow: hidden; border-left: 2px dashed color-mix(in srgb, var(--i) 25%, transparent); border-radius: 0 16px 16px 0; }
-.otp-coupon__side img { object-fit: cover; }
-.otp-coupon__symbol { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--sym, var(--i)); font-size: 14px; font-weight: 800; line-height: 1; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .45); }
-.otp-coupon.otp--early { --sym: var(--p); }
-.otp-coupon.otp--kids { --sym: var(--i); }
-.otp-coupon.otp--visa, .otp-coupon.otp--honey { --sym: var(--a); }
-.otp-coupon.otp--group { --sym: var(--p); }
-.otp-coupon .otp-link { border-radius: 16px; }
-
-/* Bank coupon: the navy card, with the chip and the bank's official on-dark logo instead of a photo */
-.otp-coupon--bank { --p: #183A8C; --i: #F2F5FF; --kick: #FFE7A3; background: linear-gradient(135deg, #0B1F4D 0%, #183A8C 55%, #0B1F4D 100%); box-shadow: 0 10px 22px -16px rgba(10, 20, 60, .8); }
-.otp-coupon--bank::before, .otp-coupon--bank::after { content: none; }
-.otp-coupon--bank .otp-coupon__big { font-family: var(--otp-condensed); font-weight: 800; }
-.otp-coupon--bank .otp-coupon__side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 10px 8px; border-left: 1px solid rgba(255, 255, 255, .15); }
-.otp-coupon__logo { display: flex; justify-content: center; width: 100%; font-size: 12px; font-weight: 700; color: #fff; text-align: center; }
-.otp-coupon__logo .otp-bank-logo { width: 100%; max-width: 96px; height: auto; }
 
 /* no hover effects on phones */
 @media (hover: none), (max-width: 620px) {
   .otp-pass:hover { transform: none; box-shadow: 0 16px 34px -24px rgba(20, 25, 25, .6); }
   .otp-card:hover { transform: none; box-shadow: 0 16px 34px -24px rgba(10, 20, 60, .8); }
 }
-@media (prefers-reduced-motion: reduce) { .otp-pdot span { transition: none; } }
 
 /* ── Offer details popup: bottom sheet on phones, centred modal from 700px ─────────────────────── */
 .otp-link { cursor: pointer; }
