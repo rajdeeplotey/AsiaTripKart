@@ -38,8 +38,8 @@ export function MobileQuoteBar({ fromPrice, label = 'From', source, packageSlug,
   const [open, setOpen] = useState(false);
   return (
     <>
-      <div className={s.barSpacer} aria-hidden />
-      <div className={s.bar}>
+      <div className={s.barSpacer} aria-hidden data-noprint />
+      <div className={s.bar} data-noprint>
         <p className={s.barPrice}>
           <small>{label}</small>
           <strong>{inr(fromPrice)}</strong> <small style={{ display: 'inline' }}>/ person</small>

@@ -276,10 +276,10 @@ export const PACKAGES: Package[] = [
     notIncluded: BASE_EXCLUDED.filter((x) => !x.startsWith('Visa')),
     addOns: [{ title: 'Single room supplement', detail: 'Your own room throughout.', fromPrice: 22999 }],
     hotelsByTier: {
-      standard: [{ city: 'Bangkok', name: 'Grand Sukhumvit Hotel', stars: 4, nights: 2 }, { city: 'Pattaya', name: 'Mercure Pattaya Ocean Resort', stars: 4, nights: 2 }, { city: 'Phuket', name: 'Patong Merlin Hotel', stars: 4, nights: 3 }, { city: 'Krabi', name: 'Aonang Villa Resort', stars: 4, nights: 1 }],
+      premium: [{ city: 'Bangkok', name: 'Grand Sukhumvit Hotel', stars: 4, nights: 2 }, { city: 'Pattaya', name: 'Mercure Pattaya Ocean Resort', stars: 4, nights: 2 }, { city: 'Phuket', name: 'Patong Merlin Hotel', stars: 4, nights: 3 }, { city: 'Krabi', name: 'Aonang Villa Resort', stars: 4, nights: 1 }],
     },
-    pricesByTier: { standard: { twin: 79999, triple: 77999, single: 102999, childWithBed: 68999, childNoBed: 59999 } },
-    defaultTier: 'standard',
+    pricesByTier: { premium: { twin: 79999, triple: 77999, single: 102999, childWithBed: 68999, childNoBed: 59999 } },
+    defaultTier: 'premium',
     taxes: 'extra',
     departures: { kind: 'fixed', dates: ['2026-12-06', '2026-12-20', '2027-01-10', '2027-01-24', '2027-02-14', '2027-03-07'], prices: { '2026-12-20': 89999, '2027-01-10': 74999, '2027-03-07': 74999 } },
     popularity: 5,
