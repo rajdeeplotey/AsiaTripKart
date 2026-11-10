@@ -2,10 +2,11 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { MAX_OFFERS_PER_TAB, OFFER_TABS, type BankRef, type Offer, type OfferTab } from '@/data/offers';
 import { formatOfferDate } from '@/lib/offer-terms';
+import { useDetentFeedback } from '@/hooks/useDetentFeedback';
 import { OfferDetails } from './OfferDetails';
 import './offers-themed-passes.css';
 
@@ -120,6 +121,21 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
     setOut((prev) => (prev.size === next.size && [...next].every((id) => prev.has(id)) ? prev : next));
   }, [single]);
 
+  // Detent feedback: one tick each time a different column reaches the snap point (scrollLeft / column step, as the
+  // first column sits there at scrollLeft 0), so a fast swipe past 3 columns gives 3 ticks. Only scrolling ticks;
+  // resizes and the reset on a tab change just note the current column.
+  const { tick, muted, setMuted } = useDetentFeedback();
+  const detentCol = useRef(0);
+  const scrolled = useRef(false);
+  const detent = useRef<(silent: boolean) => void>(() => {});
+  detent.current = (silent) => {
+    const el = track.current, step = columnStep();
+    if (!el || !step) return;
+    const col = Math.round(el.scrollLeft / step);
+    if (!silent && col !== detentCol.current) tick(Math.abs(col - detentCol.current));
+    detentCol.current = col;
+  };
+
   // At most one measurement per frame (scroll, resize, tab change).
   const frame = useRef(0);
   const schedule = useCallback(() => {
@@ -127,15 +143,23 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
     frame.current = requestAnimationFrame(() => {
       frame.current = 0;
       measure();
+      detent.current(!scrolled.current);
+      scrolled.current = false;
     });
   }, [measure]);
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  const onRailScroll = () => {
+    scrolled.current = true;
+    schedule();
+  };
 
-  // A new tab starts at the beginning; edges and fades are worked out again for its cards.
+  // A new tab starts at the beginning (instantly, not with the rail's smooth scrolling, so it gives no ticks); edges
+  // and fades are worked out again for its cards.
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    el.scrollLeft = 0;
+    el.scrollTo({ left: 0, behavior: 'instant' });
+    detentCol.current = 0;
     measure();
     const ro = new ResizeObserver(schedule);
     ro.observe(el);
@@ -409,7 +433,18 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
             <h2 id={`${baseId}-title`} className="otp-title">{title}</h2>
             {subtitle && <p className="otp-sub">{subtitle}</p>}
           </div>
-          {tabList}
+          <div className="otp-tools">
+            {tabList}
+            <button
+              type="button"
+              className="otp-mute"
+              aria-label={muted ? 'Unmute slider sounds' : 'Mute slider sounds'}
+              title={muted ? 'Unmute slider sounds' : 'Mute slider sounds'}
+              onClick={() => setMuted(!muted)}
+            >
+              {muted ? <VolumeX aria-hidden size={17} strokeWidth={2} /> : <Volume2 aria-hidden size={17} strokeWidth={2} />}
+            </button>
+          </div>
         </div>
         <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} ref={box} className="otp-slider">
           <div
@@ -418,7 +453,7 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
             aria-label="Offers"
             tabIndex={0}
             className={`otp-rail${single ? ' is-single' : ''}${!edges.start || !edges.end ? ' can-drag' : ''}`}
-            onScroll={schedule}
+            onScroll={onRailScroll}
             onKeyDown={onTrackKey}
             onPointerDown={onRailPointerDown}
             onPointerMove={onRailPointerMove}

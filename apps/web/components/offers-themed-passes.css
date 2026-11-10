@@ -21,6 +21,11 @@
 .otp-tab { padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink-600); transition: background-color .2s, color .2s; }
 .otp-tab:hover { color: rgb(var(--ink-900-rgb)); }
 .otp-tab[aria-selected='true'] { background: var(--brand-primary); color: #fff; }
+/* Tabs + the slider's sound toggle (a small round button in the tabs' style) */
+.otp-tools { display: flex; align-items: center; gap: 8px; }
+.otp-mute { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 999px; background: rgb(var(--surface-rgb)); box-shadow: var(--shadow-card); color: var(--ink-600); transition: color .2s; }
+.otp-mute:hover { color: rgb(var(--ink-900-rgb)); }
+.otp-mute:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* ── Slider ───────────────────────────────────────────────────────────
    Two rows that fill column by column (top, bottom, next column), scrolled sideways by hand only, and one row of

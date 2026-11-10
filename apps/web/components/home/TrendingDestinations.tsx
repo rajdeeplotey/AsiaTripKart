@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, Building2, ChevronLeft, ChevronRight, CreditCard, Flame, Globe, Headset, Heart, IdCard, Plane, Star,
@@ -74,6 +74,50 @@ export function TrendingDestinations() {
     row.scrollBy({ left: dir * ((card?.offsetWidth ?? row.clientWidth) + gap), behavior: reduce ? 'auto' : 'smooth' });
   };
 
+  // Mouse drag: grab the row with the cursor and swipe it (touch keeps the browser's own swipe). While dragging, snap is
+  // switched off inline; on release the row settles on a card, moving on to the next one in the drag direction once it
+  // is dragged past 20% of a card. A drag never opens the card it started on.
+  const drag = useRef<{ x: number; left: number; id: number; moved: boolean } | null>(null);
+  const dragged = useRef(false);
+  const onRowPointerDown = (e: React.PointerEvent<HTMLUListElement>) => {
+    dragged.current = false;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !row || row.scrollWidth <= row.clientWidth) return;
+    drag.current = { x: e.clientX, left: row.scrollLeft, id: e.pointerId, moved: false };
+  };
+  const onRowPointerMove = (e: React.PointerEvent<HTMLUListElement>) => {
+    const d = drag.current;
+    if (!d || !row) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved) {
+      if (Math.abs(dx) < 6) return;
+      d.moved = true;
+      row.setPointerCapture(d.id);
+      Object.assign(row.style, { scrollSnapType: 'none', cursor: 'grabbing', userSelect: 'none' });
+      window.getSelection()?.removeAllRanges();
+    }
+    row.scrollLeft = d.left - dx;
+  };
+  const onRowPointerEnd = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d?.moved || !row) return;
+    dragged.current = true; // swallow the click that follows this release
+    if (row.hasPointerCapture(d.id)) row.releasePointerCapture(d.id);
+    const card = row.querySelector('li');
+    const stepPx = (card?.offsetWidth ?? row.clientWidth) + (parseFloat(getComputedStyle(row).columnGap) || 0);
+    const pos = row.scrollLeft / stepPx;
+    const index = row.scrollLeft > d.left ? Math.ceil(pos - 0.2) : Math.floor(pos + 0.2);
+    const left = Math.min(row.scrollWidth - row.clientWidth, Math.max(0, index * stepPx));
+    Object.assign(row.style, { scrollSnapType: '', cursor: '', userSelect: '' });
+    row.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const onRowClickCapture = (e: React.MouseEvent<HTMLUListElement>) => {
+    if (!dragged.current) return;
+    dragged.current = false;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
   const arrow = 'td-arrow absolute top-1/2 z-[2] hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-pill bg-surface text-ink-900 shadow-card transition-[opacity,visibility,box-shadow] duration-200 hover:shadow-card-hover md:grid';
 
   return (
@@ -130,7 +174,17 @@ export function TrendingDestinations() {
               exit={reduce ? { opacity: 0 } : { opacity: 0, x: -24 }}
               transition={{ duration: reduce ? 0.12 : 0.28, ease: [0.2, 0, 0, 1] }}
             >
-              <ul ref={setRow} className="td-row no-scrollbar" aria-label={`${TRENDING_TABS.find((t) => t.id === tab)!.label} destinations`}>
+              <ul
+                ref={setRow}
+                className={`td-row no-scrollbar${edges.start && edges.end ? '' : ' can-drag'}`}
+                aria-label={`${TRENDING_TABS.find((t) => t.id === tab)!.label} destinations`}
+                onPointerDown={onRowPointerDown}
+                onPointerMove={onRowPointerMove}
+                onPointerUp={onRowPointerEnd}
+                onPointerCancel={onRowPointerEnd}
+                onClickCapture={onRowClickCapture}
+                onDragStart={(e) => e.preventDefault()}
+              >
                 {list.map((d, i) => (
                   <Card key={d.slug} d={d} rank={i + 1} />
                 ))}

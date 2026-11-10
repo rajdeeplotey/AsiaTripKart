@@ -43,6 +43,8 @@
 @media (min-width: 768px) {
   .td-row { padding-inline: 4px; margin-inline: -4px; scroll-padding-inline: 4px; }
 }
+/* Mouse users can grab and drag the row (component: onRowPointer*); the cards keep their link cursor. */
+@media (hover: hover) and (pointer: fine) { .td-row.can-drag { cursor: grab; } }
 
 .td-item {
   flex: 0 0 calc((100% - var(--td-gap)) / 1.4); /* mobile: 1.4 cards, the next one peeks */
