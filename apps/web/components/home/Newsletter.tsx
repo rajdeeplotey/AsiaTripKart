@@ -26,7 +26,7 @@ export function Newsletter() {
           )}
         </div>
         <div className="lg:justify-self-end">
-          <p className="font-display text-h3 text-white">The AsiaVoyage app</p>
+          <p className="font-display text-h3 text-white">The AsiaTripKart app</p>
           <p className="mt-1 text-white/90">Your itinerary offline, live trip updates and one-tap support.</p>
           <div className="mt-5 flex flex-wrap gap-3">
             {['App Store', 'Google Play'].map((s) => (

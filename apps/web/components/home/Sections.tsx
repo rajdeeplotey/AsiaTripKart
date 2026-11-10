@@ -156,7 +156,7 @@ export function ThingsToDo() {
 export function WhyUs() {
   return (
     <section className="section container-av pb-0 lg:pb-0" aria-label="Why book with us">
-      <SectionHeading eyebrow="Why AsiaVoyage" title="Travel with people who know Asia" />
+      <SectionHeading eyebrow="Why AsiaTripKart" title="Travel with people who know Asia" />
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {valueProps.map((v) => (
           <li key={v.title} className="flex gap-4 rounded-card border border-line bg-surface p-6">

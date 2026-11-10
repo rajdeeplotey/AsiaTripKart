@@ -19,21 +19,13 @@ const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700
 
 export const metadata: Metadata = {
   metadataBase: new URL('http://localhost:3000'),
-  title: { default: 'AsiaVoyage | Tour Packages, Holidays & Things To Do Across Asia', template: '%s | AsiaVoyage' },
+  title: { default: 'AsiaTripKart | Tour Packages, Holidays & Things To Do Across Asia', template: '%s | AsiaTripKart' },
   description:
     'Handcrafted holiday packages, honeymoons, group tours and things to do across 48 Asian countries. Local experts, no hidden costs and 24×7 on-trip support.',
   robots: { index: false, follow: false }, // dev preview
 };
 
 export const viewport: Viewport = { themeColor: '#0F6B5C' };
-
-const orgJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'TravelAgency',
-  name: 'AsiaVoyage',
-  url: 'http://localhost:3000',
-  areaServed: 'Asia',
-};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -46,7 +38,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <MobileTabBar />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </body>
     </html>
   );

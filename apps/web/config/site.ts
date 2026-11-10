@@ -1,0 +1,109 @@
+/**
+ * Company facts shown in the footer and the Organization JSON-LD. Fill these in with real values only.
+ * Anything left `null` (or empty) is hidden on the site; never put placeholder text here.
+ */
+
+export type PaymentMethod = 'upi' | 'visa' | 'mastercard' | 'rupay' | 'amex' | 'netbanking' | 'emi';
+export type SocialNetwork = 'instagram' | 'facebook' | 'youtube' | 'linkedin' | 'x' | 'whatsapp';
+
+export type SiteConfig = {
+  name: string;
+  url: string;
+  /** One-line brand promise under the footer logo. */
+  promise: string;
+  contact: {
+    /** E.164 format, e.g. '+911234567890'. Shown as "Call us 24×7". */
+    phone: string | null;
+    /** How the phone number is printed, e.g. '+91 12345 67890'. Falls back to `phone`. */
+    phoneDisplay: string | null;
+    /** WhatsApp number in E.164 format without spaces, e.g. '+911234567890'. */
+    whatsapp: string | null;
+    email: string | null;
+    /** Office cities for the "Visit us" card, e.g. ['New Delhi', 'Mumbai']. */
+    officeCities: string[];
+    /** Optional page or map link for the "Visit us" card. */
+    officesHref: string | null;
+    /** Registered office for the JSON-LD address. */
+    address: { street: string; city: string; region: string; postalCode: string; country: string } | null;
+    /** Customer-support hours. */
+    hours: string | null;
+  };
+  legal: {
+    /** Registered company name, e.g. 'AsiaTripKart Travels Pvt Ltd'. */
+    companyName: string | null;
+    /** Company registration number (CIN), shown in the legal bar. */
+    cin: string | null;
+    gstin: string | null;
+    /** Tourism registration shown as a trust badge, e.g. 'Ministry of Tourism approved · Reg. no. …'. */
+    tourismRegistration: string | null;
+  };
+  /** Public profile URLs. Networks without a URL are not shown. */
+  social: Record<SocialNetwork, string | null>;
+  /** Methods our payment gateway supports. Set any to false to hide it from "We accept". */
+  payments: Record<PaymentMethod, boolean>;
+  /** Pages that exist yet; links to missing pages stay hidden. */
+  pages: {
+    about: string | null;
+    careers: string | null;
+    stories: string | null;
+    contact: string | null;
+    faqs: string | null;
+    cancellation: string | null;
+    terms: string | null;
+    privacy: string | null;
+    grievance: string | null;
+  };
+};
+
+export const SITE: SiteConfig = {
+  name: 'AsiaTripKart',
+  url: 'http://localhost:3000', // TODO: production domain
+  promise: 'Premium holidays across Asia, planned by local experts and supported 24×7 on your trip.',
+  contact: {
+    phone: null, // TODO
+    phoneDisplay: null,
+    whatsapp: null, // TODO
+    email: null, // TODO
+    officeCities: [], // TODO
+    officesHref: null,
+    address: null, // TODO
+    hours: 'Daily, 09:00–21:00 IST', // TODO: confirm (same hours as the Thailand enquiry forms)
+  },
+  legal: {
+    companyName: null, // TODO
+    cin: null, // TODO
+    gstin: null, // TODO
+    tourismRegistration: null, // TODO
+  },
+  social: {
+    instagram: null, // TODO
+    facebook: null,
+    youtube: null,
+    linkedin: null,
+    x: null,
+    whatsapp: null, // uses contact.whatsapp when set
+  },
+  payments: {
+    upi: true,
+    visa: true,
+    mastercard: true,
+    rupay: true,
+    amex: true,
+    netbanking: true,
+    emi: true,
+  },
+  pages: {
+    about: null,
+    careers: null,
+    stories: null,
+    contact: null,
+    faqs: null,
+    cancellation: null,
+    terms: null,
+    privacy: null,
+    grievance: null,
+  },
+};
+
+/** wa.me link for a WhatsApp number in E.164 format. */
+export const whatsappHref = (n: string) => `https://wa.me/${n.replace(/\D/g, '')}`;

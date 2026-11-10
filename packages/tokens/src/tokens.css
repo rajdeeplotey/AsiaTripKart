@@ -16,6 +16,16 @@
   --brand-accent-text: #C2410C; /* price highlights on light surfaces */
   --brand-gold: #E8B84A;        /* fills only; text on it = ink-900 */
 
+  /* Footer (from the AsiaTripKart logo: navy, amber, orange). Always dark, so no dark-mode override. */
+  --footer-navy: #052943;
+  --footer-navy-deep: #031B2E;
+  --footer-amber: #FCB213;      /* accents, active tab, icons; 8.9:1 on navy */
+  --footer-orange: #EE7414;     /* Subscribe fill (navy label 4.6:1), heading accent words (4.6:1 on navy) */
+  --footer-ink: #F5F7FA;
+  --footer-muted: #B7C3D0;      /* 9.4:1 on navy */
+  --footer-line: rgba(255, 255, 255, 0.14);
+  --footer-silhouette: #0B1E35; /* landmark panorama */
+
   /* Ink */
   --ink-900: #111827;
   --ink-900-rgb: 17 24 39;

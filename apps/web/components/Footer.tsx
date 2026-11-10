@@ -1,57 +1,187 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { Logo } from '@/components/ui/Logo';
+import { CalendarClock, Clock, Headset, Landmark, Lock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { SITE, whatsappHref, type PaymentMethod, type SocialNetwork } from '@/config/site';
+import { BackToTop } from '@/components/footer/BackToTop';
+import { ExploreTabs } from '@/components/footer/ExploreTabs';
+import { LinkColumns } from '@/components/footer/LinkColumns';
+import { NewsletterForm } from '@/components/footer/NewsletterForm';
+import { SOCIAL, SocialIcon } from '@/components/footer/SocialIcon';
+import { COLUMNS, EXPLORE_TABS } from '@/components/footer/links';
+import s from '@/components/footer/footer.module.css';
 
-const COLUMNS = [
-  { heading: 'Top destinations', links: ['Thailand', 'Bali', 'Maldives', 'Dubai', 'Japan', 'Vietnam', 'Singapore', 'Sri Lanka'].map((d) => ({ label: `${d} packages`, href: `/tour-packages?q=${encodeURIComponent(d)}` })) },
-  { heading: 'Holidays by theme', links: ['Honeymoon', 'Family', 'Adventure', 'Luxury', 'Pilgrimage', 'Wellness', 'Group tours'].map((t) => ({ label: t, href: `/tour-packages?theme=${t.toLowerCase().replace(' ', '-')}` })) },
-  { heading: 'Company', links: [{ label: 'About us', href: '/#about' }, { label: 'Careers', href: '/#careers' }, { label: 'Travel stories', href: '/#stories' }, { label: 'Photo credits', href: '/credits' }], then: { heading: 'For business', links: [{ label: 'MICE & corporate', href: '/#plan-my-trip' }] } },
-  { heading: 'Support', links: [{ label: 'Contact us', href: '/#footer' }, { label: 'Cancellation policy', href: '/#legal' }, { label: 'Terms & conditions', href: '/#legal' }, { label: 'Privacy policy', href: '/#legal' }, { label: 'Grievance officer', href: '/#legal' }] },
-];
+/**
+ * Official acceptance marks in public/images/payments/ (see CREDITS.md there), shown unaltered on white tiles.
+ * `file: null` = no official file on hand, so the slot shows the brand name as text instead.
+ */
+const PAYMENT_MARKS: Record<Exclude<PaymentMethod, 'netbanking' | 'emi'>, { label: string; file: string | null; w: number; h: number }> = {
+  upi: { label: 'UPI', file: null, w: 0, h: 0 },
+  visa: { label: 'Visa', file: '/images/payments/visa.svg', w: 295, h: 144 },
+  mastercard: { label: 'Mastercard', file: null, w: 0, h: 0 },
+  rupay: { label: 'RuPay', file: null, w: 0, h: 0 },
+  amex: { label: 'American Express', file: '/images/payments/amex.png', w: 700, h: 700 },
+};
+const PAYMENT_ORDER: PaymentMethod[] = ['upi', 'visa', 'mastercard', 'rupay', 'amex', 'netbanking', 'emi'];
+const SOCIAL_ORDER: SocialNetwork[] = ['instagram', 'facebook', 'youtube', 'linkedin', 'x', 'whatsapp'];
+
+const LOGO = { src: '/brand/asiatripkart-horizontal-white.png', width: 1600, height: 196 };
+
+function contactCards() {
+  const { phone, phoneDisplay, whatsapp, officeCities, officesHref } = SITE.contact;
+  const cards: { key: string; href?: string; external?: boolean; icon: React.ReactNode; title: string; sub: string }[] = [];
+  if (phone) cards.push({ key: 'call', href: `tel:${phone}`, icon: <Phone />, title: 'Call us 24×7', sub: phoneDisplay ?? phone });
+  if (whatsapp) cards.push({ key: 'wa', href: whatsappHref(whatsapp), external: true, icon: <MessageCircle />, title: 'WhatsApp us', sub: 'Replies in minutes' });
+  if (officeCities.length) {
+    cards.push({
+      key: 'visit', href: officesHref ?? undefined, icon: <MapPin />, title: 'Visit us',
+      sub: officeCities.length > 2 ? `${officeCities.length} cities` : officeCities.join(' · '),
+    });
+  }
+  return cards;
+}
+
+function socialLinks() {
+  return SOCIAL_ORDER.flatMap((n) => {
+    const url = n === 'whatsapp' ? SITE.social.whatsapp ?? (SITE.contact.whatsapp ? whatsappHref(SITE.contact.whatsapp) : null) : SITE.social[n];
+    return url ? [{ network: n, url }] : [];
+  });
+}
+
+function orgJsonLd(socials: { url: string }[]) {
+  const { phone, email, address } = SITE.contact;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TravelAgency',
+    name: SITE.name,
+    ...(SITE.legal.companyName ? { legalName: SITE.legal.companyName } : {}),
+    url: SITE.url,
+    logo: `${SITE.url}/brand/asiatripkart-horizontal.png`,
+    areaServed: 'Asia',
+    ...(phone ? { telephone: phone } : {}),
+    ...(email ? { email } : {}),
+    ...(address
+      ? { address: { '@type': 'PostalAddress', streetAddress: address.street, addressLocality: address.city, addressRegion: address.region, postalCode: address.postalCode, addressCountry: address.country } }
+      : {}),
+    ...(socials.length ? { sameAs: socials.map((x) => x.url) } : {}),
+  };
+}
 
 export function Footer() {
+  const cards = contactCards();
+  const socials = socialLinks();
+  const { email, hours } = SITE.contact;
+  const { companyName, cin, tourismRegistration } = SITE.legal;
+  const payments = PAYMENT_ORDER.filter((m) => SITE.payments[m]);
+  const legalLine = [companyName, cin ? `CIN ${cin}` : null].filter(Boolean).join(' · ');
+  const year = new Date().getFullYear();
+
   return (
-    <footer id="footer" className="bg-ink-900 text-white/80">
-      <div className="container-av grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
-        <div className="sm:col-span-2 lg:col-span-1">
-          <Logo inverted stacked />
-          <p className="mt-4 max-w-xs text-small">Premium holidays and experiences across Asia, planned by local experts.</p>
-          <ul className="mt-6 space-y-3 text-small">
-            <li><a href="tel:+911800000000" className="flex items-center gap-2 hover:text-white"><Phone aria-hidden className="h-4 w-4" /> 1800 000 000 (24×7)</a></li>
-            <li><a href="https://wa.me/911800000000" className="flex items-center gap-2 hover:text-white"><MessageCircle aria-hidden className="h-4 w-4" /> WhatsApp</a></li>
-            <li><a href="mailto:hello@asiavoyage.example" className="flex items-center gap-2 hover:text-white"><Mail aria-hidden className="h-4 w-4" /> hello@asiavoyage.example</a></li>
-            <li className="flex items-center gap-2"><MapPin aria-hidden className="h-4 w-4" /> New Delhi · Mumbai · Dubai · Singapore</li>
-          </ul>
+    <footer id="footer" className={s.footer}>
+      <div className={s.in}>
+        {/* a) newsletter + contact */}
+        <div className={`${s.top} ${cards.length ? '' : s.topSolo}`}>
+          <div>
+            <p className={s.kick}>Stay inspired</p>
+            <h2 className={s.h2}>Get <em>travel deals</em> and trip ideas in your inbox</h2>
+            <NewsletterForm />
+          </div>
+          {cards.length ? (
+            <ul id="footer-contact" className={s.contact} aria-label="Contact us">
+              {cards.map((c) => {
+                const inner = (
+                  <>
+                    <span className={s.ic} aria-hidden>{c.icon}</span>
+                    <span className={s.cpText}><b>{c.title}</b><span>{c.sub}</span></span>
+                  </>
+                );
+                return (
+                  <li key={c.key}>
+                    {c.href ? (
+                      <a className={s.cp} href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>{inner}</a>
+                    ) : (
+                      <div className={s.cp}>{inner}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
         </div>
-        {COLUMNS.map((c) => (
-          <nav key={c.heading} aria-label={c.heading}>
-            <p className="font-semibold text-white">{c.heading}</p>
-            <ul className="mt-4 space-y-2.5 text-small">
-              {c.links.map((l) => (
-                <li key={l.label}><Link href={l.href} className="hover:text-white hover:underline">{l.label}</Link></li>
+
+        {/* b) tabbed SEO links */}
+        <ExploreTabs tabs={EXPLORE_TABS} />
+
+        {/* c) brand + link columns */}
+        <div className={s.cols}>
+          <div className={s.brand}>
+            <Link href="/" className={s.logo}>
+              <Image src={LOGO.src} alt="AsiaTripKart" width={LOGO.width} height={LOGO.height} sizes="180px" />
+            </Link>
+            <p>{SITE.promise}</p>
+            {email || hours ? (
+              <ul>
+                {email ? <li><Mail aria-hidden /><a href={`mailto:${email}`}>{email}</a></li> : null}
+                {hours ? <li><Clock aria-hidden /><span>{hours}</span></li> : null}
+              </ul>
+            ) : null}
+          </div>
+          <LinkColumns columns={COLUMNS} />
+        </div>
+
+        {/* d) trust + payments */}
+        <div className={s.trust}>
+          <ul className={s.badges} aria-label="Why book with us">
+            {tourismRegistration ? <li className={s.bdg}><ShieldCheck aria-hidden />{tourismRegistration}</li> : null}
+            <li className={s.bdg}><Lock aria-hidden />Secure payments</li>
+            <li className={s.bdg}><Headset aria-hidden />24×7 on-trip support</li>
+          </ul>
+          {payments.length ? (
+            <div className={s.pay}>
+              <small id="footer-pay">We accept</small>
+              <ul aria-labelledby="footer-pay">
+                {payments.map((m) => {
+                  if (m === 'netbanking' || m === 'emi') {
+                    const Icon = m === 'netbanking' ? Landmark : CalendarClock;
+                    return <li key={m} className={`${s.pm} ${s.pmText}`}><Icon aria-hidden />{m === 'netbanking' ? 'Net banking' : 'EMI'}</li>;
+                  }
+                  const mark = PAYMENT_MARKS[m];
+                  return (
+                    <li key={m} className={`${s.pm} ${mark.file ? s.pmLogo : s.pmText}`}>
+                      {mark.file ? <Image src={mark.file} alt={mark.label} width={mark.w} height={mark.h} unoptimized /> : mark.label}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+
+        {/* e) legal bar */}
+        <div className={s.legal}>
+          <p>
+            © {year} AsiaTripKart. All rights reserved.
+            {legalLine ? <span className={s.legalName}> · {legalLine}</span> : null}
+          </p>
+          {socials.length ? (
+            <ul className={s.soc} aria-label="AsiaTripKart on social media">
+              {socials.map(({ network, url }) => (
+                <li key={network}>
+                  <a href={url} target="_blank" rel="noopener" aria-label={`AsiaTripKart on ${SOCIAL[network].name}`}>
+                    <SocialIcon network={network} />
+                  </a>
+                </li>
               ))}
             </ul>
-            {c.then && (
-              <>
-                <p className="mt-6 font-semibold text-white">{c.then.heading}</p>
-                <ul className="mt-4 space-y-2.5 text-small">
-                  {c.then.links.map((l) => (
-                    <li key={l.label}><Link href={l.href} className="hover:text-white hover:underline">{l.label}</Link></li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </nav>
-        ))}
-      </div>
-      <div className="border-t border-white/10">
-        <div className="container-av flex flex-col gap-3 py-6 text-micro sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 AsiaVoyage (working title). Preview build with sample content.</p>
-          <p className="flex flex-wrap gap-4">
-            <span>Instagram</span><span>YouTube</span><span>Facebook</span><span>LinkedIn</span>
-          </p>
+          ) : null}
+          <BackToTop />
         </div>
       </div>
+
+      {/* f) sunset landmark panorama (decorative) */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- plain SVG file, nothing for the image optimiser to do */}
+      <img className={s.pano} src="/images/footer/asia-skyline.svg" alt="" aria-hidden="true" width={1440} height={200} loading="lazy" decoding="async" />
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd(socials)) }} />
     </footer>
   );
 }
