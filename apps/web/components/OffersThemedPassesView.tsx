@@ -12,8 +12,10 @@ import './offers-themed-passes.css';
 const DAY = 86_400_000;
 const SOON_DAYS = 7;
 const COPIED_MS = 1500;
-// A card counts as fully visible in the slider from 95% in view; below that it is a faded "peek" card.
-const FULL_RATIO = 0.95;
+// Slider fades (see measure() in the component): one-row layout up to 1000px, as in the CSS.
+const NARROW_MQ = '(max-width: 1000px)';
+const EDGE_TOLERANCE = 4; // px a card may stick out of the content container and still be crisp
+const IN_VIEW_RATIO = 0.6; // share of a card on screen (one-row layout) for it to count as the card in view
 
 /** Whole days left (0 = ends today), counting to the end of the offer's last day in the visitor's time zone. */
 const daysLeft = (ends: string, now: number) => {
@@ -64,8 +66,8 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   const [detail, setDetail] = useState<Offer | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const openDetails = (o: Offer) => (e: MouseEvent<HTMLElement>) => {
-    // A faded (partly visible) card only scrolls fully into view; a click once it is fully visible opens the offer.
-    if (peek.has(o.id)) {
+    // A faded card (outside the content area) only scrolls into it; a click once it is crisp opens the offer.
+    if (out.has(o.id)) {
       const card = e.currentTarget.closest('article');
       if (card) revealCard(card);
       return;
@@ -85,51 +87,65 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   }, []);
 
   const track = useRef<HTMLDivElement>(null);
+  // The slider box is the content container's width; on desktop the track bleeds past it to the screen's right edge.
+  const box = useRef<HTMLDivElement>(null);
   // 1–2 offers: one row, no arrows, no fades.
   const single = list.length <= 2;
   const [edges, setEdges] = useState({ start: true, end: true });
-  const [peek, setPeek] = useState<Set<string>>(() => new Set());
+  // Cards shown faded: on desktop those not fully inside the content container (4px tolerance); up to 1000px, every
+  // card except the one in view (at least 60% on screen, or its centre on screen).
+  const [out, setOut] = useState<Set<string>>(() => new Set());
 
   const measure = useCallback(() => {
-    const el = track.current;
-    if (!el) return;
+    const el = track.current, area = box.current;
+    if (!el || !area) return;
     const max = el.scrollWidth - el.clientWidth;
     setEdges((prev) => {
       const next = { start: el.scrollLeft <= 2, end: el.scrollLeft >= max - 2 };
       return prev.start === next.start && prev.end === next.end ? prev : next;
     });
-  }, []);
+    const next = new Set<string>();
+    if (!single) {
+      const narrow = window.matchMedia(NARROW_MQ).matches;
+      const c = area.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth;
+      el.querySelectorAll<HTMLElement>('[data-offer]').forEach((card) => {
+        const r = card.getBoundingClientRect();
+        const crisp = narrow
+          ? (Math.min(r.right, vw) - Math.max(r.left, 0)) / r.width >= IN_VIEW_RATIO || ((r.left + r.right) / 2 >= 0 && (r.left + r.right) / 2 <= vw)
+          : r.left >= c.left - EDGE_TOLERANCE && r.right <= c.right + EDGE_TOLERANCE;
+        if (!crisp && card.dataset.offer) next.add(card.dataset.offer);
+      });
+    }
+    setOut((prev) => (prev.size === next.size && [...next].every((id) => prev.has(id)) ? prev : next));
+  }, [single]);
+
+  // At most one measurement per frame (scroll, resize, tab change).
+  const frame = useRef(0);
+  const schedule = useCallback(() => {
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      measure();
+    });
+  }, [measure]);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   // A new tab starts at the beginning; edges and fades are worked out again for its cards.
   useEffect(() => {
     const el = track.current;
     if (!el) return;
     el.scrollLeft = 0;
-    setPeek(new Set());
     measure();
-    const ro = new ResizeObserver(measure);
+    const ro = new ResizeObserver(schedule);
     ro.observe(el);
-    if (single) return () => ro.disconnect();
-    const io = new IntersectionObserver(
-      (entries) =>
-        setPeek((prev) => {
-          const next = new Set(prev);
-          for (const e of entries) {
-            const id = (e.target as HTMLElement).dataset.offer;
-            if (!id) continue;
-            if (e.intersectionRatio < FULL_RATIO) next.add(id);
-            else next.delete(id);
-          }
-          return next.size === prev.size && [...next].every((id) => prev.has(id)) ? prev : next;
-        }),
-      { root: el, threshold: [0, FULL_RATIO] },
-    );
-    el.querySelectorAll('[data-offer]').forEach((c) => io.observe(c));
+    if (box.current) ro.observe(box.current);
+    window.addEventListener('resize', schedule);
     return () => {
       ro.disconnect();
-      io.disconnect();
+      window.removeEventListener('resize', schedule);
     };
-  }, [list, single, measure]);
+  }, [list, measure, schedule]);
 
   /** One column: a card's width plus the column gap. */
   const columnStep = () => {
@@ -140,12 +156,19 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   };
   const behavior = (): ScrollBehavior => (reducedMotion ? 'auto' : 'smooth');
   const scrollColumns = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * columnStep(), behavior: behavior() });
-  // The track is the cards' offset parent, so offsetLeft is a card's position in the scrolled content.
+  // Desktop: scroll just far enough to bring the card inside the content container. Up to 1000px: snap it to the start.
+  // (The track is the cards' offset parent, so offsetLeft is a card's position in the scrolled content.)
   const revealCard = (card: HTMLElement) => {
-    const el = track.current;
-    if (!el) return;
-    const pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
-    el.scrollTo({ left: card.offsetLeft - pad, behavior: behavior() });
+    const el = track.current, area = box.current;
+    if (!el || !area) return;
+    if (window.matchMedia(NARROW_MQ).matches) {
+      const pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
+      el.scrollTo({ left: card.offsetLeft - pad, behavior: behavior() });
+      return;
+    }
+    const r = card.getBoundingClientRect(), c = area.getBoundingClientRect();
+    const by = r.right > c.right ? r.right - c.right : r.left < c.left ? r.left - c.left : 0;
+    if (by) el.scrollBy({ left: by, behavior: behavior() });
   };
   const onTrackKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget) return; // keys on a card, Copy or T&Cs keep their own behaviour
@@ -290,7 +313,7 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   const pass = (o: Offer) => {
     const days = soonDays(o);
     return (
-      <article key={o.id} data-offer={o.id} className={`otp-pass otp--${o.theme}${o.featured ? ' is-featured' : ''}${peek.has(o.id) ? ' is-peek' : ''}`}>
+      <article key={o.id} data-offer={o.id} className={`otp-pass otp--${o.theme}${o.featured ? ' is-featured' : ''}${out.has(o.id) ? ' is-out' : ''}`}>
         {cardLink(o)}
         {o.featured && <span className="otp-ribbon" aria-hidden>Best deal</span>}
         <div className="otp-photo">
@@ -335,7 +358,7 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   };
 
   const bankCard = (o: Offer) => (
-    <article key={o.id} data-offer={o.id} className={`otp-card${peek.has(o.id) ? ' is-peek' : ''}`}>
+    <article key={o.id} data-offer={o.id} className={`otp-card${out.has(o.id) ? ' is-out' : ''}`}>
       {cardLink(o)}
       <div className="otp-card__main">
         <div className="otp-card__top">
@@ -392,14 +415,14 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
           </div>
           {tabList}
         </div>
-        <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} className="otp-slider">
+        <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} ref={box} className="otp-slider">
           <div
             ref={track}
             role="region"
             aria-label="Offers"
             tabIndex={0}
-            className={`otp-rail${single ? ' is-single' : ''}${!single && !edges.start ? ' fade-left' : ''}${!single && !edges.end ? ' fade-right' : ''}${!edges.start || !edges.end ? ' can-drag' : ''}`}
-            onScroll={measure}
+            className={`otp-rail${single ? ' is-single' : ''}${!edges.start || !edges.end ? ' can-drag' : ''}`}
+            onScroll={schedule}
             onKeyDown={onTrackKey}
             onPointerDown={onRailPointerDown}
             onPointerMove={onRailPointerMove}

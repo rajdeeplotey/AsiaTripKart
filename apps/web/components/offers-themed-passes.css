@@ -23,11 +23,12 @@
 .otp-tab[aria-selected='true'] { background: var(--brand-primary); color: #fff; }
 
 /* ── Slider ───────────────────────────────────────────────────────────
-   Two rows that fill column by column (top, bottom, next column), scrolled sideways by hand only. 2.25 columns show
-   from 1280px, 1.6 from 1001px, and one row of 86%-wide cards up to 1000px. The 28px row gap keeps the notches of
-   stacked passes apart. The rail is padded (and pulled back by the same amount) so the hover lift, shadows and the
-   Best deal ribbon are not clipped by the scroll box. */
-.otp-slider { position: relative; }
+   Two rows that fill column by column (top, bottom, next column), scrolled sideways by hand only, and one row of
+   86%-wide cards up to 1000px. The 28px row gap keeps the notches of stacked passes apart. The rail is padded (and
+   pulled back by the same amount) so the hover lift, shadows and the Best deal ribbon are not clipped by the scroll box.
+   From 1001px: .otp-slider is exactly the content container's width and holds 2 full columns; the rail bleeds past it
+   to the screen's right edge, so the next column shows outside the container (the section clips the page sideways). */
+.otp-slider { position: relative; container-type: inline-size; }
 .otp-rail {
   --pad-x: 8px;
   position: relative; /* offset parent of the cards, for scrolling one into view */
@@ -45,26 +46,20 @@
 /* Mouse users can grab and drag the slider (component: onRailPointer*); the cards keep their pointer cursor. */
 @media (hover: hover) and (pointer: fine) { .otp-rail.can-drag { cursor: grab; } }
 
-/* Cards that are only partly in view are faded (class set from an IntersectionObserver in the component). */
-.otp-rail > .otp-pass, .otp-rail > .otp-card { transition: transform .3s, box-shadow .3s, opacity .35s ease, filter .35s ease; }
-.otp-rail > .is-peek { opacity: .45; filter: saturate(.85); }
-
-/* Soft edge fade, only on the side(s) with more cards. */
-.otp-rail.fade-left.fade-right {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 64px), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 64px), transparent 100%);
-}
-.otp-rail.fade-right:not(.fade-left) {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent 100%);
-  mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent 100%);
-}
-.otp-rail.fade-left:not(.fade-right) {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px);
-  mask-image: linear-gradient(to right, transparent 0, #000 24px);
-}
+/* Cards outside the content area are faded, nothing else (class set in the component's measure()). */
+.otp-rail > .otp-pass, .otp-rail > .otp-card { transition: transform .3s, box-shadow .3s, opacity .3s ease; }
+.otp-rail > .is-out { opacity: .45; }
 
 /* 1–2 offers: a single row of two, no arrows, no fades. */
-.otp-rail.is-single { grid-template-rows: auto; grid-auto-columns: calc((100% - 20px) / 2); }
+.otp-rail.is-single { grid-template-rows: auto; }
+
+@media (min-width: 1001px) {
+  .otp-rail, .otp-rail.is-single {
+    grid-auto-columns: calc((100cqw - 20px) / 2);
+    margin-right: calc(50% - 50vw);
+    padding-right: calc(50vw - 50%); /* at the end, the last column lines up with the container's right edge */
+  }
+}
 
 /* Arrows: brand circles with a white chevron, centred on the track's edges, overlapping the cards a little. */
 .otp-arrow {
@@ -78,9 +73,9 @@
 .otp-arrow--prev { left: -14px; }
 .otp-arrow--next { right: -14px; }
 
-@media (max-width: 1279px) { .otp-rail { grid-auto-columns: calc((100% - 20px) / 1.6); } }
 @media (max-width: 1000px) {
   .otp-rail, .otp-rail.is-single { grid-template-rows: 1fr; grid-auto-columns: 86%; }
+  .otp-rail > .is-out { opacity: .5; }
 }
 /* touch screens and tablet/phone widths: swipe only */
 @media (max-width: 1000px), (hover: none) and (pointer: coarse) { .otp-arrow { display: none; } }
