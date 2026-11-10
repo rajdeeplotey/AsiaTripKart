@@ -35,6 +35,7 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   /* room for the rank circle above, the hover lift and shadow below, and focus rings at the sides */
   padding: 20px 16px 28px;
   margin-inline: -16px;
@@ -43,12 +44,17 @@
 @media (min-width: 768px) {
   .td-row { padding-inline: 4px; margin-inline: -4px; scroll-padding-inline: 4px; }
 }
+/* Trackpads and mice: proximity snap, so a slow trackpad scroll is never pulled back mid-gesture. Touch keeps mandatory. */
+@media (pointer: fine) { .td-row { scroll-snap-type: x proximity; } }
+/* Only while scrolling (class set by the component, removed 150ms after the last scroll event). */
+.td-row.is-scrolling { will-change: transform; }
 /* Mouse users can grab and drag the row (component: onRowPointer*); the cards keep their link cursor. */
 @media (hover: hover) and (pointer: fine) { .td-row.can-drag { cursor: grab; } }
 
 .td-item {
   flex: 0 0 calc((100% - var(--td-gap)) / 1.4); /* mobile: 1.4 cards, the next one peeks */
   scroll-snap-align: start;
+  scroll-snap-stop: normal;
   container-type: inline-size;
 }
 @media (min-width: 768px) { .td-item { flex-basis: calc((100% - 2 * var(--td-gap)) / 3); } }
@@ -64,12 +70,28 @@
   border-radius: 50cqw 50cqw 20px 20px;
   background: var(--surface);
   box-shadow: var(--shadow-card);
-  transition: transform 0.35s var(--ease-standard), box-shadow 0.35s var(--ease-standard);
+  transition: transform 0.35s var(--ease-standard);
+  contain: layout; /* not paint: the rank circle sits half outside the card */
 }
-.td-card:hover { box-shadow: var(--shadow-card-hover); }
+/* The deeper hover shadow sits on a pseudo-element and fades in with opacity (box-shadow itself is never animated). */
+.td-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-card-hover);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-standard);
+  pointer-events: none;
+}
 .td-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 50cqw 50cqw 20px 20px; }
-@media (prefers-reduced-motion: no-preference) {
+/* Hover lift and photo zoom only with a real mouse; touch screens get no hover transforms. */
+@media (hover: hover) and (pointer: fine) {
+  .td-card:hover::after { opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .td-card:hover { transform: translateY(-6px); }
+  .td-card:hover .td-img { transform: scale(1.06); }
 }
 
 .td-photo {
@@ -77,6 +99,7 @@
   inset: 5px;
   overflow: hidden;
   isolation: isolate;
+  contain: layout paint;
   border-radius: calc(50cqw - 6px) calc(50cqw - 6px) 15px 15px;
   background: var(--line);
 }
@@ -124,8 +147,7 @@
   padding: 5px 10px;
   border: 1px solid rgb(255 255 255 / 0.18);
   border-radius: var(--radius-pill);
-  background: rgb(var(--ink-900-rgb) / 0.55);
-  backdrop-filter: blur(6px);
+  background: rgb(var(--ink-900-rgb) / 0.7); /* solid enough without a backdrop blur, which is costly while scrolling */
   font-size: clamp(10.5px, 4.4cqw, 12px);
   font-weight: 600;
   line-height: 1.2;

@@ -44,18 +44,22 @@
   grid-auto-columns: calc((100cqw - 20px) / 2);
   column-gap: 20px; row-gap: 28px;
   margin: -6px calc(var(--bleed) * -1) -22px; padding: 6px var(--bleed) 22px;
-  overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-padding-inline: var(--bleed);
+  overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--bleed);
   scrollbar-width: none;
 }
 .otp-rail::-webkit-scrollbar { display: none; }
 .otp-rail:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 18px; }
-.otp-rail > * { scroll-snap-align: start; min-width: 0; }
+.otp-rail > * { scroll-snap-align: start; scroll-snap-stop: normal; min-width: 0; }
+/* Trackpads and mice: proximity snap, so a slow trackpad scroll is never pulled back mid-gesture. Touch keeps mandatory. */
+@media (pointer: fine) { .otp-rail { scroll-snap-type: x proximity; } }
+/* Only while scrolling (class set by the component, removed 150ms after the last scroll event). */
+.otp-rail.is-scrolling { will-change: transform; }
 /* Mouse users can grab and drag the slider (component: onRailPointer*); the cards keep their pointer cursor. */
 @media (hover: hover) and (pointer: fine) { .otp-rail.can-drag { cursor: grab; } }
 
 /* Cards outside the content area are faded, nothing else (class set in the component's measure()). */
-.otp-rail > .otp-pass, .otp-rail > .otp-card { transition: transform .3s, box-shadow .3s, opacity .3s ease; }
+.otp-rail > .otp-pass, .otp-rail > .otp-card { transition: transform .3s, opacity .3s ease; }
 .otp-rail > .is-out { opacity: .45; }
 
 /* 1–2 offers: a single row of two, no arrows, no fades. */
@@ -89,15 +93,21 @@
   --fine-o: .62;
   position: relative; display: grid; grid-template-columns: 30% minmax(0, 1fr) 128px; min-height: 210px;
   background: var(--p); color: var(--i); border-radius: 16px; isolation: isolate;
-  box-shadow: 0 16px 34px -24px rgba(20, 25, 25, .6); transition: transform .3s, box-shadow .3s;
+  box-shadow: 0 16px 34px -24px rgba(20, 25, 25, .6); transition: transform .3s; contain: layout;
 }
-.otp-pass:hover, .otp-card:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -24px rgba(20, 25, 25, .65); }
+.otp-pass::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 16px; box-shadow: 0 24px 44px -24px rgba(20, 25, 25, .65); opacity: 0; transition: opacity .3s; pointer-events: none; }
+/* Hover lift only with a real mouse (no hover transforms on touch screens), and not on phone widths. */
+@media (hover: hover) and (pointer: fine) and (min-width: 621px) {
+  .otp-pass:hover, .otp-card:hover { transform: translateY(-3px); }
+  .otp-pass:hover::after { opacity: 1; }
+  .otp-card:hover { box-shadow: 0 24px 44px -24px rgba(10, 20, 60, .85); }
+}
 
 /* The whole pass is one link, stretched under the content; Copy and T&Cs sit above it. */
 .otp-link { position: absolute; inset: 0; z-index: 1; border-radius: 16px; }
 .otp-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
-.otp-photo { position: relative; overflow: hidden; border-radius: 16px 0 0 16px; }
+.otp-photo { position: relative; overflow: hidden; border-radius: 16px 0 0 16px; contain: layout paint; }
 .otp-photo img { object-fit: cover; }
 .otp-ph { position: absolute; inset: 0; background: linear-gradient(160deg, color-mix(in srgb, var(--a) 55%, var(--p)), color-mix(in srgb, var(--a) 20%, var(--p))); }
 .otp-timer { position: absolute; left: 10px; top: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; background: #E0352B; color: #fff; font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; box-shadow: 0 6px 14px -6px rgba(224, 53, 43, .7); }
@@ -165,7 +175,7 @@
 .otp-people i::before { content: ''; position: absolute; left: 2px; top: -8px; width: 8px; height: 8px; border-radius: 50%; background: var(--a); }
 
 /* ── Bank offer: a credit card instead of a pass ──────────────────── */
-.otp-card { --p: #183A8C; --i: #F2F5FF; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 128px; min-height: 210px; border-radius: 16px; color: #F2F5FF; background: linear-gradient(135deg, #0B1F4D 0%, #183A8C 55%, #0B1F4D 100%); box-shadow: 0 16px 34px -24px rgba(10, 20, 60, .8); overflow: hidden; isolation: isolate; transition: transform .3s, box-shadow .3s; }
+.otp-card { --p: #183A8C; --i: #F2F5FF; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 128px; min-height: 210px; border-radius: 16px; color: #F2F5FF; background: linear-gradient(135deg, #0B1F4D 0%, #183A8C 55%, #0B1F4D 100%); box-shadow: 0 16px 34px -24px rgba(10, 20, 60, .8); overflow: hidden; isolation: isolate; transition: transform .3s; contain: layout paint; }
 .otp-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 80% at 90% 0%, rgba(255, 255, 255, .18), transparent 50%), repeating-linear-gradient(115deg, rgba(255, 255, 255, .03) 0 2px, transparent 2px 14px); }
 .otp-card .otp-link { border-radius: 16px; }
 .otp-card .otp-fine { --fine-o: .72; }
@@ -217,8 +227,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .otp-pass, .otp-card, .otp-toast, .otp-rail > .otp-pass, .otp-rail > .otp-card, .otp-arrow { transition: none; }
-  .otp-rail { scroll-behavior: auto; }
+  .otp-pass, .otp-card, .otp-toast, .otp-rail > .otp-pass, .otp-rail > .otp-card, .otp-arrow, .otp-pass::after { transition: none; }
   .otp-pass:hover, .otp-card:hover { transform: none; }
   .otp-timer::before { animation: none; }
 }
@@ -227,11 +236,6 @@
 .otp-timer--inline { position: static; padding: 2px 7px; font-size: 11px; line-height: 1.3; box-shadow: none; }
 .otp-timer--inline::before { width: 5px; height: 5px; }
 
-/* no hover effects on phones */
-@media (hover: none), (max-width: 620px) {
-  .otp-pass:hover { transform: none; box-shadow: 0 16px 34px -24px rgba(20, 25, 25, .6); }
-  .otp-card:hover { transform: none; box-shadow: 0 16px 34px -24px rgba(10, 20, 60, .8); }
-}
 
 /* ── Offer details popup: bottom sheet on phones, centred modal from 700px ─────────────────────── */
 .otp-link { cursor: pointer; }

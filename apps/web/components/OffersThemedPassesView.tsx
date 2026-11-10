@@ -16,7 +16,7 @@ const COPIED_MS = 1500;
 // Slider fades (see measure() in the component): one-row layout up to 1000px, as in the CSS.
 const NARROW_MQ = '(max-width: 1000px)';
 const EDGE_TOLERANCE = 4; // px a card may stick out of the content container and still be crisp
-const IN_VIEW_RATIO = 0.6; // share of a card on screen (one-row layout) for it to count as the card in view
+const FULLY_INSIDE = 0.99; // intersection ratio (desktop) that counts as fully inside the content container
 
 /** Whole days left (0 = ends today), counting to the end of the offer's last day in the visitor's time zone. */
 const daysLeft = (ends: string, now: number) => {
@@ -68,9 +68,9 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   const opener = useRef<HTMLElement | null>(null);
   const openDetails = (o: Offer) => (e: MouseEvent<HTMLElement>) => {
     // A faded card (outside the content area) only scrolls into it; a click once it is crisp opens the offer.
-    if (out.has(o.id)) {
-      const card = e.currentTarget.closest('article');
-      if (card) revealCard(card);
+    const card = e.currentTarget.closest('article');
+    if (card?.classList.contains('is-out')) {
+      revealCard(card);
       return;
     }
     opener.current = e.currentTarget;
@@ -87,99 +87,167 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
     return () => rm.removeEventListener('change', sync);
   }, []);
 
+  // Scrolling never re-renders React: arrows, the drag cursor class and the fades are switched on the DOM directly, and
+  // all measurements are cached (re-read only on resize or a tab change), so the scroll path reads just scrollLeft.
   const track = useRef<HTMLDivElement>(null);
-  // The slider box is the content container's width; on desktop the track bleeds past it to the screen's right edge.
+  // The slider box is the content container's width; the track bleeds past it to both screen edges.
   const box = useRef<HTMLDivElement>(null);
+  const prevBtn = useRef<HTMLButtonElement>(null);
+  const nextBtn = useRef<HTMLButtonElement>(null);
   // 1–2 offers: one row, no arrows, no fades.
   const single = list.length <= 2;
-  const [edges, setEdges] = useState({ start: true, end: true });
-  // Cards shown faded: on desktop those not fully inside the content container (4px tolerance); up to 1000px, every
-  // card except the one in view (at least 60% on screen, or its centre on screen).
-  const [out, setOut] = useState<Set<string>>(() => new Set());
+  const metrics = useRef({ step: 0, max: 0 });
+  const edges = useRef<{ start: boolean; end: boolean } | null>(null);
+  const target = useRef<number | null>(null); // column an arrow scroll is heading to (queues fast clicks)
 
-  const measure = useCallback(() => {
-    const el = track.current, area = box.current;
-    if (!el || !area) return;
-    const max = el.scrollWidth - el.clientWidth;
-    setEdges((prev) => {
-      const next = { start: el.scrollLeft <= 2, end: el.scrollLeft >= max - 2 };
-      return prev.start === next.start && prev.end === next.end ? prev : next;
-    });
-    const next = new Set<string>();
-    if (!single) {
-      const narrow = window.matchMedia(NARROW_MQ).matches;
-      const c = area.getBoundingClientRect();
-      const vw = document.documentElement.clientWidth;
-      el.querySelectorAll<HTMLElement>('[data-offer]').forEach((card) => {
-        const r = card.getBoundingClientRect();
-        const crisp = narrow
-          ? (Math.min(r.right, vw) - Math.max(r.left, 0)) / r.width >= IN_VIEW_RATIO || ((r.left + r.right) / 2 >= 0 && (r.left + r.right) / 2 <= vw)
-          : r.left >= c.left - EDGE_TOLERANCE && r.right <= c.right + EDGE_TOLERANCE;
-        if (!crisp && card.dataset.offer) next.add(card.dataset.offer);
-      });
+  /** Column step (card width + gap) and the furthest scroll position, read once per resize or tab change. */
+  const readMetrics = useCallback(() => {
+    const el = track.current;
+    const card = el?.querySelector<HTMLElement>('[data-offer]');
+    if (!el || !card) return;
+    metrics.current = { step: card.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0), max: el.scrollWidth - el.clientWidth };
+  }, []);
+
+  /** Show/hide the arrows and the grab cursor; touches the DOM only when the start/end state changes. */
+  const applyEdges = useCallback((force = false, at?: number) => {
+    const el = track.current;
+    if (!el) return;
+    const x = at ?? el.scrollLeft, { max } = metrics.current;
+    const next = { start: x <= 2, end: x >= max - 2 };
+    if (!force && edges.current?.start === next.start && edges.current?.end === next.end) return;
+    edges.current = next;
+    for (const [btn, hide] of [[prevBtn.current, next.start], [nextBtn.current, next.end]] as const) {
+      if (!btn) continue;
+      btn.hidden = hide;
+      btn.disabled = hide;
     }
-    setOut((prev) => (prev.size === next.size && [...next].every((id) => prev.has(id)) ? prev : next));
-  }, [single]);
+    el.classList.toggle('can-drag', !(next.start && next.end));
+  }, []);
 
   // Detent feedback: one tick each time a different column reaches the snap point (scrollLeft / column step, as the
   // first column sits there at scrollLeft 0), so a fast swipe past 3 columns gives 3 ticks. Only scrolling ticks;
   // resizes and the reset on a tab change just note the current column.
   const { tick, muted, setMuted } = useDetentFeedback();
   const detentCol = useRef(0);
-  const scrolled = useRef(false);
-  const detent = useRef<(silent: boolean) => void>(() => {});
-  detent.current = (silent) => {
-    const el = track.current, step = columnStep();
-    if (!el || !step) return;
-    const col = Math.round(el.scrollLeft / step);
-    if (!silent && col !== detentCol.current) tick(Math.abs(col - detentCol.current));
-    detentCol.current = col;
-  };
+  const detent = useCallback(
+    (silent: boolean, at?: number) => {
+      const el = track.current, { step } = metrics.current;
+      if (!el || !step) return;
+      const col = Math.round((at ?? el.scrollLeft) / step);
+      if (!silent && col !== detentCol.current) tick(Math.abs(col - detentCol.current));
+      detentCol.current = col;
+    },
+    [tick],
+  );
 
-  // At most one measurement per frame (scroll, resize, tab change).
-  const frame = useRef(0);
-  const schedule = useCallback(() => {
-    if (frame.current) return;
-    frame.current = requestAnimationFrame(() => {
-      frame.current = 0;
-      measure();
-      detent.current(!scrolled.current);
-      scrolled.current = false;
-    });
-  }, [measure]);
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
-  const onRailScroll = () => {
-    scrolled.current = true;
-    schedule();
-  };
+  // Fades: an IntersectionObserver whose root is the viewport narrowed to the content container's left/right edges (+4px
+  // tolerance), so it reports how much of each card is inside the container without any per-scroll measuring. Desktop:
+  // crisp only when fully inside. Up to 1000px (root = the full screen width): crisp when at least half on screen, i.e.
+  // the card in view. The classes are toggled directly, so fading never re-renders React.
+  const fades = useRef<IntersectionObserver | null>(null);
+  const buildFades = useCallback(() => {
+    fades.current?.disconnect();
+    fades.current = null;
+    const el = track.current, area = box.current;
+    if (!el || !area) return;
+    const cards = el.querySelectorAll<HTMLElement>('[data-offer]');
+    if (single) {
+      cards.forEach((c) => c.classList.remove('is-out'));
+      return;
+    }
+    const narrow = window.matchMedia(NARROW_MQ).matches;
+    const c = area.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    const side = (px: number) => `${Math.round(px)}px`;
+    const rootMargin = narrow ? '10000px 0px' : `10000px ${side(c.right + EDGE_TOLERANCE - vw)} 10000px ${side(EDGE_TOLERANCE - c.left)}`;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const crisp = narrow ? e.intersectionRatio >= 0.5 : e.intersectionRatio >= FULLY_INSIDE;
+          e.target.classList.toggle('is-out', !crisp);
+        }
+      },
+      { rootMargin, threshold: [0, 0.25, 0.5, 0.75, FULLY_INSIDE, 1] },
+    );
+    cards.forEach((card) => io.observe(card));
+    fades.current = io;
+  }, [single]);
+  useEffect(() => () => fades.current?.disconnect(), []);
 
-  // A new tab starts at the beginning (instantly, not with the rail's smooth scrolling, so it gives no ticks); edges
-  // and fades are worked out again for its cards.
+  // The scroll path: a passive listener that only flags work for the next frame (one rAF per frame), plus an
+  // "is-scrolling" class (will-change) that is removed 150ms after the last scroll event.
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    let raf = 0;
+    let idle = 0;
+    let x = 0; // scrollLeft, read in the scroll event before any class change, so the frame never forces a reflow
+    const frame = () => {
+      raf = 0;
+      applyEdges(false, x);
+      detent(false, x);
+    };
+    const onScroll = () => {
+      x = el.scrollLeft;
+      if (!raf) raf = requestAnimationFrame(frame);
+      if (!el.classList.contains('is-scrolling')) el.classList.add('is-scrolling');
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        el.classList.remove('is-scrolling');
+        target.current = null;
+      }, 150);
+    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      el.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+      window.clearTimeout(idle);
+    };
+  }, [applyEdges, detent]);
+
+  // A new tab starts at the beginning (instantly, so it gives no ticks); measurements, arrows and fades are redone for
+  // its cards, and again whenever the slider's size changes.
   useEffect(() => {
     const el = track.current;
     if (!el) return;
     el.scrollTo({ left: 0, behavior: 'instant' });
+    target.current = null;
     detentCol.current = 0;
-    measure();
-    const ro = new ResizeObserver(schedule);
+    readMetrics();
+    applyEdges(true);
+    buildFades();
+    let raf = 0;
+    const onResize = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        readMetrics();
+        applyEdges(true);
+        detent(true);
+        buildFades();
+      });
+    };
+    const ro = new ResizeObserver(onResize);
     ro.observe(el);
     if (box.current) ro.observe(box.current);
-    window.addEventListener('resize', schedule);
     return () => {
       ro.disconnect();
-      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(raf);
     };
-  }, [list, measure, schedule]);
+  }, [list, readMetrics, applyEdges, buildFades, detent]);
 
-  /** One column: a card's width plus the column gap. */
-  const columnStep = () => {
-    const el = track.current;
-    const card = el?.querySelector<HTMLElement>('[data-offer]');
-    if (!el || !card) return 0;
-    return card.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0);
-  };
   const behavior = (): ScrollBehavior => (reducedMotion ? 'auto' : 'smooth');
-  const scrollColumns = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * columnStep(), behavior: behavior() });
+  /** Arrows and arrow keys: exactly one column from the column already being headed to, so fast clicks queue up. */
+  const scrollColumns = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    readMetrics();
+    const { step, max } = metrics.current;
+    if (!step) return;
+    const base = target.current ?? Math.round(el.scrollLeft / step);
+    const next = Math.max(0, Math.min(Math.ceil(max / step), base + dir));
+    target.current = next;
+    el.scrollTo({ left: Math.min(max, next * step), behavior: behavior() });
+  };
   // Scroll a faded card (on either side) into the content container: up to 1000px it is centred in it (as the snap does);
   // on desktop it moves just far enough to fit inside, which is also a column position (2 columns fill the container).
   const revealCard = (card: HTMLElement) => {
@@ -188,10 +256,14 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
     const r = card.getBoundingClientRect(), c = area.getBoundingClientRect();
     const by = window.matchMedia(NARROW_MQ).matches ? (r.left + r.right) / 2 - (c.left + c.right) / 2
       : r.right > c.right ? r.right - c.right : r.left < c.left ? r.left - c.left : 0;
+    target.current = null;
     if (by) el.scrollBy({ left: by, behavior: behavior() });
   };
+  // Left/Right arrow: one press = one column, whether the track itself or a card / Copy button inside it has focus
+  // (clicking a card or dragging leaves focus on a button inside, where the browser would only nudge ~40px per press).
+  // Held down, each key repeat queues the next column.
   const onTrackKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.target !== e.currentTarget) return; // keys on a card, Copy or T&Cs keep their own behaviour
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (!dir) return;
     e.preventDefault();
@@ -218,7 +290,7 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
       if (Math.abs(dx) < DRAG_START_PX) return;
       d.moved = true;
       el.setPointerCapture(d.id);
-      Object.assign(el.style, { scrollSnapType: 'none', scrollBehavior: 'auto', cursor: 'grabbing', userSelect: 'none' });
+      Object.assign(el.style, { scrollSnapType: 'none', cursor: 'grabbing', userSelect: 'none' });
       window.getSelection()?.removeAllRanges();
     }
     el.scrollLeft = d.left - dx;
@@ -229,13 +301,14 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
     if (!d?.moved || !el) return;
     dragged.current = true; // the click that follows this release must not open or copy anything
     if (el.hasPointerCapture(d.id)) el.releasePointerCapture(d.id);
-    const step = columnStep() || el.clientWidth;
+    readMetrics();
+    const step = metrics.current.step || el.clientWidth;
     const pos = el.scrollLeft / step;
     const col = el.scrollLeft > d.left ? Math.ceil(pos - 0.2) : Math.floor(pos + 0.2);
     const left = Math.min(el.scrollWidth - el.clientWidth, Math.max(0, col * step));
     Object.assign(el.style, { scrollSnapType: '', cursor: '', userSelect: '' });
+    target.current = null;
     el.scrollTo({ left, behavior: behavior() });
-    el.style.scrollBehavior = '';
   };
   const onRailClickCapture = (e: MouseEvent<HTMLDivElement>) => {
     if (!dragged.current) return;
@@ -330,15 +403,16 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
     );
 
   // ── Desktop and tablet: themed passes ──
-  const pass = (o: Offer) => {
+  const pass = (o: Offer, eager = false) => {
     const days = soonDays(o);
     return (
-      <article key={o.id} data-offer={o.id} className={`otp-pass otp--${o.theme}${o.featured ? ' is-featured' : ''}${out.has(o.id) ? ' is-out' : ''}`}>
+      <article key={o.id} data-offer={o.id} className={`otp-pass otp--${o.theme}${o.featured ? ' is-featured' : ''}`}>
         {cardLink(o)}
         {o.featured && <span className="otp-ribbon" aria-hidden>Best deal</span>}
         <div className="otp-photo">
+          {/* Photo column: ~200px on desktop, 30% of the card on tablets and phones; the first 2x2 (visible at load) are eager. */}
           {o.image && has.has(o.image) ? (
-            <Image src={o.image} alt={o.imageAlt ?? ''} fill sizes="420px" style={{ objectPosition: o.imageFocus ?? 'center' }} />
+            <Image src={o.image} alt={o.imageAlt ?? ''} fill sizes="(min-width: 1001px) 200px, (min-width: 621px) 26vw, 30vw" loading={eager ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: o.imageFocus ?? 'center' }} />
           ) : (
             <div className="otp-ph" aria-hidden />
           )}
@@ -378,7 +452,7 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
   };
 
   const bankCard = (o: Offer) => (
-    <article key={o.id} data-offer={o.id} className={`otp-card${out.has(o.id) ? ' is-out' : ''}`}>
+    <article key={o.id} data-offer={o.id} className="otp-card">
       {cardLink(o)}
       <div className="otp-card__main">
         <div className="otp-card__top">
@@ -452,8 +526,7 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
             role="region"
             aria-label="Offers"
             tabIndex={0}
-            className={`otp-rail${single ? ' is-single' : ''}${!edges.start || !edges.end ? ' can-drag' : ''}`}
-            onScroll={onRailScroll}
+            className={`otp-rail${single ? ' is-single' : ''}`}
             onKeyDown={onTrackKey}
             onPointerDown={onRailPointerDown}
             onPointerMove={onRailPointerMove}
@@ -462,14 +535,14 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
             onClickCapture={onRailClickCapture}
             onDragStart={(e) => e.preventDefault()}
           >
-            {list.map((o) => (o.theme === 'bank' ? bankCard(o) : pass(o)))}
+            {list.map((o, i) => (o.theme === 'bank' ? bankCard(o) : pass(o, i < 4)))}
           </div>
           {!single && (
             <>
-              <button type="button" className="otp-arrow otp-arrow--prev" aria-label="Previous offers" hidden={edges.start} onClick={() => scrollColumns(-1)}>
+              <button type="button" className="otp-arrow otp-arrow--prev" aria-label="Previous offers" ref={prevBtn} hidden disabled onClick={() => scrollColumns(-1)}>
                 <ChevronLeft aria-hidden size={22} strokeWidth={2.25} />
               </button>
-              <button type="button" className="otp-arrow otp-arrow--next" aria-label="Next offers" hidden={edges.end} onClick={() => scrollColumns(1)}>
+              <button type="button" className="otp-arrow otp-arrow--next" aria-label="Next offers" ref={nextBtn} onClick={() => scrollColumns(1)}>
                 <ChevronRight aria-hidden size={22} strokeWidth={2.25} />
               </button>
             </>

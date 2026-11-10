@@ -45,33 +45,89 @@ function listFor(tab: TabId): TrendingDestination[] {
 export function TrendingDestinations() {
   const [tab, setTab] = useState<TabId>('trending');
   const [row, setRow] = useState<HTMLUListElement | null>(null);
-  const [edges, setEdges] = useState({ start: true, end: true });
   const reduce = useReducedMotion();
   const list = listFor(tab);
 
-  const measure = useCallback(() => {
-    if (!row) return;
-    const max = row.scrollWidth - row.clientWidth;
-    setEdges({ start: row.scrollLeft <= 4, end: row.scrollLeft >= max - 4 });
-  }, [row]);
+  // Scrolling never re-renders React: the arrows and the grab-cursor class are switched on the DOM directly, once per
+  // frame and only when the start/end state changes; card width and the furthest scroll position are cached (re-read
+  // on resize), so the scroll path reads only scrollLeft.
+  const prevBtn = useRef<HTMLButtonElement>(null);
+  const nextBtn = useRef<HTMLButtonElement>(null);
+  const metrics = useRef({ step: 0, max: 0 });
+  const edges = useRef<{ start: boolean; end: boolean } | null>(null);
+  const target = useRef<number | null>(null); // card an arrow scroll is heading to (queues fast clicks)
 
-  useEffect(() => {
-    if (!row) return;
-    measure();
-    row.addEventListener('scroll', measure, { passive: true });
-    const ro = new ResizeObserver(measure);
-    ro.observe(row);
-    return () => {
-      row.removeEventListener('scroll', measure);
-      ro.disconnect();
-    };
-  }, [row, measure]);
-
-  const step = (dir: 1 | -1) => {
+  const readMetrics = useCallback(() => {
     if (!row) return;
     const card = row.querySelector('li');
     const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-    row.scrollBy({ left: dir * ((card?.offsetWidth ?? row.clientWidth) + gap), behavior: reduce ? 'auto' : 'smooth' });
+    metrics.current = { step: (card?.offsetWidth ?? row.clientWidth) + gap, max: row.scrollWidth - row.clientWidth };
+  }, [row]);
+
+  const applyEdges = useCallback(
+    (force = false, at?: number) => {
+      if (!row) return;
+      const x = at ?? row.scrollLeft, { max } = metrics.current;
+      const next = { start: x <= 4, end: x >= max - 4 };
+      if (!force && edges.current?.start === next.start && edges.current?.end === next.end) return;
+      edges.current = next;
+      for (const [btn, hide] of [[prevBtn.current, next.start], [nextBtn.current, next.end]] as const) {
+        if (!btn) continue;
+        btn.classList.toggle('invisible', hide);
+        btn.classList.toggle('opacity-0', hide);
+        btn.disabled = hide;
+      }
+      row.classList.toggle('can-drag', !(next.start && next.end));
+    },
+    [row],
+  );
+
+  useEffect(() => {
+    if (!row) return;
+    readMetrics();
+    applyEdges(true);
+    let raf = 0;
+    let idle = 0;
+    let x = 0; // scrollLeft, read in the scroll event before any class change, so the frame never forces a reflow
+    const onScroll = () => {
+      x = row.scrollLeft;
+      if (!raf) {
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          applyEdges(false, x);
+        });
+      }
+      if (!row.classList.contains('is-scrolling')) row.classList.add('is-scrolling');
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        row.classList.remove('is-scrolling');
+        target.current = null;
+      }, 150);
+    };
+    row.addEventListener('scroll', onScroll, { passive: true });
+    const ro = new ResizeObserver(() => {
+      readMetrics();
+      applyEdges(true);
+    });
+    ro.observe(row);
+    return () => {
+      row.removeEventListener('scroll', onScroll);
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+      window.clearTimeout(idle);
+    };
+  }, [row, readMetrics, applyEdges]);
+
+  /** Arrows: exactly one card from the card already being headed to, so fast double clicks never stop between cards. */
+  const step = (dir: 1 | -1) => {
+    if (!row) return;
+    readMetrics();
+    const { step: size, max } = metrics.current;
+    if (!size) return;
+    const base = target.current ?? Math.round(row.scrollLeft / size);
+    const next = Math.max(0, Math.min(Math.ceil(max / size), base + dir));
+    target.current = next;
+    row.scrollTo({ left: Math.min(max, next * size), behavior: reduce ? 'auto' : 'smooth' });
   };
 
   // Mouse drag: grab the row with the cursor and swipe it (touch keeps the browser's own swipe). While dragging, snap is
@@ -109,6 +165,7 @@ export function TrendingDestinations() {
     const index = row.scrollLeft > d.left ? Math.ceil(pos - 0.2) : Math.floor(pos + 0.2);
     const left = Math.min(row.scrollWidth - row.clientWidth, Math.max(0, index * stepPx));
     Object.assign(row.style, { scrollSnapType: '', cursor: '', userSelect: '' });
+    target.current = null;
     row.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
   };
   const onRowClickCapture = (e: React.MouseEvent<HTMLUListElement>) => {
@@ -162,7 +219,7 @@ export function TrendingDestinations() {
 
         {/* Tabs to the cards' number badges: 32px phones, 40px tablets, 48px desktop (margin + 4px tab padding + 20px row padding - 15px half badge). */}
         <div className="relative mt-[23px] md:mt-[31px] lg:mt-[39px]">
-          <button type="button" aria-label="Previous destinations" onClick={() => step(-1)} className={`${arrow} left-1 lg:-left-5 ${edges.start ? 'invisible opacity-0' : ''}`}>
+          <button type="button" aria-label="Previous destinations" ref={prevBtn} disabled onClick={() => step(-1)} className={`${arrow} invisible opacity-0 left-1 lg:-left-5`}>
             <ChevronLeft aria-hidden className="h-5 w-5" />
           </button>
 
@@ -176,7 +233,7 @@ export function TrendingDestinations() {
             >
               <ul
                 ref={setRow}
-                className={`td-row no-scrollbar${edges.start && edges.end ? '' : ' can-drag'}`}
+                className="td-row no-scrollbar"
                 aria-label={`${TRENDING_TABS.find((t) => t.id === tab)!.label} destinations`}
                 onPointerDown={onRowPointerDown}
                 onPointerMove={onRowPointerMove}
@@ -192,7 +249,7 @@ export function TrendingDestinations() {
             </motion.div>
           </AnimatePresence>
 
-          <button type="button" aria-label="Next destinations" onClick={() => step(1)} className={`${arrow} right-1 lg:-right-5 ${edges.end ? 'invisible opacity-0' : ''}`}>
+          <button type="button" aria-label="Next destinations" ref={nextBtn} onClick={() => step(1)} className={`${arrow} right-1 lg:-right-5`}>
             <ChevronRight aria-hidden className="h-5 w-5" />
           </button>
         </div>
@@ -237,14 +294,17 @@ function Card({ d, rank }: { d: TrendingDestination; rank: number }) {
       <Link href={trendingHref(d)} className="td-card group">
         <span aria-hidden className={`td-rank ${rank === 1 ? 'is-first' : ''}`}>{rank}</span>
         <span className="td-photo">
-          {/* Card widths: ~250px from 1280px, a third of the row on tablets, ~65% of the screen on phones. */}
+          {/* Card widths: ~240px from 1280px, a third of the row on tablets, ~70% of the screen on phones. The first five
+              (all visible on desktop) load eagerly, the rest lazily. Hover zoom: .td-img in the CSS (mouse only). */}
           <Image
             src={d.image}
             alt={d.alt}
             fill
             quality={80}
-            sizes="(min-width:1280px) 260px, (min-width:768px) 32vw, 66vw"
-            className="object-cover transition-transform duration-700 ease-standard motion-safe:group-hover:scale-[1.06]"
+            sizes="(min-width:1280px) 240px, (min-width:768px) 33vw, 70vw"
+            loading={rank <= 5 ? 'eager' : 'lazy'}
+            decoding="async"
+            className="td-img object-cover transition-transform duration-700 ease-standard"
           />
           <span className="td-shade" />
           <span className="td-body">
