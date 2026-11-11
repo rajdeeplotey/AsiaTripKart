@@ -12,6 +12,7 @@ import { TRENDING, TRENDING_INCLUDED, TRENDING_TABS, trendingHref, type BadgeIco
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
 import { BrandPlane } from '@/components/BrandPlane';
 import { TrendingBackdrop } from './TrendingBackdrop';
+import { nameFont } from './trending-name-fonts';
 import { playfairItalic } from './trending-fonts';
 import './trending-destinations.css';
 
@@ -447,13 +448,37 @@ const TrendingHeader = memo(function TrendingHeader() {
   );
 });
 
+/** Names longer than this many letters are scaled down so they always fit the card width. */
+const NAME_FIT_CHARS = 9;
+
+/** The destination name, in lettering matched to its landmark (data/trending.ts nameStyle), as real text. */
+function CardName({ d }: { d: TrendingDestination }) {
+  const ns = d.nameStyle;
+  if (!ns) return <h3 className="td-name">{d.name}</h3>;
+  const font = nameFont(ns.font);
+  const scale = (ns.size ?? 1) * Math.min(1, NAME_FIT_CHARS / d.name.length);
+  const style = {
+    fontFamily: font.fontFamily,
+    color: ns.color,
+    fontWeight: ns.weight ?? 400,
+    letterSpacing: ns.letterSpacing,
+    textTransform: ns.uppercase ? 'uppercase' : undefined,
+    '--td-name-scale': scale.toFixed(3),
+  } as React.CSSProperties;
+  return (
+    <h3 className={`td-name is-styled ${ns.shadow === 'glow' ? 'is-glow' : ''} ${font.className}`} style={style}>
+      {d.name}
+    </h3>
+  );
+}
+
 function Card({ d, rank }: { d: TrendingDestination; rank: number }) {
   const badge = BADGE_ICONS[d.badgeIcon];
   return (
     <li className="td-item">
       <Link href={trendingHref(d)} className="td-card group">
         <span aria-hidden className={`td-rank ${rank === 1 ? 'is-first' : ''}`}>{rank}</span>
-        <span className="td-photo">
+        <div className="td-photo">
           {/* Card widths: ~240px from 1280px, a third of the row on tablets, ~70% of the screen on phones. The first five
               (all visible on desktop) load eagerly, the rest lazily. Hover zoom: .td-img in the CSS (mouse only). */}
           <Image
@@ -467,12 +492,12 @@ function Card({ d, rank }: { d: TrendingDestination; rank: number }) {
             className="td-img object-cover transition-transform duration-700 ease-standard"
           />
           <span className="td-shade" />
-          <span className="td-body">
+          <div className="td-body">
             <span className="td-badge">
               <badge.Icon aria-hidden className={`h-3.5 w-3.5 ${badge.tone}`} fill={badge.filled ? 'currentColor' : 'none'} strokeWidth={badge.filled ? 1.5 : 2.25} />
               {d.badge}
             </span>
-            <span className="td-name">{d.name}</span>
+            <CardName d={d} />
             <span className="td-price">
               from <b>{formatINR(d.priceFrom)}</b> / person
             </span>
@@ -483,8 +508,8 @@ function Card({ d, rank }: { d: TrendingDestination; rank: number }) {
               <i aria-hidden className="td-sep" />
               <span><ArrowRight aria-hidden />Transfers</span>
             </span>
-          </span>
-        </span>
+          </div>
+        </div>
       </Link>
     </li>
   );

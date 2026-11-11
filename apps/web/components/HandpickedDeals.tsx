@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { deals, type Deal, type DealLayout } from '@/data/deals';
+import { poppinsLightBold } from './handpicked-fonts';
 import './handpicked-deals.css';
 
 const COUNT = deals.length;
@@ -375,12 +376,21 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
     : { '--hd-pos': pos };
 
   return (
-    <section className="section" aria-labelledby="hd-title">
+    <section className="section hd-section" aria-labelledby="hd-title">
       <div className="container-av">
-        <div className="hd-head">
-          <p className="eyebrow hd-eyebrow">Limited-time offers</p>
-          <h2 id="hd-title" className="hd-heading">Handpicked Asia Deals</h2>
-          <p className="mt-3 text-body text-ink-600">Seasonal packages picked by our experts, at prices you won&rsquo;t find for long.</p>
+        <div className={`hd-head ${poppinsLightBold.variable}`}>
+          <p className="hd-eyebrow">
+            <span aria-hidden="true" className="hd-eyebrow-dia" />
+            <span aria-hidden="true" className="hd-eyebrow-line" />
+            <span className="hd-eyebrow-text">Limited-time offers</span>
+            <span aria-hidden="true" className="hd-eyebrow-line" />
+            <span aria-hidden="true" className="hd-eyebrow-dia" />
+          </p>
+          <h2 id="hd-title" className="hd-heading">
+            Handpicked <strong>Asia Deals</strong>
+            <span aria-hidden="true" className="hd-dot" />
+          </h2>
+          <p className="hd-sub">Seasonal packages picked by our experts.</p>
         </div>
       </div>
       <div

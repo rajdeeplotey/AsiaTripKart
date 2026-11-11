@@ -1,33 +1,68 @@
+/* Heading block: centred, "light + bold" Poppins (loaded site-wide as --aj-sans). */
+.hd-section { padding-top: 44px; }
+@media (min-width: 1024px) { .hd-section { padding-top: 64px; } }
+
 .hd-head {
   max-width: 42rem;
-  margin: 0 auto 28px;
+  margin: 0 auto 22px; /* gap to the banner slider */
   text-align: center;
+  font-family: var(--aj-sans), var(--font-body);
 }
+@media (min-width: 768px) { .hd-head { margin-bottom: 32px; } }
 
-/* Same face as the hero headline. */
-.hd-heading {
-  font-family: var(--font-marcellus), Georgia, serif;
-  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-/* Short rules either side of the eyebrow frame the centred heading. */
+/* Label: yellow diamond, thin line, text, thin line, yellow diamond. */
 .hd-eyebrow {
-  display: inline-flex;
+  display: flex; /* a centred row; flex (not inline-flex) keeps the 10px gap to the heading free of line-box space */
   align-items: center;
+  justify-content: center;
   gap: 12px;
-  margin-bottom: 8px;
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #56677A;
+}
+/* letter-spacing also adds space after the last letter; pull it back so both 12px gaps are even. */
+.hd-eyebrow-text { margin-right: -0.2em; }
+.hd-eyebrow-line { flex: none; width: 34px; height: 1.5px; background: #052943; opacity: 0.35; }
+.hd-eyebrow-dia { flex: none; width: 9px; height: 9px; background: #FDD13A; transform: rotate(45deg); }
+@media (max-width: 640px) { .hd-eyebrow-line { width: 20px; } }
+:root[data-theme='dark'] .hd-eyebrow-line { background: var(--ink-900); }
+
+.hd-heading {
+  margin: 0;
+  font-family: var(--hd-poppins), var(--aj-sans), var(--font-body);
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #052943;
+  text-wrap: balance;
+}
+.hd-heading strong { font-weight: 800; }
+/* Yellow full stop, the same yellow as the banners' price box. */
+.hd-dot {
+  display: inline-block;
+  width: 0.28em;
+  height: 0.28em;
+  margin-left: 0.06em;
+  border-radius: 50%;
+  background: #FDD13A;
 }
 
-.hd-eyebrow::before,
-.hd-eyebrow::after {
-  content: '';
-  width: 28px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
+.hd-sub {
+  margin: 10px 0 0;
+  font-size: clamp(14.5px, 1.2vw, 16px);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #56677A;
 }
+
+/* Dark theme (tokens.css, behind a flag): light text tokens; the dot keeps its yellow. */
+:root[data-theme='dark'] .hd-heading { color: var(--ink-900); }
+:root[data-theme='dark'] .hd-eyebrow,
+:root[data-theme='dark'] .hd-sub { color: var(--ink-600); }
 
 .hd-viewport {
   position: relative;
@@ -644,10 +679,6 @@
 }
 
 @media (min-width: 768px) {
-  .hd-head {
-    margin-bottom: 40px;
-  }
-
   .hd-track {
     transform: translateX(calc(12.55% - var(--hd-pos) * (74.9% + 3px)));
   }
