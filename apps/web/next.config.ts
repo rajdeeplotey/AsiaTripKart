@@ -3,7 +3,8 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
-    qualities: [75, 80],
+    qualities: [75, 80, 90],
+    // deviceSizes / imageSizes stay at Next's defaults, which already include 640, 828 and 1080 (2x files for retina).
     // Preview photos are openly licensed Wikimedia Commons originals stored in public/images (credits at /credits),
     // until the Unsplash/Pexels → S3 → image CDN pipeline (backlog E9) lands.
   },

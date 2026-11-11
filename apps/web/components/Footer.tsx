@@ -14,12 +14,13 @@ import s from '@/components/footer/footer.module.css';
  * Official acceptance marks in public/images/payments/ (see CREDITS.md there), shown unaltered on white tiles.
  * `file: null` = no official file on hand, so the slot shows the brand name as text instead.
  */
-const PAYMENT_MARKS: Record<Exclude<PaymentMethod, 'netbanking' | 'emi'>, { label: string; file: string | null; w: number; h: number }> = {
-  upi: { label: 'UPI', file: null, w: 0, h: 0 },
-  visa: { label: 'Visa', file: '/images/payments/visa.svg', w: 295, h: 144 },
-  mastercard: { label: 'Mastercard', file: null, w: 0, h: 0 },
-  rupay: { label: 'RuPay', file: null, w: 0, h: 0 },
-  amex: { label: 'American Express', file: '/images/payments/amex.png', w: 700, h: 700 },
+// `inset`: padding inside the tile, so marks with and without built-in clear space look the same size.
+const PAYMENT_MARKS: Record<Exclude<PaymentMethod, 'netbanking' | 'emi'>, { label: string; file: string | null; w: number; h: number; inset: string }> = {
+  upi: { label: 'UPI', file: '/images/payments/upi.svg', w: 494, h: 174, inset: '7px 10px' },
+  visa: { label: 'Visa', file: '/images/payments/visa.svg', w: 295, h: 144, inset: '0 4px' },
+  mastercard: { label: 'Mastercard', file: '/images/payments/mastercard.svg', w: 1000, h: 618, inset: '5px 10px' },
+  rupay: { label: 'RuPay', file: '/images/payments/rupay.png', w: 608, h: 160, inset: '8px 10px' },
+  amex: { label: 'American Express', file: '/images/payments/amex.png', w: 700, h: 700, inset: '0 2px' },
 };
 const PAYMENT_ORDER: PaymentMethod[] = ['upi', 'visa', 'mastercard', 'rupay', 'amex', 'netbanking', 'emi'];
 const SOCIAL_ORDER: SocialNetwork[] = ['instagram', 'facebook', 'youtube', 'linkedin', 'x', 'whatsapp'];
@@ -79,11 +80,26 @@ export function Footer() {
     <footer id="footer" className={s.footer}>
       <div className={s.in}>
         {/* a) newsletter + contact */}
-        <div className={`${s.top} ${cards.length ? '' : s.topSolo}`}>
-          <div>
+        <div className={s.top}>
+          <div className={s.newsCol}>
             <p className={s.kick}>Stay inspired</p>
             <h2 className={s.h2}>Get <em>travel deals</em> and trip ideas in your inbox</h2>
             <NewsletterForm />
+          </div>
+          {/* Right side: the app (same "coming soon" claim as the homepage newsletter section) and, once SITE.contact has
+              real values, the contact cards. The app block is for wide screens only, so tablets and phones look as before. */}
+          <div className={`${s.topSide} ${cards.length ? '' : s.appOnly}`}>
+          <div className={s.app}>
+            <p className={s.appTitle}>The AsiaTripKart app</p>
+            <p className={s.appSub}>Your itinerary offline, live trip updates and one-tap support.</p>
+            <ul className={s.appBadges} aria-label="App availability">
+              {['App Store', 'Google Play'].map((store) => (
+                <li key={store} className={s.appBadge}>
+                  <span>Coming soon on</span>
+                  <b>{store}</b>
+                </li>
+              ))}
+            </ul>
           </div>
           {cards.length ? (
             <ul id="footer-contact" className={s.contact} aria-label="Contact us">
@@ -106,6 +122,7 @@ export function Footer() {
               })}
             </ul>
           ) : null}
+          </div>
         </div>
 
         {/* b) tabbed SEO links */}
@@ -146,7 +163,7 @@ export function Footer() {
                   }
                   const mark = PAYMENT_MARKS[m];
                   return (
-                    <li key={m} className={`${s.pm} ${mark.file ? s.pmLogo : s.pmText}`}>
+                    <li key={m} className={`${s.pm} ${mark.file ? s.pmLogo : s.pmText}`} style={mark.file ? { padding: mark.inset } : undefined}>
                       {mark.file ? <Image src={mark.file} alt={mark.label} width={mark.w} height={mark.h} unoptimized /> : mark.label}
                     </li>
                   );
@@ -176,10 +193,6 @@ export function Footer() {
           <BackToTop />
         </div>
       </div>
-
-      {/* f) sunset landmark panorama (decorative) */}
-      {/* eslint-disable-next-line @next/next/no-img-element -- plain SVG file, nothing for the image optimiser to do */}
-      <img className={s.pano} src="/images/footer/asia-skyline.svg" alt="" aria-hidden="true" width={1440} height={200} loading="lazy" decoding="async" />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd(socials)) }} />
     </footer>

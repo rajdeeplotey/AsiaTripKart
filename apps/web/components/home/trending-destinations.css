@@ -232,11 +232,12 @@
 @media (min-width: 1280px) { .td-item { flex-basis: calc((100% - 4 * var(--td-gap)) / 5); } }
 
 /* Arch: a full semicircle on top (50cqw = half the card width), slightly rounded at the bottom.
-   Thin gold frame, a small white gap, then the photo. */
+   Thin gold frame, a small white gap, then the photo. The photo box sets the card height: every card crops its image
+   the same way (1200 × 1840 template, 0.652), so names lettered into the photos line up across the row. */
 .td-card {
   position: relative;
   display: block;
-  aspect-ratio: 0.62;
+  padding: 5px;
   border: 1px solid color-mix(in srgb, var(--brand-gold) 70%, transparent);
   border-radius: 50cqw 50cqw 20px 20px;
   background: var(--surface);
@@ -266,14 +267,17 @@
 }
 
 .td-photo {
-  position: absolute;
-  inset: 5px;
+  position: relative;
+  aspect-ratio: 1200 / 1840;
   overflow: hidden;
   isolation: isolate;
   contain: layout paint;
   border-radius: calc(50cqw - 6px) calc(50cqw - 6px) 15px 15px;
   background: var(--line);
 }
+
+/* No filters or resting transforms on the photo: cover, anchored to the top so the lettering zone is never cropped. */
+.td-img { object-fit: cover; object-position: center top; }
 
 .td-rank {
   position: absolute;
@@ -298,7 +302,8 @@
 .td-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(var(--ink-900-rgb) / 0.92) 0%, rgb(var(--ink-900-rgb) / 0.68) 30%, rgb(var(--ink-900-rgb) / 0) 60%);
+  /* Bottom 45% only (starts at 55% of the height); the top of the photo is never covered. */
+  background: linear-gradient(to top, rgb(var(--ink-900-rgb) / 0.92) 0%, rgb(var(--ink-900-rgb) / 0.68) 22%, rgb(var(--ink-900-rgb) / 0) 45%);
 }
 
 .td-body {

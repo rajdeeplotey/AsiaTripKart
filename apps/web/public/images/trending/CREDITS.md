@@ -7,13 +7,13 @@ None of them appears in `scripts/used-images.txt` (the images the site already u
 
 | File | Shows | Photographer | Source page | Licence |
 | --- | --- | --- | --- | --- |
-| thailand.webp | Longtail boats below limestone cliffs, Krabi, Thailand | Prasang Yadav | https://www.pexels.com/photo/stunning-cliffs-and-seascape-in-krabi-thailand-37292541/ | Pexels License |
+| thailand-poster.webp | Railay limestone cliffs and beach, Krabi, with "Thailand" lettering | Supplied by AsiaTripKart | public/thailand.jpeg | Owner-supplied |
 | japan.webp | Chureito Pagoda, Mount Fuji and cherry blossoms, Fujikawaguchiko | Max Mishin | https://www.pexels.com/photo/chureito-pagoda-with-mount-fuji-in-spring-31710067/ | Pexels License |
-| bali.webp | Tegallalang rice terraces, Gianyar, Bali | Niklas Weiss | https://unsplash.com/photos/rice-terraces-in-tegelalang-bali--2WlTWZLnRc | Unsplash License |
-| dubai.webp | Burj Khalifa and the Dubai skyline at golden hour | Yassen Kounchev | https://www.pexels.com/photo/skyline-of-dubai-with-burj-khalifa-at-golden-hour-19894545/ | Pexels License |
-| vietnam.webp | Junk-style cruise boat among the karsts of Ha Long Bay | Quang Nguyen Vinh | https://www.pexels.com/photo/ship-sailing-in-sea-and-rocks-5041966/ | Pexels License |
+| bali-poster.webp | Pura Ulun Danu Bratan on Lake Bratan, with "Bali" lettering | Supplied by AsiaTripKart | public/bali.jpeg | Owner-supplied |
+| dubai-poster.webp | Atlantis The Palm at golden hour, with "Dubai" lettering | Supplied by AsiaTripKart | public/dubai.jpeg | Owner-supplied |
+| vietnam-poster.webp | Golden Bridge (giant stone hands), Ba Na Hills, Da Nang, with "Vietnam" lettering | Supplied by AsiaTripKart | public/veitnam.jpeg | Owner-supplied |
 | maldives.webp | Overwater villa in a turquoise lagoon, Maldives | Asad Photo Maldives | https://www.pexels.com/photo/overwater-villa-in-tropical-maldives-lagoon-28843967/ | Pexels License |
-| singapore.webp | Marina Bay Sands and Gardens by the Bay at dusk | Sergey Guk | https://www.pexels.com/photo/aerial-view-of-singapore-skyline-at-twilight-28539711/ | Pexels License |
+| singapore-poster.webp | Merlion and the downtown skyline, with "Singapore" lettering | Supplied by AsiaTripKart | public/singapore.jpeg | Owner-supplied |
 | sri-lanka.webp | Sigiriya rock fortress | Harsha Samaranayake | https://www.pexels.com/photo/sigiriya-sri-lanka-13391116/ | Pexels License |
 | south-korea.webp | Hyangwonjeong pavilion in autumn, Gyeongbokgung Palace, Seoul | 대정 김 | https://www.pexels.com/photo/gyeongbokgung-palace-in-the-middle-of-the-lake-surrounded-with-autumn-trees-6435268/ | Pexels License |
 | nepal.webp | Boudhanath Stupa, Kathmandu | Mehmet Turgut Kirkgoz | https://www.pexels.com/photo/the-bouddhanat-stupa-in-kathmandu-nepal-11703106/ | Pexels License |
@@ -26,3 +26,5 @@ None of them appears in `scripts/used-images.txt` (the images the site already u
 | side-right.webp | Karst cliffs along the Li River, Guilin, China (right-edge scenery) | fei wang | https://www.pexels.com/photo/cliffs-by-li-river-in-china-24246271/ | Pexels License |
 
 Crop notes: the Kashmir crop shows the houseboats and leaves out the tourists in the shikara; the Japan crop keeps Mount Fuji with the pagoda on the right edge.
+
+Owner-supplied photos (Thailand, Vietnam, Singapore, Bali, Dubai): 1080 × 1440 posters with the destination name already lettered on them, centre-cropped to 900 × 1380. Their cards hide the HTML name visually (titleInImage in data/trending.ts) so it is not shown twice. Make sure AsiaTripKart holds the rights to use them.

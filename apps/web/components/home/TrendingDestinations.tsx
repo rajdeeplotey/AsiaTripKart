@@ -453,6 +453,8 @@ const NAME_FIT_CHARS = 9;
 
 /** The destination name, in lettering matched to its landmark (data/trending.ts nameStyle), as real text. */
 function CardName({ d }: { d: TrendingDestination }) {
+  // The photo already shows the name in its own lettering: keep the heading for screen readers and search only.
+  if (d.titleInImage) return <h3 className="sr-only">{d.name}</h3>;
   const ns = d.nameStyle;
   if (!ns) return <h3 className="td-name">{d.name}</h3>;
   const font = nameFont(ns.font);
@@ -485,8 +487,8 @@ function Card({ d, rank }: { d: TrendingDestination; rank: number }) {
             src={d.image}
             alt={d.alt}
             fill
-            quality={80}
-            sizes="(min-width:1280px) 240px, (min-width:768px) 33vw, 70vw"
+            quality={90}
+            sizes="(min-width:1280px) 260px, (min-width:768px) 33vw, 72vw"
             loading={rank <= 5 ? 'eager' : 'lazy'}
             decoding="async"
             className="td-img object-cover transition-transform duration-700 ease-standard"
