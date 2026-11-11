@@ -268,7 +268,7 @@
 
 .td-photo {
   position: relative;
-  aspect-ratio: 1200 / 1840;
+  aspect-ratio: 3 / 4.6;
   overflow: hidden;
   isolation: isolate;
   contain: layout paint;
@@ -297,7 +297,12 @@
   font-weight: 600;
   box-shadow: 0 2px 6px rgb(var(--ink-900-rgb) / 0.12);
 }
-.td-rank.is-first { border-color: var(--brand-accent-700); background: var(--brand-accent-700); color: var(--cta-label); }
+/* Hovering (or keyboard-focusing) any card fills its rank circle with the theme orange (the 'heading' accent). */
+.td-rank { transition: background-color 0.25s var(--ease-standard), border-color 0.25s var(--ease-standard), color 0.25s var(--ease-standard); }
+@media (hover: hover) and (pointer: fine) {
+  .td-card:hover .td-rank { border-color: #D9620C; background: #D9620C; color: #fff; }
+}
+.td-card:focus-visible .td-rank { border-color: #D9620C; background: #D9620C; color: #fff; }
 
 .td-shade {
   position: absolute;
@@ -313,6 +318,18 @@
   flex-direction: column;
   padding: 0 7.5cqw 6cqw;
   color: #fff;
+}
+
+/* Cards whose photo carries its own lettered name (titleInImage): a lighter shade that leaves the top 58% untouched,
+   and one fixed-size text block pinned to the bottom, so badges, prices and inclusion rows line up across the row. */
+.td-card.is-poster .td-shade {
+  background: linear-gradient(180deg, transparent 58%, rgba(0, 0, 0, 0.45) 74%, rgba(0, 0, 0, 0.88) 100%);
+}
+.td-card.is-poster .td-body {
+  inset: auto 14px 14px 14px;
+  height: 92px;
+  padding: 0;
+  justify-content: flex-end;
 }
 
 .td-badge {

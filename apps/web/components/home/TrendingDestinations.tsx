@@ -478,8 +478,8 @@ function Card({ d, rank }: { d: TrendingDestination; rank: number }) {
   const badge = BADGE_ICONS[d.badgeIcon];
   return (
     <li className="td-item">
-      <Link href={trendingHref(d)} className="td-card group">
-        <span aria-hidden className={`td-rank ${rank === 1 ? 'is-first' : ''}`}>{rank}</span>
+      <Link href={trendingHref(d)} className={`td-card group ${d.titleInImage ? 'is-poster' : ''}`}>
+        <span aria-hidden className="td-rank">{rank}</span>
         <div className="td-photo">
           {/* Card widths: ~240px from 1280px, a third of the row on tablets, ~70% of the screen on phones. The first five
               (all visible on desktop) load eagerly, the rest lazily. Hover zoom: .td-img in the CSS (mouse only). */}
