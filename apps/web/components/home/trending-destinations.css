@@ -16,16 +16,147 @@
 @media (min-width: 1024px) { .td { padding: 72px 0 7rem; } }
 @media (min-width: 1280px) { .td { --td-gap: 22px; } }
 
-.td-title {
-  font-size: clamp(2rem, 1.15rem + 2.9vw, 3.6rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+/* ---------- Header: "flight-path swoosh" (logo navy, amber and orange) ---------- */
+
+.td-kick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #D9620C;
 }
-.td-title em { font-style: italic; font-weight: 500; }
-/* Soft glow in the page background colour so the heading stays crisp over the map. */
-.td-title { text-shadow: 0 0 24px var(--surface-warm), 0 0 10px var(--surface-warm); }
+.td-kick::before,
+.td-kick::after { content: ''; width: 26px; height: 2px; border-radius: 2px; background: #FCB213; }
+
+.td-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.6vw, 68px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: #052943;
+  text-wrap: balance;
+  /* Soft glow in the page background colour so the heading stays crisp over the map. */
+  text-shadow: 0 0 24px var(--surface-warm), 0 0 10px var(--surface-warm);
+}
+.td-title em {
+  position: relative;
+  white-space: nowrap;
+  font-family: var(--td-serif-italic), var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  color: #D9620C;
+}
+
+/* Amber brushstroke under "heading" (two strokes, as in the reference). */
+.td-swoosh {
+  position: absolute;
+  left: -2%;
+  bottom: -0.2em;
+  width: 104%;
+  height: 0.32em;
+  overflow: visible;
+  pointer-events: none;
+}
+.td-swoosh path { fill: none; stroke: #FCB213; stroke-linecap: round; }
+
+/* Dashed trail from the swoosh's right end up to the plane. */
+.td-trail {
+  position: absolute;
+  left: calc(100% - 0.06em);
+  top: 0.18em;
+  width: 0.3em;
+  height: 0.62em;
+  overflow: visible;
+  pointer-events: none;
+}
+.td-trail path { fill: none; stroke: #FCB213; stroke-width: 1.5px; stroke-dasharray: 3 5; stroke-linecap: round; opacity: 0.7; }
+
+/* Logo plane at the top-right end of "heading", just taken off from the swoosh. */
+.td-jet {
+  position: absolute;
+  right: -0.7em;
+  top: -0.35em;
+  width: 0.62em;
+  height: 0.62em;
+  pointer-events: none;
+}
+.td-jet-float { display: block; width: 100%; height: 100%; animation: td-float 3.5s ease-in-out infinite; }
+.td-jet-svg { display: block; width: 100%; height: 100%; transform: rotate(-12deg); }
+/* Phones: the heading wraps, so "heading" sits under the end of "travellers"; drop the plane and its trail a little
+   so they stay beside the word instead of over the line above. */
+@media (max-width: 639px) {
+  .td-jet { top: 0.06em; right: -0.74em; }
+  .td-trail { top: 0.5em; height: 0.34em; }
+}
+
+.td-sub {
+  max-width: 54ch;
+  margin: 14px auto 0;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: clamp(14.5px, 1.3vw, 16.5px);
+  line-height: 1.6;
+  color: #4E6170;
+}
+.td-sub b { font-weight: 600; color: #052943; }
+
+/* Intro, armed by JS only (the server HTML is the finished state): swoosh draws left to right, trail fades in,
+   then the plane flies up the trail and settles into its idle float. */
+.td-head.is-armed .td-swoosh path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.td-head.is-armed .td-trail,
+.td-head.is-armed .td-jet { opacity: 0; }
+.td-head.is-in .td-swoosh path { animation: td-draw 700ms ease-out forwards; }
+.td-head.is-in .td-swoosh path + path { animation-delay: 120ms; }
+.td-head.is-in .td-trail { animation: td-fade 350ms ease-out 550ms forwards; }
+.td-head.is-in .td-jet { animation: td-fly 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 700ms both; }
+
+@keyframes td-draw { to { stroke-dashoffset: 0; } }
+@keyframes td-fade { to { opacity: 1; } }
+@keyframes td-fly {
+  0% { opacity: 0; transform: translate(-0.64em, 0.92em) scale(0.5); }
+  45% { opacity: 1; transform: translate(-0.3em, 0.42em) scale(0.8); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes td-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-jet-float,
+  .td-head.is-in .td-swoosh path,
+  .td-head.is-in .td-trail,
+  .td-head.is-in .td-jet { animation: none; }
+  .td-head.is-armed .td-swoosh path { stroke-dashoffset: 0; }
+  .td-head.is-armed .td-trail,
+  .td-head.is-armed .td-jet { opacity: 1; }
+}
+
+/* Region tabs. Mobile keeps its one swipeable row; 26px below the subheading (22px + the row's 4px padding). */
+.td-tabs { margin-top: 22px; }
+.td-tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 1px solid #E6DECF;
+  border-radius: 99px;
+  background: #FFFFFF;
+  font-size: 13.5px;
+  color: #052943;
+  transition: background-color 200ms, border-color 200ms, color 200ms;
+}
+.td-tab:not(.is-on):hover { background: #FEB112; border-color: #FEB112; color: #052943; }
+.td-tab.is-on { background: #052943; border-color: #052943; color: #FFFFFF; box-shadow: 0 10px 20px -12px rgba(5, 41, 67, 0.6); }
+.td-tab-dot { width: 7px; height: 7px; border-radius: 50%; background: #FCB213; }
 
 /* ---------- Card row ---------- */
 

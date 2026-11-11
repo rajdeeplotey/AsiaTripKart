@@ -10,7 +10,9 @@ import {
 } from 'lucide-react';
 import { TRENDING, TRENDING_TABS, trendingHref, type BadgeIcon, type TrendingDestination } from '@/data/trending';
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
+import { BrandPlane } from '@/components/BrandPlane';
 import { TrendingBackdrop } from './TrendingBackdrop';
+import { playfairItalic } from './trending-fonts';
 import './trending-destinations.css';
 
 type TabId = (typeof TRENDING_TABS)[number]['id'];
@@ -47,6 +49,26 @@ export function TrendingDestinations() {
   const [row, setRow] = useState<HTMLUListElement | null>(null);
   const reduce = useReducedMotion();
   const list = listFor(tab);
+
+  // Header intro, once: the swoosh draws in, then the plane flies up its dashed trail. The server HTML is the finished
+  // state; JS only "arms" it (swoosh undrawn, plane hidden) and plays it when the header scrolls into view. With reduced
+  // motion, or without IntersectionObserver, nothing is armed and the final state simply stays.
+  const headRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = headRef.current;
+    if (!el || reduce || typeof IntersectionObserver === 'undefined') return;
+    el.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        el.classList.add('is-in');
+        io.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [reduce]);
 
   // Scrolling never re-renders React: the arrows and the grab-cursor class are switched on the DOM directly, once per
   // frame and only when the start/end state changes; card width and the furthest scroll position are cached (re-read
@@ -189,14 +211,33 @@ export function TrendingDestinations() {
             <Image src="/maps/asia-watermark.svg" alt="" width={1200} height={860} unoptimized />
           </div>
 
-          <header className="text-center">
-            <h2 id="td-title" className="td-title font-display text-ink-900">
-              Where travellers are <em className="text-[#FEB112]">heading</em>
+          <header ref={headRef} className={`td-head text-center ${playfairItalic.variable}`}>
+            <p className="td-kick">This week&rsquo;s top picks</p>
+            <h2 id="td-title" className="td-title">
+              Where travellers are{' '}
+              <em>
+                heading
+                <svg className="td-swoosh" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden focusable="false">
+                  <path pathLength={1} d="M2 14 C 50 4, 120 2, 198 9" strokeWidth="5" />
+                  <path pathLength={1} d="M30 18 C 80 11, 140 10, 190 14" strokeWidth="2" opacity=".6" />
+                </svg>
+                {/* Dashed flight path from the swoosh's end up to the plane. */}
+                <svg className="td-trail" viewBox="0 0 40 80" preserveAspectRatio="none" aria-hidden focusable="false">
+                  <path d="M2 78 C 14 70, 24 52, 34 24" vectorEffect="non-scaling-stroke" />
+                </svg>
+                <span className="td-jet" aria-hidden>
+                  <span className="td-jet-float">
+                    <BrandPlane className="td-jet-svg" />
+                  </span>
+                </span>
+              </em>
             </h2>
-            <p className="mt-2.5 text-[clamp(15px,0.85rem+0.45vw,19px)] text-[var(--footer-navy)]">Discover the world&rsquo;s most popular destinations</p>
+            <p className="td-sub">
+              Asia&rsquo;s most-booked holidays this week, with <b>hotels, sightseeing and transfers</b> included.
+            </p>
           </header>
 
-          <div role="group" aria-label="Filter destinations by region" className="no-scrollbar -mx-4 mt-4 flex gap-2.5 overflow-x-auto px-4 py-1 md:mx-0 md:mt-6 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
+          <div role="group" aria-label="Filter destinations by region" className="td-tabs no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
             {TRENDING_TABS.map((t) => {
               const on = t.id === tab;
               return (
@@ -205,11 +246,9 @@ export function TrendingDestinations() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setTab(t.id)}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-pill border px-4 py-2.5 text-[13.5px] transition-colors duration-200 ${
-                    on ? 'border-primary-800 bg-primary-800 font-semibold text-white shadow-card' : 'border-line bg-surface font-medium text-ink-900 hover:border-[#FEB112] hover:bg-[#FEB112] hover:text-[var(--footer-navy)]'
-                  }`}
+                  className={`td-tab ${on ? 'is-on' : ''}`}
                 >
-                  <Globe aria-hidden className="h-4 w-4" strokeWidth={1.75} />
+                  {on ? <i aria-hidden className="td-tab-dot" /> : <Globe aria-hidden className="h-[15px] w-[15px]" strokeWidth={1.8} />}
                   {t.label}
                 </button>
               );
