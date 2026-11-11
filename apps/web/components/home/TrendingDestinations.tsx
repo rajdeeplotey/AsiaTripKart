@@ -2,13 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, Building2, ChevronLeft, ChevronRight, CreditCard, Flame, Globe, Headset, Heart, IdCard, Plane, Star,
   ThumbsUp, TrendingUp, type LucideIcon,
 } from 'lucide-react';
-import { TRENDING, TRENDING_TABS, trendingHref, type BadgeIcon, type TrendingDestination } from '@/data/trending';
+import { TRENDING, TRENDING_INCLUDED, TRENDING_TABS, trendingHref, type BadgeIcon, type TrendingDestination } from '@/data/trending';
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
 import { BrandPlane } from '@/components/BrandPlane';
 import { TrendingBackdrop } from './TrendingBackdrop';
@@ -49,26 +49,6 @@ export function TrendingDestinations() {
   const [row, setRow] = useState<HTMLUListElement | null>(null);
   const reduce = useReducedMotion();
   const list = listFor(tab);
-
-  // Header intro, once: the swoosh draws in, then the plane flies up its dashed trail. The server HTML is the finished
-  // state; JS only "arms" it (swoosh undrawn, plane hidden) and plays it when the header scrolls into view. With reduced
-  // motion, or without IntersectionObserver, nothing is armed and the final state simply stays.
-  const headRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = headRef.current;
-    if (!el || reduce || typeof IntersectionObserver === 'undefined') return;
-    el.classList.add('is-armed');
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        el.classList.add('is-in');
-        io.disconnect();
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [reduce]);
 
   // Scrolling never re-renders React: the arrows and the grab-cursor class are switched on the DOM directly, once per
   // frame and only when the start/end state changes; card width and the furthest scroll position are cached (re-read
@@ -211,31 +191,7 @@ export function TrendingDestinations() {
             <Image src="/maps/asia-watermark.svg" alt="" width={1200} height={860} unoptimized />
           </div>
 
-          <header ref={headRef} className={`td-head text-center ${playfairItalic.variable}`}>
-            <p className="td-kick">This week&rsquo;s top picks</p>
-            <h2 id="td-title" className="td-title">
-              Where travellers are{' '}
-              <em>
-                heading
-                <svg className="td-swoosh" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden focusable="false">
-                  <path pathLength={1} d="M2 14 C 50 4, 120 2, 198 9" strokeWidth="5" />
-                  <path pathLength={1} d="M30 18 C 80 11, 140 10, 190 14" strokeWidth="2" opacity=".6" />
-                </svg>
-                {/* Dashed flight path from the swoosh's end up to the plane. */}
-                <svg className="td-trail" viewBox="0 0 40 80" preserveAspectRatio="none" aria-hidden focusable="false">
-                  <path d="M2 78 C 14 70, 24 52, 34 24" vectorEffect="non-scaling-stroke" />
-                </svg>
-                <span className="td-jet" aria-hidden>
-                  <span className="td-jet-float">
-                    <BrandPlane className="td-jet-svg" />
-                  </span>
-                </span>
-              </em>
-            </h2>
-            <p className="td-sub">
-              Asia&rsquo;s most-booked holidays this week, with <b>hotels, sightseeing and transfers</b> included.
-            </p>
-          </header>
+          <TrendingHeader />
 
           <div role="group" aria-label="Filter destinations by region" className="td-tabs no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
             {TRENDING_TABS.map((t) => {
@@ -325,6 +281,171 @@ export function TrendingDestinations() {
     </section>
   );
 }
+
+/* ---------- Header intro: swoosh draws in, then the logo plane flies up the dashed trail, once per page load ---------- */
+
+const DRAW_MS = 700; // swoosh draw-in (CSS, td-draw)
+const FLY_MS = 900;
+const FLY_DELAY = DRAW_MS - 150; // take off just before the swoosh finishes
+
+// In memory only: a refresh starts a fresh module, so the intro plays again; re-renders and re-mounts on the same
+// page (slider, tabs) never replay it. Leaving the homepage resets it (see the effect's cleanup).
+let planeHasPlayed = false;
+
+// An earlier version remembered the intro in sessionStorage; clear that once so those visitors see it again.
+if (typeof window !== 'undefined') {
+  try {
+    sessionStorage.removeItem('atk_plane_played');
+  } catch {}
+}
+
+/**
+ * The plane's flight as one Web Animation: points sampled every 5% along the dashed trail (the same curve the
+ * visitor sees), linear between them, with one cubic-bezier over the whole flight, so it never stalls mid-way. The
+ * path is measured in px at take-off, so it fits whatever size the heading is. The nose follows the curve and turns
+ * to its resting tilt as it lands; the last frame is exactly the resting position (transform: none).
+ */
+function flyPlane(fly: HTMLElement, trail: SVGPathElement, head: HTMLElement) {
+  const ctm = trail.getScreenCTM();
+  if (!ctm || typeof fly.animate !== 'function') return null;
+  const len = trail.getTotalLength();
+  const toScreen = (l: number) => {
+    const p = trail.getPointAtLength(l);
+    return new DOMPoint(p.x, p.y).matrixTransform(ctm);
+  };
+  const rest = fly.getBoundingClientRect();
+  const cx = rest.left + rest.width / 2;
+  const cy = rest.top + rest.height / 2;
+  const end = toScreen(len);
+  const endAngle = Math.atan2(end.y - toScreen(len * 0.97).y, end.x - toScreen(len * 0.97).x);
+  const frames: Keyframe[] = [];
+  for (let i = 0; i <= 20; i++) {
+    const s = i / 20;
+    const p = toScreen(len * s);
+    const q = toScreen(Math.min(len, len * s + len * 0.03));
+    const back = i === 20 ? toScreen(len * 0.97) : p;
+    const ang = Math.atan2((i === 20 ? end : q).y - back.y, (i === 20 ? end : q).x - back.x);
+    // Slide the trail so its end meets the plane's resting centre, a little more with every step.
+    const dx = p.x - cx + (cx - end.x) * s;
+    const dy = p.y - cy + (cy - end.y) * s;
+    const turn = ((ang - endAngle) * 180) / Math.PI;
+    frames.push(
+      i === 20
+        ? { transform: 'none' }
+        : { transform: `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) rotate(${turn.toFixed(2)}deg) scale(${(0.6 + 0.4 * s).toFixed(3)})` },
+    );
+  }
+  fly.style.willChange = 'transform, opacity';
+  const timing = { duration: FLY_MS, delay: FLY_DELAY, fill: 'both' as const };
+  const move = fly.animate(frames, { ...timing, easing: 'cubic-bezier(.22,.61,.36,1)' });
+  const fade = fly.animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1 }], { ...timing, easing: 'linear' });
+  move.onfinish = () => {
+    head.classList.add('is-flown'); // CSS now holds the plane visible at rest
+    move.cancel();
+    fade.cancel();
+    fly.style.willChange = '';
+  };
+  return () => {
+    move.cancel();
+    fade.cancel();
+    fly.style.willChange = '';
+  };
+}
+
+/** Kicker, heading, subheading. No props, so the section's tab and slider state never re-render it. */
+const TrendingHeader = memo(function TrendingHeader() {
+  const headRef = useRef<HTMLElement>(null);
+  const flyRef = useRef<HTMLSpanElement>(null);
+  const trailRef = useRef<SVGPathElement>(null);
+
+  // The server HTML is the finished state. JS "arms" it (swoosh undrawn, plane hidden) and plays it the first time the
+  // header is 40% in view after each page load, right away if it is already in view, once fonts are ready so the
+  // swoosh and flight are measured on the final text. Reduced motion or no IntersectionObserver: nothing is armed.
+  useEffect(() => {
+    const head = headRef.current;
+    const fly = flyRef.current;
+    const trail = trailRef.current;
+    if (!head || !fly || !trail || planeHasPlayed || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const path = window.location.pathname;
+    head.classList.add('is-armed');
+    let stop: (() => void) | null = null;
+    let cancelled = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting || planeHasPlayed) return;
+        io.disconnect();
+        planeHasPlayed = true;
+        head.classList.add('is-in');
+        stop = flyPlane(fly, trail, head);
+        if (!stop) head.classList.add('is-flown');
+      },
+      { threshold: 0.4 },
+    );
+    const fontsReady = document.fonts?.ready ?? Promise.resolve();
+    fontsReady.then(() => {
+      if (!cancelled) io.observe(head);
+    });
+    return () => {
+      cancelled = true;
+      io.disconnect();
+      stop?.();
+      // Unmounted before or during the flight (or React's dev double-run): leave the finished state behind.
+      head.classList.remove('is-armed', 'is-in', 'is-flown');
+      // Navigated away from this page (client-side): play again when the visitor comes back.
+      if (window.location.pathname !== path) planeHasPlayed = false;
+    };
+  }, []);
+
+  // The idle float pauses while the tab is hidden.
+  useEffect(() => {
+    const head = headRef.current;
+    if (!head) return;
+    const onVis = () => head.classList.toggle('is-paused', document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+
+  return (
+    <header ref={headRef} className={`td-head text-center ${playfairItalic.variable}`}>
+      <p className="td-kick">This week&rsquo;s top picks</p>
+      <h2 id="td-title" className="td-title">
+        Where travellers are{' '}
+        <em>
+          heading
+          <svg className="td-swoosh" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden focusable="false">
+            <path pathLength={1} d="M2 14 C 50 4, 120 2, 198 9" strokeWidth="5" />
+            <path pathLength={1} d="M30 18 C 80 11, 140 10, 190 14" strokeWidth="2" opacity=".6" />
+          </svg>
+          {/* Dashed flight path from the swoosh's end up to the plane; the plane's flight follows this same curve. */}
+          <svg className="td-trail" viewBox="0 0 40 80" preserveAspectRatio="none" aria-hidden focusable="false">
+            <path ref={trailRef} d="M2 78 C 14 70, 24 52, 34 24" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <span ref={flyRef} className="td-jet" aria-hidden>
+            <span className="td-jet-float">
+              <BrandPlane className="td-jet-svg" />
+            </span>
+          </span>
+        </em>
+      </h2>
+      <p className="td-sub">Asia&rsquo;s most-booked holidays this week</p>
+      {TRENDING_INCLUDED.length > 0 && (
+        <ul className="td-incl-row" aria-label="Included in every package">
+          {TRENDING_INCLUDED.map((label) => (
+            <li key={label} className="td-pill">
+              <svg viewBox="0 0 16 16" aria-hidden focusable="false">
+                <circle cx="8" cy="8" r="8" fill="#FCB213" />
+                <path d="M4.6 8.3 7 10.6l4.4-4.8" fill="none" stroke="#052943" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              </svg>
+              {label}
+            </li>
+          ))}
+          <li className="td-incl-word">included</li>
+        </ul>
+      )}
+    </header>
+  );
+});
 
 function Card({ d, rank }: { d: TrendingDestination; rank: number }) {
   const badge = BADGE_ICONS[d.badgeIcon];

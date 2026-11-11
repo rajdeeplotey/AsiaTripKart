@@ -15,7 +15,9 @@
 
 /* Header and tabs */
 .otp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 28px; }
-.otp-title { margin: 0; font-family: var(--font-marcellus), var(--otp-serif); font-weight: 400; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.15; color: rgb(var(--ink-900-rgb)); }
+/* Same type as the "Where travellers are heading" heading: Playfair Display 700 in logo navy, accent words in orange italic. */
+.otp-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.015em; color: #052943; }
+.otp-title em { font-family: var(--td-serif-italic), var(--font-display); font-style: italic; font-weight: 700; color: #D9620C; }
 .otp-sub { margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-600); }
 .otp-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgb(var(--surface-rgb)); box-shadow: var(--shadow-card); }
 .otp-tab { padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink-600); transition: background-color .2s, color .2s; }

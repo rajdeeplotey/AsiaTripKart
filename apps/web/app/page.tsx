@@ -25,7 +25,7 @@ export default function HomePage() {
       <Hero />
       <TrendingDestinations />
       <div id="offers">
-        <OffersThemedPasses offers={OFFERS} title="Offers For You" subtitle="Handpicked savings on holidays, hotels and experiences across Asia." viewAllHref="/offers" />
+        <OffersThemedPasses offers={OFFERS} title="Offers For You" accent="For You" subtitle="Handpicked savings on holidays, hotels and experiences across Asia." viewAllHref="/offers" />
       </div>
       <HandpickedDeals />
       <RegionTiles />

@@ -66,6 +66,12 @@ const ENTRIES: Entry[] = [
 
 export const TRENDING: TrendingDestination[] = ENTRIES.map((e) => ({ ...e, priceFrom: priceOf(e.name) }));
 
+/**
+ * "Included" pills under the section heading, in this order. Set here by the business, not computed.
+ * Note: the Maldives package in lib/content.ts doesn't list 'sightseeing' in its inclusions; add it there if it does.
+ */
+export const TRENDING_INCLUDED: string[] = ['Hotels', 'Sightseeing', 'Transfers'];
+
 /** Where a card links. Swap to `/destinations/${d.slug}` once that route exists. */
 export function trendingHref(d: TrendingDestination) {
   return `/tour-packages?q=${encodeURIComponent(d.name)}`;

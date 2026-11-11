@@ -33,6 +33,8 @@ const offerName = (o: Offer) => o.kicker ?? o.bank?.name ?? o.figure;
 type Props = {
   offers: Offer[];
   title: string;
+  /** Words of the title shown in the orange italic accent (e.g. "For You"). */
+  accent?: string;
   subtitle?: string;
   viewAllHref?: string;
   /** Image and logo paths that exist in public/ (checked on the server). */
@@ -40,7 +42,7 @@ type Props = {
   fontClass: string;
 };
 
-export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, available, fontClass }: Props) {
+export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAllHref, available, fontClass }: Props) {
   const tabs = useMemo(() => OFFER_TABS.filter((t) => offers.some((o) => o.tab === t.id)), [offers]);
   const [tab, setTab] = useState<OfferTab | undefined>(tabs[0]?.id);
   // The featured (Best deal) offer always comes first, so it sits top-left in the slider.
@@ -504,7 +506,16 @@ export function OffersThemedPassesView({ offers, title, subtitle, viewAllHref, a
       <div className="container-av">
         <div className="otp-head">
           <div className="max-w-2xl">
-            <h2 id={`${baseId}-title`} className="otp-title">{title}</h2>
+            <h2 id={`${baseId}-title`} className="otp-title">
+              {accent && title.endsWith(accent) ? (
+                <>
+                  {title.slice(0, -accent.length)}
+                  <em>{accent}</em>
+                </>
+              ) : (
+                title
+              )}
+            </h2>
             {subtitle && <p className="otp-sub">{subtitle}</p>}
           </div>
           <div className="otp-tools">
