@@ -191,9 +191,9 @@ export function TrendingDestinations() {
 
           <header className="text-center">
             <h2 id="td-title" className="td-title font-display text-ink-900">
-              Where travellers are <em className="text-accent">heading</em>
+              Where travellers are <em className="text-[#FEB112]">heading</em>
             </h2>
-            <p className="mt-2.5 text-[clamp(15px,0.85rem+0.45vw,19px)] text-ink-600">Discover the world&rsquo;s most popular destinations</p>
+            <p className="mt-2.5 text-[clamp(15px,0.85rem+0.45vw,19px)] text-[var(--footer-navy)]">Discover the world&rsquo;s most popular destinations</p>
           </header>
 
           <div role="group" aria-label="Filter destinations by region" className="no-scrollbar -mx-4 mt-4 flex gap-2.5 overflow-x-auto px-4 py-1 md:mx-0 md:mt-6 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
@@ -206,7 +206,7 @@ export function TrendingDestinations() {
                   aria-pressed={on}
                   onClick={() => setTab(t.id)}
                   className={`inline-flex shrink-0 items-center gap-2 rounded-pill border px-4 py-2.5 text-[13.5px] transition-colors duration-200 ${
-                    on ? 'border-primary-800 bg-primary-800 font-semibold text-white shadow-card' : 'border-line bg-surface font-medium text-ink-900 hover:border-line-strong'
+                    on ? 'border-primary-800 bg-primary-800 font-semibold text-white shadow-card' : 'border-line bg-surface font-medium text-ink-900 hover:border-[#FEB112] hover:bg-[#FEB112] hover:text-[var(--footer-navy)]'
                   }`}
                 >
                   <Globe aria-hidden className="h-4 w-4" strokeWidth={1.75} />

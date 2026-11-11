@@ -229,7 +229,7 @@
   width: 94vw; /* phones */
   height: 250px;
   transform: translateX(-50%);
-  opacity: 0.5;
+  opacity: 0.4;
   pointer-events: none;
   user-select: none;
 }
@@ -237,7 +237,7 @@
 
 /* From ~400px the subheading fits on one line, so the header is shorter and the map must be too. */
 @media (min-width: 400px) { .td-map { width: 92vw; height: 222px; } }
-@media (min-width: 768px) { .td-map { width: 400px; height: 222px; opacity: 0.8; } }
+@media (min-width: 768px) { .td-map { width: 400px; height: 222px; opacity: 0.65; } }
 @media (min-width: 1024px) {
   .td-map { width: clamp(410px, 9.6vw + 312px, 450px); height: clamp(226px, 5.3vw + 172px, 248px); }
 }
