@@ -215,6 +215,7 @@
   color: var(--amber);
 }
 .featureIcon svg { width: 16px; height: 16px; }
+.featureShort { display: none; }
 
 .stores {
   --badge-h: 48px;
@@ -308,4 +309,77 @@
   .soonText { font-size: 14px; }
   .soonText small { font-size: 8.5px; }
   .soonPlay { width: 15px; height: 15px; }
+}
+
+/* ---------- Phones (≤640px): short side-by-side layout ----------
+   Text left (~58%), a small tilted phone right (~42%) rising ~40px out of the card's top edge; glow and rays centred
+   behind the phone; one row of feature chips; the two store buttons side by side. */
+@media (max-width: 640px) {
+  .section { --rise: 40px; --pad: 20px; padding-top: calc(var(--rise) + 24px); }
+  .card {
+    grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+    grid-template-areas: 'text phone' 'side side';
+    justify-items: stretch;
+    column-gap: 10px;
+    row-gap: 14px;
+    padding: var(--pad);
+    text-align: left;
+    background:
+      radial-gradient(60% 40% at 80% 17%, rgba(31, 167, 163, 0.55), transparent 70%),
+      repeating-conic-gradient(from 0deg at 80% 17%, rgba(255, 255, 255, 0.035) 0deg 6deg, transparent 6deg 18deg),
+      linear-gradient(135deg, #062c47, #052943 50%, #031b2e);
+  }
+
+  .text { grid-area: text; justify-self: start; align-self: center; margin-right: 0; }
+  /* 22px, a touch smaller only on the narrowest phones so "AsiaTripKart App" stays on one line. */
+  .title { font-size: min(22px, 5.4vw); }
+  .line2 { white-space: nowrap; }
+  .sub { margin-top: 6px; font-size: 13px; line-height: 1.4; }
+  .offer { margin-top: 10px; font-size: 12px; }
+
+  /* The phone: the same mockup scaled to ~140px wide, top bar + one row of two tiles. It hugs the card's right edge
+     (reaching into the right padding, never past the card) so it stays clear of the heading. */
+  .phoneWrap {
+    grid-area: phone;
+    order: 0;
+    justify-self: end;
+    align-self: start;
+    margin: calc(-1 * (var(--pad) + var(--rise))) calc(8px - var(--pad)) 0 0;
+  }
+  .phone { width: 200px; zoom: 0.7; transform: rotate(-4deg); }
+  .screen { height: auto; }
+  .appBody { padding-bottom: 12px; }
+  .appTile:nth-child(n + 3) { display: none; }
+
+  .side { grid-area: side; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+
+  /* Features: one compact row of small chips that can wrap. */
+  .features { display: flex; flex-wrap: wrap; gap: 6px; text-align: left; }
+  .features li {
+    gap: 6px;
+    padding: 4px 10px 4px 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .featureIcon { width: 22px; height: 22px; border-radius: 999px; }
+  .featureIcon svg { width: 13px; height: 13px; }
+  .featureLong { display: none; }
+  .featureShort { display: inline; }
+
+  /* Store buttons side by side, each 48% of the row, 42px tall. */
+  .stores { --badge-h: 42px; flex-wrap: nowrap; justify-content: space-between; gap: 4%; margin-top: 0; }
+  .soon { flex: 0 0 48%; justify-content: center; gap: 8px; padding: 0 8px; border-radius: 10px; }
+  .soonText { font-size: 13.5px; }
+  .soonText small { font-size: 8px; letter-spacing: 0.04em; }
+  .soonPhone { width: 10px; height: 16px; }
+  .soonPlay { width: 14px; height: 14px; }
+}
+/* Narrower phones: a slightly smaller phone so it never touches the heading (~130px, then ~120px). */
+@media (max-width: 400px) {
+  .phone { zoom: 0.65; }
+}
+@media (max-width: 370px) {
+  .phone { zoom: 0.6; }
 }

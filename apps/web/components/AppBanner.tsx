@@ -7,10 +7,11 @@ import s from './app-banner.module.css';
 // The layout loads Poppins 400–700 upright (--aj-sans); the heading's "App" needs the real 600 italic.
 const poppinsItalic = Poppins({ subsets: ['latin'], weight: ['600'], style: ['italic'], display: 'swap' });
 
+// `short` is the chip text on phones (max-width: 640px).
 const FEATURES = [
-  { icon: Tag, label: 'App-only deals' },
-  { icon: FileText, label: 'Offline itinerary and tickets' },
-  { icon: Headphones, label: '24×7 trip support' },
+  { icon: Tag, label: 'App-only deals', short: 'App-only deals' },
+  { icon: FileText, label: 'Offline itinerary and tickets', short: 'Offline tickets' },
+  { icon: Headphones, label: '24×7 trip support', short: '24×7 support' },
 ];
 
 // Mockup tiles: our destination photos cropped below their lettering (public/images/app-banner/, from the
@@ -65,12 +66,13 @@ export function AppBanner() {
 
           <div className={s.side}>
             <ul className={s.features}>
-              {FEATURES.map(({ icon: I, label }) => (
+              {FEATURES.map(({ icon: I, label, short }) => (
                 <li key={label}>
                   <span className={s.featureIcon} aria-hidden>
                     <I strokeWidth={1.8} />
                   </span>
-                  {label}
+                  <span className={s.featureLong}>{label}</span>
+                  <span className={s.featureShort}>{short}</span>
                 </li>
               ))}
             </ul>
