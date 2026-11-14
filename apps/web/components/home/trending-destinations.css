@@ -195,7 +195,8 @@
   transition: background-color 200ms, border-color 200ms, color 200ms;
 }
 .td-tab:not(.is-on):hover { background: #FEB112; border-color: #FEB112; color: #052943; }
-.td-tab.is-on { background: #052943; border-color: #052943; color: #FFFFFF; box-shadow: 0 10px 20px -12px rgba(5, 41, 67, 0.6); }
+.td-tab.is-on { background: #FEB112; border-color: #FEB112; color: #052943; box-shadow: 0 10px 20px -12px rgba(254, 177, 18, 0.75); }
+.td-tab.is-on .td-tab-dot { background: #052943; }
 .td-tab-dot { width: 7px; height: 7px; border-radius: 50%; background: #FCB213; }
 
 /* ---------- Card row ---------- */
@@ -310,44 +311,28 @@
   /* Bottom 45% only (starts at 55% of the height); the top of the photo is never covered. */
   background: linear-gradient(to top, rgb(var(--ink-900-rgb) / 0.92) 0%, rgb(var(--ink-900-rgb) / 0.68) 22%, rgb(var(--ink-900-rgb) / 0) 45%);
 }
+/* Cards whose photo carries its own lettered name (titleInImage): only the price sits on the photo, so a softer shade
+   that starts at 68% lets more of the photo show. */
+.td-card.is-poster .td-shade {
+  /* Top layer: a very soft dark glow centred on the price line, so it reads on bright photos (Thailand's white beach). */
+  background:
+    radial-gradient(70% 22% at 50% 92%, rgba(0, 0, 0, 0.35), transparent 70%),
+    linear-gradient(180deg, transparent 68%, rgba(0, 0, 0, 0.35) 82%, rgba(0, 0, 0, 0.7) 100%);
+}
+/* A gentle shadow under the whole price line (from, amount, / person) on those cards; colours unchanged. */
+.td-card.is-poster .td-price { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.35); }
 
+/* The name, for cards whose photo has none lettered on it; sits just above the price line. */
 .td-body {
   position: absolute;
-  inset: auto 0 0 0;
-  display: flex;
-  flex-direction: column;
-  padding: 0 7.5cqw 6cqw;
+  inset: auto 0 52px 0;
+  padding: 0 7.5cqw;
+  text-align: center;
   color: #fff;
 }
 
-/* Cards whose photo carries its own lettered name (titleInImage): a lighter shade that leaves the top 58% untouched,
-   and one fixed-size text block pinned to the bottom, so badges, prices and inclusion rows line up across the row. */
-.td-card.is-poster .td-shade {
-  background: linear-gradient(180deg, transparent 58%, rgba(0, 0, 0, 0.45) 74%, rgba(0, 0, 0, 0.88) 100%);
-}
-.td-card.is-poster .td-body {
-  inset: auto 14px 14px 14px;
-  height: 92px;
-  padding: 0;
-  justify-content: flex-end;
-}
-
-.td-badge {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 6px;
-  padding: 5px 10px;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: var(--radius-pill);
-  background: rgb(var(--ink-900-rgb) / 0.7); /* solid enough without a backdrop blur, which is costly while scrolling */
-  font-size: clamp(10.5px, 4.4cqw, 12px);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
 .td-name {
-  margin: 3cqw 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-size: clamp(24px, 12.5cqw, 34px);
   font-weight: 600;
@@ -369,27 +354,28 @@
   text-shadow: 0 0 10px rgb(255 255 255 / 0.35), 0 2px 10px rgb(0 0 0 / 0.35);
 }
 
+/* The only text on the card: the starting price, centred at the same spot on every card. With a mouse, hovering swaps
+   it for "View trips →" (short fade) so it's clear the card is a link; touch screens always show the price. */
 .td-price {
-  margin-top: 1.5cqw;
-  font-size: clamp(12px, 5.2cqw, 14.5px);
-  color: rgb(255 255 255 / 0.92);
-}
-.td-price b { color: var(--brand-gold); font-size: clamp(17px, 8.4cqw, 23px); font-weight: 700; }
-
-.td-incl {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 4cqw;
-  padding-top: 3.5cqw;
-  border-top: 1px solid rgb(255 255 255 / 0.25);
-  font-size: clamp(10.5px, 4.3cqw, 12px);
-  font-weight: 500;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  font-family: var(--aj-sans), sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 28px;
+  text-align: center;
   white-space: nowrap;
+  color: rgb(255 255 255 / 0.85);
 }
-.td-incl > span { display: inline-flex; align-items: center; gap: 5px; }
-.td-sep { width: 1px; height: 12px; background: rgb(255 255 255 / 0.3); }
-.td-incl svg { width: 13px; height: 13px; flex: none; }
+.td-price b { font-size: 20px; font-weight: 700; color: #FFD27A; }
+.td-price-amt, .td-price-cta { transition: opacity 0.2s var(--ease-standard); }
+.td-price-cta { position: absolute; inset: 0; opacity: 0; font-size: 15px; font-weight: 600; color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .td-card:hover .td-price-amt { opacity: 0; }
+  .td-card:hover .td-price-cta { opacity: 1; }
+}
 
 .td-arrow:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 50%; }
 
@@ -516,3 +502,15 @@
 }
 @media (min-width: 1024px) { .td-side { display: block; } }
 @media (min-width: 1280px) { .td-flight { display: block; } }
+
+/* Keyboard browsing ring (Left/Right arrow keys, see TrendingDestinations): a thin solid line in the number-circle
+   orange around whichever card is current. Sits in the row's padding, so the row's overflow never clips it. */
+.td-card.is-key-on::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: 1; /* under the number circle (z 2) */
+  border: 1.5px solid #D9620C;
+  border-radius: calc(50cqw + 3px) calc(50cqw + 3px) 23px 23px;
+  pointer-events: none;
+}

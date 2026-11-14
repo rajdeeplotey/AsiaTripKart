@@ -5,10 +5,9 @@ import Link from 'next/link';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
-  ArrowRight, Building2, ChevronLeft, ChevronRight, CreditCard, Flame, Globe, Headset, Heart, IdCard, Plane, Star,
-  ThumbsUp, TrendingUp, type LucideIcon,
+  ArrowRight, ChevronLeft, ChevronRight, CreditCard, Globe, Headset, IdCard, type LucideIcon,
 } from 'lucide-react';
-import { TRENDING, TRENDING_INCLUDED, TRENDING_TABS, trendingHref, type BadgeIcon, type TrendingDestination } from '@/data/trending';
+import { TRENDING, TRENDING_INCLUDED, TRENDING_TABS, trendingHref, type TrendingDestination } from '@/data/trending';
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
 import { BrandPlane } from '@/components/BrandPlane';
 import { TrendingBackdrop } from './TrendingBackdrop';
@@ -17,14 +16,6 @@ import { playfairItalic } from './trending-fonts';
 import './trending-destinations.css';
 
 type TabId = (typeof TRENDING_TABS)[number]['id'];
-
-const BADGE_ICONS: Record<BadgeIcon, { Icon: LucideIcon; tone: string; filled: boolean }> = {
-  flame: { Icon: Flame, tone: 'text-accent', filled: true },
-  star: { Icon: Star, tone: 'text-gold', filled: true },
-  heart: { Icon: Heart, tone: 'text-danger', filled: true },
-  'thumbs-up': { Icon: ThumbsUp, tone: 'text-gold', filled: true },
-  trending: { Icon: TrendingUp, tone: 'text-gold', filled: false },
-};
 
 // Only claims the site already makes elsewhere (lib/content.ts valueProps, data/deals.ts, data/offers.ts).
 const TRUST: Array<{ icon: LucideIcon; title: string; sub: string }> = [
@@ -178,6 +169,84 @@ export function TrendingDestinations() {
     e.stopPropagation();
   };
 
+  // Keyboard browsing: while the cards are on screen, the Left/Right arrow keys move an orange ring card by card
+  // (scrolling the row to keep it in view) and Enter opens the ringed card. Nothing is ringed until the visitor presses
+  // an arrow key (the first press rings the first card in view) or points at a card with the mouse (that card is
+  // ringed, and the keys carry on from it). The ring goes when the mouse leaves the row, the section scrolls away or
+  // the tab changes.
+  const stage = useRef<HTMLDivElement>(null);
+  const [keyOn, setKeyOn] = useState<number | null>(null);
+  const inView = useRef(false);
+  const byKeys = useRef(false); // last ring move came from the keyboard (only those scroll the row)
+  const countRef = useRef(list.length);
+  countRef.current = list.length;
+
+  useEffect(() => {
+    const el = stage.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        const now = !!e && e.isIntersecting && e.intersectionRatio >= 0.6;
+        if (now === inView.current) return;
+        inView.current = now;
+        if (!now) setKeyOn(null);
+      },
+      { threshold: [0, 0.6] },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    setKeyOn(null);
+  }, [tab]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!inView.current || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.key === 'Enter') {
+        // Only when nothing else is focused, so Enter on a button or link keeps its own meaning.
+        if (t && t !== document.body) return;
+        const link = row?.querySelector<HTMLAnchorElement>('.td-card.is-key-on');
+        if (link) { e.preventDefault(); link.click(); }
+        return;
+      }
+      const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      // First press: ring the first card in view (without moving); after that, one card per press.
+      const firstInView = () => {
+        if (!row) return 0;
+        const left = row.getBoundingClientRect().left;
+        const i = [...row.children].findIndex((li) => li.getBoundingClientRect().right > left + 8);
+        return Math.max(0, i);
+      };
+      byKeys.current = true;
+      setKeyOn((k) => (k === null ? firstInView() : Math.max(0, Math.min(countRef.current - 1, k + dir))));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [row]);
+
+  // Keep the ringed card fully in view inside the row.
+  useEffect(() => {
+    if (keyOn === null || !row || !byKeys.current) return; // only key presses scroll the row
+    const li = row.children[keyOn] as HTMLElement | undefined;
+    if (!li) return;
+    const r = row.getBoundingClientRect(), c = li.getBoundingClientRect();
+    const cs = getComputedStyle(row);
+    const padL = parseFloat(cs.paddingLeft) || 0, padR = parseFloat(cs.paddingRight) || 0;
+    let dx = 0;
+    if (c.left < r.left + padL) dx = c.left - r.left - padL;
+    else if (c.right > r.right - padR) dx = c.right - r.right + padR;
+    if (Math.abs(dx) > 1) {
+      target.current = null;
+      row.scrollBy({ left: dx, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }, [keyOn, row, reduce]);
+
   const arrow = 'td-arrow absolute top-1/2 z-[2] hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-pill bg-surface text-ink-900 shadow-card transition-[opacity,visibility,box-shadow] duration-200 hover:shadow-card-hover md:grid';
 
   return (
@@ -214,7 +283,7 @@ export function TrendingDestinations() {
         </div>
 
         {/* Tabs to the cards' number badges: 32px phones, 40px tablets, 48px desktop (margin + 4px tab padding + 20px row padding - 15px half badge). */}
-        <div className="relative mt-[23px] md:mt-[31px] lg:mt-[39px]">
+        <div ref={stage} className="relative mt-[23px] md:mt-[31px] lg:mt-[39px]">
           <button type="button" aria-label="Previous destinations" ref={prevBtn} disabled onClick={() => step(-1)} className={`${arrow} invisible opacity-0 left-1 lg:-left-5`}>
             <ChevronLeft aria-hidden className="h-5 w-5" />
           </button>
@@ -237,9 +306,10 @@ export function TrendingDestinations() {
                 onPointerCancel={onRowPointerEnd}
                 onClickCapture={onRowClickCapture}
                 onDragStart={(e) => e.preventDefault()}
+                onMouseLeave={() => setKeyOn(null)}
               >
                 {list.map((d, i) => (
-                  <Card key={d.slug} d={d} rank={i + 1} />
+                  <Card key={d.slug} d={d} rank={i + 1} keyOn={i === keyOn} onPoint={() => { byKeys.current = false; setKeyOn(i); }} />
                 ))}
               </ul>
             </motion.div>
@@ -474,11 +544,16 @@ function CardName({ d }: { d: TrendingDestination }) {
   );
 }
 
-function Card({ d, rank }: { d: TrendingDestination; rank: number }) {
-  const badge = BADGE_ICONS[d.badgeIcon];
+function Card({ d, rank, keyOn, onPoint }: { d: TrendingDestination; rank: number; keyOn: boolean; onPoint: () => void }) {
+  const price = formatINR(d.priceFrom);
   return (
-    <li className="td-item">
-      <Link href={trendingHref(d)} className={`td-card group ${d.titleInImage ? 'is-poster' : ''}`}>
+    // Mouse only (touch taps also fire mouseenter, which would leave a ring behind on phones).
+    <li className="td-item" onPointerEnter={(e) => { if (e.pointerType === 'mouse') onPoint(); }}>
+      <Link
+        href={trendingHref(d)}
+        aria-label={`${d.name} – holidays from ${price} per person`}
+        className={`td-card group ${d.titleInImage ? 'is-poster' : ''} ${keyOn ? 'is-key-on' : ''}`}
+      >
         <span aria-hidden className="td-rank">{rank}</span>
         <div className="td-photo">
           {/* Card widths: ~240px from 1280px, a third of the row on tablets, ~70% of the screen on phones. The first five
@@ -495,22 +570,13 @@ function Card({ d, rank }: { d: TrendingDestination; rank: number }) {
           />
           <span className="td-shade" />
           <div className="td-body">
-            <span className="td-badge">
-              <badge.Icon aria-hidden className={`h-3.5 w-3.5 ${badge.tone}`} fill={badge.filled ? 'currentColor' : 'none'} strokeWidth={badge.filled ? 1.5 : 2.25} />
-              {d.badge}
-            </span>
             <CardName d={d} />
-            <span className="td-price">
-              from <b>{formatINR(d.priceFrom)}</b> / person
-            </span>
-            <span className="td-incl">
-              <span><Plane aria-hidden />{d.nights}N/{d.nights + 1}D</span>
-              <i aria-hidden className="td-sep" />
-              <span><Building2 aria-hidden />Hotel</span>
-              <i aria-hidden className="td-sep" />
-              <span><ArrowRight aria-hidden />Transfers</span>
-            </span>
           </div>
+          {/* Badge, nights and inclusions stay in data/trending.ts for other pages; the card shows only the price. */}
+          <span className="td-price">
+            <span className="td-price-amt">from <b>{price}</b> / person</span>
+            <span className="td-price-cta" aria-hidden>View trips →</span>
+          </span>
         </div>
       </Link>
     </li>
