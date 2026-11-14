@@ -412,9 +412,11 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
         {cardLink(o)}
         {o.featured && <span className="otp-ribbon" aria-hidden>Best deal</span>}
         <div className="otp-photo">
-          {/* Photo column: ~200px on desktop, 30% of the card on tablets and phones; the first 2x2 (visible at load) are eager. */}
+          {/* Photo column: ~200 × 245px on desktop, ~105 × 290px on phones. With object-fit: cover a landscape (3:2) photo
+              is drawn about 1.5 × the column height wide (~370px desktop, ~435px phones), so `sizes` gives that drawn
+              width, not the column width; a smaller file would look soft. The first 2x2 (visible at load) are eager. */}
           {o.image && has.has(o.image) ? (
-            <Image src={o.image} alt={o.imageAlt ?? ''} fill sizes="(min-width: 1001px) 200px, (min-width: 621px) 26vw, 30vw" loading={eager ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: o.imageFocus ?? 'center' }} />
+            <Image src={o.image} alt={o.imageAlt ?? ''} fill quality={88} sizes="(min-width: 621px) 380px, 440px" loading={eager ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: o.imageFocus ?? 'center' }} />
           ) : (
             <div className="otp-ph" aria-hidden />
           )}

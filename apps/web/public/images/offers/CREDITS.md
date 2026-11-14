@@ -1,21 +1,21 @@
 # Offer photo credits
 
-All photos are from Unsplash under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no attribution required; credited here anyway). Originals are in `originals/`; the `.webp` files are made from them by `scripts/convert-offer-images.mjs`.
+Photos on the "Offers for you" passes. All are free for commercial use under the [Pexels License](https://www.pexels.com/license/) or the [Unsplash License](https://unsplash.com/license); attribution isn't required, but they're credited here anyway. None of them is used anywhere else on the site.
 
-| File | Site | Photographer | Photo URL | Licence |
-| --- | --- | --- | --- | --- |
-| offer-early-bird.webp | Unsplash | Nathalie Lays (@nath_lays) | https://unsplash.com/photos/2JEEwLUo5Sc | Unsplash License |
-| offer-kids-free.webp | Unsplash | Dewang Gupta (@dewang) | https://unsplash.com/photos/family-standing-on-a-beach-by-the-ocean-0fiHXcY9euY | Unsplash License |
-| offer-visa-free.webp | Unsplash | Levi Ventura (@leviventura_) | https://unsplash.com/photos/person-holding-passport-IOffoLkBmig | Unsplash License |
-| offer-honeymoon.webp | Unsplash | Vows on the Move (@vowsonthemove) | https://unsplash.com/photos/silhouette-of-two-people-dancing-p0vZplFhKYI | Unsplash License |
-| offer-group.webp | Unsplash | evelynn mi (@ttrathachdao) | https://unsplash.com/photos/i_SZUNV1Qjg | Unsplash License |
-| offer-maldives-villas.webp | Unsplash | Abhinav (@fujiguy_) | https://unsplash.com/photos/an-overwater-bungalow-silhouetted-against-a-vibrant-sunset-sky-xSauGEgwbjI | Unsplash License |
-| offer-singapore-hotels.webp | Unsplash | Will Truettner (@willy_teee) | https://unsplash.com/photos/group-of-people-at-the-swimming-pool-under-white-clouds-7ZZ_FmVelQY | Unsplash License |
-| offer-kyoto-ryokan.webp | Unsplash | Viviana Nysaether (@viviana_nysaether) | https://unsplash.com/photos/_bpLpkLWVxU | Unsplash License |
-| offer-dubai-safari.webp | Unsplash | RASHNI PARICHHA (@parichha_rashni) | https://unsplash.com/photos/GEKOliyPWPY | Unsplash License |
-| offer-singapore-gardens.webp | Unsplash | Wai Hsuen Chan (@waihsuen) | https://unsplash.com/photos/a-sandy-beach-with-palm-trees-and-umbrellas-wcJul2d9sVY | Unsplash License |
-| offer-hoi-an-classes.webp | Unsplash | Jean Papillon (@jeanpapillon) | https://unsplash.com/photos/people-sitting-on-brown-wooden-chair-surrounded-by-green-vegetables-during-daytime-0tLquA5qMrw | Unsplash License |
+Originals (downsized to 2400px on the long side) are in `originals/<offer-id>.jpg`; the `.webp` files are made from them by `scripts/convert-offer-images.mjs` (about 1200px wide, quality 85, under 250 KB, no filters). The bank cards have no photo.
 
-Scenes (holidays): Tō-ji five-storey pagoda, Kyoto (early bird); a family on a beach in Chennai (kids free); a closed passport held over sandstone paving (visa free); a couple dancing at sunset at Chidiya Tapu, Andaman Islands (honeymoon); travellers in a rowing boat in Ninh Binh, Vietnam (group).
+| File | Offer | Shows | Photographer | Source page | Licence |
+| --- | --- | --- | --- | --- | --- |
+| asia-early-bird.webp | Early bird | Yasaka pagoda above a quiet lane with a pink weeping cherry, Kyoto | Balazs Simon | https://www.pexels.com/photo/16153999/ | Pexels License |
+| thailand-kids.webp | Kids free, Thailand | Mother and young son on the beach below a limestone sea stack, Ao Nang, Krabi | Atlantic Ambience | https://www.pexels.com/photo/1007676/ | Pexels License |
+| dubai-visa.webp | Visa free, Dubai | Burj Khalifa above the Dubai skyline at golden hour | Ira | https://www.pexels.com/photo/7420913/ | Pexels License |
+| bali-honeymoon.webp | Bali honeymoon | Couple with a floating breakfast in a jungle infinity pool, Bali | Evin Ng | https://www.pexels.com/photo/8414483/ | Pexels License |
+| vietnam-group.webp | Vietnam groups | Travellers in life jackets on two rowing boats among the karsts of Ha Long Bay | James Ibung | https://www.pexels.com/photo/31234287/ | Pexels License |
+| maldives-villas.webp | Maldives villas | Overwater villa under a pink and purple sunset sky, Maldives | Roberto Nickson | https://www.pexels.com/photo/2525899/ | Pexels License |
+| singapore-hotels.webp | Singapore hotels | Marina Bay Sands hotel reflected beyond a green lawn, Singapore | Sam Tan | https://www.pexels.com/photo/25226029/ | Pexels License |
+| kyoto-ryokan.webp | Kyoto ryokans | Tatami room in a traditional inn, two chairs by a window onto autumn maples (location given only as Japan) | 雄一 田山 | https://www.pexels.com/photo/34936748/ | Pexels License |
+| dubai-safari.webp | Dubai safari | Man in a white kandura beside two resting camels in the Dubai desert, evening sky | Miguel Cuenca | https://www.pexels.com/photo/10794644/ | Pexels License |
+| singapore-gardens.webp | Singapore parks | Visitor in yellow by the lake and fountain below the Supertrees, Gardens by the Bay | Noor din | https://www.pexels.com/photo/38044035/ | Pexels License |
+| hoi-an-classes.webp | Hoi An food | Vendor in a conical hat carrying baskets of greens, Hội An Ancient Town | René DeAnda (@renedeanda) | https://unsplash.com/photos/fa1U7S6glrc | Unsplash License |
 
-Scenes (hotels and activities): a sea villa at sunset in the Maldives (Maldives villas); the rooftop infinity pool at Marina Bay Sands, Singapore (Singapore hotels); a traditional tatami room, photographed at a teahouse in Tokyo (Kyoto ryokans); a lit Bedouin-style tent at a desert camp (Dubai safari; location not stated by the photographer); Sentosa beach, Singapore (Singapore parks); a vegetable market in Hội An, Vietnam (Hoi An food).
+Earlier offer photos (offer-*.webp, replaced 2026-11-14) are in git history at commit "before offer photos".
