@@ -264,7 +264,7 @@
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .td-card:hover { transform: translateY(-6px); }
-  .td-card:hover .td-img { transform: scale(1.06); }
+  .td-card:hover .td-img { transform: scale(1.03); }
 }
 
 .td-photo {
@@ -277,8 +277,19 @@
   background: var(--line);
 }
 
-/* No filters or resting transforms on the photo: cover, anchored to the top so the lettering zone is never cropped. */
-.td-img { object-fit: cover; object-position: center top; }
+/* No filters or resting transforms on the photo: cover, anchored to the top so the lettering zone is never cropped.
+   Same box and position on every card, no per-card offsets: the lettered posters are shifted in the files instead, so
+   every name's top edge sits at Thailand's height. The hover zoom grows from 22% down, about where the names sit, so
+   they barely move; with reduced motion there is no zoom (the hover rule above only applies with no-preference). */
+.td-img {
+  object-fit: cover;
+  object-position: center top;
+  transform-origin: 50% 22%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .td-img { transition: none; transform: none; }
+}
 
 .td-rank {
   position: absolute;

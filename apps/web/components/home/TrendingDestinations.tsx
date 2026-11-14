@@ -566,7 +566,7 @@ function Card({ d, rank, keyOn, onPoint }: { d: TrendingDestination; rank: numbe
             sizes="(min-width:1280px) 260px, (min-width:768px) 33vw, 72vw"
             loading={rank <= 5 ? 'eager' : 'lazy'}
             decoding="async"
-            className="td-img object-cover transition-transform duration-700 ease-standard"
+            className="td-img object-cover"
           />
           <span className="td-shade" />
           <div className="td-body">
