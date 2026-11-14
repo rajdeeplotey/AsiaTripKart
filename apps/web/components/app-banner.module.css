@@ -1,0 +1,311 @@
+/* Homepage app download banner (components/AppBanner.tsx). Room above the card for the phone, which breaks out of
+   the card's top edge by ~85px. */
+
+.section {
+  --pad: clamp(28px, 4vw, 52px);
+  --rise: 85px;
+  --amber: #fcb213;
+  --mist: #c3d5e0;
+  padding: calc(var(--rise) + clamp(24px, 3vw, 40px)) 0 clamp(48px, 6vw, 80px);
+  font-family: var(--aj-sans), var(--font-body);
+}
+
+/* ---------- Card: deep navy with a teal glow, faint rays and a dot texture ---------- */
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(24px, 3vw, 48px);
+  padding: var(--pad) var(--pad) var(--pad) clamp(28px, 4vw, 46px);
+  border-radius: 26px;
+  color: #fff;
+  background:
+    radial-gradient(45% 80% at 50% 55%, rgba(31, 167, 163, 0.5), transparent 70%),
+    repeating-conic-gradient(from 0deg at 50% 55%, rgba(255, 255, 255, 0.035) 0deg 6deg, transparent 6deg 18deg),
+    linear-gradient(135deg, #062c47, #052943 50%, #031b2e);
+  box-shadow: 0 28px 60px -32px rgba(3, 27, 46, 0.7);
+}
+/* 1px dots on a 16px grid, fading out towards the left and right edges. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1.4px);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+}
+
+/* ---------- Text ---------- */
+
+/* Desktop: the text sits on the phone side of its column (a little gap before the phone), not at the card's left edge. */
+.text { justify-self: end; }
+@media (min-width: 1200px) {
+  .text { margin-right: clamp(16px, 3vw, 44px); }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--aj-sans), var(--font-body); /* the site's heading style would otherwise use the display serif */
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+.line1,
+.line2 { display: block; }
+.line1 { color: #fff; }
+.line2 { color: var(--amber); }
+.line2 > span { color: #fff; }
+.line2 > i { font-style: italic; font-weight: 600; color: var(--amber); }
+
+.sub {
+  margin: 12px 0 0;
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--mist);
+}
+
+.offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 18px 0 0;
+  padding: 8px 14px;
+  border: 1.5px dashed rgba(252, 178, 19, 0.75);
+  border-radius: 8px;
+  background: rgba(252, 178, 19, 0.08);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--amber);
+}
+.offer svg { width: 15px; height: 15px; flex: none; }
+
+/* ---------- Phone mockup ---------- */
+
+.phoneWrap {
+  align-self: start;
+  justify-self: center;
+  margin-top: calc(-1 * (var(--pad) + var(--rise)));
+  margin-bottom: calc(var(--pad) * -0.15);
+}
+.phone {
+  width: 214px;
+  padding: 8px;
+  border-radius: 36px;
+  background: #0b0f17;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.12),
+    0 36px 56px -24px rgba(0, 0, 0, 0.6),
+    0 14px 26px -14px rgba(0, 0, 0, 0.45);
+  transform: rotate(-3deg);
+}
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 424px;
+  overflow: hidden;
+  border-radius: 29px;
+  background: #f4f7fb;
+}
+/* Camera pill */
+.island {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  z-index: 2;
+  width: 66px;
+  height: 19px;
+  border-radius: 999px;
+  background: #0b0f17;
+  transform: translateX(-50%);
+}
+.appBar {
+  padding: 40px 12px 13px;
+  background: #062c47;
+}
+.appLogo { display: block; width: 92px; height: auto; }
+.appHello {
+  margin: 10px 0 7px;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+}
+.appSearch {
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 9.5px;
+  line-height: 1.2;
+  color: #6b7a90;
+}
+.appBody { flex: 1; padding: 13px 10px; }
+.appRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #0e2233;
+}
+.appSeeAll { font-size: 9px; font-weight: 600; color: #f26a1b; }
+.appGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.appTile {
+  position: relative;
+  aspect-ratio: 9 / 10;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #d9e3ea;
+}
+.appTile::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5));
+}
+.appTileImg { object-fit: cover; }
+.appTile > span {
+  position: absolute;
+  left: 7px;
+  bottom: 6px;
+  z-index: 1;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Features and stores ---------- */
+
+.features {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #fff;
+}
+.featureIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(252, 178, 19, 0.15);
+  color: var(--amber);
+}
+.featureIcon svg { width: 16px; height: 16px; }
+
+.stores {
+  --badge-h: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+/* Before launch: white "Coming soon on …" buttons (not links). */
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  height: var(--badge-h);
+  padding: 0 18px 0 16px;
+  border-radius: 12px;
+  background: #fff;
+  color: #0b1320;
+}
+.soonPhone {
+  flex: none;
+  width: 12px;
+  height: 19px;
+  border-radius: 3px;
+  background: #0b1320;
+}
+.soonPlay { flex: none; width: 17px; height: 17px; }
+.soonText {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.soonText small {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5b6670;
+}
+
+/* After launch: the official badges, unmodified. */
+.badge { display: block; height: var(--badge-h); line-height: 0; border-radius: 8px; }
+.badge:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.badgeImg { display: block; width: auto; height: 100%; }
+/* Google's file includes its clear space as transparent padding (41px around a 564 × 168 badge in 646 × 250): scale the
+   file so the visible badge is --badge-h tall, then cancel the padding so the gap is the real gap. */
+.badgeGoogle .badgeImg {
+  height: calc(var(--badge-h) * 250 / 168);
+  margin: calc(var(--badge-h) * -41 / 168);
+  max-width: none;
+}
+
+/* Narrow desktops: slightly smaller store buttons so both stay on one line beside the phone. */
+@media (max-width: 1100px) {
+  .stores { --badge-h: 44px; }
+  .soon { padding: 0 14px 0 12px; }
+  .soonText { font-size: 15px; }
+}
+
+/* ---------- Tablets and phones: stacked, phone first ---------- */
+
+@media (max-width: 900px) {
+  .section { --rise: 70px; }
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 24px;
+    padding: var(--pad);
+    text-align: center;
+  }
+  .text { justify-self: center; }
+  .phoneWrap { order: -1; margin-bottom: 0; }
+  .phone { width: 200px; }
+  .screen { height: 396px; }
+  .side { display: flex; flex-direction: column; align-items: center; }
+  .features { text-align: left; }
+  .stores { --badge-h: 44px; justify-content: center; }
+}
+
+/* Phones: offer text and both store buttons each stay on one line. */
+@media (max-width: 480px) {
+  .offer { gap: 6px; padding: 8px 11px; font-size: 12.5px; }
+  .offer svg { width: 14px; height: 14px; }
+  .stores { gap: 8px; }
+  .soon { gap: 9px; padding: 0 12px 0 11px; border-radius: 11px; }
+  .soonText { font-size: 14px; }
+  .soonText small { font-size: 8.5px; }
+  .soonPlay { width: 15px; height: 15px; }
+}

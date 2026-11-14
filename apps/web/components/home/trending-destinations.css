@@ -33,6 +33,7 @@
     rgba(223, 244, 255, 0.3) 70%,
     rgba(223, 244, 255, 0) 100%);
   mix-blend-mode: multiply;
+  opacity: 0.55;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
 }

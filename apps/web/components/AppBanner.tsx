@@ -1,0 +1,132 @@
+import Image from 'next/image';
+import { Poppins } from 'next/font/google';
+import { FileText, Gift, Headphones, Play, Tag } from 'lucide-react';
+import { SITE } from '@/config/site';
+import s from './app-banner.module.css';
+
+// The layout loads Poppins 400–700 upright (--aj-sans); the heading's "App" needs the real 600 italic.
+const poppinsItalic = Poppins({ subsets: ['latin'], weight: ['600'], style: ['italic'], display: 'swap' });
+
+const FEATURES = [
+  { icon: Tag, label: 'App-only deals' },
+  { icon: FileText, label: 'Offline itinerary and tickets' },
+  { icon: Headphones, label: '24×7 trip support' },
+];
+
+// Mockup tiles: our destination photos cropped below their lettering (public/images/app-banner/, from the
+// owner-supplied posters public/thailand.jpeg, bali.jpeg, veitnam.jpeg and dubai.jpeg).
+const TRENDING = [
+  { name: 'Thailand', src: '/images/app-banner/thailand.webp' },
+  { name: 'Bali', src: '/images/app-banner/bali.webp' },
+  { name: 'Vietnam', src: '/images/app-banner/vietnam.webp' },
+  { name: 'Dubai', src: '/images/app-banner/dubai.webp' },
+];
+
+/*
+ * Stores. Until a store URL is set in config/site.ts, its button is a plain white "Coming soon on …" label (generic
+ * phone / play shapes, no store logos). Once set, the button becomes the OFFICIAL badge, unmodified, linking to the store:
+ * - app-store-badge.svg: Apple "Download on the App Store", black, US/UK English, from the App Store marketing
+ *   guidelines (https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg).
+ * - google-play-badge.png: Google "Get it on Google Play", English, from https://play.google.com/intl/en_us/badges/.
+ *   The PNG carries Google's clear space as transparent padding (badge 564 × 168 inside 646 × 250); the CSS sizes the
+ *   file so the visible badge matches Apple's height and cancels the padding. Never redraw, recolour or stretch either.
+ *
+ * TODO (launch): add a QR code labelled "Scan to download" beside the badges (desktop only), and the real store rating
+ * once there is one.
+ */
+const STORES = [
+  { key: 'apple', name: 'App Store', badge: { alt: 'Download on the App Store', src: '/images/stores/app-store-badge.svg', width: 120, height: 40 }, href: SITE.appStoreUrl },
+  { key: 'google', name: 'Google Play', badge: { alt: 'Get it on Google Play', src: '/images/stores/google-play-badge.png', width: 646, height: 250 }, href: SITE.playStoreUrl },
+] as const;
+
+/** Homepage app download banner, above the footer. */
+export function AppBanner() {
+  return (
+    <section className={s.section} aria-labelledby="app-banner-title">
+      <div className="container-av">
+        <div className={s.card}>
+          <div className={s.text}>
+            <h2 id="app-banner-title" className={s.title}>
+              <span className={s.line1}>Download</span>
+              <span className={s.line2}>
+                <span>Asia</span>Trip<span>Kart</span> <i className={poppinsItalic.className}>App</i>
+              </span>
+            </h2>
+            <p className={s.sub}>Your Asia trip, now in your pocket</p>
+            {SITE.appOffer && (
+              <p className={s.offer}>
+                <Gift aria-hidden strokeWidth={2} />
+                {SITE.appOffer}
+              </p>
+            )}
+          </div>
+
+          <Phone />
+
+          <div className={s.side}>
+            <ul className={s.features}>
+              {FEATURES.map(({ icon: I, label }) => (
+                <li key={label}>
+                  <span className={s.featureIcon} aria-hidden>
+                    <I strokeWidth={1.8} />
+                  </span>
+                  {label}
+                </li>
+              ))}
+            </ul>
+
+            <div className={s.stores}>
+              {STORES.map((st) =>
+                st.href ? (
+                  <a key={st.key} href={st.href} target="_blank" rel="noopener" className={`${s.badge} ${st.key === 'google' ? s.badgeGoogle : ''}`}>
+                    <Image src={st.badge.src} alt={st.badge.alt} width={st.badge.width} height={st.badge.height} unoptimized className={s.badgeImg} />
+                  </a>
+                ) : (
+                  <span key={st.key} className={s.soon}>
+                    {st.key === 'apple' ? <span className={s.soonPhone} aria-hidden /> : <Play aria-hidden className={s.soonPlay} fill="currentColor" strokeWidth={0} />}
+                    <span className={s.soonText}>
+                      <small>Coming soon on</small>
+                      {st.name}
+                    </span>
+                  </span>
+                ),
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Phone mockup, built in HTML/CSS. Decorative only. */
+function Phone() {
+  return (
+    <div className={s.phoneWrap} aria-hidden>
+      <div className={s.phone}>
+        <div className={s.screen}>
+          <span className={s.island} />
+          <div className={s.appBar}>
+            <Image src="/brand/asiatripkart-horizontal-white.png" alt="" width={1600} height={196} sizes="110px" className={s.appLogo} />
+            <p className={s.appHello}>Where to next?</p>
+            <div className={s.appSearch}>Search Bali, Dubai, Japan…</div>
+          </div>
+          <div className={s.appBody}>
+            <div className={s.appRow}>
+              <span>Trending now</span>
+              <span className={s.appSeeAll}>See all</span>
+            </div>
+            <div className={s.appGrid}>
+              {TRENDING.map((t) => (
+                <div key={t.name} className={s.appTile}>
+                  <Image src={t.src} alt="" fill sizes="100px" className={s.appTileImg} />
+                  <span>{t.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

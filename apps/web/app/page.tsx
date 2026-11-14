@@ -1,8 +1,8 @@
+import { AppBanner } from '@/components/AppBanner';
 import { HandpickedDeals } from '@/components/HandpickedDeals';
 import { OffersThemedPasses } from '@/components/OffersThemedPasses';
 import { OFFERS } from '@/data/offers';
 import { Hero } from '@/components/home/Hero';
-import { Newsletter } from '@/components/home/Newsletter';
 import { PlanMyTrip } from '@/components/home/PlanMyTrip';
 import {
   BestSellers,
@@ -39,7 +39,7 @@ export default function HomePage() {
       <Reviews />
       <Stories />
       <Partners />
-      <Newsletter />
+      <AppBanner />
     </>
   );
 }
