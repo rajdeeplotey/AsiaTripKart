@@ -97,75 +97,99 @@
   margin-top: calc(-1 * (var(--pad) + var(--rise)));
   margin-bottom: calc(var(--pad) * -0.15);
 }
+/* Built at its real displayed size: --k is the phone's width ÷ 214px (1 on desktop, smaller on tablets and phones)
+   and every size below is set directly from it, so nothing is scaled with zoom or transform: scale() and the text and
+   photos render crisply. Text inside the screen never goes below 9px. Only a small tilt is applied. */
 .phone {
-  width: 214px;
-  padding: 8px;
-  border-radius: 36px;
+  --k: 1;
+  width: calc(var(--k) * 214px);
+  padding: calc(var(--k) * 8px);
+  border-radius: calc(var(--k) * 36px);
   background: #0b0f17;
   box-shadow:
     inset 0 0 0 1.5px rgba(255, 255, 255, 0.12),
     0 36px 56px -24px rgba(0, 0, 0, 0.6),
     0 14px 26px -14px rgba(0, 0, 0, 0.45);
-  transform: rotate(-3deg);
+  transform: rotate(-3deg) translateZ(0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+/* Navy behind the whole screen, so its rounded, anti-aliased top edge blends into the navy top bar instead of showing
+   light dots; the light background is only on the content area below the bar. */
 .screen {
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 424px;
+  height: calc(var(--k) * 424px);
   overflow: hidden;
-  border-radius: 29px;
-  background: #f4f7fb;
+  border-radius: calc(var(--k) * 29px);
+  background: #052943;
+  text-align: left; /* same layout as desktop even inside the centred mobile card */
+}
+/* One smooth, unbroken white line around the screen edge. */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
 }
 /* Camera pill */
 .island {
   position: absolute;
-  top: 9px;
+  top: calc(var(--k) * 9px);
   left: 50%;
   z-index: 2;
-  width: 66px;
-  height: 19px;
+  width: calc(var(--k) * 66px);
+  height: calc(var(--k) * 19px);
   border-radius: 999px;
   background: #0b0f17;
   transform: translateX(-50%);
 }
 .appBar {
-  padding: 40px 12px 13px;
+  padding: calc(var(--k) * 40px) calc(var(--k) * 12px) calc(var(--k) * 13px);
   background: #062c47;
 }
-.appLogo { display: block; width: 92px; height: auto; }
+.appLogo { display: block; width: calc(var(--k) * 92px); height: auto; }
 .appHello {
-  margin: 10px 0 7px;
-  font-size: 10.5px;
+  margin: calc(var(--k) * 10px) 0 calc(var(--k) * 7px);
+  font-size: max(9px, calc(var(--k) * 10.5px));
   font-weight: 500;
   line-height: 1.2;
   color: #fff;
 }
 .appSearch {
-  padding: 8px 9px;
-  border-radius: 8px;
+  overflow: hidden;
+  padding: calc(var(--k) * 8px) calc(var(--k) * 9px);
+  border-radius: calc(var(--k) * 8px);
   background: #fff;
-  font-size: 9.5px;
+  font-size: max(9px, calc(var(--k) * 9.5px));
+  font-weight: 500;
   line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: #6b7a90;
 }
-.appBody { flex: 1; padding: 13px 10px; }
+.appBody { flex: 1; padding: calc(var(--k) * 13px) calc(var(--k) * 10px); background: #f6f8fb; }
 .appRow {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 8px;
-  font-size: 10.5px;
+  margin-bottom: calc(var(--k) * 8px);
+  font-size: max(9px, calc(var(--k) * 10.5px));
   font-weight: 700;
   color: #0e2233;
 }
 .appSeeAll { font-size: 9px; font-weight: 600; color: #f26a1b; }
-.appGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.appGrid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--k) * 7px); }
 .appTile {
   position: relative;
   aspect-ratio: 9 / 10;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: calc(var(--k) * 10px);
   background: #d9e3ea;
 }
 .appTile::after {
@@ -177,11 +201,11 @@
 .appTileImg { object-fit: cover; }
 .appTile > span {
   position: absolute;
-  left: 7px;
-  bottom: 6px;
+  left: calc(var(--k) * 7px);
+  bottom: calc(var(--k) * 6px);
   z-index: 1;
-  font-size: 9.5px;
-  font-weight: 700;
+  font-size: max(9px, calc(var(--k) * 9.5px));
+  font-weight: 600;
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
@@ -293,8 +317,7 @@
   }
   .text { justify-self: center; }
   .phoneWrap { order: -1; margin-bottom: 0; }
-  .phone { width: 200px; }
-  .screen { height: 396px; }
+  .phone { --k: 0.9346; } /* 200px wide */
   .side { display: flex; flex-direction: column; align-items: center; }
   .features { text-align: left; }
   .stores { --badge-h: 44px; justify-content: center; }
@@ -311,75 +334,102 @@
   .soonPlay { width: 15px; height: 15px; }
 }
 
-/* ---------- Phones (≤640px): short side-by-side layout ----------
-   Text left (~58%), a small tilted phone right (~42%) rising ~40px out of the card's top edge; glow and rays centred
-   behind the phone; one row of feature chips; the two store buttons side by side. */
+/* Phone-only pieces, hidden on desktop and tablet: the official badges while the apps aren't live yet, and the
+   rating / "Coming soon" line under them. */
+.badgeMobile { display: none; }
+.rating { display: none; }
+
+/* ---------- Phones (≤640px): "A4 – With rating line" ----------
+   Centred stack: the phone rises 76px out of the card's top with the glow and rays behind it, then the heading, the
+   sub line, three equal feature tiles, the two official badges side by side and the rating line. */
 @media (max-width: 640px) {
-  .section { --rise: 40px; --pad: 20px; padding-top: calc(var(--rise) + 24px); }
+  .section { padding-top: 16px; }
   .card {
-    grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
-    grid-template-areas: 'text phone' 'side side';
-    justify-items: stretch;
-    column-gap: 10px;
-    row-gap: 14px;
-    padding: var(--pad);
-    text-align: left;
+    /* A flex column is its own formatting context (like flow-root), so the phone's negative top margin pulls it out
+       of the card instead of collapsing; it also lets the phone come first. */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 76px;
+    padding: 0 18px 22px;
+    border-radius: 26px;
+    text-align: center;
+    box-shadow: 0 24px 40px -26px rgba(5, 41, 67, 0.7);
     background:
-      radial-gradient(60% 40% at 80% 17%, rgba(31, 167, 163, 0.55), transparent 70%),
-      repeating-conic-gradient(from 0deg at 80% 17%, rgba(255, 255, 255, 0.035) 0deg 6deg, transparent 6deg 18deg),
-      linear-gradient(135deg, #062c47, #052943 50%, #031b2e);
+      radial-gradient(55% 45% at 50% 24%, rgba(31, 167, 163, 0.55), transparent 72%),
+      repeating-conic-gradient(from 0deg at 50% 24%, rgba(255, 255, 255, 0.04) 0deg 6deg, transparent 6deg 18deg),
+      linear-gradient(160deg, #062c47, #052943 55%, #031b2e);
   }
 
-  .text { grid-area: text; justify-self: start; align-self: center; margin-right: 0; }
-  /* 22px, a touch smaller only on the narrowest phones so "AsiaTripKart App" stays on one line. */
-  .title { font-size: min(22px, 5.4vw); }
-  .line2 { white-space: nowrap; }
-  .sub { margin-top: 6px; font-size: 13px; line-height: 1.4; }
-  .offer { margin-top: 10px; font-size: 12px; }
-
-  /* The phone: the same mockup scaled to ~140px wide, top bar + one row of two tiles. It hugs the card's right edge
-     (reaching into the right padding, never past the card) so it stays clear of the heading. */
-  .phoneWrap {
-    grid-area: phone;
-    order: 0;
-    justify-self: end;
-    align-self: start;
-    margin: calc(-1 * (var(--pad) + var(--rise))) calc(8px - var(--pad)) 0 0;
+  /* Phone: the same mockup (2×2 tiles) built at 150px wide (--k = 150 ÷ 214), with a soft teal glow. */
+  .phoneWrap { order: -1; align-self: center; margin: -76px auto 0; }
+  .phone {
+    --k: 0.7009;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 30px 50px -18px rgba(0, 0, 0, 0.7),
+      0 0 60px -10px rgba(31, 167, 163, 0.6);
   }
-  .phone { width: 200px; zoom: 0.7; transform: rotate(-4deg); }
   .screen { height: auto; }
-  .appBody { padding-bottom: 12px; }
-  .appTile:nth-child(n + 3) { display: none; }
+  .appBody { padding-bottom: 10px; }
 
-  .side { grid-area: side; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+  .text { order: 0; margin: 18px 0 0; }
+  .title { font-size: 26px; line-height: 1.2; }
+  .sub { margin-top: 8px; font-size: 13.5px; line-height: 1.45; }
+  .offer { margin-top: 12px; font-size: 12px; }
 
-  /* Features: one compact row of small chips that can wrap. */
-  .features { display: flex; flex-wrap: wrap; gap: 6px; text-align: left; }
+  .side { order: 1; display: block; margin-top: 16px; }
+
+  /* Three equal feature tiles: amber line icon on top, label below. */
+  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .features li {
+    flex-direction: column;
+    justify-content: flex-start;
     gap: 6px;
-    padding: 4px 10px 4px 4px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
-    font-size: 12px;
-    line-height: 1.2;
+    padding: 10px 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #e7edf3;
+    text-align: center;
   }
-  .featureIcon { width: 22px; height: 22px; border-radius: 999px; }
-  .featureIcon svg { width: 13px; height: 13px; }
+  .featureIcon { width: auto; height: auto; border-radius: 0; background: none; }
+  .featureIcon svg { width: 20px; height: 20px; }
   .featureLong { display: none; }
   .featureShort { display: inline; }
 
-  /* Store buttons side by side, each 48% of the row, 42px tall. */
-  .stores { --badge-h: 42px; flex-wrap: nowrap; justify-content: space-between; gap: 4%; margin-top: 0; }
-  .soon { flex: 0 0 48%; justify-content: center; gap: 8px; padding: 0 8px; border-radius: 10px; }
-  .soonText { font-size: 13.5px; }
-  .soonText small { font-size: 8px; letter-spacing: 0.04em; }
-  .soonPhone { width: 10px; height: 16px; }
-  .soonPlay { width: 14px; height: 14px; }
+  /* Official badges side by side, ~44px tall, each centred in half the row. */
+  .stores {
+    --badge-h: 44px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .soon { display: none; }
+  .badgeMobile { display: block; }
+
+  .rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 12px 0 0;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--mist);
+  }
+  .stars { letter-spacing: 0.08em; color: var(--amber); }
+  .starsOff { color: rgba(255, 255, 255, 0.25); }
 }
-/* Narrower phones: a slightly smaller phone so it never touches the heading (~130px, then ~120px). */
-@media (max-width: 400px) {
-  .phone { zoom: 0.65; }
-}
+/* The narrowest phones: the Google badge needs a hair less height to fit its half of the row. */
 @media (max-width: 370px) {
-  .phone { zoom: 0.6; }
+  .stores { --badge-h: 42px; }
 }

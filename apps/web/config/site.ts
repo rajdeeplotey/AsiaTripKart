@@ -50,6 +50,11 @@ export type SiteConfig = {
    * Set it only when the offer really exists (with its terms); null hides the badge.
    */
   appOffer: string | null;
+  /**
+   * The app's REAL store rating, shown under the badges in the mobile app banner, e.g. { value: 4.8, store: 'App Store' }
+   * → "★★★★★ 4.8 on App Store". Never fill in a made-up number; null shows "Coming soon" there instead.
+   */
+  appRating: { value: number; store: string } | null;
   /** Methods our payment gateway supports. Set any to false to hide it from "We accept". */
   payments: Record<PaymentMethod, boolean>;
   /** Pages that exist yet; links to missing pages stay hidden. */
@@ -97,6 +102,7 @@ export const SITE: SiteConfig = {
   appStoreUrl: null, // TODO: App Store listing URL at launch
   playStoreUrl: null, // TODO: Google Play listing URL at launch
   appOffer: null, // TODO: 'Extra ₹1,000 off your first app booking' once that offer is live
+  appRating: null, // TODO: the real store rating once the app is live, e.g. { value: 4.8, store: 'App Store' }
   payments: {
     upi: true,
     visa: true,

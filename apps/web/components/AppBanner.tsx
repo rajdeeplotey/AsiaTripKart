@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Image from 'next/image';
 import { Poppins } from 'next/font/google';
 import { FileText, Gift, Headphones, Play, Tag } from 'lucide-react';
@@ -84,16 +85,41 @@ export function AppBanner() {
                     <Image src={st.badge.src} alt={st.badge.alt} width={st.badge.width} height={st.badge.height} unoptimized className={s.badgeImg} />
                   </a>
                 ) : (
-                  <span key={st.key} className={s.soon}>
-                    {st.key === 'apple' ? <span className={s.soonPhone} aria-hidden /> : <Play aria-hidden className={s.soonPlay} fill="currentColor" strokeWidth={0} />}
-                    <span className={s.soonText}>
-                      <small>Coming soon on</small>
-                      {st.name}
+                  <Fragment key={st.key}>
+                    {/* Desktop and tablet: white "Coming soon on …" button. */}
+                    <span className={s.soon}>
+                      {st.key === 'apple' ? <span className={s.soonPhone} aria-hidden /> : <Play aria-hidden className={s.soonPlay} fill="currentColor" strokeWidth={0} />}
+                      <span className={s.soonText}>
+                        <small>Coming soon on</small>
+                        {st.name}
+                      </span>
                     </span>
-                  </span>
+                    {/* Phones: the official badge, not a link yet ("Coming soon" sits under the badges). */}
+                    <span className={`${s.badge} ${s.badgeMobile} ${st.key === 'google' ? s.badgeGoogle : ''}`}>
+                      <Image src={st.badge.src} alt={st.badge.alt} width={st.badge.width} height={st.badge.height} unoptimized className={s.badgeImg} />
+                    </span>
+                  </Fragment>
                 ),
               )}
             </div>
+
+            {/* Phones only: the real store rating, or "Coming soon" until there is one (never a made-up number). */}
+            <p className={s.rating}>
+              {SITE.appRating ? (
+                <>
+                  <span className={s.stars} aria-hidden>
+                    {'★'.repeat(Math.round(SITE.appRating.value))}
+                    <span className={s.starsOff}>{'★'.repeat(5 - Math.round(SITE.appRating.value))}</span>
+                  </span>
+                  <span>
+                    {SITE.appRating.value.toFixed(1)} on {SITE.appRating.store}
+                    <span className="sr-only"> (rated {SITE.appRating.value.toFixed(1)} out of 5)</span>
+                  </span>
+                </>
+              ) : (
+                'Coming soon'
+              )}
+            </p>
           </div>
         </div>
       </div>
@@ -121,7 +147,8 @@ function Phone() {
             <div className={s.appGrid}>
               {TRENDING.map((t) => (
                 <div key={t.name} className={s.appTile}>
-                  <Image src={t.src} alt="" fill sizes="100px" className={s.appTileImg} />
+                  {/* Tiles are ~85px wide at most; "120px" fetches a 256px file at 2x (sources are 360px, never upscaled). */}
+                  <Image src={t.src} alt="" fill sizes="120px" quality={90} className={s.appTileImg} />
                   <span>{t.name}</span>
                 </div>
               ))}
