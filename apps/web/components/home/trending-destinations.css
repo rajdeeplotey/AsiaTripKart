@@ -16,6 +16,37 @@
 @media (min-width: 1024px) { .td { padding: 72px 0 7rem; } }
 @media (min-width: 1280px) { .td { --td-gap: 22px; } }
 
+/* Centre glow: one soft sky-blue layer above the decorations (.td-deco: scenery, skyline, wave, plane) and below the
+   content (.container-av, z 1, which also holds the Asia map, heading, tabs, cards and trust strip). Multiply keeps
+   the decorations visible, only cooler in the middle. The vertical mask fades the layer out at the section's top and
+   bottom so it meets the sections above and below without a seam. Off in the dark theme. */
+.td { position: relative; isolation: isolate; }
+.td::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 62% 68% at 50% 55%,
+    rgb(223, 244, 255) 0%,
+    rgba(223, 244, 255, 0.75) 40%,
+    rgba(223, 244, 255, 0.3) 70%,
+    rgba(223, 244, 255, 0) 100%);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+@media (max-width: 640px) {
+  .td::after {
+    background: radial-gradient(ellipse 90% 60% at 50% 50%,
+      rgb(223, 244, 255) 0%,
+      rgba(223, 244, 255, 0.75) 40%,
+      rgba(223, 244, 255, 0.3) 70%,
+      rgba(223, 244, 255, 0) 100%);
+  }
+}
+:root[data-theme='dark'] .td::after { display: none; }
+
 /* ---------- Header: "flight-path swoosh" (logo navy, amber and orange) ---------- */
 
 .td-kick {
