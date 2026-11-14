@@ -18,7 +18,7 @@ import s from '@/components/footer/footer.module.css';
 const PAYMENT_MARKS: Record<Exclude<PaymentMethod, 'netbanking' | 'emi'>, { label: string; file: string | null; w: number; h: number; inset: string }> = {
   upi: { label: 'UPI', file: '/images/payments/upi.svg', w: 494, h: 174, inset: '7px 10px' },
   visa: { label: 'Visa', file: '/images/payments/visa.svg', w: 295, h: 144, inset: '0 4px' },
-  mastercard: { label: 'Mastercard', file: '/images/payments/mastercard.svg', w: 1000, h: 618, inset: '5px 10px' },
+  mastercard: { label: 'Mastercard', file: '/images/payments/mastercard-symbol.svg', w: 1000, h: 618, inset: '5px 10px' },
   rupay: { label: 'RuPay', file: '/images/payments/rupay.png', w: 608, h: 160, inset: '8px 10px' },
   amex: { label: 'American Express', file: '/images/payments/amex.png', w: 700, h: 700, inset: '0 2px' },
 };

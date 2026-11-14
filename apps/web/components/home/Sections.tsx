@@ -276,20 +276,3 @@ export function Stories() {
     </section>
   );
 }
-
-/* 13 · Partners & payments */
-export function Partners() {
-  const items = ['UPI', 'Visa', 'Mastercard', 'RuPay', 'American Express', 'Apple Pay', 'Google Pay', 'No-cost EMI'];
-  return (
-    <section className="border-y border-line bg-surface-warm py-10" aria-label="Payment partners">
-      <div className="container-av flex flex-col items-center gap-5 lg:flex-row lg:justify-between">
-        <p className="text-small font-semibold text-ink-900">Pay your way, securely</p>
-        <ul className="flex flex-wrap justify-center gap-3">
-          {items.map((i) => (
-            <li key={i} className="rounded-md border border-line bg-surface px-4 py-2 text-small font-semibold text-ink-600">{i}</li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}

@@ -3,11 +3,11 @@ import { HandpickedDeals } from '@/components/HandpickedDeals';
 import { OffersThemedPasses } from '@/components/OffersThemedPasses';
 import { OFFERS } from '@/data/offers';
 import { Hero } from '@/components/home/Hero';
+import { PaymentSlider } from '@/components/home/PaymentSlider';
 import { PlanMyTrip } from '@/components/home/PlanMyTrip';
 import {
   BestSellers,
   DealsBanner,
-  Partners,
   RegionTiles,
   Reviews,
   SeasonalPicks,
@@ -38,7 +38,7 @@ export default function HomePage() {
       <SeasonalPicks />
       <Reviews />
       <Stories />
-      <Partners />
+      <PaymentSlider />
       <AppBanner />
     </>
   );
