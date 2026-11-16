@@ -5,6 +5,7 @@ import { ChevronDown, MessageCircle, Phone, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { navigation } from '@/lib/content';
 import { Logo } from '@/components/ui/Logo';
+import d from './nav-dropdown.module.css';
 
 export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -59,31 +60,35 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                     <button
                       type="button"
                       aria-expanded={isOpen}
+                      aria-controls={`drawer-${item.id}`}
                       className="flex w-full items-center justify-between py-4 text-left font-semibold text-ink-900"
                       onClick={() => setExpanded(isOpen ? null : item.id)}
                     >
                       {item.label}
-                      <ChevronDown aria-hidden className={`h-5 w-5 transition-transform ${isOpen ? 'rotate-180 text-primary' : ''}`} />
+                      <ChevronDown aria-hidden className={`h-5 w-5 ${d.chevron} ${isOpen ? `${d.chevronOpen} text-primary` : ''}`} />
                     </button>
-                    {isOpen && (
-                      <div className="animate-fade space-y-5 pb-5">
-                        {item.columns.map((col) => (
-                          <div key={col.heading}>
-                            <p className="eyebrow mb-2">{col.heading}</p>
-                            <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
-                              {col.links.map((l) => (
-                                <li key={l.label}>
-                                  <Link href={l.href} onClick={onClose} className="flex items-center gap-1.5 text-small text-ink-600">
-                                    {l.flag && <span aria-hidden>{l.flag}</span>}
-                                    {l.label}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
+                    {/* Always rendered: fades in and grows smoothly (nav-dropdown.module.css), hidden while closed. */}
+                    <div id={`drawer-${item.id}`} data-open={isOpen ? '' : undefined} className={d.sub}>
+                      <div className={d.subInner}>
+                        <div className="space-y-5 pb-5">
+                          {item.columns.map((col) => (
+                            <div key={col.heading}>
+                              <p className="eyebrow mb-2">{col.heading}</p>
+                              <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+                                {col.links.map((l) => (
+                                  <li key={l.label}>
+                                    <Link href={l.href} onClick={onClose} className="flex items-center gap-1.5 text-small text-ink-600">
+                                      {l.flag && <span aria-hidden>{l.flag}</span>}
+                                      {l.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </>
                 ) : (
                   <Link href={item.href} onClick={onClose} className="block py-4 font-semibold text-ink-900">
