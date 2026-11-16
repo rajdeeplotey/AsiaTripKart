@@ -13,7 +13,7 @@ export function FactsStrip() {
     { Icon: Coins, label: 'Currency', value: THAILAND.currency },
   ];
   return (
-    <div className="container-av">
+    <div id="th-facts" className="container-av">
       <dl className={s.facts}>
         {facts.map(({ Icon, label, value }) => (
           <div key={label} className={s.fact}>

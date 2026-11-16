@@ -116,18 +116,6 @@
     width 0.3s cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 
-/* Reading progress, just under the bar's bottom border. */
-.progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 2px;
-  background: var(--amber);
-  transform: scaleX(0);
-  transform-origin: left center;
-  pointer-events: none;
-}
 
 /* Desktop summary (price, actions, save): hidden on phones and tablets, whose bottom bar already has price and quote. */
 .aside { display: none; }

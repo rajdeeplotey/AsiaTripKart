@@ -12,7 +12,7 @@ const LEVEL = {
 /** 12-month guide from config: bar coloured by Peak / Good / Rainy, with the typical high temperature and a note. */
 export function BestTime() {
   return (
-    <section className={`container-av ${s.section}`} aria-labelledby="best-time-title">
+    <section id="best-time" className={`container-av ${s.section}`} aria-labelledby="best-time-title">
       <p className={u.kicker}>When to go</p>
       <h2 id="best-time-title" className={u.h2}>Best time to visit <em>Thailand</em></h2>
       <ol className={s.months} aria-label="Month by month" tabIndex={0}>
@@ -50,7 +50,7 @@ const WHY_ICONS = { headset: Headset, map: MapPinned, receipt: ReceiptText, wall
 
 export function WhyBook() {
   return (
-    <section className={`container-av ${s.section}`} aria-labelledby="why-title">
+    <section id="why-book" className={`container-av ${s.section}`} aria-labelledby="why-title">
       <p className={u.kicker}>Travel with confidence</p>
       <h2 id="why-title" className={u.h2}>Why book Thailand with <em>AsiaTripKart</em></h2>
       <ul className={s.why}>

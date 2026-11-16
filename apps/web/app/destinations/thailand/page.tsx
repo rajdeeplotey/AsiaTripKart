@@ -8,10 +8,13 @@ import { CallbackModal } from '@/components/thailand/listing/CallbackModal';
 import { Discover } from '@/components/thailand/listing/Discover';
 import { FactsStrip } from '@/components/thailand/listing/FactsStrip';
 import { ListingHero } from '@/components/thailand/listing/ListingHero';
+import { ListingNavSummary } from '@/components/thailand/listing/ListingNavSummary';
 import { ListingState } from '@/components/thailand/listing/ListingState';
 import { Results } from '@/components/thailand/listing/Results';
 import { BestTime, WhyBook } from '@/components/thailand/listing/Sections';
 import s from '@/components/thailand/listing/listing.module.css';
+import { SectionNav } from '@/components/trip/SectionNav';
+import { LISTING_ALIASES, LISTING_SECTIONS } from '@/components/trip/sections';
 
 const MIN = lowestPrice();
 const FAQ = LISTING_FAQ.map((f) => ({ ...f, a: f.a.replace('{minPrice}', inr(MIN)) }));
@@ -37,6 +40,7 @@ export default async function ThailandPage({ searchParams }: { searchParams: Pro
       <ListingState initial={initial}>
         <ListingHero />
         <FactsStrip />
+        <SectionNav sections={[...LISTING_SECTIONS]} heroId="th-facts" label="Page sections" aliases={LISTING_ALIASES} aside={<ListingNavSummary />} />
         <Discover />
         <section id="results" className={`container-av ${s.resultsWrap}`} aria-labelledby="results-title">
           <Results />

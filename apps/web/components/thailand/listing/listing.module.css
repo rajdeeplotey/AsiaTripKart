@@ -3,6 +3,12 @@
 .page { background: var(--surface-warm); font-family: var(--aj-sans), var(--font-body); color: rgb(var(--ink-900-rgb)); overflow-x: clip; }
 .section { padding-block: clamp(48px, 6vw, 88px) 0; }
 
+/* Section bar (components/trip/SectionNav, 48px / 52px under the site header): its tab targets, and the heading anchors
+   shared links use, land 12px below it. */
+.page { --ls-jump: calc(var(--header-sticky-h) + 48px + 12px); }
+@media (min-width: 1024px) { .page { --ls-jump: calc(var(--header-h) + 52px + 12px); } }
+.page :global(:is(#results, #best-time, #why-book, #reviews, #faq, #best-time-title, #why-title, #faq-title)) { scroll-margin-top: var(--ls-jump); }
+
 /* ── Hero ─────────────────────────────────────────────────────────── */
 /* dark fallback under the photo: keeps the white text readable if the image fails (and lets contrast checkers see it) */
 .hero { position: relative; display: flex; align-items: flex-end; min-height: max(520px, 64vh); padding: 96px 0 72px; background: rgb(var(--ink-900-rgb)); color: #fff; isolation: isolate; }
@@ -137,6 +143,8 @@
 @media (min-width: 1024px) {
   .resultsWrap { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
   .aside { display: block; height: 100%; }
+  /* The sticky quote card sits 20px below the section bar (header + 52px), never under it. */
+  .aside > section { top: calc(var(--header-h) + 52px + 20px); }
 }
 .results { min-width: 0; }
 .resultsHead { display: grid; gap: 0; }
