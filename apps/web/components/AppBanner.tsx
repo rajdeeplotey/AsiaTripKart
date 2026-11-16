@@ -1,8 +1,13 @@
 import { Fragment } from 'react';
 import Image from 'next/image';
 import { Poppins } from 'next/font/google';
-import { FileText, Gift, Headphones, Play, Tag } from 'lucide-react';
+import { Bell, FileText, Gift, Headphones, Play, Tag } from 'lucide-react';
 import { SITE } from '@/config/site';
+import { deals, type Deal } from '@/data/deals';
+import { OFFERS } from '@/data/offers';
+import { activities } from '@/lib/content';
+import { photo } from '@/lib/images';
+import { AppBannerCard } from './AppBannerCard';
 import s from './app-banner.module.css';
 
 // The layout loads Poppins 400–700 upright (--aj-sans); the heading's "App" needs the real 600 italic.
@@ -23,6 +28,39 @@ const TRENDING = [
   { name: 'Vietnam', src: '/images/app-banner/vietnam.webp' },
   { name: 'Dubai', src: '/images/app-banner/dubai.webp' },
 ];
+
+const CATEGORIES = ['Beaches', 'Honeymoon', 'Family'];
+
+/* ---------- Mockup content from our live data (data/offers.ts, data/deals.ts, lib/content.ts) ---------- */
+
+/** "Maldives," → "Maldives" */
+const dealPlace = (d: Deal) => (d.headline ?? d.badge ?? '').replace(/[,\s]+$/, '');
+const dealById = (id: string) => deals.find((d) => d.id === id);
+
+/** Promo strip: our featured offer while it is valid; no strip without one. */
+function currentPromo() {
+  const today = new Date().toISOString().slice(0, 10);
+  const o = OFFERS.find((x) => x.featured && x.image && x.validTill >= today);
+  return o?.image ? { line: o.headline, headline: `${o.pre} ${o.figure}`, image: o.image, focus: o.imageFocus } : null;
+}
+
+/** The two offer labels beside the phone. A label hides when its deal (or the deal's offer) is gone. */
+function offerLabels() {
+  const bali = dealById('bali');
+  const maldives = dealById('maldives');
+  return {
+    // "Buy 1 Get 1 Free · Bali": the Bali deal's highlight.
+    left: bali?.highlight ? `${bali.highlight} · ${dealPlace(bali)}` : null,
+    // "Free sunset cruise · Maldives": the Maldives deal's offer, without its conditions ("… on stays of 4+ nights").
+    right: maldives?.offer ? `${maldives.offer.split(/\s+on\s+/)[0]} · ${dealPlace(maldives)}` : null,
+  };
+}
+
+/** "Deals for you": the first two live deals with a highlight (destination + offer name). */
+const DEAL_ROWS = deals.filter((d) => d.highlight).slice(0, 2);
+
+/** "Popular experiences": our first two activities, named by the part before " with ", ": " or " & ". */
+const EXPERIENCES = activities.slice(0, 2).map((a) => ({ name: a.title.split(/\s+with\s+|:\s|\s+&\s+/)[0], photo: photo(a.photo) }));
 
 /*
  * Stores. Until a store URL is set in config/site.ts, its button is a plain white "Coming soon on …" label (generic
@@ -46,7 +84,7 @@ export function AppBanner() {
   return (
     <section className={s.section} aria-labelledby="app-banner-title">
       <div className="container-av">
-        <div className={s.card}>
+        <AppBannerCard className={s.card} playingClass={s.isPlaying}>
           <div className={s.text}>
             <h2 id="app-banner-title" className={s.title}>
               <span className={s.line1}>Download</span>
@@ -121,41 +159,139 @@ export function AppBanner() {
               )}
             </p>
           </div>
-        </div>
+        </AppBannerCard>
       </div>
     </section>
   );
 }
 
-/** Phone mockup, built in HTML/CSS. Decorative only. */
+/**
+ * Phone mockup, built in HTML/CSS and decorative (aria-hidden), plus the two offer labels beside it, whose text is
+ * readable. The app header (logo + bell) stays fixed; the column under it is what scrolls in the animation.
+ */
 function Phone() {
+  const promo = currentPromo();
+  const labels = offerLabels();
+
   return (
-    <div className={s.phoneWrap} aria-hidden>
-      <div className={s.phone}>
+    <div className={s.phoneWrap}>
+      <div className={s.phone} aria-hidden>
         <div className={s.screen}>
           <span className={s.island} />
           <div className={s.appBar}>
             <Image src="/brand/asiatripkart-horizontal-white.png" alt="" width={1600} height={196} sizes="110px" className={s.appLogo} />
-            <p className={s.appHello}>Where to next?</p>
-            <div className={s.appSearch}>Search Bali, Dubai, Japan…</div>
+            <span className={s.bell} data-anim="bell">
+              <Bell className={s.bellIcon} strokeWidth={2} />
+              <i className={s.bellDot} />
+              <i className={s.bellWave} />
+              <i className={`${s.bellWave} ${s.bellWave2}`} />
+            </span>
           </div>
-          <div className={s.appBody}>
-            <div className={s.appRow}>
-              <span>Trending now</span>
-              <span className={s.appSeeAll}>See all</span>
-            </div>
-            <div className={s.appGrid}>
-              {TRENDING.map((t) => (
-                <div key={t.name} className={s.appTile}>
-                  {/* Tiles are ~85px wide at most; "120px" fetches a 256px file at 2x (sources are 360px, never upscaled). */}
-                  <Image src={t.src} alt="" fill sizes="120px" quality={90} className={s.appTileImg} />
-                  <span>{t.name}</span>
+
+          <div className={s.view}>
+            <i className={s.scrollbar} />
+            <div className={`${s.feed} ${promo ? '' : s.feedNoPromo}`}>
+              <div className={s.appHero}>
+                <p className={s.appHello}>Where to next?</p>
+                <div className={s.appSearch}>Search Bali, Dubai, Japan…</div>
+              </div>
+
+              {promo && (
+                <div className={s.promoWrap}>
+                  <div className={s.promo}>
+                    <Image src={promo.image} alt="" fill sizes="200px" className={s.promoImg} style={{ objectPosition: promo.focus }} />
+                    <span className={s.promoLine}>{promo.line}</span>
+                    <b className={s.promoHeadline}>{promo.headline}</b>
+                  </div>
                 </div>
-              ))}
+              )}
+
+              <div className={s.chips}>
+                {CATEGORIES.map((c) => (
+                  <span key={c}>{c}</span>
+                ))}
+              </div>
+
+              <div className={s.appBody}>
+                <div className={s.appRow}>
+                  <span>Trending now</span>
+                  <span className={s.appSeeAll}>See all</span>
+                </div>
+                <div className={s.appGrid}>
+                  {TRENDING.map((t) => {
+                    const tile = (
+                      <div className={s.appTile}>
+                        {/* Tiles are ~85px wide at most; "120px" fetches a 256px file at 2x (sources are 360px, never upscaled). */}
+                        <Image src={t.src} alt="" fill sizes="120px" quality={90} className={s.appTileImg} />
+                        <span>{t.name}</span>
+                        {t.name === 'Bali' && labels.left && <i className={s.ring} />}
+                      </div>
+                    );
+                    // The Bali tile is "tapped" before its label peels out (only when that label shows).
+                    return t.name === 'Bali' && labels.left ? (
+                      <div key={t.name} className={s.liftCell}>
+                        <i className={s.liftShadow} />
+                        {tile}
+                      </div>
+                    ) : (
+                      <Fragment key={t.name}>{tile}</Fragment>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {DEAL_ROWS.length > 0 && (
+                <div className={s.feedSection}>
+                  <div className={s.appRow}>
+                    <span>Deals for you</span>
+                    <span className={s.appSeeAll}>See all</span>
+                  </div>
+                  <div className={s.dealRows}>
+                    {DEAL_ROWS.map((d) => (
+                      <div key={d.id} className={s.dealRow}>
+                        <span className={s.dealThumb}>
+                          <Image src={d.image} alt="" fill sizes="40px" className={s.appTileImg} />
+                        </span>
+                        <span className={s.dealText}>
+                          <b>{dealPlace(d)}</b>
+                          {d.highlight}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className={`${s.feedSection} ${s.feedLast}`}>
+                <div className={s.appRow}>
+                  <span>Popular experiences</span>
+                  <span className={s.appSeeAll}>See all</span>
+                </div>
+                <div className={s.appGrid}>
+                  {EXPERIENCES.map((x) => (
+                    <div key={x.name} className={s.appTile}>
+                      <Image src={x.photo.src} alt="" fill sizes="120px" className={s.appTileImg} />
+                      <span className={s.expName}>{x.name}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
+
+      {labels.left && (
+        <span className={`${s.label} ${s.labelLeft}`}>
+          <span className={s.labelText}>{labels.left}</span>
+          <span className={s.shine} aria-hidden />
+        </span>
+      )}
+      {labels.right && (
+        <span className={`${s.label} ${s.labelRight}`} data-anim="from-bell">
+          <span className={s.labelText}>{labels.right}</span>
+        </span>
+      )}
     </div>
   );
 }
