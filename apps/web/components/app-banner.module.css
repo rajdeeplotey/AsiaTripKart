@@ -99,7 +99,9 @@
 }
 /* Built at its real displayed size: --k is the phone's width ÷ 214px (1 on desktop, smaller on tablets and phones)
    and every size below is set directly from it, so nothing is scaled with zoom or transform: scale() and the text and
-   photos render crisply. Text inside the screen never goes below 9px. Only a small tilt is applied. */
+   photos render crisply. Text inside the screen never goes below 9px. Only a small tilt is applied, as a plain 2D
+   rotate. No translateZ / translate3d and no backface-visibility: hidden: in Chrome each of those puts the phone on its
+   own GPU layer, drawn flat and then rotated as a bitmap, which blurs everything on the screen (measured). */
 .phone {
   --k: 1;
   width: calc(var(--k) * 214px);
@@ -110,8 +112,7 @@
     inset 0 0 0 1.5px rgba(255, 255, 255, 0.12),
     0 36px 56px -24px rgba(0, 0, 0, 0.6),
     0 14px 26px -14px rgba(0, 0, 0, 0.45);
-  transform: rotate(-3deg) translateZ(0);
-  backface-visibility: hidden;
+  transform: rotate(-3deg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -518,9 +519,14 @@
   --promo-h: calc(var(--k) * 60px);
   --chips-h: calc(var(--k) * 18px + 1.2 * var(--fs-chip));
   --scroll: calc(var(--hero-h) + var(--promo-h) + var(--chips-h) + var(--k) * 4px);
+  --scroll-end: var(--scroll);
   background: #f6f8fb;
 }
 .feedNoPromo { --promo-h: 0px; }
+/* The column rests on a whole pixel (e.g. 154.8px → 155px), so the text and photos aren't resampled at rest. */
+@supports (width: round(1.5px, 1px)) {
+  .feed { --scroll-end: round(var(--scroll), 1px); }
+}
 
 .appHero {
   box-sizing: border-box;
@@ -708,13 +714,15 @@
 
 /* ---------- Timeline ---------- */
 
-/* 0.3s to 1.7s: one quick scroll down with a small bounce, resting with "Trending now" under the header. */
-.isPlaying .feed { animation: abFeed 1.4s cubic-bezier(0.3, 0.6, 0.15, 1) 0.3s both; }
+/* 0.3s to 1.7s: one quick scroll down with a small bounce, resting with "Trending now" under the header.
+   will-change only while it plays: components/AppBannerCard.tsx sets it back to auto on the feed's animationend, so
+   the screen is re-drawn crisply at rest instead of staying a separately rasterised layer. */
+.isPlaying .feed { animation: abFeed 1.4s cubic-bezier(0.3, 0.6, 0.15, 1) 0.3s both; will-change: transform; }
 @keyframes abFeed {
   0% { transform: translateY(0); }
   72% { transform: translateY(calc(var(--scroll) * -1.035)); }
   86% { transform: translateY(calc(var(--scroll) * -0.979)); }
-  100% { transform: translateY(calc(var(--scroll) * -1)); }
+  100% { transform: translateY(calc(var(--scroll-end) * -1)); }
 }
 .isPlaying .scrollbar { animation: abScrollbar 1.9s ease 0.3s both; }
 @keyframes abScrollbar {
@@ -818,9 +826,17 @@
 .isPlaying .labelRight .labelText { animation: abRise 0.45s var(--ease) 4.25s both; }
 .isPlaying .labelRight::before { animation: abLine 0.3s var(--ease) 4.5s both; }
 
+/* At rest: when every animation has finished, the script swaps .isPlaying for .isDone, which holds the same final state
+   as plain styles. Finished animations that keep their end value (fill-mode both / forwards) stay on their own GPU
+   layers in Chrome, so the screen would stay a resampled bitmap; without them it is drawn crisply with the page. */
+.isDone .feed { transform: translateY(calc(var(--scroll-end) * -1)); }
+:global(.js) .isDone .label { opacity: 1; }
+:global(.js) .isDone .bellDot { transform: none; }
+.isDone .labelLeft { clip-path: inset(0); } /* abWipe's end value (it also clips the label's shadow, as before) */
+
 /* Reduced motion: nothing moves. The screen rests at its final scroll position and the labels and dot show in place. */
 @media (prefers-reduced-motion: reduce) {
-  .feed { transform: translateY(calc(var(--scroll) * -1)); }
+  .feed { transform: translateY(calc(var(--scroll-end) * -1)); }
   :global(.js) .label { opacity: 1; }
   :global(.js) .bellDot { transform: none; }
   .isPlaying *,

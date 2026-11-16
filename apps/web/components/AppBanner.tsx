@@ -84,7 +84,7 @@ export function AppBanner() {
   return (
     <section className={s.section} aria-labelledby="app-banner-title">
       <div className="container-av">
-        <AppBannerCard className={s.card} playingClass={s.isPlaying}>
+        <AppBannerCard className={s.card} playingClass={s.isPlaying} doneClass={s.isDone}>
           <div className={s.text}>
             <h2 id="app-banner-title" className={s.title}>
               <span className={s.line1}>Download</span>
@@ -179,7 +179,8 @@ function Phone() {
         <div className={s.screen}>
           <span className={s.island} />
           <div className={s.appBar}>
-            <Image src="/brand/asiatripkart-horizontal-white.png" alt="" width={1600} height={196} sizes="110px" className={s.appLogo} />
+            {/* Images in the screen: sizes = 2× the largest displayed width (desktop), quality 90; every source is bigger. */}
+            <Image src="/brand/asiatripkart-horizontal-white.png" alt="" width={1600} height={196} sizes="184px" quality={90} className={s.appLogo} />
             <span className={s.bell} data-anim="bell">
               <Bell className={s.bellIcon} strokeWidth={2} />
               <i className={s.bellDot} />
@@ -190,7 +191,7 @@ function Phone() {
 
           <div className={s.view}>
             <i className={s.scrollbar} />
-            <div className={`${s.feed} ${promo ? '' : s.feedNoPromo}`}>
+            <div className={`${s.feed} ${promo ? '' : s.feedNoPromo}`} data-anim="feed">
               <div className={s.appHero}>
                 <p className={s.appHello}>Where to next?</p>
                 <div className={s.appSearch}>Search Bali, Dubai, Japan…</div>
@@ -199,7 +200,7 @@ function Phone() {
               {promo && (
                 <div className={s.promoWrap}>
                   <div className={s.promo}>
-                    <Image src={promo.image} alt="" fill sizes="200px" className={s.promoImg} style={{ objectPosition: promo.focus }} />
+                    <Image src={promo.image} alt="" fill sizes="356px" quality={90} className={s.promoImg} style={{ objectPosition: promo.focus }} />
                     <span className={s.promoLine}>{promo.line}</span>
                     <b className={s.promoHeadline}>{promo.headline}</b>
                   </div>
@@ -221,8 +222,8 @@ function Phone() {
                   {TRENDING.map((t) => {
                     const tile = (
                       <div className={s.appTile}>
-                        {/* Tiles are ~85px wide at most; "120px" fetches a 256px file at 2x (sources are 360px, never upscaled). */}
-                        <Image src={t.src} alt="" fill sizes="120px" quality={90} className={s.appTileImg} />
+                        {/* Tiles are 85.5px wide at most (sources are 360px; Next never upscales them). */}
+                        <Image src={t.src} alt="" fill sizes="172px" quality={90} className={s.appTileImg} />
                         <span>{t.name}</span>
                         {t.name === 'Bali' && labels.left && <i className={s.ring} />}
                       </div>
@@ -250,7 +251,7 @@ function Phone() {
                     {DEAL_ROWS.map((d) => (
                       <div key={d.id} className={s.dealRow}>
                         <span className={s.dealThumb}>
-                          <Image src={d.image} alt="" fill sizes="40px" className={s.appTileImg} />
+                          <Image src={d.image} alt="" fill sizes="80px" quality={90} className={s.appTileImg} />
                         </span>
                         <span className={s.dealText}>
                           <b>{dealPlace(d)}</b>
@@ -270,7 +271,7 @@ function Phone() {
                 <div className={s.appGrid}>
                   {EXPERIENCES.map((x) => (
                     <div key={x.name} className={s.appTile}>
-                      <Image src={x.photo.src} alt="" fill sizes="120px" className={s.appTileImg} />
+                      <Image src={x.photo.src} alt="" fill sizes="172px" quality={90} className={s.appTileImg} />
                       <span className={s.expName}>{x.name}</span>
                     </div>
                   ))}
