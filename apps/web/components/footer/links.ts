@@ -1,5 +1,6 @@
 import { SITE } from '@/config/site';
 import { destinations, themes } from '@/lib/content';
+import { listingHref } from '@/lib/destination-links';
 import { DURATIONS } from '@/lib/thailand';
 import { PACKAGES } from '@/data/thailand/packages';
 import { STYLE_LABELS } from '@/data/thailand/config';
@@ -10,9 +11,8 @@ import { STYLE_LABELS } from '@/data/thailand/config';
  */
 export type FooterLink = { label: string; href: string };
 
-// Countries with their own page; every other destination opens the shared listing.
-const DEDICATED: Record<string, string> = { Thailand: '/destinations/thailand' };
-const destinationHref = (name: string) => DEDICATED[name] ?? `/tour-packages?q=${encodeURIComponent(name)}`;
+// Countries with their own page link to it; every other destination opens the shared listing (lib/destination-links).
+const destinationHref = (name: string) => listingHref(name);
 const byPopularity = [...destinations].sort((a, b) => b.packages - a.packages);
 
 const DESTINATIONS: FooterLink[] = byPopularity.slice(0, 12).map((d) => ({ label: `${d.name} tour packages`, href: destinationHref(d.name) }));

@@ -16,6 +16,7 @@ import {
   themes,
   valueProps,
 } from '@/lib/content';
+import { listingHref } from '@/lib/destination-links';
 import { photo } from '@/lib/images';
 import { Carousel } from '@/components/ui/Carousel';
 import { Countdown } from '@/components/ui/Countdown';
@@ -187,7 +188,7 @@ export function SeasonalPicks() {
             const p = photo(d.photo);
             return (
               <li key={d.name}>
-                <Link href={`/tour-packages?q=${encodeURIComponent(d.name)}`} className="group block">
+                <Link href={listingHref(d.name)} className="group block">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-card">
                     <Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>

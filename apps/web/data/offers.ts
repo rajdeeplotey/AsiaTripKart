@@ -133,7 +133,7 @@ export const OFFERS: Offer[] = [
     title: 'Two children stay and fly free with two paying adults on Phuket and Krabi holidays.',
     fine: 'With 2 paying adults · Max. 2 children',
     validTill: '2027-02-28',
-    href: '/tour-packages?q=Thailand',
+    href: '/destinations/thailand',
     image: '/images/offers/thailand-kids.webp',
     imageAlt: 'Mother and young son on a sunny beach below a limestone sea stack at Ao Nang, Krabi, Thailand',
     imageFocus: '42% 80%',

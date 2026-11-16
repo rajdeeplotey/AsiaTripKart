@@ -110,7 +110,7 @@ export const deals: Deal[] = [
     id: 'thailand',
     image: '/images/deals/thailand-phang-nga-bay-lagoon.jpg',
     alt: 'Limestone cliffs and an emerald lagoon in southern Thailand — Krabi holidays from ₹32,400 per person',
-    href: '/tour-packages?q=Thailand',
+    href: '/destinations/thailand',
     layout: 'stacked',
     side: 'left',
     tone: 'dark',

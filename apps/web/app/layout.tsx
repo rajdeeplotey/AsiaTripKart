@@ -35,7 +35,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Header />
-        <main id="main">{children}</main>
+        {/* At least a screen tall (minus the header), so the footer can never jump into view while a page loads. */}
+        <main id="main" className="min-h-[calc(100vh_-_var(--header-sticky-h))] lg:min-h-[calc(100vh_-_var(--header-h))]">{children}</main>
         <Footer />
         <MobileTabBar />
       </body>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, Check, Share2, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
+import { listingHref } from '@/lib/destination-links';
 import { useWishlist, wishlist, type WishItem } from '@/lib/wishlist';
 import { QuoteDialog } from '@/components/thailand/QuoteCard';
 import { Dialog } from '@/components/thailand/ui/Dialog';
@@ -109,7 +110,7 @@ function EmptyState() {
       <Link href="/destinations/thailand" className={`${u.btn} ${u.btnPrimary} ${u.btnArrow}`}>Explore Thailand trips <ArrowRight aria-hidden size={17} /></Link>
       <p className={s.popularLabel}>Popular destinations</p>
       <ul className={s.popular}>
-        {POPULAR.map((d) => <li key={d}><Link href={`/tour-packages?q=${encodeURIComponent(d)}`}>{d}</Link></li>)}
+        {POPULAR.map((d) => <li key={d}><Link href={listingHref(d)}>{d}</Link></li>)}
       </ul>
     </div>
   );

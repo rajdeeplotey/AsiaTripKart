@@ -24,7 +24,7 @@ export const navigation: NavItem[] = [
       {
         heading: 'South-East Asia',
         links: [
-          { label: 'Thailand', href: '/tour-packages?q=Thailand', flag: '🇹🇭', badge: 'hot', from: 32999 },
+          { label: 'Thailand', href: '/destinations/thailand', flag: '🇹🇭', badge: 'hot', from: 32999 },
           { label: 'Bali, Indonesia', href: '/tour-packages?q=Bali', flag: '🇮🇩', from: 38999 },
           { label: 'Vietnam', href: '/tour-packages?q=Vietnam', flag: '🇻🇳', badge: 'new', from: 44999 },
           { label: 'Singapore', href: '/tour-packages?q=Singapore', flag: '🇸🇬', from: 42999 },
@@ -75,7 +75,7 @@ export const navigation: NavItem[] = [
         heading: 'Short breaks · 3–6 nights',
         links: [
           { label: 'Dubai Getaway', href: '/tour-packages?q=Dubai' },
-          { label: 'Phuket & Krabi', href: '/tour-packages?q=Thailand' },
+          { label: 'Phuket & Krabi', href: '/destinations/thailand' },
           { label: 'Singapore City Break', href: '/tour-packages?q=Singapore' },
           { label: 'Kathmandu & Pokhara', href: '/tour-packages?q=Nepal' },
         ],
@@ -102,7 +102,7 @@ export const navigation: NavItem[] = [
         links: [
           { label: 'Maldives', href: '/tour-packages?q=Maldives', flag: '🇲🇻', from: 64999 },
           { label: 'Bali', href: '/tour-packages?q=Bali', flag: '🇮🇩', from: 38999 },
-          { label: 'Phuket & Krabi', href: '/tour-packages?q=Thailand', flag: '🇹🇭', from: 32999 },
+          { label: 'Phuket & Krabi', href: '/destinations/thailand', flag: '🇹🇭', from: 32999 },
         ],
       },
       {

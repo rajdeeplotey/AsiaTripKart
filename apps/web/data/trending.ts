@@ -4,6 +4,7 @@
 // destination data), or for a destination not listed there, from its "from" price in the site menu (`navigation`),
 // so the section always shows the same price as the rest of the site.
 import { destinations, navigation } from '@/lib/content';
+import { listingHref } from '@/lib/destination-links';
 import type { NameFont } from '@/components/home/trending-name-fonts';
 
 export type TrendingRegion = 'south-east-asia' | 'east-asia' | 'south-asia' | 'middle-east';
@@ -95,5 +96,5 @@ export const TRENDING_INCLUDED: string[] = ['Hotels', 'Sightseeing', 'Transfers'
 
 /** Where a card links. Swap to `/destinations/${d.slug}` once that route exists. */
 export function trendingHref(d: TrendingDestination) {
-  return `/tour-packages?q=${encodeURIComponent(d.name)}`;
+  return listingHref(d.name);
 }
