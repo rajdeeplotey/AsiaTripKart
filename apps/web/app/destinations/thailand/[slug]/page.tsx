@@ -12,8 +12,10 @@ import { ImportantInfo, Inclusions } from '@/components/thailand/detail/Inclusio
 import { Itinerary } from '@/components/thailand/detail/Itinerary';
 import { Overview } from '@/components/thailand/detail/Overview';
 import { Related } from '@/components/thailand/detail/Related';
-import { SectionNav } from '@/components/thailand/detail/SectionNav';
+import { NavSummary } from '@/components/thailand/detail/NavSummary';
 import s from '@/components/thailand/detail/detail.module.css';
+import { SectionNav } from '@/components/trip/SectionNav';
+import { tripSections } from '@/components/trip/sections';
 
 export const dynamicParams = false;
 // Static pages, refreshed daily so "next departure" dates stay current.
@@ -39,6 +41,15 @@ export default async function ThailandPackagePage({ params }: Params) {
   if (!pkg) notFound();
   const price = fromPrice(pkg);
   const url = `${SITE_URL}${packageHref(pkg)}`;
+  // The sections this page renders (no map or reviews section yet); the itinerary tab shows the real day count.
+  const sections = tripSections({
+    overview: true,
+    itinerary: { count: `${pkg.days} ${pkg.days === 1 ? 'day' : 'days'}` },
+    inclusions: true,
+    hotels: true,
+    policies: true,
+    ...(pkg.faq.length > 0 ? { faqs: true as const } : {}),
+  });
   const offer = { '@type': 'Offer', price, priceCurrency: 'INR', availability: 'https://schema.org/InStock', url, priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'INR', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitText: 'adult, twin sharing' } } };
 
   return (
@@ -46,7 +57,7 @@ export default async function ThailandPackagePage({ params }: Params) {
       <DetailState pkg={pkg}>
         <DetailHero pkg={pkg} />
         <DetailFacts pkg={pkg} />
-        <SectionNav />
+        <SectionNav sections={sections} heroId="top" aside={<NavSummary />} />
         <div className={`container-av ${s.layout}`}>
           <div className={s.main}>
             <Overview pkg={pkg} />
@@ -60,7 +71,7 @@ export default async function ThailandPackagePage({ params }: Params) {
           </div>
         </div>
         <Related pkg={pkg} />
-        {pkg.faq.length > 0 && <Faq items={pkg.faq} id="package-faq" title={<>Questions about this <em>trip</em></>} kicker="FAQ" />}
+        {pkg.faq.length > 0 && <Faq items={pkg.faq} id="faqs"title={<>Questions about this <em>trip</em></>} kicker="FAQ" />}
         <AskExpert />
         <MobileQuoteBar fromPrice={price} label="From" source="package" packageSlug={pkg.slug} cta="Get quote" />
       </DetailState>

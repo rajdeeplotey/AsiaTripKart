@@ -5,6 +5,12 @@
   background: var(--surface-warm); font-family: var(--aj-sans), var(--font-body); color: rgb(var(--ink-900-rgb)); overflow-x: clip;
 }
 @media (min-width: 1024px) { .page { --th-head: 88px; } }
+
+/* Section jumps (components/trip/SectionNav, #links): land 12px under the site header + the 48px / 52px section bar. */
+.page { --th-jump: calc(var(--header-sticky-h) + 48px + 12px); }
+@media (min-width: 1024px) { .page { --th-jump: calc(var(--header-h) + 52px + 12px); } }
+.page :global(section[id]), .anchor { scroll-margin-top: var(--th-jump); }
+.anchor { display: block; height: 0; }
 .small { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-500); }
 .stars { margin-left: 6px; letter-spacing: 1px; color: var(--brand-gold); font-size: 13px; }
 .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -63,28 +69,6 @@
   .fact:first-child { border-left: 0; }
   .fact:last-child:nth-child(odd) { grid-column: auto; }
 }
-
-/* ── Sticky section nav ──────────────────────────────────────────── */
-.nav {
-  position: sticky; top: var(--th-head); z-index: 30; margin-top: 24px; background: var(--surface);
-  border-bottom: 1px solid color-mix(in srgb, var(--brand-gold) 40%, transparent); box-shadow: 0 6px 18px rgb(17 24 39 / .06);
-  opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s, transform .25s var(--ease-standard);
-}
-.navOn { opacity: 1; transform: none; pointer-events: auto; }
-.navInner { display: flex; align-items: center; gap: 16px; }
-.navTabs { position: relative; display: flex; flex: 1; min-width: 0; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-.navTabs::-webkit-scrollbar { display: none; }
-.navTabs a { position: relative; flex: none; padding: 16px 12px 15px; font-size: 14px; font-weight: 600; color: var(--ink-600); white-space: nowrap; }
-.navTabs a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--brand-primary); transform: scaleX(0); transition: transform .25s var(--ease-standard); }
-.navTabs a:hover { color: rgb(var(--ink-900-rgb)); }
-.navTabs .navTabOn { color: var(--brand-primary-800); }
-.navTabs .navTabOn::after { transform: scaleX(1); }
-.navTabs a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; border-radius: 8px; }
-.navTools { display: flex; flex: none; gap: 4px; }
-.navTools button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; color: var(--ink-600); }
-.navTools button:hover { background: var(--surface-warm); color: rgb(var(--ink-900-rgb)); }
-.navTools button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-@media (max-width: 767px) { .navTools span { display: none; } }
 
 /* ── Layout: main + sticky price card ────────────────────────────── */
 .layout { display: grid; gap: 32px; }
@@ -328,14 +312,14 @@
 .askChips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav, .navTabs a::after, .tlDot, .gItem img { transition: none; }
+  .tlDot, .gItem img { transition: none; }
 }
 
 /* ── Print / "Download PDF": the itinerary on paper ─────────────── */
 @media print {
   /* CSS Modules need a local class in every selector: site header/footer/tab bar are reached through body:has(.page) */
   :global(body):has(.page) > :global(header), :global(body):has(.page) > :global(footer), :global(body):has(.page) > :global(nav),
-  .page :global([data-noprint]), .nav, .aside, .ask, .related, .heroActions, .gAll, .dayNav, .incNav, .calc button, .sectionHead button { display: none !important; }
+  .page :global([data-noprint]), .aside, .ask, .related, .heroActions, .gAll, .dayNav, .incNav, .calc button, .sectionHead button { display: none !important; }
   .page { background: #fff; }
   .hero { min-height: 0; padding: 24px 0; color: #000; }
   .heroImg, .heroShade { display: none; }

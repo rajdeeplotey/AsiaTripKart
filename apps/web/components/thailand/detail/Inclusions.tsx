@@ -104,7 +104,9 @@ export function ImportantInfo() {
   const [open, setOpen] = useState<Set<number>>(() => new Set());
   const all = open.size === sections.length;
   return (
-    <section id="info" className={s.section} aria-labelledby="info-title">
+    <section id="policies" className={s.section} aria-labelledby="info-title">
+      {/* The section's earlier id, kept so shared #info links still land here. */}
+      <span id="info" className={s.anchor} aria-hidden />
       <div className={s.sectionHead}>
         <div>
           <p className={u.kicker}>Important information</p>

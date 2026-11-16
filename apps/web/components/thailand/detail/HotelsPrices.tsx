@@ -12,7 +12,7 @@ import { beforeDiscount, img, inr, pricesOf, TIER_LABEL, TIER_STARS, tiersOf } f
 import { ContactFields, EMPTY_CONTACT, type Contact } from '../ui/ContactFields';
 import { Stepper } from '../ui/Stepper';
 import { useDetail } from './DetailState';
-import { scrollToId } from './SectionNav';
+import { scrollToId } from './scroll';
 import u from '../ui/ui.module.css';
 import s from './detail.module.css';
 
@@ -150,7 +150,9 @@ export function HotelsPrices() {
   const hotels = pkg.hotelsByTier[tier] ?? [];
   const rows: [string, number | undefined][] = [['Twin sharing', prices.twin], ['Triple sharing', prices.triple], ['Single room', prices.single], ['Child with bed (2–11)', prices.childWithBed], ['Child without bed (2–11)', prices.childNoBed]];
   return (
-    <section id="prices" className={s.section} aria-labelledby="prices-title">
+    <section id="hotels" className={s.section} aria-labelledby="prices-title">
+      {/* The section's earlier id, kept so #prices links (the hero's "See prices" button, shared links) still land here. */}
+      <span id="prices" className={s.anchor} aria-hidden />
       <p className={u.kicker}>Hotels & prices</p>
       <h2 id="prices-title" className={u.h2}>Choose your hotel <em>tier</em></h2>
       <TierTabs idBase={idBase} />
