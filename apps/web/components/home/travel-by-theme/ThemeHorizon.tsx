@@ -6,6 +6,7 @@ import { ArchRing } from './ArchRing';
 import type { ThemeView } from './data';
 import { FPanel } from './FPanel';
 import { panelItems, useSwap, useThemeStage } from './useThemeStage';
+import { useFrameAssist } from './useFrameAssist';
 import c from './common.module.css';
 import p from './panel.module.css';
 import s from './ThemeHorizon.module.css';
@@ -44,6 +45,12 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
 
   // Redraw the line under "every kind" once per theme change (not on load) by re-adding its class, which restarts the
   // animation. Reduced motion: no animation.
+  // Desktop: the stage fits the screen under the header (--hdr-h, --band-h), and a scroll that stops with the section
+  // nearly in place is finished so it sits exactly under the header.
+  const bandRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  useFrameAssist(stage.rootRef, bandRef, stageRef);
+
   const mark = useRef<HTMLSpanElement>(null);
   const first = useRef(true);
   useEffect(() => {
@@ -60,7 +67,7 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
 
   return (
     <section ref={stage.rootRef} className={`${c.root} ${s.section}`} style={vars} {...stage.rootProps} aria-label="Travel by theme">
-      <div className={s.band}>
+      <div ref={bandRef} className={s.band}>
         <div className={`container-av ${s.head}`}>
           <div>
             <p className={c.eyebrow}>Travel by theme</p>
@@ -75,7 +82,7 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
         </div>
       </div>
 
-      <div className={s.stage}>
+      <div ref={stageRef} className={s.stage}>
         <div key={theme.slug} className={`${p.fp} ${s.row}`}>
           {items.map((it, j) => (
             <FPanel key={it.key} item={it} index={j} sizes={sizes} />

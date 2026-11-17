@@ -149,6 +149,18 @@
   }
 }
 
+/* On a short desktop stage (under 600px; the stage is the size container, phones have none) a long trip name stops at
+   two lines, so it stays clear of the ring; the full name is in the title attribute. */
+@container (max-height: 599px) {
+  .title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fpan {
     animation: none;

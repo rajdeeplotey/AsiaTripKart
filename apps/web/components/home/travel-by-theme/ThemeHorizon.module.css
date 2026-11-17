@@ -90,16 +90,35 @@
   margin-inline: auto;
 }
 
-/* Desktop and tablet (wider than the 900px phone layout): a taller stage that follows the window height (620–760px)
-   and a deeper curve. */
+/* Desktop and tablet (wider than the 900px phone layout): the heading band plus the stage fit the screen under the
+   stuck header. useFrameAssist.ts keeps --hdr-h (the header's bottom edge) and --band-h (the band's height) measured;
+   the values here are the server render's. The stage is a size container, so the ring and curve can shrink on short
+   stages (below). */
 @media (min-width: 901px) {
+  .section {
+    --hdr-h: 94px;
+    --band-h: 145px;
+  }
+
   .stage {
-    height: clamp(620px, calc(100vh - 250px), 760px);
-    height: clamp(620px, calc(100svh - 250px), 760px);
+    container-type: size;
+    height: clamp(480px, calc(100vh - var(--hdr-h) - var(--band-h) - 12px), 760px);
+    height: clamp(480px, calc(100svh - var(--hdr-h) - var(--band-h) - 12px), 760px);
   }
 
   .hz {
     height: 230px;
+  }
+}
+
+/* Short windows: a tighter heading band (the stage gets the room). */
+@media (min-width: 901px) and (max-height: 779px) {
+  .head {
+    padding-block: 20px 16px;
+  }
+
+  .h2 {
+    font-size: clamp(26px, 3vw, 36px);
   }
 }
 
@@ -113,6 +132,22 @@
     --arch-label: 14.5px;
     --arch-label-pb: 13px;
     width: 520px;
+  }
+}
+
+/* A stage under 600px tall keeps the smaller ring and curve, so the ring stays clear of the trip names above it. */
+@container (max-height: 599px) {
+  .hz {
+    height: 196px;
+  }
+
+  .ring {
+    --arch-cw: 126px;
+    --arch-ch: 186px;
+    --arch-r: 204px;
+    --arch-label: 13px;
+    --arch-label-pb: 11px;
+    width: 440px;
   }
 }
 

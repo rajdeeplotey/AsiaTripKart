@@ -29,7 +29,7 @@ export function FPanel({ item, index, sizes = '(max-width: 900px) 100vw, 34vw' }
       </span>
       <span className={p.text}>
         <span className={p.no}>{String(index + 1).padStart(2, '0')}</span>
-        <b className={p.title}>
+        <b className={p.title} title={item.title}>
           <TwoTone title={item.title} />
         </b>
         {item.price && (
