@@ -90,6 +90,32 @@
   margin-inline: auto;
 }
 
+/* Desktop and tablet (wider than the 900px phone layout): a taller stage that follows the window height (620–760px)
+   and a deeper curve. */
+@media (min-width: 901px) {
+  .stage {
+    height: clamp(620px, calc(100vh - 250px), 760px);
+    height: clamp(620px, calc(100svh - 250px), 760px);
+  }
+
+  .hz {
+    height: 230px;
+  }
+}
+
+/* A ring about 20% larger (cards 150 x 222, radius 246, labels 14.5px) once the side columns have room for it: below
+   1100px a 520px ring squeezes them under the 214px the "See all … trips" button needs, and it wraps. */
+@media (min-width: 1100px) {
+  .ring {
+    --arch-cw: 150px;
+    --arch-ch: 222px;
+    --arch-r: 246px;
+    --arch-label: 14.5px;
+    --arch-label-pb: 13px;
+    width: 520px;
+  }
+}
+
 .name {
   margin: 0;
   font-size: clamp(34px, 3.6vw, 52px);

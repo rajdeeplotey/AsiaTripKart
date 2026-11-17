@@ -5,10 +5,12 @@
   position: relative;
 }
 
+/* Card size and ring radius; a section can enlarge the ring by setting --arch-cw, --arch-ch, --arch-r on the ring box
+   (and the card label with --arch-label, --arch-label-pb). */
 .ringwrap {
-  --cw: 126px;
-  --ch: 186px;
-  --R: 204px;
+  --cw: var(--arch-cw, 126px);
+  --ch: var(--arch-ch, 186px);
+  --R: var(--arch-r, 204px);
   position: relative;
   perspective: 1100px;
   height: calc(var(--ch) + 30px);
@@ -63,9 +65,9 @@
   display: grid;
   align-content: end;
   justify-items: center;
-  padding: 0 4px 11px;
+  padding: 0 4px var(--arch-label-pb, 11px);
   color: #fff;
-  font: 500 13px var(--font-marcellus), Georgia, serif; /* the hero heading's font (loaded at 400 only) */
+  font: 500 var(--arch-label, 13px) var(--font-marcellus), Georgia, serif; /* the hero heading's font (loaded at 400 only) */
   font-synthesis-weight: none;
   overflow: hidden;
   transition: filter 0.4s;

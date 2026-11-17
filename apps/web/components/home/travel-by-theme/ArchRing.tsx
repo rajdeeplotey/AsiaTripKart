@@ -39,14 +39,14 @@ export function ArchRing({ themes, stage, shown, className }: { themes: ThemeVie
     const ring = ringRef.current;
     const wrap = wrapRef.current;
     if (!visible || !ring || !wrap) return;
-    const R = parseFloat(getComputedStyle(wrap).getPropertyValue('--R')) || 204;
     const cards = [...ring.children] as HTMLElement[];
     let raf = 0;
     const frame = () => {
       const t = target.current;
       const p = reduce !== false ? t : pos.current + (t - pos.current) * 0.1;
       pos.current = Math.abs(t - p) < 0.0005 ? t : p;
-      ring.style.transform = `translateZ(${-R}px) rotateY(${(-pos.current * STEP).toFixed(2)}deg)`;
+      // The radius stays in CSS (--R), so it follows the section's breakpoints when the window is resized.
+      ring.style.transform = `translateZ(calc(var(--R) * -1)) rotateY(${(-pos.current * STEP).toFixed(2)}deg)`;
       cards.forEach((c, j) => {
         c.style.opacity = cardOpacity(j, pos.current, count).toFixed(2);
       });

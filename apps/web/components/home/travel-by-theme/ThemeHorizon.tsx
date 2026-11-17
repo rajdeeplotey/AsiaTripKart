@@ -35,6 +35,10 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
   const theme = themes[stage.active]!;
   const text = themes[shown]!;
   const items = panelItems(theme, 3);
+  // Panel photos fill a stage up to 760px tall with object-fit: cover, so a 3:2 photo is drawn up to ~1140px wide even
+  // when the panel is narrower; a hovered panel widens to 1.45 shares (42vw of three, 60vw of two, all of one).
+  const share = Math.ceil((145 / (145 + 100 * (items.length - 1))) * 100);
+  const sizes = `(max-width: 900px) 100vw, max(${share}vw, 1140px)`;
   const [tint, accent] = COLOURS[theme.slug] ?? FALLBACK;
   const vars = { '--theme-tint': tint, '--theme-accent': accent } as CSSProperties;
 
@@ -74,7 +78,7 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
       <div className={s.stage}>
         <div key={theme.slug} className={`${p.fp} ${s.row}`}>
           {items.map((it, j) => (
-            <FPanel key={it.key} item={it} index={j} />
+            <FPanel key={it.key} item={it} index={j} sizes={sizes} />
           ))}
         </div>
         <div className={s.hz} aria-hidden />

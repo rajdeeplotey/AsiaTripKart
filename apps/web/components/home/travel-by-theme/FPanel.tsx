@@ -16,7 +16,7 @@ function TwoTone({ title }: { title: string }) {
 }
 
 /** One tall trip panel: photo, number, package name, price and a "View trip →" pill. */
-export function FPanel({ item, index }: { item: PanelItem; index: number }) {
+export function FPanel({ item, index, sizes = '(max-width: 900px) 100vw, 34vw' }: { item: PanelItem; index: number; sizes?: string }) {
   return (
     <Link
       href={item.href}
@@ -25,7 +25,7 @@ export function FPanel({ item, index }: { item: PanelItem; index: number }) {
       style={{ animationDelay: `${index * 110}ms` }}
     >
       <span className={p.media}>
-        <Image src={item.img.src} alt="" fill sizes="(max-width: 900px) 100vw, 34vw" className="object-cover" style={item.img.focus ? { objectPosition: item.img.focus } : undefined} />
+        <Image src={item.img.src} alt="" fill sizes={sizes} className="object-cover" style={item.img.focus ? { objectPosition: item.img.focus } : undefined} />
       </span>
       <span className={p.text}>
         <span className={p.no}>{String(index + 1).padStart(2, '0')}</span>
