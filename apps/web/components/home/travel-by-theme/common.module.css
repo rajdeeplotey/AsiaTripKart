@@ -74,7 +74,7 @@
   left: 0;
   right: 0;
   bottom: -0.1em;
-  height: 4px;
+  height: calc(3px + clamp(0px, (1em - 36px) * 1000, 1px)); /* 4px above a 36px heading, 3px at or below */
   border-radius: 3px;
   background-color: var(--theme-accent);
   opacity: 0.5;

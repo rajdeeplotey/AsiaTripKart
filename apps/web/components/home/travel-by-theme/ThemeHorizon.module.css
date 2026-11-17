@@ -36,9 +36,10 @@
   color: #052943;
 }
 
+/* The same size as the page's "Handpicked Asia Deals" heading (.hd-heading, components/handpicked-deals.css). */
 .h2 {
   margin: 10px 0 0;
-  font-size: clamp(30px, 3.6vw, 50px);
+  font-size: clamp(30px, 3.6vw, 46px);
 }
 
 .stage {
@@ -111,14 +112,11 @@
   }
 }
 
-/* Short windows: a tighter heading band (the stage gets the room). */
+/* Short windows: a tighter heading band (the stage gets the room). The heading keeps its size, as the other section
+   headings do. */
 @media (min-width: 901px) and (max-height: 779px) {
   .head {
     padding-block: 20px 16px;
-  }
-
-  .h2 {
-    font-size: clamp(26px, 3vw, 36px);
   }
 }
 
