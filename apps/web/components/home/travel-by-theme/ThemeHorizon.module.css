@@ -24,7 +24,7 @@
 
 .h2 {
   margin: 8px 0 0;
-  font-size: clamp(24px, 2.5vw, 32px);
+  font-size: clamp(16px, 1.5vw, 19px); /* as .td-sub */
 }
 
 .stage {

@@ -18,10 +18,11 @@
   color: var(--brand-primary); /* the site's eyebrow colour */
 }
 
+/* Same text style as "Asia's most-booked holidays this week" (.td-sub, components/home/trending-destinations.css). */
 .h2 {
-  font-family: var(--font-display);
+  font-family: var(--aj-sans), var(--font-body);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.4;
   color: #052943;
 }
 

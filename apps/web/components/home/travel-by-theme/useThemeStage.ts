@@ -132,6 +132,6 @@ export type PanelItem = { key: string; title: string; price?: string; href: stri
 
 /** The trip panels for a theme: up to n real packages; none → the theme photo as one panel, with no price. */
 export function panelItems(t: ThemeView, n: number): PanelItem[] {
-  if (!t.trips.length) return [{ key: `theme-${t.slug}`, title: t.name, href: t.href, img: t.img, cta: 'See all trips →' }];
+  if (!t.trips.length) return [{ key: `theme-${t.slug}`, title: t.name, href: t.href, img: t.wide ?? t.img, cta: 'See all trips →' }];
   return t.trips.slice(0, n).map((p) => ({ key: p.slug, title: p.title, price: p.price, href: p.href, img: p.img, cta: 'View trip →' }));
 }
