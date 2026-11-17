@@ -6,8 +6,37 @@ import { RING_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme-images';
 
 export type Img = { src: string; alt: string; focus?: string };
 export type TripView = { slug: string; title: string; price: string; href: string; img: Img };
-/** img: the ring card photo (portrait). wide: a landscape photo for the theme's single panel when it has no packages. */
-export type ThemeView = { slug: string; name: string; href: string; tint: string; line: string; img: Img; wide?: Img; trips: TripView[] };
+/**
+ * img: the ring card photo (portrait). wide: a landscape photo for the theme's single panel when it has no packages.
+ * who: the heading's phrase ("Trips for {who}"). count / from: the number of packages in the theme and the lowest
+ * price among them, exactly as the theme's listing page (/tour-packages?theme=…) filters and prints them.
+ */
+export type ThemeView = {
+  slug: string;
+  name: string;
+  href: string;
+  tint: string;
+  line: string;
+  who: string;
+  count: number;
+  from?: string;
+  img: Img;
+  wide?: Img;
+  trips: TripView[];
+};
+
+// The heading's phrase per theme: "Trips for honeymooners".
+const WHO: Record<string, string> = {
+  honeymoon: 'honeymooners',
+  family: 'families',
+  adventure: 'adventurers',
+  luxury: 'luxury lovers',
+  pilgrimage: 'pilgrims',
+  wellness: 'wellness seekers',
+  festival: 'festival lovers',
+  wildlife: 'wildlife lovers',
+  cruise: 'cruise lovers',
+};
 
 // The line under each theme name.
 const LINE: Record<string, string> = {
@@ -33,8 +62,10 @@ const MAX_TRIPS = 3;
 
 export function themeViews(): ThemeView[] {
   return themes.map((t) => {
-    const trips = packages
-      .filter((p) => p.themes.includes(t.slug))
+    // The listing page's theme filter (app/tour-packages/page.tsx, with no search or budget).
+    const all = packages.filter((p) => p.themes.includes(t.slug));
+    const prices = all.map((p) => p.price).filter((n) => Number.isFinite(n) && n > 0);
+    const trips = all
       .slice(0, MAX_TRIPS)
       .map((p): TripView => {
         const ph = photo(p.photos[0]!);
@@ -54,6 +85,9 @@ export function themeViews(): ThemeView[] {
       href: `/tour-packages?theme=${t.slug}`,
       tint: TINT[t.slug]!,
       line: LINE[t.slug]!,
+      who: WHO[t.slug] ?? t.name.toLowerCase(),
+      count: all.length,
+      from: prices.length ? formatINR(Math.min(...prices)) : undefined,
       img: RING_IMAGES[t.slug]!,
       wide: WIDE_IMAGES[t.slug],
       trips,

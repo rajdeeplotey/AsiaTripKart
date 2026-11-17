@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { ArchRing } from './ArchRing';
 import type { ThemeView } from './data';
 import { FPanel } from './FPanel';
@@ -43,27 +43,19 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
   const [tint, accent] = COLOURS[theme.slug] ?? FALLBACK;
   const vars = { '--theme-tint': tint, '--theme-accent': accent } as CSSProperties;
 
-  // Redraw the line under "every kind" once per theme change (not on load) by re-adding its class, which restarts the
-  // animation. Reduced motion: no animation.
   // Desktop: the stage fits the screen under the header (--hdr-h, --band-h), and a scroll that stops with the section
   // nearly in place is finished so it sits exactly under the header.
   const bandRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   useFrameAssist(stage.rootRef, bandRef, stageRef);
 
-  const mark = useRef<HTMLSpanElement>(null);
-  const first = useRef(true);
-  useEffect(() => {
-    const el = mark.current;
-    if (first.current || !el) {
-      first.current = false;
-      return;
-    }
-    if (stage.reduce !== false) return;
-    el.classList.remove(c.draw!);
-    void el.offsetWidth; // reflow, so the re-added class starts the animation again
-    el.classList.add(c.draw!);
-  }, [stage.active, stage.reduce]);
+  // The heading's phrase rolls in (and its line redraws) on each theme change, not on load: the animation class goes
+  // on once the first change has happened, and a phrase starts it each time it becomes the visible one.
+  const [rolled, setRolled] = useState(false);
+  if (!rolled && stage.active !== start) setRolled(true);
+
+  const n = text.count;
+  const trips = `${n} ${n === 1 ? 'trip' : 'trips'}`;
 
   return (
     <section ref={stage.rootRef} className={`${c.root} ${s.section}`} style={vars} {...stage.rootProps} aria-label="Travel by theme">
@@ -71,12 +63,21 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
         <div className={`container-av ${s.head}`}>
           <div>
             <p className={c.eyebrow}>Travel by theme</p>
+            {/* Screen readers and search engines get the stable sentence; the visible phrase follows the theme. All nine
+                phrases share one grid cell (the others hidden), so the heading keeps the widest one's size and
+                wrapping for every theme. */}
             <h2 className={`${c.h2} ${s.h2}`}>
-              Trips for{' '}
-              <span ref={mark} className={c.mark}>
-                every kind
-              </span>{' '}
-              of traveller
+              <span className="sr-only">Trips for every kind of traveller</span>
+              <span aria-hidden="true">
+                Trips for{' '}
+                <span className={c.who}>
+                  {themes.map((t) => (
+                    <span key={t.slug} className={t === theme ? `${c.mark} ${rolled ? c.roll : ''}` : c.ghost}>
+                      {t.who}
+                    </span>
+                  ))}
+                </span>
+              </span>
             </h2>
           </div>
         </div>
@@ -95,7 +96,26 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
               <p className={`${c.name} ${s.name}`} aria-live="polite">
                 {text.name}
               </p>
-              <p className={`${c.desc} ${s.desc}`}>{text.line}</p>
+              {/* "from ₹32,999 per person · 4 trips", as on the theme's listing page. A theme with no packages keeps the
+                  line's height, empty, so nothing below moves on phones. */}
+              {n > 0 ? (
+                <p className={`${c.price} ${s.price}`}>
+                  {text.from ? (
+                    <>
+                      <span className={c.nw}>
+                        from <strong>{text.from}</strong> per person&nbsp;·
+                      </span>{' '}
+                      <span className={c.nw}>{trips}</span>
+                    </>
+                  ) : (
+                    trips
+                  )}
+                </p>
+              ) : (
+                <p className={`${c.price} ${s.price}`} aria-hidden="true">
+                  &nbsp;
+                </p>
+              )}
             </div>
             <ArchRing themes={themes} stage={stage} shown={shown} className={s.ring} />
             <div className={s.r}>

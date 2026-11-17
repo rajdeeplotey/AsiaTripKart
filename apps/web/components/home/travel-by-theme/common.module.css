@@ -44,13 +44,28 @@
   color: #052943;
 }
 
-/* "every kind": the theme's accent, with a thin half-strength line under it that redraws (.draw) on each theme change. */
+/* "Trips for {who}": all nine phrases in one grid cell, so the slot is always as wide as the widest one (and wraps
+   the same way for every theme); only the active one (.mark) shows. */
+.who {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+
+.who > span {
+  grid-area: 1 / 1;
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+/* The active phrase: the theme's accent, with a thin half-strength line under it, exactly as wide as the words. */
 .mark {
   position: relative;
   display: inline-block;
-  white-space: nowrap;
   color: var(--theme-accent);
-  transition: color 0.9s ease;
 }
 
 .mark::after {
@@ -59,16 +74,31 @@
   left: 0;
   right: 0;
   bottom: -0.1em;
-  height: 3px;
+  height: 4px;
   border-radius: 3px;
   background-color: var(--theme-accent);
   opacity: 0.5;
   transform-origin: left;
-  transition: background-color 0.9s ease;
 }
 
-.draw::after {
+/* On each theme change the new phrase rolls in and its line redraws from the left. */
+.roll {
+  animation: roll 0.55s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.roll::after {
   animation: draw 0.8s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+@keyframes roll {
+  from {
+    opacity: 0;
+    transform: translateY(38%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes draw {
@@ -78,6 +108,28 @@
   to {
     transform: scaleX(1);
   }
+}
+
+/* "from ₹32,999 per person · 4 trips" under the theme name: body font, navy, the amount large in the accent. */
+.price {
+  min-height: calc(30px * 1.25); /* one line with the amount, also kept by a theme with no price or no packages */
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #052943;
+}
+
+.price strong {
+  margin-inline: 4px;
+  font-size: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-accent);
+  transition: color 0.9s ease;
+}
+
+.nw {
+  white-space: nowrap;
 }
 
 /* The theme name, description and button use the hero heading's font (Marcellus, --font-marcellus, loaded at 400
@@ -90,13 +142,6 @@
   line-height: 1.05;
   color: var(--theme-accent);
   transition: color 0.9s ease;
-}
-
-.desc {
-  font-family: var(--font-marcellus), Georgia, serif;
-  font-weight: 400;
-  line-height: 1.55;
-  color: #052943;
 }
 
 .swap {
@@ -133,16 +178,16 @@
   outline-offset: 3px;
 }
 
-/* Reduced motion: colours change at once and the line under "every kind" doesn't redraw. */
+/* Reduced motion: colours and the heading's phrase change at once (no roll, no line redraw). */
 @media (prefers-reduced-motion: reduce) {
   .eyebrow,
-  .mark,
-  .mark::after,
-  .name {
+  .name,
+  .price strong {
     transition: none;
   }
 
-  .draw::after {
+  .roll,
+  .roll::after {
     animation: none;
   }
 }
