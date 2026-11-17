@@ -1,0 +1,132 @@
+/* 5 · Travel by theme, "Horizon" layout (ThemeHorizon.tsx): heading, a dark stage of trip panels, and a low cream
+   curve the arch ring rises out of. */
+
+.section {
+  padding-block: 3rem 40px; /* top as the site's other sections (py-12 lg:py-20) */
+  background: var(--surface-warm);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-top: 5rem;
+  }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 8px 20px;
+  color: #052943;
+}
+
+.h2 {
+  margin: 8px 0 0;
+  font-size: clamp(24px, 2.5vw, 32px);
+}
+
+.stage {
+  position: relative;
+  height: 620px;
+  overflow: hidden;
+  color: #fff;
+  background: #052943;
+}
+
+/* The panels use panel.module.css's defaults: padding 30px 28px, name 26px, hover widening 1.45. */
+.row {
+  --grow: 1.45;
+}
+
+.hz {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: 0;
+  z-index: 4;
+  height: 196px;
+  background: var(--surface-warm);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 -24px 50px -26px rgba(5, 41, 67, 0.8);
+}
+
+.hzg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  color: #052943;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 24px;
+  align-items: end;
+  padding-bottom: 22px;
+}
+
+.ring {
+  width: 440px;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.desc {
+  margin: 4px 0 0;
+  font-size: 14px;
+  max-width: 30ch;
+}
+
+.l {
+  padding-bottom: 6px;
+}
+
+.r {
+  text-align: right;
+  padding-bottom: 6px;
+}
+
+.btn {
+  margin-top: 12px;
+  padding: 11px 20px;
+}
+
+@media (max-width: 900px) {
+  .stage {
+    height: auto;
+  }
+
+  .hz {
+    display: none;
+  }
+
+  .hzg {
+    position: relative;
+    background: var(--surface-warm);
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    justify-items: center;
+    padding-block: 22px;
+    gap: 10px;
+  }
+
+  .r {
+    text-align: center;
+  }
+
+  .desc {
+    margin-inline: auto;
+  }
+}

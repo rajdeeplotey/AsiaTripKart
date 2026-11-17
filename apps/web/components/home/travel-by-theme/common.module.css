@@ -1,0 +1,71 @@
+/* Travel by theme: type and text styles. ThemeHorizon.module.css sets sizes and spacing (never the same property as
+   here, so the order the two modules load in doesn't matter). */
+
+/* Poppins 15px, navy; its own stacking context, so nothing in it can rise above the sticky header. */
+.root {
+  font-family: var(--aj-sans), 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
+  color: #052943;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand-primary); /* the site's eyebrow colour */
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #052943;
+}
+
+.name {
+  font-family: var(--hm-serif-italic), var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.05;
+  color: #e08a0b;
+}
+
+.desc {
+  line-height: 1.55;
+}
+
+.swap {
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* The dark green "See all … trips" button. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 99px;
+  background: var(--brand-primary-800);
+  color: #fff;
+  font-family: var(--aj-sans), 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background: var(--brand-primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #fcb213;
+  outline-offset: 3px;
+}

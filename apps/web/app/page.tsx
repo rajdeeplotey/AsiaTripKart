@@ -10,14 +10,13 @@ import {
   Reviews,
   SeasonalPicks,
   Stories,
-  ThemeTurntable,
   ThingsToDo,
+  TravelByTheme,
   TrendingDestinations,
   WhyUs,
-  WinterSale,
 } from '@/components/home/Sections';
 
-// The 15 home blocks in their default order. In production this order (and visibility) comes from GET /v1/pages/home.
+// The 14 home blocks in their default order. In production this order (and visibility) comes from GET /v1/pages/home.
 export default function HomePage() {
   return (
     <>
@@ -28,8 +27,7 @@ export default function HomePage() {
       </div>
       <HandpickedDeals />
       <BestSellers />
-      <ThemeTurntable />
-      <WinterSale />
+      <TravelByTheme />
       <ThingsToDo />
       <WhyUs />
       <PlanMyTrip />

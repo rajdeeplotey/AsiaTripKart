@@ -36,10 +36,11 @@ export { TrendingDestinations } from './TrendingDestinations';
 /* 4 · Best-selling packages: a client component, for its filter chips */
 export { BestSellers } from './BestSellers';
 
-/* 5 · Travel by theme: a client component, for its scroll-driven 3D turntable */
-export { ThemeTurntable } from './ThemeTurntable';
+/* 5 · Travel by theme: the arch ring of themes over the active theme's top packages */
+export { TravelByTheme } from './travel-by-theme/TravelByTheme';
 
-/* 6 · Winter Sale: a client component, for its scroll-driven fly-in window and countdown */
+/* 6 · Winter Sale: a client component, for its scroll-driven fly-in window and countdown.
+   Off the homepage for now (2026-11-17); to bring it back, add <WinterSale /> after <TravelByTheme /> in app/page.tsx. */
 export { WinterSale } from './WinterSale';
 
 /* 7 · Things to do */

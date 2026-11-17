@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { Playfair_Display } from 'next/font/google';
 
-// Shared by the two scroll-driven home sections (WinterSale, ThemeTurntable).
+// Shared by the scroll-driven Winter Sale section and the Travel by theme section.
 
 /** The layout loads Playfair Display upright only; "Winter / Sale" and the turntable's ghost word need the real 600 italic. */
 export const playfairItalic = Playfair_Display({ subsets: ['latin'], weight: ['600'], style: ['italic'], variable: '--hm-serif-italic', display: 'swap' });
