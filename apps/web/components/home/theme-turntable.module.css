@@ -1,0 +1,238 @@
+/* 5 · Travel by theme (components/home/ThemeTurntable.tsx): nine photo cards on a 3D ring that turns with the scroll.
+   The script sets the ring's rotation every frame; the rules here are the state at the start and, for reduced motion
+   or no JavaScript, the section without the pin. */
+
+.pin {
+  /* The parts of the stage covered by the fixed header and, on phones and tablets, the bottom tab bar. */
+  --top: var(--header-sticky-h);
+  --bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  --navy: #052943;
+  --amber: #fcb213;
+  position: relative;
+  height: 280vh;
+  background-color: var(--tint, #fbe6e1);
+  transition: background-color 0.6s ease;
+}
+
+.stick {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100svh;
+  padding-top: calc(var(--top) + clamp(20px, 5vh, 54px));
+  padding-bottom: calc(var(--bottom) + clamp(20px, 5vh, 54px));
+  overflow: hidden;
+  overflow: clip;
+  background-color: var(--tint, #fbe6e1);
+  transition: background-color 0.6s ease;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  padding-inline: 16px;
+  text-align: center;
+}
+.head .title { margin: 0; }
+
+/* The ring sits in the middle row, its front card facing the viewer at its real size. */
+.ringwrap {
+  --cw: 232px;
+  --ch: 312px;
+  --R: 366px;
+  position: relative;
+  min-height: calc(var(--ch) + 16px);
+  perspective: 1500px;
+}
+
+.ghost {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -54%);
+  font-family: var(--hm-serif-italic), var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(84px, 19vw, 290px);
+  line-height: 1;
+  color: var(--navy);
+  opacity: 0.07;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--R) * -1)) rotateY(0deg);
+  will-change: transform;
+}
+
+.card {
+  position: absolute;
+  left: calc(var(--cw) / -2);
+  top: calc(var(--ch) / -2);
+  width: var(--cw);
+  height: var(--ch);
+  border-radius: 22px;
+  background: var(--navy);
+  box-shadow: 0 34px 40px -30px rgba(5, 41, 67, 0.7);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: rotateY(calc(var(--i) * 40deg)) translateZ(var(--R));
+  filter: saturate(0.75) brightness(0.82);
+  transition: filter 0.4s ease;
+}
+.card[data-on] { filter: none; }
+
+.link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  color: #fff;
+  text-decoration: none;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(5, 41, 67, 0.8));
+}
+.img { object-fit: cover; }
+.name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.2;
+  color: #fff;
+}
+.link:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: inherit;
+}
+
+.foot {
+  position: relative;
+  z-index: 1;
+  padding-inline: 16px;
+  text-align: center;
+}
+.line {
+  max-width: 44ch;
+  min-height: 2.9em;
+  margin: 0 auto 14px;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--navy);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgba(5, 41, 67, 0.25);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--navy);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.chip:hover { border-color: rgba(5, 41, 67, 0.55); }
+.chip[aria-pressed='true'] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+.chip:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* Phones, and short screens: smaller cards and ring. */
+@media (max-width: 699px), (max-height: 679px) {
+  .ringwrap {
+    --cw: 150px;
+    --ch: 204px;
+    --R: 238px;
+  }
+  .name { padding: 12px; font-size: 15px; }
+  .head .title { font-size: 24px; }
+  .line { margin-bottom: 10px; font-size: 14px; }
+  .chips { gap: 6px; }
+  .chip { min-height: 30px; padding: 0 10px; font-size: 11.5px; }
+}
+
+/* Very short screens (a small phone with its browser bars showing): a little smaller again, so the heading, ring,
+   line and chips all fit between the header and the tab bar. */
+@media (max-height: 660px) {
+  .stick {
+    padding-top: calc(var(--top) + 12px);
+    padding-bottom: calc(var(--bottom) + 12px);
+  }
+  .head :global(.eyebrow) { margin-bottom: 2px; }
+  .head .title { font-size: 20px; }
+  .line { min-height: 2.8em; margin-bottom: 8px; font-size: 13px; }
+  .chip { min-height: 28px; }
+}
+@media (max-height: 600px) {
+  .ringwrap {
+    --cw: 124px;
+    --ch: 168px;
+    --R: 196px;
+  }
+  .name { padding: 10px; font-size: 13px; }
+}
+
+@media (min-width: 1024px) {
+  .pin {
+    --top: var(--header-h);
+    --bottom: 0px;
+  }
+}
+
+/* Reduced motion, or no JavaScript: no pin; the ring stays where the chips put it. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .pin { height: auto; }
+  .stick {
+    position: relative;
+    height: auto;
+    padding-block: clamp(48px, 8vh, 80px);
+  }
+  .ringwrap { height: calc(var(--ch) + 72px); }
+}

@@ -6,20 +6,17 @@ import {
 } from 'lucide-react';
 import {
   activities,
-  DEAL_ENDS_AT,
   destinations,
   formatINR,
   MONTHS,
   regions,
   reviews,
   stories,
-  themes,
   valueProps,
 } from '@/lib/content';
 import { listingHref } from '@/lib/destination-links';
 import { photo } from '@/lib/images';
 import { Carousel } from '@/components/ui/Carousel';
-import { Countdown } from '@/components/ui/Countdown';
 import { Rating, SectionHeading } from '@/components/ui/Primitives';
 
 // Icon keys come from CMS data (themes, value props); unknown keys fall back to Sparkles.
@@ -69,53 +66,11 @@ export { TrendingDestinations } from './TrendingDestinations';
 /* 4 · Best-selling packages: a client component, for its filter chips */
 export { BestSellers } from './BestSellers';
 
-/* 5 · Travel by theme */
-export function ThemeChips() {
-  return (
-    <section className="section bg-primary-50" aria-label="Travel by theme">
-      <div className="container-av">
-        <SectionHeading eyebrow="Travel by theme" title="Trips for every kind of traveller" />
-        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
-          {themes.map((t) => (
-            <li key={t.slug}>
-              <Link href={`/tour-packages?theme=${t.slug}`} className="group flex flex-col items-center gap-3 rounded-card bg-surface px-2 py-5 text-center shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover">
-                <span className="grid h-12 w-12 place-items-center rounded-pill bg-primary-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                  <Icon name={t.icon} className="h-6 w-6" />
-                </span>
-                <span className="text-small font-semibold text-ink-900">{t.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
+/* 5 · Travel by theme: a client component, for its scroll-driven 3D turntable */
+export { ThemeTurntable } from './ThemeTurntable';
 
-/* 6 · Deals banner */
-export function DealsBanner() {
-  const p = photo('r_west');
-  return (
-    <section id="deals" className="section container-av" aria-label="Deals">
-      <div className="relative overflow-hidden rounded-card bg-primary-800 text-white">
-        <Image src={p.src} alt={p.alt} fill sizes="(min-width:1280px) 1216px, 100vw" className="object-cover opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-800 via-primary-800/85 to-transparent" />
-        <div className="relative grid gap-8 p-8 lg:grid-cols-2 lg:p-14">
-          <div>
-            <p className="inline-flex rounded-pill bg-gold px-3 py-1 text-micro font-bold uppercase text-ink-900">Winter Sale · limited period</p>
-            <h2 className="mt-4 text-h1 text-white">Up to 30% off Asia holidays</h2>
-            <p className="mt-3 max-w-md text-white/90">Early-bird savings on Japan cherry blossom, Cappadocia balloons and Maldives water villas. Pay just 25% to lock your price.</p>
-            <Countdown to={DEAL_ENDS_AT} tone="dark" />
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/tour-packages" className="btn-cta">Grab the deal</Link>
-              <Link href="/tour-packages?max=50000" className="inline-flex items-center rounded-pill border border-white/70 px-5 py-2.5 text-small font-semibold text-white hover:bg-white/10">Under ₹50,000</Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+/* 6 · Winter Sale: a client component, for its scroll-driven fly-in window and countdown */
+export { WinterSale } from './WinterSale';
 
 /* 7 · Things to do */
 export function ThingsToDo() {

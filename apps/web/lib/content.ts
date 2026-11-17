@@ -13,6 +13,8 @@ export type NavItem = { id: string; label: string; href: string; columns?: NavCo
 /** Talk-to-an-expert action used by the header and homepage CTAs. */
 export const WHATSAPP_HREF = 'https://wa.me/911800000000';
 
+// OWNER: set the real Winter Sale end date here (ISO 8601 with the IST offset). It drives the homepage sale countdown
+// and the header's Winter Sale promo. Once it has passed, the homepage sale hides its countdown instead of showing 00.
 export const DEAL_ENDS_AT = '2026-11-15T23:59:59+05:30';
 
 export const navigation: NavItem[] = [

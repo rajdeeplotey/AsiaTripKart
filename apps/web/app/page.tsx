@@ -7,15 +7,15 @@ import { PaymentSlider } from '@/components/home/PaymentSlider';
 import { PlanMyTrip } from '@/components/home/PlanMyTrip';
 import {
   BestSellers,
-  DealsBanner,
   RegionTiles,
   Reviews,
   SeasonalPicks,
   Stories,
-  ThemeChips,
+  ThemeTurntable,
   ThingsToDo,
   TrendingDestinations,
   WhyUs,
+  WinterSale,
 } from '@/components/home/Sections';
 
 // The 16 home blocks in their default order. In production this order (and visibility) comes from GET /v1/pages/home.
@@ -30,8 +30,8 @@ export default function HomePage() {
       <HandpickedDeals />
       <RegionTiles />
       <BestSellers />
-      <ThemeChips />
-      <DealsBanner />
+      <ThemeTurntable />
+      <WinterSale />
       <ThingsToDo />
       <WhyUs />
       <PlanMyTrip />
