@@ -10,20 +10,74 @@
   isolation: isolate;
 }
 
+/* --theme-accent and --theme-tint are set on the section by ThemeHorizon.tsx, per active theme. */
+
+/* "TRAVEL BY THEME", in the theme's accent, after a short line of the same colour. */
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--brand-primary); /* the site's eyebrow colour */
+  color: var(--theme-accent);
+  transition: color 0.9s ease;
 }
 
-/* Same text style as "Asia's most-booked holidays this week" (.td-sub, components/home/trending-destinations.css). */
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+/* The heading, in the hero heading's font (Marcellus, --font-marcellus). */
 .h2 {
-  font-family: var(--aj-sans), var(--font-body);
-  font-weight: 500;
-  line-height: 1.4;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.1;
   color: #052943;
+}
+
+/* "every kind": the theme's accent, with a thin half-strength line under it that redraws (.draw) on each theme change. */
+.mark {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  color: var(--theme-accent);
+  transition: color 0.9s ease;
+}
+
+.mark::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.1em;
+  height: 3px;
+  border-radius: 3px;
+  background-color: var(--theme-accent);
+  opacity: 0.5;
+  transform-origin: left;
+  transition: background-color 0.9s ease;
+}
+
+.draw::after {
+  animation: draw 0.8s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* The theme name, description and button use the hero heading's font (Marcellus, --font-marcellus, loaded at 400
@@ -34,7 +88,8 @@
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1.05;
-  color: #e89a0a; /* a step darker than the hero's amber (#FEB112), to read better on the cream curve */
+  color: var(--theme-accent);
+  transition: color 0.9s ease;
 }
 
 .desc {
@@ -76,4 +131,18 @@
 .btn:focus-visible {
   outline: 2px solid #fcb213;
   outline-offset: 3px;
+}
+
+/* Reduced motion: colours change at once and the line under "every kind" doesn't redraw. */
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow,
+  .mark,
+  .mark::after,
+  .name {
+    transition: none;
+  }
+
+  .draw::after {
+    animation: none;
+  }
 }

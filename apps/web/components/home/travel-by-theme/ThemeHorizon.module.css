@@ -1,15 +1,29 @@
 /* 5 · Travel by theme, "Horizon" layout (ThemeHorizon.tsx): heading, a dark stage of trip panels, and a low cream
    curve the arch ring rises out of. */
 
+/* The theme tint (--theme-tint, set per active theme by ThemeHorizon.tsx) runs from the top of the heading band to the
+   bottom of the curve; the 40px under the curve fades from it back to the page's cream. */
 .section {
-  padding-block: 3rem 40px; /* top as the site's other sections (py-12 lg:py-20) */
-  background: var(--surface-warm);
+  position: relative;
+  padding-bottom: 40px;
+  background-color: var(--theme-tint);
+  transition: background-color 0.9s ease;
 }
 
-@media (min-width: 1024px) {
-  .section {
-    padding-top: 5rem;
-  }
+.section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  background: linear-gradient(rgba(251, 248, 243, 0), var(--surface-warm));
+  pointer-events: none;
+}
+
+.band {
+  background-color: var(--theme-tint);
+  transition: background-color 0.9s ease;
 }
 
 .head {
@@ -18,13 +32,13 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px 24px;
-  padding-block: 8px 20px;
+  padding-block: 34px 26px;
   color: #052943;
 }
 
 .h2 {
-  margin: 8px 0 0;
-  font-size: clamp(16px, 1.5vw, 19px); /* as .td-sub */
+  margin: 10px 0 0;
+  font-size: clamp(30px, 3.6vw, 50px);
 }
 
 .stage {
@@ -47,7 +61,8 @@
   bottom: 0;
   z-index: 4;
   height: 196px;
-  background: var(--surface-warm);
+  background-color: var(--theme-tint);
+  transition: background-color 0.9s ease;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   box-shadow: 0 -24px 50px -26px rgba(5, 41, 67, 0.8);
 }
@@ -111,7 +126,8 @@
 
   .hzg {
     position: relative;
-    background: var(--surface-warm);
+    background-color: var(--theme-tint);
+    transition: background-color 0.9s ease;
   }
 
   .grid {
@@ -128,5 +144,14 @@
 
   .desc {
     margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section,
+  .band,
+  .hz,
+  .hzg {
+    transition: none;
   }
 }
