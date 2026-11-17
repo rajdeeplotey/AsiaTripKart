@@ -25,16 +25,22 @@
   color: #052943;
 }
 
+/* The theme name, description and button use the hero heading's font (Marcellus, --font-marcellus, loaded at 400
+   only: heavier weights render as 400, with no synthetic bold). */
 .name {
-  font-family: var(--hm-serif-italic), var(--font-display);
-  font-style: italic;
-  font-weight: 600;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
   line-height: 1.05;
-  color: #e08a0b;
+  color: #e89a0a; /* a step darker than the hero's amber (#FEB112), to read better on the cream curve */
 }
 
 .desc {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-weight: 400;
   line-height: 1.55;
+  color: #052943;
 }
 
 .swap {
@@ -54,9 +60,10 @@
   border-radius: 99px;
   background: var(--brand-primary-800);
   color: #fff;
-  font-family: var(--aj-sans), 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-synthesis-weight: none;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   transition: background-color 0.2s;
 }

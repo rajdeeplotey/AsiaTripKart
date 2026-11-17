@@ -7,6 +7,7 @@ import type { Stage } from './useThemeStage';
 import s from './ArchRing.module.css';
 
 const STEP = 40; // degrees between cards (9 cards)
+const PX_PER_CARD = 130; // drag distance that turns the ring by one card (about the gap between cards on screen)
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 
@@ -19,8 +20,8 @@ function cardOpacity(j: number, pos: number, count: number) {
 
 /**
  * Travel by theme's arch ring: nine arch cards on a 3D ring, with previous / next arrows and
- * a "01 / 09" counter under it. Arrows, a tap on a side card and a horizontal drag or swipe (over 30px) turn it; the
- * position eases toward the target every frame (reduced motion: it jumps).
+ * a "01 / 09" counter under it. Arrows and a tap on a side card turn it (easing toward the target every frame;
+ * reduced motion: it jumps); a horizontal drag or swipe turns it with the pointer and settles on the nearest card.
  */
 export function ArchRing({ themes, stage, shown, className }: { themes: ThemeView[]; stage: Stage; shown: number; className?: string }) {
   const { target, go, near, reduce, visible, active, setActive } = stage;
@@ -30,7 +31,7 @@ export function ArchRing({ themes, stage, shown, className }: { themes: ThemeVie
   const pos = useRef(target.current);
   const activeRef = useRef(active);
   const start = useRef(target.current).current;
-  const down = useRef<number | null>(null);
+  const drag = useRef<{ x: number; start: number; lastX: number; lastT: number; v: number } | null>(null);
   const moved = useRef(0);
 
   // Frames run only while the section is on screen.
@@ -60,25 +61,43 @@ export function ArchRing({ themes, stage, shown, className }: { themes: ThemeVie
     return () => cancelAnimationFrame(raf);
   }, [visible, reduce, count, target, setActive]);
 
-  // A drag that started on the ring ends anywhere on the page.
+  // Dragging: the ring follows the pointer (or finger) as it moves, then settles on the nearest card when released;
+  // a quick flick carries it on by up to two more cards. The drag can end anywhere on the page.
   useEffect(() => {
-    const up = (e: PointerEvent) => {
-      if (down.current === null) return;
-      const d = e.clientX - down.current;
-      moved.current = Math.abs(d);
-      down.current = null;
-      if (moved.current > 30) go(target.current + (d < 0 ? 1 : -1));
+    const move = (e: PointerEvent) => {
+      const d = drag.current;
+      if (!d) return;
+      const dx = e.clientX - d.x;
+      moved.current = Math.max(moved.current, Math.abs(dx));
+      if (moved.current < 4) return;
+      wrapRef.current?.setAttribute('data-dragging', '');
+      const dt = e.timeStamp - d.lastT;
+      if (dt > 0) d.v = d.v * 0.6 + (-(e.clientX - d.lastX) / PX_PER_CARD / dt) * 0.4; // cards per ms, smoothed
+      d.lastX = e.clientX;
+      d.lastT = e.timeStamp;
+      const t = d.start - dx / PX_PER_CARD;
+      pos.current = t; // follow exactly, no easing lag
+      go(t); // also holds auto-advance
     };
-    const cancel = () => {
-      down.current = null;
+    const end = (e: PointerEvent) => {
+      const d = drag.current;
+      if (!d) return;
+      drag.current = null;
+      wrapRef.current?.removeAttribute('data-dragging');
+      if (moved.current < 4) return; // a tap: the card's click handler takes it
+      const v = e.type === 'pointerup' && e.timeStamp - d.lastT < 100 ? d.v : 0; // paused before letting go: no flick
+      const fling = Math.max(-2, Math.min(2, v * 150)); // ~1 extra card for a brisk flick, at most 2
+      go(Math.round(pos.current + fling));
     };
-    window.addEventListener('pointerup', up);
-    window.addEventListener('pointercancel', cancel);
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
     return () => {
-      window.removeEventListener('pointerup', up);
-      window.removeEventListener('pointercancel', cancel);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
     };
-  }, [go, target]);
+  }, [go]);
 
   const n = String(shown + 1).padStart(2, '0');
 
@@ -88,7 +107,8 @@ export function ArchRing({ themes, stage, shown, className }: { themes: ThemeVie
         ref={wrapRef}
         className={s.ringwrap}
         onPointerDown={(e) => {
-          down.current = e.clientX;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          drag.current = { x: e.clientX, start: pos.current, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
           moved.current = 0;
         }}
       >
@@ -103,7 +123,7 @@ export function ArchRing({ themes, stage, shown, className }: { themes: ThemeVie
               aria-current={j === active ? 'true' : undefined}
               onClick={(e) => {
                 // e.detail 0: Enter or Space. A drag that ends on a card is not a tap.
-                if (e.detail === 0 || moved.current < 8) go(near(j));
+                if (e.detail === 0 || moved.current < 4) go(near(j));
               }}
               onFocus={(e) => {
                 if (e.currentTarget.matches(':focus-visible') && j !== activeRef.current) go(near(j));

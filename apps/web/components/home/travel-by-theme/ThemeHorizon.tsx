@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { playfairItalic } from '../scroll-motion';
 import { ArchRing } from './ArchRing';
 import type { ThemeView } from './data';
 import { FPanel } from './FPanel';
@@ -22,7 +21,7 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
   const items = panelItems(theme, 3);
 
   return (
-    <section ref={stage.rootRef} className={`${c.root} ${s.section} ${playfairItalic.variable}`} {...stage.rootProps} aria-label="Travel by theme">
+    <section ref={stage.rootRef} className={`${c.root} ${s.section}`} {...stage.rootProps} aria-label="Travel by theme">
       <div className={`container-av ${s.head}`}>
         <div>
           <p className={c.eyebrow}>Travel by theme</p>

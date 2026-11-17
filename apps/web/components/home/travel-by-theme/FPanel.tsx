@@ -3,6 +3,18 @@ import Link from 'next/link';
 import type { PanelItem } from './useThemeStage';
 import p from './panel.module.css';
 
+/** Like the hero's "Discover Asia,": the part before a colon ("Vietnam:") in amber, the rest in white. */
+function TwoTone({ title }: { title: string }) {
+  const i = title.indexOf(':');
+  if (i < 0) return <>{title}</>;
+  return (
+    <>
+      <span className={p.lead}>{title.slice(0, i + 1)}</span>
+      {title.slice(i + 1)}
+    </>
+  );
+}
+
 /** One tall trip panel: photo, number, package name, price and a "View trip →" pill. */
 export function FPanel({ item, index }: { item: PanelItem; index: number }) {
   return (
@@ -17,7 +29,9 @@ export function FPanel({ item, index }: { item: PanelItem; index: number }) {
       </span>
       <span className={p.text}>
         <span className={p.no}>{String(index + 1).padStart(2, '0')}</span>
-        <b className={p.title}>{item.title}</b>
+        <b className={p.title}>
+          <TwoTone title={item.title} />
+        </b>
         {item.price && (
           <small className={p.price}>
             from <strong>{item.price}</strong> / person

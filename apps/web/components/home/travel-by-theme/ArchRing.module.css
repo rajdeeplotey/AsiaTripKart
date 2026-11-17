@@ -34,6 +34,11 @@
   pointer-events: none;
 }
 
+.ringwrap[data-dragging],
+.ringwrap[data-dragging] .card {
+  cursor: grabbing;
+}
+
 .ring {
   position: absolute;
   left: 50%;
@@ -60,7 +65,8 @@
   justify-items: center;
   padding: 0 4px 11px;
   color: #fff;
-  font: 600 13px var(--font-display);
+  font: 500 13px var(--font-marcellus), Georgia, serif; /* the hero heading's font (loaded at 400 only) */
+  font-synthesis-weight: none;
   overflow: hidden;
   transition: filter 0.4s;
   filter: saturate(0.8) brightness(0.84);
@@ -121,6 +127,8 @@
 }
 
 .count {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-synthesis-weight: none;
   font-size: 13px;
   font-weight: 600;
   opacity: 0.95;
@@ -131,6 +139,7 @@
 
 .count b {
   font-size: 19px;
+  font-weight: 600;
 }
 
 .prog {

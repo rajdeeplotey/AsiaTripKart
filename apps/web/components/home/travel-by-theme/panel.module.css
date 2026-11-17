@@ -1,5 +1,5 @@
 /* Travel by theme: the row of tall trip panels (FPanel.tsx). Sizes can be tuned through custom properties on .fp:
-   --pad, --title, --grow (hover widening) and, under 900px, --mh, --mpad, --mtitle. */
+   --pad, --grow (hover widening) and, under 900px, --mh, --mpad. */
 
 .fp {
   position: absolute;
@@ -43,15 +43,21 @@
   background: linear-gradient(180deg, rgba(5, 41, 67, 0.88), rgba(5, 41, 67, 0.15) 46%, rgba(5, 41, 67, 0.3));
 }
 
+/* Text in the hero heading's style ("Discover Asia, Crafted Around You", components/home/Hero.tsx): Marcellus via
+   the same --font-marcellus variable, 400, normal letter-spacing, line-height 1.1, white with amber #FEB112. The site
+   loads Marcellus at 400 only, so the 500/600 weights below render as 400 (no synthetic bold: it smears). */
 .text {
   position: relative;
   z-index: 2;
   display: block;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-synthesis-weight: none;
 }
 
 .no {
   display: block;
-  font: 600 13px var(--aj-sans), 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
   letter-spacing: 0.16em;
   color: #fcb213;
 }
@@ -59,18 +65,33 @@
 .title {
   display: block;
   margin-top: 6px;
-  font: 600 var(--title, 26px) / 1.2 var(--font-display);
-  max-width: 14ch;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: 1.1;
+  max-width: 20ch;
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(5, 41, 67, 0.55);
+}
+
+/* "Vietnam:" — the part of the name before a colon, in the hero's amber (like "Asia,"). */
+.lead {
+  color: #feb112;
 }
 
 .price {
   display: block;
   margin-top: 8px;
   font-size: 14.5px;
+  font-weight: 400;
+  text-shadow: 0 1px 12px rgba(5, 41, 67, 0.55);
 }
 
 .price strong {
   font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .pill {
@@ -81,7 +102,7 @@
   background: #fcb213;
   color: #052943;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 13px;
 }
 
@@ -118,7 +139,6 @@
   }
 
   .title {
-    font-size: var(--mtitle, 20px);
     max-width: none;
     margin-top: 2px;
   }
