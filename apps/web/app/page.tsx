@@ -7,7 +7,6 @@ import { PaymentSlider } from '@/components/home/PaymentSlider';
 import { PlanMyTrip } from '@/components/home/PlanMyTrip';
 import {
   BestSellers,
-  RegionTiles,
   Reviews,
   SeasonalPicks,
   Stories,
@@ -18,7 +17,7 @@ import {
   WinterSale,
 } from '@/components/home/Sections';
 
-// The 16 home blocks in their default order. In production this order (and visibility) comes from GET /v1/pages/home.
+// The 15 home blocks in their default order. In production this order (and visibility) comes from GET /v1/pages/home.
 export default function HomePage() {
   return (
     <>
@@ -28,7 +27,6 @@ export default function HomePage() {
         <OffersThemedPasses offers={OFFERS} title="Offers For You" accent="For You" subtitle="Handpicked savings on holidays, hotels and experiences across Asia." viewAllHref="/offers" />
       </div>
       <HandpickedDeals />
-      <RegionTiles />
       <BestSellers />
       <ThemeTurntable />
       <WinterSale />

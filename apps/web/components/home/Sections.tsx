@@ -1,22 +1,22 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  BadgeCheck, BadgeIndianRupee, Binoculars, Clock, Flower2, Gem, Headset, Heart, Landmark, MapPinned, Mountain,
-  PartyPopper, Quote, ReceiptText, ShieldCheck, Ship, Sparkles, Star, Users, WalletCards, Zap, type LucideIcon,
+  BadgeIndianRupee, Binoculars, Flower2, Gem, Headset, Heart, Landmark, MapPinned, Mountain,
+  PartyPopper, Quote, ReceiptText, ShieldCheck, Ship, Sparkles, Star, Users, WalletCards, type LucideIcon,
 } from 'lucide-react';
 import {
   activities,
   destinations,
   formatINR,
   MONTHS,
-  regions,
   reviews,
   stories,
   valueProps,
 } from '@/lib/content';
 import { listingHref } from '@/lib/destination-links';
 import { photo } from '@/lib/images';
-import { Carousel } from '@/components/ui/Carousel';
+import { ThingsToDoRow, type ActivityItem } from './ThingsToDoRow';
+import ttd from './things-to-do.module.css';
 import { Rating, SectionHeading } from '@/components/ui/Primitives';
 
 // Icon keys come from CMS data (themes, value props); unknown keys fall back to Sparkles.
@@ -28,36 +28,6 @@ const ICONS: Record<string, LucideIcon> = {
 function Icon({ name, className }: { name: string; className?: string }) {
   const C = ICONS[name] ?? Sparkles;
   return <C aria-hidden className={className} />;
-}
-
-/* 2 · Explore by region */
-export function RegionTiles() {
-  return (
-    <section className="section container-av" aria-label="Explore by region">
-      <SectionHeading eyebrow="Explore by region" title="Six regions, one continent of stories" subtitle="From island-hopping in the Andaman Sea to the Silk Road cities of Central Asia." action={{ label: 'All destinations', href: '/tour-packages' }} />
-      <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3 lg:gap-6">
-        {regions.map((r) => {
-          const p = photo(r.photo);
-          return (
-            <li key={r.slug}>
-              <Link href="/tour-packages" className="group relative block aspect-[4/5] overflow-hidden rounded-card md:aspect-[4/3] lg:aspect-[16/10]">
-                <Image src={p.src} alt={p.alt} fill sizes="(min-width:1280px) 389px, (min-width:1024px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/50 via-40% to-transparent to-75%" />
-                <div className="absolute inset-x-0 bottom-0 p-3 text-white md:p-5">
-                  <h3 className="font-display text-h4 text-white md:text-h3">{r.name}</h3>
-                  <p className="mt-1 text-small text-white/90">
-                    <span className="block md:inline">{r.countries} {r.countries === 1 ? 'country' : 'countries'}</span>
-                    <span aria-hidden className="hidden md:inline"> · </span>
-                    <span className="block md:inline">from <span className="font-semibold">{formatINR(r.from)}</span></span>
-                  </p>
-                </div>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  );
 }
 
 /* 3 · Trending destinations: a client component, for its region tabs and card row */
@@ -77,32 +47,30 @@ export function ThingsToDo() {
   return (
     <section id="things-to-do" className="section bg-surface" aria-label="Things to do">
       <div className="container-av">
-        <SectionHeading eyebrow="Things to do" title="Tours, tickets & experiences" subtitle="Instant confirmation on most activities, with free cancellation up to 24 hours before." />
-        <Carousel label="Things to do">
-          {activities.map((a) => {
+        <div className="mb-8 max-w-2xl lg:mb-10">
+          <p className={ttd.eyebrow}>Things to do</p>
+          <h2 className={ttd.heading}>Tours, tickets &amp; experiences</h2>
+          <p className="mt-3 text-body text-ink-600">Instant confirmation on most activities, with free cancellation up to 24 hours before.</p>
+        </div>
+        <ThingsToDoRow
+          label="Things to do"
+          items={activities.map((a): ActivityItem => {
             const p = photo(a.photo);
-            return (
-              <article key={a.title} className="card w-[17.5rem] shrink-0 snap-start lg:w-[18.75rem]">
-                <div className="relative aspect-[4/3]">
-                  <Image src={p.src} alt={p.alt} fill sizes="300px" className="object-cover" />
-                  <span className="absolute left-3 top-3 rounded-pill bg-surface/95 px-2.5 py-1 text-micro font-semibold text-ink-900">{a.city}</span>
-                </div>
-                <div className="p-4">
-                  <h3 className="line-clamp-2 min-h-[3rem] font-body text-body font-bold leading-snug text-ink-900">{a.title}</h3>
-                  <div className="mt-2 flex items-center gap-3 text-small text-ink-500">
-                    <span className="inline-flex items-center gap-1"><Clock aria-hidden className="h-4 w-4" /> {a.duration}</span>
-                    <Rating value={a.rating} count={a.reviews} />
-                  </div>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {a.instant && <span className="inline-flex items-center gap-1 rounded-pill bg-primary-50 px-2 py-0.5 text-micro font-semibold text-primary"><Zap aria-hidden className="h-3 w-3" /> Instant confirmation</span>}
-                    {a.freeCancel && <span className="inline-flex items-center gap-1 rounded-pill bg-success-bg px-2 py-0.5 text-micro font-semibold text-success-text"><BadgeCheck aria-hidden className="h-3 w-3" /> Free cancellation</span>}
-                  </div>
-                  <p className="mt-3 text-small text-ink-500">from <span className="text-h4 font-bold text-ink-900">{formatINR(a.price)}</span> per person</p>
-                </div>
-              </article>
-            );
+            return {
+              title: a.title,
+              city: a.city,
+              duration: a.duration,
+              rating: a.rating,
+              reviews: a.reviews,
+              priceLabel: formatINR(a.price),
+              instant: a.instant,
+              freeCancel: a.freeCancel,
+              photos: [{ src: p.src, alt: p.alt }],
+              // No activity pages yet: the card opens the city's existing listing.
+              href: listingHref(a.city),
+            };
           })}
-        </Carousel>
+        />
       </div>
     </section>
   );
