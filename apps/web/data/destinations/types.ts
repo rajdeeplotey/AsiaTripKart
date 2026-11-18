@@ -1,0 +1,202 @@
+// Types shared by every destination page (listing + trip pages). One destination = one DestinationConfig
+// (data/destinations/<slug>.ts) plus its packages, photos (images.json) and map outline (map.json).
+
+/** Key of a photo in the destination's images.json (made by scripts/destination-images.mjs; Thailand's by
+ *  scripts/thailand-images.mjs). */
+export type ImageKey = string;
+
+/** A place packages stay in. Its position on the map comes from the destination's map.json. */
+export type City = string;
+
+/** One photo: what next/image needs plus its caption and credit. */
+export type ImageMeta = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  blurDataURL?: string;
+  credit: { photographer: string; profile: string | null; source: string; licence?: string };
+};
+
+/** Map outline + city positions, in viewBox units (scripts/generate-destination-maps.mjs). */
+export type MapData = { width: number; height: number; path: string; cities: Record<string, { x: number; y: number }> };
+
+/** Quick-access chips and the "Trip style" filter. */
+export type TripStyle =
+  | 'honeymoon' | 'family' | 'group' | 'customisable' | 'island-hopping' | 'budget' | 'luxury' | 'festival'
+  | 'adventure' | 'wellness' | 'pilgrimage' | 'wildlife';
+
+export type TripType = 'Group' | 'Private' | 'Customisable';
+export type Tier = 'standard' | 'premium' | 'luxury';
+export type RoomType = 'twin' | 'triple' | 'single';
+export type Meal = 'Breakfast' | 'Lunch' | 'Dinner';
+
+/** What the package price covers. Flights are a separate flag (Package.flightsIncluded): unless a package's data
+ *  says they are included, the UI says "Flights: optional". */
+export type InclusionKey = 'hotels' | 'sightseeing' | 'transfers' | 'meals' | 'visa' | 'tourManager';
+
+/** Shown on cards only when present in the data. Never derived or invented. */
+export type Badge = 'Most booked' | 'Best seller' | 'Honeymoon pick' | 'New' | 'Trending';
+
+export type Sight = { name: string; description: string; image?: ImageKey };
+
+export type ItineraryDay = {
+  day: number;
+  /** Short title for the day timeline, e.g. "Arrive Bangkok". */
+  title: string;
+  /** Where the day is spent (the pin). The hotel shown for the day is this city's hotel in the chosen tier. */
+  location: City;
+  description: string;
+  transfer?: string;
+  sightseeing: Sight[];
+  meals: Meal[];
+  note?: string;
+  /** false on the departure day (no hotel that night). */
+  overnight?: boolean;
+};
+
+export type Hotel = { city: City; name: string; stars: 3 | 4 | 5; nights: number };
+
+/** Per-person prices in INR for one hotel tier. */
+export type TierPrices = { twin: number; triple?: number; single?: number; childWithBed?: number; childNoBed?: number };
+
+export type Departures =
+  | { kind: 'daily' }
+  /** Fixed departure dates (YYYY-MM-DD); `prices` overrides the twin-sharing price of the default tier for a date. */
+  | { kind: 'fixed'; dates: string[]; prices?: Record<string, number> };
+
+export type InfoSection = { title: string; items: string[] };
+
+/**
+ * A trip. Thailand's packages fill every field. Packages from the site-wide catalogue (lib/content.ts) carry less:
+ * fields marked optional are then missing, and every section or line that needs one is hidden, never filled in.
+ */
+export type Package = {
+  slug: string;
+  title: string;
+  /** Destination slug (/destinations/<destination>/<slug>). Thailand's data leaves it out: it defaults to thailand. */
+  destination?: string;
+  /** How many words at the end of the title are set in the italic accent on the detail hero. */
+  accentWords: number;
+  /** Kicker on the detail hero, e.g. "Honeymoon · Island hopping". */
+  category: string;
+  styles: TripStyle[];
+  tripType?: TripType;
+  groupSize?: string;
+  nights: number;
+  days: number;
+  cities: { name: City; nights: number }[];
+  /** 1–2 lines for cards. */
+  description?: string;
+  /** 2-line intro under the detail H1. */
+  intro?: string;
+  /** "What makes this trip special". Place names in [[double brackets]] open an info popover. */
+  overview?: string;
+  highlights: { icon: 'boat' | 'temple' | 'villa' | 'food' | 'elephant' | 'beach' | 'city' | 'festival' | 'sunset' | 'shopping'; text: string }[];
+  images: ImageKey[];
+  inclusions: Record<InclusionKey, boolean>;
+  /** True only when the package's data says flights are included. */
+  flightsIncluded?: boolean;
+  itinerary: ItineraryDay[];
+  included: string[];
+  notIncluded: string[];
+  addOns: { title: string; detail: string; fromPrice?: number }[];
+  /** Tiers that exist for this package, with their hotels. A tier missing here is not offered. */
+  hotelsByTier: Partial<Record<Tier, Hotel[]>>;
+  pricesByTier: Partial<Record<Tier, TierPrices>>;
+  /** Per-person "from" price when the package has no tier prices. */
+  price?: number;
+  defaultTier: Tier;
+  /** Real discount in percent on the listed price (shown as strikethrough + "X% OFF"). Omit when there is none. */
+  discountPct?: number;
+  /** The real pre-discount price, when the data has one (shown instead of the price worked back from discountPct). */
+  compareAt?: number;
+  taxes?: 'included' | 'extra';
+  departures?: Departures;
+  badge?: Badge;
+  /** Only from real reviews. Leave undefined until verified reviews exist: the UI then hides every rating. */
+  rating?: number;
+  reviewCount?: number;
+  /** Lower = more popular. Used only for the "Most popular" sort, never shown. */
+  popularity: number;
+  faq: { q: string; a: string }[];
+  /** Package-specific notes added to "Things to note" (the shared policies are in the destination's config). */
+  thingsToNote: string[];
+  /** Wishlist id when the trip is also saved from elsewhere on the site (lib/content.ts packages: "pkg:<slug>"). */
+  wishId?: string;
+};
+
+// ── Destination config ──────────────────────────────────────────────────────────────────────────────────────
+
+export type Month = { month: string; level: 'peak' | 'good' | 'rainy'; temp: string; note: string };
+
+/**
+ * Everything one destination's pages say and show that is not package data. Packages, counts and prices are never
+ * typed here: they come from the package data. Facts carry their sources in comments in the config file.
+ */
+export type DestinationConfig = {
+  slug: string;
+  /** As the site names it: "Thailand", "Bali", "Dubai". */
+  name: string;
+  /** The country for JSON-LD when the destination is a city or region (Dubai → "United Arab Emirates"). */
+  jsonLdCountry?: string;
+  /** Hero kicker, e.g. "South-East Asia". */
+  region: string;
+  /** H1: "<name> <em>{accentWords}</em> {year}". */
+  heading: { accentWords: string; year: string };
+  /** One sentence under the H1. */
+  heroIntro: string;
+  /** The `country` value of this destination's packages in the site-wide catalogue (lib/content.ts), e.g.
+   *  "Dubai UAE". Thailand leaves it out: its trips are the detailed ones in data/thailand/packages.ts. */
+  catalogCountry?: string;
+  /** Rotating placeholder words in the hero search. */
+  searchWords: string[];
+  /** Example question in the trip page's "Ask an expert" form. */
+  askExample: string;
+  hero: { image: ImageKey; mobileImage?: ImageKey };
+  /** Facts strip and FAQ. */
+  bestTime: string;
+  currency: string;
+  /** Visa rule for Indian passport holders. Left null on purpose: the page then says "Ask our visa desk". */
+  visaForIndians: string | null;
+  /** When the sales team replies to enquiries. */
+  enquiryHours: { from: string; to: string; tz: string };
+  /** GST on the package price, used by the price calculator. */
+  gstRate: number;
+  bookingEnabled: boolean;
+  loyalty: null | { pointsPerRupee: number; name: string };
+  /** Short blurbs for place-name popovers, map tooltips and hotel thumbnails. */
+  places: Record<string, { blurb: string; image?: ImageKey }>;
+  /** Dots on the "Where you'll go" map (positions come from the map). */
+  mapCities: City[];
+  discover: { intro: string[]; mosaic: { image: ImageKey; label: string }[] };
+  bestTimeByMonth: Month[];
+  bestTimeTips: { title: string; body: string }[];
+  whyBook: readonly { icon: 'headset' | 'map' | 'receipt' | 'wallet'; title: string; body: string }[];
+  /** Listing FAQ (also FAQPage JSON-LD). `{minPrice}` is replaced with the lowest package price. */
+  faq: { q: string; a: string }[];
+  importantInfo: InfoSection[];
+  seasonalBanners: { title: string; body: string; image: ImageKey; from: string; to: string; style?: TripStyle }[];
+  /** Trip styles in chip order; also the quote form's options. Chips with no matching package are disabled. */
+  styles: TripStyle[];
+  /** Label for the "festival" quick chip when it is shown, e.g. "Festivals (Songkran / Loy Krathong)". */
+  festivalChip?: string;
+  /** Photos used by the "Build your own trip" card and the timed callback offer. */
+  buildYourOwnImage: ImageKey;
+  callbackImage: ImageKey;
+  /** Small country character. Thailand has none: it keeps the site's own look exactly. */
+  accent?: {
+    /** Italic hero words, kicker, hairlines, active map dot, small icons. ≥ 4.5:1 on the cream background. */
+    color: string;
+    /** The same accent for text on dark photos. */
+    onDark: string;
+    /** One simple line pattern, drawn faintly behind section headings. */
+    motif?: { name: string; svg: string; size: number };
+    /** One subtle hero effect, off for prefers-reduced-motion. */
+    effect?: 'lanterns' | 'twinkle' | 'shimmer' | 'mist' | 'waves' | 'petals' | 'sakura';
+  };
+  seo: { title: string; description: string; ogTitle: string; ogDescription: string };
+  /** Analytics page name and the session key of the timed callback offer. */
+  analytics: { page: string; callbackKey: string };
+};

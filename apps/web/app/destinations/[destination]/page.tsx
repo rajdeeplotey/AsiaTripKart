@@ -1,0 +1,92 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { DESTINATION_SLUGS, getDestination } from '@/lib/destinations';
+import { destinationHref, inr, lowestPrice, packageHref, parseFilters } from '@/lib/trips';
+import { DestinationProvider } from '@/components/destination/DestinationContext';
+import { Faq } from '@/components/destination/Faq';
+import { breadcrumbLd, faqLd, JsonLd, SITE_URL } from '@/components/destination/JsonLd';
+import { MobileQuoteBar, QuoteCard } from '@/components/destination/QuoteCard';
+import { CallbackModal } from '@/components/destination/listing/CallbackModal';
+import { Discover } from '@/components/destination/listing/Discover';
+import { FactsStrip } from '@/components/destination/listing/FactsStrip';
+import { ListingHero } from '@/components/destination/listing/ListingHero';
+import { ListingNavSummary } from '@/components/destination/listing/ListingNavSummary';
+import { ListingState } from '@/components/destination/listing/ListingState';
+import { Results } from '@/components/destination/listing/Results';
+import { BestTime, WhyBook } from '@/components/destination/listing/Sections';
+import { accentStyle } from '@/components/destination/accent';
+import s from '@/components/destination/listing/listing.module.css';
+import { SectionNav } from '@/components/trip/SectionNav';
+import { LISTING_ALIASES, LISTING_SECTIONS } from '@/components/trip/sections';
+
+export const dynamicParams = false;
+export const generateStaticParams = () => DESTINATION_SLUGS.map((destination) => ({ destination }));
+
+type Params = { destination: string };
+type Search = Record<string, string | string[] | undefined>;
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const d = getDestination((await params).destination);
+  if (!d) return {};
+  const { config, packages, images } = d;
+  const hero = images[config.hero.image]!;
+  const fill = (t: string) => t.replace('{count}', String(packages.length)).replace('{minPrice}', inr(lowestPrice(packages)));
+  return {
+    title: config.seo.title,
+    description: fill(config.seo.description),
+    alternates: { canonical: destinationHref(config.slug) },
+    openGraph: {
+      title: config.seo.ogTitle,
+      description: config.seo.ogDescription,
+      images: [{ url: hero.src, width: hero.width, height: hero.height, alt: hero.alt }],
+      type: 'website',
+    },
+  };
+}
+
+export default async function DestinationPage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<Search> }) {
+  const d = getDestination((await params).destination);
+  if (!d) notFound();
+  const { config, packages } = d;
+  const initial = parseFilters(await searchParams, packages);
+  const min = lowestPrice(packages);
+  const faq = config.faq.map((f) => ({ ...f, a: f.a.replace('{minPrice}', inr(min)) }));
+  const href = destinationHref(config.slug);
+  return (
+    <div className={s.page} style={accentStyle(config)}>
+      <DestinationProvider value={d}>
+        <ListingState initial={initial}>
+          <ListingHero d={d} />
+          <FactsStrip d={d} />
+          <SectionNav sections={[...LISTING_SECTIONS]} heroId="th-facts" label="Page sections" aliases={LISTING_ALIASES} aside={<ListingNavSummary />} />
+          <Discover d={d} />
+          <section id="results" className={`container-av ${s.resultsWrap}`} aria-labelledby="results-title">
+            <Results />
+            <div className={s.aside}>
+              <QuoteCard fromPrice={min} source="listing-sticky" />
+            </div>
+          </section>
+          <BestTime d={d} />
+          <WhyBook d={d} />
+          <Faq items={faq} />
+          <CallbackModal />
+          <MobileQuoteBar fromPrice={min} source="listing" />
+        </ListingState>
+      </DestinationProvider>
+
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Destinations', path: '/tour-packages' }, { name: config.name, path: href }])} />
+      {packages.length > 0 && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: `${config.name} tour packages`,
+            numberOfItems: packages.length,
+            itemListElement: packages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}${packageHref(p)}`, name: p.title })),
+          }}
+        />
+      )}
+      <JsonLd data={faqLd(faq)} />
+    </div>
+  );
+}
