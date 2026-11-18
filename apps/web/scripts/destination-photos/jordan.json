@@ -1,0 +1,66 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://images.pexels.com/photos/36721965/pexels-photo-36721965.jpeg",
+    "source": "https://www.pexels.com/photo/vast-desert-landscape-in-wadi-rum-jordan-36721965/",
+    "licence": "Pexels License",
+    "photographer": "Jennifer",
+    "profile": "https://www.pexels.com/@jennifer-241206903",
+    "caption": "Wadi Rum",
+    "alt": "Layered red-brown sandstone cliffs rising from flat pink sand in Wadi Rum, with lower rock outcrops and their long shadows to the left under a clear blue sky",
+    "focal": {
+      "fx": 0.75,
+      "fy": 0.45
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/29887260/pexels-photo-29887260.jpeg",
+    "source": "https://www.pexels.com/photo/sunlit-al-deir-monastery-in-petra-jordan-29887260/",
+    "licence": "Pexels License",
+    "photographer": "Ilze Reira",
+    "profile": "https://www.pexels.com/@ilze-reira-2125280854",
+    "caption": "The Monastery (Ad Deir), Petra",
+    "alt": "The rock-cut facade of the Monastery (Ad Deir) at Petra glowing orange in late-afternoon sun, set into a sandstone mountain, with hills and the town of Wadi Musa in the distance at right",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.55
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/18717581/pexels-photo-18717581.jpeg",
+    "source": "https://www.pexels.com/photo/ancient-columns-oval-forum-plaza-in-jerash-jordan-18717581/",
+    "licence": "Pexels License",
+    "photographer": "AXP Photography",
+    "profile": "https://www.pexels.com/@axp-photography-500641970",
+    "caption": "Oval Plaza, Jerash",
+    "alt": "The curving Ionic colonnade around the stone-paved Oval Plaza in Jerash, with the columns receding into the distance under a clear blue sky",
+    "focal": {
+      "fx": 0.4,
+      "fy": 0.5
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/11618768/pexels-photo-11618768.jpeg",
+    "source": "https://www.pexels.com/photo/amman-citadel-in-jordan-11618768/",
+    "licence": "Pexels License",
+    "photographer": "sebas Nut",
+    "profile": "https://www.pexels.com/@wanderthisplanet",
+    "caption": "Amman Citadel",
+    "alt": "Standing Roman columns of the Great Temple, often called the Temple of Hercules, on the Amman Citadel, with fallen stone blocks, green grass and the city’s hillside houses under a blue sky with white clouds",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.45
+    },
+    "role": "photo"
+  }
+]

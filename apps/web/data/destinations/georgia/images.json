@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/images/destinations/georgia/hero.webp",
+    "width": 3840,
+    "height": 1372,
+    "alt": "The stone Gergeti Trinity Church and its bell tower on a grassy hilltop above Stepantsminda, with a road winding below and a wall of hazy blue Caucasus mountains behind under a clear sky",
+    "caption": "Gergeti Trinity Church, Kazbegi",
+    "focal": {
+      "fx": 0.66,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAYAA4BaJbACdAD0ZGndRAAA/ROtRKCGxH64Ki/A7uvoRl5rexIKvIj8GmRQfPNPaBxaejzr4mug+PbYvgAA",
+    "credit": {
+      "photographer": "Atlantic Ambience",
+      "profile": "https://www.pexels.com/@freestockpro",
+      "source": "https://www.pexels.com/photo/green-grass-covered-mountain-9407207/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/georgia/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "The stone Gergeti Trinity Church and its bell tower on a grassy hilltop above Stepantsminda, with a road winding below and a wall of hazy blue Caucasus mountains behind under a clear sky",
+    "caption": "Gergeti Trinity Church, Kazbegi",
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoRwACm7E1IHEEQAAP6vBk7Xf8hiniKesD2mi0d80YDBvIFtdQ/hL+vsSkyp52Tpi7kaTIZBRLVe9QDND6hSPTxuSX5Q7WQA",
+    "credit": {
+      "photographer": "Atlantic Ambience",
+      "profile": "https://www.pexels.com/@freestockpro",
+      "source": "https://www.pexels.com/photo/green-grass-covered-mountain-9407207/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/georgia/mosaic-1.webp",
+    "width": 900,
+    "height": 1200,
+    "alt": "Golden evening light on Narikala Fortress’s walls and towers on a dry hillside above Old Tbilisi, with St Nicholas Church inside the walls, a cable car line, and rows of houses with wooden balconies and red and grey roofs below",
+    "caption": "Narikala and Old Tbilisi",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JYwCdMoAC/vglOMVsrfUNAAAA/d3/uKY7YARyqhEDy64xG6ADImBDBmsQ3bzBq8SQsQIGQ24w3pezn7e4PuhfiMgiFyPKWuTwWrnvgSWnl1u9jnuNYqN4obEAoEB7UruBilh19u+zSgAA",
+    "credit": {
+      "photographer": "Lloyd Alozie",
+      "profile": "https://www.pexels.com/@iamllwyd",
+      "source": "https://www.pexels.com/photo/aerial-view-of-tbilisi-with-historic-narikala-fortress-33709886/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/georgia/mosaic-2.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Tiled roofs and the tall brick bell tower of Sighnaghi in warm late-afternoon light, with a cypress, a round town-wall tower and the wide green Alazani Valley stretching to a cloud-covered Caucasus range",
+    "caption": "Sighnaghi, Kakheti",
+    "focal": {
+      "fx": 0.52,
+      "fy": 0.52
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAsAA4BaJZACdACRkPyQ5AAA+OGzEFj3elqRd6NM7d5slXtD+eShzUkCjSCClRZghA8K56Y5CXhjb+iVAaOIkg5Qy5HAgAA=",
+    "credit": {
+      "photographer": "Konstantin Artushkevich",
+      "profile": "https://www.pexels.com/@konstantin-artushkevich-2159355264",
+      "source": "https://www.pexels.com/photo/beautiful-view-of-sighnaghi-georgia-with-scenic-landscape-36043181/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/georgia/mosaic-3.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "The stone walls and round tower of Ananuri Fortress with the domed Church of the Mother of God behind, framed by green trees and a forested mountain under a partly cloudy sky",
+    "caption": "Ananuri Fortress",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.48
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAkAA4BaJbACdADco5nHOX4AAP22+fLBenS922TN8Sfo2CCBNL/KKWq5bBzBJIL7itj4qIkSa2XhF6aeIFIEm1xG31scGWN7oyj1rgA=",
+    "credit": {
+      "photographer": "Renata Rafa",
+      "profile": "https://www.pexels.com/@renata-rafa-733234581",
+      "source": "https://www.pexels.com/photo/ananuri-fortress-complex-in-autumn-landscape-40582588/",
+      "licence": "Pexels License"
+    }
+  }
+}

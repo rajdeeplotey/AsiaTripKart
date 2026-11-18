@@ -22,10 +22,13 @@ const COUNTRY_PAGES: Record<string, { href: string; styles: readonly string[] }>
   'south korea': { href: '/destinations/south-korea', styles: [] },
   kashmir: { href: '/destinations/kashmir', styles: ['honeymoon', 'family'] },
   cambodia: { href: '/destinations/cambodia', styles: [] },
+  georgia: { href: '/destinations/georgia', styles: [] },
+  jordan: { href: '/destinations/jordan', styles: [] },
+  turkey: { href: '/destinations/turkey', styles: [] },
 };
 
 /** Other names the site uses for a destination with its own page (catalogue countries, menu searches). */
-const ALIASES: Record<string, string> = { 'dubai uae': 'dubai', 'dubai, uae': 'dubai', 'bali indonesia': 'bali', 'bali': 'bali', ' indonesia': 'bali', 'korea': 'south korea', 'kashmir india': 'kashmir' };
+const ALIASES: Record<string, string> = { 'dubai uae': 'dubai', 'dubai, uae': 'dubai', 'bali indonesia': 'bali', 'bali': 'bali', ' indonesia': 'bali', 'korea': 'south korea', 'kashmir india': 'kashmir', 'türkiye': 'turkey', 'turkiye': 'turkey' };
 
 /** The country's own page for an exact country search (with its matching style filter), or undefined. */
 export function countryPageHref(q?: string | null, theme?: string | null): string | undefined {

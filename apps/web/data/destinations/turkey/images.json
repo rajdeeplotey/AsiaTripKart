@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/images/destinations/turkey/hero.webp",
+    "width": 3840,
+    "height": 1372,
+    "alt": "Dozens of hot-air balloons rising at sunrise over the eroded rock valleys and fairy chimneys around Göreme, Cappadocia, with a flat-topped ridge and distant mountains under a clear blue-to-peach sky",
+    "caption": "Cappadocia",
+    "focal": {
+      "fx": 0.62,
+      "fy": 0.49977283053157656
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAYAA4BaJQBOgCHeF8VnAAD9U/atUccI0mtd8B5T9lXZZ6RaxYNw96OhhQAA",
+    "credit": {
+      "photographer": "Sena",
+      "profile": "https://www.pexels.com/@sena-1959966536",
+      "source": "https://www.pexels.com/photo/vibrant-hot-air-balloons-over-cappadocia-landscape-30370450/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/turkey/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Dozens of hot-air balloons rising at sunrise over the eroded rock valleys and fairy chimneys around Göreme, Cappadocia, with a flat-topped ridge and distant mountains under a clear blue-to-peach sky",
+    "caption": "Cappadocia",
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoQABQAPu1kqk4ppaQiMAgBMB2JQBOmUGMACTGW6O1ZsSooAAD9Q3yKGQIQB64bdQAj7gijbJKZMpgOBDt1fD6zbCCbddjZQlyEba85pmjAAigB7o41cL7/O2sAAA==",
+    "credit": {
+      "photographer": "Sena",
+      "profile": "https://www.pexels.com/@sena-1959966536",
+      "source": "https://www.pexels.com/photo/vibrant-hot-air-balloons-over-cappadocia-landscape-30370450/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/turkey/mosaic-1.webp",
+    "width": 795,
+    "height": 1200,
+    "alt": "The domes and four slender minarets of the Süleymaniye Mosque on its hill above the Golden Horn in Istanbul, under an orange sunset sky, with a blue-and-white passenger ferry crossing the water in front",
+    "caption": "Süleymaniye Mosque, Istanbul",
+    "focal": {
+      "fx": 0.52,
+      "fy": 0.48
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdACPtwM1z3d0BwhuF/eAA/mXiV+Y1s/AysRu4VizQIe5fL1x3tXD3DGjWwzJZV77xVknIG9QgAAUAY2b3MZwtFx5DHhGzsJi31IrU09d4X/B2EVB7H7Y4YBWGAAA=",
+    "credit": {
+      "photographer": "424fotograf",
+      "profile": "https://www.pexels.com/@424fotograf-169879395",
+      "source": "https://www.pexels.com/photo/suleymaniye-mosque-on-the-orange-sky-in-istanbul-13816237/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/turkey/mosaic-2.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Pamukkale’s white travertine terraces lit warm by the late-afternoon sun, with visitors walking barefoot up the slope towards a grove of umbrella pines and ruins of Hierapolis at the top",
+    "caption": "Pamukkale",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAsAA4BaJYwC7AELf70dw2gA/uev94ErhuaZnSQzSsrhZi1wTE+TFVjZ/52MFAdfzRqznOyWNSmJ3hMDqNefYRgAAA==",
+    "credit": {
+      "photographer": "Elvin Muradzade",
+      "profile": "https://www.pexels.com/@elvin-muradzade-1879795",
+      "source": "https://www.pexels.com/photo/sunset-at-pamukkale-travertine-terraces-turkey-29800608/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/turkey/mosaic-3.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "The two-storey marble façade of the Library of Celsus at Ephesus, with paired Corinthian columns, open windows to the blue sky and statues in the lower niches, lit by low winter sun",
+    "caption": "Library of Celsus, Ephesus",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAQCdASoQAAwAA4BaJQBOgBtlOX1IAP13b5j1Lg5Fm2Xx20gA0H52IBg0bCBw8k2QTir1AI8iapVeUCv94KLDuJD8JjY7h+mZ19PrBxpK7KpB7C/KSKLZT5AAAA==",
+    "credit": {
+      "photographer": "Mehmet Turgut Kirkgoz",
+      "profile": "https://www.pexels.com/@tkirkgoz",
+      "source": "https://www.pexels.com/photo/ruins-of-library-of-celsus-15071054/",
+      "licence": "Pexels License"
+    }
+  }
+}

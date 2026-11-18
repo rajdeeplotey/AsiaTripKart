@@ -68,7 +68,10 @@ async function entry(file, alt, caption, p, focal) {
 const manifest = {};
 for (const p of spec) {
   const raw = sharp(await original(p)).rotate();
-  const base = p.crop ? sharp(await raw.extract(p.crop).toBuffer()) : raw;
+  // `crop` is in the original's pixels: a local file that is already that size (pre-cropped) is used as it is.
+  const dims = await sharp(await raw.toBuffer()).metadata();
+  const precropped = p.crop && dims.width === p.crop.width && dims.height === p.crop.height;
+  const base = p.crop && !precropped ? sharp(await raw.extract(p.crop).toBuffer()) : raw;
   const buf = await base.toBuffer();
   const { width: W, height: H } = await sharp(buf).metadata();
   if (p.role === 'hero') {
