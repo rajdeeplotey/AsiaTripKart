@@ -42,6 +42,7 @@ import KAZAKHSTAN_IMAGES from '@/data/destinations/kazakhstan/images.json';
 import KAZAKHSTAN_MAP from '@/data/destinations/kazakhstan/map.json';
 import { PACKAGES as THAILAND_PACKAGES } from '@/data/thailand/packages';
 import { DESTINATIONS } from '@/data/destinations';
+import COVERS from '@/data/destinations/covers.json';
 import type { DestinationConfig, ImageMeta, MapData, Package } from '@/data/destinations/types';
 import { cataloguePackages, sitePhotos } from './destination-packages';
 
@@ -88,8 +89,11 @@ export function getDestination(slug: string): DestinationData | undefined {
     slug === 'thailand'
       ? THAILAND_PACKAGES.map((p) => ({ ...p, destination: 'thailand' }))
       : cataloguePackages(config.catalogCountry, slug).map((p) => (config.packagePhotos?.[p.slug] ? { ...p, images: config.packagePhotos[p.slug]! } : p));
-  const images = { ...assets.images, ...sitePhotos(packages.flatMap((p) => p.images.filter((k) => k.startsWith('site:')).map((k) => k.slice(5)))) };
-  const data = { config, packages, images, map: assets.map };
+  // The owner's cover photo (scripts/destination-covers.mjs), when the destination has one, is its hero.
+  const cover = (COVERS as Record<string, Record<string, ImageMeta>>)[slug];
+  const images = { ...assets.images, ...cover, ...sitePhotos(packages.flatMap((p) => p.images.filter((k) => k.startsWith('site:')).map((k) => k.slice(5)))) };
+  const withCover = cover ? { ...config, hero: { image: 'cover', mobileImage: 'cover-mobile' } } : config;
+  const data = { config: withCover, packages, images, map: assets.map };
   cache.set(slug, data);
   return data;
 }

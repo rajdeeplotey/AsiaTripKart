@@ -1,0 +1,308 @@
+{
+  "thailand": {
+    "cover": {
+      "src": "/images/destinations/thailand/cover.webp",
+      "width": 2098,
+      "height": 749,
+      "alt": "A golden reclining Buddha under a blue sky in Thailand",
+      "caption": "Thailand",
+      "focal": {
+        "fx": 0,
+        "fy": 0.5
+      },
+      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAQCdASoQAAYAA4BaJbACdAD18qyoAP3vSGsVs7zLi3Pm7uHkGMAi+dp8SmFaF+eIL0EfPMfETv3NL4C+M/0cmKj0KT90I0B/5/GgFhqxtb/JyZYA6QNUuAAAAA==",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    },
+    "cover-mobile": {
+      "src": "/images/destinations/thailand/cover-mobile.webp",
+      "width": 599,
+      "height": 749,
+      "alt": "A golden reclining Buddha under a blue sky in Thailand",
+      "caption": "Thailand",
+      "blurDataURL": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoR4MQAml8C/l3ZnwZj7kOmAAM2lR03mgzSukY35YAZQ2KIpg6OddUXX9OkFpb6sJXewSQTyrrs2d+5/NlXglYRRSooRQ9eJdGM/uvLsmzd69rHv5MIa59txwaJUDr7MSXosM4N2LzUHS6BE2LY5OLk+/t41bkW2XfNmtaK56AAAAA==",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    }
+  },
+  "vietnam": {
+    "cover": {
+      "src": "/images/destinations/vietnam/cover.webp",
+      "width": 2098,
+      "height": 749,
+      "alt": "The Golden Bridge held up by two giant stone hands in the Ba Na Hills near Da Nang, Vietnam",
+      "caption": "Golden Bridge, Ba Na Hills",
+      "focal": {
+        "fx": 0.4,
+        "fy": 0.5
+      },
+      "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAYAA4BaJZgCdH8AGAoUqkfAAP6RqRHSw0wWqIxjVNuH5GlFXYFFlQ60TS2cCkXK0cbyXzmYUw9Q+Af11DyUB8pB0AwAAAA=",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    },
+    "cover-mobile": {
+      "src": "/images/destinations/vietnam/cover-mobile.webp",
+      "width": 599,
+      "height": 749,
+      "alt": "The Golden Bridge held up by two giant stone hands in the Ba Na Hills near Da Nang, Vietnam",
+      "caption": "Golden Bridge, Ba Na Hills",
+      "blurDataURL": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoADAWp7PtEJ+jaXAAD+VErto9PNz1EzVVFC/7e7zhaNjwuteqxm/kyyc0h6B0CZ9sYV4aNUh7z/Q8QKJ0rfwKmGUNigawc6t4garZ0lNCuRse9LYdKvWycSSQTPMZVQvb5CRvue9DvQ12xMYTOsvoD7ZAAAAA==",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    }
+  },
+  "dubai": {
+    "cover": {
+      "src": "/images/destinations/dubai/cover.webp",
+      "width": 2095,
+      "height": 750,
+      "alt": "The Burj Khalifa above Downtown Dubai with palm trees and the Dubai Fountain lake",
+      "caption": "Downtown Dubai",
+      "focal": {
+        "fx": 0,
+        "fy": 0.5
+      },
+      "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAQCdASoQAAYAA4BaJZgCdAEDpnaoAP7VFqlRoa46mu8EqK2BYLNn/XN4O9vsmFbf67c08hkIdpVTanSIejFe9W0nTk8EdqkjAAAA",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    },
+    "cover-mobile": {
+      "src": "/images/destinations/dubai/cover-mobile.webp",
+      "width": 600,
+      "height": 750,
+      "alt": "The Burj Khalifa above Downtown Dubai with palm trees and the Dubai Fountain lake",
+      "caption": "Downtown Dubai",
+      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoRwAB2ejnaeMt7s0U1gAP5S1tINlNCoj72V0WJ8qci0N0L7FccLqR0tPzNbldPLUEvIj9lUzVsyHrxn6fxNjOlsD6kBCz6V+Ry5/eZUtxLpAe8wdT4uQ/Dfjkfe+GFBNqowDnm4AAA=",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    }
+  },
+  "bali": {
+    "cover": {
+      "src": "/images/destinations/bali/cover.webp",
+      "width": 2098,
+      "height": 749,
+      "alt": "The tiered shrines of Ulun Danu Beratan temple on Lake Beratan, Bali, behind red flowers",
+      "caption": "Ulun Danu Beratan, Bali",
+      "focal": {
+        "fx": 0.1,
+        "fy": 0.5
+      },
+      "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAYAA4BaJbACdADMVqrwAADeNOP8kumfF/a23KgnF3mfXU9j22P3lBt20Zq3FxW0uuAYZp24RvvV/Ln9zyJ0JS/+zgAA",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    },
+    "cover-mobile": {
+      "src": "/images/destinations/bali/cover-mobile.webp",
+      "width": 599,
+      "height": 749,
+      "alt": "The tiered shrines of Ulun Danu Beratan temple on Lake Beratan, Bali, behind red flowers",
+      "caption": "Ulun Danu Beratan, Bali",
+      "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoR4OsChAALLHK99Xoj8PTz+rAD91bvWZ7VogDeab0ltwceGhOlKyXDDJ0W53ugd9i3VpiigqOyqRspuLNzK/5kSHQG0DC/B/yH8XvBP18L1vSupZM7LYZQueWKBpy+FsuITSl097vpctJPxvNDhjEhx+xz6ude0/eFO0X76MI+7QUWrG4DLgWc3w4I6+Pqgk/6AAAAA",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    }
+  },
+  "maldives": {
+    "cover": {
+      "src": "/images/destinations/maldives/cover.webp",
+      "width": 2098,
+      "height": 749,
+      "alt": "A palm-fringed Maldives island with a white beach, a jetty and boats on a turquoise lagoon",
+      "caption": "Maldives",
+      "focal": {
+        "fx": 0.3,
+        "fy": 0.5
+      },
+      "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAYAA4BaJbACdADuKZIigADLTvLcwCInd1+QDSOLCzTmY1oHtdHnSb+KtCrxK8o2LrgsrgTqi4shiTMQ0mnZ7fnhFefBwnzR/3vct72DEAAA",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    },
+    "cover-mobile": {
+      "src": "/images/destinations/maldives/cover-mobile.webp",
+      "width": 599,
+      "height": 749,
+      "alt": "A palm-fringed Maldives island with a white beach, a jetty and boats on a turquoise lagoon",
+      "caption": "Maldives",
+      "blurDataURL": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoMYPYAQWww9rR5xc8B87V60CAAA/o1DxzYHZ6utzUC1jTYtV1jpg4l+d5q5yKsBAB10W3AGDsahfue492VC2abMFE/rz4tP988CBsvhL4V2wFiBMIAR2wQPk9ko7b15T/+tfdo0JHVKm360SfnyKOo64HhGtxsz61I2t0j/N5OmLD1ocxe4AXnRi/n9Yt7WsPn/QyqfiAA=",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    }
+  },
+  "sri-lanka": {
+    "cover": {
+      "src": "/images/destinations/sri-lanka/cover.webp",
+      "width": 2098,
+      "height": 749,
+      "alt": "The Sigiriya rock fortress rising above green forest in Sri Lanka",
+      "caption": "Sigiriya",
+      "focal": {
+        "fx": 0,
+        "fy": 0.5
+      },
+      "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAYAA4BaJbACdAEQDiHZeAAA+p9WbkESUF4XXw5jHZ8c3Zw/vKjJ4j2ucKra1XOBSMYYeNAAAA==",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    },
+    "cover-mobile": {
+      "src": "/images/destinations/sri-lanka/cover-mobile.webp",
+      "width": 599,
+      "height": 749,
+      "alt": "The Sigiriya rock fortress rising above green forest in Sri Lanka",
+      "caption": "Sigiriya",
+      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JagCdMoCGACPfA9GNBI+kgAD941+c50n9eU6QSWDpZMMMNMtwnGaFzt0vJ67DPyPxrqm5EAEQ6Q3kPXawt93RgfPO7HUu8yAdRdGEn8e6XI56TX86AvtrKt1kAJ9KBEgH9DxGgreNf36XgAA=",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    }
+  },
+  "japan": {
+    "cover": {
+      "src": "/images/destinations/japan/cover.webp",
+      "width": 2098,
+      "height": 750,
+      "alt": "The red five-storey Chureito Pagoda with Mount Fuji behind at sunset, Japan",
+      "caption": "Mount Fuji and Chureito Pagoda",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAYAA4BaJbACdAEPDGZfp8AA4DW7aXqWz/W9zhx2KZQs3eVbZrtaiysAXWTuXYB0IfQA1asfOGLGsZV+8evjfJ1tOvAAAAA=",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    },
+    "cover-mobile": {
+      "src": "/images/destinations/japan/cover-mobile.webp",
+      "width": 600,
+      "height": 750,
+      "alt": "The red five-storey Chureito Pagoda with Mount Fuji behind at sunset, Japan",
+      "caption": "Mount Fuji and Chureito Pagoda",
+      "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JagCdMoR3ACm5z+j3L0l031gA+lkVfAyx+oTis1bH1SjuhL0SXb72iO0U5lRXCvUctMXodNCBxOmmkTPzpm6sDIfjnM3pJAYm2NmBl5TAC10v8j800rwKLpZXYeO+QXVAZAIJhJ/URqHNnrNFwAAA",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    }
+  },
+  "singapore": {
+    "cover": {
+      "src": "/images/destinations/singapore/cover.webp",
+      "width": 2098,
+      "height": 750,
+      "alt": "The Merlion fountain in front of the Marina Bay skyline, Singapore",
+      "caption": "Merlion, Marina Bay",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAYAA4BaJbACdADNHQlnLqAA/pkjGBm6YdYAP05aQoNtmMfq5qQa4C44oueImxSDT9/+Xssu5w90WI9/aIOpq4wdTXdZ+wAAAA==",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    },
+    "cover-mobile": {
+      "src": "/images/destinations/singapore/cover-mobile.webp",
+      "width": 600,
+      "height": 750,
+      "alt": "The Merlion fountain in front of the Marina Bay skyline, Singapore",
+      "caption": "Merlion, Marina Bay",
+      "blurDataURL": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoHgAAPCdgYLdZ6DbmAA/KsfoPtdteDu4wqu2/Kj2tUQW5kiK4esR7zHcdr3imNetulm9YaJr+iMBm1m7WrIhkvdu1vRnuJETvHKVfMZmfoAxBIN1wiwVoXzZu0K0xpn5sH77+NGCieRiAC00YmKYGHeH9UiARW84s4j2lH7oqLfosG4l76+lTA/5z8EQAAA",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    }
+  },
+  "malaysia": {
+    "cover": {
+      "src": "/images/destinations/malaysia/cover.webp",
+      "width": 2098,
+      "height": 750,
+      "alt": "The Petronas Twin Towers above the Kuala Lumpur skyline at dusk, Malaysia",
+      "caption": "Kuala Lumpur",
+      "focal": {
+        "fx": 0,
+        "fy": 0.5
+      },
+      "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQAAYAA4BaJZACdAEXfjJX30AAAN0HouXlpZQvNRoy93ji7NlOJaCCHK1YOVOj1e87AtrSQa4DdLdu8m/jpxF0QAA=",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    },
+    "cover-mobile": {
+      "src": "/images/destinations/malaysia/cover-mobile.webp",
+      "width": 600,
+      "height": 750,
+      "alt": "The Petronas Twin Towers above the Kuala Lumpur skyline at dusk, Malaysia",
+      "caption": "Kuala Lumpur",
+      "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoQABQAPu1iqU2ppaQiMAgBMB2JagCdMoMYAElrEi4JpcG6uIAA/Hte1BAczfRsNJbPcJx+tZKIfaFjm4Lzwq6vx9qzJrqeNYELjuxaG4tr5/1LjOj7/5JSFnZaDKZP+NDAJWgSmnXkyST6HiF34Ys9m4qQRRgOr1gUihOflrJAAA==",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    }
+  }
+}
