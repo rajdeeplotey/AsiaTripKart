@@ -7,7 +7,7 @@ None of them appears in `scripts/used-images.txt` (the images the site already u
 
 | File | Shows | Photographer | Source page | Licence |
 | --- | --- | --- | --- | --- |
-| thailand-poster.webp | Aerial view of the Railay limestone cliffs and beach, Krabi, with "Thailand" lettering | Supplied by AsiaTripKart | public/thailand.jpg.jpeg | Owner-supplied |
+| thailand-card.webp | Aerial view of the Railay limestone cliffs and beach, Krabi, with "Thailand" lettering | Supplied by AsiaTripKart | public/thailand.png | Owner-supplied |
 | japan-poster.webp | Red five-storey pagoda against a blue sky, with "Japan" lettering | Supplied by AsiaTripKart | public/japan.jpg.jpeg | Owner-supplied |
 | bali-poster.webp | Pura Ulun Danu Bratan on Lake Bratan behind pink flowers, with "Bali" lettering | Supplied by AsiaTripKart | public/bali.jpg.jpeg | Owner-supplied |
 | dubai-poster.webp | Burj Khalifa above the downtown towers, with "Dubai" lettering | Supplied by AsiaTripKart | public/dubai.jpg.jpeg | Owner-supplied |
