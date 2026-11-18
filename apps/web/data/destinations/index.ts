@@ -12,6 +12,10 @@ import { japan } from './japan';
 import { nepal } from './nepal';
 import { bhutan } from './bhutan';
 import { singapore } from './singapore';
+import { malaysia } from './malaysia';
+import { southKorea } from './south-korea';
+import { kashmir } from './kashmir';
+import { cambodia } from './cambodia';
 import type { DestinationConfig } from './types';
 
-export const DESTINATIONS: DestinationConfig[] = [thailand, vietnam, dubai, bali, maldives, uzbekistan, sriLanka, japan, nepal, bhutan, singapore];
+export const DESTINATIONS: DestinationConfig[] = [thailand, vietnam, dubai, bali, maldives, uzbekistan, sriLanka, japan, nepal, bhutan, singapore, malaysia, southKorea, kashmir, cambodia];

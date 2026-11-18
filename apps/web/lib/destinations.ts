@@ -22,6 +22,14 @@ import BHUTAN_IMAGES from '@/data/destinations/bhutan/images.json';
 import BHUTAN_MAP from '@/data/destinations/bhutan/map.json';
 import SINGAPORE_IMAGES from '@/data/destinations/singapore/images.json';
 import SINGAPORE_MAP from '@/data/destinations/singapore/map.json';
+import MALAYSIA_IMAGES from '@/data/destinations/malaysia/images.json';
+import MALAYSIA_MAP from '@/data/destinations/malaysia/map.json';
+import SOUTH_KOREA_IMAGES from '@/data/destinations/south-korea/images.json';
+import SOUTH_KOREA_MAP from '@/data/destinations/south-korea/map.json';
+import KASHMIR_IMAGES from '@/data/destinations/kashmir/images.json';
+import KASHMIR_MAP from '@/data/destinations/kashmir/map.json';
+import CAMBODIA_IMAGES from '@/data/destinations/cambodia/images.json';
+import CAMBODIA_MAP from '@/data/destinations/cambodia/map.json';
 import { PACKAGES as THAILAND_PACKAGES } from '@/data/thailand/packages';
 import { DESTINATIONS } from '@/data/destinations';
 import type { DestinationConfig, ImageMeta, MapData, Package } from '@/data/destinations/types';
@@ -47,6 +55,10 @@ const ASSETS: Record<string, { images: Record<string, ImageMeta>; map: MapData }
   nepal: { images: NEPAL_IMAGES as Record<string, ImageMeta>, map: NEPAL_MAP as MapData },
   bhutan: { images: BHUTAN_IMAGES as Record<string, ImageMeta>, map: BHUTAN_MAP as MapData },
   singapore: { images: SINGAPORE_IMAGES as Record<string, ImageMeta>, map: SINGAPORE_MAP as MapData },
+  malaysia: { images: MALAYSIA_IMAGES as Record<string, ImageMeta>, map: MALAYSIA_MAP as MapData },
+  'south-korea': { images: SOUTH_KOREA_IMAGES as Record<string, ImageMeta>, map: SOUTH_KOREA_MAP as MapData },
+  kashmir: { images: KASHMIR_IMAGES as Record<string, ImageMeta>, map: KASHMIR_MAP as MapData },
+  cambodia: { images: CAMBODIA_IMAGES as Record<string, ImageMeta>, map: CAMBODIA_MAP as MapData },
 };
 
 const cache = new Map<string, DestinationData>();

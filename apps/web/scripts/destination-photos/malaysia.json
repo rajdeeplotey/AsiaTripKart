@@ -1,0 +1,66 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://images.pexels.com/photos/40295209/pexels-photo-40295209.jpeg",
+    "source": "https://www.pexels.com/photo/breathtaking-langkawi-sky-bridge-at-sunset-40295209/",
+    "licence": "Pexels License",
+    "photographer": "Mahidul Islam Nakib",
+    "profile": "https://www.pexels.com/@mahidulislamnakib",
+    "caption": "Langkawi Sky Bridge",
+    "alt": "The curved Langkawi Sky Bridge hanging from a single tilted pylon above forested peaks, with its white-canopied station below and the sea and distant islands under a golden evening sky",
+    "focal": {
+      "fx": 0.65,
+      "fy": 0.6
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/38546796/pexels-photo-38546796.jpeg",
+    "source": "https://www.pexels.com/photo/street-view-of-trishaw-in-penang-malaysia-38546796/",
+    "licence": "Pexels License",
+    "photographer": "Beck Luo",
+    "profile": "https://www.pexels.com/@beck-luo-2150408661",
+    "caption": "George Town, Penang",
+    "alt": "A trishaw with an orange hood and a parasol parked beside a weathered ochre corner shophouse with pale-blue louvred shutters, under the Lebuh Cannon street sign in George Town, Penang",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.64
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/433942/pexels-photo-433942.jpeg",
+    "source": "https://www.pexels.com/photo/petronas-tower-malaysia-433942/",
+    "licence": "Pexels License",
+    "photographer": "Pixabay",
+    "profile": "https://www.pexels.com/@pixabay/",
+    "caption": "Petronas Twin Towers, Kuala Lumpur",
+    "alt": "Looking up at the steel-clad Petronas Twin Towers and the skybridge between them against a blue sky with light cloud, Kuala Lumpur",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.45
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/14956932/pexels-photo-14956932.jpeg",
+    "source": "https://www.pexels.com/photo/fields-in-mountains-14956932/",
+    "licence": "Pexels License",
+    "photographer": "Munzir",
+    "profile": "https://www.pexels.com/@munzir-1936997",
+    "caption": "Cameron Highlands",
+    "alt": "Rows of bright green tea bushes over rolling hills in Cameron Highlands, with forested mountains and low mist behind",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.55
+    },
+    "role": "photo"
+  }
+]

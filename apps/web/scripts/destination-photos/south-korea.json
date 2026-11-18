@@ -1,0 +1,72 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://images.pexels.com/photos/33097914/pexels-photo-33097914.jpeg",
+    "source": "https://www.pexels.com/photo/majestic-view-of-seongsan-ilchulbong-volcanic-cone-33097914/",
+    "licence": "Pexels License",
+    "photographer": "Saksham Vikram",
+    "profile": "https://www.pexels.com/@saksham-vikram-2148641748",
+    "caption": "Seongsan Ilchulbong, Jeju",
+    "alt": "The steep brown tuff cliffs of Seongsan Ilchulbong on Jeju, covered in bright green shrubs, rising above a grassy meadow under a clear blue sky",
+    "focal": {
+      "fx": 0.7,
+      "fy": 0.55
+    },
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 6016,
+      "height": 3300
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/35254789/pexels-photo-35254789.jpeg",
+    "source": "https://www.pexels.com/photo/traditional-hanbok-at-gyeongbokgung-palace-seoul-35254789/",
+    "licence": "Pexels License",
+    "photographer": "Luiz M - Channel YT Viajei Amei",
+    "profile": "https://www.pexels.com/@luiz-m-channel-yt-viajei-amei-2149495517",
+    "caption": "Gyeongbokgung Palace, Seoul",
+    "alt": "Geunjeongjeon, the two-tiered throne hall of Gyeongbokgung Palace, on its stone terrace in warm late-afternoon light, with visitors in hanbok walking across the courtyard",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.55
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/33097924/pexels-photo-33097924.jpeg",
+    "source": "https://www.pexels.com/photo/colorful-gamcheon-culture-village-in-busan-33097924/",
+    "licence": "Pexels License",
+    "photographer": "Saksham Vikram",
+    "profile": "https://www.pexels.com/@saksham-vikram-2148641748",
+    "caption": "Gamcheon Culture Village, Busan",
+    "alt": "Pastel-painted houses with blue roofs stacked up a green hillside in Gamcheon Culture Village, Busan, under a blue sky with light clouds",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.6
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/6896971/pexels-photo-6896971.jpeg",
+    "source": "https://www.pexels.com/photo/a-long-concrete-road-between-houses-6896971/",
+    "licence": "Pexels License",
+    "photographer": "Jakob Jin",
+    "profile": "https://www.pexels.com/@jakobjin",
+    "caption": "Bukchon Hanok Village, Seoul",
+    "alt": "A quiet sloping lane in Bukchon Hanok Village, Seoul, lined with tiled-roof hanok houses and patterned stone walls in warm morning sun",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "role": "photo"
+  }
+]

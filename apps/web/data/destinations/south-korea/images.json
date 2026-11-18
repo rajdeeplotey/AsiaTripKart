@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/images/destinations/south-korea/hero.webp",
+    "width": 3840,
+    "height": 1372,
+    "alt": "The steep brown tuff cliffs of Seongsan Ilchulbong on Jeju, covered in bright green shrubs, rising above a grassy meadow under a clear blue sky",
+    "caption": "Seongsan Ilchulbong, Jeju",
+    "focal": {
+      "fx": 0.7,
+      "fy": 0.49976733364355524
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAYAA4BaJbACdACZ+DAbIAD8xb0RHboyLXHlBFj1AseYy+JmKwBd3fEaJrhxQbFHO2YpUb8X+m2sD4YAAA==",
+    "credit": {
+      "photographer": "Saksham Vikram",
+      "profile": "https://www.pexels.com/@saksham-vikram-2148641748",
+      "source": "https://www.pexels.com/photo/majestic-view-of-seongsan-ilchulbong-volcanic-cone-33097914/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/south-korea/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "The steep brown tuff cliffs of Seongsan Ilchulbong on Jeju, covered in bright green shrubs, rising above a grassy meadow under a clear blue sky",
+    "caption": "Seongsan Ilchulbong, Jeju",
+    "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JagCdACHf/eTisfcgna3SAAD9zER58XWGJyg1dRrdVTsrYMqW3AkLkNDo1C7P2UC3LVKC9c/qOoMSxN6pz51lZy1YPynWiJ4oQojDNabC+GWtUgV87P/1OfsNqpJkJh9AAA==",
+    "credit": {
+      "photographer": "Saksham Vikram",
+      "profile": "https://www.pexels.com/@saksham-vikram-2148641748",
+      "source": "https://www.pexels.com/photo/majestic-view-of-seongsan-ilchulbong-volcanic-cone-33097914/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/south-korea/mosaic-1.webp",
+    "width": 1200,
+    "height": 904,
+    "alt": "Geunjeongjeon, the two-tiered throne hall of Gyeongbokgung Palace, on its stone terrace in warm late-afternoon light, with visitors in hanbok walking across the courtyard",
+    "caption": "Gyeongbokgung Palace, Seoul",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAwAA4BaJQBOgB6yRsuOYIAA/uCYi+jyXercpYLDpnt+yDFKlTqpkTyV+pnwLktZg89oi1aQHyrfBAZyWRD1X74MHJfa6Ll01Nb4//+o/AAA",
+    "credit": {
+      "photographer": "Luiz M - Channel YT Viajei Amei",
+      "profile": "https://www.pexels.com/@luiz-m-channel-yt-viajei-amei-2149495517",
+      "source": "https://www.pexels.com/photo/traditional-hanbok-at-gyeongbokgung-palace-seoul-35254789/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/south-korea/mosaic-2.webp",
+    "width": 1200,
+    "height": 798,
+    "alt": "Pastel-painted houses with blue roofs stacked up a green hillside in Gamcheon Culture Village, Busan, under a blue sky with light clouds",
+    "caption": "Gamcheon Culture Village, Busan",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.6
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQAgCdASoQAAsAA4BaJZgCdH8AF8heHDA7X6AA/o+1tHSI+Ip0kZj/M0Ep1mby8PIHEjycfdp81EwW91dQ/KQsSUYeiGrBqZYPT+J6haRfE7Pq3ZBnK9hGIUC5QfegAAA=",
+    "credit": {
+      "photographer": "Saksham Vikram",
+      "profile": "https://www.pexels.com/@saksham-vikram-2148641748",
+      "source": "https://www.pexels.com/photo/colorful-gamcheon-culture-village-in-busan-33097924/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/south-korea/mosaic-3.webp",
+    "width": 1200,
+    "height": 960,
+    "alt": "A quiet sloping lane in Bukchon Hanok Village, Seoul, lined with tiled-roof hanok houses and patterned stone walls in warm morning sun",
+    "caption": "Bukchon Hanok Village, Seoul",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABwAgCdASoQAA0AA4BaJYwCdH8AGOb8aISV+nkAAP7xevVhHtgtKvwQXNZt/f9+tz3XNgdkUW8wfmQk6SoGNKKaaI4m041jiabNr5NRcZiITGHlLw3AAAAA",
+    "credit": {
+      "photographer": "Jakob Jin",
+      "profile": "https://www.pexels.com/@jakobjin",
+      "source": "https://www.pexels.com/photo/a-long-concrete-road-between-houses-6896971/",
+      "licence": "Pexels License"
+    }
+  }
+}

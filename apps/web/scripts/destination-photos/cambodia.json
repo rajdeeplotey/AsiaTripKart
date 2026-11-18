@@ -1,0 +1,78 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://unsplash.com/photos/ridd77X1G6Y/download?force=true",
+    "source": "https://unsplash.com/photos/angkor-wat-temple-complex-at-sunrise-with-reflection-ridd77X1G6Y",
+    "licence": "Unsplash License",
+    "photographer": "Niels Baars",
+    "profile": "https://unsplash.com/@nielsbaars",
+    "caption": "Angkor Wat",
+    "alt": "The five lotus-bud towers of Angkor Wat in silhouette against a peach sunrise sky, framed by tall sugar palms, with the temple reflected in the still pond in front",
+    "focal": {
+      "fx": 0.645,
+      "fy": 0.55
+    },
+    "crop": {
+      "left": 688,
+      "top": 0,
+      "width": 4268,
+      "height": 4589
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/18148494/pexels-photo-18148494.jpeg",
+    "source": "https://www.pexels.com/photo/tree-roots-over-ta-prohm-temple-in-cambodia-18148494/",
+    "licence": "Pexels License",
+    "photographer": "Daniel Lienert",
+    "profile": "https://www.pexels.com/@daniel-lienert-399431",
+    "caption": "Ta Prohm",
+    "alt": "Pale strangler-fig roots pouring over a carved stone doorway and walls at Ta Prohm temple, with moss-covered fallen blocks and green leaves in the foreground",
+    "focal": {
+      "fx": 0.42,
+      "fy": 0.55
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/15929038/pexels-photo-15929038.jpeg",
+    "source": "https://www.pexels.com/photo/temple-ruins-at-the-angkor-wat-complex-siem-reap-cambodia-15929038/",
+    "licence": "Pexels License",
+    "photographer": "Serg Alesenko",
+    "profile": "https://www.pexels.com/@sergk1",
+    "caption": "Bayon, Angkor Thom",
+    "alt": "The Bayon temple’s cluster of stone towers carved with large faces, lit by warm late-day sun under a clear blue sky, with a worn stone terrace in front",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.5
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/30965076/pexels-photo-30965076.jpeg",
+    "source": "https://www.pexels.com/photo/royal-palace-in-phnom-penh-architectural-view-30965076/",
+    "licence": "Pexels License",
+    "photographer": "So Phors",
+    "profile": "https://www.pexels.com/@sophors",
+    "caption": "Royal Palace, Phnom Penh",
+    "alt": "The Throne Hall of the Royal Palace in Phnom Penh, with tiered golden-orange and green roofs, a tall gilded spire and cream walls with red shutters, beside a clipped tree in the palace courtyard",
+    "focal": {
+      "fx": 0.46,
+      "fy": 0.45
+    },
+    "crop": {
+      "left": 480,
+      "top": 0,
+      "width": 5520,
+      "height": 4000
+    },
+    "role": "photo"
+  }
+]

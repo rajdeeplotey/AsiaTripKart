@@ -297,5 +297,118 @@
       ]
     },
     "outline": false
+  },
+  "malaysia": {
+    "id": 458,
+    "cities": {
+      "Kuala Lumpur": [
+        101.6953,
+        3.1478
+      ],
+      "Langkawi": [
+        99.8,
+        6.35
+      ],
+      "George Town": [
+        100.3292,
+        5.4144
+      ],
+      "Malacca": [
+        102.2486,
+        2.1944
+      ],
+      "Cameron Highlands": [
+        101.383,
+        4.467
+      ],
+      "Kota Kinabalu": [
+        116.0725,
+        5.975
+      ]
+    }
+  },
+  "south-korea": {
+    "id": 410,
+    "cities": {
+      "Seoul": [
+        126.99,
+        37.56
+      ],
+      "Busan": [
+        129.075,
+        35.18
+      ],
+      "Jeju": [
+        126.523,
+        33.513
+      ],
+      "Gyeongju": [
+        129.217,
+        35.85
+      ],
+      "Sokcho": [
+        128.5919,
+        38.2069
+      ],
+      "Jeonju": [
+        127.1475,
+        35.8239
+      ]
+    }
+  },
+  "kashmir": {
+    "id": 356,
+    "outline": false,
+    "cities": {
+      "Srinagar": [
+        74.79,
+        34.09
+      ],
+      "Gulmarg": [
+        74.38,
+        34.05
+      ],
+      "Pahalgam": [
+        75.1833,
+        34.0167
+      ],
+      "Sonamarg": [
+        75.2925,
+        34.3015
+      ],
+      "Doodhpathri": [
+        74.56,
+        33.85
+      ]
+    }
+  },
+  "cambodia": {
+    "id": 116,
+    "cities": {
+      "Siem Reap": [
+        103.8597,
+        13.3622
+      ],
+      "Phnom Penh": [
+        104.9211,
+        11.5694
+      ],
+      "Battambang": [
+        103.2,
+        13.1
+      ],
+      "Tonle Sap (Kampong Phluk)": [
+        103.9736,
+        13.209
+      ],
+      "Kampot": [
+        104.167,
+        10.6
+      ],
+      "Koh Rong": [
+        103.25,
+        10.717
+      ]
+    }
   }
 }
