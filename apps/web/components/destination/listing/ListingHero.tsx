@@ -1,8 +1,8 @@
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import type { DestinationData } from '@/lib/destinations';
-import { focalStyle } from '../focal';
 import { HeroEffect } from '../HeroEffect';
 import { HeroActions, HeroSearch } from './HeroSearch';
 import s from './listing.module.css';
@@ -11,14 +11,22 @@ export function ListingHero({ d }: { d: DestinationData }) {
   const { config, images } = d;
   const hero = images[config.hero.image]!;
   const mobile = config.hero.mobileImage ? images[config.hero.mobileImage] : undefined;
+  // Two crops of one photo as a single art-directed <picture>: each device downloads only its own crop.
+  const art = mobile ? (() => {
+    const common = { alt: hero.alt, fill: true, sizes: '100vw', priority: true } as const;
+    const wide = getImageProps({ ...common, src: hero.src }).props;
+    const { srcSet: tallSet, style, ...img } = getImageProps({ ...common, src: mobile.src }).props;
+    const focal = hero.focal ? `${Math.round(hero.focal.fx * 100)}% ${Math.round(hero.focal.fy * 100)}%` : undefined;
+    return { wideSet: wide.srcSet, tallSet, style: { ...style, ...(focal ? { '--focal': focal } : {}) } as CSSProperties, img };
+  })() : null;
   return (
     <section className={s.hero} aria-labelledby="th-title">
-      {mobile ? (
-        <>
-          {/* Desktop and phone crops of the same photo (the phone one keeps the subject in a tall frame). */}
-          <Image src={hero.src} alt={hero.alt} fill priority sizes="100vw" placeholder={hero.blurDataURL ? 'blur' : 'empty'} blurDataURL={hero.blurDataURL} className={`${s.heroImg} ${s.heroWide}`} style={focalStyle(hero)} />
-          <Image src={mobile.src} alt={mobile.alt} fill priority sizes="100vw" placeholder={mobile.blurDataURL ? 'blur' : 'empty'} blurDataURL={mobile.blurDataURL} className={`${s.heroImg} ${s.heroTall}`} />
-        </>
+      {art ? (
+        <picture>
+          <source media="(min-width: 768px)" srcSet={art.wideSet} sizes="100vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- props (incl. alt) come from getImageProps */}
+          <img {...art.img} srcSet={art.tallSet} style={art.style} className={`${s.heroImg} ${s.heroArt}`} />
+        </picture>
       ) : (
         <Image src={hero.src} alt={hero.alt} fill priority sizes="100vw" placeholder="blur" blurDataURL={hero.blurDataURL} className={s.heroImg} />
       )}

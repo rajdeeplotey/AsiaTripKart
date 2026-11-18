@@ -15,8 +15,8 @@
 @media (min-width: 768px) { .hero { min-height: max(600px, 72vh); padding-bottom: 96px; } }
 .heroImg { z-index: -2; object-fit: cover; object-position: 50% 45%; }
 /* Destinations with a desktop and a phone crop of their hero photo show one or the other. */
-.heroTall { display: none; }
-@media (max-width: 767px) { .heroWide { display: none; } .heroTall { display: block; } }
+/* The art-directed hero (<picture>): the desktop crop is placed around its subject; the phone crop is already centred on it. */
+@media (min-width: 768px) { .heroArt { object-position: var(--focal, 50% 45%); } }
 .heroShade {
   position: absolute; inset: 0; z-index: -1;
   background:
