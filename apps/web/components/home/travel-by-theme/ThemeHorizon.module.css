@@ -172,11 +172,208 @@
   padding: 11px 20px;
 }
 
+/* ── Phones (≤ 900px): one trip at a time on a 300px photo stage with 01 / 02 / 03 tabs, the small curve, then the
+   same ring, arrows, counter, theme name, price line and button, centred. About 670px tall at 390px wide, the same
+   for every theme. The phone stage (PhoneTrips in ThemeHorizon.tsx) is hidden on desktop by CSS only. ── */
+.mStage {
+  display: none;
+}
+
 @media (max-width: 900px) {
+  .section {
+    padding-bottom: 0;
+    transition: background-color 0.7s ease;
+  }
+
+  .section::after {
+    display: none;
+  }
+
+  /* 1. Heading band */
+  .head {
+    padding: 20px 16px 14px;
+  }
+
+  .head > div > p:first-child {
+    gap: 10px;
+    font-size: 10.5px;
+  }
+
+  .head > div > p:first-child::before {
+    width: 26px;
+  }
+
+  .section .h2 {
+    margin-top: 8px;
+    font-size: 27px;
+    line-height: 1.15;
+    min-height: 1.15em;
+  }
+
+  /* 2. Photo stage */
   .stage {
     height: auto;
   }
 
+  .row {
+    display: none;
+  }
+
+  .mStage {
+    display: block;
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    background: #052943;
+    touch-action: pan-y;
+  }
+
+  .mPanel {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .mOn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mLink {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    -webkit-user-drag: none;
+  }
+
+  .mLink::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(5, 41, 67, 0.9), rgba(5, 41, 67, 0.2) 52%, rgba(5, 41, 67, 0.25));
+  }
+
+  .mImg {
+    z-index: 0;
+    object-fit: cover;
+    -webkit-user-drag: none;
+  }
+
+  .mText {
+    position: relative;
+    z-index: 2;
+    display: block;
+    padding: 50px 16px 0;
+  }
+
+  .mSingle .mText {
+    padding-top: 20px;
+  }
+
+  .mTitle {
+    display: block;
+    font-family: var(--font-marcellus), Georgia, serif;
+    font-weight: 400;
+    font-synthesis-weight: none;
+    font-size: 22px;
+    line-height: 1.22;
+    color: #fff;
+    text-shadow: 0 1px 12px rgba(5, 41, 67, 0.55);
+  }
+
+  .mPrice {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #fff;
+  }
+
+  .mPrice strong {
+    font-size: 16.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mPill {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    background: #fcb213;
+    color: #052943;
+    font-style: normal;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .mTabs {
+    position: absolute;
+    top: 4px;
+    left: 16px;
+    right: 16px;
+    z-index: 4;
+    display: flex;
+    gap: 6px;
+  }
+
+  .mTab {
+    flex: 1 1 0%;
+    padding: 10px 0 8px;
+    border: 0;
+    background: none;
+    color: rgba(255, 255, 255, 0.75);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .mTab::before {
+    content: '';
+    display: block;
+    height: 3px;
+    margin-bottom: 7px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.42);
+    transition: background-color 0.3s;
+  }
+
+  .mTab[aria-selected='true'] {
+    color: #fcb213;
+  }
+
+  .mTab[aria-selected='true']::before {
+    background: #fcb213;
+  }
+
+  .mTab:focus-visible {
+    outline: 2px solid #fcb213;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .mCurve {
+    position: absolute;
+    left: -22%;
+    right: -22%;
+    bottom: -1px;
+    z-index: 3;
+    height: 74px;
+    background-color: var(--theme-tint);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    box-shadow: 0 -18px 34px -20px rgba(5, 41, 67, 0.85);
+    pointer-events: none;
+    transition: background-color 0.7s ease;
+  }
+
+  /* 3. Ring block */
   .hz {
     display: none;
   }
@@ -184,19 +381,96 @@
   .hzg {
     position: relative;
     background-color: var(--theme-tint);
-    transition: background-color 0.9s ease;
+    transition: background-color 0.7s ease;
   }
 
   .grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 16px 22px;
     text-align: center;
     justify-items: center;
-    padding-block: 22px;
-    gap: 10px;
+  }
+
+  .section .ring {
+    order: -1;
+    width: 100%;
+    max-width: 420px;
+    margin-top: -100px;
+    --arch-cw: 104px;
+    --arch-ch: 154px;
+    --arch-r: 150px;
+    --arch-label: 11.5px;
+    --arch-label-pb: 10px;
+    --arch-cut: 2;
+  }
+
+  .ring > div:first-child {
+    perspective: 900px;
+    height: calc(154px + 26px);
+  }
+
+  .ring > div:first-child::before {
+    display: none;
+  }
+
+  .ring > div:last-child {
+    margin-top: 2px;
+    gap: 14px;
+  }
+
+  .ring button {
+    width: 42px;
+    height: 42px;
+    border-color: #052943;
+    color: #052943;
+  }
+
+  .ring > div:last-child > div {
+    min-width: 96px;
+    font-size: 12.5px;
+  }
+
+  .ring > div:last-child > div b {
+    font-size: 18px;
+  }
+
+  .l {
+    padding-bottom: 0;
+  }
+
+  .section .name {
+    margin-top: 12px;
+    font-size: 30px;
+    line-height: 1.05;
+  }
+
+  .section .price {
+    margin-top: 6px;
+    height: 27px; /* one line, the same with or without a price (a theme with no packages) */
+    min-height: 0;
+    font-size: 13.5px;
+    line-height: 27px;
+    white-space: nowrap;
+  }
+
+  .section .price strong {
+    margin-inline: 3px;
+    font-size: 20px;
   }
 
   .r {
     text-align: center;
+    padding-bottom: 0;
+  }
+
+  .section .btn {
+    justify-content: center;
+    min-height: 46px;
+    margin-top: 14px;
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 600;
   }
 }
 
@@ -204,7 +478,10 @@
   .section,
   .band,
   .hz,
-  .hzg {
+  .hzg,
+  .mPanel,
+  .mCurve,
+  .mTab::before {
     transition: none;
   }
 }

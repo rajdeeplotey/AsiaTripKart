@@ -71,9 +71,11 @@ export function useThemeStage(count: number, start: number): Stage {
   useEffect(() => {
     if (!visible || reduce !== false) return;
     let last = performance.now();
+    // Phones (the ≤ 900px layout): no auto-advance, the theme changes only when the visitor turns the ring.
+    const wide = window.matchMedia('(min-width: 901px)');
     const id = window.setInterval(() => {
       const now = performance.now();
-      if (over.current || focusIn.current || now < hold.current) {
+      if (!wide.matches || over.current || focusIn.current || now < hold.current) {
         last = now;
         return;
       }

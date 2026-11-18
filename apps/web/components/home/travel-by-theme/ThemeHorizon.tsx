@@ -1,11 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { ArchRing } from './ArchRing';
 import type { ThemeView } from './data';
 import { FPanel } from './FPanel';
-import { panelItems, useSwap, useThemeStage } from './useThemeStage';
+import { panelItems, useSwap, useThemeStage, type PanelItem } from './useThemeStage';
 import { useFrameAssist } from './useFrameAssist';
 import { useQuickFade } from './quickFade';
 import c from './common.module.css';
@@ -31,6 +32,121 @@ const COLOURS: Record<string, [tint: string, accent: string]> = {
   cruise: ['#E6F1F9', '#1B6CA8'],
 };
 const FALLBACK: [string, string] = ['#FBEDEC', '#C2456B'];
+
+/** "Vietnam: Hanoi…" with the part before the colon in amber, as on the desktop panels. */
+function TwoTone({ title }: { title: string }) {
+  const i = title.indexOf(':');
+  if (i < 0) return <>{title}</>;
+  return (
+    <>
+      <span className={p.lead}>{title.slice(0, i + 1)}</span>
+      {title.slice(i + 1)}
+    </>
+  );
+}
+
+/**
+ * Phones (≤ 900px, shown and hidden by CSS only): the theme's trips as one full photo at a time, with 01 / 02 / 03
+ * tabs and a horizontal swipe (> 30px, wraps) to change trip. Remounted per theme (key), so trip 01 is active after
+ * every theme change and in the server render. The desktop row of panels is hidden on phones.
+ */
+function PhoneTrips({ items, fallback, link }: { items: PanelItem[]; fallback: ThemeView['img']; link: (href: string) => ReturnType<ReturnType<typeof useQuickFade>['link']> }) {
+  const [cur, setCur] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const down = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+  const n = items.length;
+  const go = (i: number, focus = false) => {
+    const next = (i + n) % n;
+    setCur(next);
+    if (focus) tabs.current[next]?.focus();
+  };
+  const onDown = (e: PointerEvent) => {
+    down.current = { x: e.clientX, y: e.clientY };
+    swiped.current = false;
+  };
+  const onUp = (e: PointerEvent) => {
+    const d = down.current;
+    down.current = null;
+    if (!d || n < 2) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(e.clientY - d.y)) {
+      swiped.current = true; // the click that follows is not a tap
+      go(cur + (dx < 0 ? 1 : -1));
+    }
+  };
+  const onKey = (e: KeyboardEvent, i: number) => {
+    if (e.key === 'ArrowRight') go(i + 1, true);
+    else if (e.key === 'ArrowLeft') go(i - 1, true);
+  };
+  return (
+    <div className={`${s.mStage} ${n < 2 ? s.mSingle : ''}`} onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => (down.current = null)}>
+      {items.map((it, i) => {
+        const img = it.img?.src ? it.img : fallback; // never a plain colour block
+        const pos = img.focal ? `${img.focal.fx * 100}% ${img.focal.fy * 100}%` : img.focus;
+        const props = link(it.href);
+        const on = i === cur;
+        return (
+          <div key={it.key} id={`m-trip-${it.key}`} role={n > 1 ? 'tabpanel' : undefined} aria-labelledby={n > 1 ? `m-tab-${it.key}` : undefined} className={`${s.mPanel} ${on ? s.mOn : ''}`} aria-hidden={!on}>
+            <Link
+              href={it.href}
+              prefetch={false}
+              className={s.mLink}
+              tabIndex={on ? 0 : -1}
+              {...props}
+              onClick={(e) => {
+                if (swiped.current) {
+                  e.preventDefault();
+                  swiped.current = false;
+                  return;
+                }
+                props.onClick(e);
+              }}
+            >
+              <Image src={img.src} alt="" fill sizes="100vw" loading="lazy" fetchPriority={on ? 'high' : 'low'} className={s.mImg} style={pos ? { objectPosition: pos } : undefined} />
+              <span className={s.mText}>
+                <b className={s.mTitle}>
+                  <TwoTone title={it.title} />
+                </b>
+                {it.price && (
+                  <small className={s.mPrice}>
+                    from <strong>{it.price}</strong> / person
+                  </small>
+                )}
+                <em className={s.mPill}>{it.cta}</em>
+              </span>
+            </Link>
+          </div>
+        );
+      })}
+      {n > 1 && (
+        <div role="tablist" aria-label="Trips in this theme" className={s.mTabs}>
+          {items.map((it, i) => (
+            <button
+              key={it.key}
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              id={`m-tab-${it.key}`}
+              type="button"
+              role="tab"
+              aria-selected={i === cur}
+              aria-controls={`m-trip-${it.key}`}
+              aria-label={`Trip ${i + 1}: ${it.title}`}
+              tabIndex={i === cur ? 0 : -1}
+              className={s.mTab}
+              onClick={() => go(i)}
+              onKeyDown={(e) => onKey(e, i)}
+            >
+              {String(i + 1).padStart(2, '0')}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={s.mCurve} aria-hidden />
+    </div>
+  );
+}
 export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start?: number }) {
   const stage = useThemeStage(themes.length, start);
   const { shown, out } = useSwap(stage.active, stage.reduce);
@@ -93,6 +209,7 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
             <FPanel key={it.key} item={it} index={j} sizes={sizes} linkProps={fade.link(it.href)} />
           ))}
         </div>
+        <PhoneTrips key={`m-${theme.slug}`} items={items} fallback={theme.img} link={fade.link} />
         <div className={s.hz} data-curve aria-hidden />
         <div className={s.hzg}>
           <div className={`container-av ${s.grid}`}>

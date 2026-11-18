@@ -13,11 +13,13 @@ const PX_PER_CARD = 130; // drag distance that turns the ring by one card (about
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 
-/** Card opacity for a ring position: cards more than ~2 places from the front fade out (no slivers at the edges). */
-function cardOpacity(j: number, pos: number, count: number) {
+/** Card opacity for a ring position: cards more than ~2 places from the front fade out (no slivers at the edges).
+ *  `cut` comes from the ring's --arch-cut (CSS): 2.1 by default; the phone layout sets 2, so only the front card and
+ *  its two neighbours show. */
+function cardOpacity(j: number, pos: number, count: number, cut = 2.1) {
   let d = mod(j - pos, count);
   if (d > count / 2) d -= count;
-  return Math.min(1, Math.max(0, 2.1 - Math.abs(d)));
+  return Math.min(1, Math.max(0, cut - Math.abs(d)));
 }
 
 /**
@@ -56,6 +58,14 @@ export function ArchRing({
     const wrap = wrapRef.current;
     if (!visible || !ring || !wrap) return;
     const cards = [...ring.children] as HTMLElement[];
+    // How many cards show is a CSS setting (--arch-cut), read again when the window is resized.
+    let cut = 2.1;
+    const readCut = () => {
+      const v = parseFloat(getComputedStyle(wrap).getPropertyValue('--arch-cut'));
+      cut = Number.isFinite(v) ? v : 2.1;
+    };
+    readCut();
+    window.addEventListener('resize', readCut);
     let raf = 0;
     const frame = () => {
       const t = target.current;
@@ -64,7 +74,7 @@ export function ArchRing({
       // The radius stays in CSS (--R), so it follows the section's breakpoints when the window is resized.
       ring.style.transform = `translateZ(calc(var(--R) * -1)) rotateY(${(-pos.current * STEP).toFixed(2)}deg)`;
       cards.forEach((c, j) => {
-        c.style.opacity = cardOpacity(j, pos.current, count).toFixed(2);
+        c.style.opacity = cardOpacity(j, pos.current, count, cut).toFixed(2);
       });
       const i = mod(Math.round(pos.current), count);
       if (i !== activeRef.current) {
@@ -74,7 +84,10 @@ export function ArchRing({
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', readCut);
+    };
   }, [visible, reduce, count, target, setActive]);
 
   // Dragging: the ring follows the pointer (or finger) as it moves, then settles on the nearest card when released;
