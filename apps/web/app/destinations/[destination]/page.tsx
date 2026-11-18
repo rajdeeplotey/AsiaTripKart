@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { DESTINATION_SLUGS, getDestination } from '@/lib/destinations';
+import { getDestination } from '@/lib/destinations';
 import { destinationHref, inr, lowestPrice, packageHref, parseFilters } from '@/lib/trips';
 import { DestinationProvider } from '@/components/destination/DestinationContext';
 import { Faq } from '@/components/destination/Faq';
@@ -19,8 +19,8 @@ import s from '@/components/destination/listing/listing.module.css';
 import { SectionNav } from '@/components/trip/SectionNav';
 import { LISTING_ALIASES, LISTING_SECTIONS } from '@/components/trip/sections';
 
-export const dynamicParams = false;
-export const generateStaticParams = () => DESTINATION_SLUGS.map((destination) => ({ destination }));
+// Rendered per request (like the Thailand page before it): the URL's filters are applied on the server, so a shared
+// link shows the filtered results at once. Unknown destinations 404 through getDestination.
 
 type Params = { destination: string };
 type Search = Record<string, string | string[] | undefined>;
