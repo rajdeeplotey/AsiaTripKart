@@ -74,6 +74,7 @@
   filter: saturate(0.8) brightness(0.84);
   cursor: pointer;
   background: #052943;
+  text-decoration: none;
 }
 
 .card::before {

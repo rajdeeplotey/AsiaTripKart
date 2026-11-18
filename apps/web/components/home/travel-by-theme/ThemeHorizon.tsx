@@ -7,6 +7,7 @@ import type { ThemeView } from './data';
 import { FPanel } from './FPanel';
 import { panelItems, useSwap, useThemeStage } from './useThemeStage';
 import { useFrameAssist } from './useFrameAssist';
+import { useQuickFade } from './quickFade';
 import c from './common.module.css';
 import p from './panel.module.css';
 import s from './ThemeHorizon.module.css';
@@ -49,6 +50,9 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
   const stageRef = useRef<HTMLDivElement>(null);
   useFrameAssist(stage.rootRef, bandRef, stageRef);
 
+  // The front ring card, the trip panels and the button open their page with a quick cream fade (quickFade.ts).
+  const fade = useQuickFade();
+
   // The heading's phrase rolls in (and its line redraws) on each theme change, not on load: the animation class goes
   // on once the first change has happened, and a phrase starts it each time it becomes the visible one.
   const [rolled, setRolled] = useState(false);
@@ -86,7 +90,7 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
       <div ref={stageRef} className={s.stage}>
         <div key={theme.slug} className={`${p.fp} ${s.row}`}>
           {items.map((it, j) => (
-            <FPanel key={it.key} item={it} index={j} sizes={sizes} />
+            <FPanel key={it.key} item={it} index={j} sizes={sizes} linkProps={fade.link(it.href)} />
           ))}
         </div>
         <div className={s.hz} aria-hidden />
@@ -117,9 +121,9 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
                 </p>
               )}
             </div>
-            <ArchRing themes={themes} stage={stage} shown={shown} className={s.ring} />
+            <ArchRing themes={themes} stage={stage} shown={shown} fade={fade} className={s.ring} />
             <div className={s.r}>
-              <Link href={text.href} prefetch={false} className={`${c.btn} ${s.btn}`}>
+              <Link href={text.href} prefetch={false} className={`${c.btn} ${s.btn}`} {...fade.link(text.href)}>
                 See all {text.name} trips →
               </Link>
             </div>

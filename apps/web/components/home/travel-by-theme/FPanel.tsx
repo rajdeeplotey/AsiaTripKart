@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import type { ComponentProps } from 'react';
 import type { PanelItem } from './useThemeStage';
 import p from './panel.module.css';
 
@@ -15,14 +16,25 @@ function TwoTone({ title }: { title: string }) {
   );
 }
 
-/** One tall trip panel: photo, number, package name, price and a "View trip →" pill. */
-export function FPanel({ item, index, sizes = '(max-width: 900px) 100vw, 34vw' }: { item: PanelItem; index: number; sizes?: string }) {
+/** One tall trip panel: photo, number, package name, price and a "View trip →" pill. linkProps: extra handlers for its link. */
+export function FPanel({
+  item,
+  index,
+  sizes = '(max-width: 900px) 100vw, 34vw',
+  linkProps,
+}: {
+  item: PanelItem;
+  index: number;
+  sizes?: string;
+  linkProps?: Omit<ComponentProps<'a'>, 'href'>;
+}) {
   return (
     <Link
       href={item.href}
       prefetch={false}
       className={p.fpan}
       style={{ animationDelay: `${index * 110}ms` }}
+      {...linkProps}
     >
       <span className={p.media}>
         <Image src={item.img.src} alt="" fill sizes={sizes} className="object-cover" style={item.img.focus ? { objectPosition: item.img.focus } : undefined} />

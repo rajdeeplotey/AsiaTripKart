@@ -1,8 +1,10 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import type { ThemeView } from './data';
+import type { QuickFade } from './quickFade';
 import type { Stage } from './useThemeStage';
 import s from './ArchRing.module.css';
 
@@ -22,8 +24,22 @@ function cardOpacity(j: number, pos: number, count: number) {
  * Travel by theme's arch ring: nine arch cards on a 3D ring, with previous / next arrows and
  * a "01 / 09" counter under it. Arrows and a tap on a side card turn it (easing toward the target every frame;
  * reduced motion: it jumps); a horizontal drag or swipe turns it with the pointer and settles on the nearest card.
+ * Each card is a link to its theme's page: the front card opens it (with the quick fade), a side card only comes to
+ * the front.
  */
-export function ArchRing({ themes, stage, shown, className }: { themes: ThemeView[]; stage: Stage; shown: number; className?: string }) {
+export function ArchRing({
+  themes,
+  stage,
+  shown,
+  fade,
+  className,
+}: {
+  themes: ThemeView[];
+  stage: Stage;
+  shown: number;
+  fade: QuickFade;
+  className?: string;
+}) {
   const { target, go, near, reduce, visible, active, setActive } = stage;
   const count = themes.length;
   const ringRef = useRef<HTMLDivElement>(null);
@@ -115,23 +131,30 @@ export function ArchRing({ themes, stage, shown, className }: { themes: ThemeVie
         {/* The first paint matches the starting theme, so nothing jumps when the script takes over. */}
         <div ref={ringRef} className={s.ring} style={{ transform: `translateZ(calc(var(--R) * -1)) rotateY(${-start * STEP}deg)` }}>
           {themes.map((t, j) => (
-            <button
+            <Link
               key={t.slug}
-              type="button"
+              href={t.href}
+              prefetch={false}
+              draggable={false}
               className={`${s.card} ${j === active ? s.on : ''}`}
               style={{ transform: `rotateY(${j * STEP}deg) translateZ(var(--R))`, opacity: cardOpacity(j, start, count) }}
               aria-current={j === active ? 'true' : undefined}
               onClick={(e) => {
-                // e.detail 0: Enter or Space. A drag that ends on a card is not a tap.
-                if (e.detail === 0 || moved.current < 4) go(near(j));
+                // e.detail 0: Enter. A drag that ends on a card is not a tap.
+                const tap = e.detail === 0 || moved.current < 4;
+                if (tap && j === activeRef.current) return fade.open(e, t.href);
+                e.preventDefault();
+                if (tap) go(near(j));
               }}
+              onPointerEnter={() => fade.prefetch(t.href)}
               onFocus={(e) => {
+                fade.prefetch(t.href);
                 if (e.currentTarget.matches(':focus-visible') && j !== activeRef.current) go(near(j));
               }}
             >
               <Image src={t.img.src} alt="" fill sizes="160px" draggable={false} className={s.img} style={t.img.focus ? { objectPosition: t.img.focus } : undefined} />
               <span className={s.cardName}>{t.name}</span>
-            </button>
+            </Link>
           ))}
         </div>
       </div>
