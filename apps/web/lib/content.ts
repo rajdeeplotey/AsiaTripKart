@@ -204,7 +204,7 @@ export function matchesQuery(p: Package, q?: string) {
 
 export const packages: Package[] = [
   {
-    slug: 'phuket-krabi-island-hopper', title: 'Phuket & Krabi Island Hopper', country: 'Thailand', nights: 5, type: 'beach',
+    slug: 'phuket-krabi-island-hopper', title: 'Thailand: Phuket & Krabi Island Hopper', country: 'Thailand', nights: 5, type: 'beach',
     route: [{ city: 'Phuket', nights: 3 }, { city: 'Krabi', nights: 2 }], photos: ['phiphi', 'krabi', 'act_bangkok'],
     inclusions: ['hotel', 'meals', 'transfers', 'sightseeing'], rating: 4.7, reviews: 1284, price: 32999, compareAt: 41999,
     themes: ['honeymoon', 'family', 'budget'], badge: 'Best seller', bookedThisWeek: 41,

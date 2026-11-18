@@ -23,7 +23,7 @@ export const WIDE_IMAGES: Record<string, Img> = {
 
 /** Trip panel photo per package slug (1400–1600 px). `focus` keeps the subject in the tall panels and phone strips. */
 export const TRIP_IMAGES: Record<string, Img> = {
-  'phuket-krabi-island-hopper': { src: '/images/themes/trips/phuket-krabi-island-hopper.webp', alt: 'Phuket & Krabi Island Hopper: longtail boats under the limestone cliffs of Railay Beach, Krabi' },
+  'phuket-krabi-island-hopper': { src: '/images/themes/trips/phuket-krabi-island-hopper.webp', alt: 'Thailand: Phuket & Krabi Island Hopper: longtail boats under the limestone cliffs of Railay Beach, Krabi' },
   'bali-ubud-seminyak-escape': { src: '/images/themes/trips/bali-ubud-seminyak-escape.webp', alt: 'Bali: Ubud & Seminyak Escape: the Tegallalang rice terraces near Ubud' },
   'maldives-water-villa-retreat': { src: '/images/themes/trips/maldives-water-villa-retreat.webp', alt: 'Maldives Water Villa Retreat: overwater villas curving across a turquoise lagoon' },
   'vietnam-hanoi-halong-hoian': { src: '/images/themes/trips/vietnam-hanoi-halong-hoian.webp', alt: 'Vietnam: Hanoi, Ha Long Bay & Hoi An: a cruise boat among the limestone islands of Ha Long Bay', focus: '50% 42%' },
@@ -46,7 +46,7 @@ export const TRIP_IMAGES: Record<string, Img> = {
 export const HONEYMOON_IMAGES: Record<string, Img> = {
   'phuket-krabi-island-hopper': {
     src: '/traveltheme/2.png',
-    alt: 'Phuket & Krabi Island Hopper',
+    alt: 'Thailand: Phuket & Krabi Island Hopper',
     // The couple and the boat's edge under their feet: x 732–990, y 560–800.
     focal: { fx: 0.513, fy: 0.726, w: 1679, h: 937, box: [0.436, 0.598, 0.59, 0.854] },
     quality: 90,
