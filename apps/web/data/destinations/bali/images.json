@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/images/destinations/bali/hero.webp",
+    "width": 3840,
+    "height": 1372,
+    "alt": "Tanah Lot temple’s thatched shrines and trees on a dark offshore rock, with waves breaking around it, the blue sea behind and white clouds in a blue sky; part of the mainland temple terrace with visitors at the far left",
+    "caption": "Tanah Lot",
+    "focal": {
+      "fx": 0.72,
+      "fy": 0.4997559785261103
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAYAA4BaJQBOgBcOGERpgAD2qFf+tnhXMALT37mTF56GX5TvsBPC2mj6dmLyjdQTFyfqXnrEFD58yPfJwfrn3eAAAA==",
+    "credit": {
+      "photographer": "Elisabeth Gardien",
+      "profile": "https://unsplash.com/@egardien",
+      "source": "https://unsplash.com/photos/temple-on-the-island-in-the-ocean-under-cloudy-skies-argogtntvG8",
+      "licence": "Unsplash License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/bali/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Tanah Lot temple’s thatched shrines and trees on a dark offshore rock, with waves breaking around it, the blue sea behind and white clouds in a blue sky; part of the mainland temple terrace with visitors at the far left",
+    "caption": "Tanah Lot",
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOnKAAbs0mhKOZxdCfrgAD+xNUJN59CtHnddVMGOwfpPFipPpzcK+RsXazILCKbq6JdDrS1JYpolsjS3Y2mXSMY0uJ8NnNyAs8z54KdZ+z6/a+GdYwwnPDUm3GrgAA=",
+    "credit": {
+      "photographer": "Elisabeth Gardien",
+      "profile": "https://unsplash.com/@egardien",
+      "source": "https://unsplash.com/photos/temple-on-the-island-in-the-ocean-under-cloudy-skies-argogtntvG8",
+      "licence": "Unsplash License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/bali/mosaic-1.webp",
+    "width": 2000,
+    "height": 1501,
+    "alt": "Curving green rice terraces stepping down a valley near Ubud, with tall coconut palms, dense jungle and a few thatched cafés on the far slope under a blue sky with white clouds",
+    "caption": "Ubud rice terraces",
+    "focal": {
+      "fx": 0.35,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAwAA4BaJaACdAEPhTeS7dsQAPz8FmPw9d0d0hltFFem2Z7caXdxXI9bRd87kepYJ3PhhuHlzj1bAoxPBW+vIcOmMu2YAAA=",
+    "credit": {
+      "photographer": "Finn Ruijter",
+      "profile": "https://www.pexels.com/@finn-ruijter-2153149058",
+      "source": "https://www.pexels.com/photo/stunning-rice-terraces-in-bali-indonesia-36054594/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/bali/mosaic-2.webp",
+    "width": 2000,
+    "height": 1500,
+    "alt": "Golden sunset over the Indian Ocean from above Seminyak Beach, with the sun’s reflection on the wet sand, people walking at the water’s edge and a few white sun loungers on the beach",
+    "caption": "Seminyak Beach",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAwAA4BaJagCdAEJSxQ6eMAA/pfc9ueJfgKnJqwzwZBo1G4TkB/9mCrNTXBejCHF05iaSTQhFpbAAAA=",
+    "credit": {
+      "photographer": "Tom Fisk",
+      "profile": "https://www.pexels.com/@tomfisk",
+      "source": "https://www.pexels.com/photo/sunset-on-seminyak-beach-in-bali-36184005/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/bali/mosaic-3.webp",
+    "width": 900,
+    "height": 1200,
+    "alt": "Sheer green-streaked limestone cliff dropping into turquoise surf at Uluwatu, with orange-roofed pavilions of Uluwatu Temple on the clifftop and the open ocean under a lightly clouded sky",
+    "caption": "Uluwatu",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZgCdAB5uZEBElTyTYCAA/eq6rH2ib7dtf8tGCZe/19p/7TMDpwYEZMgqyQTLmdEgMKyqve/YTcWvsw7D9eyyK67oKBMEfXMeGXZzOP1/BLHpDb2qNRu7KcNYr4WbhNrCIZfjzFslh66p2jsAAA==",
+    "credit": {
+      "photographer": "Mia Dalisay",
+      "profile": "https://www.pexels.com/@mia-dalisay-594958",
+      "source": "https://www.pexels.com/photo/view-of-uluwatu-bali-indonesia-15937730/",
+      "licence": "Pexels License"
+    }
+  }
+}

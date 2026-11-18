@@ -15,18 +15,50 @@ const Lantern = () => (
   </svg>
 );
 
+/** Five rounded petals: a frangipani (with a warm centre) or a cherry blossom. */
+const Flower = ({ kind }: { kind: 'frangipani' | 'sakura' }) => (
+  <svg viewBox="-10 -10 20 20" aria-hidden>
+    {[0, 72, 144, 216, 288].map((r) => (
+      <ellipse key={r} cx="0" cy="-5" rx="3.2" ry="5" transform={`rotate(${r})`} className={kind === 'frangipani' ? s.frangipani : s.sakura} />
+    ))}
+    {kind === 'frangipani' && <circle r="2" className={s.frangipaniCore} />}
+  </svg>
+);
+
+const WAVE = 'M0 20 Q 50 6 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20 T 1300 20 T 1400 20 T 1500 20 T 1600 20';
+
 /**
  * One subtle hero effect per destination, behind the hero text and decorative only (aria-hidden). Every animation
- * stops under prefers-reduced-motion (effects.module.css); the lanterns then simply stay lit.
+ * stops under prefers-reduced-motion (effects.module.css): the lanterns then stay lit, everything else is hidden.
  */
 export function HeroEffect({ kind }: { kind: Kind }) {
-  if (kind === 'lanterns') {
-    return (
-      <div className={s.lanterns} aria-hidden>
-        {[0, 1, 2, 3].map((i) => <span key={i} className={s.lantern}><Lantern /></span>)}
-      </div>
-    );
+  switch (kind) {
+    case 'lanterns':
+      return (
+        <div className={s.lanterns} aria-hidden>
+          {[0, 1, 2, 3].map((i) => <span key={i} className={s.lantern}><Lantern /></span>)}
+        </div>
+      );
+    case 'shimmer':
+      return <div className={s.shimmer} aria-hidden />;
+    case 'petals':
+    case 'sakura':
+      return (
+        <div className={s.petals} aria-hidden>
+          {[0, 1, 2, 3].map((i) => <span key={i} className={s.petal}><Flower kind={kind === 'petals' ? 'frangipani' : 'sakura'} /></span>)}
+        </div>
+      );
+    case 'waves':
+      return (
+        <div className={s.waves} aria-hidden>
+          <svg viewBox="0 0 1600 40" preserveAspectRatio="none"><path d={WAVE} /></svg>
+        </div>
+      );
+    case 'mist':
+      return <div className={s.mist} aria-hidden />;
+    case 'twinkle':
+      return <div className={s.twinkle} aria-hidden>{[0, 1, 2, 3].map((i) => <span key={i} />)}</div>;
+    default:
+      return null;
   }
-  if (kind === 'shimmer') return <div className={s.shimmer} aria-hidden />;
-  return null;
 }

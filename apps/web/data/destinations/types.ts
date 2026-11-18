@@ -200,6 +200,8 @@ export type DestinationConfig = {
     onDark: string;
     /** One simple line pattern, drawn faintly behind section headings. */
     motif?: { name: string; svg: string; size: number };
+    /** Extra dark shade (0–1) behind the hero text, for bright photos such as lagoons and pale skies. */
+    heroShade?: number;
     /** One subtle hero effect, off for prefers-reduced-motion. */
     effect?: 'lanterns' | 'twinkle' | 'shimmer' | 'mist' | 'waves' | 'petals' | 'sakura';
   };

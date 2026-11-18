@@ -4,6 +4,11 @@
 import { thailand } from './thailand';
 import { vietnam } from './vietnam';
 import { dubai } from './dubai';
+import { bali } from './bali';
+import { maldives } from './maldives';
+import { uzbekistan } from './uzbekistan';
+import { sriLanka } from './sri-lanka';
+import { japan } from './japan';
 import type { DestinationConfig } from './types';
 
-export const DESTINATIONS: DestinationConfig[] = [thailand, vietnam, dubai];
+export const DESTINATIONS: DestinationConfig[] = [thailand, vietnam, dubai, bali, maldives, uzbekistan, sriLanka, japan];

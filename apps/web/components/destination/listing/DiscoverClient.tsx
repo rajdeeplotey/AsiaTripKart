@@ -28,7 +28,7 @@ export function ReadMore({ children }: { children: ReactNode }) {
 /** "Where you'll go": hover a dot for how many packages stay there; click to filter the results by that city. */
 export function DiscoverMap() {
   const { filters, update, scrollToResults } = useListing();
-  const { config, packages } = useDest();
+  const { config, packages, map } = useDest();
   const MAP_CITIES = config.mapCities;
   const COUNTS = useMemo(() => cityCounts(packages), [packages]);
   // Places no package stays in yet are shown on the map but can't filter (nothing would match).
@@ -41,7 +41,7 @@ export function DiscoverMap() {
     <div className={s.where}>
       <div>
         <h3 className={s.whereTitle}>Where you’ll go</h3>
-        <p className={s.whereText}>Pick a place to see the trips that stay there.</p>
+        <p className={s.whereText}>{packages.length ? 'Pick a place to see the trips that stay there.' : 'The places our specialists plan trips around.'}</p>
         <ul className={s.places} aria-label="Places">
           {MAP_CITIES.map((c) => (
             <li key={c}>
@@ -55,12 +55,13 @@ export function DiscoverMap() {
           <button type="button" className={s.whereReset} onClick={() => update({ cities: [] })}>Show all places</button>
         )}
       </div>
-      <DestinationMap
+      {/* A destination without a map outline (see scripts/destination-maps.json) shows the list of places only. */}
+      {map.path && <DestinationMap
         className={s.whereMap}
         label={`Map of ${config.mapName ?? config.name} with the places our packages visit`}
         dots={MAP_CITIES.map((c) => ({ city: c, label: `${c} · ${COUNTS[c] ?? 0} ${COUNTS[c] === 1 ? 'package' : 'packages'}`, active: filters.cities.includes(c) }))}
         onPick={pick}
-      />
+      />}
     </div>
   );
 }

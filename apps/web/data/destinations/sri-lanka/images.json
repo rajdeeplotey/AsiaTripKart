@@ -1,0 +1,106 @@
+{
+  "hero": {
+    "src": "/images/destinations/sri-lanka/hero.webp",
+    "width": 3840,
+    "height": 1372,
+    "alt": "Sigiriya’s flat-topped granite rock rising above a forested hill in warm late-day light, seen across a lake with grassy banks under a pale blue sky",
+    "caption": "Sigiriya",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.49989743589743585
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoQAAYAA4BaJZQCw7EJS1FKQAD+3o0GvNdvvn5FnF327O4IGXy53ye4yYYZ/NHRbqwAAA==",
+    "credit": {
+      "photographer": "Stephanie Perera",
+      "profile": "https://www.pexels.com/@stephanie-perera-2153460865",
+      "source": "https://www.pexels.com/photo/view-of-sigiriya-rock-fortress-in-sri-lanka-34128250/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/sri-lanka/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Sigiriya’s flat-topped granite rock rising above a forested hill in warm late-day light, seen across a lake with grassy banks under a pale blue sky",
+    "caption": "Sigiriya",
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABQAPu1iqk4ppaQiMAgBMB2JZQC06CHgCk73RgrQAAD+wzETg1iB77FWEVaUYnp/KllEM7O0dPMQdIT0rpV9M7W3mtPnjUZrmrcjcXWnZAAA",
+    "credit": {
+      "photographer": "Stephanie Perera",
+      "profile": "https://www.pexels.com/@stephanie-perera-2153460865",
+      "source": "https://www.pexels.com/photo/view-of-sigiriya-rock-fortress-in-sri-lanka-34128250/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/sri-lanka/mosaic-1.webp",
+    "width": 2000,
+    "height": 1333,
+    "alt": "A steep green peak with a bare rock face, its summit wrapped in white cloud, rising above tea bushes and tall shade trees near Ella under a blue sky",
+    "caption": "Tea country, Ella",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAsAA4BaJbACdAEfgIvvX0oAAP62F4KMhlcikVkq2zca6PJMlbl6QdJtgsJub6i1L1mMyr1FgHLK1FRCy/kjdmbtcyJIrVNqgAAA",
+    "credit": {
+      "photographer": "Costa Karabelas",
+      "profile": "https://www.pexels.com/@costa",
+      "source": "https://www.pexels.com/photo/steep-mountain-in-summer-18809303/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/sri-lanka/mosaic-2.webp",
+    "width": 800,
+    "height": 1200,
+    "alt": "The white octagonal tower of the Temple of the Tooth in Kandy, with a red-tiled roof and wooden balcony, behind a scalloped white wall, with palm trees and blue sky",
+    "caption": "Temple of the Tooth, Kandy",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.4
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JagCdLwABKbvPoP6xavQAEAD+05YrETZysh243ok3ozTByh1YCfMFpDUtl9t5ruGovwNjneQwLfrorh7Sx8vkww2z/gRLCaVhx0Xs6NmDjnlL0qmmSug0pZCDTffFhMvF35zly8d1RFe/N0MG6UEyQAbJawx8K1FCUkAA",
+    "credit": {
+      "photographer": "Ruwan Lakmal",
+      "profile": "https://www.pexels.com/@ruwan-lakmal-326724272",
+      "source": "https://www.pexels.com/photo/temple-of-the-tooth-in-kandy-sri-lanka-33404366/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/sri-lanka/mosaic-3.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The white Galle Lighthouse among coconut palms on the grassy ramparts of Galle Fort, with an old cannon, a cobbled path, visitors and the sea at right under a cloudy blue sky",
+    "caption": "Galle Fort",
+    "focal": {
+      "fx": 0.47,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAsAA4BaJbACdAEJ9sDUqAAA/tT5ZsI7n438//0ol3WYf2VenVzwVwl90mpMewAPzs3xz9qYkZWc7KHgEGiF3PgAAA==",
+    "credit": {
+      "photographer": "Ceylon Frames",
+      "profile": "https://www.pexels.com/@ceylonframes",
+      "source": "https://www.pexels.com/photo/galle-lighthouse-with-scenic-coastal-view-in-sri-lanka-38143965/",
+      "licence": "Pexels License"
+    }
+  },
+  "place-bentota": {
+    "src": "/images/destinations/sri-lanka/place-bentota.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A blue and orange wooden outrigger fishing boat pulled up on the golden sand of Bentota beach, with red fishing nets and yellow floats, screw pines and palms behind and a blue sky",
+    "caption": "Bentota beach",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAsAA4BaJZgCdGuAAkWISbvgAAD+vI3pv2aRZ+eccUq4K8fcuWybvy9pVF/8RJKyPww2PalLzTmqNypW0sTmxgZwbQAA",
+    "credit": {
+      "photographer": "Mohan Nannapaneni",
+      "profile": "https://www.pexels.com/@mnannapaneni",
+      "source": "https://www.pexels.com/photo/traditional-boat-on-exotic-beach-15792890/",
+      "licence": "Pexels License"
+    }
+  }
+}

@@ -12,6 +12,7 @@ export function accentStyle(config: DestinationConfig): CSSProperties | undefine
   const a = config.accent;
   if (!a) return undefined;
   const style: Record<string, string> = { '--dest-accent': a.color, '--dest-accent-dark': a.onDark };
+  if (a.heroShade) style['--dest-hero-shade'] = String(a.heroShade);
   if (a.motif) {
     style['--dest-motif'] = `url("data:image/svg+xml,${encodeURIComponent(a.motif.svg)}")`;
     style['--dest-motif-size'] = `${a.motif.size}px`;

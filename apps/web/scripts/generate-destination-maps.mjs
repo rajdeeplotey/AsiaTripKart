@@ -1,7 +1,12 @@
 // Destination outlines for the "Where you'll go" map and the trip route maps, made the same way as Thailand's
 // (scripts/generate-thailand-map.mjs): Natural Earth 1:50m countries from world-atlas, Mercator, d3-geo.
 // Reads scripts/destination-maps.json:
-//   { "<slug>": { "id": <ISO 3166 numeric>, "cities": { "<name>": [lng, lat] }, "within"?: [lng, lat, lng, lat] } }
+//   { "<slug>": { "id": <ISO 3166 numeric>, "cities": { "<name>": [lng, lat] }, "within"?: [lng, lat, lng, lat],
+//                "outline"?: false, "geojson"?: "<file>", "feature"?: { "<property>": "<value>" } } }
+// "outline": false writes no outline (Kashmir: no boundary that matches India's official map is available, so the page
+// shows its list of places only). "geojson" + "feature" take the shape from another file (a state, e.g. Kerala).
+// "fit": "cities" frames the map on the places instead of the whole outline, clipping the outline to that frame
+// (archipelagos like the Maldives, where the islands are specks and the places matter).
 // `within` keeps only the outline's polygons that touch that lng/lat box (Bali out of Indonesia, for example).
 // Writes data/destinations/<slug>/map.json: { width, height, path, cities: { <name>: { x, y } } } in viewBox units.
 // Run:  node scripts/generate-destination-maps.mjs [slug …]   (no slug: all of them)
@@ -19,7 +24,15 @@ const only = process.argv.slice(2);
 const PAD = 14;
 for (const [slug, spec] of Object.entries(SPEC)) {
   if (only.length && !only.includes(slug)) continue;
-  const country = countries.find((f) => Number(f.id) === spec.id);
+  if (spec.outline === false) {
+    mkdirSync(`data/destinations/${slug}`, { recursive: true });
+    writeFileSync(`data/destinations/${slug}/map.json`, JSON.stringify({ width: 320, height: 200, path: '', cities: {} }, null, 2) + '\n');
+    console.log(`${slug}: no outline`);
+    continue;
+  }
+  const fromFile = spec.geojson ? JSON.parse(readFileSync(spec.geojson, 'utf8')).features.find((f) => Object.entries(spec.feature).every(([k, v]) => f.properties[k] === v)) : null;
+  if (spec.geojson && !fromFile) throw new Error(`${slug}: feature not found in ${spec.geojson}`);
+  const country = fromFile ?? countries.find((f) => Number(f.id) === spec.id);
   if (!country) throw new Error(`${slug}: country ${spec.id} not in world-atlas`);
   let shape = country;
   if (spec.within) {
@@ -32,10 +45,14 @@ for (const [slug, spec] of Object.entries(SPEC)) {
   }
   // Width 320 like Thailand's; the height follows the shape (tall countries get tall maps, wide ones short).
   const W = 320;
-  const probe = geoMercator().fitWidth(W - PAD * 2, shape);
-  const [[, py0], [, py1]] = geoPath(probe).bounds(shape);
-  const H = Math.min(600, Math.max(200, Math.round(py1 - py0 + PAD * 2)));
-  const proj = geoMercator().fitExtent([[PAD, PAD], [W - PAD, H - PAD]], shape);
+  const pts = { type: 'MultiPoint', coordinates: Object.values(spec.cities) };
+  const frame = spec.fit === 'cities' ? pts : shape;
+  const pad = spec.fit === 'cities' ? 40 : PAD;
+  const probe = geoMercator().fitWidth(W - pad * 2, frame);
+  const [[, py0], [, py1]] = geoPath(probe).bounds(frame);
+  const H = Math.min(600, Math.max(200, Math.round(py1 - py0 + pad * 2)));
+  const proj = geoMercator().fitExtent([[pad, pad], [W - pad, H - pad]], frame);
+  if (spec.fit === 'cities') proj.clipExtent([[0, 0], [W, H]]);
   const path = geoPath(proj).digits(1);
   const cities = Object.fromEntries(Object.entries(spec.cities).map(([name, c]) => {
     const [x, y] = proj(c);

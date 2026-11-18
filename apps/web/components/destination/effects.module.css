@@ -32,3 +32,51 @@
   .lantern { animation: none; opacity: .8; }
   .shimmer { display: none; }
 }
+
+/* Bali (frangipani) and Japan (sakura): a very few petals drifting down the right side of the hero. */
+.petals { position: absolute; inset: 0 0 0 52%; z-index: -1; overflow: hidden; pointer-events: none; }
+.petal { position: absolute; top: -40px; width: 14px; height: 14px; opacity: 0; animation: fall 14s linear infinite; }
+.petal svg { display: block; width: 100%; height: 100%; }
+.petal:nth-child(1) { left: 12%; animation-delay: 0s; }
+.petal:nth-child(2) { left: 46%; animation-delay: -4.5s; width: 11px; height: 11px; }
+.petal:nth-child(3) { left: 70%; animation-delay: -8s; }
+.petal:nth-child(4) { left: 88%; animation-delay: -11s; width: 10px; height: 10px; }
+.frangipani { fill: rgb(255 248 236 / .9); }
+.frangipani + .frangipaniCore { fill: rgb(250 200 90 / .9); }
+.sakura { fill: rgb(255 214 226 / .92); }
+@keyframes fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: .85; }
+  85% { opacity: .75; }
+  100% { transform: translate(-60px, 110vh) rotate(320deg); opacity: 0; }
+}
+
+/* Maldives: one soft wave line breathing along the bottom of the hero. */
+.waves { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; height: 46px; pointer-events: none; overflow: hidden; }
+.waves svg { position: absolute; left: 0; bottom: 6px; width: 200%; height: 40px; animation: drift 18s linear infinite; }
+.waves path { fill: none; stroke: rgb(255 255 255 / .28); stroke-width: 1.4; }
+@keyframes drift { to { transform: translateX(-50%); } }
+
+/* Sri Lanka: light mist drifting slowly across the hills. */
+.mist { position: absolute; inset: 30% 0 0 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.mist::before, .mist::after {
+  content: ''; position: absolute; top: 20%; width: 70%; height: 60%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / .16), transparent); filter: blur(8px);
+  animation: mist 26s ease-in-out infinite alternate;
+}
+.mist::before { left: -10%; }
+.mist::after { left: 45%; top: 35%; animation-delay: -13s; opacity: .7; }
+@keyframes mist { to { transform: translateX(18%); } }
+
+/* Singapore: a few city lights twinkling softly. */
+.twinkle { position: absolute; inset: 0 0 0 50%; z-index: -1; pointer-events: none; }
+.twinkle span { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: rgb(255 240 210 / .9); box-shadow: 0 0 10px 3px rgb(255 220 160 / .45); animation: tw 4.5s ease-in-out infinite; }
+.twinkle span:nth-child(1) { left: 18%; top: 34%; }
+.twinkle span:nth-child(2) { left: 44%; top: 22%; animation-delay: -1.5s; }
+.twinkle span:nth-child(3) { left: 66%; top: 41%; animation-delay: -3s; }
+.twinkle span:nth-child(4) { left: 82%; top: 28%; animation-delay: -2.2s; }
+@keyframes tw { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .petals, .waves, .mist, .twinkle { display: none; }
+}

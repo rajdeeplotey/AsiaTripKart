@@ -1,0 +1,68 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://unsplash.com/photos/argogtntvG8/download?force=true",
+    "source": "https://unsplash.com/photos/temple-on-the-island-in-the-ocean-under-cloudy-skies-argogtntvG8",
+    "licence": "Unsplash License",
+    "photographer": "Elisabeth Gardien",
+    "profile": "https://unsplash.com/@egardien",
+    "caption": "Tanah Lot",
+    "alt": "Tanah Lot temple’s thatched shrines and trees on a dark offshore rock, with waves breaking around it, the blue sea behind and white clouds in a blue sky; part of the mainland temple terrace with visitors at the far left",
+    "focal": {
+      "fx": 0.72,
+      "fy": 0.5
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/36054594/pexels-photo-36054594.jpeg",
+    "source": "https://www.pexels.com/photo/stunning-rice-terraces-in-bali-indonesia-36054594/",
+    "licence": "Pexels License",
+    "photographer": "Finn Ruijter",
+    "profile": "https://www.pexels.com/@finn-ruijter-2153149058",
+    "caption": "Ubud rice terraces",
+    "alt": "Curving green rice terraces stepping down a valley near Ubud, with tall coconut palms, dense jungle and a few thatched cafés on the far slope under a blue sky with white clouds",
+    "focal": {
+      "fx": 0.35,
+      "fy": 0.55
+    },
+    "role": "photo",
+    "width": 2000
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/36184005/pexels-photo-36184005.jpeg",
+    "source": "https://www.pexels.com/photo/sunset-on-seminyak-beach-in-bali-36184005/",
+    "licence": "Pexels License",
+    "photographer": "Tom Fisk",
+    "profile": "https://www.pexels.com/@tomfisk",
+    "caption": "Seminyak Beach",
+    "alt": "Golden sunset over the Indian Ocean from above Seminyak Beach, with the sun’s reflection on the wet sand, people walking at the water’s edge and a few white sun loungers on the beach",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.55
+    },
+    "role": "photo",
+    "width": 2000
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/15937730/pexels-photo-15937730.jpeg",
+    "source": "https://www.pexels.com/photo/view-of-uluwatu-bali-indonesia-15937730/",
+    "licence": "Pexels License",
+    "photographer": "Mia Dalisay",
+    "profile": "https://www.pexels.com/@mia-dalisay-594958",
+    "caption": "Uluwatu",
+    "alt": "Sheer green-streaked limestone cliff dropping into turquoise surf at Uluwatu, with orange-roofed pavilions of Uluwatu Temple on the clifftop and the open ocean under a lightly clouded sky",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.45
+    },
+    "role": "photo"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/images/destinations/uzbekistan/hero.webp",
+    "width": 3840,
+    "height": 1372,
+    "alt": "Aerial view over Bukhara’s old town in warm late-day sun: the tall brick Kalyan Minaret and the turquoise dome of the Kalyan Mosque on the right, the twin turquoise domes and tiled portal of the Mir-i-Arab Madrasa on the left, under a clear sky",
+    "caption": "Po-i-Kalyan, Bukhara",
+    "focal": {
+      "fx": 0.66,
+      "fy": 0.45979580870499737
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAYAA4BaJZgCdAEOyiNjoAD+w1ScaRy3fECIC/fDCOtkkZ8n7V1nsoegakcDnAao6qbpLhoBjfFb+MqWm6pSQAAAAA==",
+    "credit": {
+      "photographer": "AXP Photography",
+      "profile": "https://www.pexels.com/@axp-photography-500641970",
+      "source": "https://www.pexels.com/photo/kalan-mosque-in-buhara-in-uzbekistan-19439096/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/uzbekistan/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Aerial view over Bukhara’s old town in warm late-day sun: the tall brick Kalyan Minaret and the turquoise dome of the Kalyan Mosque on the right, the twin turquoise domes and tiled portal of the Mir-i-Arab Madrasa on the left, under a clear sky",
+    "caption": "Po-i-Kalyan, Bukhara",
+    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoAltRiGfAV9OUn1TFBhnAD+ixCUKKH0/WU9Du1k5mHhpuMyDcLqNAbglkN+iwhqSpPcSvwR8CMy71AdhoEF5efphuGwJgvaA1Eq/YKZJbroFQ2XfHZCHtbZF/lg0x4Vt1kTwyvAAAA=",
+    "credit": {
+      "photographer": "AXP Photography",
+      "profile": "https://www.pexels.com/@axp-photography-500641970",
+      "source": "https://www.pexels.com/photo/kalan-mosque-in-buhara-in-uzbekistan-19439096/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/uzbekistan/mosaic-1.webp",
+    "width": 2000,
+    "height": 1230,
+    "alt": "Registan Square in Samarkand under a deep blue sky: the tall tiled portal and minarets of the Ulugh Beg Madrasa on the left and the Tilya-Kori Madrasa with its turquoise dome across the paved square on the right, with a few visitors walking",
+    "caption": "Registan, Samarkand",
+    "focal": {
+      "fx": 0.3,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAgCdASoQAAoAA4BaJbACdGuAAtEDxtG8gAAA8fT1V1nwwGN3P+HIx3invaGafVwBXi4eAakBryVm96ToEd4FHElFcbR01zurKUAA9oD0gAAA",
+    "credit": {
+      "photographer": "AXP Photography",
+      "profile": "https://www.pexels.com/@axp-photography-500641970",
+      "source": "https://www.pexels.com/photo/view-of-the-ulugh-beg-madrasah-and-tilya-kori-madrasah-in-samarkand-uzbekistan-19439206/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/uzbekistan/mosaic-2.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The courtyard of the Kalyan Mosque in Bukhara: a large tiled portal with blue geometric patterns and a long arcade of pointed arches in bright sunlight, with a woman and a child walking across the stone-paved courtyard",
+    "caption": "Kalyan Mosque, Bukhara",
+    "focal": {
+      "fx": 0.4,
+      "fy": 0.4
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAsAA4BaJQBOgMXI5i1Fujv0AP7ooLSldFDrEYqIqKB+ijzYJk1Aq/MAQshApi7CJdtPjbOPbsvsVIZnmOn9/r17x6Yw2j4QCFz/O3BAAA==",
+    "credit": {
+      "photographer": "AXP Photography",
+      "profile": "https://www.pexels.com/@axp-photography-500641970",
+      "source": "https://www.pexels.com/photo/sunlit-kalan-mosque-in-buhara-in-uzbekistan-19439124/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/uzbekistan/mosaic-3.webp",
+    "width": 1069,
+    "height": 1200,
+    "alt": "The Hazrati Imam mosque in Tashkent’s old city: a turquoise dome above a tiled brick portal with carved wooden doors, a tall brick minaret to the right and wide steps in front, under a clear blue sky",
+    "caption": "Hazrati Imam, Tashkent",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBQCdASoQABIAPu1iqU2ppaOiMAgBMB2JbACdMoS6CF/90AJCrMk70hxQvfOCxMoAAP5uyon87jQgIrRBQ+Hy21ZHaV+jrCh7EwNUOqpeCySUpUxs4lna72wTMR6l+PDxvhzR/H6PNwgx5BN9z/tlQdZ8ijz81RJFvgACaEWAeh9wSBAAAA==",
+    "credit": {
+      "photographer": "AXP Photography",
+      "profile": "https://www.pexels.com/@axp-photography-500641970",
+      "source": "https://www.pexels.com/photo/hazrati-imam-complex-in-tashkent-16534571/",
+      "licence": "Pexels License"
+    }
+  }
+}

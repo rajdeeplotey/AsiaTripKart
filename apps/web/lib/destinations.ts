@@ -6,6 +6,16 @@ import VIETNAM_IMAGES from '@/data/destinations/vietnam/images.json';
 import VIETNAM_MAP from '@/data/destinations/vietnam/map.json';
 import DUBAI_IMAGES from '@/data/destinations/dubai/images.json';
 import DUBAI_MAP from '@/data/destinations/dubai/map.json';
+import BALI_IMAGES from '@/data/destinations/bali/images.json';
+import BALI_MAP from '@/data/destinations/bali/map.json';
+import MALDIVES_IMAGES from '@/data/destinations/maldives/images.json';
+import MALDIVES_MAP from '@/data/destinations/maldives/map.json';
+import UZBEKISTAN_IMAGES from '@/data/destinations/uzbekistan/images.json';
+import UZBEKISTAN_MAP from '@/data/destinations/uzbekistan/map.json';
+import SRI_LANKA_IMAGES from '@/data/destinations/sri-lanka/images.json';
+import SRI_LANKA_MAP from '@/data/destinations/sri-lanka/map.json';
+import JAPAN_IMAGES from '@/data/destinations/japan/images.json';
+import JAPAN_MAP from '@/data/destinations/japan/map.json';
 import { PACKAGES as THAILAND_PACKAGES } from '@/data/thailand/packages';
 import { DESTINATIONS } from '@/data/destinations';
 import type { DestinationConfig, ImageMeta, MapData, Package } from '@/data/destinations/types';
@@ -23,6 +33,11 @@ const ASSETS: Record<string, { images: Record<string, ImageMeta>; map: MapData }
   thailand: { images: THAILAND_IMAGES as Record<string, ImageMeta>, map: THAILAND_MAP as MapData },
   vietnam: { images: VIETNAM_IMAGES as Record<string, ImageMeta>, map: VIETNAM_MAP as MapData },
   dubai: { images: DUBAI_IMAGES as Record<string, ImageMeta>, map: DUBAI_MAP as MapData },
+  bali: { images: BALI_IMAGES as Record<string, ImageMeta>, map: BALI_MAP as MapData },
+  maldives: { images: MALDIVES_IMAGES as Record<string, ImageMeta>, map: MALDIVES_MAP as MapData },
+  uzbekistan: { images: UZBEKISTAN_IMAGES as Record<string, ImageMeta>, map: UZBEKISTAN_MAP as MapData },
+  'sri-lanka': { images: SRI_LANKA_IMAGES as Record<string, ImageMeta>, map: SRI_LANKA_MAP as MapData },
+  japan: { images: JAPAN_IMAGES as Record<string, ImageMeta>, map: JAPAN_MAP as MapData },
 };
 
 const cache = new Map<string, DestinationData>();

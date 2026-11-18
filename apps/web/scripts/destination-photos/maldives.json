@@ -1,0 +1,67 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://images.pexels.com/photos/12807062/pexels-photo-12807062.jpeg",
+    "source": "https://www.pexels.com/photo/beautiful-maldives-island-under-a-cloudy-blue-sky-12807062/",
+    "licence": "Pexels License",
+    "photographer": "Asad Photo Maldives",
+    "profile": "https://www.pexels.com/@asadphoto",
+    "caption": "Maldives",
+    "alt": "Aerial view of a small palm-covered island with a long curving white sandbank, surrounded by shallow turquoise lagoon and reef, with the deep blue ocean and a cloud-dotted sky beyond, Maldives",
+    "focal": {
+      "fx": 0.68,
+      "fy": 0.66
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/9215861/pexels-photo-9215861.jpeg",
+    "source": "https://www.pexels.com/photo/aerial-view-of-island-9215861/",
+    "licence": "Pexels License",
+    "photographer": "Asad Photo Maldives",
+    "profile": "https://www.pexels.com/@asadphoto",
+    "caption": "South Malé Atoll",
+    "alt": "Aerial view of a resort island in South Malé Atoll, with a long curving row of thatched overwater villas on a boardwalk over a turquoise lagoon, a white sand beach, palm trees and a pool",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.5
+    },
+    "role": "photo",
+    "width": 2000
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/30037452/pexels-photo-30037452.jpeg",
+    "source": "https://www.pexels.com/photo/aerial-view-of-turquoise-ocean-and-sandy-island-30037452/",
+    "licence": "Pexels License",
+    "photographer": "Asad Photo Maldives",
+    "profile": "https://www.pexels.com/@asadphoto",
+    "caption": "Sandbank picnics",
+    "alt": "Aerial view of a small white sandbank with a patch of exposed reef rock, in shallow turquoise water dotted with coral, with deeper blue ocean around it, Maldives",
+    "focal": {
+      "fx": 0.58,
+      "fy": 0.42
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/7916170/pexels-photo-7916170.jpeg",
+    "source": "https://www.pexels.com/photo/yellow-and-black-striped-fish-7916170/",
+    "licence": "Pexels License",
+    "photographer": "Charlotte Youlten",
+    "profile": "https://www.pexels.com/@charlotte-youlten-2391790",
+    "caption": "Reef snorkelling",
+    "alt": "Two yellow-and-black raccoon butterflyfish swimming side by side over a coral reef in clear blue water, with smaller reef fish in the background, Maldives",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.44
+    },
+    "role": "photo"
+  }
+]
