@@ -210,6 +210,14 @@ export function Results() {
     if (i === leadAfter) items.push(<div key="lead" className={s.span}><LeadCard /></div>);
     if (i === promoAfter) items.push(<div key="promo" className={s.promoSpan}><BuildYourOwnCard onOpen={() => openQuote('listing-build-your-own')} /></div>);
   });
+  // A destination with only a few trips never reaches those positions: the help cards follow its last trip instead.
+  if (packages.length < 4 && visible.length > 0) {
+    const lead = <div key="lead" className={s.span}><LeadCard /></div>;
+    const promo = <div key="promo" className={s.promoSpan}><BuildYourOwnCard onOpen={() => openQuote('listing-build-your-own')} /></div>;
+    // On three columns the build-your-own card (two columns wide) completes a row holding one trip.
+    if (perRow === 3 && visible.length % 3 === 1) items.push(promo, lead);
+    else items.push(lead, promo);
+  }
 
   const chip = (id: string, label: string, n: number, on: boolean, onClick: () => void) => (
     <li key={id}>
@@ -219,6 +227,26 @@ export function Results() {
     </li>
   );
 
+  // No packages yet: the destination still gets its page and enquiry form, but no grid, chips or filters.
+  if (!packages.length) {
+    return (
+      <div className={s.results}>
+        <header className={s.resultsHead}>
+          <p className={u.kicker}>{`${config.name} tours`}</p>
+          <h2 id="results-title" className={u.h2}>Choose your <em>journey</em></h2>
+        </header>
+        <div className={s.empty}>
+          <h3>{`New ${config.name} trips are being added`}</h3>
+          <p>Tell us what you want to see and do, and a specialist will plan it around your dates and budget, free and with no obligation.</p>
+          <div className={s.emptyActions}>
+            <button type="button" className={`${u.btn} ${u.btnPrimary}`} onClick={() => openQuote('listing-no-packages')}>Tell us what you want</button>
+          </div>
+        </div>
+        <div className={s.span}><LeadCard /></div>
+      </div>
+    );
+  }
+
   return (
     <div className={s.results}>
       <header className={s.resultsHead}>
@@ -226,10 +254,12 @@ export function Results() {
         <h2 id="results-title" className={u.h2}>Choose your <em>journey</em></h2>
         <div className={s.toolbar}>
           <p className={s.count} aria-live="polite"><strong>{results.length}</strong> {results.length === 1 ? 'package' : 'packages'}</p>
-          <label className={s.compareToggle}>
-            <input type="checkbox" role="switch" checked={compareMode} onChange={(e) => { setCompareMode(e.target.checked); if (!e.target.checked) setCompare([]); }} />
-            <span aria-hidden className={s.switch} /> Compare
-          </label>
+          {packages.length > 1 && (
+            <label className={s.compareToggle}>
+              <input type="checkbox" role="switch" checked={compareMode} onChange={(e) => { setCompareMode(e.target.checked); if (!e.target.checked) setCompare([]); }} />
+              <span aria-hidden className={s.switch} /> Compare
+            </label>
+          )}
           <label className={s.sort}>
             <span className="sr-only">Sort by</span>
             <select className={u.select} value={filters.sort} onChange={(e) => update({ sort: e.target.value as SortId })}>

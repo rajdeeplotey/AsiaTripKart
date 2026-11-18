@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { DestinationData } from '@/lib/destinations';
+import { focalStyle } from '../focal';
 import { DiscoverMap, ReadMore } from './DiscoverClient';
 import u from '../ui/ui.module.css';
 import s from './listing.module.css';
@@ -24,7 +25,7 @@ export function Discover({ d }: { d: DestinationData }) {
           const im = images[image]!;
           return (
             <figure key={image} className={`${s.tile} ${i === 0 ? s.tileTall : ''} ${u.shimmer}`}>
-              <Image src={im.src} alt={im.alt} fill sizes={i === 0 ? '(min-width: 1024px) 340px, 60vw' : '(min-width: 1024px) 260px, 40vw'} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} />
+              <Image src={im.src} alt={im.alt} fill sizes={i === 0 ? '(min-width: 1024px) 340px, 60vw' : '(min-width: 1024px) 260px, 40vw'} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} style={focalStyle(im)} />
               <figcaption>{label}</figcaption>
             </figure>
           );

@@ -9,6 +9,7 @@ import { track } from '@/lib/analytics';
 import { HeartButton } from '@/components/wishlist/HeartButton';
 import { durationLabel, fromPrice, inr, packageHref, routeParts, TIER_LABEL, TIER_STARS, tiersOf, wasPrice, wishFromPackage } from '@/lib/trips';
 import { useDest } from './DestinationContext';
+import { focalStyle } from './focal';
 import u from './ui/ui.module.css';
 import s from './card.module.css';
 
@@ -58,7 +59,7 @@ function Gallery({ pkg, eager, sizes }: { pkg: Package; eager: boolean; sizes: s
             <div key={key} className={`${s.slide} ${u.shimmer}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}: ${im.caption}`}>
               <Image
                 src={im.src} alt={i === 0 ? im.alt : ''} fill sizes={sizes} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL}
-                loading={eager && i === 0 ? 'eager' : 'lazy'} className={i === 0 ? s.mainPhoto : undefined}
+                loading={eager && i === 0 ? 'eager' : 'lazy'} className={i === 0 ? s.mainPhoto : undefined} style={focalStyle(im)}
               />
             </div>
           );

@@ -1,22 +1,24 @@
-/* Thailand pages: shared building blocks. Site tokens only (packages/tokens/src/tokens.css): deep green brand,
+/* Destination pages: shared building blocks. Site tokens only (packages/tokens/src/tokens.css): deep green brand,
    orange accent, soft gold hairlines, warm cream surface. Playfair Display for headings, Poppins (--aj-sans) for text. */
 
 /* ── Type ─────────────────────────────────────────────────────────── */
 .kicker {
   display: inline-flex; align-items: center; gap: 10px; margin: 0;
   font-family: var(--aj-sans), var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
-  color: var(--brand-primary);
+  color: var(--dest-accent, var(--brand-primary));
 }
-.kicker::before { content: ''; width: 22px; height: 1px; background: color-mix(in srgb, var(--brand-gold) 80%, transparent); }
+.kicker::before { content: ''; width: 22px; height: 1px; background: color-mix(in srgb, var(--dest-accent, var(--brand-gold)) 80%, transparent); }
 .kickerGold { color: var(--brand-gold); }
 .h2 {
   margin: 8px 0 0; font-family: var(--font-playfair), var(--font-display); font-weight: 500;
   font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.12; letter-spacing: -.01em; color: rgb(var(--ink-900-rgb));
+  /* A destination's motif, drawn faintly behind the heading (none unless the page sets --dest-motif). */
+  background: var(--dest-motif, none) repeat-x 0 78% / auto var(--dest-motif-size, 0px);
 }
-.h2 em, .accent { font-style: italic; color: var(--brand-accent-text); }
+.h2 em, .accent { font-style: italic; color: var(--dest-accent, var(--brand-accent-text)); }
 .lead { margin: 12px 0 0; font-size: 15.5px; line-height: 1.7; color: var(--ink-600); }
 .muted { color: var(--ink-500); }
-.hair { height: 1px; border: 0; background: color-mix(in srgb, var(--brand-gold) 45%, transparent); }
+.hair { height: 1px; border: 0; background: color-mix(in srgb, var(--dest-accent, var(--brand-gold)) 45%, transparent); }
 
 /* ── Buttons ──────────────────────────────────────────────────────── */
 .btn {

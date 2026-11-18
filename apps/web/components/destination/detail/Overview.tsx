@@ -5,6 +5,7 @@ import { Building2, Camera, ChevronLeft, ChevronRight, Landmark, PartyPopper, Pa
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import type { ImageKey, InclusionKey, Package } from '@/data/destinations/types';
 import { useDest } from '../DestinationContext';
+import { focalStyle } from '../focal';
 import { INCLUSION_META } from '../PackageCard';
 import { Dialog } from '../ui/Dialog';
 import u from '../ui/ui.module.css';
@@ -132,7 +133,7 @@ export function Overview({ pkg }: { pkg: Package }) {
           const im = img(k);
           return (
             <button key={k} type="button" className={`${s.gItem} ${i === 0 ? s.gMain : ''} ${u.shimmer}`} onClick={() => setLb(i)} aria-label={`Open photo: ${im.caption}`}>
-              <Image src={im.src} alt={im.alt} fill sizes={i === 0 ? '(min-width: 1024px) 520px, 100vw' : '(min-width: 1024px) 200px, 50vw'} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} />
+              <Image src={im.src} alt={im.alt} fill sizes={i === 0 ? '(min-width: 1024px) 520px, 100vw' : '(min-width: 1024px) 200px, 50vw'} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} style={focalStyle(im)} />
             </button>
           );
         })}

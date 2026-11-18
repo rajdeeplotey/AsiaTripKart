@@ -57,7 +57,7 @@ export function DiscoverMap() {
       </div>
       <DestinationMap
         className={s.whereMap}
-        label={`Map of ${config.name} with the places our packages visit`}
+        label={`Map of ${config.mapName ?? config.name} with the places our packages visit`}
         dots={MAP_CITIES.map((c) => ({ city: c, label: `${c} · ${COUNTS[c] ?? 0} ${COUNTS[c] === 1 ? 'package' : 'packages'}`, active: filters.cities.includes(c) }))}
         onPick={pick}
       />

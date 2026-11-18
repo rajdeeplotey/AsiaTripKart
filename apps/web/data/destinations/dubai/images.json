@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/images/destinations/dubai/hero.webp",
+    "width": 3840,
+    "height": 1372,
+    "alt": "The sail-shaped Burj Al Arab on its island off Jumeirah Beach, with turquoise waves breaking on the sand under a blue sky with white clouds",
+    "caption": "Burj Al Arab, Jumeirah",
+    "focal": {
+      "fx": 0.7,
+      "fy": 0.5000576662143826
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAYAA4BaJQBOgB4VXBWAAP7n+BtnyKaZ14na3kkeDZipvQSQY1nUS50uL3tKvcAAAA==",
+    "credit": {
+      "photographer": "Aleksandar Pasaric",
+      "profile": "https://www.pexels.com/@apasaric/",
+      "source": "https://www.pexels.com/photo/burj-al-arab-dubai-2044434/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/dubai/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "The sail-shaped Burj Al Arab on its island off Jumeirah Beach, with turquoise waves breaking on the sand under a blue sky with white clouds",
+    "caption": "Burj Al Arab, Jumeirah",
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYgCw7Br+PjVtLAD90k26PNOZ+EXk/r0rGWDMVBeK84CenaaUf4BuCaclCwUrcqYaL9+sWUCIu1NW222SmlCqMDRv+Pvw8qf0X74AAAA=",
+    "credit": {
+      "photographer": "Aleksandar Pasaric",
+      "profile": "https://www.pexels.com/@apasaric/",
+      "source": "https://www.pexels.com/photo/burj-al-arab-dubai-2044434/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/dubai/mosaic-1.webp",
+    "width": 900,
+    "height": 1200,
+    "alt": "Looking up at the Burj Khalifa against a blue sky with light cloud, framed by date-palm fronds at top right and trees at its base",
+    "caption": "Burj Khalifa, Downtown Dubai",
+    "focal": {
+      "fx": 0.47,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JYgCdMoADf8Iha89RcWfIYY4J2AD+x0YkZC2On9/mgY3MbUhd3HddgOVryRHkXR9Ai1cV+EQlHyeo9ZEvJiZw2P3y4A0C/ynn4UlhJ89fF2bwyKZ9UUBszDcrY21EkKSCcdJiLJAAAA==",
+    "credit": {
+      "photographer": "Rasul Yarichev",
+      "profile": "https://www.pexels.com/@rasul70/",
+      "source": "https://www.pexels.com/photo/burj-khalifa-in-dubai-17445318/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/dubai/mosaic-2.webp",
+    "width": 2000,
+    "height": 1333,
+    "alt": "A wooden dhow sailing along Dubai Creek past sand-coloured wind-tower buildings on the Bur Dubai waterfront in warm evening light",
+    "caption": "Dubai Creek",
+    "focal": {
+      "fx": 0.58,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAsAA4BaJZQCdAEOqSAAAP7qgduwHXfhra5XdvW3GrR+orF7W7qt0eW4E0fAkEAAAA==",
+    "credit": {
+      "photographer": "Walid Ahmad",
+      "profile": "https://www.pexels.com/@walidphotoz/",
+      "source": "https://www.pexels.com/photo/traditional-dhow-boat-in-dubai-creek-uae-33127694/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/dubai/mosaic-3.webp",
+    "width": 2000,
+    "height": 1500,
+    "alt": "Golden sand dunes rolling to the horizon at sunrise, with rippled sand, footprints and faint tyre tracks in the foreground",
+    "caption": "Desert near Dubai",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAwAA4BaJagCdGuAAoSS5M/AAP6vnTyo/1jifLV9n2lbqPV8z4QsaKgMcdJw/8qeuFIoYdFEAAAA",
+    "credit": {
+      "photographer": "Murad Murat",
+      "profile": "https://www.pexels.com/@mmphotography/",
+      "source": "https://www.pexels.com/photo/sand-dunes-in-the-desert-13720189/",
+      "licence": "Pexels License"
+    }
+  }
+}

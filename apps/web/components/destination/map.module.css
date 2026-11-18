@@ -19,7 +19,7 @@
   display: grid; place-items: center; cursor: pointer;
 }
 .dot::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--brand-accent-700); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-accent) 25%, transparent); transition: transform .2s; }
-.dotOn::before { background: var(--brand-primary-800); box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand-primary) 30%, transparent); }
+.dotOn::before { background: var(--dest-accent, var(--brand-primary-800)); box-shadow: 0 0 0 5px color-mix(in srgb, var(--dest-accent, var(--brand-primary)) 30%, transparent); }
 .dot:hover::before, .dot:focus-visible::before { transform: scale(1.25); }
 .dot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 .dotTip {

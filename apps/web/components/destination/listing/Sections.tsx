@@ -1,4 +1,4 @@
-import { CloudRain, Headset, MapPinned, ReceiptText, Sun, SunMedium, WalletCards } from 'lucide-react';
+import { CloudRain, Headset, MapPinned, ReceiptText, Sun, SunMedium, Thermometer, WalletCards } from 'lucide-react';
 import type { DestinationData } from '@/lib/destinations';
 import u from '../ui/ui.module.css';
 import s from './listing.module.css';
@@ -7,7 +7,15 @@ const LEVEL = {
   peak: { label: 'Peak', Icon: Sun },
   good: { label: 'Good', Icon: SunMedium },
   rainy: { label: 'Rainy', Icon: CloudRain },
+  hot: { label: 'Very hot', Icon: Thermometer },
 } as const;
+
+const LEGEND = [
+  { level: 'peak', text: 'Peak: dry & busy' },
+  { level: 'good', text: 'Good: hot or shoulder season' },
+  { level: 'rainy', text: 'Rainy: green season, best prices' },
+  { level: 'hot', text: 'Very hot: indoor afternoons, best prices' },
+] as const;
 
 /** 12-month guide from config: bar coloured by Peak / Good / Rainy, with the typical high temperature and a note. */
 export function BestTime({ d }: { d: DestinationData }) {
@@ -31,9 +39,9 @@ export function BestTime({ d }: { d: DestinationData }) {
         })}
       </ol>
       <ul className={s.legend} aria-label="Key">
-        <li className={s['m-peak']}><i aria-hidden /> Peak: dry & busy</li>
-        <li className={s['m-good']}><i aria-hidden /> Good: hot or shoulder season</li>
-        <li className={s['m-rainy']}><i aria-hidden /> Rainy: green season, best prices</li>
+        {LEGEND.filter((l) => config.bestTimeByMonth.some((m) => m.level === l.level)).map((l) => (
+          <li key={l.level} className={s[`m-${l.level}`]}><i aria-hidden /> {l.text}</li>
+        ))}
       </ul>
       <div className={s.tips}>
         {config.bestTimeTips.map((t) => (

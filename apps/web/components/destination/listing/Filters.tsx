@@ -84,6 +84,16 @@ const SECTIONS = [
   { id: 'incl', label: 'Inclusions', count: (f: Filters) => f.incl.length },
 ];
 
+/** The filter sections that can match something here (catalogue trips carry no trip type or hotel tiers). */
+function useSections() {
+  const { packages } = useDest();
+  return useMemo(() => {
+    const hasType = packages.some((p) => p.tripType);
+    const hasTiers = packages.some((p) => Object.keys(p.pricesByTier).length > 0);
+    return SECTIONS.filter((sec) => (sec.id !== 'type' || hasType) && (sec.id !== 'hotel' || hasTiers));
+  }, [packages]);
+}
+
 /** Desktop/tablet: a row of popover buttons; changes apply instantly. */
 function Popover({ label, count, children }: { label: string; count: number; children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -110,9 +120,10 @@ function Popover({ label, count, children }: { label: string; count: number; chi
 
 export function FilterBar() {
   const { filters, update, clearAll } = useListing();
+  const sections = useSections();
   return (
     <div className={s.filterBar}>
-      {SECTIONS.map((sec) => (
+      {sections.map((sec) => (
         <Popover key={sec.id} label={sec.label} count={sec.count(filters)}>
           <Section which={sec.id} f={filters} set={(p) => update(p)} />
         </Popover>
@@ -130,6 +141,7 @@ export function MobileFilters() {
   const [draft, setDraft] = useState(filters);
   const n = activeFilterCount(filters);
   const results = filterPackages(draft, packages).length;
+  const sections = useSections();
   return (
     <>
       <button type="button" className={s.mobileFilterBtn} onClick={() => { setDraft(filters); setOpen(true); }}>
@@ -146,7 +158,7 @@ export function MobileFilters() {
           </div>
         }
       >
-        {SECTIONS.map((sec) => (
+        {sections.map((sec) => (
           <div key={sec.id} className={s.sheetSection}>
             <h3>{sec.label}</h3>
             <Section which={sec.id} f={draft} set={(p) => setDraft({ ...draft, ...p })} />

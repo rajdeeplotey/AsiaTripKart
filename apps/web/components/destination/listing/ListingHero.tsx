@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import type { DestinationData } from '@/lib/destinations';
+import { focalStyle } from '../focal';
 import { HeroEffect } from '../HeroEffect';
 import { HeroActions, HeroSearch } from './HeroSearch';
 import s from './listing.module.css';
@@ -15,7 +16,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       {mobile ? (
         <>
           {/* Desktop and phone crops of the same photo (the phone one keeps the subject in a tall frame). */}
-          <Image src={hero.src} alt={hero.alt} fill priority sizes="100vw" placeholder={hero.blurDataURL ? 'blur' : 'empty'} blurDataURL={hero.blurDataURL} className={`${s.heroImg} ${s.heroWide}`} />
+          <Image src={hero.src} alt={hero.alt} fill priority sizes="100vw" placeholder={hero.blurDataURL ? 'blur' : 'empty'} blurDataURL={hero.blurDataURL} className={`${s.heroImg} ${s.heroWide}`} style={focalStyle(hero)} />
           <Image src={mobile.src} alt={mobile.alt} fill priority sizes="100vw" placeholder={mobile.blurDataURL ? 'blur' : 'empty'} blurDataURL={mobile.blurDataURL} className={`${s.heroImg} ${s.heroTall}`} />
         </>
       ) : (

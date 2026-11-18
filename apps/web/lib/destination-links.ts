@@ -8,11 +8,17 @@
  */
 const COUNTRY_PAGES: Record<string, { href: string; styles: readonly string[] }> = {
   thailand: { href: '/destinations/thailand', styles: ['honeymoon', 'family', 'budget', 'luxury', 'festival'] },
+  vietnam: { href: '/destinations/vietnam', styles: ['family', 'adventure'] },
+  dubai: { href: '/destinations/dubai', styles: ['family', 'luxury'] },
 };
+
+/** Other names the site uses for a destination with its own page (catalogue countries, menu searches). */
+const ALIASES: Record<string, string> = { 'dubai uae': 'dubai', 'dubai, uae': 'dubai' };
 
 /** The country's own page for an exact country search (with its matching style filter), or undefined. */
 export function countryPageHref(q?: string | null, theme?: string | null): string | undefined {
-  const country = q ? COUNTRY_PAGES[q.trim().toLowerCase()] : undefined;
+  const key = q?.trim().toLowerCase();
+  const country = key ? COUNTRY_PAGES[ALIASES[key] ?? key] : undefined;
   if (!country) return undefined;
   return theme && country.styles.includes(theme) ? `${country.href}?style=${theme}` : country.href;
 }

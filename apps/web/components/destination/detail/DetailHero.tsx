@@ -4,6 +4,7 @@ import { Award, BedDouble, CalendarDays, Clock, MapPin, Star, Users } from 'luci
 import type { Package } from '@/data/destinations/types';
 import type { DestinationData } from '@/lib/destinations';
 import { destinationHref, durationLabel, fromPrice, inr, TIER_LABEL, TIER_STARS, tiersOf, wasPrice } from '@/lib/trips';
+import { focalStyle } from '../focal';
 import s from './detail.module.css';
 
 const fmtDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
@@ -28,7 +29,7 @@ export function DetailHero({ pkg, d }: { pkg: Package; d: DestinationData }) {
   const kicker = pkg.category.split(' · ')[0];
   return (
     <section id="top" className={s.hero} aria-labelledby="pkg-title">
-      <Image src={hero.src} alt={hero.alt} fill priority sizes="100vw" placeholder={hero.blurDataURL ? 'blur' : 'empty'} blurDataURL={hero.blurDataURL} className={s.heroImg} />
+      <Image src={hero.src} alt={hero.alt} fill priority sizes="100vw" placeholder={hero.blurDataURL ? 'blur' : 'empty'} blurDataURL={hero.blurDataURL} className={s.heroImg} style={focalStyle(hero)} />
       <div className={s.heroShade} aria-hidden />
       {(pkg.badge || (pkg.rating && pkg.reviewCount)) && (
         <div className={s.heroBadges}>

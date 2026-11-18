@@ -16,6 +16,8 @@ export type ImageMeta = {
   alt: string;
   caption: string;
   blurDataURL?: string;
+  /** Centre of the subject as fractions of the photo; photos are positioned around it when cropped. */
+  focal?: { fx: number; fy: number };
   credit: { photographer: string; profile: string | null; source: string; licence?: string };
 };
 
@@ -129,7 +131,7 @@ export type Package = {
 
 // ── Destination config ──────────────────────────────────────────────────────────────────────────────────────
 
-export type Month = { month: string; level: 'peak' | 'good' | 'rainy'; temp: string; note: string };
+export type Month = { month: string; level: 'peak' | 'good' | 'rainy' | 'hot'; temp: string; note: string };
 
 /**
  * Everything one destination's pages say and show that is not package data. Packages, counts and prices are never
@@ -150,6 +152,9 @@ export type DestinationConfig = {
   /** The `country` value of this destination's packages in the site-wide catalogue (lib/content.ts), e.g.
    *  "Dubai UAE". Thailand leaves it out: its trips are the detailed ones in data/thailand/packages.ts. */
   catalogCountry?: string;
+  /** On this destination's pages, its own photos for catalogue trips (slug → image keys, lead photo first), in place
+   *  of the catalogue photo: the real places on the route, checked like the rest of the set. */
+  packagePhotos?: Record<string, ImageKey[]>;
   /** Rotating placeholder words in the hero search. */
   searchWords: string[];
   /** Example question in the trip page's "Ask an expert" form. */
@@ -168,6 +173,8 @@ export type DestinationConfig = {
   loyalty: null | { pointsPerRupee: number; name: string };
   /** Short blurbs for place-name popovers, map tooltips and hotel thumbnails. */
   places: Record<string, { blurb: string; image?: ImageKey }>;
+  /** What the map shows when it is more than the destination itself (Dubai → "the UAE"). */
+  mapName?: string;
   /** Dots on the "Where you'll go" map (positions come from the map). */
   mapCities: City[];
   discover: { intro: string[]; mosaic: { image: ImageKey; label: string }[] };
