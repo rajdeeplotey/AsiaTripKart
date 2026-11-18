@@ -13,31 +13,35 @@
 /* dark fallback under the photo: keeps the white text readable if the image fails (and lets contrast checkers see it) */
 .hero { position: relative; display: flex; align-items: flex-end; min-height: max(520px, 64vh); padding: 96px 0 72px; background: rgb(var(--ink-900-rgb)); color: #fff; isolation: isolate; }
 @media (min-width: 768px) { .hero { min-height: max(600px, 72vh); padding-bottom: 96px; } }
-.heroImg { z-index: -2; object-fit: cover; object-position: 50% 45%; }
+/* The photo itself: no filter, no opacity, no scale; drawn at the smallest size that covers the hero, placed by its
+   focal point (--focal on wide screens, --focal-sm on phones). Thailand's own photo keeps 50% 45%. */
+.heroImg { z-index: -2; object-fit: cover; object-position: var(--focal-sm, 50% 45%); }
+@media (min-width: 768px) { .heroImg { object-position: var(--focal, 50% 45%); } }
 /* Destinations with a desktop and a phone crop of their hero photo show one or the other. */
 /* The art-directed hero (<picture>): the desktop crop is placed around its subject; the phone crop is already centred on it. */
 @media (min-width: 768px) { .heroArt { object-position: var(--focal, 50% 45%); } }
+/* Shade only behind the text column: from 58% of the width to the right edge the photo shows exactly as supplied.
+   Phones (text over most of the photo): top to bottom instead. */
 .heroShade {
   position: absolute; inset: 0; z-index: -1;
-  background:
-    linear-gradient(to top right, rgb(17 24 39 / .78) 0%, rgb(17 24 39 / .45) 38%, rgb(17 24 39 / 0) 70%),
-    linear-gradient(to bottom, rgb(17 24 39 / .35), rgb(17 24 39 / 0) 30%);
+  background: linear-gradient(180deg, rgba(5, 41, 67, .55) 0%, rgba(5, 41, 67, .30) 55%, rgba(5, 41, 67, .10) 100%);
 }
-/* Extra shade behind the hero text for bright photos (--dest-hero-shade, 0 unless a destination sets it). */
-.heroShade::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(4 22 36 / var(--dest-hero-shade, 0)) 0%, rgb(4 22 36 / calc(var(--dest-hero-shade, 0) * .55)) 42%, rgb(4 22 36 / 0) 68%); }
+@media (min-width: 768px) {
+  .heroShade { background: linear-gradient(90deg, rgba(5, 41, 67, .62) 0%, rgba(5, 41, 67, .40) 28%, rgba(5, 41, 67, .12) 46%, rgba(5, 41, 67, 0) 58%); }
+}
 .heroInner { position: relative; width: 100%; }
-.crumbs ol { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: rgb(255 255 255 / .85); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: rgb(255 255 255 / .85); text-shadow: 0 1px 10px rgba(5, 41, 67, .55); }
 .crumbs li + li::before { content: '›'; margin-right: 6px; opacity: .7; }
 .crumbs a { color: #fff; text-underline-offset: 3px; }
 .crumbs a:hover { text-decoration: underline; }
 .crumbs [aria-current] { font-weight: 600; }
-.heroKicker { margin: 22px 0 0; font-size: 12.5px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--dest-accent-dark, var(--brand-gold)); }
+.heroKicker { margin: 22px 0 0; font-size: 12.5px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--dest-accent-dark, var(--brand-gold)); text-shadow: 0 1px 10px rgba(5, 41, 67, .55); }
 .heroTitle {
   max-width: 14ch; margin: 10px 0 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-weight: 500;
-  font-size: clamp(2.5rem, 1.6rem + 4vw, 4.6rem); line-height: 1.02; letter-spacing: -.015em; text-shadow: 0 2px 24px rgb(0 0 0 / .25);
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 4.6rem); line-height: 1.02; letter-spacing: -.015em; text-shadow: 0 2px 18px rgba(5, 41, 67, .45);
 }
 .heroTitle em { font-style: italic; color: var(--dest-accent-dark, var(--brand-accent)); }
-.heroIntro { max-width: 46ch; margin: 16px 0 0; font-size: clamp(15px, .9rem + .3vw, 17.5px); line-height: 1.6; color: rgb(255 255 255 / .82); }
+.heroIntro { max-width: 46ch; margin: 16px 0 0; font-size: clamp(15px, .9rem + .3vw, 17.5px); line-height: 1.6; color: rgb(255 255 255 / .82); text-shadow: 0 2px 18px rgba(5, 41, 67, .45); }
 
 .search {
   position: relative; display: flex; align-items: center; max-width: 620px; min-height: 60px; margin-top: 26px; padding: 6px 6px 6px 50px;
@@ -80,7 +84,7 @@
 .scrollCue svg { animation: nudge 1.8s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(5px); } }
 @media (min-width: 1024px) { .scrollCue { display: flex; } }
-.heroCredit { position: absolute; right: 16px; bottom: 44px; margin: 0; font-size: 11px; color: rgb(255 255 255 / .7); }
+.heroCredit { position: absolute; right: 16px; bottom: 44px; margin: 0; font-size: 11px; color: rgb(255 255 255 / .7); text-shadow: 0 1px 6px rgba(5, 41, 67, .7); }
 
 /* ── Facts strip (overlaps the hero by 32px) ─────────────────────── */
 .facts {

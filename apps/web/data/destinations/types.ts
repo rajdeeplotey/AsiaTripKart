@@ -18,6 +18,8 @@ export type ImageMeta = {
   blurDataURL?: string;
   /** Centre of the subject as fractions of the photo; photos are positioned around it when cropped. */
   focal?: { fx: number; fy: number };
+  /** The object-position on phones, when it differs (the owner's covers keep their subject in view there). */
+  focalSm?: { fx: number; fy: number };
   credit: { photographer: string; profile: string | null; source: string; licence?: string };
 };
 

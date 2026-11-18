@@ -92,7 +92,7 @@ export function getDestination(slug: string): DestinationData | undefined {
   // The owner's cover photo (scripts/destination-covers.mjs), when the destination has one, is its hero.
   const cover = (COVERS as Record<string, Record<string, ImageMeta>>)[slug];
   const images = { ...assets.images, ...cover, ...sitePhotos(packages.flatMap((p) => p.images.filter((k) => k.startsWith('site:')).map((k) => k.slice(5)))) };
-  const withCover = cover ? { ...config, hero: { image: 'cover', mobileImage: 'cover-mobile' } } : config;
+  const withCover = cover ? { ...config, hero: { image: 'cover' } } : config;
   const data = { config: withCover, packages, images, map: assets.map };
   cache.set(slug, data);
   return data;

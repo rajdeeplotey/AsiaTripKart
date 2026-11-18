@@ -133,7 +133,6 @@ export const sriLanka: DestinationConfig = {
     color: '#2E6B3F',
     onDark: '#F2B544',
     motif: { name: 'tea sprig line', svg: MOTIF, size: 24 },
-    effect: 'mist',
   },
   seo: {
     title: 'Sri Lanka Tour Packages 2026–27: Kandy, Ella, Bentota & More',

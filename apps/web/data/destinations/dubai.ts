@@ -97,7 +97,6 @@ export const dubai: DestinationConfig = {
     color: '#8C5E16',
     onDark: '#E6BE72',
     motif: { name: 'lattice screen', svg: LATTICE, size: 24 },
-    effect: 'shimmer',
   },
   seo: {
     title: 'Dubai Tour Packages 2026–27: Burj Khalifa, Dubai Creek, Desert & More',
