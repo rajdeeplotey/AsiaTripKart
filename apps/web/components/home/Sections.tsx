@@ -176,6 +176,14 @@ export function Reviews() {
 }
 
 /* 12 · Travel stories */
+// This section's own photos (Pexels, credits in public/images/stories/CREDITS.md), by article; the shared photo
+// keys in lib/content.ts stay as they are for the other sections that use them.
+const STORY_IMAGES: Record<string, { src: string; alt: string }> = {
+  fuji: { src: '/images/stories/japan-cherry-blossoms.webp', alt: 'Cherry blossom trees in full bloom over the canal on the Philosopher’s Path in Kyoto, Japan' },
+  r_central: { src: '/images/stories/uzbekistan-silk-road.webp', alt: 'Tiled arches in the sunlit courtyard of the Kalyan Mosque in Bukhara, Uzbekistan' },
+  bhutan: { src: '/images/stories/bhutan-first-timers.webp', alt: 'Punakha Dzong beside the Mo Chhu river under a blue sky in Punakha, Bhutan' },
+};
+
 export function Stories() {
   return (
     <section className="section bg-surface" aria-label="Travel stories">
@@ -183,12 +191,12 @@ export function Stories() {
         <SectionHeading eyebrow="Travel stories" title="Guides from our destination experts" action={{ label: 'Read the blog', href: '/#stories' }} />
         <ul className="grid gap-6 md:grid-cols-3">
           {stories.map((s) => {
-            const p = photo(s.photo);
+            const p = STORY_IMAGES[s.photo] ?? photo(s.photo);
             return (
               <li key={s.title}>
                 <Link href="/#stories" className="group block">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-card">
-                    <Image src={p.src} alt={p.alt} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Image src={p.src} alt={p.alt} fill sizes="(max-width: 900px) 100vw, 33vw" quality={88} className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <p className="eyebrow mt-4">{s.tag} · {s.minutes} min read</p>
                   <h3 className="mt-1 font-display text-h4 leading-snug group-hover:text-primary">{s.title}</h3>
