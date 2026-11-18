@@ -1,9 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  BadgeIndianRupee, Binoculars, Flower2, Gem, Headset, Heart, Landmark, MapPinned, Mountain,
-  PartyPopper, Quote, ReceiptText, ShieldCheck, Ship, Sparkles, Star, Users, WalletCards, type LucideIcon,
-} from 'lucide-react';
+import { Quote, Star } from 'lucide-react';
 import {
   activities,
   destinations,
@@ -11,24 +8,12 @@ import {
   MONTHS,
   reviews,
   stories,
-  valueProps,
 } from '@/lib/content';
 import { listingHref } from '@/lib/destination-links';
 import { photo } from '@/lib/images';
 import { ThingsToDoRow, type ActivityItem } from './ThingsToDoRow';
 import ttd from './things-to-do.module.css';
 import { Rating, SectionHeading } from '@/components/ui/Primitives';
-
-// Icon keys come from CMS data (themes, value props); unknown keys fall back to Sparkles.
-const ICONS: Record<string, LucideIcon> = {
-  Heart, Users, Mountain, Gem, Landmark, Flower2, PartyPopper, Binoculars, Ship,
-  MapPinned, BadgeIndianRupee, ReceiptText, Headset, WalletCards, ShieldCheck,
-};
-
-function Icon({ name, className }: { name: string; className?: string }) {
-  const C = ICONS[name] ?? Sparkles;
-  return <C aria-hidden className={className} />;
-}
 
 /* 3 · Trending destinations: a client component, for its region tabs and card row */
 export { TrendingDestinations } from './TrendingDestinations';
@@ -77,27 +62,8 @@ export function ThingsToDo() {
   );
 }
 
-/* 8 · Why book with us */
-export function WhyUs() {
-  return (
-    <section className="section container-av pb-0 lg:pb-0" aria-label="Why book with us">
-      <SectionHeading eyebrow="Why AsiaTripKart" title="Travel with people who know Asia" />
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {valueProps.map((v) => (
-          <li key={v.title} className="flex gap-4 rounded-card border border-line bg-surface p-6">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-pill bg-primary-50 text-primary">
-              <Icon name={v.icon} className="h-6 w-6" />
-            </span>
-            <div>
-              <h3 className="font-body text-body font-bold text-ink-900">{v.title}</h3>
-              <p className="mt-1 text-small">{v.body}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+/* 8 · Why book with us: its own file (decoration, icons and the card styles) */
+export { WhyUs } from './WhyUs';
 
 /* 10 · Seasonal picks */
 export function SeasonalPicks() {

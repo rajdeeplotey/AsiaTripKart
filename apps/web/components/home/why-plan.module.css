@@ -1,0 +1,287 @@
+/* "Why AsiaTripKart" + "Plan my trip" (homepage). Colours from the site tokens; navy and amber as in the brief. */
+.scope {
+  --wp-navy: #052943;
+  --wp-green: var(--brand-primary, #0f6b5c);
+  --wp-mint: #e3f3ec;
+  --wp-amber: #fcb213;
+  --wp-grey: #4b5563;
+  --wp-shadow: 0 10px 30px -18px rgba(5, 41, 67, 0.35);
+  --wp-shadow-hover: 0 18px 36px -18px rgba(5, 41, 67, 0.45);
+  position: relative;
+  overflow: hidden;
+  padding-block: 48px 40px;
+}
+@media (min-width: 1024px) {
+  .scope { padding-block: 80px 56px; }
+}
+
+/* ---------- Decoration (aria-hidden, never behind text or cards) ---------- */
+.deco { position: absolute; pointer-events: none; z-index: 0; }
+.mountains {
+  top: 0;
+  right: 0;
+  width: min(60vw, 900px);
+  height: 230px;
+  color: #6f8f99;
+}
+.flight { top: 26px; right: max(24px, calc((100vw - 80rem) / 2 + 2rem)); width: 300px; height: 96px; color: #b5a993; }
+.palmLeft,
+.palmRight { display: none; color: #5f8668; }
+.palmLeft { left: 0; top: 150px; width: 150px; height: 230px; }
+.palmRight { right: 0; top: 270px; width: 150px; height: 230px; }
+/* Palms sit in the page gutter (outside the container's content box), so they never reach the heading or cards;
+   they grow with the gutter on wide screens. */
+@media (min-width: 1400px) {
+  .palmLeft,
+  .palmRight { display: block; width: clamp(0px, (100vw - 80rem) / 2 + 2rem - 6px, 190px); }
+}
+@media (max-width: 899px) {
+  .flight { display: none; }
+  .mountains { width: 100%; height: 150px; opacity: 0.7; }
+}
+.inner { position: relative; z-index: 1; }
+
+/* ---------- Heading ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wp-green);
+}
+.eyebrow::after { content: ''; width: 34px; height: 2px; border-radius: 2px; background: currentColor; }
+.title {
+  margin-top: 10px;
+  max-width: 52rem;
+  color: var(--wp-navy);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.625rem);
+  line-height: 1.18;
+}
+.accent { position: relative; display: inline-block; color: var(--wp-green); font-weight: 800; font-style: italic; }
+.swoosh { position: absolute; left: -4%; bottom: -0.32em; width: 108%; height: 0.42em; color: var(--wp-amber); pointer-events: none; }
+
+/* ---------- Reason cards ---------- */
+.grid { display: grid; gap: 12px; margin-top: 28px; list-style: none; padding: 0; }
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 40px; }
+}
+@media (min-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 20px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--wp-shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+a.card:hover { transform: translateY(-2px); box-shadow: var(--wp-shadow-hover); }
+a.card:focus-visible { outline: 3px solid var(--wp-green); outline-offset: 3px; }
+.badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--wp-mint);
+  color: var(--wp-green);
+}
+.badge svg { width: 28px; height: 28px; }
+.cardText { flex: 1; min-width: 0; }
+.cardTitle { font-family: var(--font-body); font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--wp-navy); }
+.cardBody { margin-top: 4px; font-size: 0.8125rem; line-height: 1.5; color: var(--wp-grey); }
+.arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--wp-navy);
+  box-shadow: 0 0 0 1px #e6e2da, 0 4px 10px -6px rgba(5, 41, 67, 0.4);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.arrow svg { width: 15px; height: 15px; }
+a.card:hover .arrow,
+a.card:focus-visible .arrow { background: var(--wp-green); color: #fff; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .arrow { transition: none; }
+  a.card:hover { transform: none; }
+}
+
+/* ---------- Plan my trip ---------- */
+.planSection { padding-block: 16px 48px; }
+@media (min-width: 1024px) { .planSection { padding-block: 24px 80px; } }
+.plan {
+  display: grid;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 30px 60px -30px rgba(5, 41, 67, 0.35), 0 8px 20px -12px rgba(5, 41, 67, 0.18);
+}
+@media (min-width: 900px) {
+  /* ~44px wider than the card grid on each side, as far as the page gutter allows */
+  .plan {
+    grid-template-columns: 51fr 49fr;
+    margin-inline: calc(-1 * clamp(0px, (100vw - 80rem) / 2 + 2rem - 24px, 44px));
+    min-height: 470px;
+  }
+}
+.photo { position: relative; height: 230px; }
+@media (min-width: 900px) { .photo { height: auto; min-height: 100%; } }
+.photo img { object-fit: cover; object-position: 50% 40%; }
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(30deg, rgba(5, 41, 67, 0.92) 0%, rgba(5, 41, 67, 0.55) 38%, rgba(5, 41, 67, 0) 68%),
+    linear-gradient(to top, rgba(5, 41, 67, 0.55), rgba(5, 41, 67, 0) 45%);
+}
+.photoText { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px; color: #fff; }
+@media (min-width: 900px) { .photoText { padding: 40px; } }
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wp-amber);
+}
+.kicker::before { content: ''; width: 28px; height: 2px; border-radius: 2px; background: currentColor; }
+.photoHead {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1rem + 1.4vw, 2.125rem);
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(5, 41, 67, 0.35);
+}
+.photoHead > span { display: block; }
+.amber { color: var(--wp-amber); }
+
+.form { padding: 24px 20px 26px; }
+@media (min-width: 900px) { .form { padding: 34px 32px 30px; display: flex; flex-direction: column; } }
+.formBody { display: flex; flex: 1; flex-direction: column; }
+.formTitle { margin-top: 8px; color: var(--wp-navy); font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem); line-height: 1.25; }
+.green { color: var(--wp-green); }
+
+/* Stepper */
+.stepper { position: relative; margin-top: 22px; }
+.steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.track { position: absolute; top: 15px; left: 16px; right: 16px; height: 2px; border-radius: 2px; background: #e5e7eb; }
+.trackFill { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--wp-green); transition: width 0.3s ease; }
+.step { position: relative; display: flex; flex-direction: column; gap: 8px; font-size: 0.8125rem; color: #5b6470; }
+.step:nth-child(1) { align-items: flex-start; text-align: left; }
+.step:nth-child(2) { align-items: center; text-align: center; }
+.step:nth-child(3) { align-items: flex-end; text-align: right; }
+.dot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #eef0f2;
+  color: #5b6470;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  box-shadow: 0 0 0 4px #fff;
+}
+.dot svg { width: 16px; height: 16px; }
+.current .dot,
+.finished .dot { background: var(--wp-green); color: #fff; }
+.current { color: var(--wp-green); font-weight: 700; }
+.finished { color: var(--wp-navy); }
+
+/* Fields */
+.fields { margin-top: 22px; display: grid; gap: 16px; }
+.searchField { position: relative; display: block; }
+.searchField svg { position: absolute; left: 18px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: #6b7280; pointer-events: none; }
+.pill {
+  width: 100%;
+  height: 46px;
+  padding: 0 20px 0 46px;
+  border: 1px solid #d6d3cd;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--wp-navy);
+  font-size: 0.9375rem;
+}
+.pill::placeholder { color: #6b7280; }
+.pill:focus-visible,
+.input:focus-visible { outline: none; border-color: var(--wp-green); box-shadow: 0 0 0 3px rgba(15, 107, 92, 0.25); }
+.label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--wp-navy); }
+.input {
+  margin-top: 6px;
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid #d6d3cd;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--wp-navy);
+}
+.twoCol { display: grid; gap: 16px; }
+@media (min-width: 560px) { .twoCol { grid-template-columns: 1fr 1fr; } }
+.consent { display: flex; align-items: flex-start; gap: 12px; font-size: 0.8125rem; color: var(--wp-grey); }
+.consent input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: var(--wp-green); }
+
+/* Trip style chips */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #d6d3cd;
+  border-radius: 999px;
+  background: #fff;
+  color: #374151;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+@media (min-width: 900px) { .chip span { min-height: 40px; } }
+.chip svg { width: 16px; height: 16px; flex: none; }
+.chip:hover span { border-color: #9ca3af; }
+.chip input:checked + span { background: var(--wp-mint); border-color: var(--wp-green); color: var(--wp-green); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--wp-green); outline-offset: 2px; }
+
+/* Actions */
+.actions { display: flex; flex-direction: column-reverse; gap: 12px; margin-top: 22px; }
+@media (min-width: 900px) { .actions { margin-top: auto; padding-top: 24px; flex-direction: row; align-items: center; justify-content: space-between; } }
+.back { min-height: 44px; font-size: 0.875rem; font-weight: 600; color: var(--wp-grey); }
+.back:hover { color: var(--wp-green); }
+.back:focus-visible { outline: 3px solid var(--wp-green); outline-offset: 2px; border-radius: 6px; }
+.submit { width: 100%; min-height: 48px; padding-inline: 28px; }
+.submit:focus-visible { outline: 3px solid var(--wp-navy); outline-offset: 3px; }
+.submit svg { width: 16px; height: 16px; }
+@media (min-width: 900px) { .submit { width: auto; margin-left: auto; } }
+.done { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px 0; text-align: center; }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
