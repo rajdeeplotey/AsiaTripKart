@@ -35,3 +35,14 @@ export const TRIP_IMAGES: Record<string, Img> = {
   'kerala-backwaters-hills': { src: '/images/themes/trips/kerala-backwaters-hills.webp', alt: 'Kerala: Munnar, Thekkady & Backwaters: tea plantations on the hills of Munnar' },
   'sri-lanka-hill-country-coast': { src: '/images/themes/trips/sri-lanka-hill-country-coast.webp', alt: 'Sri Lanka: Hill Country & South Coast: the Nine Arch Bridge in the forest at Ella', focus: '50% 70%' },
 };
+
+/**
+ * Honeymoon theme only: the owner's photo (public/traveltheme: a WebP copy of 2.png) for its Thailand trip, by package
+ * slug. Bali and Maldives keep this section's stock photos (TRIP_IMAGES). The same trip under other themes, and
+ * everywhere else on the site, keeps its usual photo. focus (desktop): the panels are narrower than this 16:9 photo, so
+ * only x moves; focusSm (phone strips): wider, so only y moves. lift raises the photo so the couple clears the curve
+ * (capped per panel position by ThemeHorizon.module.css). A warm sunset photo already: no colour grade is applied.
+ */
+export const HONEYMOON_IMAGES: Record<string, Img> = {
+  'phuket-krabi-island-hopper': { src: '/traveltheme/2.webp', alt: 'Phuket & Krabi Island Hopper', focus: '52% 50%', focusSm: '50% 75%', lift: '13%', quality: 88 },
+};

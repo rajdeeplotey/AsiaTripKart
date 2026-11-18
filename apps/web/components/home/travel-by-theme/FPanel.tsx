@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, CSSProperties } from 'react';
 import type { PanelItem } from './useThemeStage';
 import p from './panel.module.css';
 
@@ -28,6 +28,7 @@ export function FPanel({
   sizes?: string;
   linkProps?: Omit<ComponentProps<'a'>, 'href'>;
 }) {
+  const { src, focus, focusSm, lift, quality } = item.img;
   return (
     <Link
       href={item.href}
@@ -36,8 +37,16 @@ export function FPanel({
       style={{ animationDelay: `${index * 110}ms` }}
       {...linkProps}
     >
-      <span className={p.media}>
-        <Image src={item.img.src} alt="" fill sizes={sizes} className="object-cover" style={item.img.focus ? { objectPosition: item.img.focus } : undefined} />
+      <span className={p.media} style={lift ? ({ '--lift': lift } as CSSProperties) : undefined}>
+        <Image
+          src={src}
+          alt=""
+          fill
+          sizes={sizes}
+          quality={quality}
+          className={focusSm ? `object-cover ${p.pos}` : 'object-cover'}
+          style={focusSm ? ({ '--pos': focus, '--pos-sm': focusSm } as CSSProperties) : focus ? { objectPosition: focus } : undefined}
+        />
       </span>
       <span className={p.text}>
         <span className={p.no}>{String(index + 1).padStart(2, '0')}</span>

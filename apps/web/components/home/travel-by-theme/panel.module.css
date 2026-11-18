@@ -35,6 +35,33 @@
   transform: scale(1.05);
 }
 
+/* A photo with a lift (Img.lift) sits that far up its panel on desktop, so its subject clears what covers the panel's
+   bottom. The strip it leaves at the bottom must stay hidden, so the layout caps it: --lift-cap-edge for the first and
+   last panels, --lift-cap for the others (both 0 unless the layout sets them). */
+@media (min-width: 901px) {
+  .media {
+    --lift-now: min(var(--lift, 0%), var(--lift-cap, 0%));
+    top: calc(var(--lift-now) * -1);
+    bottom: var(--lift-now);
+  }
+
+  .fpan:first-child .media,
+  .fpan:last-child .media {
+    --lift-now: min(var(--lift, 0%), var(--lift-cap-edge, 0%));
+  }
+}
+
+/* Per-breakpoint object-position (Img.focus / Img.focusSm). */
+.pos {
+  object-position: var(--pos, 50% 50%);
+}
+
+@media (max-width: 900px) {
+  .pos {
+    object-position: var(--pos-sm, var(--pos, 50% 50%));
+  }
+}
+
 .fpan::before {
   content: '';
   position: absolute;

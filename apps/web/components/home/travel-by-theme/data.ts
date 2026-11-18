@@ -1,10 +1,15 @@
 import { formatINR, packages, themes } from '@/lib/content';
 import { photo } from '@/lib/images';
-import { RING_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme-images';
+import { HONEYMOON_IMAGES, RING_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme-images';
 
 /* Data for the Travel by theme section (TravelByTheme). Server-side only: the section receives plain objects as props. */
 
-export type Img = { src: string; alt: string; focus?: string };
+/**
+ * focus: object-position (all sizes, or desktop only when focusSm is set). focusSm: object-position in the phone strips
+ * (900px and under). lift: how far the photo sits above the panel's bottom on desktop, as a % of the panel's height,
+ * capped by the layout (ThemeHorizon.module.css) to what its curve hides. quality: next/image quality (images.qualities).
+ */
+export type Img = { src: string; alt: string; focus?: string; focusSm?: string; lift?: string; quality?: number };
 export type TripView = { slug: string; title: string; price: string; href: string; img: Img };
 /**
  * img: the ring card photo (portrait). wide: a landscape photo for the theme's single panel when it has no packages.
@@ -75,8 +80,9 @@ export function themeViews(): ThemeView[] {
           price: formatINR(p.price),
           // No package pages exist yet: the listing filtered to this one trip.
           href: `/tour-packages?q=${encodeURIComponent(p.title)}`,
-          // This section's own photo of the place named, else the package's first photo.
-          img: TRIP_IMAGES[p.slug] ?? { src: ph.src, alt: ph.alt },
+          // Under Honeymoon, the owner's honeymoon photo for the trip; else this section's own photo of the place
+          // named; else the package's first photo.
+          img: (t.slug === 'honeymoon' ? HONEYMOON_IMAGES[p.slug] : undefined) ?? TRIP_IMAGES[p.slug] ?? { src: ph.src, alt: ph.alt },
         };
       });
     return {
