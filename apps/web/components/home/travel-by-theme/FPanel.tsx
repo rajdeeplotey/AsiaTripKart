@@ -29,6 +29,7 @@ export function FPanel({
   linkProps?: Omit<ComponentProps<'a'>, 'href'>;
 }) {
   const { src, focus, focusSm, lift, quality } = item.img;
+  const imgSizes = item.img.sizes ?? sizes;
   return (
     <Link
       href={item.href}
@@ -42,7 +43,7 @@ export function FPanel({
           src={src}
           alt=""
           fill
-          sizes={sizes}
+          sizes={imgSizes}
           quality={quality}
           className={focusSm ? `object-cover ${p.pos}` : 'object-cover'}
           style={focusSm ? ({ '--pos': focus, '--pos-sm': focusSm } as CSSProperties) : focus ? { objectPosition: focus } : undefined}

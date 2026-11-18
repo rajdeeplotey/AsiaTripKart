@@ -7,9 +7,9 @@ import { HONEYMOON_IMAGES, RING_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme
 /**
  * focus: object-position (all sizes, or desktop only when focusSm is set). focusSm: object-position in the phone strips
  * (900px and under). lift: how far the photo sits above the panel's bottom on desktop, as a % of the panel's height,
- * capped by the layout (ThemeHorizon.module.css) to what its curve hides. quality: next/image quality (images.qualities).
+ * capped by the layout (ThemeHorizon.module.css) to what its curve hides. quality: next/image quality (images.qualities). sizes: next/image sizes, in place of the section's.
  */
-export type Img = { src: string; alt: string; focus?: string; focusSm?: string; lift?: string; quality?: number };
+export type Img = { src: string; alt: string; focus?: string; focusSm?: string; lift?: string; quality?: number; sizes?: string };
 export type TripView = { slug: string; title: string; price: string; href: string; img: Img };
 /**
  * img: the ring card photo (portrait). wide: a landscape photo for the theme's single panel when it has no packages.
