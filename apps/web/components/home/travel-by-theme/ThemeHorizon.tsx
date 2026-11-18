@@ -93,7 +93,7 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
             <FPanel key={it.key} item={it} index={j} sizes={sizes} linkProps={fade.link(it.href)} />
           ))}
         </div>
-        <div className={s.hz} aria-hidden />
+        <div className={s.hz} data-curve aria-hidden />
         <div className={s.hzg}>
           <div className={`container-av ${s.grid}`}>
             <div className={`${s.l} ${c.swap} ${out ? c.out : ''}`}>

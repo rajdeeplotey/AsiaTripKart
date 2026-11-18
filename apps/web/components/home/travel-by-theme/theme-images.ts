@@ -37,25 +37,25 @@ export const TRIP_IMAGES: Record<string, Img> = {
 };
 
 /**
- * Honeymoon theme only: the owner's photo for its Thailand trip, by package slug: public/traveltheme/2.png, the original,
- * so next/image encodes it only once. Bali and Maldives keep this section's stock photos (TRIP_IMAGES). The same trip
- * under other themes, and everywhere else on the site, keeps its usual photo. focus (desktop): the panels are narrower
- * than this 16:9 photo, so only x moves; focusSm (phone strips): wider, so only y moves. lift raises the photo so the
- * couple clears the curve (capped per panel position by ThemeHorizon.module.css). No colour grade is applied.
+ * Honeymoon theme only, by package slug: the owner's photo for its Thailand trip (public/traveltheme/2.png, the original,
+ * so next/image encodes it only once) and this section's stock photos for Bali and Maldives, each with its focal point
+ * (focal: the subject's centre as fractions of the photo, and the photo's pixel size), so the trip panels centre the
+ * subject in the panel's visible area (focalFit.ts). The same trips under other themes, and everywhere else on the
+ * site, keep their usual photos and positions. No colour grade is applied.
  */
 export const HONEYMOON_IMAGES: Record<string, Img> = {
   'phuket-krabi-island-hopper': {
     src: '/traveltheme/2.png',
     alt: 'Phuket & Krabi Island Hopper',
-    // The couple's left edge (x 735 of 1679) pinned 40px into the panel, at rest and hovered, where the curve is low:
-    // the photo is drawn 179.2cqh wide (cover, the stage's height x 1679/937), so it starts at 40px - 78.45cqh;
-    // clamped between right-aligned (100%) and left-aligned (0%) so it always fills the panel.
-    focus: 'clamp(100%, 40px - 78.45cqh, 0%) 50%',
-    focusSm: '50% 75%',
-    lift: '17%',
+    // The couple and the boat's edge under their feet: x 732–990, y 560–800.
+    focal: { fx: 0.513, fy: 0.726, w: 1679, h: 937, box: [0.436, 0.598, 0.59, 0.854] },
     quality: 90,
     // A panel's photo is drawn as wide as the stage is tall x 1.79 (up to ~1430px with the hover zoom), whatever the
     // panel's width, so 60vw gets a floor: below 2400px wide 60vw alone would fetch a smaller file than is drawn.
     sizes: '(max-width: 900px) 100vw, max(60vw, 1440px)',
   },
+  // The terraces stepping down between the palms.
+  'bali-ubud-seminyak-escape': { ...TRIP_IMAGES['bali-ubud-seminyak-escape']!, focal: { fx: 0.45, fy: 0.45, w: 1400, h: 1050 } },
+  // The curve of overwater villas.
+  'maldives-water-villa-retreat': { ...TRIP_IMAGES['maldives-water-villa-retreat']!, focal: { fx: 0.56, fy: 0.58, w: 1600, h: 1066 } },
 };

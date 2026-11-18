@@ -118,7 +118,7 @@ export function ArchRing({
   const n = String(shown + 1).padStart(2, '0');
 
   return (
-    <div className={`${s.ringbox} ${className ?? ''}`} style={{ '--tint': themes[active]?.tint } as CSSProperties}>
+    <div data-ring className={`${s.ringbox} ${className ?? ''}`} style={{ '--tint': themes[active]?.tint } as CSSProperties}>
       <div
         ref={wrapRef}
         className={s.ringwrap}

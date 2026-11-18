@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ComponentProps, CSSProperties } from 'react';
+import { useRef, type ComponentProps } from 'react';
+import { useFocalFit } from './focalFit';
 import type { PanelItem } from './useThemeStage';
 import p from './panel.module.css';
 
@@ -28,28 +29,35 @@ export function FPanel({
   sizes?: string;
   linkProps?: Omit<ComponentProps<'a'>, 'href'>;
 }) {
-  const { src, focus, focusSm, lift, quality } = item.img;
+  const { src, focus, focal, quality } = item.img;
   const imgSizes = item.img.sizes ?? sizes;
+  const panelRef = useRef<HTMLAnchorElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+  useFocalFit(panelRef, imgRef, textRef, focal);
   return (
     <Link
+      ref={panelRef}
       href={item.href}
       prefetch={false}
       className={p.fpan}
       style={{ animationDelay: `${index * 110}ms` }}
       {...linkProps}
     >
-      <span className={p.media} style={lift ? ({ '--lift': lift } as CSSProperties) : undefined}>
+      <span className={p.media}>
         <Image
+          ref={imgRef}
           src={src}
           alt=""
           fill
           sizes={imgSizes}
           quality={quality}
-          className={focusSm ? `object-cover ${p.pos}` : 'object-cover'}
-          style={focusSm ? ({ '--pos': focus, '--pos-sm': focusSm } as CSSProperties) : focus ? { objectPosition: focus } : undefined}
+          className="object-cover"
+          // With a focal point, useFocalFit takes over once mounted; until then, the focal point as object-position.
+          style={focal ? { objectPosition: `${focal.fx * 100}% ${focal.fy * 100}%` } : focus ? { objectPosition: focus } : undefined}
         />
       </span>
-      <span className={p.text}>
+      <span ref={textRef} className={p.text}>
         <span className={p.no}>{String(index + 1).padStart(2, '0')}</span>
         <b className={p.title} title={item.title}>
           <TwoTone title={item.title} />

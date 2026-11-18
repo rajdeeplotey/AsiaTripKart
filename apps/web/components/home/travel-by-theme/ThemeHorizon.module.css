@@ -110,14 +110,6 @@
   .hz {
     height: 230px;
   }
-
-  /* How far a photo may lift (Img.lift, panel.module.css) while the curve still hides the strip it leaves: at the
-     stage's edges the curve is 45% of its height (103px of 230px; 88px of 196px on a stage under 600px, below), and
-     at least 182px across the middle third (any hover), 28% of a 600–760px stage and 30% of a 480–599px one. */
-  .row {
-    --lift-cap-edge: 100px;
-    --lift-cap: 26%;
-  }
 }
 
 /* Short windows: a tighter heading band (the stage gets the room). The heading keeps its size, as the other section
@@ -145,10 +137,6 @@
 @container (max-height: 599px) {
   .hz {
     height: 196px;
-  }
-
-  .row {
-    --lift-cap-edge: 86px;
   }
 
   .ring {

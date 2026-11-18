@@ -1,15 +1,16 @@
 import { formatINR, packages, themes } from '@/lib/content';
 import { photo } from '@/lib/images';
+import type { Focal } from './focalFit';
 import { HONEYMOON_IMAGES, RING_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme-images';
 
 /* Data for the Travel by theme section (TravelByTheme). Server-side only: the section receives plain objects as props. */
 
 /**
- * focus: object-position (all sizes, or desktop only when focusSm is set). focusSm: object-position in the phone strips
- * (900px and under). lift: how far the photo sits above the panel's bottom on desktop, as a % of the panel's height,
- * capped by the layout (ThemeHorizon.module.css) to what its curve hides. quality: next/image quality (images.qualities). sizes: next/image sizes, in place of the section's.
+ * focus: object-position. focal: the subject's centre and the photo's size; the trip panels then place the subject in
+ * the middle of the panel's visible area (focalFit.ts) instead. quality / sizes: next/image settings in place of the
+ * section's (quality must be one of next.config's images.qualities).
  */
-export type Img = { src: string; alt: string; focus?: string; focusSm?: string; lift?: string; quality?: number; sizes?: string };
+export type Img = { src: string; alt: string; focus?: string; focal?: Focal; quality?: number; sizes?: string };
 export type TripView = { slug: string; title: string; price: string; href: string; img: Img };
 /**
  * img: the ring card photo (portrait). wide: a landscape photo for the theme's single panel when it has no packages.
