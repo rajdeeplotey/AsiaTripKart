@@ -2,16 +2,16 @@
   {
     "key": "hero",
     "file": "hero.jpg",
-    "download": "https://images.pexels.com/photos/19439096/pexels-photo-19439096.jpeg",
-    "source": "https://www.pexels.com/photo/kalan-mosque-in-buhara-in-uzbekistan-19439096/",
+    "download": "https://images.pexels.com/photos/16796308/pexels-photo-16796308.jpeg",
+    "source": "https://www.pexels.com/photo/domes-and-mosaic-buildings-in-mausoleum-in-uzbekistan-16796308/",
     "licence": "Pexels License",
     "photographer": "AXP Photography",
     "profile": "https://www.pexels.com/@axp-photography-500641970",
-    "caption": "Po-i-Kalyan, Bukhara",
-    "alt": "Aerial view over Bukhara’s old town in warm late-day sun: the tall brick Kalyan Minaret and the turquoise dome of the Kalyan Mosque on the right, the twin turquoise domes and tiled portal of the Mir-i-Arab Madrasa on the left, under a clear sky",
+    "caption": "Shah-i-Zinda, Samarkand",
+    "alt": "The Shah-i-Zinda necropolis in Samarkand in bright sun: a tall portal covered in turquoise, cobalt and white glazed tiles on the right, a turquoise-domed mausoleum beside it, and a row of smaller ribbed and patterned domes to the left under a clear blue sky",
     "focal": {
-      "fx": 0.66,
-      "fy": 0.32
+      "fx": 0.72,
+      "fy": 0.42
     },
     "role": "hero"
   },

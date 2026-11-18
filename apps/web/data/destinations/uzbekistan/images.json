@@ -3,17 +3,17 @@
     "src": "/images/destinations/uzbekistan/hero.webp",
     "width": 3840,
     "height": 1372,
-    "alt": "Aerial view over Bukhara’s old town in warm late-day sun: the tall brick Kalyan Minaret and the turquoise dome of the Kalyan Mosque on the right, the twin turquoise domes and tiled portal of the Mir-i-Arab Madrasa on the left, under a clear sky",
-    "caption": "Po-i-Kalyan, Bukhara",
+    "alt": "The Shah-i-Zinda necropolis in Samarkand in bright sun: a tall portal covered in turquoise, cobalt and white glazed tiles on the right, a turquoise-domed mausoleum beside it, and a row of smaller ribbed and patterned domes to the left under a clear blue sky",
+    "caption": "Shah-i-Zinda, Samarkand",
     "focal": {
-      "fx": 0.66,
-      "fy": 0.45979580870499737
+      "fx": 0.72,
+      "fy": 0.5
     },
-    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAYAA4BaJZgCdAEOyiNjoAD+w1ScaRy3fECIC/fDCOtkkZ8n7V1nsoegakcDnAao6qbpLhoBjfFb+MqWm6pSQAAAAA==",
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAYAA4BaJagCdAEOAgWKsuwAAP5bfzt0yhEiokHStAzK6JR+HADsN9WcucZVHYUYKP4NqiD0O2KHGyEQ4vvIIx8AFLAA",
     "credit": {
       "photographer": "AXP Photography",
       "profile": "https://www.pexels.com/@axp-photography-500641970",
-      "source": "https://www.pexels.com/photo/kalan-mosque-in-buhara-in-uzbekistan-19439096/",
+      "source": "https://www.pexels.com/photo/domes-and-mosaic-buildings-in-mausoleum-in-uzbekistan-16796308/",
       "licence": "Pexels License"
     }
   },
@@ -21,13 +21,13 @@
     "src": "/images/destinations/uzbekistan/hero-mobile.webp",
     "width": 1200,
     "height": 1500,
-    "alt": "Aerial view over Bukhara’s old town in warm late-day sun: the tall brick Kalyan Minaret and the turquoise dome of the Kalyan Mosque on the right, the twin turquoise domes and tiled portal of the Mir-i-Arab Madrasa on the left, under a clear sky",
-    "caption": "Po-i-Kalyan, Bukhara",
-    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoAltRiGfAV9OUn1TFBhnAD+ixCUKKH0/WU9Du1k5mHhpuMyDcLqNAbglkN+iwhqSpPcSvwR8CMy71AdhoEF5efphuGwJgvaA1Eq/YKZJbroFQ2XfHZCHtbZF/lg0x4Vt1kTwyvAAAA=",
+    "alt": "The Shah-i-Zinda necropolis in Samarkand in bright sun: a tall portal covered in turquoise, cobalt and white glazed tiles on the right, a turquoise-domed mausoleum beside it, and a row of smaller ribbed and patterned domes to the left under a clear blue sky",
+    "caption": "Shah-i-Zinda, Samarkand",
+    "blurDataURL": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoMjbEEQoUI6F+RIGsgA/UWB9ZTfU0LRB4j1ay7peL03d9F78GyYQv3scba5klJ62S4hJXFj+rAk97W/HhTpFSRD45JPmYwRQ2hzEokCWX/zFDfq+W+tm6mt4cd5nRzj5a4BpQlkPLQUHLEcQZ+oT5E17I7O3NwU5888tEA/gAA=",
     "credit": {
       "photographer": "AXP Photography",
       "profile": "https://www.pexels.com/@axp-photography-500641970",
-      "source": "https://www.pexels.com/photo/kalan-mosque-in-buhara-in-uzbekistan-19439096/",
+      "source": "https://www.pexels.com/photo/domes-and-mosaic-buildings-in-mausoleum-in-uzbekistan-16796308/",
       "licence": "Pexels License"
     }
   },

@@ -9,6 +9,9 @@ import { maldives } from './maldives';
 import { uzbekistan } from './uzbekistan';
 import { sriLanka } from './sri-lanka';
 import { japan } from './japan';
+import { nepal } from './nepal';
+import { bhutan } from './bhutan';
+import { singapore } from './singapore';
 import type { DestinationConfig } from './types';
 
-export const DESTINATIONS: DestinationConfig[] = [thailand, vietnam, dubai, bali, maldives, uzbekistan, sriLanka, japan];
+export const DESTINATIONS: DestinationConfig[] = [thailand, vietnam, dubai, bali, maldives, uzbekistan, sriLanka, japan, nepal, bhutan, singapore];

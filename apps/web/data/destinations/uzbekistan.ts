@@ -88,7 +88,7 @@ export const uzbekistan: DestinationConfig = {
   places: {
     Tashkent: { blurb: 'Uzbekistan’s capital and largest city: the Hazrati Imam complex in the old city, and a metro whose stations each carry their own artwork.', image: 'mosaic-3' },
     Samarkand: { blurb: 'A UNESCO-listed Silk Road city: the three tiled madrasas of the Registan, the Shah-i-Zinda necropolis and Timur’s Gur-e-Amir mausoleum.', image: 'mosaic-1' },
-    Bukhara: { blurb: 'A UNESCO-listed old town around the 12th-century Kalyan Minaret and Po-i-Kalyan complex, the Ark fortress and the Lyab-i Hauz pool.', image: 'hero' },
+    Bukhara: { blurb: 'A UNESCO-listed old town around the 12th-century Kalyan Minaret and Po-i-Kalyan complex, the Ark fortress and the Lyab-i Hauz pool.', image: 'mosaic-2' },
     Khiva: { blurb: 'Its walled inner town, Itchan Kala, keeps mud-brick walls, madrasas and the unfinished, tiled Kalta Minor minaret; the nearest airport is Urgench.' },
     Shakhrisabz: { blurb: 'Timur’s birthplace, about 80 km south of Samarkand, with the surviving gate towers of his Ak-Saray summer palace.' },
   },
@@ -141,7 +141,6 @@ export const uzbekistan: DestinationConfig = {
     color: '#1B6A8F',
     onDark: '#5FD0D3',
     motif: { name: 'eight-point tile star (girih line)', svg: MOTIF, size: 28 },
-    heroShade: 0.4,
   },
   seo: {
     title: 'Uzbekistan Tour Packages 2026–27: Samarkand, Bukhara, Tashkent & More',

@@ -15,6 +15,9 @@ const COUNTRY_PAGES: Record<string, { href: string; styles: readonly string[] }>
   uzbekistan: { href: '/destinations/uzbekistan', styles: ['adventure', 'luxury'] },
   'sri lanka': { href: '/destinations/sri-lanka', styles: ['family', 'wildlife'] },
   japan: { href: '/destinations/japan', styles: ['luxury', 'festival'] },
+  nepal: { href: '/destinations/nepal', styles: ['pilgrimage', 'adventure', 'budget'] },
+  bhutan: { href: '/destinations/bhutan', styles: ['pilgrimage', 'adventure', 'wellness'] },
+  singapore: { href: '/destinations/singapore', styles: [] },
 };
 
 /** Other names the site uses for a destination with its own page (catalogue countries, menu searches). */

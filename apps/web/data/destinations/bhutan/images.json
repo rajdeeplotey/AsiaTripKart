@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/images/destinations/bhutan/hero.webp",
+    "width": 3840,
+    "height": 1372,
+    "alt": "Punakha Dzong, a large whitewashed fortress-monastery with tiered red and gold roofs, beside the Mo Chhu river among trees, with forested hills, blue sky and white clouds behind and a covered wooden bridge in the distance",
+    "caption": "Punakha Dzong",
+    "focal": {
+      "fx": 0.66,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAYAA4BaJZgCdAEO7WqNfgAA9qXTzsuF1CHKjMovoRNy/vcunaXkg6Md0KNV5XtIH9UprUIyAAAA",
+    "credit": {
+      "photographer": "Pema Gyamtsho",
+      "profile": "https://unsplash.com/@pgyamtsho",
+      "source": "https://unsplash.com/photos/EG9Xtwx1NJM",
+      "licence": "Unsplash License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/bhutan/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Punakha Dzong, a large whitewashed fortress-monastery with tiered red and gold roofs, beside the Mo Chhu river among trees, with forested hills, blue sky and white clouds behind and a covered wooden bridge in the distance",
+    "caption": "Punakha Dzong",
+    "blurDataURL": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JagCdACLL9vt9bYAXlnVC+gAA/sXLKK+RSuujhukseSuBrxRFFaJqZQqS2cn1CfUVspZA5ld9jz0poq3h0jxyZTMk8KulccYqSaAYDq7Fr/ARgYX1Z0PSGXsYAwGPjhY2aY0u/oAAAA==",
+    "credit": {
+      "photographer": "Pema Gyamtsho",
+      "profile": "https://unsplash.com/@pgyamtsho",
+      "source": "https://unsplash.com/photos/EG9Xtwx1NJM",
+      "licence": "Unsplash License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/bhutan/mosaic-1.webp",
+    "width": 2000,
+    "height": 1333,
+    "alt": "Paro Taktsang (Tiger’s Nest) monastery, white buildings with red-brown and gold roofs, built into a sheer grey cliff face above a forested valley, with the stepped path leading up to it",
+    "caption": "Tiger’s Nest, Paro",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQAAsAA4BaJYwC7ADc+YtfV7uAAP7zNA2Bh/Vtcd58w9lD/QrAo1ANJph4iPFydHku8qpg75T3hjuwfgDiKDgAAAA=",
+    "credit": {
+      "photographer": "Raimond Klavins",
+      "profile": "https://unsplash.com/@raimondklavins",
+      "source": "https://unsplash.com/photos/white-and-brown-concrete-house-on-top-of-mountain-during-daytime-Med8BHIsmRU",
+      "licence": "Unsplash License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/bhutan/mosaic-2.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Tashichho Dzong in Thimphu, a wide white fortress with dark red upper storeys and gold-topped towers, beyond golden ripening rice terraces, with forested hills and low cloud behind",
+    "caption": "Tashichho Dzong, Thimphu",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.62
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJbACdAEO1N7N4AD+7+8SndjzyZx78jWlNEg4uIwCsjIsy/6nGoVY9/0FtIKniK6u/BtAAAA=",
+    "credit": {
+      "photographer": "Pema Gyamtsho",
+      "profile": "https://unsplash.com/@pgyamtsho",
+      "source": "https://unsplash.com/photos/brown-wooden-house-on-green-grass-field-near-green-mountains-under-white-clouds-during-daytime-QkbIxJhALtk",
+      "licence": "Unsplash License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/bhutan/mosaic-3.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Close view of Punakha Dzong’s white walls, red band with round white medallions, carved wooden windows and gold-roofed towers rising above trees on the stone riverbank, with blue-green river water in front and blue sky",
+    "caption": "Punakha Dzong",
+    "focal": {
+      "fx": 0.4,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAsAA4BaJZgCdAEembQ+fM7wAPKnpSu+xVp5lkQNqxs0ZgX79lkHWNhaK+2IpOWtg29PPs/dv/rD1KuwKSDVd+LIX04nRqGiwQAA",
+    "credit": {
+      "photographer": "Raimond Klavins",
+      "profile": "https://unsplash.com/@raimondklavins",
+      "source": "https://unsplash.com/photos/brown-and-white-house-near-body-of-water-during-daytime-RIv4CLslgx0",
+      "licence": "Unsplash License"
+    }
+  }
+}
