@@ -36,6 +36,10 @@ import JORDAN_IMAGES from '@/data/destinations/jordan/images.json';
 import JORDAN_MAP from '@/data/destinations/jordan/map.json';
 import TURKEY_IMAGES from '@/data/destinations/turkey/images.json';
 import TURKEY_MAP from '@/data/destinations/turkey/map.json';
+import KERALA_IMAGES from '@/data/destinations/kerala/images.json';
+import KERALA_MAP from '@/data/destinations/kerala/map.json';
+import KAZAKHSTAN_IMAGES from '@/data/destinations/kazakhstan/images.json';
+import KAZAKHSTAN_MAP from '@/data/destinations/kazakhstan/map.json';
 import { PACKAGES as THAILAND_PACKAGES } from '@/data/thailand/packages';
 import { DESTINATIONS } from '@/data/destinations';
 import type { DestinationConfig, ImageMeta, MapData, Package } from '@/data/destinations/types';
@@ -68,6 +72,8 @@ const ASSETS: Record<string, { images: Record<string, ImageMeta>; map: MapData }
   georgia: { images: GEORGIA_IMAGES as Record<string, ImageMeta>, map: GEORGIA_MAP as MapData },
   jordan: { images: JORDAN_IMAGES as Record<string, ImageMeta>, map: JORDAN_MAP as MapData },
   turkey: { images: TURKEY_IMAGES as Record<string, ImageMeta>, map: TURKEY_MAP as MapData },
+  kerala: { images: KERALA_IMAGES as Record<string, ImageMeta>, map: KERALA_MAP as MapData },
+  kazakhstan: { images: KAZAKHSTAN_IMAGES as Record<string, ImageMeta>, map: KAZAKHSTAN_MAP as MapData },
 };
 
 const cache = new Map<string, DestinationData>();

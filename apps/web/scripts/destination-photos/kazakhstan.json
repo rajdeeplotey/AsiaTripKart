@@ -1,0 +1,82 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://images.pexels.com/photos/39859360/pexels-photo-39859360.jpeg",
+    "source": "https://www.pexels.com/photo/stunning-rock-formations-in-charyn-canyon-39859360/",
+    "licence": "Pexels License",
+    "photographer": "Necip Duman",
+    "profile": "https://www.pexels.com/@necip-duman-3299706",
+    "caption": "Charyn Canyon",
+    "alt": "Tall, layered red-sandstone rock towers of Charyn Canyon lit by low sun, with a grassy slope at their foot and a deep blue sky with a few small clouds",
+    "focal": {
+      "fx": 0.62,
+      "fy": 0.4
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/34293565/pexels-photo-34293565.jpeg",
+    "source": "https://www.pexels.com/photo/stunning-view-of-big-almaty-lake-in-kazakhstan-34293565/",
+    "licence": "Pexels License",
+    "photographer": "Ethan Brooke",
+    "profile": "https://www.pexels.com/@ethan-brooke-1123775",
+    "caption": "Big Almaty Lake",
+    "alt": "Turquoise Big Almaty Lake below a valley of dark spruce forest and snow-dusted peaks, with dry autumn grass on the shore in the foreground and white clouds in a blue sky",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.55
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/33452166/pexels-photo-33452166.jpeg",
+    "source": "https://www.pexels.com/photo/scenic-view-of-kolsai-lake-in-kazakhstan-33452166/",
+    "licence": "Pexels License",
+    "photographer": "Naimish Verma",
+    "profile": "https://www.pexels.com/@naimish17",
+    "caption": "Kolsai Lakes",
+    "alt": "Lower Kolsai Lake winding between steep spruce-forested slopes in warm late-afternoon light, with small boats on the water and a wooden boardwalk and viewpoint above the shore",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.45
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/27706773/pexels-photo-27706773.jpeg",
+    "source": "https://www.pexels.com/photo/a-city-with-mountains-in-the-background-and-a-city-27706773/",
+    "licence": "Pexels License",
+    "photographer": "Radis B",
+    "profile": "https://www.pexels.com/@radis",
+    "caption": "Almaty",
+    "alt": "Almaty’s southern districts of apartment blocks and red-roofed houses among trees, with the green foothills and ridges of the Trans-Ili Alatau rising behind under a pale sky",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.45
+    },
+    "role": "photo"
+  },
+  {
+    "key": "place-astana",
+    "file": "place-astana.jpg",
+    "download": "https://images.pexels.com/photos/18554945/pexels-photo-18554945.jpeg",
+    "source": "https://www.pexels.com/photo/baiterek-in-astana-18554945/",
+    "licence": "Pexels License",
+    "photographer": "Aibek Skakov",
+    "profile": "https://www.pexels.com/@aibek-skakov-418917601",
+    "caption": "Bayterek, Astana",
+    "alt": "The top of Astana’s Bayterek tower: a golden glass sphere held in a white lattice of steel branches against a soft blue sky",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "role": "photo"
+  }
+]

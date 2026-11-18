@@ -19,6 +19,8 @@ import { cambodia } from './cambodia';
 import { georgia } from './georgia';
 import { jordan } from './jordan';
 import { turkey } from './turkey';
+import { kerala } from './kerala';
+import { kazakhstan } from './kazakhstan';
 import type { DestinationConfig } from './types';
 
-export const DESTINATIONS: DestinationConfig[] = [thailand, vietnam, dubai, bali, maldives, uzbekistan, sriLanka, japan, nepal, bhutan, singapore, malaysia, southKorea, kashmir, cambodia, georgia, jordan, turkey];
+export const DESTINATIONS: DestinationConfig[] = [thailand, vietnam, dubai, bali, maldives, uzbekistan, sriLanka, japan, nepal, bhutan, singapore, malaysia, southKorea, kashmir, cambodia, georgia, jordan, turkey, kerala, kazakhstan];
