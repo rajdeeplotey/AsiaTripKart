@@ -7,11 +7,10 @@ import s from './why-plan.module.css';
 
 const STEPS = ['Destination', 'Dates & Budget', 'Contact'] as const;
 
-/* Pexels photo, credits in public/images/plan/CREDITS.md */
-const PHOTO = {
-  src: '/images/plan/guilin-karst-li-river-aerial.jpg',
-  alt: 'Aerial view of the Li River winding between karst peaks near Guilin, China',
-};
+/* The owner's finished picture (1881 × 836): Ha Long Bay with the card's text already lettered on its left half
+   (x 3.9–51.3%, y 31.7–83.7%). Shown untouched; the same words are on the page as visually hidden text, so the image
+   has an empty alt. The CSS keeps that text clear of the form panel at every width. */
+const PICTURE_SRC = '/free.png';
 
 const svg = (d: ReactNode) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{d}</svg>
@@ -52,21 +51,26 @@ export function PlanMyTrip() {
     <section id="plan-my-trip" className={`${s.scope} ${s.planSection} scroll-mt-24`} aria-label="Plan my trip">
       <div className="container-av">
         <div className={s.plan}>
-          {/* The photo fills the whole card; a navy gradient on the left carries the text. */}
+          {/* The picture area: left of the form panel, running under its curved edge. No overlay. */}
           <div className={s.photo}>
-            <Image src={PHOTO.src} alt={PHOTO.alt} fill quality={90} sizes="(max-width: 900px) 100vw, 1200px" loading="lazy" />
-            <div className={s.shade} />
+            <Image
+              src={PICTURE_SRC}
+              alt=""
+              fill
+              // 90 is the highest quality next.config.ts allows (images.qualities); 95 would need a config change.
+              quality={90}
+              // Shown at the picture area's height × 2.25 (cropped on the right): ~610px wide on phones, ~1030–1080px on
+              // tablets, ~900–930px on desktop.
+              sizes="(max-width: 640px) 640px, (max-width: 1099px) 1080px, 940px"
+              loading="lazy"
+            />
           </div>
 
-          <div className={s.planText}>
-            <p className={s.kicker}>Plan my trip</p>
-            <h2 className={s.planTitle}>
-              Free itinerary from a <span className={s.planAccent}>local expert</span>
-            </h2>
-            <p className={s.planLead}>
-              <span>Tell us your dream trip.</span>
-              <span>We will draft it in <strong className={s.amber}>24 hours.</strong></span>
-            </p>
+          {/* The picture's words, for search engines and screen readers (the lettering itself is in the image). */}
+          <div className={s.srOnly}>
+            <p>Plan my trip</p>
+            <h2>Free itinerary from a local expert</h2>
+            <p>Tell us your dream trip. We will draft it in 24 hours.</p>
           </div>
 
           {/* White form panel; its left edge (top edge on phones) is a curve with an amber rim. */}

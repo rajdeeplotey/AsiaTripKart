@@ -88,72 +88,33 @@
 /* ---------- Plan my trip: one card ---------- */
 .planSection { padding-block: 8px 48px; }
 @media (min-width: 1024px) { .planSection { padding-block: 16px 80px; } }
+/* The owner's picture (public/free.png, 1881 × 836 = 2.25 : 1) carries the card's text in its left half: x 3.9–51.3%,
+   y 31.7–83.7%. It is always shown at the picture area's full height (object-fit cover, anchored left), so any crop is
+   from the right only, never the text side, and nothing is stretched. The text's right edge then sits at
+   picture height × 1.154; the layout keeps that at least 24px clear of the form panel. No overlay on the picture. */
 .plan {
+  --panel: 42%; /* form panel width (desktop) */
+  --overlap: 64px; /* how far the panel's curve reaches into the picture */
   position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   border-radius: 22px;
-  background: var(--wp-navy);
+  background: #fff;
   box-shadow: 0 34px 70px -34px rgba(5, 41, 67, 0.5), 0 10px 24px -14px rgba(5, 41, 67, 0.25);
   isolation: isolate;
 }
-/* Phones: photo across the top (250px of text area + the 40px the panel overlaps) */
-.photo { position: absolute; inset: 0 0 auto; height: 290px; z-index: -1; }
-/* Phones: framed low, so mountains (not bright sky) sit behind the text at the top. */
-.photo img { object-fit: cover; object-position: 45% 80%; }
-.shade {
-  position: absolute;
-  inset: 0;
-  /* Phones: the text covers most of the photo, which starts with bright sky, so the scrim starts dark already. */
-  background: linear-gradient(180deg, rgba(8, 32, 56, 0.8) 0%, rgba(8, 32, 56, 0.8) 45%, rgba(8, 32, 56, 0.94) 86%);
-}
-.planText {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 250px;
-  padding: 22px 22px 54px;
-  color: #fff;
-}
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--aj-sans), 'Segoe UI', system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--wp-amber);
-}
-.kicker::before { content: ''; width: 28px; height: 2px; border-radius: 2px; background: currentColor; }
-.planTitle {
-  margin-top: 10px;
-  font-family: var(--font-marcellus), Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.5rem);
-  line-height: 1.15;
-  color: #fff;
-  text-shadow: 0 1px 14px rgba(5, 41, 67, 0.45);
-}
-.planAccent {
-  display: block;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 1.12em;
-  font-weight: 700;
-  font-style: italic;
-  color: var(--wp-amber);
-}
-.planTitle::after { content: ''; display: block; width: 86px; height: 2px; margin-top: 16px; border-radius: 2px; background: var(--wp-amber); }
-.planLead { margin-top: 14px; font-size: 1rem; line-height: 1.5; color: #fff; text-shadow: 0 1px 10px rgba(5, 41, 67, 0.5); }
-.planLead > span { display: block; }
-.amber { color: var(--wp-amber); font-weight: 700; }
+/* Stacked (below 1100px): the picture across the top. Tall enough that its smallest lettering ("PLAN MY TRIP", about
+   36px in the image) shows at 11.6px+, low enough that the text (height × 1.154) fits the card width at 360px. */
+.photo { position: relative; flex: none; height: clamp(270px, calc((100vw - 32px) * 0.62), 480px); }
+.photo img { object-fit: cover; object-position: left center; }
 
-/* The form panel. Phones: below the photo, overlapping it by 40px, top edge curved with an amber rim. */
+/* The form panel. Stacked: below the picture, its curved top (and the 6px amber rim above it) overlapping only the
+   picture's empty bottom strip: the text ends at 83.7% of the height, which leaves 44px at the smallest (270px) height,
+   so 30px + the 6px rim stays clear of it. */
 .form {
   position: relative;
-  margin-top: -40px;
+  margin-top: -30px;
   padding: 40px 18px 22px;
   border-radius: 50% 50% 0 0 / 44px 44px 0 0;
   background: #fff;
@@ -161,24 +122,25 @@
   color: var(--wp-navy);
 }
 
-@media (min-width: 900px) {
-  /* ~44px wider than the card grid on each side, as far as the page gutter allows */
+/* Side by side from 1100px (below that the panel would be too narrow for the form beside the picture's text). */
+@media (min-width: 1100px) {
   .plan {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 42%;
-    min-height: 440px;
+    grid-template-columns: minmax(0, 1fr) var(--panel);
+    min-height: 400px;
+    /* ~44px wider than the card grid on each side, as far as the page gutter allows */
     margin-inline: calc(-1 * clamp(0px, (100vw - var(--container-max)) / 2 + 2rem - 24px, 44px));
   }
-  .photo { inset: 0; height: auto; }
-  .photo img { object-position: 50% 45%; }
-  .shade { background: linear-gradient(90deg, rgba(8, 32, 56, 0.9) 0%, rgba(8, 32, 56, 0.55) 40%, rgba(8, 32, 56, 0) 70%); }
-  .planText { justify-content: center; min-height: 0; padding: 30px 30px 30px clamp(30px, 3vw, 48px); }
-  /* Left edge: an outward curve bulging 64px into the photo, with a 6px amber rim along it. */
+  /* The picture area: everything left of the panel, running under its curve (the curve's top and bottom ends reach
+     130px into the panel box). */
+  .photo { position: absolute; inset: 0 auto 0 0; height: auto; width: calc(100% - var(--panel) - var(--overlap) + 130px); }
+  /* Left edge: an outward curve bulging into the picture, with a 6px amber rim along it. */
   .form {
+    grid-column: 2;
     display: flex;
     flex-direction: column;
-    margin: 0 0 0 -64px;
-    padding: 26px 26px 26px 70px;
+    margin: 0 0 0 calc(-1 * var(--overlap));
+    padding: 24px 24px 24px 70px;
     border-radius: 130px 0 0 130px / 50% 0 0 50%;
     box-shadow: -6px 0 0 0 var(--wp-amber);
   }
