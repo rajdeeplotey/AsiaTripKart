@@ -1,8 +1,11 @@
 # Payment acceptance marks
 
-Unmodified files (no recolouring, cropping, stretching or redrawing). Used on white tiles in the footer
-(`components/Footer.tsx`) and directly on the background in the homepage payment slider
-(`components/home/PaymentSlider.tsx`).
+Unmodified files (no recolouring, cropping, stretching or redrawing). Used directly on the background in the homepage
+payment slider (`components/home/PaymentSlider.tsx`) and, for the brand-owner files only, on white tiles in the
+footer's "We accept" row (`components/Footer.tsx`).
+
+Footer: only marks downloaded from the brand owner are shown as logos there: `visa.svg` and `amex.png`. UPI, RuPay
+and Mastercard show their names as text until their official files are added (see the end of this file).
 
 Official files from the brand owners:
 
@@ -20,10 +23,10 @@ From Wikimedia Commons, because the brands' own pages (npci.org.in, rupay.co.in,
 | `upi.svg` | UPI logo: orange and green arrow, dark grey "UPI" wordmark, "Unified Payments Interface" | https://commons.wikimedia.org/wiki/File:UPI-Logo-vector.svg (original: https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg) | Unmodified. |
 | `rupay.svg` | RuPay logo: blue wordmark with orange and green arrow | https://commons.wikimedia.org/wiki/File:RuPay.svg (original: https://upload.wikimedia.org/wikipedia/commons/d/d1/RuPay.svg) | Unmodified. Used in the payment slider. |
 | `mastercard.svg` | Mastercard logo: red and yellow circles with the "mastercard" wordmark | https://commons.wikimedia.org/wiki/File:Mastercard-logo.svg (original: https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg) | Unmodified. Used in the payment slider. |
-| `mastercard-symbol.svg` | Mastercard Symbol (2019, circles only), red #EB001B / yellow #F79E1B / orange #FF5F00 | https://commons.wikimedia.org/wiki/File:Mastercard_2019_logo.svg | Added a `viewBox` matching its own width and height so it scales; shapes and colours untouched. Used in the footer. |
-| `rupay.png` | RuPay logo | https://commons.wikimedia.org/wiki/File:Rupay-Logo.png | Empty transparent margin trimmed and resized to 160px tall; logo pixels untouched. Shown at least 14px tall (NPCI minimum: 10.5px). Used in the footer. |
 
-To swap in the brands' own files later (recommended before launch), download them in a normal browser:
+To swap in the brands' own files (recommended before launch; the footer then shows them as logos instead of names),
+download them in a normal browser, add them here and set their `file`, size and `fill` in PAYMENT_MARKS in
+`components/Footer.tsx`:
 
 - **Mastercard**: https://www.mastercard.com/brandcenter/us/en/download-artwork.html.
 - **UPI** and **RuPay**: NPCI digital media kit, https://www.npci.org.in/digital-media-kit (UPI tab → "UPI all logo formats", RuPay tab → "RuPay all logo formats").

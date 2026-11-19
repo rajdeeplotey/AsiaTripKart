@@ -1,10 +1,6 @@
-import { Kaushan_Script } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { valueProps } from '@/lib/content';
 import s from './why-plan.module.css';
-
-// Brush script for the word "Asia" in the heading (this section only).
-const kaushan = Kaushan_Script({ subsets: ['latin'], weight: '400', display: 'swap', preload: false });
 
 /* Solid navy icons (24×24, currentColor) for the six reasons, keyed by the value prop's icon name. */
 const ICONS: Record<string, ReactNode> = {
@@ -74,8 +70,11 @@ export function WhyUs() {
           </p>
           <h2 className={s.title}>
             Travel with people who know{' '}
-            <span className={`${s.accent} ${kaushan.className}`}>
-              Asia
+            {/* "Asia" in the logo's own lettering: the word cut from the official logo image (see .logoWord), with the
+                real word kept as hidden text for screen readers and search engines. */}
+            <span className={s.accent}>
+              <span className={s.logoWord} aria-hidden="true" />
+              <span className={s.srOnly}>Asia</span>
               <svg className={s.swoosh} viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <path d="M3 13.5C30 6.5 72 4 117 8.5c-30-.2-62 1.6-90 7.2" fill="none" stroke="currentColor" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

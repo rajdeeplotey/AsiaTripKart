@@ -48,9 +48,22 @@
   color: var(--wp-navy);
   text-wrap: balance;
 }
-/* "Asia" in brush script, amber, about 20% larger, on the hand-drawn swoosh */
-.accent { position: relative; display: inline-block; font-size: 1.2em; line-height: 1; color: var(--wp-amber); }
-.swoosh { position: absolute; left: -4%; bottom: -0.3em; width: 108%; height: 0.36em; color: var(--wp-amber); pointer-events: none; }
+/* "Asia" as in the logo: the word's own lettering, shown from the official logo image
+   (public/brand/asiatripkart-horizontal.png, 1600 × 196; "Asia" is x 0–500, y 16–164, letters 148px tall, baseline at
+   164). Scaled so the logo's capital A is as tall as the heading's capital T (0.7em in Marcellus); the box's bottom is
+   the word's baseline, so it sits on the heading's baseline and scales with it. One unit, so it never breaks. */
+.accent { position: relative; display: inline-block; white-space: nowrap; }
+.logoWord {
+  --k: calc(0.7em / 148); /* one logo pixel */
+  display: inline-block;
+  width: calc(500 * var(--k));
+  height: calc(148 * var(--k));
+  vertical-align: baseline;
+  background: url('/brand/asiatripkart-horizontal.png') no-repeat;
+  background-size: calc(1600 * var(--k)) calc(196 * var(--k));
+  background-position: 0 calc(-16 * var(--k));
+}
+.swoosh { position: absolute; left: -4%; bottom: -0.16em; width: 108%; height: 0.3em; color: var(--wp-amber); pointer-events: none; }
 
 /* ---------- Reason cards: 3 × 2 ---------- */
 .grid { display: grid; gap: 14px; margin-top: 30px; list-style: none; padding: 0; }

@@ -11,16 +11,23 @@ import { COLUMNS, EXPLORE_TABS } from '@/components/footer/links';
 import s from '@/components/footer/footer.module.css';
 
 /**
- * Official acceptance marks in public/images/payments/ (see CREDITS.md there), shown unaltered on white tiles.
- * `file: null` = no official file on hand, so the slot shows the brand name as text instead.
+ * "We accept" brand tiles (all 64 × 40px; 56 × 36px below 768px). Only marks downloaded from the brand owner are shown
+ * as logos, unaltered (public/images/payments/, see CREDITS.md there). `file: null` = no file from the brand owner on
+ * hand (NPCI and Mastercard's download pages refuse automated downloads), so the tile shows the brand name as text.
+ *
+ * Optical sizing: both official files carry their own clear space, so the image is sized to make the VISIBLE mark the
+ * target height: image height = mark height ÷ `fill` (the share of the file's height the mark takes up). That keeps the
+ * visible mark inside the tile's 44 × 22px safe area (38 × 19px on phones) without cropping the file.
+ *   Visa: Brand Mark at 14px (12px on phones); the mark is 50% of the file's height and 75.6% of its width.
+ *   Amex: Blue Box at 22px (19px on phones); the box is 71.5% of the file's height and width.
  */
-// `inset`: padding inside the tile, so marks with and without built-in clear space look the same size.
-const PAYMENT_MARKS: Record<Exclude<PaymentMethod, 'netbanking' | 'emi'>, { label: string; file: string | null; w: number; h: number; inset: string }> = {
-  upi: { label: 'UPI', file: '/images/payments/upi.svg', w: 494, h: 174, inset: '7px 10px' },
-  visa: { label: 'Visa', file: '/images/payments/visa.svg', w: 295, h: 144, inset: '0 4px' },
-  mastercard: { label: 'Mastercard', file: '/images/payments/mastercard-symbol.svg', w: 1000, h: 618, inset: '5px 10px' },
-  rupay: { label: 'RuPay', file: '/images/payments/rupay.png', w: 608, h: 160, inset: '8px 10px' },
-  amex: { label: 'American Express', file: '/images/payments/amex.png', w: 700, h: 700, inset: '0 2px' },
+type BrandMark = { label: string; file: string | null; w?: number; h?: number; fill?: number; markH?: [desktop: number, phone: number] };
+const PAYMENT_MARKS: Record<Exclude<PaymentMethod, 'netbanking' | 'emi'>, BrandMark> = {
+  upi: { label: 'UPI', file: null },
+  visa: { label: 'Visa', file: '/images/payments/visa.svg', w: 295.2, h: 144, fill: 0.5, markH: [14, 12] },
+  mastercard: { label: 'Mastercard', file: null },
+  rupay: { label: 'RuPay', file: null },
+  amex: { label: 'American Express', file: '/images/payments/amex.png', w: 700, h: 700, fill: 0.715, markH: [21.8, 18.9] },
 };
 const PAYMENT_ORDER: PaymentMethod[] = ['upi', 'visa', 'mastercard', 'rupay', 'amex', 'netbanking', 'emi'];
 const SOCIAL_ORDER: SocialNetwork[] = ['instagram', 'facebook', 'youtube', 'linkedin', 'x', 'whatsapp'];
@@ -162,9 +169,14 @@ export function Footer() {
                     return <li key={m} className={`${s.pm} ${s.pmText}`}><Icon aria-hidden />{m === 'netbanking' ? 'Net banking' : 'EMI'}</li>;
                   }
                   const mark = PAYMENT_MARKS[m];
+                  if (!mark.file || !mark.w || !mark.h || !mark.fill || !mark.markH) {
+                    return <li key={m} className={`${s.pm} ${s.pmBrand} ${s.pmName}`}>{mark.label}</li>;
+                  }
+                  // Image height so the visible mark is markH tall; width follows from the file's own proportions.
+                  const vars = { '--logo-h': `${(mark.markH[0] / mark.fill).toFixed(2)}px`, '--logo-h-sm': `${(mark.markH[1] / mark.fill).toFixed(2)}px` } as React.CSSProperties;
                   return (
-                    <li key={m} className={`${s.pm} ${mark.file ? s.pmLogo : s.pmText}`} style={mark.file ? { padding: mark.inset } : undefined}>
-                      {mark.file ? <Image src={mark.file} alt={mark.label} width={mark.w} height={mark.h} unoptimized /> : mark.label}
+                    <li key={m} className={`${s.pm} ${s.pmBrand}`} style={vars}>
+                      <Image src={mark.file} alt={mark.label} width={mark.w} height={mark.h} unoptimized />
                     </li>
                   );
                 })}

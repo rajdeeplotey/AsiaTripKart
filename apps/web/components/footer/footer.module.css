@@ -110,20 +110,35 @@ a.cp:hover { background: rgb(244 238 226 / .13); border-color: color-mix(in srgb
 .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .bdg { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 12px; background: rgb(244 238 226 / .08); border: 1px solid var(--footer-line); font-size: 12.5px; }
 .bdg svg { width: 18px; height: 18px; color: var(--footer-amber); stroke-width: 1.8; }
-.pay { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.pay small { margin-right: 4px; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--footer-muted); }
+/* "We accept": label, then same-height white tiles 8px apart. Brand tiles are all 64 × 40 (56 × 36 below 768px); the
+   logo is centred in them, its visible mark sized for optical balance (Footer.tsx PAYMENT_MARKS). */
+.pay { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.pay small { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--footer-muted); }
 .pay ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 /* white tile so each brand's original colours read correctly on navy */
 .pm {
-  display: inline-flex; align-items: center; justify-content: center; height: 36px; min-width: 58px; padding: 4px 12px; border-radius: 9px; background: #fff;
+  display: inline-flex; flex: none; align-items: center; justify-content: center; height: 40px; border-radius: 8px; background: #fff;
   box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 6px 14px -8px rgb(0 0 0 / .55); transition: transform .2s var(--ease-standard), box-shadow .2s;
 }
 .pm:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 10px 18px -8px rgb(0 0 0 / .6), 0 0 0 2px rgb(252 178 19 / .35); }
-/* official files already include their clear space, so the mark fills the tile height */
-.pmLogo { padding: 0 2px; }
-.pm img { display: block; width: auto; height: 100%; }
-.pmText { gap: 7px; color: var(--footer-navy); font-size: 12px; font-weight: 700; letter-spacing: .01em; }
-.pmText svg { width: 16px; height: 16px; color: var(--footer-navy); stroke-width: 2; }
+.pmBrand { width: 64px; padding: 0; overflow: hidden; }
+/* The files keep their own transparent clear space, so the image box is a little larger than the mark it shows. */
+.pmBrand img { display: block; flex: none; width: auto; max-width: none; height: var(--logo-h); }
+/* No brand-owner file on hand: the brand name, in the tile's navy. Condensed (the site's Barlow Condensed), so even
+   "Mastercard" keeps clear space inside the 64px tile. */
+.pmName { color: var(--footer-navy); font-family: var(--hd-condensed), var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+/* Net banking, EMI: as tall as the brand tiles, as wide as their content */
+.pmText { gap: 6px; padding: 0 12px; color: var(--footer-navy); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pmText svg { width: 16px; height: 16px; flex: none; color: var(--footer-navy); stroke-width: 2; }
+/* Below 768px: the label on its own line, tiles wrapping from the left */
+@media (max-width: 767px) {
+  .pay { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .pay ul { justify-content: flex-start; }
+  .pm { height: 36px; }
+  .pmBrand { width: 56px; }
+  .pmBrand img { height: var(--logo-h-sm); }
+  .pmName { font-size: 10.5px; }
+}
 
 /* ── e) Legal bar ────────────────────────────────────────────────── */
 .legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; font-size: 13px; color: var(--footer-muted); }
@@ -200,7 +215,6 @@ a.cp:hover { background: rgb(244 238 226 / .13); border-color: color-mix(in srgb
   .links a { padding-block: 6px; }
   .cp { grid-template-columns: 1fr; justify-items: center; padding: 10px 6px; text-align: center; }
   .cpText span { display: none; }
-  .pm { height: 30px; min-width: 50px; padding: 3px 9px; }
   .legal { padding-bottom: 20px; }
 }
 
