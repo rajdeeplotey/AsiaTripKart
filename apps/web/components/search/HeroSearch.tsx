@@ -271,24 +271,24 @@ export function HeroSearch({ onWordChange, rating }: { onWordChange?: (word: str
 
         {/* Phone panel (below 768px): fixed in place at the foot of the hero. One bar opens the Where sheet (the flow
             then continues to When and Travellers as before); the red button runs the search. */}
-        {/* Fixed px sizes (no scaling with width): 8 + 4 grabber + 10 + 48 bar + 10 + 18 facts + 14 = 112px. */}
-        <div className="flex flex-col gap-2.5 rounded-t-[22px] bg-white px-3.5 pb-3.5 pt-2 md:hidden">
+        {/* Sizes scale with the screen width between a minimum (360px) and a maximum (about 430px). */}
+        <div className="flex flex-col gap-[clamp(10px,2.8vw,12px)] rounded-t-[22px] bg-white px-[clamp(14px,4vw,18px)] pb-[clamp(14px,4vw,18px)] pt-2 md:hidden">
           {/* Decoration only: the panel doesn't drag. */}
           <span aria-hidden className="mx-auto block h-1 w-[34px] rounded-full bg-[#DDD6C8]" />
-          <div className="flex h-12 items-center gap-3 rounded-full bg-[#F5F1EA] pl-4 pr-1.5">
+          <div className="flex h-[clamp(48px,13.2vw,58px)] items-center gap-3 rounded-full bg-[#F5F1EA] pl-[clamp(16px,4.4vw,20px)] pr-1.5">
             <button
               ref={phoneBar}
               type="button"
               onClick={() => setSheet('where')}
               className="flex h-full min-w-0 flex-1 items-center gap-3 rounded-full text-left"
             >
-              <Search aria-hidden size={17} strokeWidth={2} className="shrink-0 text-[#C4491D]" />
+              <Search aria-hidden size={17} strokeWidth={2} className="h-[clamp(17px,4.6vw,20px)] w-[clamp(17px,4.6vw,20px)] shrink-0 text-[#C4491D]" />
               <span className="flex min-w-0 flex-col">
-                <span className="truncate text-[13.5px] font-bold leading-[1.2] text-[#052943]">
+                <span className="truncate text-[clamp(13.5px,3.7vw,16px)] font-bold leading-[1.2] text-[#052943]">
                   {search.destinationText || 'Where to?'}
                   {!search.destinationText && <span className="sr-only"> Search destinations</span>}
                 </span>
-                <span className="truncate text-[11.5px] leading-[1.3] text-[#56677A]">
+                <span className="truncate text-[clamp(11.5px,3.1vw,13.5px)] leading-[1.3] text-[#56677A]">
                   {describeWhen(search.when)} · {describeTravellers(search.travellers)}
                 </span>
               </span>
@@ -297,12 +297,12 @@ export function HeroSearch({ onWordChange, rating }: { onWordChange?: (word: str
             <button
               type="submit"
               aria-label={hasResult ? `${primaryLabel} ${priceLabel}` : primaryLabel}
-              className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#C4491D] text-white transition-[background-color,transform] duration-150 before:absolute before:-inset-1 before:content-[''] hover:bg-[#A8361A] active:scale-[0.96]"
+              className="relative grid h-[clamp(36px,10vw,44px)] w-[clamp(36px,10vw,44px)] shrink-0 place-items-center rounded-full bg-[#C4491D] [&>svg]:h-[clamp(15px,4.2vw,18px)] [&>svg]:w-[clamp(15px,4.2vw,18px)] text-white transition-[background-color,transform] duration-150 before:absolute before:-inset-1 before:content-[''] hover:bg-[#A8361A] active:scale-[0.96]"
             >
               <ArrowRight aria-hidden size={15} strokeWidth={2.4} />
             </button>
           </div>
-          <p className="flex items-center justify-between gap-3 whitespace-nowrap text-[11.5px] leading-[18px] text-[#56677A]">
+          <p className="flex items-center justify-between gap-3 whitespace-nowrap text-[clamp(11.5px,3.1vw,13.5px)] leading-[1.55] text-[#56677A]">
             <span className="min-w-0 truncate">
               {loading ? (
                 'Finding packages…'

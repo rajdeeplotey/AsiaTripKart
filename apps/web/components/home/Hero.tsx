@@ -100,9 +100,10 @@ export function Hero() {
       <div className="flex flex-1 items-end md:items-center md:pb-4 lg:pb-6">
         <div className="container-av text-center max-md:px-0 max-md:text-left">
         {/* Phones only: the current place, the slide dots (indicators only) and the pause button. */}
-        <div className="mb-2 flex items-center justify-between gap-3 px-4 [font-family:var(--font-manrope)] md:hidden">
-          <p className="flex min-w-0 items-center gap-1.5 text-[11.5px] font-semibold text-white [text-shadow:0_1px_8px_rgba(5,41,67,0.6)]">
-            <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FEB112]" />
+        {/* Phone sizes scale with the screen width between a minimum (360px) and a maximum (about 430px). */}
+        <div className="mb-2 flex items-center justify-between gap-3 px-[clamp(16px,4.2vw,20px)] [font-family:var(--font-manrope)] md:hidden">
+          <p className="flex min-w-0 items-center gap-1.5 text-[clamp(11.5px,3.1vw,13.5px)] font-semibold text-white [text-shadow:0_1px_8px_rgba(5,41,67,0.6)]">
+            <span aria-hidden className="h-[clamp(7px,2vw,8px)] w-[clamp(7px,2vw,8px)] shrink-0 rounded-full bg-[#FEB112]" />
             <span className="truncate">
               <span className="sr-only">Now showing: </span>
               {heroSlides[slide]?.name}
@@ -114,12 +115,12 @@ export function Hero() {
                 <span key={s.photo} className={`block h-[5px] rounded-full bg-white transition-all ${i === slide ? 'w-4' : 'w-[5px] opacity-50'}`} />
               ))}
             </span>
-            {/* 26px circle; the ::before makes the tap target 44px. */}
+            {/* 26–30px circle; the ::before makes the tap target at least 44px. */}
             <button
               type="button"
               aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
               onClick={() => setIsPaused((p) => !p)}
-              className="relative grid h-[26px] w-[26px] place-items-center rounded-full border border-white/40 bg-[rgba(14,18,15,0.4)] text-white before:absolute before:-inset-[9px] before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="relative grid h-[clamp(26px,7vw,30px)] w-[clamp(26px,7vw,30px)] place-items-center [&>svg]:h-[clamp(12px,3.2vw,14px)] [&>svg]:w-[clamp(12px,3.2vw,14px)] rounded-full border border-white/40 bg-[rgba(14,18,15,0.4)] text-white before:absolute before:-inset-[9px] before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {isPaused ? <Play size={12} strokeWidth={2.2} aria-hidden /> : <Pause size={12} strokeWidth={2.2} aria-hidden />}
             </button>
@@ -127,7 +128,7 @@ export function Hero() {
         </div>
         {/* One line from 1100px; below that exactly two, "Discover Asia," / "Crafted Around You" (each half never wraps,
             and the <br> only shows below 1100px). The text size is never reduced to make it fit. */}
-        <h1 className="mx-auto text-[28px] font-normal leading-[1.15] text-white [font-family:var(--font-marcellus)] [text-shadow:0_2px_24px_rgba(5,41,67,0.5)] max-md:mb-3 max-md:px-4 max-md:text-[24px] lg:text-[clamp(30px,2.9vw,44px)] lg:leading-[1.14] min-[1100px]:whitespace-nowrap">
+        <h1 className="mx-auto text-[28px] font-normal leading-[1.15] text-white [font-family:var(--font-marcellus)] [text-shadow:0_2px_24px_rgba(5,41,67,0.5)] max-md:mb-[clamp(12px,3.6vw,16px)] max-md:px-[clamp(16px,4.2vw,20px)] max-md:text-[clamp(24px,6.6vw,30px)] lg:text-[clamp(30px,2.9vw,44px)] lg:leading-[1.14] min-[1100px]:whitespace-nowrap">
           <span className="whitespace-nowrap">Discover <span className="text-[#FEB112]">Asia,</span></span>{' '}
           <br className="min-[1100px]:hidden" />
           <span className="whitespace-nowrap">Crafted Around You</span>
