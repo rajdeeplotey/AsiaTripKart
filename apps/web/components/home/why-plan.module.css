@@ -39,10 +39,12 @@
 }
 .eyebrowPlane { width: 15px; height: 15px; flex: none; margin-left: -0.26em; color: #9aa3ad; transform: rotate(-12deg); }
 
+/* The site's sans (Plus Jakarta Sans, as on the card titles), semi-bold, so the words match the heavy logo lettering. */
 .title {
   margin-top: 12px;
-  font-family: var(--font-marcellus), Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   font-size: clamp(1.75rem, 1.2rem + 2vw, 2.625rem);
   line-height: 1.2;
   color: var(--wp-navy);
@@ -50,7 +52,8 @@
 }
 /* "Asia" as in the logo: the word's own lettering, shown from the official logo image
    (public/brand/asiatripkart-horizontal.png, 1600 × 196; "Asia" is x 0–500, y 16–164, letters 148px tall, baseline at
-   164). Scaled so the logo's capital A is as tall as the heading's capital T (0.7em in Marcellus); the box's bottom is
+   164). Scaled to 0.7em (the logo's capital A; set from the heading's font size, so it stays the same whatever the
+   heading's font); the box's bottom is
    the word's baseline, so it sits on the heading's baseline and scales with it. One unit, so it never breaks. */
 .accent { position: relative; display: inline-block; white-space: nowrap; }
 .logoWord {
