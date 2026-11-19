@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Calendar, MapPin, Users, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, Search, Users, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePackageCount } from '@/hooks/usePackageCount';
 import { formatINR } from '@/lib/content';
@@ -28,6 +28,8 @@ import { WhenContent, WhenPopover } from './WhenPopover';
 
 const STORAGE_KEY = 'asia-travels:last-search';
 const DESKTOP_QUERY = '(min-width: 1024px)';
+/** Below 768px the hero shows the slim phone panel instead of the three-field card. */
+const PHONE_QUERY = '(max-width: 767px)';
 const SHEET_TITLE: Record<SearchField, string> = { where: 'Where to', when: 'When', travellers: 'Travellers' };
 
 /** Reads the saved search, dropping anything malformed or now in the past. */
@@ -72,7 +74,7 @@ function resultsUrl({ destinationId, destinationText, when, travellers }: Search
   return `/packages?${parts.join('&')}`;
 }
 
-export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => void }) {
+export function HeroSearch({ onWordChange, rating }: { onWordChange?: (word: string) => void; rating?: number }) {
   const router = useRouter();
   const [search, setSearch] = useState<SearchState>(INITIAL_SEARCH);
   const [openField, setOpenField] = useState<SearchField | null>(null);
@@ -80,6 +82,7 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
   const [sheet, setSheet] = useState<SearchField | null>(null);
   const triggers = useRef<Partial<Record<SearchField, HTMLElement | null>>>({});
   const mobileTriggers = useRef<Partial<Record<SearchField, HTMLElement | null>>>({});
+  const phoneBar = useRef<HTMLButtonElement>(null);
   // The sheet that was last closed with the close button, Escape or the backdrop: its trigger gets focus back once
   // the sheet has slid away (MobileSearchSheet onExited).
   const returnFocusTo = useRef<SearchField | null>(null);
@@ -102,7 +105,10 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
   const onSheetExited = useCallback(() => {
     const field = returnFocusTo.current;
     returnFocusTo.current = null;
-    if (field) mobileTriggers.current[field]?.focus();
+    if (!field) return;
+    // Phones: the one search bar opened the whole Where → When → Travellers flow, so focus goes back to it.
+    if (window.matchMedia(PHONE_QUERY).matches) phoneBar.current?.focus();
+    else mobileTriggers.current[field]?.focus();
   }, []);
 
   const closePopover = useCallback((returnFocus: boolean) => {
@@ -221,7 +227,7 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
   );
 
   return (
-    <div className="mt-3.5 text-left [font-family:var(--font-manrope)] lg:mt-[18px]">
+    <div className="mt-3.5 text-left [font-family:var(--font-manrope)] max-md:mt-0 lg:mt-[18px]">
       <form
         role="search"
         aria-label="Search packages"
@@ -263,8 +269,65 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
           </button>
         </div>
 
-        {/* Mobile card */}
-        <div className="grid gap-1.5 rounded-2xl bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.28)] lg:hidden">
+        {/* Phone panel (below 768px): fixed in place at the foot of the hero. One bar opens the Where sheet (the flow
+            then continues to When and Travellers as before); the red button runs the search. */}
+        <div className="rounded-t-[22px] bg-white px-3.5 pb-3.5 pt-4 md:hidden">
+          <div className="flex h-12 items-center rounded-full bg-[#F5F1EA] pr-1.5">
+            <button
+              ref={phoneBar}
+              type="button"
+              onClick={() => setSheet('where')}
+              className="flex h-full min-w-0 flex-1 items-center gap-2.5 rounded-full pl-4 pr-2 text-left"
+            >
+              <Search aria-hidden size={18} strokeWidth={2.2} className="shrink-0 text-[#14110F]" />
+              <span className="flex min-w-0 flex-col">
+                <span className="truncate text-[13.5px] font-bold leading-[1.2] text-[#14110F]">
+                  {search.destinationText || 'Where to?'}
+                  {!search.destinationText && <span className="sr-only"> Search destinations</span>}
+                </span>
+                <span className="truncate text-[11.5px] leading-[1.3] text-[#5E564E]">
+                  {describeWhen(search.when)} · {describeTravellers(search.travellers)}
+                </span>
+              </span>
+            </button>
+            {/* 36px circle; the ::before makes the tap target 44px. */}
+            <button
+              type="submit"
+              aria-label={hasResult ? `${primaryLabel} ${priceLabel}` : primaryLabel}
+              className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#C4401A] text-white transition-[background-color,transform] duration-150 before:absolute before:-inset-1 before:content-[''] hover:bg-[#A8361A] active:scale-[0.96]"
+            >
+              <ArrowRight aria-hidden size={18} strokeWidth={2.4} />
+            </button>
+          </div>
+          <p className="mt-2.5 flex items-center justify-between gap-3 whitespace-nowrap text-[11.5px] leading-[1.4] text-[#5E564E]">
+            <span className="min-w-0 truncate">
+              {loading ? (
+                'Finding packages…'
+              ) : hasResult ? (
+                <>
+                  <b className="font-bold text-[#052943]">{count!.toLocaleString('en-IN')}</b> {count === 1 ? 'package' : 'packages'} · from{' '}
+                  <b className="font-bold text-[#052943]">{formatINR(data!.minPrice)}</b>
+                </>
+              ) : noPackages ? (
+                <>
+                  No packages yet ·{' '}
+                  <Link href="/#plan-my-trip" className="font-bold text-[#A8361A] underline underline-offset-2">Talk to an expert</Link>
+                </>
+              ) : (
+                ' '
+              )}
+            </span>
+            {rating !== undefined && (
+              <span className="shrink-0">
+                <b className="font-bold text-[#052943]">{rating.toFixed(1)}</b> <span aria-hidden className="text-[#F2A20C]">★</span>
+                <span className="sr-only"> out of 5</span> rating
+              </span>
+            )}
+          </p>
+        </div>
+
+        {/* Tablet card (768–1023px) */}
+        <div className="grid gap-1.5 rounded-2xl bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.28)] max-md:hidden lg:hidden">
           {mobileField(
             'where',
             MapPin,
@@ -287,14 +350,17 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
       </form>
 
       {noPackages && (
-        <p className="mt-2 text-center [--focus-ring:#FFFFFF]">
+        <p className="mt-2 text-center [--focus-ring:#FFFFFF] max-md:hidden">
           <Link href="/#plan-my-trip" className="inline-flex min-h-11 items-center text-[0.9375rem] font-bold text-white underline underline-offset-4 [text-shadow:0_1px_8px_rgba(8,12,10,0.7)]">
             Talk to an expert
           </Link>
         </p>
       )}
 
-      <PopularChips onPick={chooseDestination} />
+      {/* Phones offer these inside the Where sheet ("Popular destinations") instead. */}
+      <div className="max-md:hidden">
+        <PopularChips onPick={chooseDestination} />
+      </div>
 
       <p aria-live="polite" className="sr-only">{announcement}</p>
 
