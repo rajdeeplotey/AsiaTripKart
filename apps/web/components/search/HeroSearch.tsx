@@ -271,21 +271,24 @@ export function HeroSearch({ onWordChange, rating }: { onWordChange?: (word: str
 
         {/* Phone panel (below 768px): fixed in place at the foot of the hero. One bar opens the Where sheet (the flow
             then continues to When and Travellers as before); the red button runs the search. */}
-        <div className="rounded-t-[22px] bg-white px-3.5 pb-3.5 pt-4 md:hidden">
-          <div className="flex h-12 items-center rounded-full bg-[#F5F1EA] pr-1.5">
+        {/* Fixed px sizes (no scaling with width): 8 + 4 grabber + 10 + 48 bar + 10 + 18 facts + 14 = 112px. */}
+        <div className="flex flex-col gap-2.5 rounded-t-[22px] bg-white px-3.5 pb-3.5 pt-2 md:hidden">
+          {/* Decoration only: the panel doesn't drag. */}
+          <span aria-hidden className="mx-auto block h-1 w-[34px] rounded-full bg-[#DDD6C8]" />
+          <div className="flex h-12 items-center gap-3 rounded-full bg-[#F5F1EA] pl-4 pr-1.5">
             <button
               ref={phoneBar}
               type="button"
               onClick={() => setSheet('where')}
-              className="flex h-full min-w-0 flex-1 items-center gap-2.5 rounded-full pl-4 pr-2 text-left"
+              className="flex h-full min-w-0 flex-1 items-center gap-3 rounded-full text-left"
             >
-              <Search aria-hidden size={18} strokeWidth={2.2} className="shrink-0 text-[#14110F]" />
+              <Search aria-hidden size={17} strokeWidth={2} className="shrink-0 text-[#C4491D]" />
               <span className="flex min-w-0 flex-col">
-                <span className="truncate text-[13.5px] font-bold leading-[1.2] text-[#14110F]">
+                <span className="truncate text-[13.5px] font-bold leading-[1.2] text-[#052943]">
                   {search.destinationText || 'Where to?'}
                   {!search.destinationText && <span className="sr-only"> Search destinations</span>}
                 </span>
-                <span className="truncate text-[11.5px] leading-[1.3] text-[#5E564E]">
+                <span className="truncate text-[11.5px] leading-[1.3] text-[#56677A]">
                   {describeWhen(search.when)} · {describeTravellers(search.travellers)}
                 </span>
               </span>
@@ -294,12 +297,12 @@ export function HeroSearch({ onWordChange, rating }: { onWordChange?: (word: str
             <button
               type="submit"
               aria-label={hasResult ? `${primaryLabel} ${priceLabel}` : primaryLabel}
-              className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#C4401A] text-white transition-[background-color,transform] duration-150 before:absolute before:-inset-1 before:content-[''] hover:bg-[#A8361A] active:scale-[0.96]"
+              className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#C4491D] text-white transition-[background-color,transform] duration-150 before:absolute before:-inset-1 before:content-[''] hover:bg-[#A8361A] active:scale-[0.96]"
             >
-              <ArrowRight aria-hidden size={18} strokeWidth={2.4} />
+              <ArrowRight aria-hidden size={15} strokeWidth={2.4} />
             </button>
           </div>
-          <p className="mt-2.5 flex items-center justify-between gap-3 whitespace-nowrap text-[11.5px] leading-[1.4] text-[#5E564E]">
+          <p className="flex items-center justify-between gap-3 whitespace-nowrap text-[11.5px] leading-[18px] text-[#56677A]">
             <span className="min-w-0 truncate">
               {loading ? (
                 'Finding packages…'
@@ -319,7 +322,7 @@ export function HeroSearch({ onWordChange, rating }: { onWordChange?: (word: str
             </span>
             {rating !== undefined && (
               <span className="shrink-0">
-                <b className="font-bold text-[#052943]">{rating.toFixed(1)}</b> <span aria-hidden className="text-[#F2A20C]">★</span>
+                <b className="font-bold text-[#052943]">{rating.toFixed(1)}</b> <span aria-hidden className="text-[#FCB213]">★</span>
                 <span className="sr-only"> out of 5</span> rating
               </span>
             )}
