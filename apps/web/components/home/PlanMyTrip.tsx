@@ -5,7 +5,7 @@ import { CircleCheck } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import s from './why-plan.module.css';
 
-const STEPS = ['Destination', 'Dates & budget', 'Contact'] as const;
+const STEPS = ['Destination', 'Dates & Budget', 'Contact'] as const;
 
 /* Pexels photo, credits in public/images/plan/CREDITS.md */
 const PHOTO = {
@@ -17,13 +17,18 @@ const svg = (d: ReactNode) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{d}</svg>
 );
 
-/* Trip styles with their chip icons (inline SVG). */
+/* Solid 24×24 icon (currentColor fill). */
+const solid = (d: ReactNode) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">{d}</svg>
+);
+
+/* Trip styles with their solid chip icons. */
 const STYLES: [string, ReactNode][] = [
-  ['Honeymoon', svg(<path d="M12 20.5s-8-4.6-8-10.7A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.5c0 6.1-8 10.7-8 10.7Z" />)],
-  ['Family', svg(<><circle cx="8" cy="7" r="2.6" /><circle cx="16.5" cy="8.5" r="2.1" /><path d="M3.5 19.5v-1.6A4.2 4.2 0 0 1 7.7 13.7h.6a4.2 4.2 0 0 1 4.2 4.2v1.6M13.5 19.5v-1.2a3.4 3.4 0 0 1 3-3.4 3.4 3.4 0 0 1 3.9 3.4v1.2" /></>)],
-  ['Friends', svg(<><circle cx="9" cy="8" r="3" /><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1" /><path d="M15.5 5.2a3 3 0 0 1 0 5.6M18 14.2a5 5 0 0 1 3 4.8v1" /></>)],
-  ['Solo', svg(<><circle cx="12" cy="6.5" r="3" /><path d="M6 21v-2.5A5.5 5.5 0 0 1 11.5 13h1a5.5 5.5 0 0 1 5.5 5.5V21" /></>)],
-  ['Corporate / MICE', svg(<><rect x="3" y="7.5" width="18" height="12.5" rx="2.2" /><path d="M9 7.5V5.8A1.8 1.8 0 0 1 10.8 4h2.4A1.8 1.8 0 0 1 15 5.8v1.7M3 12.5h18" /></>)],
+  ['Honeymoon', solid(<path d="M12 21s-8.6-4.9-8.6-11.4A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.6 2.8C20.6 16.1 12 21 12 21Z" />)],
+  ['Family', solid(<><circle cx="7.5" cy="6.5" r="2.8" /><circle cx="16.8" cy="8" r="2.3" /><circle cx="12.2" cy="13.2" r="1.8" /><path d="M2.5 19.6a5 5 0 0 1 9.4-2.4 3.4 3.4 0 0 0-2.3 3.2v.1H3.4a.9.9 0 0 1-.9-.9ZM12.2 16a3.4 3.4 0 0 1 3.4 3.4v.6a.5.5 0 0 1-.5.5h-5.8a.5.5 0 0 1-.5-.5v-.6a3.4 3.4 0 0 1 3.4-3.4ZM13.5 16.4a4.5 4.5 0 0 1 8 2.9v.4a.9.9 0 0 1-.9.9h-4.1v-.1a4.4 4.4 0 0 0-3-4.1Z" /></>)],
+  ['Friends', solid(<><circle cx="9" cy="7.5" r="3.3" /><path d="M2.4 19.6a6.6 6.6 0 0 1 13.2 0 .9.9 0 0 1-.9.9H3.3a.9.9 0 0 1-.9-.9Z" /><circle cx="16.6" cy="8.3" r="2.7" /><path d="M17.4 20.5h3.5a.9.9 0 0 0 .9-.9 5.3 5.3 0 0 0-6.9-5 8.3 8.3 0 0 1 2.5 5.9Z" /></>)],
+  ['Solo', solid(<><circle cx="12" cy="6.8" r="3.6" /><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0 .9.9 0 0 1-.9.9H5.7a.9.9 0 0 1-.9-.9Z" /></>)],
+  ['Corporate / MICE', solid(<path fillRule="evenodd" d="M9.6 3.4h4.8a2 2 0 0 1 2 2v1.4h3.2a2.2 2.2 0 0 1 2.2 2.2v3.4H2.2V9A2.2 2.2 0 0 1 4.4 6.8h3.2V5.4a2 2 0 0 1 2-2Zm.2 2v1.4h4.4V5.4H9.8ZM2.2 13.8h8.2v1a1 1 0 0 0 1 1h1.2a1 1 0 0 0 1-1v-1h8.2v4.6a2.2 2.2 0 0 1-2.2 2.2H4.4a2.2 2.2 0 0 1-2.2-2.2v-4.6Z" />)],
 ];
 
 const Tick = () => svg(<path d="m5 12.5 4.5 4.5L19 7.5" strokeWidth="2.6" />);
@@ -40,38 +45,41 @@ export function PlanMyTrip() {
     else setDone(true);
   };
 
-  // green progress: halfway to the next circle on steps 1–2, the whole line on the last step
-  const fill = step === STEPS.length - 1 ? 100 : (step + 0.5) * 50;
+  // navy line from the first circle up to the current one
+  const fill = (step / (STEPS.length - 1)) * 100;
 
   return (
     <section id="plan-my-trip" className={`${s.scope} ${s.planSection} scroll-mt-24`} aria-label="Plan my trip">
       <div className="container-av">
         <div className={s.plan}>
+          {/* The photo fills the whole card; a navy gradient on the left carries the text. */}
           <div className={s.photo}>
-            <Image src={PHOTO.src} alt={PHOTO.alt} fill quality={90} sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" />
+            <Image src={PHOTO.src} alt={PHOTO.alt} fill quality={90} sizes="(max-width: 900px) 100vw, 1200px" loading="lazy" />
             <div className={s.shade} />
-            <div className={s.photoText}>
-              <p className={s.kicker}>Tailor-made</p>
-              <p className={s.photoHead}>
-                <span>Tell us your dream trip.</span>
-                <span>We will draft it in <span className={s.amber}>24 hours.</span></span>
-              </p>
-            </div>
           </div>
 
+          <div className={s.planText}>
+            <p className={s.kicker}>Plan my trip</p>
+            <h2 className={s.planTitle}>
+              Free itinerary from a <span className={s.planAccent}>local expert</span>
+            </h2>
+            <p className={s.planLead}>
+              <span>Tell us your dream trip.</span>
+              <span>We will draft it in <strong className={s.amber}>24 hours.</strong></span>
+            </p>
+          </div>
+
+          {/* White form panel; its left edge (top edge on phones) is a curve with an amber rim. */}
           <div className={s.form}>
             {done ? (
               <div className={`animate-fade ${s.done}`}>
                 <CircleCheck aria-hidden className="h-14 w-14 text-success" />
-                <h2 className="mt-4 text-h3">Request received</h2>
+                <p className={s.doneTitle}>Request received</p>
                 <p className="mt-2 max-w-sm">A destination expert will call you within 2 working hours with a first draft of your itinerary.</p>
                 <button type="button" className="btn-outline mt-6" onClick={() => { setDone(false); setStep(0); }}>Plan another trip</button>
               </div>
             ) : (
               <>
-                <p className={s.eyebrow}>Plan my trip</p>
-                <h2 className={s.formTitle}>Free itinerary from a <span className={s.green}>local expert</span></h2>
-
                 <div className={s.stepper}>
                   <div className={s.track} aria-hidden="true">
                     <div className={s.trackFill} style={{ width: `${fill}%` }} />
@@ -84,7 +92,7 @@ export function PlanMyTrip() {
                         aria-current={i === step ? 'step' : undefined}
                       >
                         <span className={s.dot} aria-hidden="true">{i < step ? <Tick /> : i + 1}</span>
-                        <span>{i + 1}. {label}{i < step && <span className={s.srOnly}> (done)</span>}</span>
+                        <span className={s.stepLabel}>{label}{i < step && <span className={s.srOnly}> (done)</span>}</span>
                       </li>
                     ))}
                   </ol>
@@ -99,7 +107,7 @@ export function PlanMyTrip() {
                           {svg(<><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></>)}
                           <input required name="destination" placeholder="Where would you like to go?" title="e.g. Japan, Bali, or 'not sure yet'" className={s.pill} />
                         </label>
-                        <fieldset>
+                        <fieldset aria-label="Trip style">
                           <legend className={s.srOnly}>Trip style</legend>
                           <div className={s.chips}>
                             {STYLES.map(([t, icon]) => (
@@ -164,7 +172,7 @@ export function PlanMyTrip() {
                     {step > 0 ? (
                       <button type="button" className={s.back} onClick={() => setStep(step - 1)}>← Back</button>
                     ) : <span />}
-                    <button type="submit" className={`btn-cta ${s.submit}`}>
+                    <button type="submit" className={s.submit}>
                       {step === STEPS.length - 1 ? 'Get my free itinerary' : 'Continue'}
                       {svg(<path d="M5 12h14M13 6l6 6-6 6" />)}
                     </button>
