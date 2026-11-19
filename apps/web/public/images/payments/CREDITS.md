@@ -1,11 +1,12 @@
 # Payment acceptance marks
 
 Unmodified files (no recolouring, cropping, stretching or redrawing). Used directly on the background in the homepage
-payment slider (`components/home/PaymentSlider.tsx`) and, for the brand-owner files only, on white tiles in the
-footer's "We accept" row (`components/Footer.tsx`).
+payment slider (`components/home/PaymentSlider.tsx`) and on white tiles in the footer's "We accept" row
+(`components/Footer.tsx`).
 
-Footer: only marks downloaded from the brand owner are shown as logos there: `visa.svg` and `amex.png`. UPI, RuPay
-and Mastercard show their names as text until their official files are added (see the end of this file).
+Footer uses: `upi.svg`, `visa.svg`, `mastercard-symbol.svg`, `rupay.svg`, `amex.svg` (the full "AMERICAN EXPRESS" Blue Box;
+Amex's own pack only has the "Alternate" design, `amex.png`, which crops the letters to "AM EX" on purpose).
+Slider uses: `upi.svg`, `visa.svg`, `mastercard.svg`, `rupay.svg`, `amex.svg`.
 
 Official files from the brand owners:
 
@@ -19,14 +20,14 @@ From Wikimedia Commons, because the brands' own pages (npci.org.in, rupay.co.in,
 
 | File | Mark | Source | Notes |
 | --- | --- | --- | --- |
-| `amex.svg` | American Express "Blue Box" logo (2018), vector, white "AMERICAN EXPRESS" on Amex blue | https://commons.wikimedia.org/wiki/File:American_Express_logo_(2018).svg (original: https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg) | Added a `viewBox` matching its own width and height (1000 × 997.51703) so it scales; shapes and colours untouched. Used in the payment slider (the footer keeps the official `amex.png`). |
+| `amex.svg` | American Express "Blue Box" logo (2018), vector, white "AMERICAN EXPRESS" on Amex blue | https://commons.wikimedia.org/wiki/File:American_Express_logo_(2018).svg (original: https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg) | Added a `viewBox` matching its own width and height (1000 × 997.51703) so it scales; shapes and colours untouched. Used in the payment slider and the footer. |
 | `upi.svg` | UPI logo: orange and green arrow, dark grey "UPI" wordmark, "Unified Payments Interface" | https://commons.wikimedia.org/wiki/File:UPI-Logo-vector.svg (original: https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg) | Unmodified. |
-| `rupay.svg` | RuPay logo: blue wordmark with orange and green arrow | https://commons.wikimedia.org/wiki/File:RuPay.svg (original: https://upload.wikimedia.org/wikipedia/commons/d/d1/RuPay.svg) | Unmodified. Used in the payment slider. |
+| `rupay.svg` | RuPay logo: blue wordmark with orange and green arrow | https://commons.wikimedia.org/wiki/File:RuPay.svg (original: https://upload.wikimedia.org/wikipedia/commons/d/d1/RuPay.svg) | Unmodified. Used in the payment slider and the footer (shown at least 10.5px tall, NPCI's minimum). |
+| `mastercard-symbol.svg` | Mastercard Symbol (2019, circles only), red #EB001B / yellow #F79E1B / orange #FF5F00 | https://commons.wikimedia.org/wiki/File:Mastercard_2019_logo.svg | Added a `viewBox` matching its own width and height so it scales; shapes and colours untouched. Used in the footer. |
 | `mastercard.svg` | Mastercard logo: red and yellow circles with the "mastercard" wordmark | https://commons.wikimedia.org/wiki/File:Mastercard-logo.svg (original: https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg) | Unmodified. Used in the payment slider. |
 
-To swap in the brands' own files (recommended before launch; the footer then shows them as logos instead of names),
-download them in a normal browser, add them here and set their `file`, size and `fill` in PAYMENT_MARKS in
-`components/Footer.tsx`:
+To swap in the brands' own files (recommended before launch), download them in a normal browser, replace the files
+here and update their size and `fillW`/`fillH`/`ratio` in PAYMENT_MARKS in `components/Footer.tsx`:
 
 - **Mastercard**: https://www.mastercard.com/brandcenter/us/en/download-artwork.html.
 - **UPI** and **RuPay**: NPCI digital media kit, https://www.npci.org.in/digital-media-kit (UPI tab → "UPI all logo formats", RuPay tab → "RuPay all logo formats").

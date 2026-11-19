@@ -11,24 +11,43 @@ import { COLUMNS, EXPLORE_TABS } from '@/components/footer/links';
 import s from '@/components/footer/footer.module.css';
 
 /**
- * "We accept" brand tiles (all 64 × 40px; 56 × 36px below 768px). Only marks downloaded from the brand owner are shown
- * as logos, unaltered (public/images/payments/, see CREDITS.md there). `file: null` = no file from the brand owner on
- * hand (NPCI and Mastercard's download pages refuse automated downloads), so the tile shows the brand name as text.
+ * "We accept" brand tiles (all 64 × 40px; 56 × 36px below 768px), each with the brand's original logo, unaltered
+ * (public/images/payments/, sources in CREDITS.md there). `file: null` would show the brand name as text instead.
  *
- * Optical sizing: both official files carry their own clear space, so the image is sized to make the VISIBLE mark the
- * target height: image height = mark height ÷ `fill` (the share of the file's height the mark takes up). That keeps the
- * visible mark inside the tile's 44 × 22px safe area (38 × 19px on phones) without cropping the file.
- *   Visa: Brand Mark at 14px (12px on phones); the mark is 50% of the file's height and 75.6% of its width.
- *   Amex: Blue Box at 22px (19px on phones); the box is 71.5% of the file's height and width.
+ * Sizing: the VISIBLE mark is sized, not the file, because some files carry their own transparent clear space
+ * (`fillW`/`fillH`: the share of the file's width/height the mark takes up; `ratio`: the mark's width ÷ height).
+ * The mark gets its optical target height (`markH`), capped so it stays inside the tile's safe area: 44 × 22px on
+ * desktop, 38 × 19px on phones (`safeW` overrides the width for RuPay on phones, so it keeps NPCI's 10.5px minimum).
  */
-type BrandMark = { label: string; file: string | null; w?: number; h?: number; fill?: number; markH?: [desktop: number, phone: number] };
-const PAYMENT_MARKS: Record<Exclude<PaymentMethod, 'netbanking' | 'emi'>, BrandMark> = {
-  upi: { label: 'UPI', file: null },
-  visa: { label: 'Visa', file: '/images/payments/visa.svg', w: 295.2, h: 144, fill: 0.5, markH: [14, 12] },
-  mastercard: { label: 'Mastercard', file: null },
-  rupay: { label: 'RuPay', file: null },
-  amex: { label: 'American Express', file: '/images/payments/amex.png', w: 700, h: 700, fill: 0.715, markH: [21.8, 18.9] },
+type BrandMark = {
+  label: string;
+  file: string | null;
+  w: number;
+  h: number;
+  fillW: number;
+  fillH: number;
+  ratio: number;
+  markH: [desktop: number, phone: number];
+  safeW?: [desktop: number, phone: number];
+  safeH?: [desktop: number, phone: number];
 };
+const PAYMENT_MARKS: Record<Exclude<PaymentMethod, 'netbanking' | 'emi'>, BrandMark> = {
+  upi: { label: 'UPI', file: '/images/payments/upi.svg', w: 370, h: 131, fillW: 1, fillH: 1, ratio: 2.831, markH: [18, 16] },
+  visa: { label: 'Visa', file: '/images/payments/visa.svg', w: 295.2, h: 144, fillW: 0.756, fillH: 0.5, ratio: 3.1, markH: [14, 12] },
+  mastercard: { label: 'Mastercard', file: '/images/payments/mastercard-symbol.svg', w: 1000, h: 618, fillW: 1, fillH: 1, ratio: 1.618, markH: [22, 19] },
+  rupay: { label: 'RuPay', file: '/images/payments/rupay.svg', w: 204, h: 54, fillW: 1, fillH: 1, ratio: 3.801, markH: [16, 14], safeW: [44, 40] },
+  // The full "AMERICAN EXPRESS" Blue Box (its two lines of text need more height than the 22px safe area to stay legible,
+  // so this one fills more of its tile, still 5px clear top and bottom; `safeH`).
+  amex: { label: 'American Express', file: '/images/payments/amex.svg', w: 1000, h: 997.5, fillW: 1, fillH: 1, ratio: 1.0025, markH: [30, 26], safeH: [30, 26] },
+};
+const SAFE: { w: [number, number]; h: [number, number] } = { w: [44, 38], h: [22, 19] };
+
+/** Height of the image element so its visible mark is as tall as it may be, at desktop (0) or phone (1) size. */
+function logoHeight(m: BrandMark, size: 0 | 1) {
+  const maxW = (m.safeW ?? SAFE.w)[size];
+  const markH = Math.min(m.markH[size], (m.safeH ?? SAFE.h)[size], maxW / m.ratio);
+  return `${(markH / m.fillH).toFixed(2)}px`;
+}
 const PAYMENT_ORDER: PaymentMethod[] = ['upi', 'visa', 'mastercard', 'rupay', 'amex', 'netbanking', 'emi'];
 const SOCIAL_ORDER: SocialNetwork[] = ['instagram', 'facebook', 'youtube', 'linkedin', 'x', 'whatsapp'];
 
@@ -169,13 +188,13 @@ export function Footer() {
                     return <li key={m} className={`${s.pm} ${s.pmText}`}><Icon aria-hidden />{m === 'netbanking' ? 'Net banking' : 'EMI'}</li>;
                   }
                   const mark = PAYMENT_MARKS[m];
-                  if (!mark.file || !mark.w || !mark.h || !mark.fill || !mark.markH) {
-                    return <li key={m} className={`${s.pm} ${s.pmBrand} ${s.pmName}`}>{mark.label}</li>;
+                  if (!mark.file) {
+                    return <li key={m} className={`${s.pm} ${s.pmBrand} ${s.pmName}`} title={mark.label}>{mark.label}</li>;
                   }
-                  // Image height so the visible mark is markH tall; width follows from the file's own proportions.
-                  const vars = { '--logo-h': `${(mark.markH[0] / mark.fill).toFixed(2)}px`, '--logo-h-sm': `${(mark.markH[1] / mark.fill).toFixed(2)}px` } as React.CSSProperties;
+                  // Width follows from the file's own proportions (never set together with the height).
+                  const vars = { '--logo-h': logoHeight(mark, 0), '--logo-h-sm': logoHeight(mark, 1) } as React.CSSProperties;
                   return (
-                    <li key={m} className={`${s.pm} ${s.pmBrand}`} style={vars}>
+                    <li key={m} className={`${s.pm} ${s.pmBrand}`} style={vars} title={mark.label}>
                       <Image src={mark.file} alt={mark.label} width={mark.w} height={mark.h} unoptimized />
                     </li>
                   );
