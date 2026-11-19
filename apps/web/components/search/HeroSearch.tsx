@@ -80,6 +80,9 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
   const [sheet, setSheet] = useState<SearchField | null>(null);
   const triggers = useRef<Partial<Record<SearchField, HTMLElement | null>>>({});
   const mobileTriggers = useRef<Partial<Record<SearchField, HTMLElement | null>>>({});
+  // The sheet that was last closed with the close button, Escape or the backdrop: its trigger gets focus back once
+  // the sheet has slid away (MobileSearchSheet onExited).
+  const returnFocusTo = useRef<SearchField | null>(null);
   const { data, loading } = usePackageCount(search);
   const focusOnMount = useCallback((el: HTMLInputElement | null) => el?.focus(), []);
 
@@ -91,9 +94,15 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
 
   const closeSheet = useCallback(() => {
     setSheet((current) => {
-      if (current) mobileTriggers.current[current]?.focus();
+      returnFocusTo.current = current;
       return null;
     });
+  }, []);
+
+  const onSheetExited = useCallback(() => {
+    const field = returnFocusTo.current;
+    returnFocusTo.current = null;
+    if (field) mobileTriggers.current[field]?.focus();
   }, []);
 
   const closePopover = useCallback((returnFocus: boolean) => {
@@ -289,8 +298,16 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
 
       <p aria-live="polite" className="sr-only">{announcement}</p>
 
-      {sheet && (
-        <MobileSearchSheet title={SHEET_TITLE[sheet]} footerLabel={sheetFooter} focusOnOpen={sheet !== 'where'} onClose={closeSheet} onSubmit={submit}>
+      {/* Always rendered: with open={false} the sheet slides out, keeping its last content, then leaves the page. */}
+      <MobileSearchSheet
+        open={!!sheet}
+        title={sheet ? SHEET_TITLE[sheet] : ''}
+        footerLabel={sheetFooter}
+        focusOnOpen={sheet !== 'where'}
+        onClose={closeSheet}
+        onSubmit={submit}
+        onExited={onSheetExited}
+      >
           {sheet === 'where' && (
             <DestinationCombobox
               inline
@@ -308,8 +325,7 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
           )}
           {sheet === 'when' && <WhenContent stacked value={search.when} onChange={(when) => setSearch((s) => ({ ...s, when }))} />}
           {sheet === 'travellers' && <TravellersContent value={search.travellers} onChange={(travellers) => setSearch((s) => ({ ...s, travellers }))} />}
-        </MobileSearchSheet>
-      )}
+      </MobileSearchSheet>
     </div>
   );
 }

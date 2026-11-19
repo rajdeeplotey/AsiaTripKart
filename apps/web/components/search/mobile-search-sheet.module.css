@@ -1,0 +1,22 @@
+/* Phone search sheet (MobileSearchSheet.tsx). A transition rather than a keyframe animation, so a sheet reopened
+   while it is still sliding out turns around from where it is instead of jumping. Transform only.
+   Opening: 250ms, the site's ease-out curve (as the old .animate-sheet). Closing: the same 250ms reversed, with the
+   matching ease-in curve (--ease-exit). */
+.sheet {
+  transform: translateY(100%);
+  transition: transform 250ms var(--ease-exit);
+  will-change: transform;
+}
+.shown {
+  transform: translateY(0);
+  transition-timing-function: var(--ease-standard);
+}
+/* Sliding out: nothing on the sheet reacts to taps, so a second tap on ✕ can't act. The sheet itself still catches
+   them, so they don't fall through to whatever is under it either (e.g. the header's menu button). */
+.closing * {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet { transition: none; }
+}
