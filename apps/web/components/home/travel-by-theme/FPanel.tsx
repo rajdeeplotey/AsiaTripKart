@@ -58,7 +58,6 @@ export function FPanel({
         />
       </span>
       <span ref={textRef} className={p.text}>
-        <span className={p.no}>{String(index + 1).padStart(2, '0')}</span>
         <b className={p.title} title={item.title}>
           <TwoTone title={item.title} />
         </b>

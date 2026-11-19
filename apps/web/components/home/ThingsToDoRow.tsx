@@ -67,7 +67,82 @@ export function ThingsToDoRow({ label, items }: { label: string; items: Activity
     return () => window.removeEventListener('resize', updateEdges);
   }, [updateEdges]);
 
-  const scrollRail = (dir: 1 | -1) => rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.8, behavior: 'smooth' });
+  const scrollRail = useCallback((dir: 1 | -1) => {
+    const el = rail.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }, []);
+
+  // Mouse drag to swipe (touch and trackpads already scroll natively). Snapping is switched off while dragging, then the
+  // row glides to the nearest card in the drag direction; the click that ends a drag doesn't open the card.
+  const drag = useRef<{ id: number; x: number; left: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
+  const [dragging, setDragging] = useState(false);
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !rail.current) return;
+    drag.current = { id: e.pointerId, x: e.clientX, left: rail.current.scrollLeft, moved: false };
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current, el = rail.current;
+    if (!d || !el || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved) {
+      if (Math.abs(dx) < 6) return;
+      d.moved = true;
+      setDragging(true);
+      el.setPointerCapture(e.pointerId);
+    }
+    el.scrollLeft = d.left - dx;
+  };
+
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current, el = rail.current;
+    if (!d || e.pointerId !== d.id) return;
+    drag.current = null;
+    if (!d.moved || !el) return;
+    suppressClick.current = true;
+    window.setTimeout(() => (suppressClick.current = false), 0);
+    if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    // Nearest card start, leaning the way the row was dragged.
+    const dir = Math.sign(el.scrollLeft - d.left);
+    const pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
+    const railLeft = el.getBoundingClientRect().left + pad;
+    let best = 0, bestScore = Infinity;
+    for (const card of el.children) {
+      const delta = (card as HTMLElement).getBoundingClientRect().left - railLeft;
+      const score = Math.abs(delta - dir * 60);
+      if (score < bestScore) (bestScore = score), (best = delta);
+    }
+    el.scrollBy({ left: best, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    window.setTimeout(() => setDragging(false), reducedMotion() ? 0 : 500);
+  };
+
+  // Left/Right arrow keys move the row while it's on screen (and no field, dialog or other widget has the keys).
+  const region = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = region.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([en]) => setInView(!!en && en.intersectionRatio >= 0.5), { threshold: [0, 0.5, 1] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!inView || active !== null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const t = e.target as HTMLElement | null;
+      const inRow = !!t && !!region.current?.contains(t);
+      if (!inRow && t && t !== document.body && t.closest('input, textarea, select, [contenteditable], [role="slider"], [role="tablist"], [role="dialog"], [role="listbox"], [role="menu"]')) return;
+      e.preventDefault();
+      scrollRail(e.key === 'ArrowLeft' ? -1 : 1);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [inView, active, scrollRail]);
 
   const open = (i: number, el: HTMLElement) => {
     if (active !== null) return;
@@ -137,8 +212,23 @@ export function ThingsToDoRow({ label, items }: { label: string; items: Activity
 
   return (
     <>
-      <div className="relative" role="region" aria-roledescription="carousel" aria-label={label}>
-        <div ref={rail} onScroll={updateEdges} className={`flex snap-x snap-mandatory gap-4 overflow-x-auto lg:gap-5 ${s.rail}`}>
+      <div ref={region} className="relative" role="region" aria-roledescription="carousel" aria-label={label} aria-keyshortcuts="ArrowLeft ArrowRight">
+        <div
+          ref={rail}
+          onScroll={updateEdges}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onDragStart={(e) => e.preventDefault()}
+          onClickCapture={(e) => {
+            if (suppressClick.current) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }}
+          className={`flex gap-4 overflow-x-auto lg:gap-5 ${dragging ? s.dragging : 'snap-x snap-mandatory'} ${s.rail}`}
+        >
           {items.map((a, i) => {
             const p = a.photos[0]!;
             return (

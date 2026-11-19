@@ -130,10 +130,10 @@
 }
 
 .count {
-  font-family: var(--font-marcellus), Georgia, serif;
-  font-synthesis-weight: none;
+  font-family: var(--font-body);
   font-size: 13px;
   font-weight: 600;
+  letter-spacing: 0.04em;
   opacity: 0.95;
   font-variant-numeric: tabular-nums;
   min-width: 120px;
@@ -142,7 +142,7 @@
 
 .count b {
   font-size: 19px;
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .prog {

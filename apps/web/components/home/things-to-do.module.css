@@ -16,10 +16,11 @@
 }
 
 .heading {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-h2);
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   color: #052943;
 }
 
@@ -33,6 +34,14 @@
   scroll-padding-inline: 1rem;
   scrollbar-width: thin;
   scrollbar-color: #b9b2a6 transparent;
+}
+
+/* Mouse drag (ThingsToDoRow): no snapping mid-drag, a grabbing hand everywhere, and no text selection. */
+.rail.dragging,
+.rail.dragging * {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
 }
 
 .rail::-webkit-scrollbar {

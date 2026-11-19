@@ -54,17 +54,8 @@
   font-synthesis-weight: none;
 }
 
-.no {
-  display: block;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  color: #fcb213;
-}
-
 .title {
   display: block;
-  margin-top: 6px;
   font-size: clamp(22px, 2vw, 28px);
   font-weight: 400;
   font-style: normal;
