@@ -134,11 +134,11 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
           page's hidden H1. From 768px this is the centred heading, sub-line and search as before. */}
       <div className="flex md:flex-1 md:items-center md:pb-4 lg:pb-6">
         <div className="container-av text-center max-md:px-[clamp(14px,3.8vw,16px)] max-md:text-left">
-        {/* One line from 1100px; below that exactly two, "Discover Asia," / "Crafted Around You" (each half never wraps,
-            and the <br> only shows below 1100px). The text size is never reduced to make it fit. */}
-        <h1 className="mx-auto text-[28px] font-normal leading-[1.15] text-white [font-family:var(--font-marcellus)] [text-shadow:0_2px_24px_rgba(5,41,67,0.5)] max-md:sr-only lg:text-[clamp(30px,2.9vw,44px)] lg:leading-[1.14] min-[1100px]:whitespace-nowrap">
+        {/* Always two lines, "Discover Asia," / "Crafted Around You": a real line break between them, and each half never
+            wraps, so it can't break anywhere else. The text size is never reduced to make it fit. */}
+        <h1 className="mx-auto text-[28px] font-normal leading-[1.15] text-white [font-family:var(--font-marcellus)] [text-shadow:0_2px_24px_rgba(5,41,67,0.5)] max-md:sr-only lg:text-[clamp(30px,2.9vw,44px)] lg:leading-[1.14]">
           <span className="whitespace-nowrap">Discover <span className="text-[#FEB112]">Asia,</span></span>{' '}
-          <br className="min-[1100px]:hidden" />
+          <br />
           <span className="whitespace-nowrap">Crafted Around You</span>
         </h1>
         <p className="mx-auto mt-3.5 max-w-[46ch] max-md:hidden text-[13.5px] leading-[1.5] text-white [text-shadow:0_1px_10px_rgba(5,41,67,0.6)] lg:mt-[18px] lg:text-[14.5px]">
