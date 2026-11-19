@@ -47,7 +47,7 @@ const ALT: Record<string, string> = {
   hero_japan: 'Red autumn maple leaves framing Mount Fuji above Lake Kawaguchi, Japan',
   hero_taj: 'The Taj Mahal and its minarets seen across the reflecting pool, Agra, India',
   hero_vietnam: 'Boats on green water below the limestone cliffs of Lan Ha Bay, Vietnam',
-  hero_maldives: 'Palm-lined white sand beach curving around a clear turquoise lagoon, Maldives',
+  hero_maldives: 'A palm-fringed Maldives island with a white beach, a jetty and boats on a turquoise lagoon',
   hero_dubai: 'Dubai skyline and the Burj Khalifa reflected in still water at blue hour, UAE',
   hero_singapore: 'Marina Bay Sands, the ArtScience Museum and the lit Helix Bridge above Marina Bay at blue hour, Singapore',
   deal_maldives: 'Aerial view of overwater villas and a white sandbar in a turquoise lagoon, Maldives',

@@ -340,14 +340,13 @@
   "remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Lan_Ha_Bay_05.jpg/3840px-Lan_Ha_Bay_05.jpg"
  },
  "hero_maldives": {
-  "src": "/images/maldives-turquoise-lagoon-beach.jpg",
-  "width": 3840,
-  "height": 2560,
-  "title": "Strand Malediven (28825238783).jpg",
-  "author": "dronepicr",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Strand_Malediven_(28825238783).jpg",
-  "remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Strand_Malediven_%2828825238783%29.jpg/3840px-Strand_Malediven_%2828825238783%29.jpg"
+  "src": "/cover%20images/maldives1.png",
+  "width": 1678,
+  "height": 937,
+  "title": "Maldives island, jetty and boats (cover images/maldives1.png)",
+  "author": "AsiaTripKart",
+  "license": "Owned by AsiaTripKart",
+  "page": "/cover%20images/maldives1.png"
  },
  "hero_dubai": {
   "src": "/images/dubai-skyline-burj-khalifa-blue-hour.jpg",

@@ -116,7 +116,9 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             priority={i === 0}
             // Eager, so no slide can fade in before its photo has arrived.
             loading="eager"
-            sizes="100vw"
+            // A panorama (wider than 2:1, e.g. the Maldives cover) fills a portrait phone's height, so it shows far wider
+            // than the screen: ask for that width there, or phones get a blurry small copy. Others: the screen width.
+            sizes={p.width / p.height > 2 ? `(max-width: 767px) ${Math.round((p.width / p.height) * 200)}vw, 100vw` : '100vw'}
             quality={90}
             style={{ objectPosition: s.focus }}
             className={`object-cover transition-opacity duration-[900ms] ${i === slide ? 'opacity-100' : 'opacity-0'}`}

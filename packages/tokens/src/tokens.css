@@ -76,7 +76,7 @@
   /* Site header (components/header/Header.tsx sizes itself from these, and every sticky offset reads them):
      desktop utility strip 30px + main row 62px; phones 56px. In px, so they stay exact where the root font size scales. */
   --header-utility-h: 30px;
-  --header-h: 62px;
+  --header-h: 68px;
   --header-sticky-h: 56px;
 
   /* Motion */

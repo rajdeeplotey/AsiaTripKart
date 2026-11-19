@@ -192,7 +192,7 @@ export function MegaMenu({ inverted, onOpenChange }: { inverted: boolean; onOpen
         if (!e.currentTarget.contains(e.relatedTarget as Node)) open(null);
       }}
     >
-      <ul className="flex h-full items-stretch gap-[18px] [font-family:var(--font-manrope)] xl:gap-[26px]">
+      <ul className="flex h-full items-stretch gap-[20px] [font-family:var(--font-manrope)] xl:gap-[28px]">
         {navigation.map((item) => {
           const isOpen = openId === item.id;
           const color = isOpen ? 'text-primary' : inverted ? 'text-[#F3EEE6] hover:text-white' : 'text-[#14110F] hover:text-primary';
@@ -201,7 +201,7 @@ export function MegaMenu({ inverted, onOpenChange }: { inverted: boolean; onOpen
             <>
               {item.label}
               {item.columns && (
-                <ChevronDown aria-hidden size={14} strokeWidth={2.2} className={`${d.chevron} ${isOpen ? d.chevronOpen : ''}`} />
+                <ChevronDown aria-hidden size={15} strokeWidth={2.2} className={`${d.chevron} ${isOpen ? d.chevronOpen : ''}`} />
               )}
               <span
                 aria-hidden
@@ -211,7 +211,7 @@ export function MegaMenu({ inverted, onOpenChange }: { inverted: boolean; onOpen
               />
             </>
           );
-          const cls = `group relative flex h-full items-center gap-1 whitespace-nowrap text-[13.5px] font-medium transition-colors duration-200 ${color} ${ring}`;
+          const cls = `group relative flex h-full items-center gap-1 whitespace-nowrap text-[14.5px] font-medium transition-colors duration-200 ${color} ${ring}`;
           return (
             <li key={item.id} className="h-full" onPointerEnter={(e) => onTriggerEnter(e, item)}>
               {item.columns ? (

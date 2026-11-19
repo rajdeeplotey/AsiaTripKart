@@ -37,8 +37,8 @@ export function Header({ variant, savedCount = 0, userName }: { variant?: 'trans
   const ring = transparent ? 'focus-visible:outline-white' : 'focus-visible:outline-[#14110F]';
   const manrope = '[font-family:var(--font-manrope)]';
   const utilityLink = `flex h-full items-center whitespace-nowrap transition-colors duration-200 ${transparent ? 'hover:text-white' : 'hover:text-[#14110F]'} ${ring}`;
-  // Phones: 38px circles with a 44px tap area (the ::before). Desktop heart: 36px.
-  const round = `relative grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full transition-colors duration-200 before:absolute before:-inset-[3px] before:content-[''] lg:h-9 lg:w-9 lg:before:hidden ${ring}`;
+  // Phones: 38px circles with a 44px tap area (the ::before). Desktop heart: 40px.
+  const round = `relative grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full transition-colors duration-200 before:absolute before:-inset-[3px] before:content-[''] lg:h-10 lg:w-10 lg:before:hidden ${ring}`;
   const savedColors = transparent ? 'bg-white/[0.14] text-white' : 'bg-[#F6F3EF] text-[#14110F]';
   const mobileColors = transparent ? 'bg-white/[0.16] text-white' : 'bg-[#F6F3EF] text-[#14110F]';
 
@@ -79,13 +79,13 @@ export function Header({ variant, savedCount = 0, userName }: { variant?: 'trans
           {/* Desktop: logo | menu | buttons on a 1fr auto 1fr grid, so the menu is centred on the page (the side columns never
               shrink below their content, so nothing overlaps on narrow desktops). */}
           <div className="container-av relative flex h-header-sticky items-center justify-between gap-5 lg:grid lg:h-header lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] lg:gap-6">
-            <Logo inverted={transparent} className={`lg:justify-self-start ${ring}`} widthClass="w-[124px] lg:w-[150px]" />
+            <Logo inverted={transparent} className={`lg:justify-self-start ${ring}`} widthClass="w-[124px] lg:w-[164px]" />
 
             <MegaMenu inverted={transparent} onOpenChange={onMenuOpenChange} />
 
             <div className={`hidden shrink-0 items-center gap-2.5 lg:flex lg:justify-self-end ${manrope}`}>
               <Link href="/wishlist" data-wishlist-target="header" aria-label={saved > 0 ? `Wishlist, ${saved} saved` : 'Wishlist'} className={`${round} ${savedColors}`}>
-                <Heart key={wish.bump} aria-hidden size={16} className={wish.bump ? ws.bounce : undefined} />
+                <Heart key={wish.bump} aria-hidden size={17} className={wish.bump ? ws.bounce : undefined} />
                 {saved > 0 && (
                   <span key={`b${wish.bump}`} aria-hidden className={`absolute -right-0.5 -top-0.5 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-[#C4401A] px-1 text-[0.6875rem] font-bold leading-none text-white ${wish.bump ? ws.bounce : ''}`}>
                     {saved > 9 ? '9+' : saved}
@@ -94,7 +94,7 @@ export function Header({ variant, savedCount = 0, userName }: { variant?: 'trans
               </Link>
               <Link
                 href="/#plan-my-trip"
-                className={`flex h-9 items-center whitespace-nowrap rounded-[1.125rem] border-[1.5px] px-4 text-[13.5px] font-semibold transition-colors duration-200 ${ring} ${
+                className={`flex h-10 items-center whitespace-nowrap rounded-[1.25rem] border-[1.5px] px-[18px] text-[14.5px] font-semibold transition-colors duration-200 ${ring} ${
                   transparent ? 'border-white/70 text-white hover:bg-white/[0.12]' : 'border-[#14110F] text-[#14110F] hover:bg-[#F6F3EF]'
                 }`}
               >
