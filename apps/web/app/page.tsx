@@ -7,8 +7,6 @@ import { PaymentSlider } from '@/components/home/PaymentSlider';
 import { PlanMyTrip } from '@/components/home/PlanMyTrip';
 import {
   BestSellers,
-  Reviews,
-  SeasonalPicks,
   Stories,
   ThingsToDo,
   TravelByTheme,
@@ -31,8 +29,6 @@ export default function HomePage() {
       <ThingsToDo />
       <WhyUs />
       <PlanMyTrip />
-      <SeasonalPicks />
-      <Reviews />
       <Stories />
       <PaymentSlider />
       <AppBanner />

@@ -43,7 +43,7 @@ export function BestSellers() {
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="max-w-2xl">
           <p className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-primary">Best sellers</p>
-          <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] font-normal leading-tight [font-family:var(--font-marcellus)] [text-wrap:balance]">Holiday packages travellers love</h2>
+          <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#052943] [font-family:var(--font-body)] [text-wrap:balance]">Holiday packages travellers love</h2>
           <p className="mt-2 text-[14.5px] text-ink-500">Hotels, transfers, sightseeing and breakfast included. Flights optional.</p>
         </div>
         <Link href="/tour-packages" className="text-small font-semibold text-primary underline-offset-4 hover:underline">

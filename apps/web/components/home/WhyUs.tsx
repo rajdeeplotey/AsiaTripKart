@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { valueProps } from '@/lib/content';
@@ -71,42 +72,14 @@ const Arrow = () => (
   </svg>
 );
 
-/* A palm frond: a curved stem with leaflets, drawn from the left edge. Deterministic, so no hydration differences. */
-function frond(x0: number, y0: number, cx: number, cy: number, x1: number, y1: number, n: number, len: number) {
-  const parts: string[] = [`M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`];
-  for (let i = 2; i <= n; i++) {
-    const t = i / (n + 1);
-    const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t ** 2 * x1;
-    const y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t ** 2 * y1;
-    const dx = 2 * (1 - t) * (cx - x0) + 2 * t * (x1 - cx);
-    const dy = 2 * (1 - t) * (cy - y0) + 2 * t * (y1 - cy);
-    const a = Math.atan2(dy, dx);
-    const l = len * (1 - Math.abs(t - 0.45) * 1.1);
-    for (const side of [1, -1]) {
-      const b = a + side * 0.95 + 0.35;
-      const ex = x + Math.cos(b) * l;
-      const ey = y + Math.sin(b) * l;
-      const mx = x + Math.cos(b - side * 0.2) * l * 0.55;
-      const my = y + Math.sin(b - side * 0.2) * l * 0.55;
-      const w = 3.2;
-      parts.push(
-        `M${x.toFixed(1)} ${y.toFixed(1)}Q${(mx + w).toFixed(1)} ${(my - w).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}Q${(mx - w).toFixed(1)} ${(my + w).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}Z`,
-      );
-    }
-  }
-  return parts.join('');
-}
-const PALM = [frond(-10, 120, 70, 40, 175, 70, 15, 46), frond(-10, 150, 80, 150, 160, 205, 12, 38), frond(-10, 100, 40, 30, 95, -5, 9, 34)];
-
-function Palm({ className, flip }: { className?: string; flip?: boolean }) {
+/* Real palm fronds (Pexels photos on white, credits in public/images/deco/CREDITS.md). Each sits in a box the width of
+   the page gutter, so it never reaches the heading or the cards; the box multiplies onto the cream page (the white
+   vanishes) and fades its inner edge. */
+function Leaf({ side }: { side: 'left' | 'right' }) {
   return (
-    <svg className={`${s.deco} ${className}`} viewBox="0 0 190 230" preserveAspectRatio={flip ? 'xMaxYMid meet' : 'xMinYMid meet'} aria-hidden="true" focusable="false">
-      <g transform={flip ? 'translate(190 0) scale(-1 1)' : undefined}>
-        <path d={PALM[0]} fill="currentColor" fillOpacity=".34" stroke="currentColor" strokeOpacity=".5" strokeWidth="1.4" />
-        <path d={PALM[1]} fill="currentColor" fillOpacity=".24" stroke="currentColor" strokeOpacity=".38" strokeWidth="1.2" />
-        <path d={PALM[2]} fill="currentColor" fillOpacity=".18" stroke="currentColor" strokeOpacity=".3" strokeWidth="1.1" />
-      </g>
-    </svg>
+    <div className={`${s.leafBox} ${side === 'left' ? s.leafLeft : s.leafRight}`} aria-hidden="true">
+      <Image src={`/images/deco/palm-${side}.webp`} alt="" width={900} height={side === 'left' ? 1104 : 1038} sizes="340px" loading="lazy" className={s.leafImg} />
+    </div>
   );
 }
 
@@ -138,7 +111,7 @@ export function WhyUs() {
         <path d="M4 88C70 86 110 40 170 44s80 24 104-22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeDasharray="5 6" strokeLinecap="round" />
         <path fill="currentColor" transform="translate(274 20) rotate(-40) translate(-12 -12)" d="M21.4 10.6 14 8.2 10.3 1.6a1 1 0 0 0-.9-.5H8.2a.6.6 0 0 0-.6.7l1.8 6.6-4.3.1-1.6-2.1a.8.8 0 0 0-.6-.3H2a.5.5 0 0 0-.5.6l1 4.3-1 4.3a.5.5 0 0 0 .5.6h.9c.2 0 .5-.1.6-.3l1.6-2.1 4.3.1-1.8 6.6a.6.6 0 0 0 .6.7h1.2a1 1 0 0 0 .9-.5L14 15.8l7.4-2.4a1.5 1.5 0 0 0 0-2.8Z" />
       </svg>
-      <Palm className={s.palmLeft} />
+      <Leaf side="left" />
 
       <div className={`container-av ${s.inner}`}>
         <p className={s.eyebrow}>Why AsiaTripKart</p>
@@ -175,7 +148,7 @@ export function WhyUs() {
             })}
         </ul>
       </div>
-      <Palm className={s.palmRight} flip />
+      <Leaf side="right" />
     </section>
   );
 }

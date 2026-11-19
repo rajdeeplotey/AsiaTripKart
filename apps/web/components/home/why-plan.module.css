@@ -25,15 +25,53 @@
   color: #6f8f99;
 }
 .flight { top: 26px; right: max(24px, calc((100vw - 80rem) / 2 + 2rem)); width: 300px; height: 96px; color: #b5a993; }
-.palmLeft,
-.palmRight { display: none; color: #5f8668; }
-.palmLeft { left: 0; top: 150px; width: 150px; height: 230px; }
-.palmRight { right: 0; top: 270px; width: 150px; height: 230px; }
-/* Palms sit in the page gutter (outside the container's content box), so they never reach the heading or cards;
-   they grow with the gutter on wide screens. */
-@media (min-width: 1400px) {
-  .palmLeft,
-  .palmRight { display: block; width: clamp(0px, (100vw - 80rem) / 2 + 2rem - 6px, 190px); }
+/* Real palm fronds (WhyUs.tsx <Leaf>). Each box is as wide as the page gutter (outside the container's content box,
+   less a margin for the scrollbar), so a leaf never reaches the heading or the cards; the photo inside overflows it
+   and is clipped, so the frond looks cut off by the screen edge. The box multiplies onto the cream page so the
+   photo's white backdrop disappears, and its inner edge fades out, so no rectangle edge ever shows. */
+.leafBox {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  width: min(340px, calc((100vw - 80rem) / 2 + 2rem - 14px));
+  height: 380px;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+/* Two mask layers, intersected: the inner edge fades out, and so do the top and bottom (the section clips below). */
+.leafLeft,
+.leafRight {
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.leafLeft {
+  left: 0;
+  top: 130px;
+  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
+  mask-image: linear-gradient(to right, #000 55%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
+}
+.leafRight {
+  right: 0;
+  top: 210px;
+  height: 320px;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent), linear-gradient(to bottom, transparent, #000 15%, #000 70%, transparent);
+  mask-image: linear-gradient(to left, #000 55%, transparent), linear-gradient(to bottom, transparent, #000 15%, #000 70%, transparent);
+}
+.leafImg {
+  position: absolute;
+  max-width: none;
+  width: 320px;
+  height: auto;
+  filter: saturate(0.8);
+}
+/* left photo: the stem enters from the left, leaflets fan out to the right */
+.leafLeft .leafImg { left: -24px; top: -10px; transform: rotate(7deg); transform-origin: 0 50%; }
+/* right photo: stem at the bottom, turned so it enters from the right edge and its tip points into the page */
+.leafRight .leafImg { right: -150px; top: 20px; transform: rotate(-64deg); transform-origin: 50% 50%; }
+@media (min-width: 900px) {
+  .leafBox { display: block; }
 }
 @media (max-width: 899px) {
   .flight { display: none; }
@@ -42,17 +80,25 @@
 .inner { position: relative; z-index: 1; }
 
 /* ---------- Heading ---------- */
+/* Eyebrows: the "TRAVEL BY THEME" eyebrow's font, weight and letter-spacing (Poppins 600, 0.18em). */
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  font-family: var(--aj-sans), 'Segoe UI', system-ui, sans-serif;
   font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--wp-green);
 }
 .eyebrow::after { content: ''; width: 34px; height: 2px; border-radius: 2px; background: currentColor; }
+/* Headings: the homepage hero / "Travel by theme" heading font (Marcellus, --font-marcellus; it has one weight, 400). */
+.title,
+.formTitle {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-weight: 400;
+}
 .title {
   margin-top: 10px;
   max-width: 52rem;
@@ -60,7 +106,8 @@
   font-size: clamp(1.75rem, 1.2rem + 2vw, 2.625rem);
   line-height: 1.18;
 }
-.accent { position: relative; display: inline-block; color: var(--wp-green); font-weight: 800; font-style: italic; }
+/* "Asia" keeps its own lettering (Playfair bold italic) until the logo exists as SVG and its "Asia" can be used here. */
+.accent { position: relative; display: inline-block; color: var(--wp-green); font-family: var(--font-display); font-weight: 800; font-style: italic; }
 .swoosh { position: absolute; left: -4%; bottom: -0.32em; width: 108%; height: 0.42em; color: var(--wp-amber); pointer-events: none; }
 
 /* ---------- Reason cards ---------- */
