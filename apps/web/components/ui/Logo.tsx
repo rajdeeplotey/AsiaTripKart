@@ -8,7 +8,18 @@ const STACKED = { width: 1200, height: 356 };
  * Official AsiaTripKart logo. `inverted` swaps to the white-lettered copy for dark backgrounds.
  * `stacked` is the taller lockup for roomy spots; the default wide lockup fits the header and drawer.
  */
-export function Logo({ inverted = false, stacked = false, className = '' }: { inverted?: boolean; stacked?: boolean; className?: string }) {
+export function Logo({
+  inverted = false,
+  stacked = false,
+  className = '',
+  widthClass = 'w-[10.5rem] sm:w-[12.5rem] lg:w-[8.4rem] xl:w-[12.5rem]',
+}: {
+  inverted?: boolean;
+  stacked?: boolean;
+  className?: string;
+  /** Width of the wide lockup (the height follows). The site header passes its own, smaller sizes. */
+  widthClass?: string;
+}) {
   if (stacked) {
     return (
       <Link href="/" aria-label="AsiaTripKart home" className="block w-[12.5rem]">
@@ -18,7 +29,7 @@ export function Logo({ inverted = false, stacked = false, className = '' }: { in
   }
   // Both copies stay mounted so the header can cross-fade between them as it turns solid on scroll.
   return (
-    <Link href="/" aria-label="AsiaTripKart home" className={`relative block w-[10.5rem] shrink-0 sm:w-[12.5rem] lg:w-[8.4rem] xl:w-[12.5rem] ${className}`}>
+    <Link href="/" aria-label="AsiaTripKart home" className={`relative block shrink-0 ${widthClass} ${className}`}>
       <Image src="/brand/asiatripkart-horizontal.png" alt="" {...HORIZONTAL} priority sizes="200px" className={`h-auto w-full transition-opacity duration-300 ${inverted ? 'opacity-0' : 'opacity-100'}`} />
       <Image src="/brand/asiatripkart-horizontal-white.png" alt="" {...HORIZONTAL} priority sizes="200px" className={`absolute inset-0 h-auto w-full transition-opacity duration-300 ${inverted ? 'opacity-100' : 'opacity-0'}`} />
     </Link>

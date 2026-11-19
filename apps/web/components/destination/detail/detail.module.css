@@ -1,10 +1,10 @@
 /* Thailand package page (/destinations/thailand/<slug>). Site tokens only; Playfair Display headings, Poppins text. */
 
 .page {
-  --th-head: 64px; /* site header height once scrolled (sticky) */
+  --th-head: var(--header-sticky-h); /* site header height once scrolled (sticky): read from the header tokens */
   background: var(--surface-warm); font-family: var(--aj-sans), var(--font-body); color: rgb(var(--ink-900-rgb)); overflow-x: clip;
 }
-@media (min-width: 1024px) { .page { --th-head: 88px; } }
+@media (min-width: 1024px) { .page { --th-head: calc(var(--header-h) + 8px); } }
 
 /* Section jumps (components/trip/SectionNav, #links): land 12px under the site header + the 48px / 52px section bar. */
 .page { --th-jump: calc(var(--header-sticky-h) + 48px + 12px); }

@@ -1,12 +1,42 @@
+'use client';
+
 import { ChevronRight, Headphones, Pause, Play, ShieldCheck, Star, User } from 'lucide-react';
+import { useLayoutEffect, useRef } from 'react';
 
 export type HeroTrustSlide = { name: string; country: string };
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
-const ROUND_BUTTON = `grid h-11 w-11 shrink-0 place-items-center rounded-full transition-colors duration-200 ${FOCUS}`;
-const ICON = { size: 17, strokeWidth: 2, 'aria-hidden': true } as const;
-// Below 640px only the rating and support items stay visible.
-const WIDE_ONLY_ITEM = 'hidden items-center gap-2 min-[640px]:flex';
+// 32px circles; the ::before keeps a 44px tap target.
+const ROUND_BUTTON = `relative grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors duration-200 before:absolute before:-inset-1.5 before:content-[''] ${FOCUS}`;
+const ICON = { size: 15, strokeWidth: 2, 'aria-hidden': true } as const;
+// The facts after the rating pill; any that don't fit on the one line are hidden (see useFitOneLine).
+const FACT = 'flex shrink-0 items-center gap-1.5 whitespace-nowrap';
+
+/** Keeps the list on one line: shows every item, then hides each one (after the first) whose right edge overflows. */
+function useFitOneLine() {
+  const ref = useRef<HTMLUListElement>(null);
+  useLayoutEffect(() => {
+    const list = ref.current;
+    if (!list) return;
+    const fit = () => {
+      const items = [...list.children] as HTMLElement[];
+      items.forEach((li) => (li.style.display = ''));
+      const right = list.getBoundingClientRect().right + 0.5;
+      let full = false;
+      items.slice(1).forEach((li) => {
+        if (full || li.getBoundingClientRect().right > right) {
+          li.style.display = 'none';
+          full = true;
+        }
+      });
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, []);
+  return ref;
+}
 
 export function HeroTrustBar({
   slides,
@@ -32,55 +62,57 @@ export function HeroTrustBar({
   iataNumber: string;
 }) {
   const current = slides[currentIndex];
+  const listRef = useFitOneLine();
   const reviews = reviewCount.toLocaleString('en-IN');
 
   return (
     <>
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[12.5rem]"
-        style={{ background: 'linear-gradient(0deg, rgba(8,12,10,0.8) 0%, transparent 100%)' }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32"
+        style={{ background: 'linear-gradient(0deg, rgba(5,41,67,0.35) 0%, transparent 100%)' }}
       />
-      {/* The list shrinks and wraps instead of the row, so the controls always stay on the right. */}
-      <div className="container-av flex items-center justify-between gap-5 pb-7 [font-family:var(--font-manrope)]">
-        <ul className="flex min-w-0 flex-wrap items-center gap-x-7 gap-y-3 text-[0.875rem] font-semibold text-[#F3EEE6]">
-          <li>
+      {/* The list takes the room left of the controls and stays on one line (useFitOneLine hides what doesn't fit). */}
+      <div className="container-av flex items-center justify-between gap-4 pb-4 [font-family:var(--font-manrope)] lg:pb-5">
+        <ul ref={listRef} className="-ml-1 flex min-w-0 flex-1 flex-nowrap items-center gap-x-4 overflow-hidden py-1.5 pl-1 text-[12px] font-semibold text-[#F3EEE6] lg:gap-x-6 lg:text-[12.5px]">
+          <li className="shrink-0">
             {/* The pseudo-element extends the tap area to 44px without making the pill itself taller. */}
             <a
               href={reviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-[0.625rem] bg-white px-3 py-1.5 text-[#14110F] before:absolute before:inset-x-0 before:-inset-y-1.5 ${FOCUS}`}
+              className={`relative flex items-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 py-1 text-[#14110F] before:absolute before:inset-x-0 before:-inset-y-2.5 ${FOCUS}`}
             >
               <span aria-hidden className="font-extrabold text-[#1A73E8]">G</span>
               <span className="font-extrabold">{rating.toFixed(1)}</span>
               <span className="sr-only"> out of 5 on Google, </span>
               <span className="flex">
                 {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} size={13} className="fill-[#B7791F] text-[#B7791F]" aria-hidden />
+                  <Star key={i} size={11} className={`fill-[#B7791F] text-[#B7791F] ${i > 0 ? 'max-[639px]:hidden' : ''}`} aria-hidden />
                 ))}
               </span>
-              <span className="text-[#5E564E]">{reviews} reviews</span>
+              {/* Phones: "G 4.8 ★" only, so one more fact fits on the line; the count stays for screen readers. */}
+              <span className="text-[#5E564E] max-[639px]:sr-only">{reviews} reviews</span>
             </a>
           </li>
-          <li className={WIDE_ONLY_ITEM}>
+          <li className={FACT}>
             <User {...ICON} /> {travellers} travellers
           </li>
-          <li className="flex items-center gap-2">
+          <li className={FACT}>
             <Headphones {...ICON} /> 24×7 on-trip support
           </li>
-          <li className={WIDE_ONLY_ITEM}>
+          <li className={FACT}>
             <ShieldCheck {...ICON} /> Secure payments · {iataNumber}
           </li>
         </ul>
 
-        <div className="flex shrink-0 items-center gap-3.5">
+        <div className="flex shrink-0 items-center gap-2.5">
           {/* Fixed size, so a longer destination name can't re-wrap the bar or shift the hero as the slides change.
               Hidden until 768px because below that it would push the trust items past two lines. */}
           {current && (
-            <p className="hidden min-h-[3.375rem] w-32 flex-col justify-center text-right md:flex lg:w-44">
-              <span className="block text-[0.75rem] text-[#E8E2D8]">Now showing</span>
-              <span className="block text-[0.875rem] font-bold leading-tight text-white">{current.name}, {current.country}</span>
+            <p className="hidden w-32 flex-col justify-center text-right md:flex lg:w-44">
+              <span className="block text-[11px] text-[#E8E2D8]">Now showing</span>
+              <span className="block text-[12.5px] font-bold leading-tight text-white">{current.name}, {current.country}</span>
             </p>
           )}
           <button
@@ -97,7 +129,7 @@ export function HeroTrustBar({
             onClick={onNext}
             className={`${ROUND_BUTTON} bg-white text-[#14110F] hover:bg-[#E8E2D8]`}
           >
-            <ChevronRight size={20} strokeWidth={2} aria-hidden />
+            <ChevronRight size={17} strokeWidth={2} aria-hidden />
           </button>
         </div>
       </div>
