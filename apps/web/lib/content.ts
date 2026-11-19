@@ -324,16 +324,18 @@ export const stories = [
   { title: 'Bhutan for first-timers: permits, SDF and what to pack', tag: 'Know before you go', photo: 'bhutan', minutes: 6 },
 ];
 
+// `destination`: the site destination (data/destinations) the photo shows; the phone hero sells its real trips. null
+// when the site has no destination for it (Taj Mahal: no India-wide page), and the hero shows its general fallback.
 // `focus` is the photo's subject (CSS object-position), so narrow screens crop around it rather than the centre.
 export const heroSlides = [
   // Same order as TYPEWRITER_WORDS, so the first word typed matches the photo already on screen.
-  { photo: 'phiphi', name: 'Phi Phi Islands', country: 'Thailand', focus: '50% 50%' },
-  { photo: 'hero_japan', name: 'Mount Fuji', country: 'Japan', focus: '45% 100%' },
-  { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', focus: '50% 50%' },
-  { photo: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', focus: '40% 60%' },
-  { photo: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', focus: '55% 50%' },
-  { photo: 'hero_vietnam', name: 'Lan Ha Bay', country: 'Vietnam', focus: '60% 50%' },
-  { photo: 'hero_singapore', name: 'Marina Bay Sands', country: 'Singapore', focus: '48% 50%' },
+  { photo: 'phiphi', name: 'Phi Phi Islands', country: 'Thailand', destination: 'thailand', focus: '50% 50%' },
+  { photo: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '45% 100%' },
+  { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', destination: null, focus: '50% 50%' },
+  { photo: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '40% 60%' },
+  { photo: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '55% 50%' },
+  { photo: 'hero_vietnam', name: 'Lan Ha Bay', country: 'Vietnam', destination: 'vietnam', focus: '60% 50%' },
+  { photo: 'hero_singapore', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '48% 50%' },
 ];
 
 // DEMO VALUES: replace with the real figures before launch. The IATA number is an obvious placeholder on purpose.

@@ -1,0 +1,27 @@
+/* Homepage hero, phone offer (HeroClient.tsx, below 768px). */
+
+/* A scrim that starts above the offer and deepens behind it, on top of the photo overlay, so the white text keeps at
+   least 4.5:1 contrast on the brightest slides. */
+.offer {
+  position: relative;
+}
+.offer::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -80px 0 0;
+  background: linear-gradient(180deg, rgba(5, 41, 67, 0) 0, rgba(5, 41, 67, 0.5) 80px, rgba(5, 41, 67, 0.62) 100%);
+  pointer-events: none;
+}
+
+/* The destination name, price line and button change together with the slide. */
+.fade {
+  animation: hero-offer-fade 250ms ease-out both;
+}
+@keyframes hero-offer-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade { animation: none; }
+}
