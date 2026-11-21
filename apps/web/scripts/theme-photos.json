@@ -214,5 +214,58 @@
     "location": "Bali, Indonesia",
     "photographer": "kevin yung",
     "original": "6720 × 4480"
+  },
+  {
+    "theme": "pilgrimage",
+    "slot": "bhutan-happiness-trail",
+    "id": 5966251,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.45
+    },
+    "alt": "Bhutan Happiness Trail: the whitewashed walls and carved wooden balconies of the central tower in the courtyard of Rinpung Dzong, Paro",
+    "shows": "The central tower (utse) of Rinpung Dzong seen from its courtyard, carved wooden galleries around it",
+    "location": "Paro, Bhutan",
+    "photographer": "Setu Chhaya",
+    "original": "5184 × 3456"
+  },
+  {
+    "theme": "pilgrimage",
+    "slot": "nepal-kathmandu-pokhara",
+    "id": 36564643,
+    "size": "panel",
+    "crop": {
+      "cx": 0.55,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.68,
+      "fy": 0.45
+    },
+    "alt": "Nepal: Kathmandu & Pokhara: the golden spire of Swayambhunath Stupa in Kathmandu with strings of colourful prayer flags",
+    "shows": "The golden spire and painted eyes of Swayambhunath Stupa with strings of prayer flags",
+    "location": "Kathmandu, Nepal",
+    "photographer": "Mr Dr3igeteilt",
+    "original": "6000 × 4000"
+  },
+  {
+    "theme": "pilgrimage",
+    "slot": "arch",
+    "id": 35327390,
+    "size": "arch",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.45
+    },
+    "alt": "Pilgrimage: the gilded tower and white dome of Boudhanath Stupa in Kathmandu, Nepal, with prayer flags and pigeons",
+    "shows": "The gilded tower, painted eyes and white dome of Boudhanath Stupa, pigeons on the dome",
+    "location": "Kathmandu, Nepal",
+    "photographer": "Ayco World",
+    "original": "4160 × 6240"
   }
 ]

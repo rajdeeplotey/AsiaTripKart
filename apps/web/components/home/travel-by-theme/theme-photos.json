@@ -106,5 +106,31 @@
       "src": "/images/themes/luxury/arch-34790496.webp",
       "alt": "Luxury: a private villa infinity pool reflecting the sunset sky in Bali, Indonesia"
     }
+  },
+  "pilgrimage": {
+    "bhutan-happiness-trail": {
+      "src": "/images/themes/pilgrimage/bhutan-happiness-trail-5966251.webp",
+      "alt": "Bhutan Happiness Trail: the whitewashed walls and carved wooden balconies of the central tower in the courtyard of Rinpung Dzong, Paro",
+      "focal": {
+        "fx": 0.55,
+        "fy": 0.45,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "nepal-kathmandu-pokhara": {
+      "src": "/images/themes/pilgrimage/nepal-kathmandu-pokhara-36564643.webp",
+      "alt": "Nepal: Kathmandu & Pokhara: the golden spire of Swayambhunath Stupa in Kathmandu with strings of colourful prayer flags",
+      "focal": {
+        "fx": 0.68,
+        "fy": 0.45,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "arch": {
+      "src": "/images/themes/pilgrimage/arch-35327390.webp",
+      "alt": "Pilgrimage: the gilded tower and white dome of Boudhanath Stupa in Kathmandu, Nepal, with prayer flags and pigeons"
+    }
   }
 }
