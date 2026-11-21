@@ -44,24 +44,20 @@
 .frangipani { fill: rgb(255 248 236 / .9); }
 .frangipani + .frangipaniCore { fill: rgb(250 200 90 / .9); }
 .sakura { fill: rgb(255 214 226 / .92); }
-/* Japan: ten cherry blossoms (Sakura in HeroEffect.tsx: five notched petals, deep pink centre, stamens) and loose
-   petals over the whole width; soft pink with a fine rose edge so they read on a pale sky too. */
+/* Japan: ten cherry blossoms over the whole width, a deeper pink with a fine rose edge so they read on a pale sky too. */
 .sakuraRain { inset: 0; }
-.sakuraPetal { fill: rgb(255 192 212 / .96); stroke: rgb(214 98 140 / .5); stroke-width: .45; stroke-linejoin: round; }
-.sakuraVein { stroke: rgb(226 112 152 / .55); stroke-width: .45; stroke-linecap: round; fill: none; }
-.sakuraCore { fill: rgb(222 78 128 / .9); }
-.sakuraStamen { fill: rgb(246 196 92); }
-.sakuraRain .petal { width: 20px; height: 20px; animation-duration: 16s; }
+.sakuraRain .sakura { fill: rgb(255 183 206 / .95); stroke: rgb(214 98 140 / .45); stroke-width: .6; }
+.sakuraRain .petal { animation-duration: 16s; }
 .sakuraRain .petal:nth-child(1) { left: 4%; animation-delay: 0s; }
-.sakuraRain .petal:nth-child(2) { left: 14%; animation-delay: -9s; width: 10px; height: 10px; }
-.sakuraRain .petal:nth-child(3) { left: 25%; animation-delay: -4s; width: 24px; height: 24px; }
-.sakuraRain .petal:nth-child(4) { left: 36%; animation-delay: -12.5s; width: 17px; height: 17px; }
+.sakuraRain .petal:nth-child(2) { left: 14%; animation-delay: -9s; width: 12px; height: 12px; }
+.sakuraRain .petal:nth-child(3) { left: 25%; animation-delay: -4s; width: 16px; height: 16px; }
+.sakuraRain .petal:nth-child(4) { left: 36%; animation-delay: -12.5s; width: 11px; height: 11px; }
 .sakuraRain .petal:nth-child(5) { left: 47%; animation-delay: -6.5s; }
-.sakuraRain .petal:nth-child(6) { left: 58%; animation-delay: -14s; width: 11px; height: 11px; }
-.sakuraRain .petal:nth-child(7) { left: 67%; animation-delay: -2s; width: 24px; height: 24px; }
-.sakuraRain .petal:nth-child(8) { left: 77%; animation-delay: -10.5s; width: 17px; height: 17px; }
-.sakuraRain .petal:nth-child(9) { left: 87%; animation-delay: -5.5s; width: 10px; height: 10px; }
-.sakuraRain .petal:nth-child(10) { left: 95%; animation-delay: -8s; }
+.sakuraRain .petal:nth-child(6) { left: 58%; animation-delay: -14s; width: 13px; height: 13px; }
+.sakuraRain .petal:nth-child(7) { left: 67%; animation-delay: -2s; width: 16px; height: 16px; }
+.sakuraRain .petal:nth-child(8) { left: 77%; animation-delay: -10.5s; width: 11px; height: 11px; }
+.sakuraRain .petal:nth-child(9) { left: 87%; animation-delay: -5.5s; }
+.sakuraRain .petal:nth-child(10) { left: 95%; animation-delay: -8s; width: 12px; height: 12px; }
 @keyframes fall {
   0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
   8% { opacity: .85; }

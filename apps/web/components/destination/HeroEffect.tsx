@@ -25,26 +25,6 @@ const Flower = ({ kind }: { kind: 'frangipani' | 'sakura' }) => (
   </svg>
 );
 
-/**
- * A cherry blossom (sakura) as it is usually drawn in Japan: five rounded petals, each with the small V-shaped notch at
- * its tip, a deeper pink centre and a ring of stamens.
- */
-const SAKURA_PETAL = 'M0 0C-3.4-1.4-4.6-5.6-2.7-8.6L0-7.1L2.7-8.6C4.6-5.6 3.4-1.4 0 0Z';
-const Sakura = () => (
-  <svg viewBox="-10 -10 20 20" aria-hidden>
-    {[0, 72, 144, 216, 288].map((r) => <path key={r} d={SAKURA_PETAL} transform={`rotate(${r})`} className={s.sakuraPetal} />)}
-    {[0, 72, 144, 216, 288].map((r) => <path key={`v${r}`} d="M0-1.2V-4.6" transform={`rotate(${r})`} className={s.sakuraVein} />)}
-    <circle r="1.7" className={s.sakuraCore} />
-    {[36, 108, 180, 252, 324].map((r) => <circle key={r} cx="0" cy="-2.9" r=".55" transform={`rotate(${r})`} className={s.sakuraStamen} />)}
-  </svg>
-);
-/** One loose sakura petal, notched tip and all, as they fall after the flowers open. */
-const SakuraPetal = () => (
-  <svg viewBox="-5 -9.5 10 10" aria-hidden>
-    <path d={SAKURA_PETAL} className={s.sakuraPetal} />
-  </svg>
-);
-
 const WAVE = 'M0 20 Q 50 6 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20 T 1300 20 T 1400 20 T 1500 20 T 1600 20';
 
 /**
@@ -71,8 +51,7 @@ export function HeroEffect({ kind }: { kind: Kind }) {
       // Japan: a light rain of cherry blossoms across the whole hero (more petals than Bali's frangipani).
       return (
         <div className={`${s.petals} ${s.sakuraRain}`} aria-hidden>
-          {/* Seven whole blossoms and three loose petals (2nd, 6th and 9th). */}
-          {Array.from({ length: 10 }, (_, i) => <span key={i} className={s.petal}>{i === 1 || i === 5 || i === 8 ? <SakuraPetal /> : <Sakura />}</span>)}
+          {Array.from({ length: 10 }, (_, i) => <span key={i} className={s.petal}><Flower kind="sakura" /></span>)}
         </div>
       );
     case 'waves':
