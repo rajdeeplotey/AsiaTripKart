@@ -134,14 +134,11 @@
    bottom edge as on every cover. */
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 /* The breadcrumb gets its own 36px strip of sky above the poster (--band), so it never sits on the letters, whose tops
-   may start right at the poster's top edge. The whole poster fits the window: at most the screen's width, and at most
-   the window's height under the header and the strip, less 48px so the facts strip peeks in (--ph); but never under
-   625px tall, so the centred block below the poster's own headline still clears the facts strip. Where the poster is
-   narrower than the screen its sky colour fills the sides and its side edges fade into it (no hard seam). */
+   may start right at the poster's top edge. The poster always spans the full width at its own height (no height
+   limit: the illustration runs to its side edges, so narrowing it would leave hard seams). */
 .heroPoster {
   --band: 36px;
-  --ph: max(625px, min(100vw / var(--poster-r), 100svh - var(--header-h, 68px) - var(--band) - 48px));
-  display: block; width: 100%; height: calc(var(--band) + var(--ph)); min-height: 420px; padding: 0;
+  display: block; width: 100%; height: calc(var(--band) + 100vw / var(--poster-r)); min-height: 420px; padding: 0;
   background: var(--poster-bg, #fcf3f4);
 }
 .poster { position: absolute; inset: var(--band) 0 0; z-index: -2; overflow: hidden; background: var(--poster-bg); container-type: size; }
@@ -150,12 +147,6 @@
   overflow: hidden; transform: translateX(-50%);
 }
 .posterImg { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; height: auto; }
-@media (min-width: 760px) {
-  .posterImg {
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  }
-}
 /* Breadcrumb: small navy text on the pale sky, in the strip above the poster. */
 .posterCrumbs { position: absolute; left: 0; right: 0; top: 9px; }
 .posterCrumbs .crumbs ol { color: rgb(var(--ink-900-rgb)); font-weight: 500; text-shadow: none; }
