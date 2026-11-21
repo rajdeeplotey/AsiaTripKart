@@ -9,9 +9,12 @@ import s from './listing.module.css';
 export function Discover({ d }: { d: DestinationData }) {
   const { config, images } = d;
   const [first, ...rest] = config.discover.intro;
+  // A poster cover (ListingHero, fit 'poster') shows no intro on the cover itself: it opens this section instead.
+  const posterIntro = images[config.hero.image]?.fit === 'poster' ? config.heroIntro : null;
   return (
     <section id="discover" className={`container-av ${s.discover}`} aria-labelledby="discover-title">
       <div className={s.discoverText}>
+        {posterIntro && <p className={s.discoverIntro}>{posterIntro}</p>}
         <p className={u.kicker}>{config.name}</p>
         <h2 id="discover-title" className={u.h2}>Discover <em>{config.name}</em></h2>
         <p className={u.lead}>{first}</p>

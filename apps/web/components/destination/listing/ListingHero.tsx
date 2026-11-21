@@ -61,32 +61,19 @@ export function ListingHero({ d }: { d: DestinationData }) {
       </div>
     );
   };
-  // fit 'poster': the picture from `top` (a fraction of its height) down to its bottom edge, in a frame of exactly that
-  // part's shape. From 900px the frame sits at the hero's bottom-right and is never wider than the file (--poster-w), so
-  // the picture is never enlarged; the hero's bg colour fills the rest, with a short fade at the seam (.posterEdge).
-  // From 900px the browser gets the original file, untouched (lossless, sharper than any re-encode); phones get the
-  // optimised copy.
+  // fit 'poster' (Japan): an owner's poster whose own big word is the page's headline. The picture is shown whole from
+  // `top` (a fraction of its height, which hides the template text above) down to its bottom edge, in a frame of exactly
+  // that part's shape, with nothing laid over it. Its bg colour (the poster's sky) fills the rest of the cover.
   const posterRatio = hero.fit === 'poster' ? hero.width / (hero.height * (1 - (hero.top ?? 0))) : 0;
-  const poster = (im: typeof hero) => {
-    const { style, ...img } = getImageProps({
-      src: im.src, alt: im.alt, width: im.width, height: im.height, priority: true, quality: 90,
-      sizes: "100vw",
-    }).props;
-    return (
-      <div className={s.poster} style={{ '--poster-bg': im.bg ?? 'transparent' } as CSSProperties}>
-        <div className={s.posterFrame}>
-          <picture>
-            <source media="(min-width: 900px)" srcSet={im.src} />
-            {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- props (incl. alt) come from getImageProps */}
-            <img {...img} style={style} className={s.posterImg} />
-          </picture>
-        </div>
-        <div className={s.posterEdge} aria-hidden />
+  const poster = (im: typeof hero) => (
+    <div className={s.poster} style={{ '--poster-bg': im.bg ?? 'transparent' } as CSSProperties}>
+      <div className={s.posterFrame}>
+        <Image src={im.src} alt={im.alt} width={im.width} height={im.height} priority quality={95} sizes="100vw" className={s.posterImg} />
       </div>
-    );
-  };
+    </div>
+  );
   const shade = (im: typeof hero) =>
-    full ? <div className={s.shadeFull} aria-hidden /> : <div className={im.fit === 'whole' ? s.shadeWhole : im.fit === 'poster' ? s.shadePoster : s.heroShade} aria-hidden />;
+    full ? <div className={s.shadeFull} aria-hidden /> : <div className={im.fit === 'whole' ? s.shadeWhole : s.heroShade} aria-hidden />;
   // The first (or only) hero photo.
   const first = art ? (
     <picture>
@@ -97,8 +84,6 @@ export function ListingHero({ d }: { d: DestinationData }) {
     </picture>
   ) : hero.fit === 'whole' ? (
     whole(hero, true)
-  ) : hero.fit === 'poster' ? (
-    poster(hero)
   ) : hero.width <= 2600 ? (
     original(hero, true)
   ) : (
@@ -108,12 +93,45 @@ export function ListingHero({ d }: { d: DestinationData }) {
   // More hero photos (config.hero.slides, the owner's pictures of at most 2600px): shown in turn after the first as a
   // CSS crossfade (timed for two slides).
   const more = (config.hero.slides ?? []).flatMap((k) => (images[k] && images[k].width <= 2600 ? [images[k]] : [])).slice(0, 1);
+  const crumbs = (
+    <nav aria-label="Breadcrumb" className={s.crumbs}>
+      <ol>
+        <li><Link href="/">Home</Link></li>
+        <li><Link href="/tour-packages">Destinations</Link></li>
+        <li><Link href="/tour-packages">Asia</Link></li>
+        <li aria-current="page">{config.name}</li>
+      </ol>
+    </nav>
+  );
+  if (posterRatio) {
+    // The poster's own word is the headline: the H1 stays for search engines and screen readers only, the intro moves
+    // below the facts strip (Discover), and the cover keeps a small tagline, the search bar and the two buttons, centred
+    // over the mountain on one soft dark spot (desktop), or on a navy block under the poster (phones).
+    const [lead = '', ...rest] = config.heading.accentWords.split(' ');
+    return (
+      <section
+        className={`${s.hero} ${s.heroPoster}`}
+        style={{ '--poster-r': posterRatio.toFixed(4), '--poster-w': `${hero.width}px` } as CSSProperties}
+        aria-labelledby="th-title"
+      >
+        {poster(hero)}
+        <h1 id="th-title" className={s.vh}>
+          {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
+        </h1>
+        <div className={`container-av ${s.posterCrumbs}`}>{crumbs}</div>
+        <div className={s.posterBox}>
+          <p className={s.posterTag}>
+            {`${lead.charAt(0).toUpperCase()}${lead.slice(1)} `}<em>{rest.join(' ')}</em>{` ${config.heading.year}`}
+          </p>
+          <HeroSearch />
+          <HeroActions />
+        </div>
+        <p className={s.heroCredit}>{hero.caption}</p>
+      </section>
+    );
+  }
   return (
-    <section
-      className={full ? `${s.hero} ${s.heroFull}` : posterRatio ? `${s.hero} ${s.heroPoster}` : s.hero}
-      style={posterRatio ? ({ '--poster-r': posterRatio.toFixed(4), '--poster-top': String(hero.top ?? 0), '--poster-w': `${hero.width}px` } as CSSProperties) : undefined}
-      aria-labelledby="th-title"
-    >
+    <section className={full ? `${s.hero} ${s.heroFull}` : s.hero} aria-labelledby="th-title">
       {more.length ? (
         <div className={s.slides}>
           {[hero, ...more].map((im, i) => (
@@ -131,14 +149,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       {!more.length && shade(hero)}
       {config.accent?.effect && <HeroEffect kind={config.accent.effect} />}
       <div className={`container-av ${s.heroInner}`}>
-        <nav aria-label="Breadcrumb" className={s.crumbs}>
-          <ol>
-            <li><Link href="/">Home</Link></li>
-            <li><Link href="/tour-packages">Destinations</Link></li>
-            <li><Link href="/tour-packages">Asia</Link></li>
-            <li aria-current="page">{config.name}</li>
-          </ol>
-        </nav>
+        {crumbs}
         <p className={s.heroKicker}>{config.region}</p>
         <h1 id="th-title" className={s.heroTitle}>
           {`${config.name} `}<em>{config.heading.accentWords}</em>{` ${config.heading.year}`}
