@@ -22,8 +22,11 @@ import s from './listing.module.css';
 const FIRST_PAGE = 12;
 const PAGE = 9;
 
-/** Full-width green lead card after the 4th result. */
-function LeadCard() {
+/**
+ * "Let us help you decide": the full-width green lead card after the 4th result. `panel`: the pale panel a themed page
+ * (config.theme) shows on its own after "Why book", with the same form.
+ */
+export function LeadCard({ panel = false }: { panel?: boolean }) {
   const { config } = useDest();
   const [c, setC] = useState<Contact>(EMPTY_CONTACT);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -42,9 +45,9 @@ function LeadCard() {
     track('callback_submit', { source: 'listing-inline' });
   };
   return (
-    <section className={s.lead} aria-labelledby="lead-title">
+    <section className={panel ? s.helpPanel : s.lead} aria-labelledby="lead-title">
       <div className={s.leadText}>
-        <p className={`${u.kicker} ${u.kickerGold}`}>Not sure which trip?</p>
+        <p className={panel ? u.kicker : `${u.kicker} ${u.kickerGold}`}>Not sure which trip?</p>
         <h3 id="lead-title" className={s.leadTitle}>Let us help you <em>decide</em></h3>
         <p>{`Tell us how you like to travel and a ${config.name} specialist will call with two or three ideas that fit your dates and budget.`}</p>
       </div>
@@ -52,9 +55,9 @@ function LeadCard() {
         <p className={s.leadDone} role="status"><CheckCircle2 aria-hidden size={22} /> Thanks! We’ll call you soon. Reference <strong>{ref}</strong></p>
       ) : (
         <form className={s.leadForm} onSubmit={submit} noValidate>
-          <ContactFields value={c} onChange={setC} errors={errors} tone="dark" compact />
+          <ContactFields value={c} onChange={setC} errors={errors} tone={panel ? 'light' : 'dark'} compact />
           {errors.form && <p className={u.error} role="alert">{errors.form}</p>}
-          <button type="submit" className={`${u.btn} ${s.leadBtn}`} disabled={busy}>{busy ? 'Sending…' : 'Get a callback'}</button>
+          <button type="submit" className={`${u.btn} ${panel ? u.btnPrimary : s.leadBtn}`} disabled={busy}>{busy ? 'Sending…' : 'Get a callback'}</button>
         </form>
       )}
     </section>
@@ -140,6 +143,8 @@ function CompareTray() {
 export function Results() {
   const { filters, update, clearAll, compare, setCompare, openQuote } = useListing();
   const { config, packages } = useDest();
+  // A themed page (config.theme) shows the lead card as its own panel further down, not inside the grid.
+  const themed = !!config.theme;
   const deferred = useDeferredValue(filters);
   const stale = deferred !== filters;
   const results = useMemo(() => filterPackages(deferred, packages), [deferred, packages]);
@@ -186,7 +191,7 @@ export function Results() {
         />
       </div>,
     );
-    if (i === leadAfter) items.push(<div key="lead" className={s.span}><LeadCard /></div>);
+    if (i === leadAfter && !themed) items.push(<div key="lead" className={s.span}><LeadCard /></div>);
     if (i === promoAfter) items.push(<div key="promo" className={s.promoSpan}><BuildYourOwnCard onOpen={() => openQuote('listing-build-your-own')} /></div>);
   });
   // A destination with only a few trips never reaches those positions: the help cards follow its last trip instead.
@@ -194,7 +199,8 @@ export function Results() {
     const lead = <div key="lead" className={s.span}><LeadCard /></div>;
     const promo = <div key="promo" className={s.promoSpan}><BuildYourOwnCard onOpen={() => openQuote('listing-build-your-own')} /></div>;
     // On three columns the build-your-own card (two columns wide) completes a row holding one trip.
-    if (perRow === 3 && visible.length % 3 === 1) items.push(promo, lead);
+    if (themed) items.push(promo);
+    else if (perRow === 3 && visible.length % 3 === 1) items.push(promo, lead);
     else items.push(lead, promo);
   }
 
@@ -230,7 +236,7 @@ export function Results() {
     <div className={s.results}>
       <header className={s.resultsHead}>
         <p className={u.kicker}>{`${config.name} tours`}</p>
-        <h2 id="results-title" className={u.h2}>Choose your <em>journey</em></h2>
+        <h2 id="results-title" className={u.h2}>{themed ? <>{`All ${config.name} `}<em>trips</em></> : <>Choose your <em>journey</em></>}</h2>
         <div className={s.toolbar}>
           <p className={s.count} aria-live="polite"><strong>{results.length}</strong> {results.length === 1 ? 'package' : 'packages'}</p>
           {packages.length > 1 && (

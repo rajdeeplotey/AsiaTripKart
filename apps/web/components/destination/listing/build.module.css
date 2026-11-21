@@ -95,3 +95,19 @@
   .pulse { animation: none; }
   .cta, .cta svg, .archPhoto img { transition: none; }
 }
+
+/* ── Themed destination (config.theme, Japan): flat primary with the faint seigaiha wave pattern, no map or flight
+   path, accent step numbers and button with dark text, white arch ring with an accent outline. ── */
+[data-dest-theme] .card {
+  background-color: var(--dest-theme-primary);
+  background-image: radial-gradient(circle at 50% 100%, transparent 9px, rgb(255 255 255 / .07) 9px 10px, transparent 10px 15px, rgb(255 255 255 / .07) 15px 16px, transparent 16px 21px, rgb(255 255 255 / .07) 21px 22px, transparent 22px);
+  background-size: 44px 22px;
+  box-shadow: 0 20px 34px -24px rgb(5 25 50 / .6);
+}
+[data-dest-theme] .deco, [data-dest-theme] .frame { display: none; }
+[data-dest-theme] .steps li { border-color: color-mix(in srgb, var(--dest-theme-accent) 45%, transparent); background: rgb(255 255 255 / .1); }
+[data-dest-theme] .steps li span { color: var(--dest-theme-accent-ink); }
+[data-dest-theme] .cta { box-shadow: 0 10px 24px -12px rgb(5 25 50 / .7); }
+[data-dest-theme] .cta:focus-visible { outline-color: #fff; }
+[data-dest-theme] .pulse { animation: none; }
+[data-dest-theme] .arch { border-color: var(--dest-theme-accent); }

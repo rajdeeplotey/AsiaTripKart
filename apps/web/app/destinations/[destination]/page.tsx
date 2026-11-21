@@ -12,7 +12,7 @@ import { FactsStrip } from '@/components/destination/listing/FactsStrip';
 import { ListingHero } from '@/components/destination/listing/ListingHero';
 import { ListingNavSummary } from '@/components/destination/listing/ListingNavSummary';
 import { ListingState } from '@/components/destination/listing/ListingState';
-import { Results } from '@/components/destination/listing/Results';
+import { LeadCard, Results } from '@/components/destination/listing/Results';
 import { BestTime, WhyBook } from '@/components/destination/listing/Sections';
 import { accentStyle } from '@/components/destination/accent';
 import { themeScope } from '@/components/destination/theme';
@@ -59,7 +59,8 @@ export default async function DestinationPage({ params, searchParams }: { params
   const content = (
     <>
       <SectionNav sections={[...LISTING_SECTIONS]} heroId="th-facts" label="Page sections" aliases={LISTING_ALIASES} aside={<ListingNavSummary />} />
-      <Discover d={d} />
+      {/* A themed page opens with its trips; its own sections (seasons, places) follow them in place of Discover. */}
+      {!theme && <Discover d={d} />}
       <section id="results" className={`container-av ${s.resultsWrap}`} aria-labelledby="results-title">
         <Results />
         <div className={s.aside}>
@@ -68,6 +69,11 @@ export default async function DestinationPage({ params, searchParams }: { params
       </section>
       <BestTime d={d} />
       <WhyBook d={d} />
+      {theme && (
+        <div className={`container-av ${s.helpWrap}`}>
+          <LeadCard panel />
+        </div>
+      )}
       <Faq items={faq} />
       <CallbackModal />
       <MobileQuoteBar fromPrice={min} source="listing" />
