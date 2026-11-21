@@ -4,20 +4,22 @@ import { useEffect, type RefObject } from 'react';
 
 /*
  * Travel by theme ("Horizon") framing, desktop only:
- *  1. Keeps --hdr-h (bottom edge of the stuck site header) and --band-h (the heading band's height) up to date on the
- *     section, so its CSS can size the stage to fit the screen under the header.
- *  2. "Frame assist": when a wheel, trackpad or scrollbar gesture ends with the section nearly in place, one short
- *     smooth scroll finishes the move so the section sits exactly under the header. It waits until there has been no
- *     scroll input for 250ms, runs once, and is cancelled by any new input. It never runs after keyboard scrolling
- *     (arrows, Page Down, Space: the visitor is reading down the page, and a held key pauses between repeats), and
- *     never blocks, slows or redirects the visitor's own scrolling.
+ *  1. Keeps --hdr-h (bottom edge of the stuck site header) up to date on the section, so its CSS can make the whole
+ *     section exactly the screen's height under the header.
+ *  2. "Settle": when a wheel, trackpad or scrollbar gesture ends with the section's top within 160px of the header's
+ *     bottom edge (above or below), one short smooth scroll brings it exactly under the header, so the whole section
+ *     is in view. It waits until there has been no scroll input for 200ms, runs once, and is cancelled by any new
+ *     input. Further away it does nothing, so scrolling past is never held up. It never runs after keyboard scrolling
+ *     (arrows, Page Down, Space: the visitor is reading down the page, and a held key pauses between repeats), nor
+ *     with reduced motion.
  */
 
 const IDLE_MS = 160; // gesture end where `scrollend` is missing: no scroll event for this long
 const MIN_OFF = 6; // closer than this counts as aligned
 const REARM_PX = 40; // after an assist, the visitor must move this far before the next one
 const ASSIST_TIMEOUT_MS = 1500; // safety: stop treating the scroll as ours after this long
-const QUIET_MS = 250; // the assist waits this long after the gesture ends, with no new input, before it moves
+const QUIET_MS = 200; // the assist waits this long after the gesture ends, with no new input, before it moves
+const RANGE_PX = 160; // it settles the section only when its top is this close to the header's bottom edge
 const KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ', 'Spacebar']);
 
 /** Bottom edge of the site header in its stuck state (fixed at the top, utility bar collapsed): its main row. */
@@ -42,14 +44,13 @@ export function useFrameAssist(
   bandRef: RefObject<HTMLElement | null>,
   stageRef: RefObject<HTMLElement | null>,
 ) {
-  // 1. Header and band heights as CSS variables (the server render uses the CSS fallbacks).
+  // 1. The header height as a CSS variable (the server render uses the CSS fallback).
   useEffect(() => {
     const section = sectionRef.current;
     const band = bandRef.current;
     if (!section || !band) return;
     const measure = () => {
       section.style.setProperty('--hdr-h', `${headerBottom()}px`);
-      section.style.setProperty('--band-h', `${Math.round(band.getBoundingClientRect().height)}px`);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -76,8 +77,6 @@ export function useFrameAssist(
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let moving = false; // inside a visitor's gesture
-    let restY = window.scrollY; // where the page last came to rest
-    let startY = restY;
     let idle = 0;
     let ours = false; // our own smooth scroll is running
     let oursTimer = 0;
@@ -90,8 +89,7 @@ export function useFrameAssist(
     const enabled = (H: number) => {
       if (!wide.matches || coarse.matches || reduce.matches) return false;
       if (typing() || scrollLocked()) return false;
-      const height = stage.getBoundingClientRect().bottom - band.getBoundingClientRect().top; // band + stage
-      return height <= window.innerHeight - H + 8;
+      return section.getBoundingClientRect().height <= window.innerHeight - H + 8; // it fits under the header
     };
 
     const endOurs = () => {
@@ -99,7 +97,7 @@ export function useFrameAssist(
       window.clearTimeout(oursTimer);
     };
 
-    const decide = (delta: number) => {
+    const decide = () => {
       const H = headerBottom();
       if (!enabled(H)) return;
       const y = window.scrollY;
@@ -112,11 +110,7 @@ export function useFrameAssist(
       const target = Math.min(maxY, Math.round(section.getBoundingClientRect().top + y - H));
       const off = y - target;
       if (Math.abs(off) <= MIN_OFF) return;
-      const jump = Math.abs(delta) >= 0.6 * vh;
-      const ok = jump
-        ? off > -0.45 * vh && off < 0.45 * vh
-        : (delta > 0 && off > -0.28 * vh && off < 0) || (delta < 0 && off > 0 && off < 0.2 * vh);
-      if (!ok) return;
+      if (Math.abs(off) > RANGE_PX) return; // too far: the visitor is scrolling past
       ours = true;
       assistY = target;
       oursTimer = window.setTimeout(endOurs, ASSIST_TIMEOUT_MS);
@@ -127,7 +121,6 @@ export function useFrameAssist(
       window.clearTimeout(idle);
       if (ours) {
         endOurs();
-        restY = window.scrollY;
         return;
       }
       if (!moving) return;
@@ -137,11 +130,10 @@ export function useFrameAssist(
       }
       moving = false;
       pending = false;
-      restY = window.scrollY;
-      const delta = restY - startY;
+
       window.clearTimeout(quiet);
       if (byKey) return; // keyboard scrolling: never
-      quiet = window.setTimeout(() => decide(delta), QUIET_MS);
+      quiet = window.setTimeout(decide, QUIET_MS);
     };
 
     const onScroll = () => {
@@ -152,32 +144,27 @@ export function useFrameAssist(
         }
         return;
       }
-      if (!moving) {
-        moving = true;
-        startY = restY;
-      }
+      moving = true;
       if (!hasScrollEnd) {
         window.clearTimeout(idle);
         idle = window.setTimeout(end, IDLE_MS);
       }
     };
 
-    // New input: a waiting assist is dropped. During an assist, the scroll is the visitor's again (and counts from
-    // where the page is now).
+    // New input: a waiting assist is dropped. During an assist, the scroll is the visitor's again.
     const onInput = () => {
       window.clearTimeout(quiet);
       byKey = false;
       if (!ours) return;
       endOurs();
       moving = true;
-      startY = window.scrollY;
     };
     const onKey = (e: KeyboardEvent) => {
       const key = KEYS.has(e.key) && !typing();
       onInput();
       if (key) {
         byKey = true;
-        if (!moving) { moving = true; startY = window.scrollY; }
+        moving = true;
       }
     };
     const onDown = (e: PointerEvent) => {

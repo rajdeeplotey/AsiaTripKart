@@ -86,20 +86,31 @@
   margin-inline: auto;
 }
 
-/* Desktop and tablet (wider than the 900px phone layout): the heading band plus the stage fit the screen under the
-   stuck header. useFrameAssist.ts keeps --hdr-h (the header's bottom edge) and --band-h (the band's height) measured;
-   the values here are the server render's. The stage is a size container, so the ring and curve can shrink on short
-   stages (below). */
+/* Desktop and tablet (wider than the 900px phone layout): the whole section (heading band, stage, and the 40px fade
+   under the curve) is exactly the screen's height under the stuck header, so it fits in one view. It is a column: the
+   band keeps its natural height and the stage takes the rest (at least 360px). useFrameAssist.ts keeps --hdr-h (the
+   header's bottom edge) measured; 94px is the server render's. The stage is a size container, so the ring and curve
+   shrink on short stages (below). Links that jump to the section land under the header (scroll-margin-top). */
 @media (min-width: 901px) {
   .section {
     --hdr-h: 94px;
-    --band-h: 145px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--hdr-h));
+    height: calc(100svh - var(--hdr-h));
+    min-height: calc(360px + 180px);
+    scroll-margin-top: var(--hdr-h);
+  }
+
+  .band {
+    flex: none;
   }
 
   .stage {
     container-type: size;
-    height: clamp(480px, calc(100vh - var(--hdr-h) - var(--band-h) - 12px), 760px);
-    height: clamp(480px, calc(100svh - var(--hdr-h) - var(--band-h) - 12px), 760px);
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 360px;
   }
 
   .hz {
