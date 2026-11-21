@@ -23,7 +23,9 @@ const COVERS = {
   bali: { file: 'balii.png', caption: 'Ulun Danu Beratan, Bali', alt: 'The tiered shrines of Ulun Danu Beratan temple on Lake Beratan, Bali, behind red flowers', pos: 0.1, subject: 0.55 },
   maldives: { file: 'maldives.png', caption: 'Maldives', alt: 'A palm-fringed Maldives island with a white beach, a jetty and boats on a turquoise lagoon', pos: 0.3, subject: 0.6 },
   'sri-lanka': { file: 'shrilanka.png', caption: 'Sigiriya', alt: 'The Sigiriya rock fortress rising above green forest in Sri Lanka', pos: 0, subject: 0.5 },
-  japan: { file: 'japan.png', caption: 'Mount Fuji and Chureito Pagoda', alt: 'The red five-storey Chureito Pagoda with Mount Fuji behind at sunset, Japan', pos: 0.5, subject: 0.77 },
+  japan: { file: 'japan.png', caption: 'Mount Fuji and Chureito Pagoda', alt: 'The red five-storey Chureito Pagoda with Mount Fuji behind at sunset, Japan', pos: 0.82, subject: 0.77,
+    // More hero slides, shown in turn after the cover (crossfade, ListingHero).
+    more: [{ file: 'japan3.jpg', caption: 'Japan', alt: 'An illustrated Japan poster: the Great Wave, a red pagoda, a beckoning cat and a red parasol under the word JAPAN', pos: 0.5, subject: 0.6 }] },
   singapore: { file: 'singapore.png', caption: 'Merlion, Marina Bay', alt: 'The Merlion fountain in front of the Marina Bay skyline, Singapore', pos: 0.5, subject: 0.63 },
   malaysia: { file: 'malasiya.png', caption: 'Kuala Lumpur', alt: 'The Petronas Twin Towers above the Kuala Lumpur skyline at dusk, Malaysia', pos: 0, subject: 0.49 },
 };
@@ -31,20 +33,24 @@ const COVERS = {
 const credit = { photographer: 'AsiaTripKart', profile: null, source: 'Owner-supplied cover image (public/cover images)', licence: 'Owned by AsiaTripKart' };
 
 const out = {};
-for (const [slug, c] of Object.entries(COVERS)) {
+const meta = async (c) => {
   const { width, height } = await sharp(path.join(SRC, c.file)).metadata();
-  out[slug] = {
-    cover: {
-      src: `/cover%20images/${c.file}`,
-      width,
-      height,
-      alt: c.alt,
-      caption: c.caption,
-      focal: { fx: c.pos, fy: 0.5 },
-      focalSm: { fx: c.subject, fy: 0.5 },
-      credit,
-    },
+  console.log(`  ${c.file} ${width}×${height}${width < 2560 ? '  (narrower than 2560px)' : ''}`);
+  return {
+    src: `/cover%20images/${encodeURIComponent(c.file)}`,
+    width,
+    height,
+    alt: c.alt,
+    caption: c.caption,
+    focal: { fx: c.pos, fy: 0.5 },
+    focalSm: { fx: c.subject, fy: 0.5 },
+    credit,
   };
-  console.log(`${slug}: ${c.file} ${width}×${height}${width < 2560 ? '  (narrower than 2560px)' : ''}`);
+};
+for (const [slug, c] of Object.entries(COVERS)) {
+  console.log(`${slug}:`);
+  out[slug] = { cover: await meta(c) };
+  // Extra hero slides: cover-2, cover-3, ...
+  for (const [i, m] of (c.more ?? []).entries()) out[slug][`cover-${i + 2}`] = await meta(m);
 }
 fs.writeFileSync(path.join(root, 'data', 'destinations', 'covers.json'), JSON.stringify(out, null, 2) + '\n');

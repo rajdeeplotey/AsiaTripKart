@@ -145,11 +145,32 @@
       "alt": "The red five-storey Chureito Pagoda with Mount Fuji behind at sunset, Japan",
       "caption": "Mount Fuji and Chureito Pagoda",
       "focal": {
-        "fx": 0.5,
+        "fx": 0.82,
         "fy": 0.5
       },
       "focalSm": {
         "fx": 0.77,
+        "fy": 0.5
+      },
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    },
+    "cover-2": {
+      "src": "/cover%20images/japan3.jpg",
+      "width": 1199,
+      "height": 628,
+      "alt": "An illustrated Japan poster: the Great Wave, a red pagoda, a beckoning cat and a red parasol under the word JAPAN",
+      "caption": "Japan",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalSm": {
+        "fx": 0.6,
         "fy": 0.5
       },
       "credit": {

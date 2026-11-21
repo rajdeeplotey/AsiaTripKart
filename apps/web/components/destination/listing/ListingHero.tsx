@@ -28,23 +28,44 @@ export function ListingHero({ d }: { d: DestinationData }) {
     const focal = hero.focal ? `${Math.round(hero.focal.fx * 100)}% ${Math.round(hero.focal.fy * 100)}%` : undefined;
     return { wideSet: wide.srcSet, tallSet, style: { ...style, ...(focal ? { '--focal': focal } : {}) } as CSSProperties, img };
   })() : null;
+  // A one-piece hero photo of at most 2600px (the owner's cover photos, ~2100 x 750): from 768px wide the browser gets
+  // the original file untouched, since any re-encode (Next serves AVIF) smooths fine detail such as roof tiles. Phones
+  // crop it to a narrow slice, so they keep the optimised copy, at the photo's full width so the slice stays sharp.
+  const original = (im: typeof hero, first: boolean) => {
+    const { style, ...img } = getImageProps({ src: im.src, alt: first ? im.alt : '', fill: true, priority: first, quality: 90, sizes: `max(100vw, ${im.width}px)` }).props;
+    return (
+      <picture>
+        <source media="(min-width: 768px)" srcSet={im.src} />
+        {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- props (incl. alt) come from getImageProps */}
+        <img {...img} style={{ ...style, ...pos(im) } as CSSProperties} className={s.heroImg} />
+      </picture>
+    );
+  };
+  // More hero photos (config.hero.slides): shown in turn after the first as a CSS crossfade (timed for two slides).
+  const more = mobile ? [] : (config.hero.slides ?? []).flatMap((k) => (images[k] && images[k].width <= 2600 ? [images[k]] : [])).slice(0, 1);
   return (
     <section className={s.hero} aria-labelledby="th-title">
       {art ? (
         <picture>
-          <source media="(min-width: 768px)" srcSet={art.wideSet} sizes="100vw" />
+          {/* A cover is drawn as wide as the hero is tall (up to ~780px) x the photo's shape, often wider than the screen. */}
+          <source media="(min-width: 768px)" srcSet={art.wideSet} sizes={`max(100vw, ${Math.round((780 * hero.width) / hero.height)}px)`} />
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- props (incl. alt) come from getImageProps */}
           <img {...art.img} srcSet={art.tallSet} style={art.style} className={`${s.heroImg} ${s.heroArt}`} />
         </picture>
+      ) : more.length ? (
+        <div className={s.slides}>
+          {[hero, ...more].map((im, i) => (
+            <div key={im.src} className={s.slide} aria-hidden={i > 0 || undefined}>
+              {original(im, i === 0)}
+              <p className={s.heroCredit}>{im.caption}</p>
+            </div>
+          ))}
+        </div>
+      ) : hero.width <= 2600 ? (
+        original(hero, true)
       ) : (
-        // One photo for every width, encoded once at quality 90. A cover drawn wider than the screen (the hero is taller
-        // than the photo's shape) asks for the photo's full width, never a smaller copy that would then be stretched.
-        <Image
-          src={hero.src} alt={hero.alt} fill priority quality={90}
-          sizes={hero.width <= 2600 ? `max(100vw, ${hero.width}px)` : '100vw'}
-          className={s.heroImg}
-          style={pos(hero) as CSSProperties}
-        />
+        // A large photo (wider than 2600px): next/image, encoded once at quality 90 for every width.
+        <Image src={hero.src} alt={hero.alt} fill priority quality={90} sizes="100vw" className={s.heroImg} style={pos(hero) as CSSProperties} />
       )}
       <div className={s.heroShade} aria-hidden />
       {config.accent?.effect && <HeroEffect kind={config.accent.effect} />}
@@ -69,7 +90,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
         <span>Scroll to explore</span>
         <ChevronDown aria-hidden size={20} />
       </a>
-      <p className={s.heroCredit}>{hero.caption}</p>
+      {!more.length && <p className={s.heroCredit}>{hero.caption}</p>}
     </section>
   );
 }

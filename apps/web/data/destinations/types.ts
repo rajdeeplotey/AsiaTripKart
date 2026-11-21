@@ -161,7 +161,8 @@ export type DestinationConfig = {
   searchWords: string[];
   /** Example question in the trip page's "Ask an expert" form. */
   askExample: string;
-  hero: { image: ImageKey; mobileImage?: ImageKey };
+  /** slides: more photos shown in turn after `image` (crossfade); set from the owner's extra cover images. */
+  hero: { image: ImageKey; mobileImage?: ImageKey; slides?: ImageKey[] };
   /** Facts strip and FAQ. */
   bestTime: string;
   currency: string;

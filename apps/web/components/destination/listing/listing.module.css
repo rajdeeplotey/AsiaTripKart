@@ -85,6 +85,16 @@
 @keyframes nudge { 50% { transform: translateY(5px); } }
 @media (min-width: 1024px) { .scrollCue { display: flex; } }
 .heroCredit { position: absolute; right: 16px; bottom: 44px; margin: 0; font-size: 11px; color: rgb(255 255 255 / .7); text-shadow: 0 1px 6px rgba(5, 41, 67, .7); }
+/* Hero slides (config.hero.slides): two photos crossfading, ~6s each with a 1s fade. The second starts half a cycle
+   in, so the first shows at once on load. Reduced motion: the first photo only. */
+.slides { position: absolute; inset: 0; z-index: -2; }
+.slide { position: absolute; inset: 0; animation: heroSlide 14s infinite; }
+.slide + .slide { animation-delay: -7s; }
+@keyframes heroSlide { 0%, 43% { opacity: 1; } 50%, 93% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .slide { animation: none; }
+  .slide + .slide { display: none; }
+}
 
 /* ── Facts strip (overlaps the hero by 32px) ─────────────────────── */
 .facts {
