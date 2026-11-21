@@ -145,6 +145,24 @@ export type Package = {
 
 export type Month = { month: string; level: 'peak' | 'good' | 'rainy' | 'hot'; temp: string; note: string };
 
+/** DestinationConfig.theme. Hex colours. */
+export type DestinationTheme = {
+  /** Replaces the site's dark green: solid buttons, active chips and tabs, large blocks, eyebrows, icons, links. */
+  primary: string;
+  /** Hover / pressed state of primary, and the darkest bands. */
+  primaryDark: string;
+  /** Replaces the yellow and red highlights: labels and words on coloured blocks, buttons on them, badges, hairlines. */
+  accent: string;
+  /** Text on the accent colour. */
+  accentInk: string;
+  /** Replaces the pale green backgrounds (chip counts, soft panels, selected options). */
+  tint: string;
+  /** Text on primary. */
+  onPrimary: string;
+  /** Typeface for the themed content (components/destination/theme.ts); the site's own fonts when left out. */
+  font?: 'zen-kaku-gothic-new';
+};
+
 /**
  * Everything one destination's pages say and show that is not package data. Packages, counts and prices are never
  * typed here: they come from the package data. Facts carry their sources in comments in the config file.
@@ -220,6 +238,12 @@ export type DestinationConfig = {
     /** One subtle hero effect, off for prefers-reduced-motion. */
     effect?: 'lanterns' | 'twinkle' | 'shimmer' | 'mist' | 'waves' | 'petals' | 'sakura';
   };
+  /**
+   * A full colour theme and typeface for the page content below the hero and facts strip (components/destination/
+   * theme.ts). Optional: a destination without one keeps the site's own colours and fonts exactly. Every colour pair
+   * used must reach 4.5:1; `accent` is never text on cream or white (use `primary` there).
+   */
+  theme?: DestinationTheme;
   seo: { title: string; description: string; ogTitle: string; ogDescription: string };
   /** Analytics page name and the session key of the timed callback offer. */
   analytics: { page: string; callbackKey: string };

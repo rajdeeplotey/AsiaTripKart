@@ -146,6 +146,10 @@ export const japan: DestinationConfig = {
     motif: { name: 'seigaiha waves', svg: MOTIF, size: 22 },
     effect: 'sakura',
   },
+  // Page theme below the hero: deep indigo (aizome) with sakura pink, in Zen Kaku Gothic New. Contrast (WCAG 2.1):
+  // #0B2F66 on the cream page #FBF8F3 = 12.29:1, on the tint #FDF1F4 = 11.82:1; white on #0B2F66 = 13.02:1;
+  // #0B2F66 on the pink #F3A6BF = 6.83:1; #F3A6BF on #082552 = 7.89:1. Pink is never text on cream or white.
+  theme: { primary: '#0B2F66', primaryDark: '#082552', accent: '#F3A6BF', accentInk: '#0B2F66', tint: '#FDF1F4', onPrimary: '#FFFFFF', font: 'zen-kaku-gothic-new' },
   seo: {
     title: 'Japan Tour Packages 2026–27: Tokyo, Kyoto, Mount Fuji & More',
     description: 'Plan a Japan trip from India: cherry blossom in Tokyo, Mount Fuji views from Hakone and Kyoto’s temples, in packages our specialists customise.',

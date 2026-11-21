@@ -15,6 +15,8 @@ import { ListingState } from '@/components/destination/listing/ListingState';
 import { Results } from '@/components/destination/listing/Results';
 import { BestTime, WhyBook } from '@/components/destination/listing/Sections';
 import { accentStyle } from '@/components/destination/accent';
+import { themeScope } from '@/components/destination/theme';
+import { Themed, ThemeScopeProvider } from '@/components/destination/ThemeScope';
 import s from '@/components/destination/listing/listing.module.css';
 import { SectionNav } from '@/components/trip/SectionNav';
 import { LISTING_ALIASES, LISTING_SECTIONS } from '@/components/trip/sections';
@@ -52,26 +54,37 @@ export default async function DestinationPage({ params, searchParams }: { params
   const min = lowestPrice(packages);
   const faq = config.faq.map((f) => ({ ...f, a: f.a.replace('{minPrice}', inr(min)) }));
   const href = destinationHref(config.slug);
+  // A themed destination (config.theme, Japan): the content below the hero and facts strip carries the theme.
+  const theme = themeScope(config);
+  const content = (
+    <>
+      <SectionNav sections={[...LISTING_SECTIONS]} heroId="th-facts" label="Page sections" aliases={LISTING_ALIASES} aside={<ListingNavSummary />} />
+      <Discover d={d} />
+      <section id="results" className={`container-av ${s.resultsWrap}`} aria-labelledby="results-title">
+        <Results />
+        <div className={s.aside}>
+          <QuoteCard fromPrice={min} source="listing-sticky" />
+        </div>
+      </section>
+      <BestTime d={d} />
+      <WhyBook d={d} />
+      <Faq items={faq} />
+      <CallbackModal />
+      <MobileQuoteBar fromPrice={min} source="listing" />
+    </>
+  );
+  const listing = (
+    <ListingState initial={initial}>
+      <ListingHero d={d} />
+      <FactsStrip d={d} />
+      {theme ? <Themed scope={theme}>{content}</Themed> : content}
+    </ListingState>
+  );
   return (
     <div className={s.page} style={accentStyle(config)}>
       <DestinationProvider value={d}>
-        <ListingState initial={initial}>
-          <ListingHero d={d} />
-          <FactsStrip d={d} />
-          <SectionNav sections={[...LISTING_SECTIONS]} heroId="th-facts" label="Page sections" aliases={LISTING_ALIASES} aside={<ListingNavSummary />} />
-          <Discover d={d} />
-          <section id="results" className={`container-av ${s.resultsWrap}`} aria-labelledby="results-title">
-            <Results />
-            <div className={s.aside}>
-              <QuoteCard fromPrice={min} source="listing-sticky" />
-            </div>
-          </section>
-          <BestTime d={d} />
-          <WhyBook d={d} />
-          <Faq items={faq} />
-          <CallbackModal />
-          <MobileQuoteBar fromPrice={min} source="listing" />
-        </ListingState>
+        {/* Dialogs render in a portal: the provider hands them the theme. */}
+        {theme ? <ThemeScopeProvider value={theme}>{listing}</ThemeScopeProvider> : listing}
       </DestinationProvider>
 
       <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Destinations', path: '/tour-packages' }, { name: config.name, path: href }])} />

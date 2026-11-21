@@ -149,3 +149,6 @@
   .accPanel, .accChevron, .btn, .btnArrow svg { transition: none; }
   .shimmer::after { animation: none; }
 }
+
+/* Themed destination (components/destination/theme.ts): eyebrows carry a short accent line. */
+[data-dest-theme] .kicker::before { width: 26px; height: 2px; background: var(--dest-theme-accent); }

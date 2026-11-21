@@ -3,6 +3,7 @@
 import { X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { Themed, useThemeScope } from '../ThemeScope';
 import s from './ui.module.css';
 
 type Props = {
@@ -30,6 +31,7 @@ export function Dialog({ open, onClose, title, hideTitle, variant = 'center', si
   const opener = useRef<Element | null>(null);
   const titleId = useId();
   const [mounted, setMounted] = useState(false);
+  const theme = useThemeScope();
   const close = useRef(onClose);
   close.current = onClose;
 
@@ -66,7 +68,7 @@ export function Dialog({ open, onClose, title, hideTitle, variant = 'center', si
   }, [open]);
 
   if (!mounted || !open) return null;
-  return createPortal(
+  const dialog = (
     <div className={`${s.dialog} ${s[`dialog--${variant}`]}`} role="presentation">
       <div className={s.backdrop} onClick={onClose} aria-hidden />
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className={`${s.panel} ${s[`panel--${size}`]} ${className ?? ''}`}>
@@ -79,7 +81,8 @@ export function Dialog({ open, onClose, title, hideTitle, variant = 'center', si
         <div className={s.body}>{children}</div>
         {footer && <div className={s.footer}>{footer}</div>}
       </div>
-    </div>,
-    document.body,
+    </div>
   );
+  // On a themed destination page the dialog carries the theme into the portal (ThemeScope); elsewhere nothing changes.
+  return createPortal(theme ? <Themed scope={theme}>{dialog}</Themed> : dialog, document.body);
 }

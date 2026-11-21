@@ -48,10 +48,10 @@
 
 .cta {
   position: relative; display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 16px 30px; border-radius: var(--radius-pill);
-  background: var(--brand-accent-700); color: var(--cta-label); font-size: 16px; font-weight: 700; line-height: 1;
+  background: var(--dest-cta-bg, var(--brand-accent-700)); color: var(--dest-cta-ink, var(--cta-label)); font-size: 16px; font-weight: 700; line-height: 1;
   box-shadow: 0 10px 24px -10px rgb(196 71 27 / .7); transition: transform .2s var(--ease-standard), background-color .2s;
 }
-.cta:hover { background: var(--brand-accent-800); }
+.cta:hover { background: var(--dest-cta-hover, var(--brand-accent-800)); }
 .cta svg { transition: transform .25s var(--ease-standard); }
 .cta:focus-visible { outline: 3px solid var(--brand-gold); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

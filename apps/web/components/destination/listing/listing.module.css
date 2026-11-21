@@ -458,3 +458,14 @@
   .searchWord, .grid, .fadeIn, .tray, .scrollCue svg { animation: none; }
   .more, .tile img, .switch, .switch::after, .chip, .heroBtn { transition: none; }
 }
+
+/* ── Destination theme (config.theme, components/destination/theme.ts; Japan) ──────────────────────────────────
+   The wrapper below the hero and facts strip. It adds no box; it redefines the site's tokens for everything inside.
+   The page root keeps the site's own colours as --site-*, so colours with a fixed meaning are pinned back here. */
+.page { --site-primary: var(--brand-primary); --site-primary-800: var(--brand-primary-800); --site-gold: var(--brand-gold); }
+.themed { display: contents; font-family: var(--aj-sans), var(--font-body); }
+/* The best-time months and their key keep their meaning colours. */
+.themed .months, .themed .legend { --brand-primary: var(--site-primary); --brand-primary-800: var(--site-primary-800); --brand-gold: var(--site-gold); }
+/* Headings: bold, slightly tight, upright; the accent words keep their colour. */
+.themed :is(h2, h3) { font-weight: 700; letter-spacing: -.01em; }
+.themed :is(h2, h3) em { font-style: normal; }

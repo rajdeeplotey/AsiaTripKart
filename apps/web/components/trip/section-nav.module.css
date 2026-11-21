@@ -3,9 +3,9 @@
 
 .bar {
   --nav-h: 48px;
-  --navy: #052943;
+  --navy: var(--dest-nav-ink, #052943);
   --muted: #56677a;
-  --amber: #fcb213;
+  --amber: var(--dest-nav-marker, #fcb213);
   position: fixed;
   top: var(--header-sticky-h);
   left: 0;
