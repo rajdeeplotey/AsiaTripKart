@@ -34,5 +34,41 @@
       "src": "/images/themes/family/arch.webp",
       "alt": "Family: parents and children holding hands on a beach under palm trees in the Maldives, seen from behind"
     }
+  },
+  "adventure": {
+    "vietnam-hanoi-halong-hoian": {
+      "src": "/images/themes/adventure/vietnam-hanoi-halong-hoian.webp",
+      "alt": "Vietnam: Hanoi, Ha Long Bay & Hoi An: kayakers paddling on turquoise water beneath a towering limestone karst in Ha Long Bay",
+      "focal": {
+        "fx": 0.55,
+        "fy": 0.6,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "silk-road-samarkand-bukhara": {
+      "src": "/images/themes/adventure/silk-road-samarkand-bukhara.webp",
+      "alt": "Silk Road: Tashkent, Samarkand & Bukhara: a lone hiker on a golden mountain ridge in the Chimgan mountains of Uzbekistan",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.55,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "bhutan-happiness-trail": {
+      "src": "/images/themes/adventure/bhutan-happiness-trail.webp",
+      "alt": "Bhutan Happiness Trail: the Tiger’s Nest monastery (Paro Taktsang) clinging to a sheer cliff above the pine forest near Paro",
+      "focal": {
+        "fx": 0.45,
+        "fy": 0.5,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "arch": {
+      "src": "/images/themes/adventure/arch.webp",
+      "alt": "Adventure: a trekker on a rocky trail toward the snow-capped Annapurna range above Ghandruk, Nepal"
+    }
   }
 }

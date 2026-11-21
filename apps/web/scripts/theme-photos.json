@@ -70,5 +70,77 @@
     "location": "Maldives",
     "photographer": "Asad Photo Maldives",
     "original": "2196 × 3290"
+  },
+  {
+    "theme": "adventure",
+    "slot": "vietnam-hanoi-halong-hoian",
+    "id": 14434964,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.62
+    },
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.6
+    },
+    "alt": "Vietnam: Hanoi, Ha Long Bay & Hoi An: kayakers paddling on turquoise water beneath a towering limestone karst in Ha Long Bay",
+    "shows": "Kayakers paddling on turquoise water at the foot of a sheer limestone karst",
+    "location": "Ha Long, Quang Ninh, Vietnam",
+    "photographer": "Sahil Pathan",
+    "original": "3024 × 4032"
+  },
+  {
+    "theme": "adventure",
+    "slot": "silk-road-samarkand-bukhara",
+    "id": 39597549,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.7
+    },
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.55
+    },
+    "alt": "Silk Road: Tashkent, Samarkand & Bukhara: a lone hiker on a golden mountain ridge in the Chimgan mountains of Uzbekistan",
+    "shows": "A lone hiker on a trail along a golden grassy ridge below rugged peaks, clear sky (Chimgan mountains per the description)",
+    "location": "Uzbekistan",
+    "photographer": "Artem Korolev",
+    "original": "3024 × 4032"
+  },
+  {
+    "theme": "adventure",
+    "slot": "bhutan-happiness-trail",
+    "id": 5011707,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.5
+    },
+    "alt": "Bhutan Happiness Trail: the Tiger’s Nest monastery (Paro Taktsang) clinging to a sheer cliff above the pine forest near Paro",
+    "shows": "Tiger’s Nest monastery (Paro Taktsang) on its cliff face above pine forest, bright daylight",
+    "location": "Paro, Bhutan",
+    "photographer": "INFINITY ADVENTURE NEPAL",
+    "original": "5616 × 3744"
+  },
+  {
+    "theme": "adventure",
+    "slot": "arch",
+    "id": 41126642,
+    "size": "arch",
+    "crop": {
+      "cx": 0.6,
+      "cy": 0.5
+    },
+    "alt": "Adventure: a trekker on a rocky trail toward the snow-capped Annapurna range above Ghandruk, Nepal",
+    "shows": "A trekker on a rocky trail heading toward the snow-capped Annapurna range",
+    "location": "Ghandruk, Gandaki Province, Nepal",
+    "photographer": "Harsh Khandelwal",
+    "original": "6244 × 4013"
   }
 ]
