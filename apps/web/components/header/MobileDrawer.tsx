@@ -45,7 +45,7 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
       <div className="animate-fade absolute inset-0 bg-[var(--surface-overlay)]" onClick={onClose} />
       <div ref={panelRef} className="absolute inset-0 flex flex-col overflow-y-auto bg-surface">
         <div className="flex h-header-sticky items-center justify-between border-b border-line px-4">
-          <Logo />
+          <Logo onClick={onClose} />
           <button type="button" aria-label="Close menu" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-pill text-ink-900">
             <X className="h-6 w-6" />
           </button>
