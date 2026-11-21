@@ -40,7 +40,7 @@ export function FPanel({
       ref={panelRef}
       href={item.href}
       prefetch={false}
-      className={p.fpan}
+      className={item.img.clear ? `${p.fpan} ${p.clear}` : p.fpan}
       style={{ animationDelay: `${index * 110}ms` }}
       {...linkProps}
     >

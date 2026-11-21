@@ -37,25 +37,45 @@ export const TRIP_IMAGES: Record<string, Img> = {
 };
 
 /**
- * Honeymoon theme only, by package slug: the owner's photo for its Thailand trip (public/traveltheme/2.png, the original,
- * so next/image encodes it only once) and this section's stock photos for Bali and Maldives, each with its focal point
- * (focal: the subject's centre as fractions of the photo, and the photo's pixel size), so the trip panels centre the
- * subject in the panel's visible area (focalFit.ts). The same trips under other themes, and everywhere else on the
- * site, keep their usual photos and positions. No colour grade is applied.
+ * Honeymoon theme only, by package slug: real sunset photos of places each trip visits (Pexels, credits in
+ * public/images/honeymoon/CREDITS.md; originals in public/images/honeymoon/originals, served as 2400px WebP), each with
+ * its focal point (focal: the subject’s centre as fractions of the photo, and the served file’s pixel size), so the
+ * trip panels centre the subject between the trip text and the curve (focalFit.ts). clear: no darkening beyond the
+ * text, so the sunset shows in its real colours. The same trips under other themes, and everywhere else on the site,
+ * keep their usual photos and positions.
+ *
+ * sizes: a panel’s photo is drawn as wide as the stage is tall x its aspect ratio (up to ~1350px, ~1420px with the hover
+ * zoom), whatever the panel’s width, so 60vw gets a 1440px floor: 60vw alone (or 45vw) would fetch a smaller file than
+ * is drawn and the browser would enlarge it.
  */
+const HONEYMOON_SIZES = '(max-width: 900px) 100vw, max(60vw, 1440px)';
+
 export const HONEYMOON_IMAGES: Record<string, Img> = {
+  // Longtail boats on the wet sand, the limestone islands and the setting sun.
   'phuket-krabi-island-hopper': {
-    src: '/traveltheme/2.png',
-    alt: 'Thailand: Phuket & Krabi Island Hopper',
-    // The couple and the boat's edge under their feet: x 732–990, y 560–800.
-    focal: { fx: 0.513, fy: 0.726, w: 1679, h: 937, box: [0.436, 0.598, 0.59, 0.854] },
+    src: '/images/honeymoon/phuket-krabi-island-hopper.webp',
+    alt: 'Thailand: Phuket & Krabi Island Hopper: longtail boats on a beach in Krabi at sunset',
+    focal: { fx: 0.5, fy: 0.66, w: 2400, h: 1600 },
     quality: 90,
-    // A panel's photo is drawn as wide as the stage is tall x 1.79 (up to ~1430px with the hover zoom), whatever the
-    // panel's width, so 60vw gets a floor: below 2400px wide 60vw alone would fetch a smaller file than is drawn.
-    sizes: '(max-width: 900px) 100vw, max(60vw, 1440px)',
+    sizes: HONEYMOON_SIZES,
+    clear: true,
   },
-  // The temple above the rice terraces, with the volcano behind.
-  'bali-ubud-seminyak-escape': { ...TRIP_IMAGES['bali-ubud-seminyak-escape']!, focal: { fx: 0.72, fy: 0.38, w: 735, h: 490 } },
-  // The curve of overwater villas.
-  'maldives-water-villa-retreat': { ...TRIP_IMAGES['maldives-water-villa-retreat']!, focal: { fx: 0.56, fy: 0.58, w: 1600, h: 1066 } },
+  // The boat on the glowing bay, under the pink and orange sky.
+  'bali-ubud-seminyak-escape': {
+    src: '/images/honeymoon/bali-ubud-seminyak-escape.webp',
+    alt: 'Bali: Ubud & Seminyak Escape: a boat on a calm bay at sunset on Nusa Penida, Bali',
+    focal: { fx: 0.4, fy: 0.6, w: 2400, h: 1854 },
+    quality: 90,
+    sizes: HONEYMOON_SIZES,
+    clear: true,
+  },
+  // The villa’s deck and private pool, with the sunset glowing on the horizon beside it.
+  'maldives-water-villa-retreat': {
+    src: '/images/honeymoon/maldives-water-villa-retreat.webp',
+    alt: 'Maldives Water Villa Retreat: the deck and private pool of an overwater villa at sunset in the Maldives',
+    focal: { fx: 0.6, fy: 0.5, w: 2400, h: 1600 },
+    quality: 90,
+    sizes: HONEYMOON_SIZES,
+    clear: true,
+  },
 };

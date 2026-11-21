@@ -61,27 +61,6 @@ function LeadCard() {
   );
 }
 
-function SeasonalBanner() {
-  const { update, scrollToResults } = useListing();
-  const { config, img } = useDest();
-  const [today, setToday] = useState<string | null>(null);
-  useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
-  const banner = today ? config.seasonalBanners.find((b) => b.from <= today && today <= b.to) : undefined;
-  if (!banner) return null;
-  const im = img(banner.image);
-  return (
-    <section className={s.season} aria-label={banner.title}>
-      <Image src={im.src} alt="" fill sizes="(min-width: 1024px) 800px, 100vw" className={s.seasonImg} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} />
-      <div className={s.seasonText}>
-        <p className={`${u.kicker} ${u.kickerGold}`}>This season</p>
-        <h3>{banner.title}</h3>
-        <p>{banner.body}</p>
-        {banner.style && <button type="button" className={`${u.btn} ${u.btnGold} ${u.btnSm}`} onClick={() => { update({ style: banner.style }); scrollToResults(); }}>See {STYLE_LABELS[banner.style].toLowerCase()} trips</button>}
-      </div>
-    </section>
-  );
-}
-
 function CompareModal({ items, open, onClose }: { items: Package[]; open: boolean; onClose: () => void }) {
   const { config, img } = useDest();
   const rows: { label: string; cell: (p: Package) => React.ReactNode }[] = [
@@ -283,7 +262,6 @@ export function Results() {
         <MobileFilters />
       </div>
       <ActiveChips />
-      <SeasonalBanner />
 
       {results.length ? (
         <div ref={grid} key={key} className={`${s.grid} ${filters.view === 'list' ? s.gridList : ''} ${stale ? s.stale : ''}`}>

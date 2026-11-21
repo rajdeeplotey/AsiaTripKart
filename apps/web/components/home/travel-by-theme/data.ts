@@ -8,9 +8,10 @@ import { HONEYMOON_IMAGES, RING_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme
 /**
  * focus: object-position. focal: the subject's centre and the photo's size; the trip panels then place the subject in
  * the middle of the panel's visible area (focalFit.ts) instead. quality / sizes: next/image settings in place of the
- * section's (quality must be one of next.config's images.qualities).
+ * section's (quality must be one of next.config's images.qualities). clear: the photo already has its own sunset
+ * colours, so the panel darkens only behind the trip text (fading out by 45% of its height), not the whole photo.
  */
-export type Img = { src: string; alt: string; focus?: string; focal?: Focal; quality?: number; sizes?: string };
+export type Img = { src: string; alt: string; focus?: string; focal?: Focal; quality?: number; sizes?: string; clear?: boolean };
 export type TripView = { slug: string; title: string; price: string; href: string; img: Img };
 /**
  * img: the ring card photo (portrait). wide: a landscape photo for the theme's single panel when it has no packages.

@@ -91,7 +91,7 @@ function PhoneTrips({ items, fallback, link }: { items: PanelItem[]; fallback: T
             <Link
               href={it.href}
               prefetch={false}
-              className={s.mLink}
+              className={img.clear ? `${s.mLink} ${s.mClear}` : s.mLink}
               tabIndex={on ? 0 : -1}
               {...props}
               onClick={(e) => {
@@ -103,7 +103,7 @@ function PhoneTrips({ items, fallback, link }: { items: PanelItem[]; fallback: T
                 props.onClick(e);
               }}
             >
-              <Image src={img.src} alt="" fill sizes="100vw" loading="lazy" fetchPriority={on ? 'high' : 'low'} className={s.mImg} style={pos ? { objectPosition: pos } : undefined} />
+              <Image src={img.src} alt="" fill sizes="100vw" quality={img.quality} loading="lazy" fetchPriority={on ? 'high' : 'low'} className={s.mImg} style={pos ? { objectPosition: pos } : undefined} />
               <span className={s.mText}>
                 <b className={s.mTitle}>
                   <TwoTone title={it.title} />

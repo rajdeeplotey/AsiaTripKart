@@ -43,6 +43,12 @@
   background: linear-gradient(180deg, rgba(5, 41, 67, 0.88), rgba(5, 41, 67, 0.15) 46%, rgba(5, 41, 67, 0.3));
 }
 
+/* Photos with their own sunset colours (Img.clear): dark only behind the trip text, gone by 45% of the panel's height,
+   so the rest of the photo shows in its real colours. */
+.clear::before {
+  background: linear-gradient(180deg, rgba(5, 41, 67, 0.8), rgba(5, 41, 67, 0.5) 20%, rgba(5, 41, 67, 0) 45%);
+}
+
 /* Text in the hero heading's style ("Discover Asia, Crafted Around You", components/home/Hero.tsx): Marcellus via
    the same --font-marcellus variable, 400, normal letter-spacing, line-height 1.1, white with amber #FEB112. The site
    loads Marcellus at 400 only, so the 500/600 weights below render as 400 (no synthetic bold: it smears). */

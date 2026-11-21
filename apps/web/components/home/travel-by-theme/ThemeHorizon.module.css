@@ -258,6 +258,11 @@
     background: linear-gradient(180deg, rgba(5, 41, 67, 0.9), rgba(5, 41, 67, 0.2) 52%, rgba(5, 41, 67, 0.25));
   }
 
+  /* Photos with their own sunset colours (Img.clear): dark only behind the trip text, gone by 45% of the height. */
+  .mClear::before {
+    background: linear-gradient(180deg, rgba(5, 41, 67, 0.82), rgba(5, 41, 67, 0.5) 22%, rgba(5, 41, 67, 0) 45%);
+  }
+
   .mImg {
     z-index: 0;
     object-fit: cover;
