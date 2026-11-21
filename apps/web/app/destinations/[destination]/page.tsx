@@ -13,7 +13,8 @@ import { ListingHero } from '@/components/destination/listing/ListingHero';
 import { ListingNavSummary } from '@/components/destination/listing/ListingNavSummary';
 import { ListingState } from '@/components/destination/listing/ListingState';
 import { LeadCard, Results } from '@/components/destination/listing/Results';
-import { BestTime, WhyBook } from '@/components/destination/listing/Sections';
+import { PlaceTiles } from '@/components/destination/listing/PlaceTiles';
+import { BestTime, Seasons, WhyBook } from '@/components/destination/listing/Sections';
 import { accentStyle } from '@/components/destination/accent';
 import { themeScope } from '@/components/destination/theme';
 import { Themed, ThemeScopeProvider } from '@/components/destination/ThemeScope';
@@ -67,6 +68,8 @@ export default async function DestinationPage({ params, searchParams }: { params
           <QuoteCard fromPrice={min} source="listing-sticky" />
         </div>
       </section>
+      {theme && <Seasons d={d} />}
+      {theme && <PlaceTiles />}
       <BestTime d={d} />
       <WhyBook d={d} />
       {theme && (

@@ -79,5 +79,69 @@
       "fy": 0.42
     },
     "role": "photo"
+  },
+  {
+    "key": "place-tokyo",
+    "file": "place-tokyo.jpg",
+    "download": "https://images.pexels.com/photos/34974345/pexels-photo-34974345.jpeg",
+    "source": "https://www.pexels.com/photo/traditional-five-story-pagoda-in-tokyo-japan-34974345/",
+    "licence": "Pexels License",
+    "photographer": "Ariyan",
+    "profile": "https://www.pexels.com/@ariyan",
+    "caption": "Senso-ji, Asakusa, Tokyo",
+    "alt": "The red five-storey pagoda of Senso-ji temple in Asakusa, Tokyo, its gold spire against a clear blue sky, with the curved eaves of the temple hall on the left and visitors below",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.45
+    },
+    "role": "photo"
+  },
+  {
+    "key": "place-hakone",
+    "file": "place-hakone.jpg",
+    "download": "https://images.pexels.com/photos/37194559/pexels-photo-37194559.jpeg",
+    "source": "https://www.pexels.com/photo/iconic-torii-gate-at-lake-ashi-in-hakone-japan-37194559/",
+    "licence": "Pexels License",
+    "photographer": "Iban Lopez Luna",
+    "profile": "https://www.pexels.com/@iban-lopez-luna-2159602676",
+    "caption": "Lake Ashi, Hakone",
+    "alt": "A red torii gate standing in the still water of Lake Ashi in Hakone, reflected in the lake, in front of the dark forested shore",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.42
+    },
+    "role": "photo"
+  },
+  {
+    "key": "place-osaka",
+    "file": "place-osaka.jpg",
+    "download": "https://images.pexels.com/photos/30813051/pexels-photo-30813051.jpeg",
+    "source": "https://www.pexels.com/photo/stunning-view-of-osaka-castle-in-full-summer-glory-30813051/",
+    "licence": "Pexels License",
+    "photographer": "Liuuu _61",
+    "profile": "https://www.pexels.com/@liuuu-_61-2383408",
+    "caption": "Osaka Castle",
+    "alt": "The main keep of Osaka Castle, with green-tiled roofs, white walls and gold ornaments, rising above green summer trees under a clear blue sky",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.55
+    },
+    "role": "photo"
+  },
+  {
+    "key": "place-nara",
+    "file": "place-nara.jpg",
+    "download": "https://images.pexels.com/photos/31257447/pexels-photo-31257447.jpeg",
+    "source": "https://www.pexels.com/photo/deer-grazing-in-nara-park-with-pagoda-in-background-31257447/",
+    "licence": "Pexels License",
+    "photographer": "Wenny Cheng",
+    "profile": "https://www.pexels.com/@wenny-cheng-3215142",
+    "caption": "Nara Park",
+    "alt": "A young sika deer standing on the grass of Nara Park beside a bare tree, with a five-storey pagoda and leafless trees behind it under a pale sky",
+    "focal": {
+      "fx": 0.62,
+      "fy": 0.6
+    },
+    "role": "photo"
   }
 ]

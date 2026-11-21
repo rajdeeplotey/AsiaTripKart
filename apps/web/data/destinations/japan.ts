@@ -150,6 +150,26 @@ export const japan: DestinationConfig = {
   // #0B2F66 on the cream page #FBF8F3 = 12.29:1, on the tint #FDF1F4 = 11.82:1; white on #0B2F66 = 13.02:1;
   // #0B2F66 on the pink #F3A6BF = 6.83:1; #F3A6BF on #082552 = 7.89:1. Pink is never text on cream or white.
   theme: { primary: '#0B2F66', primaryDark: '#082552', accent: '#F3A6BF', accentInk: '#0B2F66', tint: '#FDF1F4', onPrimary: '#FFFFFF', font: 'zen-kaku-gothic-new' },
+  // Seasons, kept in line with bestTimeByMonth above: Mar–May peak (sakura late Mar–early Apr, mild May); Jun–Aug rainy
+  // season then hot, with Gion Matsuri and Tenjin Matsuri's fireworks (bestTimeTips sources); Oct–Nov cooler with
+  // Kyoto's autumn leaves (October is Tokyo's wettest month, so no "clear skies"); Dec–Feb cold and mostly dry, Fuji
+  // snow-capped (Mount Fuji photos) and Hakone's hot springs. Text on each fill ≥ 8:1 (WCAG 2.1).
+  nativeName: { text: '日本', lang: 'ja' },
+  seasons: [
+    { native: '春', name: 'Spring', months: 'Mar – May', line: 'Cherry blossom and mild days', color: '#F3A6BF', ink: '#5A1F38' },
+    { native: '夏', name: 'Summer', months: 'Jun – Aug', line: 'Festivals, fireworks and green hills', color: '#8FD0C0', ink: '#0F4A40' },
+    { native: '秋', name: 'Autumn', months: 'Oct – Nov', line: 'Red maple leaves and cooler days', color: '#F0A068', ink: '#5A2A0C' },
+    { native: '冬', name: 'Winter', months: 'Dec – Feb', line: 'Snow, hot springs and Mount Fuji views', color: '#BFD4EC', ink: '#12305A' },
+  ],
+  // Lines from the place blurbs above. Photos: scripts/destination-photos/japan.json (credits in CREDITS.md).
+  placeTiles: {
+    Tokyo: { native: '東京', line: 'Senso-ji, the palace moats and Shibuya', image: 'place-tokyo' },
+    Hakone: { native: '箱根', line: 'Hot springs and boat trips on Lake Ashi', image: 'place-hakone' },
+    Kyoto: { native: '京都', line: 'Around 2,000 temples and shrines', image: 'hero-mobile' },
+    Osaka: { native: '大阪', line: 'The castle, Dotonbori and street food', image: 'place-osaka' },
+    'Mount Fuji': { native: '富士山', line: 'Japan’s highest peak, seen from the lakes', image: 'fuji-wide-mobile' },
+    Nara: { native: '奈良', line: 'Todai-ji and the deer of Nara Park', image: 'place-nara' },
+  },
   seo: {
     title: 'Japan Tour Packages 2026–27: Tokyo, Kyoto, Mount Fuji & More',
     description: 'Plan a Japan trip from India: cherry blossom in Tokyo, Mount Fuji views from Hakone and Kyoto’s temples, in packages our specialists customise.',

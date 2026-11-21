@@ -484,3 +484,51 @@
 .helpPanel .leadText p { color: var(--ink-600); }
 .helpPanel .leadText p:first-child { color: var(--dest-accent, var(--brand-primary)); }
 .helpPanel .leadDone { color: var(--success-text); }
+
+/* ── "One country, four seasons" (Sections.tsx Seasons) ── */
+.seasonsWrap { position: relative; display: grid; gap: 28px; }
+@media (min-width: 1024px) { .seasonsWrap { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; } }
+/* A very pale vertical mark in the local script at the right edge (decoration; hidden below 1280px). */
+.mark {
+  position: absolute; right: calc(-1 * min(96px, (100vw - 100%) / 2 - 8px)); top: clamp(48px, 6vw, 88px); display: none; writing-mode: vertical-rl;
+  font: 600 120px/1 var(--dest-font-jp, serif); color: var(--dest-theme-accent, var(--brand-gold)); opacity: .2; pointer-events: none;
+}
+@media (min-width: 1280px) { .mark { display: block; } }
+.seasons { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .seasons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.seasonCard {
+  display: grid; justify-items: center; align-content: start; gap: 4px; padding: 26px 12px 18px; text-align: center;
+  border: 1px solid color-mix(in srgb, var(--c) 60%, #fff); border-radius: 999px 999px 14px 14px;
+  background: color-mix(in srgb, var(--c) 34%, #fff); color: var(--ci);
+}
+.native { font: 600 34px/1 var(--dest-font-jp, serif); }
+.themed .seasonCard h3 { margin: 6px 0 0; font-size: 18px; font-weight: 700; color: inherit; }
+.seasonCard b { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; }
+.seasonCard small { font-size: 12.5px; line-height: 1.45; }
+
+/* ── "Best-loved places" (PlaceTiles.tsx): arch tiles, a white ring with a thin accent outline ── */
+.placeTiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; margin: 22px 0 0; padding: 4px; list-style: none; }
+@media (min-width: 640px) { .placeTiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .placeTiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.place {
+  position: relative; isolation: isolate; display: grid; align-content: end; justify-items: center; height: 200px; padding: 0 10px 16px;
+  overflow: hidden; border-radius: 999px 999px 14px 14px; text-align: center; color: #fff; background: var(--brand-primary-800);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--dest-theme-accent, var(--brand-gold)), 0 20px 30px -22px rgb(5 41 67 / .6);
+}
+@media (min-width: 1024px) { .place { height: 250px; } }
+.place img { z-index: -2; object-fit: cover; }
+.place::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brand-primary-800) 35%, transparent), color-mix(in srgb, var(--brand-primary-800) 20%, transparent) 35%, color-mix(in srgb, var(--brand-primary) 95%, transparent));
+}
+.placeNative { position: absolute; top: 30px; left: 0; right: 0; font: 600 30px/1 var(--dest-font-jp, serif); text-shadow: 0 2px 14px rgb(8 37 82 / .7); }
+.place b { font-size: 19px; font-weight: 700; line-height: 1.2; }
+.place small { margin-top: 3px; font-size: 12px; line-height: 1.4; opacity: .92; }
+.placeLink { transition: transform .3s var(--ease-standard); }
+.placeLink:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 6px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .placeLink:hover { transform: translateY(-4px); } }
+
+/* A themed page has its trips straight under the facts strip: a jump to #results lands the section's top just under the
+   header (its own top padding leaves room for the section bar), so the facts strip has scrolled away and the bar shows. */
+.themed :global(#results) { scroll-margin-top: calc(var(--header-sticky-h) - 2px); }
+@media (min-width: 1024px) { .themed :global(#results) { scroll-margin-top: calc(var(--header-h) - 2px); } }

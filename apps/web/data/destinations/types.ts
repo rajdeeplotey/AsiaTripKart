@@ -244,6 +244,14 @@ export type DestinationConfig = {
    * used must reach 4.5:1; `accent` is never text on cream or white (use `primary` there).
    */
   theme?: DestinationTheme;
+  /** The country's name in its own script and language tag (decoration on a themed page), e.g. 日本 / ja. */
+  nativeName?: { text: string; lang: string };
+  /** "One country, four seasons" on a themed page (after the trips): one arch card per season. `color` is the card's
+   *  soft fill (mixed 34% with white), `ink` its text colour (≥ 4.5:1 on that fill). Months match bestTimeByMonth. */
+  seasons?: { native: string; name: string; months: string; line: string; color: string; ink: string }[];
+  /** "Best-loved places" arch tiles on a themed page: the place's name in the local script (decoration), one short line
+   *  and a portrait photo. Shown for places in mapCities, those on a trip's route first, at most six. */
+  placeTiles?: Record<City, { native: string; line: string; image: ImageKey }>;
   seo: { title: string; description: string; ogTitle: string; ogDescription: string };
   /** Analytics page name and the session key of the timed callback offer. */
   analytics: { page: string; callbackKey: string };
