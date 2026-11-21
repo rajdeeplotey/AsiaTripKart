@@ -267,5 +267,77 @@
     "location": "Kathmandu, Nepal",
     "photographer": "Ayco World",
     "original": "4160 × 6240"
+  },
+  {
+    "theme": "wellness",
+    "slot": "bali-ubud-seminyak-escape",
+    "id": 27306497,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.5
+    },
+    "alt": "Bali: Ubud & Seminyak Escape: green rice terraces framed by tall palm trees in Ubud, Bali",
+    "shows": "Green rice terraces framed by tall coconut palms",
+    "location": "Ubud, Bali, Indonesia",
+    "photographer": "Leon Bastian",
+    "original": "7008 × 4672"
+  },
+  {
+    "theme": "wellness",
+    "slot": "bhutan-happiness-trail",
+    "id": 35594049,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.55
+    },
+    "alt": "Bhutan Happiness Trail: the calm turquoise river winding through the green Punakha valley under forested mountains, Bhutan",
+    "shows": "The turquoise Mo Chhu river winding through the green Punakha valley below forested mountains",
+    "location": "Punakha, Bhutan",
+    "photographer": "Anil Sharma",
+    "original": "7008 × 4672"
+  },
+  {
+    "theme": "wellness",
+    "slot": "kerala-backwaters-hills",
+    "id": 3848200,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.6
+    },
+    "alt": "Kerala: Munnar, Thekkady & Backwaters: rolling tea plantations on the hills of Munnar in morning mist",
+    "shows": "Rolling tea plantations on the hills, wrapped in mist",
+    "location": "Munnar, Kerala, India",
+    "photographer": "Harsh Chikhalia",
+    "original": "6000 × 4000"
+  },
+  {
+    "theme": "wellness",
+    "slot": "arch",
+    "id": 8606805,
+    "size": "arch",
+    "crop": {
+      "cx": 0.35,
+      "cy": 0.5
+    },
+    "alt": "Wellness: steam rising from a turquoise hot spring in Beppu, Oita, Japan",
+    "shows": "Steam rising from a turquoise hot spring among rocks and trees",
+    "location": "Beppu, Oita, Japan",
+    "photographer": "Han Sen",
+    "original": "6048 × 4024"
   }
 ]

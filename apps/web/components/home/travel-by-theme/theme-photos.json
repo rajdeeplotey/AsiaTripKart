@@ -132,5 +132,41 @@
       "src": "/images/themes/pilgrimage/arch-35327390.webp",
       "alt": "Pilgrimage: the gilded tower and white dome of Boudhanath Stupa in Kathmandu, Nepal, with prayer flags and pigeons"
     }
+  },
+  "wellness": {
+    "bali-ubud-seminyak-escape": {
+      "src": "/images/themes/wellness/bali-ubud-seminyak-escape-27306497.webp",
+      "alt": "Bali: Ubud & Seminyak Escape: green rice terraces framed by tall palm trees in Ubud, Bali",
+      "focal": {
+        "fx": 0.55,
+        "fy": 0.5,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "bhutan-happiness-trail": {
+      "src": "/images/themes/wellness/bhutan-happiness-trail-35594049.webp",
+      "alt": "Bhutan Happiness Trail: the calm turquoise river winding through the green Punakha valley under forested mountains, Bhutan",
+      "focal": {
+        "fx": 0.55,
+        "fy": 0.55,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "kerala-backwaters-hills": {
+      "src": "/images/themes/wellness/kerala-backwaters-hills-3848200.webp",
+      "alt": "Kerala: Munnar, Thekkady & Backwaters: rolling tea plantations on the hills of Munnar in morning mist",
+      "focal": {
+        "fx": 0.6,
+        "fy": 0.6,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "arch": {
+      "src": "/images/themes/wellness/arch-8606805.webp",
+      "alt": "Wellness: steam rising from a turquoise hot spring in Beppu, Oita, Japan"
+    }
   }
 }
