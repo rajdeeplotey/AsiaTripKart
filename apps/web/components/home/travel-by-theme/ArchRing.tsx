@@ -67,15 +67,23 @@ export function ArchRing({
     readCut();
     window.addEventListener('resize', readCut);
     let raf = 0;
+    // What was last written: a frame with nothing new writes nothing, so a ring at rest costs the page no style, paint
+    // or compositing work while the visitor scrolls past it.
+    let drawn = NaN;
+    let drawnCut = cut;
     const frame = () => {
       const t = target.current;
       const p = reduce !== false ? t : pos.current + (t - pos.current) * 0.1;
       pos.current = Math.abs(t - p) < 0.0005 ? t : p;
-      // The radius stays in CSS (--R), so it follows the section's breakpoints when the window is resized.
-      ring.style.transform = `translateZ(calc(var(--R) * -1)) rotateY(${(-pos.current * STEP).toFixed(2)}deg)`;
-      cards.forEach((c, j) => {
-        c.style.opacity = cardOpacity(j, pos.current, count, cut).toFixed(2);
-      });
+      if (pos.current !== drawn || cut !== drawnCut) {
+        drawn = pos.current;
+        drawnCut = cut;
+        // The radius stays in CSS (--R), so it follows the section's breakpoints when the window is resized.
+        ring.style.transform = `translateZ(calc(var(--R) * -1)) rotateY(${(-pos.current * STEP).toFixed(2)}deg)`;
+        cards.forEach((c, j) => {
+          c.style.opacity = cardOpacity(j, pos.current, count, cut).toFixed(2);
+        });
+      }
       const i = mod(Math.round(pos.current), count);
       if (i !== activeRef.current) {
         activeRef.current = i;
