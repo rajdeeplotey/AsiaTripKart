@@ -50,11 +50,6 @@
   background: #052943;
 }
 
-/* The panels use panel.module.css's defaults: padding 30px 28px, hover widening 1.45. */
-.row {
-  --grow: 1.45;
-}
-
 .hz {
   position: absolute;
   left: -6%;

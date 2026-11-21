@@ -23,6 +23,25 @@ function curveTop(c: HTMLElement, x: number) {
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
+/** The hovered panel's flex-grow (panel.module.css .on): the widest a panel gets, as a share of its resting width. */
+export const HOVER_GROW = 1.12;
+
+/**
+ * A panel's resting width and left edge in its row (all panels equal), whatever panel is hovered: the photo fit and the
+ * text width use these, so a hover only reveals a little more photo and never re-crops it or re-wraps the text.
+ * In a column (phones) or a lone panel: its own box.
+ */
+export function restBox(panel: HTMLElement) {
+  const row = panel.parentElement;
+  const n = row?.children.length ?? 1;
+  if (!row || n < 2 || getComputedStyle(row).flexDirection.startsWith('column')) return { W: panel.offsetWidth, x0: panel.offsetLeft, grow: 1 };
+  const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+  const W = (row.clientWidth - gap * (n - 1)) / n;
+  const i = Array.prototype.indexOf.call(row.children, panel);
+  // The hovered panel's width relative to rest: n·g / (n − 1 + g) of the even share.
+  return { W, x0: i * (W + gap), grow: (n * HOVER_GROW) / (n - 1 + HOVER_GROW) };
+}
+
 /**
  * Puts the photo's focal point in the middle of the panel's safe area: horizontally centred; vertically centred between
  * the bottom of the trip text and the top of the curve across the panel's middle half (or the arch ring's cards, where
@@ -33,7 +52,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
  * Applied as object-position plus transform (translate, scale), so it never shifts layout.
  */
 function fit(panel: HTMLElement, img: HTMLImageElement, text: HTMLElement, f: Focal) {
-  const W = panel.offsetWidth;
+  const { W, x0, grow } = restBox(panel);
   const H = panel.offsetHeight;
   if (!W || !H) return;
   let top = 0;
@@ -42,7 +61,6 @@ function fit(panel: HTMLElement, img: HTMLImageElement, text: HTMLElement, f: Fo
 
   const found = panel.closest('section')?.querySelector<HTMLElement>('[data-curve]');
   const curve = !window.matchMedia(PHONE).matches && found?.offsetWidth ? found : null;
-  const x0 = panel.offsetLeft; // the panel row fills the stage, which is also the curve's offset parent
   const x1 = x0 + W;
   const cx = curve ? curve.offsetLeft + curve.offsetWidth / 2 : 0;
   if (curve) {
@@ -80,7 +98,8 @@ function fit(panel: HTMLElement, img: HTMLImageElement, text: HTMLElement, f: Fo
   );
   const place = (sc: number) => ({
     s: sc,
-    offX: clamp(tx - f.fx * f.w * sc, W - f.w * sc, 0),
+    // The photo also covers the panel at its widest (hovered), so the extra width only reveals more of it.
+    offX: clamp(tx - f.fx * f.w * sc, W * grow - f.w * sc, 0),
     offY: clamp(ty - f.fy * f.h * sc, visH - f.h * sc, 0),
   });
   let p = place(Math.min(need, s0 * MAX_ZOOM));
@@ -98,7 +117,7 @@ function fit(panel: HTMLElement, img: HTMLImageElement, text: HTMLElement, f: Fo
   const z = sc / s0;
 
   // Split into the cover image's own offset (object-position) and a scale + shift of the image box.
-  const ox = clamp(offX / z, W - f.w * s0, 0);
+  const ox = clamp(offX / z, W * grow - f.w * s0, 0);
   const oy = clamp(offY / z, H - f.h * s0, 0);
   img.style.objectPosition = `${ox.toFixed(2)}px ${oy.toFixed(2)}px`;
   img.style.transformOrigin = '0 0';

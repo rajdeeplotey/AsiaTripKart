@@ -1,5 +1,5 @@
 /* Travel by theme: the row of tall trip panels (FPanel.tsx). Sizes can be tuned through custom properties on .fp:
-   --pad, --grow (hover widening) and, under 900px, --mh, --mpad. */
+   --pad and, under 900px, --mh, --mpad. */
 
 .fp {
   position: absolute;
@@ -16,23 +16,35 @@
   padding: var(--pad, 30px 28px);
   color: #fff;
   text-decoration: none;
-  transition: flex-grow 0.6s cubic-bezier(0.22, 0.8, 0.2, 1);
+  transition: flex-grow 450ms cubic-bezier(0.22, 0.8, 0.2, 1);
   animation: rise 0.6s both;
   background: var(--panel-bg, #052943);
 }
 
-.fpan:hover {
-  flex-grow: var(--grow, 1.45);
+/* Hover (after the cursor rests 120ms, FPanel.tsx) or keyboard focus: the panel grows only slightly (1.12, about 4% of
+   the row; HOVER_GROW in focalFit.ts), with no zoom. Its photo keeps its place (focalFit.ts fits each photo to the
+   resting width), so the extra width just reveals a little more of it; the other photos dim by 6%. */
+.on,
+.fpan:focus-visible {
+  flex-grow: 1.12;
 }
 
 .media {
   position: absolute;
   inset: 0;
-  transition: transform 1.2s;
+  transition: filter 450ms cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 
-.fpan:hover .media {
-  transform: scale(1.05);
+.fp:has(.on, .fpan:focus-visible) .fpan:not(.on, :focus-visible) .media {
+  filter: brightness(0.94);
+}
+
+/* Touch screens and reduced motion: no width change at all. */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .on,
+  .fpan:focus-visible {
+    flex-grow: 1;
+  }
 }
 
 .fpan::before {
@@ -52,10 +64,13 @@
 /* Text in the hero heading's style ("Discover Asia, Crafted Around You", components/home/Hero.tsx): Marcellus via
    the same --font-marcellus variable, 400, normal letter-spacing, line-height 1.1, white with amber #FEB112. The site
    loads Marcellus at 400 only, so the 500/600 weights below render as 400 (no synthetic bold: it smears). */
+/* The resting width less the side padding (28px each), kept while a neighbour widens, so the name wraps the same at
+   rest and on hover (the name itself stops at 20ch, well inside a narrowed panel). */
 .text {
   position: relative;
   z-index: 2;
   display: block;
+  width: calc(var(--rest-w, 100%) - 56px);
   font-family: var(--font-marcellus), Georgia, serif;
   font-synthesis-weight: none;
 }
@@ -129,7 +144,7 @@
 
   /* min-height, not height: a real package name can take two lines, and the pill must stay inside. */
   .fpan,
-  .fpan:hover {
+  .on {
     flex: none;
     min-height: var(--mh, 150px);
     padding: var(--mpad, 16px 18px);
@@ -138,6 +153,10 @@
   .title {
     max-width: none;
     margin-top: 2px;
+  }
+
+  .text {
+    width: auto;
   }
 
   .pill {
