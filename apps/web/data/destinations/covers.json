@@ -160,6 +160,32 @@
       }
     }
   },
+  "japan": {
+    "cover": {
+      "src": "/cover%20images/japan1.png",
+      "width": 1672,
+      "height": 941,
+      "alt": "Snow-capped Mount Fuji rising above a band of clouds under a pale sky, with the word JAPAN in large letters behind it",
+      "caption": "Mount Fuji",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "fit": "poster",
+      "top": 0.24442082890541977,
+      "bg": "#fdf3f1",
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    }
+  },
   "malaysia": {
     "cover": {
       "src": "/cover%20images/malasiya.png",

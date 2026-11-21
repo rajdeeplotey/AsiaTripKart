@@ -126,6 +126,37 @@
 @media (min-width: 900px) {
   .shadeWhole { background: linear-gradient(90deg, rgba(5, 41, 67, .78) 0%, rgba(5, 41, 67, .6) 30%, rgba(5, 41, 67, .2) 50%, rgba(5, 41, 67, 0) 62%); }
 }
+/* fit 'poster' (ListingHero): the picture from --poster-top down, in a frame of that part's shape (--poster-r, width ÷
+   height); the image hangs from the frame's bottom at the frame's width and its top band is clipped. Never stretched.
+   Phones (under 900px): the frame spans the width at the bottom of the hero, 32px up so the facts strip that overlaps
+   the hero's bottom edge covers none of it; the hero's bottom padding makes room for it, so the text sits above. */
+.poster { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: var(--poster-bg); }
+.posterFrame { position: absolute; left: 0; right: 0; bottom: 32px; aspect-ratio: var(--poster-r); overflow: hidden; }
+.posterImg { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; height: auto; }
+.heroPoster { padding-bottom: calc(100vw / var(--poster-r) + 56px); }
+/* Phones: dark behind the text, fading out just above the poster. */
+.shadePoster {
+  position: absolute; inset: 0 0 auto; z-index: -1; height: calc(100% - 100vw / var(--poster-r) - 32px);
+  background: linear-gradient(180deg, rgba(5, 41, 67, .88) 0%, rgba(5, 41, 67, .82) 86%, rgba(5, 41, 67, 0) 100%);
+}
+/* From 900px: the hero takes the shown part's shape (at least its usual height, at most 86svh) with the content centred.
+   The frame is the largest box of that shape that fits the hero (.poster is its size container), centred at the bottom:
+   normally the whole hero. Where the hero is taller (its content, or the usual minimum height, wins) the poster's own
+   sky colour shows above it; where it is wider (the 86svh limit) the sky colour shows at the sides. Nothing of the
+   shown part is ever cut. The text gets one gradient on the left only; from 56% of the width the poster shows in its
+   real colours. */
+@media (min-width: 900px) {
+  .heroPoster {
+    align-items: center; padding-bottom: 96px;
+    min-height: clamp(max(600px, 72vh), calc(100vw / var(--poster-r)), 86svh);
+  }
+  .poster { container-type: size; }
+  .posterFrame { left: 50%; right: auto; bottom: 0; width: min(100cqw, 100cqh * var(--poster-r)); transform: translateX(-50%); }
+  .shadePoster {
+    height: 100%;
+    background: linear-gradient(90deg, rgba(5, 41, 67, .88) 0%, rgba(5, 41, 67, .72) 26%, rgba(5, 41, 67, .3) 44%, rgba(5, 41, 67, 0) 56%);
+  }
+}
 /* Hero slides (config.hero.slides): two photos crossfading, ~6s each with a 1s fade. The second starts half a cycle
    in, so the first shows at once on load. Reduced motion: the first photo only. */
 .slides { position: absolute; inset: 0; z-index: -2; }

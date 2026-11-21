@@ -20,8 +20,14 @@ export type ImageMeta = {
   focal?: { fx: number; fy: number };
   /** The object-position on phones, when it differs (the owner's covers keep their subject in view there). */
   focalSm?: { fx: number; fy: number };
-  /** Hero fit: 'cover' (default) fills the hero and crops; 'whole' shows the whole picture, anchored right, on bg. */
-  fit?: 'cover' | 'whole';
+  /**
+   * Hero fit: 'cover' (default) fills the hero and crops; 'whole' shows the whole picture, anchored right, on bg;
+   * 'poster' shows the picture from `top` (a fraction of its height) down to its bottom edge, never cropping that part:
+   * the hero takes that part's shape (within its usual minimum and 86svh) and any spare width is filled with bg.
+   */
+  fit?: 'cover' | 'whole' | 'poster';
+  /** fit 'poster': where the shown part starts, as a fraction of the picture's height (what is above stays hidden). */
+  top?: number;
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;
   credit: { photographer: string; profile: string | null; source: string; licence?: string };

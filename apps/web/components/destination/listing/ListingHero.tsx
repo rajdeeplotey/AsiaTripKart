@@ -61,8 +61,30 @@ export function ListingHero({ d }: { d: DestinationData }) {
       </div>
     );
   };
+  // fit 'poster': the picture from `top` (a fraction of its height) down to its bottom edge, in a frame of exactly that
+  // part's shape and the hero's height, centred; the hero takes that shape (CSS), so the frame normally fills the width.
+  // A narrower screen cuts a little sky at the sides, a wider one shows bg there; the shown part is never cut. From
+  // 900px the browser gets the original file, untouched; phones get the optimised copy.
+  const posterRatio = hero.fit === 'poster' ? hero.width / (hero.height * (1 - (hero.top ?? 0))) : 0;
+  const poster = (im: typeof hero) => {
+    const { style, ...img } = getImageProps({
+      src: im.src, alt: im.alt, width: im.width, height: im.height, priority: true, quality: 90,
+      sizes: "100vw",
+    }).props;
+    return (
+      <div className={s.poster} style={{ '--poster-bg': im.bg ?? 'transparent' } as CSSProperties}>
+        <div className={s.posterFrame}>
+          <picture>
+            <source media="(min-width: 900px)" srcSet={im.src} />
+            {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- props (incl. alt) come from getImageProps */}
+            <img {...img} style={style} className={s.posterImg} />
+          </picture>
+        </div>
+      </div>
+    );
+  };
   const shade = (im: typeof hero) =>
-    full ? <div className={s.shadeFull} aria-hidden /> : <div className={im.fit === 'whole' ? s.shadeWhole : s.heroShade} aria-hidden />;
+    full ? <div className={s.shadeFull} aria-hidden /> : <div className={im.fit === 'whole' ? s.shadeWhole : im.fit === 'poster' ? s.shadePoster : s.heroShade} aria-hidden />;
   // The first (or only) hero photo.
   const first = art ? (
     <picture>
@@ -73,6 +95,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
     </picture>
   ) : hero.fit === 'whole' ? (
     whole(hero, true)
+  ) : hero.fit === 'poster' ? (
+    poster(hero)
   ) : hero.width <= 2600 ? (
     original(hero, true)
   ) : (
@@ -83,7 +107,11 @@ export function ListingHero({ d }: { d: DestinationData }) {
   // CSS crossfade (timed for two slides).
   const more = (config.hero.slides ?? []).flatMap((k) => (images[k] && images[k].width <= 2600 ? [images[k]] : [])).slice(0, 1);
   return (
-    <section className={full ? `${s.hero} ${s.heroFull}` : s.hero} aria-labelledby="th-title">
+    <section
+      className={full ? `${s.hero} ${s.heroFull}` : posterRatio ? `${s.hero} ${s.heroPoster}` : s.hero}
+      style={posterRatio ? ({ '--poster-r': posterRatio.toFixed(4), '--poster-top': String(hero.top ?? 0) } as CSSProperties) : undefined}
+      aria-labelledby="th-title"
+    >
       {more.length ? (
         <div className={s.slides}>
           {[hero, ...more].map((im, i) => (
