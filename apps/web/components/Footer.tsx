@@ -116,7 +116,7 @@ export function Footer() {
               real values, the contact cards. The app block is for wide screens only, so tablets and phones look as before. */}
           <div className={`${s.topSide} ${cards.length ? '' : s.appOnly}`}>
           <div className={s.app}>
-            <p className={s.appTitle}>The AsiaTripKart app</p>
+            <p className={s.appTitle}>The Asia<span className={s.appTitleHi}>Trip</span>Kart app</p>
             <p className={s.appSub}>Your itinerary offline, live trip updates and one-tap support.</p>
             <ul className={s.appBadges} aria-label="App availability">
               {['App Store', 'Google Play'].map((store) => (

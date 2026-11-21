@@ -340,13 +340,13 @@
   "remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Lan_Ha_Bay_05.jpg/3840px-Lan_Ha_Bay_05.jpg"
  },
  "hero_maldives": {
-  "src": "/cover%20images/maldives1.png",
-  "width": 1678,
-  "height": 937,
-  "title": "Maldives island, jetty and boats (cover images/maldives1.png)",
+  "src": "/cover%20images/maldives3.jpg",
+  "width": 1376,
+  "height": 768,
+  "title": "Maldives overwater villas under the Milky Way (cover images/maldives3.jpg)",
   "author": "AsiaTripKart",
   "license": "Owned by AsiaTripKart",
-  "page": "/cover%20images/maldives1.png"
+  "page": "/cover%20images/maldives3.jpg"
  },
  "hero_dubai": {
   "src": "/images/dubai-skyline-burj-khalifa-blue-hour.jpg",

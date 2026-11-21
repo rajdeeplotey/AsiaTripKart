@@ -152,7 +152,10 @@ const STORY_IMAGES: Record<string, { src: string; alt: string }> = {
 
 export function Stories() {
   return (
-    <section className="section bg-surface" aria-label="Travel stories">
+    <section
+      className="section bg-surface [font-family:var(--aj-sans)] [&_h2]:[font-family:var(--aj-sans)] [&_h2]:font-semibold [&_h2]:tracking-[-0.01em] [&_h3]:[font-family:var(--aj-sans)] [&_h3]:font-medium"
+      aria-label="Travel stories"
+    >
       <div className="container-av">
         <SectionHeading eyebrow="Travel stories" title="Guides from our destination experts" action={{ label: 'Read the blog', href: '/#stories' }} />
         <ul className="grid gap-6 md:grid-cols-3">
@@ -165,7 +168,7 @@ export function Stories() {
                     <Image src={p.src} alt={p.alt} fill sizes="(max-width: 900px) 100vw, 33vw" quality={88} className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <p className="eyebrow mt-4">{s.tag} · {s.minutes} min read</p>
-                  <h3 className="mt-1 font-display text-h4 leading-snug group-hover:text-primary">{s.title}</h3>
+                  <h3 className="mt-1 text-h4 leading-snug group-hover:text-primary">{s.title}</h3>
                 </Link>
               </li>
             );

@@ -24,7 +24,7 @@ export const WIDE_IMAGES: Record<string, Img> = {
 /** Trip panel photo per package slug (1400–1600 px). `focus` keeps the subject in the tall panels and phone strips. */
 export const TRIP_IMAGES: Record<string, Img> = {
   'phuket-krabi-island-hopper': { src: '/images/themes/trips/phuket-krabi-island-hopper.webp', alt: 'Thailand: Phuket & Krabi Island Hopper: longtail boats under the limestone cliffs of Railay Beach, Krabi' },
-  'bali-ubud-seminyak-escape': { src: '/images/themes/trips/bali-ubud-seminyak-escape.webp', alt: 'Bali: Ubud & Seminyak Escape: the Tegallalang rice terraces near Ubud' },
+  'bali-ubud-seminyak-escape': { src: '/bvali5.jpg', alt: 'Bali: Ubud & Seminyak Escape: a tiered temple above green rice terraces, with a volcano and the rising sun behind' },
   'maldives-water-villa-retreat': { src: '/images/themes/trips/maldives-water-villa-retreat.webp', alt: 'Maldives Water Villa Retreat: overwater villas curving across a turquoise lagoon' },
   'vietnam-hanoi-halong-hoian': { src: '/images/themes/trips/vietnam-hanoi-halong-hoian.webp', alt: 'Vietnam: Hanoi, Ha Long Bay & Hoi An: a cruise boat among the limestone islands of Ha Long Bay', focus: '50% 42%' },
   'dubai-city-desert-getaway': { src: '/images/themes/trips/dubai-city-desert-getaway.webp', alt: 'Dubai City & Desert Getaway: the Dubai skyline and Burj Khalifa across the sea' },
@@ -54,8 +54,8 @@ export const HONEYMOON_IMAGES: Record<string, Img> = {
     // panel's width, so 60vw gets a floor: below 2400px wide 60vw alone would fetch a smaller file than is drawn.
     sizes: '(max-width: 900px) 100vw, max(60vw, 1440px)',
   },
-  // The terraces stepping down between the palms.
-  'bali-ubud-seminyak-escape': { ...TRIP_IMAGES['bali-ubud-seminyak-escape']!, focal: { fx: 0.45, fy: 0.45, w: 1400, h: 1050 } },
+  // The temple above the rice terraces, with the volcano behind.
+  'bali-ubud-seminyak-escape': { ...TRIP_IMAGES['bali-ubud-seminyak-escape']!, focal: { fx: 0.72, fy: 0.38, w: 735, h: 490 } },
   // The curve of overwater villas.
   'maldives-water-villa-retreat': { ...TRIP_IMAGES['maldives-water-villa-retreat']!, focal: { fx: 0.56, fy: 0.58, w: 1600, h: 1066 } },
 };

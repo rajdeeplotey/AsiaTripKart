@@ -15,7 +15,7 @@ const dmSerif = DM_Serif_Display({ subsets: ['latin'], weight: ['400'], variable
 const cinzelDecorative = Cinzel_Decorative({ subsets: ['latin'], weight: ['700'], variable: '--hd-deco', display: 'swap' });
 const josefin = Josefin_Sans({ subsets: ['latin'], weight: ['300', '400', '600', '700'], variable: '--hd-sans', display: 'swap' });
 // Poppins: body type for the Offers, Best Sellers and Trending sections (as --aj-sans, the name it had when the Asia Journey section introduced it)
-const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--aj-sans', display: 'swap' });
+const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--aj-sans', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('http://localhost:3000'),
@@ -35,11 +35,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Header />
-        {/* At least a screen tall (minus the header), so the footer can never jump into view while a page loads. */}
-        <main id="main" className="min-h-[calc(100vh_-_var(--header-sticky-h))] lg:min-h-[calc(100vh_-_var(--header-h))]">{children}</main>
+        <main id="main">{children}</main>
         <Footer />
         <MobileTabBar />
-      </body>
+      </body>      
     </html>
   );
 }
+ 
+
+
+        
+
+ 

@@ -27,7 +27,8 @@
 
 /* App panel on the right of the top band (wide screens only). */
 .app { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 28px; padding: 20px 24px; border-radius: 20px; background: rgb(244 238 226 / .06); border: 1px solid var(--footer-line); }
-.appTitle { margin: 0; color: var(--footer-ink); font-family: var(--font-playfair), var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.2; }
+.appTitle { margin: 0; color: var(--footer-ink); font-family: var(--aj-sans), var(--font-body); font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.appTitleHi { color: #FEB112; }
 .appSub { grid-column: 1; margin: 0; color: var(--footer-muted); font-size: 13.5px; line-height: 1.5; }
 .appBadges { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 10px; }
 .appBadge { display: grid; padding: 8px 16px; border-radius: 12px; border: 1px solid rgb(255 255 255 / .35); background: var(--footer-navy-deep); line-height: 1.2; white-space: nowrap; }
@@ -39,8 +40,8 @@
   .appBadges { grid-column: 1; grid-row: auto; margin-top: 8px; }
 }
 .kick { margin: 0; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--footer-amber); font-weight: 600; }
-.h2 { margin: 6px 0 14px; color: var(--footer-ink); font-family: var(--font-playfair), var(--font-display); font-size: clamp(22px, 2.2vw, 27px); line-height: 1.15; font-weight: 700; text-wrap: balance; }
-.h2 em { color: #FEB112; font-weight: 600; }
+.h2 { margin: 6px 0 14px; color: var(--footer-ink); font-family: var(--aj-sans), var(--font-body); font-size: clamp(21px, 2.1vw, 26px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.h2 em { color: #FEB112; font-weight: 700; font-style: italic; }
 .news { display: flex; gap: 8px; max-width: 520px; padding: 6px; border-radius: 99px; background: rgb(244 238 226 / .08); border: 1px solid var(--footer-line); }
 .news:focus-within { border-color: color-mix(in srgb, var(--footer-amber) 70%, transparent); }
 .news input { flex: 1; min-width: 0; padding: 10px 14px; border: 0; background: transparent; color: var(--footer-ink); font: inherit; font-size: 14.5px; outline: none; }
