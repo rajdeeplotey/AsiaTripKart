@@ -139,23 +139,30 @@
   position: absolute; inset: 0 0 auto; z-index: -1; height: calc(100% - 100vw / var(--poster-r) - 32px);
   background: linear-gradient(180deg, rgba(5, 41, 67, .88) 0%, rgba(5, 41, 67, .82) 86%, rgba(5, 41, 67, 0) 100%);
 }
-/* From 900px: the hero takes the shown part's shape (at least its usual height, at most 86svh) with the content centred.
-   The frame is the largest box of that shape that fits the hero (.poster is its size container), centred at the bottom:
-   normally the whole hero. Where the hero is taller (its content, or the usual minimum height, wins) the poster's own
-   sky colour shows above it; where it is wider (the 86svh limit) the sky colour shows at the sides. Nothing of the
-   shown part is ever cut. The text gets one gradient on the left only; from 56% of the width the poster shows in its
-   real colours. */
+.posterEdge { display: none; }
+/* From 900px: the hero is tall enough for the shown part at the width it is drawn (at least its usual height, at most
+   88svh), with the content centred. The frame (.poster is its size container) is drawn at --pw: the hero's width, but
+   never wider than the file (--poster-w: the picture is never enlarged) and never taller than the hero (nothing of the
+   shown part is ever cut). It sits at the bottom-right; the sky colour fills above and to the left, and .posterEdge
+   fades the sky colour over the picture's first pixels, as wide as that strip (up to 72px; none when there is no
+   strip), so there is no hard edge. The text gets one gradient behind its column only; from 48% of the width there is
+   no overlay at all. */
 @media (min-width: 900px) {
   .heroPoster {
     align-items: center; padding-bottom: 96px;
-    min-height: clamp(max(600px, 72vh), calc(100vw / var(--poster-r)), 86svh);
+    min-height: clamp(max(600px, 72vh), calc(min(100vw, var(--poster-w)) / var(--poster-r)), 88svh);
   }
-  .poster { container-type: size; }
-  .posterFrame { left: 50%; right: auto; bottom: 0; width: min(100cqw, 100cqh * var(--poster-r)); transform: translateX(-50%); }
+  .poster { container-type: size; --pw: min(100cqw, var(--poster-w), 100cqh * var(--poster-r)); }
+  .posterFrame { left: auto; right: 0; bottom: 0; width: var(--pw); }
+  .posterEdge {
+    display: block; position: absolute; top: 0; bottom: 0; left: calc(100cqw - var(--pw));
+    width: min(72px, 100cqw - var(--pw)); background: linear-gradient(90deg, var(--poster-bg), transparent);
+  }
   .shadePoster {
     height: 100%;
-    background: linear-gradient(90deg, rgba(5, 41, 67, .88) 0%, rgba(5, 41, 67, .72) 26%, rgba(5, 41, 67, .3) 44%, rgba(5, 41, 67, 0) 56%);
+    background: linear-gradient(90deg, rgba(5, 41, 67, .9) 0%, rgba(5, 41, 67, .78) 22%, rgba(5, 41, 67, .35) 38%, rgba(5, 41, 67, 0) 48%);
   }
+  .heroPoster .heroTitle, .heroPoster .heroIntro { text-shadow: 0 2px 18px rgba(5, 41, 67, .45), 0 1px 4px rgba(5, 41, 67, .35); }
 }
 /* Hero slides (config.hero.slides): two photos crossfading, ~6s each with a 1s fade. The second starts half a cycle
    in, so the first shows at once on load. Reduced motion: the first photo only. */

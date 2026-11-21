@@ -62,9 +62,10 @@ export function ListingHero({ d }: { d: DestinationData }) {
     );
   };
   // fit 'poster': the picture from `top` (a fraction of its height) down to its bottom edge, in a frame of exactly that
-  // part's shape and the hero's height, centred; the hero takes that shape (CSS), so the frame normally fills the width.
-  // A narrower screen cuts a little sky at the sides, a wider one shows bg there; the shown part is never cut. From
-  // 900px the browser gets the original file, untouched; phones get the optimised copy.
+  // part's shape. From 900px the frame sits at the hero's bottom-right and is never wider than the file (--poster-w), so
+  // the picture is never enlarged; the hero's bg colour fills the rest, with a short fade at the seam (.posterEdge).
+  // From 900px the browser gets the original file, untouched (lossless, sharper than any re-encode); phones get the
+  // optimised copy.
   const posterRatio = hero.fit === 'poster' ? hero.width / (hero.height * (1 - (hero.top ?? 0))) : 0;
   const poster = (im: typeof hero) => {
     const { style, ...img } = getImageProps({
@@ -80,6 +81,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
             <img {...img} style={style} className={s.posterImg} />
           </picture>
         </div>
+        <div className={s.posterEdge} aria-hidden />
       </div>
     );
   };
@@ -109,7 +111,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
   return (
     <section
       className={full ? `${s.hero} ${s.heroFull}` : posterRatio ? `${s.hero} ${s.heroPoster}` : s.hero}
-      style={posterRatio ? ({ '--poster-r': posterRatio.toFixed(4), '--poster-top': String(hero.top ?? 0) } as CSSProperties) : undefined}
+      style={posterRatio ? ({ '--poster-r': posterRatio.toFixed(4), '--poster-top': String(hero.top ?? 0), '--poster-w': `${hero.width}px` } as CSSProperties) : undefined}
       aria-labelledby="th-title"
     >
       {more.length ? (
