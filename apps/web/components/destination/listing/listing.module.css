@@ -29,6 +29,31 @@
 @media (min-width: 768px) {
   .heroShade { background: linear-gradient(90deg, rgba(5, 41, 67, .62) 0%, rgba(5, 41, 67, .40) 28%, rgba(5, 41, 67, .12) 46%, rgba(5, 41, 67, 0) 58%); }
 }
+/* heroLayout 'full' (hero-layout.ts): a full-screen cover from the very top of the page, under the see-through header.
+   Phones and tablets (below 1024px): the screen minus the fixed bars at the bottom, the tab bar (64px) and the page's
+   price bar above it (67px, quote.module.css .bar), so the caption and the top of the facts strip stay in view.
+   Content centred under the header. */
+.heroFull {
+  align-items: center; min-height: calc(100svh - 64px - 67px - env(safe-area-inset-bottom));
+  padding: calc(var(--header-sticky-h) + 24px) 0 80px;
+}
+@media (min-width: 1024px) {
+  .heroFull { min-height: max(600px, 100svh); padding: calc(var(--header-h) + 24px) 0 104px; }
+}
+/* Its shades, never one dark layer over the whole photo. Phones: top to bottom behind the text. From 768px: a light
+   shade at the top for the header, the text gradient on the left, a light shade at the bottom for the caption. */
+.shadeFull {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(5, 41, 67, .55) 0%, rgba(5, 41, 67, .38) 45%, rgba(5, 41, 67, .15) 80%, rgba(5, 41, 67, .3) 100%);
+}
+@media (min-width: 768px) {
+  .shadeFull {
+    background:
+      linear-gradient(180deg, rgba(5, 41, 67, .55) 0%, rgba(5, 41, 67, 0) 22%),
+      linear-gradient(0deg, rgba(5, 41, 67, .35) 0%, rgba(5, 41, 67, 0) 16%),
+      linear-gradient(90deg, rgba(5, 41, 67, .62) 0%, rgba(5, 41, 67, .40) 28%, rgba(5, 41, 67, .12) 46%, rgba(5, 41, 67, 0) 58%);
+  }
+}
 .heroInner { position: relative; width: 100%; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: rgb(255 255 255 / .85); text-shadow: 0 1px 10px rgba(5, 41, 67, .55); }
 .crumbs li + li::before { content: '›'; margin-right: 6px; opacity: .7; }

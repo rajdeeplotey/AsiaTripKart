@@ -31,6 +31,38 @@
       "licence": "Pexels License"
     }
   },
+  "fuji-cover": {
+    "src": "/images/destinations/japan/fuji-cover.webp",
+    "width": 3840,
+    "height": 2160,
+    "alt": "The red five-storey Chureito Pagoda above the trees of Arakurayama Sengen Park in Fujiyoshida, with snow-capped Mount Fuji and the town below it under a clear blue sky",
+    "caption": "Chureito Pagoda and Mount Fuji, Fujiyoshida",
+    "focal": {
+      "fx": 0.62,
+      "fy": 0.4999559082892416
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAkAA4BaJZACdAEIu1nwAMp48rCtEre+F+EuldDKU1BAmc+f87HbyLNLyKKUgf5+y+UUwAA=",
+    "credit": {
+      "photographer": "Guohua Song",
+      "profile": null,
+      "source": "https://www.pexels.com/photo/scenic-view-of-chureito-pagoda-and-mount-fuji-37438033/",
+      "licence": "Pexels License"
+    }
+  },
+  "fuji-cover-mobile": {
+    "src": "/images/destinations/japan/fuji-cover-mobile.webp",
+    "width": 1080,
+    "height": 1920,
+    "alt": "The red five-storey Chureito Pagoda above the trees of Arakurayama Sengen Park in Fujiyoshida, with snow-capped Mount Fuji and the town below it under a clear blue sky",
+    "caption": "Chureito Pagoda and Mount Fuji, Fujiyoshida",
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQAwCdASoQABwAPu1kqk4ppaQiMAgBMB2JagC7AFTF8lAO/bkAAP4iqTG7uz8YF8IyQxbDzW17TUnI825LhiUjyKFxyMGWBfH/cH6g99vugP/i37R99Q9idCXLcFnGkpzR59VduajR0tvjbI7EibepEAAAAA==",
+    "credit": {
+      "photographer": "Guohua Song",
+      "profile": null,
+      "source": "https://www.pexels.com/photo/scenic-view-of-chureito-pagoda-and-mount-fuji-37438033/",
+      "licence": "Pexels License"
+    }
+  },
   "mosaic-1": {
     "src": "/images/destinations/japan/mosaic-1.webp",
     "width": 800,

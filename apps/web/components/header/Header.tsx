@@ -10,20 +10,23 @@ import { MegaMenu } from './MegaMenu';
 import { MobileDrawer } from './MobileDrawer';
 import { Logo } from '@/components/ui/Logo';
 import { WHATSAPP_HREF } from '@/lib/content';
+import { isFullHeroPath } from '@/data/destinations/hero-layout';
 import { useWishBadge, WishlistHost, wishlistStyles as ws } from '@/components/wishlist/WishlistHost';
 
 const SOLID_AFTER_PX = 80;
 
 /**
  * `transparent` overlays a hero and turns solid after scrolling; `solid` is white from the start.
- * With no `variant`, the home page gets `transparent` and every other page gets `solid`.
+ * With no `variant`, the home page and full-cover destination pages get `transparent`; every other page gets `solid`.
  */
 export function Header({ variant, savedCount = 0, userName }: { variant?: 'transparent' | 'solid'; savedCount?: number; userName?: string }) {
   // Wishlist count from the shared store (lib/wishlist); bumps when a saved trip's thumbnail lands here.
   const wish = useWishBadge();
   const saved = Math.max(wish.count, savedCount);
-  const isHome = usePathname() === '/';
-  const resolved = variant ?? (isHome ? 'transparent' : 'solid');
+  // The home page, and destination pages with a full-screen cover (data/destinations/hero-layout.ts), start see-through.
+  const path = usePathname();
+  const overHero = path === '/' || isFullHeroPath(path);
+  const resolved = variant ?? (overHero ? 'transparent' : 'solid');
   const scrolled = useScrolled(SOLID_AFTER_PX);
   const [menuOpen, setMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);

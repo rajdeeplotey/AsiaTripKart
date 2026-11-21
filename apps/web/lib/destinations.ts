@@ -43,6 +43,7 @@ import KAZAKHSTAN_MAP from '@/data/destinations/kazakhstan/map.json';
 import { PACKAGES as THAILAND_PACKAGES } from '@/data/thailand/packages';
 import { DESTINATIONS } from '@/data/destinations';
 import COVERS from '@/data/destinations/covers.json';
+import { heroLayoutOf } from '@/data/destinations/hero-layout';
 import type { DestinationConfig, ImageMeta, MapData, Package } from '@/data/destinations/types';
 import { cataloguePackages, sitePhotos } from './destination-packages';
 
@@ -93,7 +94,9 @@ export function getDestination(slug: string): DestinationData | undefined {
   const cover = (COVERS as Record<string, Record<string, ImageMeta>>)[slug];
   const images = { ...assets.images, ...cover, ...sitePhotos(packages.flatMap((p) => p.images.filter((k) => k.startsWith('site:')).map((k) => k.slice(5)))) };
   const slides = cover ? Object.keys(cover).filter((k) => k.startsWith('cover-')) : [];
-  const withCover = cover ? { ...config, hero: { image: 'cover', ...(slides.length ? { slides } : {}) } } : config;
+  // A destination may have extra slides (cover-2, …) without a cover of its own: its hero photo stays and leads them.
+  const hero = cover?.cover ? { image: 'cover' } : config.hero;
+  const withCover = { ...config, hero: { ...hero, ...(slides.length ? { slides } : {}) }, heroLayout: heroLayoutOf(slug) };
   const data = { config: withCover, packages, images, map: assets.map };
   cache.set(slug, data);
   return data;

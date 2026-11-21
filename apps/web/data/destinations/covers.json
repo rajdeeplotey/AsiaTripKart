@@ -137,19 +137,19 @@
       }
     }
   },
-  "japan": {
+  "singapore": {
     "cover": {
-      "src": "/cover%20images/japan.png",
+      "src": "/cover%20images/singapore.png",
       "width": 2098,
       "height": 750,
-      "alt": "The red five-storey Chureito Pagoda with Mount Fuji behind at sunset, Japan",
-      "caption": "Mount Fuji and Chureito Pagoda",
+      "alt": "The Merlion fountain in front of the Marina Bay skyline, Singapore",
+      "caption": "Merlion, Marina Bay",
       "focal": {
-        "fx": 0.82,
+        "fx": 0.5,
         "fy": 0.5
       },
       "focalSm": {
-        "fx": 0.77,
+        "fx": 0.63,
         "fy": 0.5
       },
       "credit": {
@@ -158,7 +158,9 @@
         "source": "Owner-supplied cover image (public/cover images)",
         "licence": "Owned by AsiaTripKart"
       }
-    },
+    }
+  },
+  "japan": {
     "cover-2": {
       "src": "/cover%20images/japan1.jpg",
       "width": 736,
@@ -175,29 +177,6 @@
       },
       "fit": "whole",
       "bg": "#fff3f5",
-      "credit": {
-        "photographer": "AsiaTripKart",
-        "profile": null,
-        "source": "Owner-supplied cover image (public/cover images)",
-        "licence": "Owned by AsiaTripKart"
-      }
-    }
-  },
-  "singapore": {
-    "cover": {
-      "src": "/cover%20images/singapore.png",
-      "width": 2098,
-      "height": 750,
-      "alt": "The Merlion fountain in front of the Marina Bay skyline, Singapore",
-      "caption": "Merlion, Marina Bay",
-      "focal": {
-        "fx": 0.5,
-        "fy": 0.5
-      },
-      "focalSm": {
-        "fx": 0.63,
-        "fy": 0.5
-      },
       "credit": {
         "photographer": "AsiaTripKart",
         "profile": null,

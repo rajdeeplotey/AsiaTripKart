@@ -23,10 +23,9 @@ const COVERS = {
   bali: { file: 'balii.png', caption: 'Ulun Danu Beratan, Bali', alt: 'The tiered shrines of Ulun Danu Beratan temple on Lake Beratan, Bali, behind red flowers', pos: 0.1, subject: 0.55 },
   maldives: { file: 'maldives.png', caption: 'Maldives', alt: 'A palm-fringed Maldives island with a white beach, a jetty and boats on a turquoise lagoon', pos: 0.3, subject: 0.6 },
   'sri-lanka': { file: 'shrilanka.png', caption: 'Sigiriya', alt: 'The Sigiriya rock fortress rising above green forest in Sri Lanka', pos: 0, subject: 0.5 },
-  japan: { file: 'japan.png', caption: 'Mount Fuji and Chureito Pagoda', alt: 'The red five-storey Chureito Pagoda with Mount Fuji behind at sunset, Japan', pos: 0.82, subject: 0.77,
-    // More hero slides, shown in turn after the cover (crossfade, ListingHero).
-    more: [{ file: 'japan1.jpg', caption: 'Mount Fuji', alt: 'A Japan poster: the word JAPAN in large letters above snow-capped Mount Fuji rising out of the clouds, with birds in flight', pos: 0.5, subject: 0.5, fit: 'whole', bg: '#fff3f5' }] },
   singapore: { file: 'singapore.png', caption: 'Merlion, Marina Bay', alt: 'The Merlion fountain in front of the Marina Bay skyline, Singapore', pos: 0.5, subject: 0.63 },
+  // No cover file: Japan keeps its own photo as the hero (a full-screen cover) and only gets extra slides.
+  japan: { file: null, more: [{ file: 'japan1.jpg', caption: 'Mount Fuji', alt: 'A Japan poster: the word JAPAN in large letters above snow-capped Mount Fuji rising out of the clouds, with birds in flight', pos: 0.5, subject: 0.5, fit: 'whole', bg: '#fff3f5' }] },
   malaysia: { file: 'malasiya.png', caption: 'Kuala Lumpur', alt: 'The Petronas Twin Towers above the Kuala Lumpur skyline at dusk, Malaysia', pos: 0, subject: 0.49 },
 };
 
@@ -51,7 +50,7 @@ const meta = async (c) => {
 };
 for (const [slug, c] of Object.entries(COVERS)) {
   console.log(`${slug}:`);
-  out[slug] = { cover: await meta(c) };
+  out[slug] = c.file ? { cover: await meta(c) } : {};
   // Extra hero slides: cover-2, cover-3, ...
   for (const [i, m] of (c.more ?? []).entries()) out[slug][`cover-${i + 2}`] = await meta(m);
 }

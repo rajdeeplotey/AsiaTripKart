@@ -20,6 +20,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
   const { config, images } = d;
   const hero = images[config.hero.image]!;
   const mobile = config.hero.mobileImage ? images[config.hero.mobileImage] : undefined;
+  // heroLayout 'full': a full-screen cover from the top of the page, under the see-through header (hero-layout.ts).
+  const full = config.heroLayout === 'full';
   // Two crops of one photo as a single art-directed <picture>: each device downloads only its own crop.
   const art = mobile ? (() => {
     const common = { alt: hero.alt, fill: true, sizes: '100vw', priority: true, quality: 90 } as const;
@@ -59,36 +61,42 @@ export function ListingHero({ d }: { d: DestinationData }) {
       </div>
     );
   };
-  const shade = (im: typeof hero) => <div className={im.fit === 'whole' ? s.shadeWhole : s.heroShade} aria-hidden />;
-  // More hero photos (config.hero.slides): shown in turn after the first as a CSS crossfade (timed for two slides).
-  const more = mobile ? [] : (config.hero.slides ?? []).flatMap((k) => (images[k] && images[k].width <= 2600 ? [images[k]] : [])).slice(0, 1);
+  const shade = (im: typeof hero) =>
+    full ? <div className={s.shadeFull} aria-hidden /> : <div className={im.fit === 'whole' ? s.shadeWhole : s.heroShade} aria-hidden />;
+  // The first (or only) hero photo.
+  const first = art ? (
+    <picture>
+      {/* A cover is drawn as wide as the hero is tall (up to ~780px; the screen's height for a full cover) x the photo's shape. */}
+      <source media="(min-width: 768px)" srcSet={art.wideSet} sizes={full ? `max(100vw, ${Math.round((100 * hero.width) / hero.height)}vh)` : `max(100vw, ${Math.round((780 * hero.width) / hero.height)}px)`} />
+      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- props (incl. alt) come from getImageProps */}
+      <img {...art.img} srcSet={art.tallSet} style={art.style} className={`${s.heroImg} ${s.heroArt}`} />
+    </picture>
+  ) : hero.fit === 'whole' ? (
+    whole(hero, true)
+  ) : hero.width <= 2600 ? (
+    original(hero, true)
+  ) : (
+    // A large photo (wider than 2600px): next/image, encoded once at quality 90 for every width.
+    <Image src={hero.src} alt={hero.alt} fill priority quality={90} sizes="100vw" className={s.heroImg} style={pos(hero) as CSSProperties} />
+  );
+  // More hero photos (config.hero.slides, the owner's pictures of at most 2600px): shown in turn after the first as a
+  // CSS crossfade (timed for two slides).
+  const more = (config.hero.slides ?? []).flatMap((k) => (images[k] && images[k].width <= 2600 ? [images[k]] : [])).slice(0, 1);
   return (
-    <section className={s.hero} aria-labelledby="th-title">
-      {art ? (
-        <picture>
-          {/* A cover is drawn as wide as the hero is tall (up to ~780px) x the photo's shape, often wider than the screen. */}
-          <source media="(min-width: 768px)" srcSet={art.wideSet} sizes={`max(100vw, ${Math.round((780 * hero.width) / hero.height)}px)`} />
-          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- props (incl. alt) come from getImageProps */}
-          <img {...art.img} srcSet={art.tallSet} style={art.style} className={`${s.heroImg} ${s.heroArt}`} />
-        </picture>
-      ) : more.length ? (
+    <section className={full ? `${s.hero} ${s.heroFull}` : s.hero} aria-labelledby="th-title">
+      {more.length ? (
         <div className={s.slides}>
           {[hero, ...more].map((im, i) => (
             // Each slide carries its own shade, so a 'whole' picture gets its stronger one only while it shows.
             <div key={im.src} className={s.slide} aria-hidden={i > 0 || undefined}>
-              {im.fit === 'whole' ? whole(im, i === 0) : original(im, i === 0)}
+              {i === 0 ? first : im.fit === 'whole' ? whole(im, false) : original(im, false)}
               {shade(im)}
               <p className={s.heroCredit}>{im.caption}</p>
             </div>
           ))}
         </div>
-      ) : hero.fit === 'whole' ? (
-        whole(hero, true)
-      ) : hero.width <= 2600 ? (
-        original(hero, true)
       ) : (
-        // A large photo (wider than 2600px): next/image, encoded once at quality 90 for every width.
-        <Image src={hero.src} alt={hero.alt} fill priority quality={90} sizes="100vw" className={s.heroImg} style={pos(hero) as CSSProperties} />
+        first
       )}
       {!more.length && shade(hero)}
       {config.accent?.effect && <HeroEffect kind={config.accent.effect} />}

@@ -155,6 +155,8 @@ export type DestinationConfig = {
   heading: { accentWords: string; year: string };
   /** One sentence under the H1. */
   heroIntro: string;
+  /** 'full': a full-screen cover under a see-through header (set in data/destinations/hero-layout.ts). */
+  heroLayout?: 'wide' | 'full';
   /** The `country` value of this destination's packages in the site-wide catalogue (lib/content.ts), e.g.
    *  "Dubai UAE". Thailand leaves it out: its trips are the detailed ones in data/thailand/packages.ts. */
   catalogCountry?: string;

@@ -16,6 +16,22 @@
     "role": "hero"
   },
   {
+    "key": "fuji-cover",
+    "file": "fuji-cover.jpg",
+    "download": "https://images.pexels.com/photos/37438033/pexels-photo-37438033.jpeg",
+    "source": "https://www.pexels.com/photo/scenic-view-of-chureito-pagoda-and-mount-fuji-37438033/",
+    "licence": "Pexels License",
+    "photographer": "Guohua Song",
+    "profile": null,
+    "caption": "Chureito Pagoda and Mount Fuji, Fujiyoshida",
+    "alt": "The red five-storey Chureito Pagoda above the trees of Arakurayama Sengen Park in Fujiyoshida, with snow-capped Mount Fuji and the town below it under a clear blue sky",
+    "focal": {
+      "fx": 0.62,
+      "fy": 0.475
+    },
+    "role": "cover"
+  },
+  {
     "key": "mosaic-1",
     "file": "mosaic-1.jpg",
     "download": "https://images.pexels.com/photos/30091614/pexels-photo-30091614.jpeg",
