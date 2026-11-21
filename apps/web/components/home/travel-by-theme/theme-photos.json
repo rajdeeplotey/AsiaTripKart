@@ -1,0 +1,38 @@
+{
+  "family": {
+    "phuket-krabi-island-hopper": {
+      "src": "/images/themes/family/phuket-krabi-island-hopper.webp",
+      "alt": "Thailand: Phuket & Krabi Island Hopper: longtail boats on the calm water of Ao Nang beach in Krabi, under limestone cliffs on a bright day",
+      "focal": {
+        "fx": 0.6,
+        "fy": 0.6,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "vietnam-hanoi-halong-hoian": {
+      "src": "/images/themes/family/vietnam-hanoi-halong-hoian.webp",
+      "alt": "Vietnam: Hanoi, Ha Long Bay & Hoi An: a river boat hung with lanterns on the Thu Bon River in front of Hoi An's old town in daylight",
+      "focal": {
+        "fx": 0.75,
+        "fy": 0.6,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "dubai-city-desert-getaway": {
+      "src": "/images/themes/family/dubai-city-desert-getaway.webp",
+      "alt": "Dubai City & Desert Getaway: flower sculptures and a giant topiary elephant at the Dubai Miracle Garden on a sunny day",
+      "focal": {
+        "fx": 0.55,
+        "fy": 0.55,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "arch": {
+      "src": "/images/themes/family/arch.webp",
+      "alt": "Family: parents and children holding hands on a beach under palm trees in the Maldives, seen from behind"
+    }
+  }
+}

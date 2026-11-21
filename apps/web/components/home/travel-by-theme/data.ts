@@ -1,7 +1,7 @@
 import { formatINR, packages, themes } from '@/lib/content';
 import { photo } from '@/lib/images';
 import type { Focal } from './focalFit';
-import { HONEYMOON_IMAGES, RING_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme-images';
+import { HONEYMOON_IMAGES, RING_IMAGES, THEME_TRIP_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme-images';
 
 /* Data for the Travel by theme section (TravelByTheme). Server-side only: the section receives plain objects as props. */
 
@@ -84,7 +84,7 @@ export function themeViews(): ThemeView[] {
           href: `/tour-packages?q=${encodeURIComponent(p.title)}`,
           // Under Honeymoon, the owner's honeymoon photo for the trip; else this section's own photo of the place
           // named; else the package's first photo.
-          img: (t.slug === 'honeymoon' ? HONEYMOON_IMAGES[p.slug] : undefined) ?? TRIP_IMAGES[p.slug] ?? { src: ph.src, alt: ph.alt },
+          img: (t.slug === 'honeymoon' ? HONEYMOON_IMAGES[p.slug] : THEME_TRIP_IMAGES[t.slug]?.[p.slug]) ?? TRIP_IMAGES[p.slug] ?? { src: ph.src, alt: ph.alt },
         };
       });
     return {

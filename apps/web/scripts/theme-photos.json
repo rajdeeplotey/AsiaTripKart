@@ -1,0 +1,74 @@
+[
+  {
+    "theme": "family",
+    "slot": "phuket-krabi-island-hopper",
+    "id": 37304146,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.6
+    },
+    "alt": "Thailand: Phuket & Krabi Island Hopper: longtail boats on the calm water of Ao Nang beach in Krabi, under limestone cliffs on a bright day",
+    "shows": "Longtail boats on the calm, clear water of Ao Nang beach, limestone cliffs behind, bright daylight",
+    "location": "Ao Nang, Krabi, Thailand",
+    "photographer": "Andres Felipe Tamayo",
+    "original": "5317 × 3544"
+  },
+  {
+    "theme": "family",
+    "slot": "vietnam-hanoi-halong-hoian",
+    "id": 36062033,
+    "size": "panel",
+    "crop": {
+      "cx": 0.6,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.75,
+      "fy": 0.6
+    },
+    "alt": "Vietnam: Hanoi, Ha Long Bay & Hoi An: a river boat hung with lanterns on the Thu Bon River in front of Hoi An's old town in daylight",
+    "shows": "A lantern-hung river boat on the Thu Bon River in front of the yellow shophouses of Hoi An's old town, daylight",
+    "location": "Hoi An, Vietnam",
+    "photographer": "Duc Nguyen",
+    "original": "6000 × 3376"
+  },
+  {
+    "theme": "family",
+    "slot": "dubai-city-desert-getaway",
+    "id": 15131322,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.55
+    },
+    "alt": "Dubai City & Desert Getaway: flower sculptures and a giant topiary elephant at the Dubai Miracle Garden on a sunny day",
+    "shows": "Flower sculptures and a giant green topiary elephant at the Dubai Miracle Garden, sunny day",
+    "location": "Dubai, United Arab Emirates",
+    "photographer": "Diego F. Parra",
+    "original": "7360 × 4912"
+  },
+  {
+    "theme": "family",
+    "slot": "arch",
+    "id": 9149421,
+    "size": "arch",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "alt": "Family: parents and children holding hands on a beach under palm trees in the Maldives, seen from behind",
+    "shows": "A family holding hands on a palm-fringed beach at golden hour, seen from behind",
+    "location": "Maldives",
+    "photographer": "Asad Photo Maldives",
+    "original": "2196 × 3290"
+  }
+]

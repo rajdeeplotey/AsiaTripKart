@@ -1,4 +1,5 @@
 import type { Img } from './data';
+import THEME_PHOTOS from './theme-photos.json';
 
 /* Photos for the Travel by theme section only (public/images/themes, credits in public/images/themes/CREDITS.md).
    Other pages keep the packages' own photos: a trip missing here falls back to its first package photo. */
@@ -79,3 +80,25 @@ export const HONEYMOON_IMAGES: Record<string, Img> = {
     clear: true,
   },
 };
+
+/**
+ * Every other theme (scripts/theme-photos.mjs → theme-photos.json, credits in public/images/themes/<theme>/CREDITS.md):
+ * its own photo for each trip panel (2400 × 1600, or 3840 × 1520 for a theme's only panel), its arch card (450 × 666)
+ * and, for a theme with no trips, its full-width photo ('wide'). Panels keep their real colours (clear) and centre the
+ * subject by its focal point; a slot missing here falls back to TRIP_IMAGES / RING_IMAGES / WIDE_IMAGES.
+ */
+type PhotoEntry = { src: string; alt: string; focal?: { fx: number; fy: number; w: number; h: number } };
+const PHOTOS = THEME_PHOTOS as Record<string, Record<string, PhotoEntry>>;
+const panel = (e: PhotoEntry): Img => ({ ...e, quality: 90, sizes: HONEYMOON_SIZES, clear: true });
+
+/** Trip panel photos by theme and package slug. */
+export const THEME_TRIP_IMAGES: Record<string, Record<string, Img>> = Object.fromEntries(
+  Object.entries(PHOTOS).map(([theme, slots]) => [
+    theme,
+    Object.fromEntries(Object.entries(slots).filter(([k]) => k !== 'arch' && k !== 'wide').map(([k, e]) => [k, panel(e)])),
+  ]),
+);
+for (const [theme, slots] of Object.entries(PHOTOS)) {
+  if (slots.arch) RING_IMAGES[theme] = { src: slots.arch.src, alt: slots.arch.alt, quality: 90 };
+  if (slots.wide) WIDE_IMAGES[theme] = panel(slots.wide);
+}
