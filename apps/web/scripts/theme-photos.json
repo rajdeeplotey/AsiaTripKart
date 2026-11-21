@@ -142,5 +142,77 @@
     "location": "Ghandruk, Gandaki Province, Nepal",
     "photographer": "Harsh Khandelwal",
     "original": "6244 × 4013"
+  },
+  {
+    "theme": "luxury",
+    "slot": "japan-cherry-blossom-trail",
+    "id": 4493299,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.55
+    },
+    "focal": {
+      "fx": 0.25,
+      "fy": 0.5
+    },
+    "alt": "Japan Cherry Blossom Trail: an elegant hotel room in Minato City, Tokyo, with floor-to-ceiling windows looking out on Tokyo Tower",
+    "shows": "An elegant hotel room with floor-to-ceiling windows framing Tokyo Tower, daylight",
+    "location": "Minato City, Tokyo, Japan",
+    "photographer": "Daisuke Fujita",
+    "original": "4608 × 3456"
+  },
+  {
+    "theme": "luxury",
+    "slot": "maldives-water-villa-retreat",
+    "id": 12720676,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.68,
+      "fy": 0.5
+    },
+    "alt": "Maldives Water Villa Retreat: a white overwater villa on stilts above a turquoise lagoon at an island resort in the Maldives",
+    "shows": "A white overwater villa on stilts above a clear turquoise lagoon, bright sky",
+    "location": "Maldives",
+    "photographer": "Asad Photo Maldives",
+    "original": "6000 × 4000"
+  },
+  {
+    "theme": "luxury",
+    "slot": "dubai-city-desert-getaway",
+    "id": 19790158,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "alt": "Dubai City & Desert Getaway: the sail-shaped Burj Al Arab hotel lit by golden-hour light on the coast of Dubai",
+    "shows": "The Burj Al Arab in golden-hour light above the Jumeirah coast",
+    "location": "Dubai, United Arab Emirates",
+    "photographer": "Mo Eid",
+    "original": "6179 × 4160"
+  },
+  {
+    "theme": "luxury",
+    "slot": "arch",
+    "id": 34790496,
+    "size": "arch",
+    "crop": {
+      "cx": 0.55,
+      "cy": 0.5
+    },
+    "alt": "Luxury: a private villa infinity pool reflecting the sunset sky in Bali, Indonesia",
+    "shows": "A private villa infinity pool reflecting a golden sunset sky",
+    "location": "Bali, Indonesia",
+    "photographer": "kevin yung",
+    "original": "6720 × 4480"
   }
 ]

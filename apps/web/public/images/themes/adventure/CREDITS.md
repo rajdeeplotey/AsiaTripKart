@@ -8,7 +8,7 @@ shown on each photo's Pexels page; each photo was checked by eye and is not used
 
 | File | Shows | Location (Pexels page) | Photographer | Original | Source | Licence |
 | --- | --- | --- | --- | --- | --- | --- |
-| vietnam-hanoi-halong-hoian.webp | Kayakers paddling on turquoise water at the foot of a sheer limestone karst | Ha Long, Quang Ninh, Vietnam | Sahil Pathan | 3024 × 4032 | https://www.pexels.com/photo/14434964/ | Pexels License |
-| silk-road-samarkand-bukhara.webp | A lone hiker on a trail along a golden grassy ridge below rugged peaks, clear sky (Chimgan mountains per the description) | Uzbekistan | Artem Korolev | 3024 × 4032 | https://www.pexels.com/photo/39597549/ | Pexels License |
-| bhutan-happiness-trail.webp | Tiger’s Nest monastery (Paro Taktsang) on its cliff face above pine forest, bright daylight | Paro, Bhutan | INFINITY ADVENTURE NEPAL | 5616 × 3744 | https://www.pexels.com/photo/5011707/ | Pexels License |
-| arch.webp | A trekker on a rocky trail heading toward the snow-capped Annapurna range | Ghandruk, Gandaki Province, Nepal | Harsh Khandelwal | 6244 × 4013 | https://www.pexels.com/photo/41126642/ | Pexels License |
+| vietnam-hanoi-halong-hoian-14434964.webp | Kayakers paddling on turquoise water at the foot of a sheer limestone karst | Ha Long, Quang Ninh, Vietnam | Sahil Pathan | 3024 × 4032 | https://www.pexels.com/photo/14434964/ | Pexels License |
+| silk-road-samarkand-bukhara-39597549.webp | A lone hiker on a trail along a golden grassy ridge below rugged peaks, clear sky (Chimgan mountains per the description) | Uzbekistan | Artem Korolev | 3024 × 4032 | https://www.pexels.com/photo/39597549/ | Pexels License |
+| bhutan-happiness-trail-5011707.webp | Tiger’s Nest monastery (Paro Taktsang) on its cliff face above pine forest, bright daylight | Paro, Bhutan | INFINITY ADVENTURE NEPAL | 5616 × 3744 | https://www.pexels.com/photo/5011707/ | Pexels License |
+| arch-41126642.webp | A trekker on a rocky trail heading toward the snow-capped Annapurna range | Ghandruk, Gandaki Province, Nepal | Harsh Khandelwal | 6244 × 4013 | https://www.pexels.com/photo/41126642/ | Pexels License |

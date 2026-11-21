@@ -1,7 +1,7 @@
 {
   "family": {
     "phuket-krabi-island-hopper": {
-      "src": "/images/themes/family/phuket-krabi-island-hopper.webp",
+      "src": "/images/themes/family/phuket-krabi-island-hopper-37304146.webp",
       "alt": "Thailand: Phuket & Krabi Island Hopper: longtail boats on the calm water of Ao Nang beach in Krabi, under limestone cliffs on a bright day",
       "focal": {
         "fx": 0.6,
@@ -11,7 +11,7 @@
       }
     },
     "vietnam-hanoi-halong-hoian": {
-      "src": "/images/themes/family/vietnam-hanoi-halong-hoian.webp",
+      "src": "/images/themes/family/vietnam-hanoi-halong-hoian-36062033.webp",
       "alt": "Vietnam: Hanoi, Ha Long Bay & Hoi An: a river boat hung with lanterns on the Thu Bon River in front of Hoi An's old town in daylight",
       "focal": {
         "fx": 0.75,
@@ -21,7 +21,7 @@
       }
     },
     "dubai-city-desert-getaway": {
-      "src": "/images/themes/family/dubai-city-desert-getaway.webp",
+      "src": "/images/themes/family/dubai-city-desert-getaway-15131322.webp",
       "alt": "Dubai City & Desert Getaway: flower sculptures and a giant topiary elephant at the Dubai Miracle Garden on a sunny day",
       "focal": {
         "fx": 0.55,
@@ -31,13 +31,13 @@
       }
     },
     "arch": {
-      "src": "/images/themes/family/arch.webp",
+      "src": "/images/themes/family/arch-9149421.webp",
       "alt": "Family: parents and children holding hands on a beach under palm trees in the Maldives, seen from behind"
     }
   },
   "adventure": {
     "vietnam-hanoi-halong-hoian": {
-      "src": "/images/themes/adventure/vietnam-hanoi-halong-hoian.webp",
+      "src": "/images/themes/adventure/vietnam-hanoi-halong-hoian-14434964.webp",
       "alt": "Vietnam: Hanoi, Ha Long Bay & Hoi An: kayakers paddling on turquoise water beneath a towering limestone karst in Ha Long Bay",
       "focal": {
         "fx": 0.55,
@@ -47,7 +47,7 @@
       }
     },
     "silk-road-samarkand-bukhara": {
-      "src": "/images/themes/adventure/silk-road-samarkand-bukhara.webp",
+      "src": "/images/themes/adventure/silk-road-samarkand-bukhara-39597549.webp",
       "alt": "Silk Road: Tashkent, Samarkand & Bukhara: a lone hiker on a golden mountain ridge in the Chimgan mountains of Uzbekistan",
       "focal": {
         "fx": 0.5,
@@ -57,7 +57,7 @@
       }
     },
     "bhutan-happiness-trail": {
-      "src": "/images/themes/adventure/bhutan-happiness-trail.webp",
+      "src": "/images/themes/adventure/bhutan-happiness-trail-5011707.webp",
       "alt": "Bhutan Happiness Trail: the Tiger’s Nest monastery (Paro Taktsang) clinging to a sheer cliff above the pine forest near Paro",
       "focal": {
         "fx": 0.45,
@@ -67,8 +67,44 @@
       }
     },
     "arch": {
-      "src": "/images/themes/adventure/arch.webp",
+      "src": "/images/themes/adventure/arch-41126642.webp",
       "alt": "Adventure: a trekker on a rocky trail toward the snow-capped Annapurna range above Ghandruk, Nepal"
+    }
+  },
+  "luxury": {
+    "japan-cherry-blossom-trail": {
+      "src": "/images/themes/luxury/japan-cherry-blossom-trail-4493299.webp",
+      "alt": "Japan Cherry Blossom Trail: an elegant hotel room in Minato City, Tokyo, with floor-to-ceiling windows looking out on Tokyo Tower",
+      "focal": {
+        "fx": 0.25,
+        "fy": 0.5,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "maldives-water-villa-retreat": {
+      "src": "/images/themes/luxury/maldives-water-villa-retreat-12720676.webp",
+      "alt": "Maldives Water Villa Retreat: a white overwater villa on stilts above a turquoise lagoon at an island resort in the Maldives",
+      "focal": {
+        "fx": 0.68,
+        "fy": 0.5,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "dubai-city-desert-getaway": {
+      "src": "/images/themes/luxury/dubai-city-desert-getaway-19790158.webp",
+      "alt": "Dubai City & Desert Getaway: the sail-shaped Burj Al Arab hotel lit by golden-hour light on the coast of Dubai",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "arch": {
+      "src": "/images/themes/luxury/arch-34790496.webp",
+      "alt": "Luxury: a private villa infinity pool reflecting the sunset sky in Bali, Indonesia"
     }
   }
 }

@@ -1,7 +1,7 @@
 // Travel by theme (homepage, components/home/travel-by-theme): one photo per theme slot, every theme but Honeymoon.
 // Reads scripts/theme-photos.json — one entry per slot, each a Pexels photo opened and checked by eye (place stated on
 // its page, no watermark, logo or text, no deity statue as subject, not used elsewhere on the site) — and writes:
-//   public/images/themes/<theme>/<slot>.webp   WebP q88, cropped to the frame's shape around `crop` (fractions):
+//   public/images/themes/<theme>/<slot>-<pexels id>.webp   WebP q88, cropped to the frame's shape around `crop` (fractions):
 //       panel  2400 × 1600 (3:2): a trip panel of a theme with 2–3 trips. The panel is drawn as tall as the stage
 //              (≤ 760px) × the photo's shape, ≤ ~1140 × 760 including the hover widening, and as a 390 × 300 strip
 //              on phones; this is twice that.
@@ -60,15 +60,20 @@ for (const theme of themes) {
     const [ow, oh] = SIZES[p.size];
     const win = window(W, H, ow / oh, p.crop ?? { cx: 0.5, cy: 0.5 });
     if (win.width < ow) console.warn(`${theme}/${p.slot}: only ${win.width}px wide before scaling to ${ow}`);
-    await sharp(buf).extract(win).resize(ow, oh).webp({ quality: 88 }).toFile(path.join(outDir, `${p.slot}.webp`));
+    // The Pexels id in the name gives a new photo a new URL, so no image cache serves the old one; the slot's previous
+    // file is removed.
+    const name = `${p.slot}-${p.id}.webp`;
+    const prev = new RegExp(`^${p.slot}(-\\d+)?\\.webp$`);
+    for (const old of fs.readdirSync(outDir)) if (old !== name && prev.test(old)) fs.unlinkSync(path.join(outDir, old));
+    await sharp(buf).extract(win).resize(ow, oh).webp({ quality: 88 }).toFile(path.join(outDir, name));
     data[theme][p.slot] = {
-      src: `/images/themes/${theme}/${p.slot}.webp`,
+      src: `/images/themes/${theme}/${name}`,
       alt: p.alt,
       ...(p.focal ? { focal: { fx: p.focal.fx, fy: p.focal.fy, w: ow, h: oh } } : {}),
     };
     console.log(`${theme}/${p.slot}: ${p.id} ${W}×${H} → ${ow}×${oh}`);
   }
-  const rows = entries.map((p) => `| ${p.slot}.webp | ${p.shows} | ${p.location} | ${p.photographer} | ${W_H(p)} | https://www.pexels.com/photo/${p.id}/ | Pexels License |`);
+  const rows = entries.map((p) => `| ${p.slot}-${p.id}.webp | ${p.shows} | ${p.location} | ${p.photographer} | ${W_H(p)} | https://www.pexels.com/photo/${p.id}/ | Pexels License |`);
   fs.writeFileSync(path.join(outDir, 'CREDITS.md'), `# Travel by theme: ${theme} photo credits
 
 Homepage section "Travel by theme", ${theme} theme. Every photo is from Pexels under the
