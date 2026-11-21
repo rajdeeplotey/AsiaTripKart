@@ -31,17 +31,17 @@
       "licence": "Pexels License"
     }
   },
-  "fuji-cover": {
-    "src": "/images/destinations/japan/fuji-cover.webp",
+  "fuji-wide": {
+    "src": "/images/destinations/japan/fuji-wide.webp",
     "width": 3840,
-    "height": 2160,
+    "height": 1420,
     "alt": "The red five-storey Chureito Pagoda above the trees of Arakurayama Sengen Park in Fujiyoshida, with snow-capped Mount Fuji and the town below it under a clear blue sky",
     "caption": "Chureito Pagoda and Mount Fuji, Fujiyoshida",
     "focal": {
-      "fx": 0.62,
-      "fy": 0.4999559082892416
+      "fx": 0.68,
+      "fy": 0.49998390342052307
     },
-    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoQAAkAA4BaJZACdAEIu1nwAMp48rCtEre+F+EuldDKU1BAmc+f87HbyLNLyKKUgf5+y+UUwAA=",
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoQAAYAA4BaJZACdAEIluAdyLAAynjysKv4C1cpvcgiKpl5mveTg7eSqJVbsvlH8EVQAA==",
     "credit": {
       "photographer": "Guohua Song",
       "profile": null,
@@ -49,13 +49,13 @@
       "licence": "Pexels License"
     }
   },
-  "fuji-cover-mobile": {
-    "src": "/images/destinations/japan/fuji-cover-mobile.webp",
-    "width": 1080,
-    "height": 1920,
+  "fuji-wide-mobile": {
+    "src": "/images/destinations/japan/fuji-wide-mobile.webp",
+    "width": 1200,
+    "height": 1500,
     "alt": "The red five-storey Chureito Pagoda above the trees of Arakurayama Sengen Park in Fujiyoshida, with snow-capped Mount Fuji and the town below it under a clear blue sky",
     "caption": "Chureito Pagoda and Mount Fuji, Fujiyoshida",
-    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQAwCdASoQABwAPu1kqk4ppaQiMAgBMB2JagC7AFTF8lAO/bkAAP4iqTG7uz8YF8IyQxbDzW17TUnI825LhiUjyKFxyMGWBfH/cH6g99vugP/i37R99Q9idCXLcFnGkpzR59VduajR0tvjbI7EibepEAAAAA==",
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZACdMoMh1BwQZMji8dgAAOhEJMJu4BG/I8V1VhQHQhzo256VR+NRBVoPb+6JvPDVO+pRcBpmzFDdMaiWZ41UOd7reLHmTKeReSAAAAA=",
     "credit": {
       "photographer": "Guohua Song",
       "profile": null,

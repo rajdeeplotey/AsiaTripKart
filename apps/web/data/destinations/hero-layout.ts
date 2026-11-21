@@ -5,7 +5,8 @@
  */
 export type HeroLayout = 'wide' | 'full';
 
-const LAYOUTS: Readonly<Record<string, HeroLayout>> = { japan: 'full' };
+// No destination uses 'full' at the moment (the Japan trial went back to 'wide'); the option stays available.
+const LAYOUTS: Readonly<Record<string, HeroLayout>> = {};
 
 export const heroLayoutOf = (slug: string): HeroLayout => LAYOUTS[slug] ?? 'wide';
 

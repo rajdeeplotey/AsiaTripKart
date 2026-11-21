@@ -86,13 +86,14 @@ for (const p of spec) {
     manifest.hero = await entry(wide, p.alt, p.caption, p, fw);
     manifest['hero-mobile'] = await entry(tall, p.alt, p.caption, p);
   } else if (p.role === 'cover') {
-    // A full-screen cover (heroLayout 'full'): 3840 × 2160 and a 1080 × 1920 phone crop, WebP q88, around the focal point.
+    // A wide hero cut from a photo of another shape (e.g. 4:3): 3840 × 1420 (the hero's ~2.7:1) and a 1200 × 1500 phone
+    // crop, WebP q88, each window around the focal point.
     const wide = path.join(outDir, `${p.key}.webp`);
     const tall = path.join(outDir, `${p.key}-mobile.webp`);
-    const ww = window(W, H, 16 / 9, p.focal);
+    const ww = window(W, H, 3840 / 1420, p.focal);
     if (ww.width < 3840) console.warn(`${slug}/${p.key}: only ${ww.width}px wide before scaling to 3840`);
-    await sharp(buf).extract(ww).resize(3840, 2160).webp({ quality: 88 }).toFile(wide);
-    await sharp(buf).extract(window(W, H, 1080 / 1920, p.focal)).resize(1080, 1920).webp({ quality: 88 }).toFile(tall);
+    await sharp(buf).extract(ww).resize(3840, 1420).webp({ quality: 88 }).toFile(wide);
+    await sharp(buf).extract(window(W, H, 1200 / 1500, p.focal)).resize(1200, 1500).webp({ quality: 88 }).toFile(tall);
     const fw = { fx: (p.focal.fx * W - ww.left) / ww.width, fy: (p.focal.fy * H - ww.top) / ww.height };
     manifest[p.key] = await entry(wide, p.alt, p.caption, p, fw);
     manifest[`${p.key}-mobile`] = await entry(tall, p.alt, p.caption, p);
@@ -116,7 +117,7 @@ Every photo is from Pexels or Unsplash, free for commercial use under the licenc
 credited here anyway). Each was opened and checked by eye before use: it shows the place in its caption, carries no
 watermark, logo or text, shows no deity figure as decoration, and is not used anywhere else on the site. Files are made
 by \`scripts/destination-images.mjs ${slug}\` from \`scripts/destination-photos/${slug}.json\` (WebP q80; hero 3840 × 1372
-plus a 1200 × 1500 phone crop; a full-screen cover 3840 × 2160 plus a 1080 × 1920 phone crop at q88; other photos 1200 px
+plus a 1200 × 1500 phone crop; a wide cover 3840 × 1420 plus a 1200 × 1500 phone crop at q88; other photos 1200 px
 on the long side).
 
 | File | Shows | Photographer | Source | Licence |

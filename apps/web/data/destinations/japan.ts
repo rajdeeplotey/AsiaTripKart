@@ -80,8 +80,8 @@ export const japan: DestinationConfig = {
   packagePhotos: { 'japan-cherry-blossom-trail': ['mosaic-2', 'mosaic-1', 'mosaic-3'] },
   searchWords: ['Tokyo', 'Kyoto', 'Cherry blossom', 'Luxury', 'Tokyo + Kyoto'],
   askExample: 'e.g. Can we add a night in Nara and time it for the cherry blossom?',
-  // Full-screen cover (data/destinations/hero-layout.ts): Chureito Pagoda and Mount Fuji, 16:9 plus a phone crop.
-  hero: { image: 'fuji-cover', mobileImage: 'fuji-cover-mobile' },
+  // Chureito Pagoda and Mount Fuji, cut for the wide cover (3840 × 1420) plus a 1200 × 1500 phone crop.
+  hero: { image: 'fuji-wide', mobileImage: 'fuji-wide-mobile' },
   bestTime: 'Mar – May, Oct – Nov',
   currency: 'Japanese Yen (¥)',
   ...BUSINESS,
