@@ -168,5 +168,53 @@
       "src": "/images/themes/wellness/arch-8606805.webp",
       "alt": "Wellness: steam rising from a turquoise hot spring in Beppu, Oita, Japan"
     }
+  },
+  "festival": {
+    "japan-cherry-blossom-trail": {
+      "src": "/images/themes/festival/japan-cherry-blossom-trail-35592121.webp",
+      "alt": "Japan Cherry Blossom Trail: cherry trees in full bloom lining the Meguro River in Tokyo during the hanami season",
+      "focal": {
+        "fx": 0.45,
+        "fy": 0.5,
+        "w": 3840,
+        "h": 1520
+      }
+    },
+    "arch": {
+      "src": "/images/themes/festival/arch-39018006.webp",
+      "alt": "Festivals: red and painted silk lanterns lit up at night in Hoi An, Vietnam"
+    }
+  },
+  "wildlife": {
+    "sri-lanka-hill-country-coast": {
+      "src": "/images/themes/wildlife/sri-lanka-hill-country-coast-20321536.webp",
+      "alt": "Sri Lanka: Hill Country & South Coast: a wild Asian elephant in the green forest near Ella, Sri Lanka",
+      "focal": {
+        "fx": 0.55,
+        "fy": 0.5,
+        "w": 3840,
+        "h": 1520
+      }
+    },
+    "arch": {
+      "src": "/images/themes/wildlife/arch-36530919.webp",
+      "alt": "Wildlife: a Bengal tiger walking through the dry forest in Karnataka, India"
+    }
+  },
+  "cruise": {
+    "wide": {
+      "src": "/images/themes/cruise/wide-17928231.webp",
+      "alt": "Cruises: a traditional houseboat cruising the Alappuzha backwaters under palm trees in Kerala, India",
+      "focal": {
+        "fx": 0.4,
+        "fy": 0.55,
+        "w": 3840,
+        "h": 1520
+      }
+    },
+    "arch": {
+      "src": "/images/themes/cruise/arch-37042739.webp",
+      "alt": "Cruises: a cruise boat sailing between limestone cliffs in Ha Long Bay, Vietnam"
+    }
   }
 }
