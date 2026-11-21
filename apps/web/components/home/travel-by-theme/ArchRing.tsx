@@ -165,7 +165,7 @@ export function ArchRing({
                 if (e.currentTarget.matches(':focus-visible') && j !== activeRef.current) go(near(j));
               }}
             >
-              <Image src={t.img.src} alt="" fill sizes="160px" quality={t.img.quality} draggable={false} className={s.img} style={t.img.focus ? { objectPosition: t.img.focus } : undefined} />
+              <Image src={t.img.src} alt="" fill sizes="160px" draggable={false} className={s.img} style={t.img.focus ? { objectPosition: t.img.focus } : undefined} />
               <span className={s.cardName}>{t.name}</span>
             </Link>
           ))}

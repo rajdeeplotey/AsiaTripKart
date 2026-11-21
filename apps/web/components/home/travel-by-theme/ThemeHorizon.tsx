@@ -103,7 +103,7 @@ function PhoneTrips({ items, fallback, link }: { items: PanelItem[]; fallback: T
                 props.onClick(e);
               }}
             >
-              <Image src={img.src} alt="" fill sizes={img.focal ? `max(100vw, ${Math.round((300 * img.focal.w) / img.focal.h)}px)` : '100vw'} quality={img.quality} loading="lazy" fetchPriority={on ? 'high' : 'low'} className={s.mImg} style={pos ? { objectPosition: pos } : undefined} />
+              <Image src={img.src} alt="" fill sizes="100vw" quality={img.quality} loading="lazy" fetchPriority={on ? 'high' : 'low'} className={s.mImg} style={pos ? { objectPosition: pos } : undefined} />
               <span className={s.mText}>
                 <b className={s.mTitle}>
                   <TwoTone title={it.title} />

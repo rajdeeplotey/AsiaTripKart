@@ -160,33 +160,6 @@ deal_thailand | /images/deals/thailand-phang-nga-bay-lagoon.jpg | Vyacheslav Arg
 | bali-ubud-seminyak-escape.webp | Pexels | Mateusz Dach | https://www.pexels.com/photo/4849266/ |
 | maldives-water-villa-retreat.webp | Pexels | Asad Photo Maldives | https://www.pexels.com/photo/28843943/ |
 
-### public/images/themes/<theme>/CREDITS.md (Travel by theme, all themes but Honeymoon; scripts/theme-photos.json)
-| themes/family/phuket-krabi-island-hopper-37304146.webp | Pexels | Andres Felipe Tamayo | https://www.pexels.com/photo/37304146/ |
-| themes/family/vietnam-hanoi-halong-hoian-36062033.webp | Pexels | Duc Nguyen | https://www.pexels.com/photo/36062033/ |
-| themes/family/dubai-city-desert-getaway-15131322.webp | Pexels | Diego F. Parra | https://www.pexels.com/photo/15131322/ |
-| themes/family/arch-9149421.webp | Pexels | Asad Photo Maldives | https://www.pexels.com/photo/9149421/ |
-| themes/adventure/vietnam-hanoi-halong-hoian-14434964.webp | Pexels | Sahil Pathan | https://www.pexels.com/photo/14434964/ |
-| themes/adventure/silk-road-samarkand-bukhara-39597549.webp | Pexels | Artem Korolev | https://www.pexels.com/photo/39597549/ |
-| themes/adventure/bhutan-happiness-trail-5011707.webp | Pexels | INFINITY ADVENTURE NEPAL | https://www.pexels.com/photo/5011707/ |
-| themes/adventure/arch-41126642.webp | Pexels | Harsh Khandelwal | https://www.pexels.com/photo/41126642/ |
-| themes/luxury/japan-cherry-blossom-trail-4493299.webp | Pexels | Daisuke Fujita | https://www.pexels.com/photo/4493299/ |
-| themes/luxury/maldives-water-villa-retreat-12720676.webp | Pexels | Asad Photo Maldives | https://www.pexels.com/photo/12720676/ |
-| themes/luxury/dubai-city-desert-getaway-19790158.webp | Pexels | Mo Eid | https://www.pexels.com/photo/19790158/ |
-| themes/luxury/arch-34790496.webp | Pexels | kevin yung | https://www.pexels.com/photo/34790496/ |
-| themes/pilgrimage/bhutan-happiness-trail-5966251.webp | Pexels | Setu Chhaya | https://www.pexels.com/photo/5966251/ |
-| themes/pilgrimage/nepal-kathmandu-pokhara-36564643.webp | Pexels | Mr Dr3igeteilt | https://www.pexels.com/photo/36564643/ |
-| themes/pilgrimage/arch-35327390.webp | Pexels | Ayco World | https://www.pexels.com/photo/35327390/ |
-| themes/wellness/bali-ubud-seminyak-escape-27306497.webp | Pexels | Leon Bastian | https://www.pexels.com/photo/27306497/ |
-| themes/wellness/bhutan-happiness-trail-35594049.webp | Pexels | Anil Sharma | https://www.pexels.com/photo/35594049/ |
-| themes/wellness/kerala-backwaters-hills-3848200.webp | Pexels | Harsh Chikhalia | https://www.pexels.com/photo/3848200/ |
-| themes/wellness/arch-8606805.webp | Pexels | Han Sen | https://www.pexels.com/photo/8606805/ |
-| themes/festival/japan-cherry-blossom-trail-35592121.webp | Pexels | Shafky Zubair | https://www.pexels.com/photo/35592121/ |
-| themes/festival/arch-39018006.webp | Pexels | Matilde Di Canossa | https://www.pexels.com/photo/39018006/ |
-| themes/wildlife/sri-lanka-hill-country-coast-20321536.webp | Pexels | Ralfs Žīgurs | https://www.pexels.com/photo/20321536/ |
-| themes/wildlife/arch-36530919.webp | Pexels | Raghavendra Narayan | https://www.pexels.com/photo/36530919/ |
-| themes/cruise/wide-17928231.webp | Pexels | Pritam Sengupta | https://www.pexels.com/photo/17928231/ |
-| themes/cruise/arch-37042739.webp | Pexels | Jenny Tran | https://www.pexels.com/photo/37042739/ |
-
 ## 4. Remote image / photo-page URLs referenced in code
 (none: the only remote URLs in code are the Commons source pages already listed in section 2)
 
