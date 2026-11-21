@@ -41,6 +41,25 @@ export function ListingHero({ d }: { d: DestinationData }) {
       </picture>
     );
   };
+  // fit 'whole' (e.g. an illustration with text in it): the picture is never cropped. From 900px wide it is as tall as
+  // the hero (≤ ~780px), anchored right, its left edge fading into its own background colour (bg) that fills the rest;
+  // the browser gets the original file there. Phones: full width at the bottom of the hero, bg above it.
+  const whole = (im: typeof hero, first: boolean) => {
+    const { style, ...img } = getImageProps({
+      src: im.src, alt: first ? im.alt : '', width: im.width, height: im.height, priority: first, quality: 90,
+      sizes: `(min-width: 900px) ${Math.round((780 * im.width) / im.height)}px, 100vw`,
+    }).props;
+    return (
+      <div className={s.whole} style={{ '--whole-bg': im.bg ?? 'transparent' } as CSSProperties}>
+        <picture>
+          <source media="(min-width: 900px)" srcSet={im.src} />
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- props (incl. alt) come from getImageProps */}
+          <img {...img} style={style} className={s.wholeImg} />
+        </picture>
+      </div>
+    );
+  };
+  const shade = (im: typeof hero) => <div className={im.fit === 'whole' ? s.shadeWhole : s.heroShade} aria-hidden />;
   // More hero photos (config.hero.slides): shown in turn after the first as a CSS crossfade (timed for two slides).
   const more = mobile ? [] : (config.hero.slides ?? []).flatMap((k) => (images[k] && images[k].width <= 2600 ? [images[k]] : [])).slice(0, 1);
   return (
@@ -55,19 +74,23 @@ export function ListingHero({ d }: { d: DestinationData }) {
       ) : more.length ? (
         <div className={s.slides}>
           {[hero, ...more].map((im, i) => (
+            // Each slide carries its own shade, so a 'whole' picture gets its stronger one only while it shows.
             <div key={im.src} className={s.slide} aria-hidden={i > 0 || undefined}>
-              {original(im, i === 0)}
+              {im.fit === 'whole' ? whole(im, i === 0) : original(im, i === 0)}
+              {shade(im)}
               <p className={s.heroCredit}>{im.caption}</p>
             </div>
           ))}
         </div>
+      ) : hero.fit === 'whole' ? (
+        whole(hero, true)
       ) : hero.width <= 2600 ? (
         original(hero, true)
       ) : (
         // A large photo (wider than 2600px): next/image, encoded once at quality 90 for every width.
         <Image src={hero.src} alt={hero.alt} fill priority quality={90} sizes="100vw" className={s.heroImg} style={pos(hero) as CSSProperties} />
       )}
-      <div className={s.heroShade} aria-hidden />
+      {!more.length && shade(hero)}
       {config.accent?.effect && <HeroEffect kind={config.accent.effect} />}
       <div className={`container-av ${s.heroInner}`}>
         <nav aria-label="Breadcrumb" className={s.crumbs}>

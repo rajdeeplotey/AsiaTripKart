@@ -160,19 +160,21 @@
       }
     },
     "cover-2": {
-      "src": "/cover%20images/japan3.jpg",
-      "width": 1199,
-      "height": 628,
-      "alt": "An illustrated Japan poster: the Great Wave, a red pagoda, a beckoning cat and a red parasol under the word JAPAN",
-      "caption": "Japan",
+      "src": "/cover%20images/japan1.jpg",
+      "width": 736,
+      "height": 414,
+      "alt": "A Japan poster: the word JAPAN in large letters above snow-capped Mount Fuji rising out of the clouds, with birds in flight",
+      "caption": "Mount Fuji",
       "focal": {
         "fx": 0.5,
         "fy": 0.5
       },
       "focalSm": {
-        "fx": 0.6,
+        "fx": 0.5,
         "fy": 0.5
       },
+      "fit": "whole",
+      "bg": "#fff3f5",
       "credit": {
         "photographer": "AsiaTripKart",
         "profile": null,

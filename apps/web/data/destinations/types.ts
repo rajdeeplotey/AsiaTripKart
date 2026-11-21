@@ -20,6 +20,10 @@ export type ImageMeta = {
   focal?: { fx: number; fy: number };
   /** The object-position on phones, when it differs (the owner's covers keep their subject in view there). */
   focalSm?: { fx: number; fy: number };
+  /** Hero fit: 'cover' (default) fills the hero and crops; 'whole' shows the whole picture, anchored right, on bg. */
+  fit?: 'cover' | 'whole';
+  /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
+  bg?: string;
   credit: { photographer: string; profile: string | null; source: string; licence?: string };
 };
 
