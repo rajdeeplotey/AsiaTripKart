@@ -42,10 +42,16 @@ export function HeroEffect({ kind }: { kind: Kind }) {
     case 'shimmer':
       return <div className={s.shimmer} aria-hidden />;
     case 'petals':
-    case 'sakura':
       return (
         <div className={s.petals} aria-hidden>
-          {[0, 1, 2, 3].map((i) => <span key={i} className={s.petal}><Flower kind={kind === 'petals' ? 'frangipani' : 'sakura'} /></span>)}
+          {[0, 1, 2, 3].map((i) => <span key={i} className={s.petal}><Flower kind="frangipani" /></span>)}
+        </div>
+      );
+    case 'sakura':
+      // Japan: a light rain of cherry blossoms across the whole hero (more petals than Bali's frangipani).
+      return (
+        <div className={`${s.petals} ${s.sakuraRain}`} aria-hidden>
+          {Array.from({ length: 10 }, (_, i) => <span key={i} className={s.petal}><Flower kind="sakura" /></span>)}
         </div>
       );
     case 'waves':
