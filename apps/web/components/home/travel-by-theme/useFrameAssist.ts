@@ -6,15 +6,19 @@ import { useEffect, type RefObject } from 'react';
  * Travel by theme ("Horizon") framing, desktop only:
  *  1. Keeps --hdr-h (bottom edge of the stuck site header) and --band-h (the heading band's height) up to date on the
  *     section, so its CSS can size the stage to fit the screen under the header.
- *  2. "Frame assist": when a scroll gesture ends with the section nearly in place, one short smooth scroll finishes
- *     the move so the section sits exactly under the header. It never blocks, slows or redirects the visitor's own
- *     scrolling, and never pulls back someone slowly scrolling away from the section.
+ *  2. "Frame assist": when a wheel, trackpad or scrollbar gesture ends with the section nearly in place, one short
+ *     smooth scroll finishes the move so the section sits exactly under the header. It waits until there has been no
+ *     scroll input for 250ms, runs once, and is cancelled by any new input. It never runs after keyboard scrolling
+ *     (arrows, Page Down, Space: the visitor is reading down the page, and a held key pauses between repeats), and
+ *     never blocks, slows or redirects the visitor's own scrolling.
  */
 
 const IDLE_MS = 160; // gesture end where `scrollend` is missing: no scroll event for this long
 const MIN_OFF = 6; // closer than this counts as aligned
 const REARM_PX = 40; // after an assist, the visitor must move this far before the next one
 const ASSIST_TIMEOUT_MS = 1500; // safety: stop treating the scroll as ours after this long
+const QUIET_MS = 250; // the assist waits this long after the gesture ends, with no new input, before it moves
+const KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ', 'Spacebar']);
 
 /** Bottom edge of the site header in its stuck state (fixed at the top, utility bar collapsed): its main row. */
 function headerBottom(): number {
@@ -80,6 +84,8 @@ export function useFrameAssist(
     let assistY: number | null = null; // where the last assist landed
     let pointerDown = false;
     let pending = false; // a gesture ended while the mouse button was still down
+    let byKey = false; // the current gesture was started or continued from the keyboard
+    let quiet = 0; // the waiting assist (QUIET_MS)
 
     const enabled = (H: number) => {
       if (!wide.matches || coarse.matches || reduce.matches) return false;
@@ -132,7 +138,10 @@ export function useFrameAssist(
       moving = false;
       pending = false;
       restY = window.scrollY;
-      decide(restY - startY);
+      const delta = restY - startY;
+      window.clearTimeout(quiet);
+      if (byKey) return; // keyboard scrolling: never
+      quiet = window.setTimeout(() => decide(delta), QUIET_MS);
     };
 
     const onScroll = () => {
@@ -153,12 +162,23 @@ export function useFrameAssist(
       }
     };
 
-    // New input during an assist: the scroll is the visitor's again (and counts from where the page is now).
+    // New input: a waiting assist is dropped. During an assist, the scroll is the visitor's again (and counts from
+    // where the page is now).
     const onInput = () => {
+      window.clearTimeout(quiet);
+      byKey = false;
       if (!ours) return;
       endOurs();
       moving = true;
       startY = window.scrollY;
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const key = KEYS.has(e.key) && !typing();
+      onInput();
+      if (key) {
+        byKey = true;
+        if (!moving) { moving = true; startY = window.scrollY; }
+      }
     };
     const onDown = (e: PointerEvent) => {
       onInput();
@@ -178,7 +198,7 @@ export function useFrameAssist(
     if (hasScrollEnd) window.addEventListener('scrollend', end);
     window.addEventListener('wheel', onInput, opts);
     window.addEventListener('touchstart', onInput, opts);
-    window.addEventListener('keydown', onInput);
+    window.addEventListener('keydown', onKey);
     window.addEventListener('mousedown', onInput);
     window.addEventListener('pointerdown', onDown, opts);
     window.addEventListener('pointerup', release);
@@ -187,11 +207,12 @@ export function useFrameAssist(
     return () => {
       window.clearTimeout(idle);
       window.clearTimeout(oursTimer);
+      window.clearTimeout(quiet);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('scrollend', end);
       window.removeEventListener('wheel', onInput);
       window.removeEventListener('touchstart', onInput);
-      window.removeEventListener('keydown', onInput);
+      window.removeEventListener('keydown', onKey);
       window.removeEventListener('mousedown', onInput);
       window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerup', release);
