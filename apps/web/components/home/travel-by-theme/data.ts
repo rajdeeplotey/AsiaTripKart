@@ -71,8 +71,12 @@ const TINT: Record<string, string> = {
 /** Up to 3 packages per theme, in the listing page's default order (the packages array, filtered by theme). */
 const MAX_TRIPS = 3;
 
+/** This section's order: these themes first, then the rest in the site's theme order. Other pages keep that order. */
+const FIRST = ['festival'];
+
 export function themeViews(): ThemeView[] {
-  return themes.map((t) => {
+  const ordered = [...FIRST.flatMap((s) => themes.filter((t) => t.slug === s)), ...themes.filter((t) => !FIRST.includes(t.slug))];
+  return ordered.map((t) => {
     // The listing page's theme filter (app/tour-packages/page.tsx, with no search or budget).
     const all = packages.filter((p) => p.themes.includes(t.slug));
     const prices = all.map((p) => p.price).filter((n) => Number.isFinite(n) && n > 0);
