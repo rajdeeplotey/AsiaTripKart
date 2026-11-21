@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  * Chrome; iPhone Safari has no Vibration API) plus a very quiet click synthesised with Web Audio (no audio file).
  *
  * - Sound starts only after the visitor's first pointerdown/touchstart/keydown on the page (browsers block audio
- *   before that); one AudioContext is shared by every slider. On Safari the audio session is set to "ambient", so an
+ *   before that); one AudioContext, made on the first click, is shared by every slider. On Safari the audio session is set to "ambient", so an
  *   iPhone on silent stays silent.
  * - Ticks are spaced at least 35ms apart, so a fast swipe past several cards gives distinct quick ticks.
  * - Muted: no sound and no vibration. The choice is kept in localStorage (shared by all sliders); without a saved
@@ -25,31 +25,43 @@ let interacted = false; // no sound or vibration before the visitor's first real
 type AudioSessionNavigator = Navigator & { audioSession?: { type: string } };
 type ActivationNavigator = Navigator & { userActivation?: { hasBeenActive: boolean } };
 
-/** Create (or wake) the shared AudioContext on the first real interaction anywhere on the page. */
+/**
+ * Note the visitor's first real interaction anywhere on the page (browsers block audio before that). The shared
+ * AudioContext itself is made only when a slider first plays a click (ensureAudio), never in this handler: creating one
+ * takes tens of milliseconds, and the first interaction is often a key held or a finger dragged to scroll the page.
+ */
 function listenForUnlock() {
   if (unlockListening || typeof window === 'undefined') return;
   unlockListening = true;
   const events = ['pointerdown', 'touchstart', 'keydown'] as const;
   const unlock = () => {
     interacted = true;
-    try {
-      const session = (navigator as AudioSessionNavigator).audioSession;
-      if (session) session.type = 'ambient';
-      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!AC) return;
-      ctx ??= new AC();
-      if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
-    } catch {
-      /* no audio on this device */
-    } finally {
-      events.forEach((t) => window.removeEventListener(t, unlock, true));
-    }
+    events.forEach((t) => window.removeEventListener(t, unlock, true));
   };
   events.forEach((t) => window.addEventListener(t, unlock, { capture: true, passive: true }));
 }
 
+/** The shared AudioContext, made (or woken) on a slider's first click after the visitor has interacted. */
+function ensureAudio() {
+  if (!interacted) return null;
+  try {
+    if (!ctx) {
+      const session = (navigator as AudioSessionNavigator).audioSession;
+      if (session) session.type = 'ambient';
+      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+    }
+    if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
+  } catch {
+    /* no audio on this device */
+  }
+  return ctx;
+}
+
 /** ~25ms click: a 1800Hz sine with a fast decay, plus a tiny 120Hz thump underneath. */
 function playClick() {
+  ensureAudio();
   if (!ctx || ctx.state !== 'running') return;
   const t = ctx.currentTime;
   const tone = (freq: number, peak: number, length: number) => {
