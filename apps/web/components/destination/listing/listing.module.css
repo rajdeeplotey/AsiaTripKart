@@ -127,18 +127,17 @@
   .shadeWhole { background: linear-gradient(90deg, rgba(5, 41, 67, .78) 0%, rgba(5, 41, 67, .6) 30%, rgba(5, 41, 67, .2) 50%, rgba(5, 41, 67, 0) 62%); }
 }
 /* fit 'poster' (ListingHero, Japan): the owner's poster is the headline. The cover takes the shown part's shape
-   (--poster-r, width ÷ height: the picture from its `top` fraction down; a top band with template text, if any, stays
-   clipped). The frame (.poster is its size container) is the largest box of that shape that fits, centred, on the
-   poster's sky colour (--poster-bg); normally the full width. The picture hangs from the frame's bottom at the frame's
-   width. Nothing is laid over the picture except the centred block and its soft spot. The facts strip overlaps the
-   bottom edge as on every cover. */
+   (--poster-r, width ÷ height: the picture from its `top` fraction down), at most 88svh tall. The frame (.poster is its
+   size container) is the largest box of that shape that fits: the full width, or, when the 88svh limit wins, centred
+   with the poster's sky colour (--poster-bg) at the sides. The picture hangs from the frame's bottom at the frame's
+   width, so its top band (template text) is always clipped. Nothing is laid over the picture except the centred block
+   and its soft spot. The facts strip overlaps the bottom edge as on every cover. */
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 /* The breadcrumb gets its own 36px strip of sky above the poster (--band), so it never sits on the letters, whose tops
-   may start right at the poster's top edge. The poster always spans the full width at its own height (no height
-   limit: the illustration runs to its side edges, so narrowing it would leave hard seams). */
+   are only ~25px below the cut. The 88svh limit applies to the poster part. */
 .heroPoster {
   --band: 36px;
-  display: block; width: 100%; height: calc(var(--band) + 100vw / var(--poster-r)); min-height: 420px; padding: 0;
+  display: block; width: 100%; height: calc(var(--band) + min(100vw / var(--poster-r), 88svh)); min-height: 420px; padding: 0;
   background: var(--poster-bg, #fcf3f4);
 }
 .poster { position: absolute; inset: var(--band) 0 0; z-index: -2; overflow: hidden; background: var(--poster-bg); container-type: size; }
@@ -151,15 +150,14 @@
 .posterCrumbs { position: absolute; left: 0; right: 0; top: 9px; }
 .posterCrumbs .crumbs ol { color: rgb(var(--ink-900-rgb)); font-weight: 500; text-shadow: none; }
 .posterCrumbs .crumbs a { color: rgb(var(--ink-900-rgb)); }
-/* The centred block (tagline, search bar, buttons), its top at --box-at of the poster's height (below the poster's own
-   headline; the poster fills the cover under the breadcrumb strip), on one soft dark spot with no edge. */
+/* The centred block (tagline, search bar, buttons), its top at 58% of the cover, on one soft dark spot with no edge. */
 .posterBox {
-  position: absolute; left: 50%; top: calc(var(--band) + (100% - var(--band)) * var(--box-at, .58)); z-index: 1; isolation: isolate; display: grid; justify-items: center; gap: 14px;
+  position: absolute; left: 50%; top: 58%; z-index: 1; isolation: isolate; display: grid; justify-items: center; gap: 14px;
   width: min(660px, calc(100% - 32px)); transform: translateX(-50%); text-align: center;
 }
 .posterBox::before {
   content: ''; position: absolute; inset: -40% -30%; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(5, 41, 67, .62), rgba(5, 41, 67, .38) 55%, rgba(5, 41, 67, 0));
+  background: radial-gradient(closest-side, rgba(5, 41, 67, .5), rgba(5, 41, 67, .28) 55%, rgba(5, 41, 67, 0));
 }
 .posterTag {
   margin: 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-weight: 500;

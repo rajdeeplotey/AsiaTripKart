@@ -162,11 +162,11 @@
   },
   "japan": {
     "cover": {
-      "src": "/cover%20images/japan3.png",
-      "width": 1733,
-      "height": 908,
-      "alt": "An illustrated Japan poster: a great wave, a red five-storey pagoda, a beckoning cat, Mount Fuji and a red parasol around the word JAPAN",
-      "caption": "Japan",
+      "src": "/cover%20images/japan1.png",
+      "width": 1672,
+      "height": 941,
+      "alt": "Snow-capped Mount Fuji rising above a band of clouds under a pale sky, with the word JAPAN in large letters behind it",
+      "caption": "Mount Fuji",
       "focal": {
         "fx": 0.5,
         "fy": 0.5
@@ -176,8 +176,8 @@
         "fy": 0.5
       },
       "fit": "poster",
-      "bg": "#fdd6c5",
-      "boxAt": 0.68,
+      "top": 0.23485653560042508,
+      "bg": "#fcf3f4",
       "credit": {
         "photographer": "AsiaTripKart",
         "profile": null,
