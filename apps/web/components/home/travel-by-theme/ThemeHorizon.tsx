@@ -1,10 +1,10 @@
 'use client';
 
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import { ArchRing } from './ArchRing';
-import type { ThemeView } from './data';
+import type { Img, ThemeView } from './data';
 import { FPanel } from './FPanel';
 import { panelItems, useSwap, useThemeStage, type PanelItem } from './useThemeStage';
 import { useFrameAssist } from './useFrameAssist';
@@ -103,7 +103,7 @@ function PhoneTrips({ items, fallback, link }: { items: PanelItem[]; fallback: T
                 props.onClick(e);
               }}
             >
-              <Image src={img.src} alt="" fill sizes="100vw" quality={img.quality} loading="lazy" fetchPriority={on ? 'high' : 'low'} className={s.mImg} style={pos ? { objectPosition: pos } : undefined} />
+              <Image src={img.src} alt="" fill sizes={phoneSizes(img)} quality={img.quality} placeholder={img.blur ? 'blur' : 'empty'} blurDataURL={img.blur} loading="lazy" fetchPriority={on ? 'high' : 'low'} className={s.mImg} style={pos ? { objectPosition: pos } : undefined} />
               <span className={s.mText}>
                 <b className={s.mTitle}>
                   <TwoTone title={it.title} />
@@ -147,16 +147,69 @@ function PhoneTrips({ items, fallback, link }: { items: PanelItem[]; fallback: T
     </div>
   );
 }
+// Panel photos fill a stage up to 760px tall with object-fit: cover, so a 3:2 photo is drawn up to ~1140px wide even
+// when the panel is narrower; a hovered panel widens to 1.45 shares (42vw of three, 60vw of two, all of one).
+function panelSizes(count: number) {
+  const share = Math.ceil((145 / (145 + 100 * (count - 1))) * 100);
+  return `(max-width: 900px) 100vw, max(${share}vw, 1140px)`;
+}
+
+/** Phones: the 300px-tall strip draws a photo as wide as 300px × its shape, often wider than the screen. */
+function phoneSizes(img: Img) {
+  return img.focal ? `max(100vw, ${Math.round((300 * img.focal.w) / img.focal.h)}px)` : '100vw';
+}
+
+/**
+ * Loads the trip photos of the themes either side of the active one in the background, so a theme is ready when the
+ * ring turns to it. Starts once the page has loaded and the section is within a screen of the viewport; each photo is
+ * requested at the exact size its panel (or phone strip) will ask for, so the browser reuses it from its cache.
+ */
+function usePreloadNeighbours(themes: ThemeView[], active: number, rootRef: RefObject<HTMLElement | null>) {
+  const [near, setNear] = useState(false);
+  const done = useRef(new Set<string>());
+  const keep = useRef<HTMLImageElement[]>([]);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || near) return;
+    let io: IntersectionObserver | undefined;
+    const watch = () => {
+      io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setNear(true); io?.disconnect(); } }, { rootMargin: '100% 0px' });
+      io.observe(el);
+    };
+    if (document.readyState === 'complete') watch();
+    else window.addEventListener('load', watch, { once: true });
+    return () => { io?.disconnect(); window.removeEventListener('load', watch); };
+  }, [rootRef, near]);
+  useEffect(() => {
+    if (!near) return;
+    const phone = window.matchMedia('(max-width: 900px)').matches;
+    const n = themes.length;
+    for (const i of [active + 1, active - 1]) {
+      const items = panelItems(themes[((i % n) + n) % n]!, 3);
+      for (const it of items) {
+        const sizes = phone ? phoneSizes(it.img) : it.img.sizes ?? panelSizes(items.length);
+        const key = `${it.img.src}|${sizes}`;
+        if (done.current.has(key)) continue;
+        done.current.add(key);
+        const { srcSet } = getImageProps({ src: it.img.src, alt: '', fill: true, sizes, quality: it.img.quality }).props;
+        const img = new window.Image();
+        img.decoding = 'async';
+        img.sizes = sizes; // before srcset, so the browser picks the same file the panel will
+        if (srcSet) img.srcset = srcSet;
+        keep.current.push(img);
+      }
+    }
+  }, [near, active, themes]);
+}
+
 export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start?: number }) {
   const stage = useThemeStage(themes.length, start);
   const { shown, out } = useSwap(stage.active, stage.reduce);
   const theme = themes[stage.active]!;
   const text = themes[shown]!;
   const items = panelItems(theme, 3);
-  // Panel photos fill a stage up to 760px tall with object-fit: cover, so a 3:2 photo is drawn up to ~1140px wide even
-  // when the panel is narrower; a hovered panel widens to 1.45 shares (42vw of three, 60vw of two, all of one).
-  const share = Math.ceil((145 / (145 + 100 * (items.length - 1))) * 100);
-  const sizes = `(max-width: 900px) 100vw, max(${share}vw, 1140px)`;
+  const sizes = panelSizes(items.length);
+  usePreloadNeighbours(themes, stage.active, stage.rootRef);
   const [tint, accent] = COLOURS[theme.slug] ?? FALLBACK;
   const vars = { '--theme-tint': tint, '--theme-accent': accent } as CSSProperties;
 

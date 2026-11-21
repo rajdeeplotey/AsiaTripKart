@@ -1,0 +1,116 @@
+[
+  {
+    "theme": "adventure",
+    "slot": "vietnam-hanoi-halong-hoian",
+    "id": 14434964,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.62
+    },
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.6
+    },
+    "alt": "Vietnam: Hanoi, Ha Long Bay & Hoi An: kayakers paddling on turquoise water beneath a towering limestone karst in Ha Long Bay",
+    "shows": "Kayakers paddling on turquoise water at the foot of a sheer limestone karst",
+    "location": "Ha Long, Quang Ninh, Vietnam",
+    "photographer": "Sahil Pathan",
+    "original": "3024 × 4032"
+  },
+  {
+    "theme": "adventure",
+    "slot": "bhutan-happiness-trail",
+    "id": 37852486,
+    "size": "panel",
+    "crop": {
+      "cx": 0.65,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.68,
+      "fy": 0.55
+    },
+    "alt": "Bhutan Happiness Trail: a trekker crossing a long suspension bridge hung with prayer flags over a green river valley in Bhutan",
+    "shows": "A trekker crossing a suspension bridge hung with prayer flags over a river valley, forested hills behind",
+    "location": "Bhutan",
+    "photographer": "Nilanjan Haldar",
+    "original": "4898 × 3265"
+  },
+  {
+    "theme": "family",
+    "slot": "dubai-city-desert-getaway",
+    "id": 15131322,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.55
+    },
+    "alt": "Dubai City & Desert Getaway: flower sculptures and a giant topiary elephant at the Dubai Miracle Garden on a sunny day",
+    "shows": "Flower sculptures and a giant green topiary elephant at the Dubai Miracle Garden, sunny day",
+    "location": "Dubai, United Arab Emirates",
+    "photographer": "Diego F. Parra",
+    "original": "7360 × 4912"
+  },
+  {
+    "theme": "luxury",
+    "slot": "dubai-city-desert-getaway",
+    "id": 19790158,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "alt": "Dubai City & Desert Getaway: the sail-shaped Burj Al Arab hotel lit by golden-hour light on the coast of Dubai",
+    "shows": "The Burj Al Arab in golden-hour light above the Jumeirah coast",
+    "location": "Dubai, United Arab Emirates",
+    "photographer": "Mo Eid",
+    "original": "6179 × 4160"
+  },
+  {
+    "theme": "wellness",
+    "slot": "bhutan-happiness-trail",
+    "id": 35594049,
+    "size": "panel",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.5
+    },
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.55
+    },
+    "alt": "Bhutan Happiness Trail: the calm turquoise river winding through the green Punakha valley under forested mountains, Bhutan",
+    "shows": "The turquoise Mo Chhu river winding through the green Punakha valley below forested mountains",
+    "location": "Punakha, Bhutan",
+    "photographer": "Anil Sharma",
+    "original": "7008 × 4672"
+  },
+  {
+    "theme": "festival",
+    "slot": "japan-cherry-blossom-trail",
+    "id": 35592121,
+    "size": "single",
+    "crop": {
+      "cx": 0.5,
+      "cy": 0.55
+    },
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.5
+    },
+    "alt": "Japan Cherry Blossom Trail: cherry trees in full bloom lining the Meguro River in Tokyo during the hanami season",
+    "shows": "Cherry trees in full bloom arching over the Meguro River, hanami season",
+    "location": "Meguro City, Tokyo, Japan",
+    "photographer": "Shafky Zubair",
+    "original": "6000 × 4000"
+  }
+]

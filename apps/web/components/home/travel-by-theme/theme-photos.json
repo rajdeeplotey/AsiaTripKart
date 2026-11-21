@@ -1,0 +1,72 @@
+{
+  "adventure": {
+    "vietnam-hanoi-halong-hoian": {
+      "src": "/images/themes/adventure/vietnam-hanoi-halong-hoian-14434964.webp",
+      "alt": "Vietnam: Hanoi, Ha Long Bay & Hoi An: kayakers paddling on turquoise water beneath a towering limestone karst in Ha Long Bay",
+      "focal": {
+        "fx": 0.55,
+        "fy": 0.6,
+        "w": 2400,
+        "h": 1600
+      }
+    },
+    "bhutan-happiness-trail": {
+      "src": "/images/themes/adventure/bhutan-happiness-trail-37852486.webp",
+      "alt": "Bhutan Happiness Trail: a trekker crossing a long suspension bridge hung with prayer flags over a green river valley in Bhutan",
+      "focal": {
+        "fx": 0.68,
+        "fy": 0.55,
+        "w": 2400,
+        "h": 1600
+      }
+    }
+  },
+  "family": {
+    "dubai-city-desert-getaway": {
+      "src": "/images/themes/family/dubai-city-desert-getaway-15131322.webp",
+      "alt": "Dubai City & Desert Getaway: flower sculptures and a giant topiary elephant at the Dubai Miracle Garden on a sunny day",
+      "focal": {
+        "fx": 0.55,
+        "fy": 0.55,
+        "w": 2400,
+        "h": 1600
+      }
+    }
+  },
+  "luxury": {
+    "dubai-city-desert-getaway": {
+      "src": "/images/themes/luxury/dubai-city-desert-getaway-19790158.webp",
+      "alt": "Dubai City & Desert Getaway: the sail-shaped Burj Al Arab hotel lit by golden-hour light on the coast of Dubai",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5,
+        "w": 2400,
+        "h": 1600
+      }
+    }
+  },
+  "wellness": {
+    "bhutan-happiness-trail": {
+      "src": "/images/themes/wellness/bhutan-happiness-trail-35594049.webp",
+      "alt": "Bhutan Happiness Trail: the calm turquoise river winding through the green Punakha valley under forested mountains, Bhutan",
+      "focal": {
+        "fx": 0.55,
+        "fy": 0.55,
+        "w": 2400,
+        "h": 1600
+      }
+    }
+  },
+  "festival": {
+    "japan-cherry-blossom-trail": {
+      "src": "/images/themes/festival/japan-cherry-blossom-trail-35592121.webp",
+      "alt": "Japan Cherry Blossom Trail: cherry trees in full bloom lining the Meguro River in Tokyo during the hanami season",
+      "focal": {
+        "fx": 0.45,
+        "fy": 0.5,
+        "w": 3840,
+        "h": 1520
+      }
+    }
+  }
+}

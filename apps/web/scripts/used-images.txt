@@ -160,6 +160,14 @@ deal_thailand | /images/deals/thailand-phang-nga-bay-lagoon.jpg | Vyacheslav Arg
 | bali-ubud-seminyak-escape.webp | Pexels | Mateusz Dach | https://www.pexels.com/photo/4849266/ |
 | maldives-water-villa-retreat.webp | Pexels | Asad Photo Maldives | https://www.pexels.com/photo/28843943/ |
 
+### public/images/themes/<category>/CREDITS.md (Travel by theme, per-category trip photos; scripts/theme-photos.json)
+| themes/adventure/vietnam-hanoi-halong-hoian-14434964.webp | Pexels | Sahil Pathan | https://www.pexels.com/photo/14434964/ |
+| themes/adventure/bhutan-happiness-trail-37852486.webp | Pexels | Nilanjan Haldar | https://www.pexels.com/photo/37852486/ |
+| themes/family/dubai-city-desert-getaway-15131322.webp | Pexels | Diego F. Parra | https://www.pexels.com/photo/15131322/ |
+| themes/luxury/dubai-city-desert-getaway-19790158.webp | Pexels | Mo Eid | https://www.pexels.com/photo/19790158/ |
+| themes/wellness/bhutan-happiness-trail-35594049.webp | Pexels | Anil Sharma | https://www.pexels.com/photo/35594049/ |
+| themes/festival/japan-cherry-blossom-trail-35592121.webp | Pexels | Shafky Zubair | https://www.pexels.com/photo/35592121/ |
+
 ## 4. Remote image / photo-page URLs referenced in code
 (none: the only remote URLs in code are the Commons source pages already listed in section 2)
 

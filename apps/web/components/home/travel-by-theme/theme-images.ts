@@ -1,4 +1,5 @@
 import type { Img } from './data';
+import THEME_PHOTOS from './theme-photos.json';
 
 /* Photos for the Travel by theme section only (public/images/themes, credits in public/images/themes/CREDITS.md).
    Other pages keep the packages' own photos: a trip missing here falls back to its first package photo. */
@@ -79,3 +80,16 @@ export const HONEYMOON_IMAGES: Record<string, Img> = {
     clear: true,
   },
 };
+
+/**
+ * Per-category trip photos (scripts/theme-photos.mjs → theme-photos.json, credits in public/images/themes/<theme>/
+ * CREDITS.md): a trip that appears under several categories shows that category's side of it there, so no photo
+ * repeats across the section. A panel with no entry here uses the trip's own photo (TRIP_IMAGES).
+ */
+type PhotoEntry = { src: string; alt: string; focal?: { fx: number; fy: number; w: number; h: number } };
+export const THEME_TRIP_IMAGES: Record<string, Record<string, Img>> = Object.fromEntries(
+  Object.entries(THEME_PHOTOS as Record<string, Record<string, PhotoEntry>>).map(([theme, slots]) => [
+    theme,
+    Object.fromEntries(Object.entries(slots).map(([trip, e]) => [trip, { ...e, quality: 90, sizes: HONEYMOON_SIZES, clear: true }])),
+  ]),
+);

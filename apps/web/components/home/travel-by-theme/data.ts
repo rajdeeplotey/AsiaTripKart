@@ -1,7 +1,11 @@
 import { formatINR, packages, themes } from '@/lib/content';
 import { photo } from '@/lib/images';
 import type { Focal } from './focalFit';
-import { HONEYMOON_IMAGES, RING_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme-images';
+import { HONEYMOON_IMAGES, RING_IMAGES, THEME_TRIP_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme-images';
+import BLUR from './blur.json';
+
+/** The photo with its blur placeholder (scripts/theme-blur.mjs), shown while the photo loads. */
+const withBlur = (img: Img): Img => ({ ...img, blur: (BLUR as Record<string, string>)[img.src] });
 
 /* Data for the Travel by theme section (TravelByTheme). Server-side only: the section receives plain objects as props. */
 
@@ -11,7 +15,7 @@ import { HONEYMOON_IMAGES, RING_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme
  * section's (quality must be one of next.config's images.qualities). clear: the photo already has its own sunset
  * colours, so the panel darkens only behind the trip text (fading out by 45% of its height), not the whole photo.
  */
-export type Img = { src: string; alt: string; focus?: string; focal?: Focal; quality?: number; sizes?: string; clear?: boolean };
+export type Img = { src: string; alt: string; focus?: string; focal?: Focal; quality?: number; sizes?: string; clear?: boolean; blur?: string };
 export type TripView = { slug: string; title: string; price: string; href: string; img: Img };
 /**
  * img: the ring card photo (portrait). wide: a landscape photo for the theme's single panel when it has no packages.
@@ -82,9 +86,9 @@ export function themeViews(): ThemeView[] {
           price: formatINR(p.price),
           // No package pages exist yet: the listing filtered to this one trip.
           href: `/tour-packages?q=${encodeURIComponent(p.title)}`,
-          // Under Honeymoon, the owner's honeymoon photo for the trip; else this section's own photo of the place
-          // named; else the package's first photo.
-          img: (t.slug === 'honeymoon' ? HONEYMOON_IMAGES[p.slug] : undefined) ?? TRIP_IMAGES[p.slug] ?? { src: ph.src, alt: ph.alt },
+          // Under Honeymoon, the owner's honeymoon photo for the trip; else this category's own photo of the trip
+          // (THEME_TRIP_IMAGES); else the trip's own photo; else the package's first photo.
+          img: withBlur((t.slug === 'honeymoon' ? HONEYMOON_IMAGES[p.slug] : THEME_TRIP_IMAGES[t.slug]?.[p.slug]) ?? TRIP_IMAGES[p.slug] ?? { src: ph.src, alt: ph.alt }),
         };
       });
     return {
@@ -97,7 +101,7 @@ export function themeViews(): ThemeView[] {
       count: all.length,
       from: prices.length ? formatINR(Math.min(...prices)) : undefined,
       img: RING_IMAGES[t.slug]!,
-      wide: WIDE_IMAGES[t.slug],
+      wide: WIDE_IMAGES[t.slug] && withBlur(WIDE_IMAGES[t.slug]!),
       trips,
     };
   });

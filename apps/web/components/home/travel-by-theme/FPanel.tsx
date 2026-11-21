@@ -29,7 +29,7 @@ export function FPanel({
   sizes?: string;
   linkProps?: Omit<ComponentProps<'a'>, 'href'>;
 }) {
-  const { src, focus, focal, quality } = item.img;
+  const { src, focus, focal, quality, blur } = item.img;
   const imgSizes = item.img.sizes ?? sizes;
   const panelRef = useRef<HTMLAnchorElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -52,6 +52,9 @@ export function FPanel({
           fill
           sizes={imgSizes}
           quality={quality}
+          // A blurred copy of the photo while it loads, never a plain colour block.
+          placeholder={blur ? 'blur' : 'empty'}
+          blurDataURL={blur}
           className="object-cover"
           // With a focal point, useFocalFit takes over once mounted; until then, the focal point as object-position.
           style={focal ? { objectPosition: `${focal.fx * 100}% ${focal.fy * 100}%` } : focus ? { objectPosition: focus } : undefined}
