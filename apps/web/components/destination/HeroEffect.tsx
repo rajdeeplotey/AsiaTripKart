@@ -25,6 +25,21 @@ const Flower = ({ kind }: { kind: 'frangipani' | 'sakura' }) => (
   </svg>
 );
 
+/** A single loose petal: a soft oval, a little curved, tumbling on its own. */
+const LoosePetal = () => (
+  <svg viewBox="-6 -10 12 20" aria-hidden>
+    <path d="M0 9C-5 5-5.5-3-1-9C1-6 5.5-2 4 3C3 6.5 1.5 8.5 0 9Z" className={s.sakura} />
+  </svg>
+);
+
+/** A round blossom: five circular petals in a deeper pink around a pale centre. */
+const RoundBlossom = () => (
+  <svg viewBox="-10 -10 20 20" aria-hidden>
+    {[0, 72, 144, 216, 288].map((r) => <circle key={r} cx="0" cy="-4.8" r="4.2" transform={`rotate(${r})`} className={s.sakuraDeep} />)}
+    <circle r="2.4" className={s.sakuraCentre} />
+  </svg>
+);
+
 const WAVE = 'M0 20 Q 50 6 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20 T 1300 20 T 1400 20 T 1500 20 T 1600 20';
 
 /**
@@ -51,7 +66,10 @@ export function HeroEffect({ kind }: { kind: Kind }) {
       // Japan: a light rain of cherry blossoms across the whole hero (more petals than Bali's frangipani).
       return (
         <div className={`${s.petals} ${s.sakuraRain}`} aria-hidden>
-          {Array.from({ length: 10 }, (_, i) => <span key={i} className={s.petal}><Flower kind="sakura" /></span>)}
+          {/* Three designs in turn: the five-petal flower, a loose petal and a round blossom. */}
+          {Array.from({ length: 10 }, (_, i) => (
+            <span key={i} className={s.petal}>{i % 3 === 0 ? <Flower kind="sakura" /> : i % 3 === 1 ? <LoosePetal /> : <RoundBlossom />}</span>
+          ))}
         </div>
       );
     case 'waves':
