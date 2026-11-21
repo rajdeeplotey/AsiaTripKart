@@ -115,6 +115,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
         aria-labelledby="th-title"
       >
         {poster(hero)}
+        {/* The destination's own light effect (Japan: a few cherry-blossom petals drifting down the right half). */}
+        {config.accent?.effect && <HeroEffect kind={config.accent.effect} />}
         <h1 id="th-title" className={s.vh}>
           {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
         </h1>
