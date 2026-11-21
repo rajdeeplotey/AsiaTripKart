@@ -28,6 +28,9 @@ export type ImageMeta = {
   fit?: 'cover' | 'whole' | 'poster';
   /** fit 'poster': where the shown part starts, as a fraction of the picture's height (what is above stays hidden). */
   top?: number;
+  /** fit 'poster': where the centred block (tagline, search, buttons) starts, as a fraction of the shown part's height
+   * (default 0.58), so it sits below the poster's own headline. */
+  boxAt?: number;
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;
   credit: { photographer: string; profile: string | null; source: string; licence?: string };
