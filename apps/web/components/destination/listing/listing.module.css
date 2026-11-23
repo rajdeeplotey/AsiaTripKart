@@ -522,20 +522,73 @@
 /* Decorative clip: no controls, no icon (also none from the browser if autoplay is blocked); fades in on its first frame. */
 .seasonVideo {
   position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center;
-  opacity: 0; transition: opacity .5s var(--ease-standard); pointer-events: none;
+  opacity: 0; transition: opacity .5s var(--ease-standard), scale 320ms cubic-bezier(.2, .8, .2, 1); pointer-events: none;
 }
 .seasonVideo[data-ready] { opacity: 1; }
 .seasonVideo::-webkit-media-controls, .seasonVideo::-webkit-media-controls-start-playback-button,
 .seasonVideo::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
 .seasonBadge {
-  position: absolute; top: 22px; left: 50%; display: grid; place-items: center; width: 38px; height: 38px; translate: -50% 0;
+  position: absolute; top: 22px; left: 50%; z-index: 2; display: grid; place-items: center; width: 38px; height: 38px; translate: -50% 0;
   border-radius: 50%; background: #fff; color: var(--ci); font: 600 19px/1 var(--dest-font-jp, serif); box-shadow: 0 4px 10px -4px rgb(8 37 82 / .45);
 }
-.seasonText { display: grid; justify-items: center; gap: 3px; text-shadow: 0 1px 8px rgb(8 37 82 / .55); }
-.themed .seasonText h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.2; color: #fff; }
-.seasonText b { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
-.seasonText small { font-size: 12.5px; line-height: 1.4; }
-@media (prefers-reduced-motion: reduce) { .seasonVideo { transition: none; } }
+.seasonCopy { display: grid; justify-items: center; gap: 3px; text-shadow: 0 1px 8px rgb(8 37 82 / .55); transition: opacity 150ms ease; }
+.themed .seasonCopy h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.2; color: #fff; }
+.seasonCopy b { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.seasonCopy small { font-size: 12.5px; line-height: 1.4; }
+/* Touch screens only: a small chevron above the name says the card opens. */
+.seasonChevron { display: none; margin-bottom: -2px; }
+@media (hover: none) { .seasonChevron { display: block; } }
+
+/* The detail panel (SeasonCards.tsx Panel). The card opens with data-open (set after an 80ms hover, on keyboard focus,
+   or on a tap): it lifts 4px with a slightly deeper shadow, the clip zooms a touch, the bottom text fades out and the
+   panel rises from the bottom edge to just under the badge. Closing reverses it, the panel going down in 240ms. */
+.seasonCard[data-panel] { cursor: default; transition: translate 320ms cubic-bezier(.2, .8, .2, 1), box-shadow 320ms cubic-bezier(.2, .8, .2, 1); }
+.seasonCard[data-open] {
+  translate: 0 -4px;
+  box-shadow: 0 0 0 3px var(--surface-warm), 0 0 0 6px var(--ring), 0 24px 34px -20px rgb(8 37 82 / .7);
+}
+.seasonCard[data-open] .seasonVideo { scale: 1.04; }
+.seasonCard[data-open] .seasonCopy { opacity: 0; }
+.seasonCard:focus-visible { outline: 2px solid #0F2A5C; outline-offset: 3px; }
+.seasonPanel {
+  position: absolute; inset: 66px 0 0; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 12px 12px; overflow: hidden; border-top: 3px solid var(--ring); border-radius: 16px;
+  background: #fff; color: #3D4660; text-align: center; pointer-events: none;
+  transform: translateY(100%); opacity: 0;
+  transition: transform 240ms cubic-bezier(.2, .8, .2, 1), opacity 200ms ease;
+}
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  .seasonPanel { background: rgb(255 255 255 / .94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+}
+.seasonCard[data-open] .seasonPanel { transform: none; opacity: 1; pointer-events: auto; transition: transform 320ms cubic-bezier(.2, .8, .2, 1), opacity 200ms ease; }
+/* Phones: the card is 190px tall, so the panel's lines sit closer to make room for a highlight. */
+@media (max-width: 639px) { .seasonPanel { gap: 3px; } }
+.spHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 6px; margin: 0; line-height: 1.25; }
+.spHead span { font-size: 16px; font-weight: 700; color: #0F2A5C; }
+.spHead b { font-size: 11.5px; font-weight: 700; color: var(--sd); }
+.spWeather { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-size: 12px; line-height: 1.35; }
+.spWeather svg { flex: none; color: var(--sd); }
+.spList { display: grid; gap: 4px; align-self: stretch; margin: 0; padding: 0; list-style: none; text-align: left; }
+.spList li {
+  position: relative; padding-left: 11px; font-size: 12px; line-height: 1.4;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.spList li::before { content: ''; position: absolute; left: 0; top: .5em; width: 5px; height: 5px; border-radius: 50%; background: var(--ring); }
+.spList li[data-cut] { display: none; }
+.spList:not(:has(li:not([data-cut]))) { display: none; }
+.spAsk {
+  margin-top: auto; font-size: 12px; font-weight: 700; line-height: 1.35; color: #0F2A5C;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.spAsk:focus-visible { outline: 2px solid #0F2A5C; outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .seasonVideo { transition: none; }
+  /* No slide, lift or zoom: the panel and the bottom text simply cross-fade. */
+  .seasonCard[data-panel], .seasonCard[data-open] { translate: none; transition: none; }
+  .seasonCard[data-open] .seasonVideo { scale: none; }
+  .seasonPanel, .seasonCard[data-open] .seasonPanel { transform: none; transition: opacity 120ms linear; }
+  .seasonCopy { transition: opacity 120ms linear; }
+}
 
 /* ── "Best-loved places" (PlaceTiles.tsx): arch tiles, a white ring with a thin accent outline ── */
 .placeTiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; margin: 22px 0 0; padding: 4px; list-style: none; }
