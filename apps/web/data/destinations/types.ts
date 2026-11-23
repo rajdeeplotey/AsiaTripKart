@@ -161,6 +161,18 @@ export type DestinationTheme = {
   onPrimary: string;
   /** Typeface for the themed content (components/destination/theme.ts); the site's own fonts when left out. */
   font?: 'zen-kaku-gothic-new';
+  /** Typeface for headings only (section and block headings, the cover tagline); body, buttons and forms keep the
+   *  site's sans. Weight 600, upright. */
+  headingFont?: 'reem-kufi';
+  /** Borders on tint panels and the heading ornament row (a shade between tint and accent). */
+  tintLine?: string;
+  /** The page background (cards stay white); the site's cream when left out. */
+  pageBg?: string;
+  /** The theme also covers the hero and the facts strip (Japan's starts below them). */
+  cover?: boolean;
+  /** 'star': eyebrows open with a small four-point star, section headings end in a row of eight-point stars, coloured
+   *  blocks carry a faint eight-point-star lattice, and arch shapes are pointed (Dubai). */
+  ornament?: 'star';
 };
 
 /**
@@ -254,7 +266,12 @@ export type DestinationConfig = {
   seasons?: { native: string; name: string; months: string; line: string; color: string; ink: string }[];
   /** "Best-loved places" arch tiles on a themed page: the place's name in the local script (decoration), one short line
    *  and a portrait photo. Shown for places in mapCities, those on a trip's route first, at most six. */
-  placeTiles?: Record<City, { native: string; line: string; image: ImageKey }>;
+  placeTiles?: Record<City, { native?: string; line: string; image?: ImageKey }>;
+  /** "One city, three worlds" on a themed page (after the trips, in place of Discover): the heading as plain words plus
+   *  accent words, and one arch photo card per "world" with its name and one line. */
+  worlds?: { title: string; accent: string; cards: { name: string; line: string; image: ImageKey }[] };
+  /** The trips list heading as plain words plus accent words; a themed page otherwise says "All <name> trips". */
+  resultsHeading?: { title: string; accent: string };
   seo: { title: string; description: string; ogTitle: string; ogDescription: string };
   /** Analytics page name and the session key of the timed callback offer. */
   analytics: { page: string; callbackKey: string };

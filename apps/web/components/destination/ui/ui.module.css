@@ -152,3 +152,11 @@
 
 /* Themed destination (components/destination/theme.ts): eyebrows carry a short accent line. */
 [data-dest-theme] .kicker::before { width: 26px; height: 2px; background: var(--dest-theme-accent); }
+
+/* The ornament row after a section heading (an empty element inside the heading): only a themed page with the star
+   ornament shows it (Dubai, below). Everywhere else it takes no space. */
+.orn { display: none; }
+/* Dubai look (theme.ornament 'star'): small labels on coloured blocks are white (the peach is under 4.5:1 on the
+   primary at that size); text on the pale tint uses the dark shade. */
+[data-dest-ornament] .kickerGold { color: #fff; }
+[data-dest-ornament] .pillGreen { color: var(--dest-theme-primary-dark); }

@@ -10,7 +10,7 @@ export function Faq({ items, title = <>Frequently asked <em>questions</em></>, k
   return (
     <section id={id} className="container-av" style={{ paddingBlock: 'clamp(48px, 6vw, 80px)', maxWidth: 'min(var(--container-max), 880px)' }} aria-labelledby={`${id}-title`}>
       <p className={u.kicker}>{kicker}</p>
-      <h2 id={`${id}-title`} className={u.h2}>{title}</h2>
+      <h2 id={`${id}-title`} className={u.h2}><span>{title}</span><i className={u.orn} aria-hidden /></h2>
       <div style={{ marginTop: 20 }}>
         {items.map((f, i) => (
           <Accordion key={f.q} open={open === i} onToggle={() => setOpen(open === i ? null : i)} header={f.q}>

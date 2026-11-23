@@ -111,3 +111,8 @@
 [data-dest-theme] .cta:focus-visible { outline-color: #fff; }
 [data-dest-theme] .pulse { animation: none; }
 [data-dest-theme] .arch { border-color: var(--dest-theme-accent); }
+
+/* Dubai look (theme.ornament 'star'): the small label on the card is white (peach is under 4.5:1 on the primary at
+   that size). */
+[data-dest-ornament] .kicker { color: #fff; }
+[data-dest-ornament] .kicker::before { background: var(--dest-theme-accent); }

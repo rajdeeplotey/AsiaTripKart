@@ -1,17 +1,22 @@
-import { Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Reem_Kufi, Zen_Kaku_Gothic_New } from 'next/font/google';
 import type { DestinationConfig } from '@/data/destinations/types';
 import s from './listing/listing.module.css';
 
 // A destination's theme (DestinationConfig.theme): colours and a typeface for the page content below the hero and the
-// facts strip. Only a themed destination uses this; every other page keeps the site's tokens and fonts exactly.
+// facts strip (or the whole page, theme.cover). Only a themed destination uses this; every other page keeps the site's
+// tokens and fonts exactly.
 
-// Zen Kaku Gothic New (Japan). Not preloaded: the @font-face rules ship with the destination route, but a browser only
-// downloads the files on a page that uses the font, so other destinations fetch nothing extra.
+// Zen Kaku Gothic New (Japan) and Reem Kufi (Dubai's headings). Not preloaded: the @font-face rules ship with the
+// destination route, but a browser only downloads the files on a page that uses the font, so other destinations fetch
+// nothing extra.
 const zenKaku = Zen_Kaku_Gothic_New({ weight: ['400', '500', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-font' });
+const reemKufi = Reem_Kufi({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
 const FONTS = { 'zen-kaku-gothic-new': zenKaku } as const;
+const HEADING_FONTS = { 'reem-kufi': reemKufi } as const;
 
-/** What the themed wrapper (and dialogs opened from it, which render in a portal) carry: a class and CSS variables. */
-export type ThemeScope = { className: string; style: Record<string, string> };
+/** What the themed wrapper (and dialogs opened from it, which render in a portal) carry: a class, CSS variables and
+ *  data attributes (data-dest-ornament for the star ornaments and pointed arches, data-dest-heading for a heading face). */
+export type ThemeScope = { className: string; style: Record<string, string>; attrs: Record<string, string> };
 
 /**
  * The theme as the site's own tokens, redefined on the wrapper, so every module below it (buttons, chips, cards, the
@@ -26,12 +31,14 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   const t = config.theme;
   if (!t) return null;
   const font = t.font ? FONTS[t.font] : null;
+  const heading = t.headingFont ? HEADING_FONTS[t.headingFont] : null;
   const style: Record<string, string> = {
     '--dest-theme-primary': t.primary,
     '--dest-theme-primary-dark': t.primaryDark,
     '--dest-theme-accent': t.accent,
     '--dest-theme-accent-ink': t.accentInk,
     '--dest-theme-tint': t.tint,
+    '--dest-theme-tint-line': t.tintLine ?? t.accent,
     '--dest-theme-on-primary': t.onPrimary,
     // the site's tokens
     '--brand-primary': t.primaryDark,
@@ -55,11 +62,26 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
     // Japanese characters used as decoration: a mincho (serif) face from the system.
     '--dest-font-jp': "'Yu Mincho', YuMincho, 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Noto Serif JP', serif",
   };
+  if (t.pageBg) style['--surface-warm'] = t.pageBg;
   if (font) {
     style['--aj-sans'] = 'var(--dest-font)';
     style['--font-playfair'] = 'var(--dest-font)';
     style['--font-body'] = 'var(--dest-font)';
     style['--font-display'] = 'var(--dest-font)';
   }
-  return { className: `${s.themed}${font ? ` ${font.variable}` : ''}`, style };
+  // A heading face: only the display families change (headings use them); the text, buttons and forms keep the sans.
+  if (heading) {
+    style['--font-playfair'] = 'var(--dest-heading-font)';
+    style['--font-display'] = 'var(--dest-heading-font)';
+  }
+  const attrs: Record<string, string> = {};
+  if (t.ornament) attrs['data-dest-ornament'] = t.ornament;
+  if (heading) attrs['data-dest-heading'] = '';
+  const fonts = [font?.variable, heading?.variable].filter(Boolean).join(' ');
+  return { className: `${s.themed}${fonts ? ` ${fonts}` : ''}`, style, attrs };
+}
+
+/** The page root's own style for a themed destination: its background (theme.pageBg). */
+export function themePageStyle(config: DestinationConfig): Record<string, string> | undefined {
+  return config.theme?.pageBg ? { '--surface-warm': config.theme.pageBg } : undefined;
 }

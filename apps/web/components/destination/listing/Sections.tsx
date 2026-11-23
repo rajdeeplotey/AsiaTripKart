@@ -25,7 +25,7 @@ export function BestTime({ d }: { d: DestinationData }) {
   return (
     <section id="best-time" className={`container-av ${s.section}`} aria-labelledby="best-time-title">
       <p className={u.kicker}>When to go</p>
-      <h2 id="best-time-title" className={u.h2}>Best time to visit <em>{config.name}</em></h2>
+      <h2 id="best-time-title" className={u.h2}><span>Best time to visit <em>{config.name}</em></span><i className={u.orn} aria-hidden /></h2>
       <ol className={s.months} aria-label="Month by month" tabIndex={0}>
         {config.bestTimeByMonth.map((m) => {
           const { label, Icon } = LEVEL[m.level];
@@ -64,7 +64,7 @@ export function WhyBook({ d }: { d: DestinationData }) {
   return (
     <section id="why-book" className={`container-av ${s.section}`} aria-labelledby="why-title">
       <p className={u.kicker}>Travel with confidence</p>
-      <h2 id="why-title" className={u.h2}>{`Why book ${config.name} with `}<em>AsiaTripKart</em></h2>
+      <h2 id="why-title" className={u.h2}><span>{`Why book ${config.name} with `}<em>AsiaTripKart</em></span><i className={u.orn} aria-hidden /></h2>
       <ul className={s.why}>
         {config.whyBook.map((w) => {
           const Icon = WHY_ICONS[w.icon];
@@ -93,7 +93,7 @@ export function Seasons({ d }: { d: DestinationData }) {
     <section id="discover" className={`container-av ${s.section} ${s.seasonsWrap}`} aria-labelledby="discover-title">
       <div>
         <p className={u.kicker}>{`Discover ${config.name}`}</p>
-        <h2 id="discover-title" className={u.h2}>One country, <em>four seasons</em></h2>
+        <h2 id="discover-title" className={u.h2}><span>One country, <em>four seasons</em></span><i className={u.orn} aria-hidden /></h2>
         <p className={u.lead}>{first}</p>
         {rest.length > 0 && (
           <ReadMore>

@@ -218,7 +218,7 @@ export function Results() {
       <div className={s.results}>
         <header className={s.resultsHead}>
           <p className={u.kicker}>{`${config.name} tours`}</p>
-          <h2 id="results-title" className={u.h2}>Choose your <em>journey</em></h2>
+          <h2 id="results-title" className={u.h2}><span>Choose your <em>journey</em></span><i className={u.orn} aria-hidden /></h2>
         </header>
         <div className={s.empty}>
           <h3>{`New ${config.name} trips are being added`}</h3>
@@ -236,7 +236,10 @@ export function Results() {
     <div className={s.results}>
       <header className={s.resultsHead}>
         <p className={u.kicker}>{`${config.name} tours`}</p>
-        <h2 id="results-title" className={u.h2}>{themed ? <>{`All ${config.name} `}<em>trips</em></> : <>Choose your <em>journey</em></>}</h2>
+        <h2 id="results-title" className={u.h2}>
+          <span>{config.resultsHeading ? <>{`${config.resultsHeading.title} `}<em>{config.resultsHeading.accent}</em></> : themed ? <>{`All ${config.name} `}<em>trips</em></> : <>Choose your <em>journey</em></>}</span>
+          <i className={u.orn} aria-hidden />
+        </h2>
         <div className={s.toolbar}>
           <p className={s.count} aria-live="polite"><strong>{results.length}</strong> {results.length === 1 ? 'package' : 'packages'}</p>
           {packages.length > 1 && (

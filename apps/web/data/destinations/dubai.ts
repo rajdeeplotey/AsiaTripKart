@@ -98,6 +98,16 @@ export const dubai: DestinationConfig = {
     onDark: '#E6BE72',
     motif: { name: 'lattice screen', svg: LATTICE, size: 24 },
   },
+  // Page theme, top to bottom (cover and facts strip included): sunset coral from the poster's sky with pale peach, on a
+  // warm white page, Reem Kufi for headings, star ornaments and pointed arches. Contrast (WCAG 2.1): white on #C2491F
+  // 4.92:1; #C2491F on the page #FFFBF7 4.78:1 and on white 4.92:1; #9C3610 on the tint #FFF1E4 6.4:1 (text on the tint
+  // uses the dark shade: #C2491F there is 4.43:1); #9C3610 on the peach #FFD9B0 5.36:1. Peach on #C2491F is 3.7:1, so
+  // it is only used for large heading words there; small labels on coloured blocks are white.
+  theme: {
+    primary: '#C2491F', primaryDark: '#9C3610', accent: '#FFD9B0', accentInk: '#9C3610', tint: '#FFF1E4', onPrimary: '#FFFFFF',
+    tintLine: '#F6D2B3', pageBg: '#FFFBF7', headingFont: 'reem-kufi', cover: true, ornament: 'star',
+  },
+  resultsHeading: { title: 'Choose your', accent: 'journey' },
   seo: {
     title: 'Dubai Tour Packages 2026–27: Burj Khalifa, Dubai Creek, Desert & More',
     description: 'Dubai trips from India: the Burj Khalifa, Dubai Creek’s souks and a desert safari, with family and luxury options. Planned by specialists, fully customisable.',

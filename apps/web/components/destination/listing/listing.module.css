@@ -617,3 +617,23 @@
    header (its own top padding leaves room for the section bar), so the facts strip has scrolled away and the bar shows. */
 .themed :global(#results) { scroll-margin-top: calc(var(--header-sticky-h) - 2px); }
 @media (min-width: 1024px) { .themed :global(#results) { scroll-margin-top: calc(var(--header-h) - 2px); } }
+
+/* ── Dubai look (theme.ornament 'star', theme.headingFont, theme.cover; data/destinations/dubai.ts) ─────────────────
+   Everything here is scoped to the themed wrapper's data attributes, so Japan and every other page are untouched. */
+/* Headings in the heading face (Reem Kufi): weight 600, upright, accent words keep their colour. */
+.themed[data-dest-heading] :is(h2, h3) { font-weight: 600; letter-spacing: 0; }
+.themed[data-dest-heading] :is(h2, h3) em { font-style: normal; }
+/* Text on the pale tint uses the theme's dark shade (the primary is under 4.5:1 there). */
+.themed[data-dest-ornament] .chip span { color: var(--dest-theme-primary-dark); }
+.themed[data-dest-ornament] .chipOn span { color: #fff; }
+.themed[data-dest-ornament] .popBtnOn:hover { color: var(--dest-theme-primary-dark); }
+/* Facts strip: white card with a tint-line border, labels in the primary. */
+.themed[data-dest-ornament] .facts { border-color: var(--dest-theme-tint-line); box-shadow: 0 18px 32px -24px rgb(60 30 10 / .35); }
+.themed[data-dest-ornament] .fact dt { color: var(--dest-theme-primary); }
+/* "Let us help you decide" (Results.tsx LeadCard as a block): the primary, a white eyebrow (peach is under 4.5:1 on
+   the primary at that size), peach heading word (large text) and the peach button with dark text. */
+.themed[data-dest-ornament] .lead { background-color: var(--dest-theme-primary); box-shadow: 0 20px 34px -24px rgb(60 30 10 / .55); }
+.themed[data-dest-ornament] .lead .leadTitle em { font-style: normal; color: var(--dest-theme-accent); }
+.themed[data-dest-ornament] .lead .leadText p { color: rgb(255 255 255 / .92); }
+.themed[data-dest-ornament] .leadBtn { background: var(--dest-theme-accent); color: var(--dest-theme-accent-ink); }
+.themed[data-dest-ornament] .leadBtn:hover { background: var(--dest-cta-hover); }

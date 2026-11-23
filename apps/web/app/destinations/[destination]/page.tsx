@@ -16,7 +16,7 @@ import { LeadCard, Results } from '@/components/destination/listing/Results';
 import { PlaceTiles } from '@/components/destination/listing/PlaceTiles';
 import { BestTime, Seasons, WhyBook } from '@/components/destination/listing/Sections';
 import { accentStyle } from '@/components/destination/accent';
-import { themeScope } from '@/components/destination/theme';
+import { themePageStyle, themeScope } from '@/components/destination/theme';
 import { Themed, ThemeScopeProvider } from '@/components/destination/ThemeScope';
 import s from '@/components/destination/listing/listing.module.css';
 import { SectionNav } from '@/components/trip/SectionNav';
@@ -74,7 +74,8 @@ export default async function DestinationPage({ params, searchParams }: { params
       <WhyBook d={d} />
       {theme && (
         <div className={`container-av ${s.helpWrap}`}>
-          <LeadCard panel />
+          {/* Japan: a pale panel; the Dubai look (theme.ornament): the coloured block with its pattern. */}
+          <LeadCard panel={!config.theme?.ornament} />
         </div>
       )}
       <Faq items={faq} />
@@ -82,15 +83,27 @@ export default async function DestinationPage({ params, searchParams }: { params
       <MobileQuoteBar fromPrice={min} source="listing" />
     </>
   );
-  const listing = (
-    <ListingState initial={initial}>
+  // theme.cover (Dubai): the theme starts at the top of the page, so the cover and the facts strip carry it too.
+  const top = (
+    <>
       <ListingHero d={d} />
       <FactsStrip d={d} />
-      {theme ? <Themed scope={theme}>{content}</Themed> : content}
+    </>
+  );
+  const listing = (
+    <ListingState initial={initial}>
+      {theme && config.theme?.cover ? (
+        <Themed scope={theme}>{top}{content}</Themed>
+      ) : (
+        <>
+          {top}
+          {theme ? <Themed scope={theme}>{content}</Themed> : content}
+        </>
+      )}
     </ListingState>
   );
   return (
-    <div className={s.page} style={accentStyle(config)}>
+    <div className={s.page} style={{ ...accentStyle(config), ...themePageStyle(config) }}>
       <DestinationProvider value={d}>
         {/* Dialogs render in a portal: the provider hands them the theme. */}
         {theme ? <ThemeScopeProvider value={theme}>{listing}</ThemeScopeProvider> : listing}

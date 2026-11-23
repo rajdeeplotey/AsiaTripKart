@@ -12,7 +12,7 @@ export function ThemeScopeProvider({ value, children }: { value: ThemeScope; chi
 
 export const useThemeScope = () => useContext(Ctx);
 
-/** The themed wrapper (display: contents, so it adds no box): its class, the theme's variables, a data attribute. */
+/** The themed wrapper (display: contents, so it adds no box): its class, the theme's variables, data attributes. */
 export function Themed({ scope, children }: { scope: ThemeScope; children: ReactNode }) {
-  return <div className={scope.className} style={scope.style as CSSProperties} data-dest-theme="">{children}</div>;
+  return <div className={scope.className} style={scope.style as CSSProperties} data-dest-theme="" {...scope.attrs}>{children}</div>;
 }
