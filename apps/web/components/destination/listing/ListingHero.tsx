@@ -68,7 +68,9 @@ export function ListingHero({ d }: { d: DestinationData }) {
   const posterRatio = hero.fit === 'poster' ? hero.width / (hero.height * (1 - (hero.top ?? 0))) : 0;
   const poster = (im: typeof hero) => (
     <div className={s.poster} style={{ '--poster-bg': im.bg ?? 'transparent' } as CSSProperties}>
-      <div className={s.posterFrame}>
+      {/* --poster-ar: the picture's own shape, shared by the picture and the birds box so their edges coincide exactly
+          (the resized files' rounded sizes would otherwise differ by a fraction of a pixel). */}
+      <div className={s.posterFrame} style={{ '--poster-ar': `${im.width} / ${im.height}` } as CSSProperties}>
         <Image src={im.src} alt={im.alt} width={im.width} height={im.height} priority quality={95} sizes="100vw" className={s.posterImg} />
         {/* Japan: the six birds painted in the sky glide and beat their wings (laid over the picture, same box). */}
         {config.coverBirds && <CoverBirds />}

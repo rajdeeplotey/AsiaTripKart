@@ -127,17 +127,19 @@
   .shadeWhole { background: linear-gradient(90deg, rgba(5, 41, 67, .78) 0%, rgba(5, 41, 67, .6) 30%, rgba(5, 41, 67, .2) 50%, rgba(5, 41, 67, 0) 62%); }
 }
 /* fit 'poster' (ListingHero, Japan): the owner's poster is the headline. The cover takes the shown part's shape
-   (--poster-r, width ÷ height: the picture from its `top` fraction down), at most 88svh tall. The frame (.poster is its
-   size container) is the largest box of that shape that fits: the full width, or, when the 88svh limit wins, centred
-   with the poster's sky colour (--poster-bg) at the sides. The picture hangs from the frame's bottom at the frame's
+   (--poster-r, width ÷ height: the picture from its `top` fraction down) at the full width, with no height limit. The
+   frame (.poster is its size container) is the largest box of that shape that fits: always the full width (only the
+   420px minimum height can add sky colour, --poster-bg, above it). The picture hangs from the frame's bottom at the frame's
    width, so its top band (template text) is always clipped. Nothing is laid over the picture except the centred block
    and its soft spot. The facts strip overlaps the bottom edge as on every cover. */
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 /* The breadcrumb gets its own 36px strip of sky above the poster (--band), so it never sits on the letters, whose tops
-   are only ~25px below the cut. The 88svh limit applies to the poster part. */
+   are only ~25px below the cut. */
 .heroPoster {
   --band: 36px;
-  display: block; width: 100%; height: calc(var(--band) + min(100vw / var(--poster-r), 88svh)); min-height: 420px; padding: 0;
+  /* Height: the band plus the shown part at the cover's full width (padding in % is of the width, so it is exact, with
+     no scrollbar error). No height cap, so the poster always reaches both side edges, never leaving a strip. */
+  display: block; width: 100%; height: auto; min-height: 420px; padding: calc(var(--band) + 100% / var(--poster-r)) 0 0;
   background: var(--poster-bg, #fcf3f4);
 }
 .poster { position: absolute; inset: var(--band) 0 0; z-index: -2; overflow: hidden; background: var(--poster-bg); container-type: size; }
@@ -145,16 +147,14 @@
   position: absolute; left: 50%; bottom: 0; width: min(100cqw, 100cqh * var(--poster-r)); aspect-ratio: var(--poster-r);
   overflow: hidden; transform: translateX(-50%);
 }
-.posterImg { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; height: auto; }
+.posterImg { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; height: auto; aspect-ratio: var(--poster-ar, auto); }
 /* The moving birds (CoverBirds.tsx, config.coverBirds; Japan). .coverBirds is the WHOLE poster picture's box, the same
-   geometry as .posterImg (bottom-left of the frame, its width, the picture's own 1672 x 941 shape), so the % positions
+   geometry as .posterImg (bottom-left of the frame, its width, the picture's own 1671 x 941 shape), so the % positions
    from the owner's reference land on the painted birds at every width; the frame clips its top band like the picture.
    Above the picture, below everything else in the hero; it never takes a click. */
-.coverBirds { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 1672 / 941; pointer-events: none; }
-.coverEraser { position: absolute; left: 3.828%; top: 28.905%; width: 22.488%; max-width: none; height: auto; display: block; }
-/* The A's true left edge beside the last bird, over the eraser's straight-line guess (CoverBirds.tsx A_EDGE). */
-.coverAEdge { position: absolute; inset: 0; background: rgb(1 50 103); }
-.coverBird { position: absolute; }
+.coverBirds { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: var(--poster-ar, 1671 / 941); pointer-events: none; }
+.coverEraser { position: absolute; left: 2.334%; top: 26.249%; width: 23.220%; max-width: none; height: auto; display: block; }
+.coverBird { position: absolute; isolation: isolate; }
 .coverBird i { position: absolute; inset: 0; background: var(--im) center / 100% 100% no-repeat; }
 /* Own compositor layers only once the birds move (data-live, set by the script): with motion off nothing is promoted,
    so the hero (the centred block's text and soft spot included) renders exactly as without the birds. */
@@ -640,7 +640,7 @@
 
 /* fit 'poster', full (ListingHero; Dubai): the whole poster edge to edge at the page's width, the cover exactly its
    shape (--poster-r, width ÷ height), so object-fit cover shows all of it: nothing cut, no height limit. */
-.heroPosterFull { height: auto; min-height: 0; aspect-ratio: var(--poster-r); background: #5a2a14; }
+.heroPosterFull { height: auto; min-height: 0; padding: 0; aspect-ratio: var(--poster-r); background: #5a2a14; }
 .posterWhole { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .posterWholeImg { object-fit: cover; }
 /* Breadcrumb: top left on the picture, white with a soft shadow. */

@@ -3,59 +3,49 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import s from './listing.module.css';
 
-// The six birds painted in the Japan cover poster's sky (public/cover images/japan1.png), made to glide and beat their
-// wings (config.coverBirds). The owner's files in public/cover images/japan-birds/: bird-0…5.png are the birds cut out
-// of the poster at its own pixel size, birds-eraser.png paints clean sky (and letter edges) over the painted birds.
-// Everything is placed in % of the WHOLE poster picture (1672 x 941): .coverBirds is a box of exactly that picture,
-// laid over it inside the poster frame (ListingHero). Values copied unchanged from the owner's reference.html.
-// Each bird is three stacked layers of its sprite: the body (wings cut out, evenodd) and each wing, which rotates
-// about its shoulder (transform-origin). With no script (server render, reduced motion) every bird sits exactly where
-// it is painted, so the cover looks as it always has.
+// The six birds painted in the Japan cover poster's sky (public/cover images/japan1.0.png, 1671 x 941), made to glide
+// and beat their wings (config.coverBirds). The owner's files in public/cover images/japan-birds/: bird-0…5.png are the
+// birds cut out of this poster at its own pixel size, birds-eraser.png (388 x 199) paints clean sky and clean letter
+// edges over the painted birds. Everything is placed in % of the WHOLE poster picture: .coverBirds is a box of exactly
+// that picture, laid over it inside the poster frame (ListingHero). Values copied unchanged from the owner's
+// reference.html. Each bird is three stacked layers of its sprite: the body (keeping a copy of each wing's root, so no
+// gap opens at the shoulder) and each wing, which turns about its shoulder (transform-origin) by the bird's own
+// multiplier (ka, kb). With no script (server render, reduced motion) every bird sits exactly where it is painted.
+// `?v=2`: the files kept their names when they were replaced for this poster, so the URLs change to skip old caches.
 const BASE = '/cover%20images/japan-birds/';
+const V = '?v=2';
 
 const BIRDS = [
-  { im: "bird-0.png", left: "8.433%", top: "30.606%", width: "3.11%", ratio: "52/44",
-    body: "polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 33% 47%, 38% 28%, 78% 4%, 100% 0%, 100% 30%, 62% 46%, 33% 47%, 0% 0%, 22% 57%, 52% 57%, 52% 100%, 18% 100%, 22% 57%, 0% 0%)",
-    wingA: "polygon(33% 47%, 38% 28%, 78% 4%, 100% 0%, 100% 30%, 62% 46%)", originA: "45% 47%",
-    wingB: "polygon(22% 57%, 52% 57%, 52% 100%, 18% 100%)", originB: "40% 57%" },
-  { im: "bird-1.png", left: "18.182%", top: "33.794%", width: "3.05%", ratio: "51/51",
-    body: "polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 48% 6%, 100% 6%, 100% 38%, 62% 31%, 48% 22%, 48% 6%, 0% 0%, 28% 36%, 62% 36%, 68% 100%, 32% 100%, 28% 36%, 0% 0%)",
-    wingA: "polygon(48% 6%, 100% 6%, 100% 38%, 62% 31%, 48% 22%)", originA: "49% 18%",
-    wingB: "polygon(28% 36%, 62% 36%, 68% 100%, 32% 100%)", originB: "45% 36%" },
-  { im: "bird-2.png", left: "22.488%", top: "37.301%", width: "2.632%", ratio: "44/41",
-    body: "polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 30% 48%, 40% 30%, 85% 4%, 100% 6%, 96% 30%, 62% 46%, 30% 48%, 0% 0%, 16% 62%, 50% 62%, 48% 100%, 14% 100%, 16% 62%, 0% 0%)",
-    wingA: "polygon(30% 48%, 40% 30%, 85% 4%, 100% 6%, 96% 30%, 62% 46%)", originA: "42% 47%",
-    wingB: "polygon(16% 62%, 50% 62%, 48% 100%, 14% 100%)", originB: "35% 62%" },
-  { im: "bird-3.png", left: "14.653%", top: "40.914%", width: "2.871%", ratio: "48/34",
-    body: "polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 56% 8%, 100% 8%, 100% 44%, 56% 38%, 56% 8%, 0% 0%, 26% 35%, 58% 35%, 56% 100%, 28% 100%, 26% 35%, 0% 0%)",
-    wingA: "polygon(56% 8%, 100% 8%, 100% 44%, 56% 38%)", originA: "56% 26%",
-    wingB: "polygon(26% 35%, 58% 35%, 56% 100%, 28% 100%)", originB: "42% 35%" },
-  { im: "bird-4.png", left: "10.526%", top: "42.933%", width: "3.05%", ratio: "51/47",
-    body: "polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 36% 53%, 38% 3%, 62% 3%, 68% 53%, 36% 53%, 0% 0%, 0% 56%, 40% 56%, 40% 84%, 0% 80%, 0% 56%, 0% 0%)",
-    wingA: "polygon(36% 53%, 38% 3%, 62% 3%, 68% 53%)", originA: "52% 55%",
-    wingB: "polygon(0% 56%, 40% 56%, 40% 84%, 0% 80%)", originB: "40% 68%" },
-  { im: "bird-5.png", left: "5.024%", top: "45.696%", width: "2.871%", ratio: "48/41",
-    body: "polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 46% 31%, 50% 3%, 80% 3%, 100% 28%, 100% 48%, 62% 36%, 46% 31%, 0% 0%, 24% 50%, 56% 50%, 52% 100%, 28% 100%, 24% 50%, 0% 0%)",
-    wingA: "polygon(46% 31%, 50% 3%, 80% 3%, 100% 28%, 100% 48%, 62% 36%)", originA: "55% 33%",
-    wingB: "polygon(24% 50%, 56% 50%, 52% 100%, 28% 100%)", originB: "40% 50%" },
+  { im: 'bird-0.png', left: '7.181%', top: '27.843%', width: '3.591%', ratio: '60/50', ka: -1, kb: 1, dir: -1,
+    body: 'polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 51.2% 24.2%, 58.0% 18.0%, 70.0% 8.0%, 77.0% 1.0%, 90.0% 1.0%, 91.0% 13.0%, 84.0% 25.0%, 74.0% 36.0%, 67.1% 44.6%, 51.2% 24.2%, 0% 0%, 57.3% 65.1%, 58.0% 76.0%, 57.0% 92.0%, 53.0% 99.0%, 46.0% 99.0%, 38.0% 88.0%, 31.0% 76.0%, 30.9% 75.8%, 57.3% 65.1%, 0% 0%)',
+    wingA: 'polygon(36% 47%, 40% 38%, 47% 28%, 58% 18%, 70% 8%, 77% 1%, 90% 1%, 91% 13%, 84% 25%, 74% 36%, 66% 46%, 60% 49%)', originA: '49% 47%',
+    wingB: 'polygon(28% 60%, 57% 60%, 58% 76%, 57% 92%, 53% 99%, 46% 99%, 38% 88%, 31% 76%, 28% 66%)', originB: '42% 60%' },
+  { im: 'bird-1.png', left: '17.115%', top: '30.499%', width: '3.291%', ratio: '55/45', ka: -0.9, kb: 1, dir: -1,
+    body: 'polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 63.3% 43.7%, 64.0% 46.0%, 68.0% 60.0%, 70.0% 78.0%, 69.0% 95.0%, 62.0% 100.0%, 48.0% 100.0%, 38.0% 82.0%, 30.0% 66.0%, 27.8% 58.2%, 63.3% 43.7%, 0% 0%)',
+    wingA: 'polygon(33% 20%, 36% 10%, 45% 4%, 62% 3%, 73% 7%, 77% 14%, 72% 20%)', originA: '53% 20%',
+    wingB: 'polygon(26% 33%, 60% 33%, 64% 46%, 68% 60%, 70% 78%, 69% 95%, 62% 100%, 48% 100%, 38% 82%, 30% 66%, 25% 48%)', originB: '44% 34%' },
+  { im: 'bird-2.png', left: '21.783%', top: '33.900%', width: '2.633%', ratio: '44/39', ka: -1, kb: 1, dir: -1,
+    body: 'polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 53.2% 24.5%, 60.0% 19.0%, 72.0% 10.0%, 82.0% 2.0%, 90.0% 2.0%, 90.0% 18.0%, 83.0% 30.0%, 75.0% 40.0%, 71.5% 44.0%, 53.2% 24.5%, 0% 0%, 57.0% 65.5%, 57.0% 72.0%, 54.0% 84.0%, 48.0% 95.0%, 34.0% 95.0%, 28.0% 84.0%, 26.5% 73.3%, 57.0% 65.5%, 0% 0%)',
+    wingA: 'polygon(38% 46%, 42% 36%, 50% 27%, 60% 19%, 72% 10%, 82% 2%, 90% 2%, 90% 18%, 83% 30%, 75% 40%, 68% 48%)', originA: '53% 46%',
+    wingB: 'polygon(26% 59%, 57% 59%, 57% 72%, 54% 84%, 48% 95%, 34% 95%, 28% 84%, 26% 70%)', originB: '41% 60%' },
+  { im: 'bird-3.png', left: '12.986%', top: '37.194%', width: '3.351%', ratio: '56/33', ka: -0.9, kb: 1, dir: -1,
+    body: 'polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 66.5% 47.1%, 67.0% 55.0%, 67.0% 72.0%, 66.0% 88.0%, 61.0% 97.0%, 53.0% 96.0%, 46.0% 82.0%, 40.0% 66.0%, 38.8% 61.1%, 66.5% 47.1%, 0% 0%)',
+    wingA: 'polygon(50% 18%, 54% 9%, 62% 3%, 72% 4%, 78% 11%, 77% 19%)', originA: '63% 18%',
+    wingB: 'polygon(36% 39%, 66% 39%, 67% 55%, 67% 72%, 66% 88%, 61% 97%, 53% 96%, 46% 82%, 40% 66%, 36% 50%)', originB: '51% 40%' },
+  { im: 'bird-4.png', left: '8.977%', top: '39.745%', width: '3.471%', ratio: '58/41', ka: -1, kb: 1, dir: 1,
+    body: 'polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 41.0% 54.2%, 41.0% 52.0%, 41.0% 36.0%, 42.0% 20.0%, 44.0% 3.0%, 57.0% 3.0%, 64.0% 17.0%, 70.0% 32.0%, 72.1% 44.4%, 41.0% 54.2%, 0% 0%, 15.0% 51.0%, 30.0% 51.0%, 41.0% 56.0%, 41.8% 63.9%, 41.3% 66.2%, 33.0% 69.0%, 17.0% 63.0%, 15.0% 51.0%, 0% 0%)',
+    wingA: 'polygon(41% 68%, 41% 52%, 41% 36%, 42% 20%, 44% 3%, 57% 3%, 64% 17%, 70% 32%, 73% 50%, 70% 68%)', originA: '54% 66%',
+    wingB: 'polygon(15% 51%, 30% 51%, 41% 56%, 42% 66%, 33% 69%, 17% 63%)', originB: '42% 63%' },
+  { im: 'bird-5.png', left: '3.172%', top: '41.658%', width: '3.471%', ratio: '58/39', ka: -1, kb: 1, dir: -1,
+    body: 'polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 49.7% 15.6%, 58.0% 9.0%, 62.0% 2.0%, 74.0% 2.0%, 77.0% 16.0%, 71.0% 27.0%, 64.0% 36.0%, 61.4% 35.8%, 49.7% 15.6%, 0% 0%, 58.1% 56.5%, 59.0% 62.0%, 60.0% 76.0%, 59.0% 90.0%, 55.0% 98.0%, 48.0% 96.0%, 40.0% 82.0%, 34.0% 70.0%, 58.1% 56.5%, 0% 0%)',
+    wingA: 'polygon(34% 34%, 38% 25%, 48% 17%, 58% 9%, 62% 2%, 74% 2%, 77% 16%, 71% 27%, 64% 36%)', originA: '49% 34%',
+    wingB: 'polygon(28% 50%, 57% 50%, 59% 62%, 60% 76%, 59% 90%, 55% 98%, 48% 96%, 40% 82%, 33% 68%, 28% 58%)', originB: '43% 51%' },
 ];
 
 /** Per-bird depth: slower, wider strong/rest cycles and wing beats for the nearer birds (reference.html DEPTH). */
 const DEPTH = [.9, .35, .2, .55, .75, 1];
-/** The motion eases in over this long when the loop starts or resumes, so no bird jumps from its painted place. */
+/** On the very first start the motion eases in over this long, so no bird jumps from its painted place. */
 const EASE_IN_MS = 800;
-/** bird-2, the last bird (over the "A"): the eraser fills its painted spot with sky and a straight guess at the A's
- *  edge, which shows as a gap in the A's outline whenever the bird drifts left of that spot. So its side-to-side path
- *  is moved into the A by PUSH × its own drift: its leftmost point is its painted spot, and it keeps covering that
- *  area. Its drift, bob, tilt, wing beat, speed and timing are unchanged. */
-const INTO_A = { index: 2, push: 1 };
-/** Where the eraser covers bird-2's painted spot it redraws the A's left edge as a straight line, which leaves a thin
- *  sliver of sky (up to 2px of the picture) inside the A's curve, ending in a small step, beside the bird. This shape,
- *  in % of the poster and filled with the A's blue (.coverAEdge), follows the A's true curve (fitted to the edge above
- *  and below the patch) over that stretch and reaches a little into the blue; its two ends taper about a pixel inside the A, so they
- *  start and finish hidden in the blue. The outline is smooth again. It sits
- *  under the birds. No image file is changed. */
-const A_EDGE = 'polygon(24.789% 36.557%, 24.741% 36.769%, 24.675% 36.982%, 24.610% 37.194%, 24.546% 37.407%, 24.484% 37.620%, 24.442% 37.832%, 24.402% 38.045%, 24.363% 38.257%, 24.325% 38.470%, 24.289% 38.682%, 24.254% 38.895%, 24.220% 39.107%, 24.187% 39.320%, 24.156% 39.532%, 24.126% 39.745%, 24.097% 39.957%, 24.070% 40.170%, 24.044% 40.383%, 24.019% 40.595%, 23.995% 40.808%, 23.993% 41.020%, 23.991% 41.233%, 23.991% 41.445%, 23.992% 41.658%, 23.975% 41.870%, 23.959% 42.083%, 24.240% 42.083%, 24.256% 41.870%, 24.273% 41.658%, 24.291% 41.445%, 24.311% 41.233%, 24.332% 41.020%, 24.354% 40.808%, 24.378% 40.595%, 24.403% 40.383%, 24.429% 40.170%, 24.456% 39.957%, 24.485% 39.745%, 24.515% 39.532%, 24.546% 39.320%, 24.579% 39.107%, 24.612% 38.895%, 24.648% 38.682%, 24.684% 38.470%, 24.722% 38.257%, 24.761% 38.045%, 24.801% 37.832%, 24.843% 37.620%, 24.886% 37.407%, 24.930% 37.194%, 24.975% 36.982%, 25.022% 36.769%, 25.070% 36.557%)';
 
 export function CoverBirds() {
   const box = useRef<HTMLDivElement>(null);
@@ -65,40 +55,47 @@ export function CoverBirds() {
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const B = Array.from(el.querySelectorAll<HTMLElement>('[data-bird]')).map((node, i) => ({
       el: node, wa: node.children[1] as HTMLElement, wb: node.children[2] as HTMLElement,
+      ka: +(node.dataset.ka ?? -1), kb: +(node.dataset.kb ?? 1), dir: +(node.dataset.dir ?? -1), fx: 0,
       p: i * 1.7, q: i * 2.3 + 1, w1: .34 + (i % 3) * .05, w2: .27 + (i % 4) * .04, ax: 9 + (i % 3) * 3, ay: 6 + (i % 2) * 3, depth: DEPTH[i] ?? 1,
-      push: i === INTO_A.index ? INTO_A.push : 0,
     }));
     // k: smaller travel on small screens. The box's width is read on resize only, never per frame.
     let k = Math.min(1, el.clientWidth / 1400);
     const ro = new ResizeObserver(([e]) => { if (e) k = Math.min(1, e.contentRect.width / 1400); });
     ro.observe(el);
 
-    let running = false, raf = 0, since = 0, first = 0;
+    // The motion's clock runs only while the birds move, so after a pause (off screen, tab hidden) every bird carries
+    // on from exactly the pose it stopped in: nothing jumps.
+    let running = false, raf = 0, last = 0, clock = 0, first = 0;
     const frame = (now: number) => {
-      const t = now / 1000;
-      const g0 = Math.min(1, (now - since) / EASE_IN_MS), g = g0 * g0 * (3 - 2 * g0);
-      // INTO_A's move eases in once, on the very first start, and then stays: no jump when the loop resumes.
-      const h0 = Math.min(1, (now - first) / EASE_IN_MS), gp = h0 * h0 * (3 - 2 * h0);
+      const dt = Math.min(.05, last ? (now - last) / 1000 : 0);
+      last = now; clock += dt;
+      const t = clock;
+      const g0 = first ? Math.min(1, (now - first) / EASE_IN_MS) : 1, g = g0 * g0 * (3 - 2 * g0);
       for (const b of B) {
-        const P = 7.5 + b.depth * 4;                                                    // one strong/rest cycle, seconds
+        const P = 7.5 + b.depth * 4;                                               // length of one strong/rest cycle, seconds
         const u = Math.sin(t * 6.283 / P + b.p * 2.1);
-        const e0 = Math.min(1, Math.max(0, (u + .25) / .6)), env = e0 * e0 * (3 - 2 * e0); // 0 = resting, 1 = strong flapping
-        const beat = Math.sin(t * (5.6 + b.depth * 1.1) + b.q);                         // one wing beat
-        const a = beat * (4.5 + 21 * env) * g;                                          // wing angle in degrees
-        const x = Math.sin(t * b.w1 + b.p) * b.ax * k * .55 * g + b.push * b.ax * k * .55 * gp; // other birds: + 0
-        const y = (Math.sin(t * b.w2 + b.q) * b.ay * .55 - beat * (.3 + 1.4 * env) - env * 3 + 1.5) * k * g;
-        const r = Math.cos(t * b.w1 + b.p) * 2.2 * g;
-        b.wa.style.transform = `rotate(${(-a).toFixed(2)}deg)`;
-        b.wb.style.transform = `rotate(${a.toFixed(2)}deg)`;
-        b.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${r.toFixed(2)}deg)`;
+        const e0 = Math.min(1, Math.max(0, (u + .25) / .6)), env = e0 * e0 * (3 - 2 * e0);   // 0 = resting, 1 = strong flapping
+        const beat = Math.sin(t * (5.6 + b.depth * 1.1) + b.q);                    // one wing beat
+        const a = beat * (4.5 + 21 * env);                                         // wing angle in degrees
+        // forward illusion: the bird pulls ahead (the way it faces) while it flaps hard, then slips back slowly while
+        // it rests, and gets a tiny push forward on every down-stroke. Total travel stays within about 12px.
+        const target = env * 12 - 6;
+        b.fx += (target - b.fx) * Math.min(1, dt * (target > b.fx ? 1.6 : .45));
+        const push = Math.max(0, -Math.cos(t * (5.6 + b.depth * 1.1) + b.q)) * (.4 + 1.1 * env);
+        const x = (b.dir * (b.fx + push) + Math.sin(t * b.w1 + b.p) * b.ax * .14) * k;
+        const y = (Math.sin(t * b.w2 + b.q) * b.ay * .55 - beat * (.3 + 1.4 * env) - env * 3 + 1.5) * k;
+        const r = Math.cos(t * b.w1 + b.p) * 1.4 + b.dir * (b.fx / 6) * 1.3;
+        b.wa.style.transform = `rotate(${(a * b.ka * g).toFixed(2)}deg)`;
+        b.wb.style.transform = `rotate(${(a * b.kb * g).toFixed(2)}deg)`;
+        b.el.style.transform = `translate3d(${(x * g).toFixed(2)}px, ${(y * g).toFixed(2)}px, 0) rotate(${(r * g).toFixed(2)}deg)`;
       }
       if (running) raf = requestAnimationFrame(frame);
     };
     let onScreen = false;
     const start = () => {
       if (running || !onScreen || document.hidden) return;
-      running = true; since = performance.now();
-      first ||= since;
+      running = true; last = 0;
+      first ||= performance.now();
       el.setAttribute('data-live', '');
       raf = requestAnimationFrame(frame);
     };
@@ -113,10 +110,17 @@ export function CoverBirds() {
   return (
     <div ref={box} className={s.coverBirds} aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element -- the owner's patch, placed in % of the poster: no resizing, no lazy fade */}
-      <img className={s.coverEraser} src={`${BASE}birds-eraser.png`} alt="" width={376} height={216} decoding="async" />
-      <i className={s.coverAEdge} style={{ clipPath: A_EDGE }} />
+      <img className={s.coverEraser} src={`${BASE}birds-eraser.png${V}`} alt="" width={388} height={199} decoding="async" />
       {BIRDS.map((b) => (
-        <div key={b.im} data-bird className={s.coverBird} style={{ left: b.left, top: b.top, width: b.width, aspectRatio: b.ratio, '--im': `url(${BASE}${b.im})` } as CSSProperties}>
+        <div
+          key={b.im}
+          data-bird
+          data-ka={b.ka}
+          data-kb={b.kb}
+          data-dir={b.dir}
+          className={s.coverBird}
+          style={{ left: b.left, top: b.top, width: b.width, aspectRatio: b.ratio, '--im': `url(${BASE}${b.im}${V})` } as CSSProperties}
+        >
           <i style={{ clipPath: b.body }} />
           <i style={{ clipPath: b.wingA, transformOrigin: b.originA }} />
           <i style={{ clipPath: b.wingB, transformOrigin: b.originB }} />

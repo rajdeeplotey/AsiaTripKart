@@ -155,9 +155,9 @@ export const japan: DestinationConfig = {
   // Kyoto's autumn leaves (October is Tokyo's wettest month, so no "clear skies"); Dec–Feb cold and mostly dry, Fuji
   // snow-capped (Mount Fuji photos) and Hakone's hot springs. Text on each fill ≥ 8:1 (WCAG 2.1).
   nativeName: { text: '日本', lang: 'ja' },
-  // No moving birds on the current poster (japan1.0.png): the cut-outs and eraser in public/cover images/japan-birds/
-  // were made for japan1.png, whose birds sit elsewhere on a pink sky. Set back to true with cut-outs for this poster.
-  coverBirds: false,
+  // The cover poster's six painted birds glide and beat their wings (the owner's cut-outs for japan1.0.png in
+  // public/cover images/japan-birds/).
+  coverBirds: true,
   seasons: [
     { native: '春', name: 'Spring', months: 'Mar – May', line: 'Cherry blossom and mild days', color: '#F3A6BF', ink: '#5A1F38' },
     { native: '夏', name: 'Summer', months: 'Jun – Aug', line: 'Festivals, fireworks and green hills', color: '#8FD0C0', ink: '#0F4A40' },
