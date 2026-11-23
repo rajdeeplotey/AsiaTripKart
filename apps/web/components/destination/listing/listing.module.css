@@ -469,6 +469,9 @@
 /* Headings: bold, slightly tight, upright; the accent words keep their colour. */
 .themed :is(h2, h3) { font-weight: 700; letter-spacing: -.01em; }
 .themed :is(h2, h3) em { font-style: normal; }
+/* Best-time tips: type only (the card is unchanged). Indigo title; the body a touch larger, medium weight, airier. */
+.themed .tip h3 { font-size: 16.5px; line-height: 1.35; letter-spacing: -.005em; color: var(--brand-primary-800); }
+.themed .tip p { font-size: 14.5px; font-weight: 500; line-height: 1.75; letter-spacing: .01em; }
 /* Chip counts on the tint. */
 .themed .chip span { background: var(--brand-primary-50); color: var(--brand-primary-800); }
 .themed .chipOn span { background: rgb(255 255 255 / .2); color: #fff; }
