@@ -160,3 +160,19 @@
    primary at that size); text on the pale tint uses the dark shade. */
 [data-dest-ornament] .kickerGold { color: #fff; }
 [data-dest-ornament] .pillGreen { color: var(--dest-theme-primary-dark); }
+/* Eyebrows open with a small four-point star in the text colour (peach on coloured blocks). */
+[data-dest-ornament] .kicker::before {
+  width: 11px; height: 11px; background: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+[data-dest-ornament] .kickerGold::before { background: var(--dest-theme-accent); }
+/* Section headings end in a row of small eight-point stars in the tint-line colour (hidden on phones). The heading's
+   text is one flex item, so its words and spaces stay as they are. */
+@media (min-width: 760px) {
+  [data-dest-ornament] .h2 { display: flex; align-items: center; gap: 16px; }
+  [data-dest-ornament] .h2 > span { flex: 0 1 auto; min-width: 0; }
+  [data-dest-ornament] .orn {
+    display: block; flex: 1; min-width: 40px; height: 16px; background: var(--dest-theme-tint-line);
+    -webkit-mask: var(--dest-star-row) left center / 26px 16px space no-repeat; mask: var(--dest-star-row) left center / 26px 16px space no-repeat;
+  }
+}
