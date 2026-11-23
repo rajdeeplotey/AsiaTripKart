@@ -524,7 +524,11 @@
   position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center;
   opacity: 0; transition: opacity .5s var(--ease-standard); pointer-events: none;
 }
-.seasonVideo[data-ready] { opacity: 1; }
+.seasonVideo[data-ready], .seasonVideo[data-show] { opacity: 1; }
+/* The looping pair (SeasonCards.tsx LoopingClip): the pass fading in sits on top; the loop cross-fade takes 1s
+   (FADE_MS). The first appearance keeps the 0.5s fade above. */
+.seasonVideo:not([data-front]) { z-index: -3; }
+.seasonVideo[data-xfade] { transition-duration: 1s; }
 .seasonVideo::-webkit-media-controls, .seasonVideo::-webkit-media-controls-start-playback-button,
 .seasonVideo::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
 .seasonBadge {
