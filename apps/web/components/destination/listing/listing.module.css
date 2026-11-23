@@ -475,6 +475,21 @@
 /* Chip counts on the tint. */
 .themed .chip span { background: var(--brand-primary-50); color: var(--brand-primary-800); }
 .themed .chipOn span { background: rgb(255 255 255 / .2); color: #fff; }
+/* Selected filters: the pale tint is never the only sign. White with a primary border and bold primary text
+   (#0B2F66 on white 13.02:1, on the cream page 12.29:1). The filter bar's outline is a visible warm line on the cream. */
+.themed .filterBar { border-color: #E3DCCF; }
+/* The active filter button: a 1.5px border, padding less 1.5px so it keeps its size. Its count badge is unchanged. */
+.themed .popBtnOn { padding-inline: 12.5px; border: 1.5px solid var(--dest-theme-primary); background: #fff; color: var(--dest-theme-primary); font-weight: 700; }
+.themed .popBtnOn:hover { background: var(--dest-theme-tint); }
+/* The tags under the filter bar ("Kyoto ×"). The × sits in a 20px round area (14px icon + 3px padding). */
+.themed .activeChips button:not(.clearLink) {
+  min-height: 36px; padding: 0 8px 0 14px; border: 1.5px solid var(--dest-theme-primary); background: #fff;
+  color: var(--dest-theme-primary); font-size: 13px; font-weight: 700; box-shadow: 0 4px 10px -6px rgb(11 47 102 / .35);
+}
+.themed .activeChips button:not(.clearLink) svg { box-sizing: content-box; flex: none; padding: 3px; border-radius: 50%; color: var(--dest-theme-primary); transition: background-color .15s; }
+.themed .activeChips button:not(.clearLink):hover svg { background: var(--dest-theme-tint); }
+/* "Clear all", in the bar and in the tag row. */
+.themed :is(.clearAll, .activeChips .clearLink) { font-size: 14px; font-weight: 700; color: var(--dest-theme-primary); text-decoration: underline; text-underline-offset: 3px; }
 /* "Let us help you decide" as its own pale panel after "Why book" (Results.tsx LeadCard panel). */
 .helpWrap { padding-block: clamp(48px, 6vw, 88px) 0; }
 .helpPanel {
