@@ -506,23 +506,36 @@
 /* ── "One country, four seasons" (Sections.tsx Seasons) ── */
 .seasonsWrap { position: relative; display: grid; gap: 28px; }
 @media (min-width: 1024px) { .seasonsWrap { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; } }
-/* A very pale vertical mark in the local script at the right edge (decoration; hidden below 1280px). */
-.mark {
-  position: absolute; right: calc(-1 * min(96px, (100vw - 100%) / 2 - 8px)); top: clamp(48px, 6vw, 88px); display: none; writing-mode: vertical-rl;
-  font: 600 120px/1 var(--dest-font-jp, serif); color: var(--dest-theme-accent, var(--brand-gold)); opacity: .2; pointer-events: none;
-}
-@media (min-width: 1280px) { .mark { display: block; } }
-.seasons { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+/* Compact arch cards (SeasonCards.tsx), the season's clip filling each one. The ring (a 3px page-colour gap, then a
+   3px ring in the season colour) is a box-shadow, so the grid and list padding leave room for it. */
+.seasons { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; margin: 0; padding: 6px; list-style: none; }
 @media (min-width: 640px) { .seasons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .seasonCard {
-  display: grid; justify-items: center; align-content: start; gap: 4px; padding: 26px 12px 18px; text-align: center;
-  border: 1px solid color-mix(in srgb, var(--c) 60%, #fff); border-radius: 999px 999px 14px 14px;
-  background: color-mix(in srgb, var(--c) 34%, #fff); color: var(--ci);
+  position: relative; isolation: isolate; display: grid; align-content: end; justify-items: center; height: 190px; padding: 0 10px 16px;
+  overflow: hidden; border-radius: 999px 999px 16px 16px; text-align: center; color: #fff;
+  /* Until the clip has a frame (and with data saver on): the season colour deepening to its ink. */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ring) 70%, var(--ci)), var(--ci));
+  box-shadow: 0 0 0 3px var(--surface-warm), 0 0 0 6px var(--ring), 0 18px 28px -20px rgb(8 37 82 / .6);
 }
-.native { font: 600 34px/1 var(--dest-font-jp, serif); }
-.themed .seasonCard h3 { margin: 6px 0 0; font-size: 18px; font-weight: 700; color: inherit; }
-.seasonCard b { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; }
-.seasonCard small { font-size: 12.5px; line-height: 1.45; }
+@media (min-width: 640px) { .seasonCard { height: 230px; } }
+.seasonCard::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(8 37 82 / 0) 25%, rgb(8 37 82 / .92) 100%); }
+/* Decorative clip: no controls, no icon (also none from the browser if autoplay is blocked); fades in on its first frame. */
+.seasonVideo {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center;
+  opacity: 0; transition: opacity .5s var(--ease-standard); pointer-events: none;
+}
+.seasonVideo[data-ready] { opacity: 1; }
+.seasonVideo::-webkit-media-controls, .seasonVideo::-webkit-media-controls-start-playback-button,
+.seasonVideo::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+.seasonBadge {
+  position: absolute; top: 22px; left: 50%; display: grid; place-items: center; width: 38px; height: 38px; translate: -50% 0;
+  border-radius: 50%; background: #fff; color: var(--ci); font: 600 19px/1 var(--dest-font-jp, serif); box-shadow: 0 4px 10px -4px rgb(8 37 82 / .45);
+}
+.seasonText { display: grid; justify-items: center; gap: 3px; text-shadow: 0 1px 8px rgb(8 37 82 / .55); }
+.themed .seasonText h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.2; color: #fff; }
+.seasonText b { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.seasonText small { font-size: 12.5px; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .seasonVideo { transition: none; } }
 
 /* ── "Best-loved places" (PlaceTiles.tsx): arch tiles, a white ring with a thin accent outline ── */
 .placeTiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; margin: 22px 0 0; padding: 4px; list-style: none; }

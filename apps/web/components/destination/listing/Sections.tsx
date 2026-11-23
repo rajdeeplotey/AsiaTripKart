@@ -1,7 +1,7 @@
 import { CloudRain, Headset, MapPinned, ReceiptText, Sun, SunMedium, Thermometer, WalletCards } from 'lucide-react';
-import type { CSSProperties } from 'react';
 import type { DestinationData } from '@/lib/destinations';
 import { ReadMore } from './DiscoverClient';
+import { SeasonCards } from './SeasonCards';
 import u from '../ui/ui.module.css';
 import s from './listing.module.css';
 
@@ -82,8 +82,8 @@ export function WhyBook({ d }: { d: DestinationData }) {
 }
 
 /**
- * "One country, four seasons" (themed page, config.seasons): the Discover intro on the left with a pale vertical mark
- * in the local script, one arch card per season on the right. It takes Discover's place and its #discover anchor.
+ * "One country, four seasons" (themed page, config.seasons): the Discover intro on the left, one arch card per season
+ * on the right with the season's clip playing behind it (SeasonCards). It takes Discover's place and its #discover anchor.
  */
 export function Seasons({ d }: { d: DestinationData }) {
   const { config } = d;
@@ -91,7 +91,6 @@ export function Seasons({ d }: { d: DestinationData }) {
   const [first, ...rest] = config.discover.intro;
   return (
     <section id="discover" className={`container-av ${s.section} ${s.seasonsWrap}`} aria-labelledby="discover-title">
-      {config.nativeName && <span className={s.mark} lang={config.nativeName.lang} aria-hidden>{config.nativeName.text}</span>}
       <div>
         <p className={u.kicker}>{`Discover ${config.name}`}</p>
         <h2 id="discover-title" className={u.h2}>One country, <em>four seasons</em></h2>
@@ -102,16 +101,7 @@ export function Seasons({ d }: { d: DestinationData }) {
           </ReadMore>
         )}
       </div>
-      <ul className={s.seasons} aria-label="Seasons">
-        {config.seasons.map((x) => (
-          <li key={x.name} className={s.seasonCard} style={{ '--c': x.color, '--ci': x.ink } as CSSProperties}>
-            <span className={s.native} lang={config.nativeName?.lang} aria-hidden>{x.native}</span>
-            <h3>{x.name}</h3>
-            <b>{x.months}</b>
-            <small>{x.line}</small>
-          </li>
-        ))}
-      </ul>
+      <SeasonCards seasons={config.seasons} lang={config.nativeName?.lang} videoBase={`/videos/${config.slug}/seasons`} />
     </section>
   );
 }
