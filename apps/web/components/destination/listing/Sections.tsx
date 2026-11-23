@@ -1,8 +1,7 @@
 import { CloudRain, Headset, MapPinned, ReceiptText, Sun, SunMedium, Thermometer, WalletCards } from 'lucide-react';
 import type { DestinationData } from '@/lib/destinations';
 import { ReadMore } from './DiscoverClient';
-import { JAPAN_SEASONS } from './japan-seasons';
-import { SeasonCards, type SeasonPanel } from './SeasonCards';
+import { SeasonCards } from './SeasonCards';
 import u from '../ui/ui.module.css';
 import s from './listing.module.css';
 
@@ -82,20 +81,6 @@ export function WhyBook({ d }: { d: DestinationData }) {
   );
 }
 
-/** The season cards' detail panels (Japan only, japan-seasons.ts): the weather line takes the lowest and highest typical
- *  high in bestTimeByMonth over the season's months, so it always matches "Best time to visit". */
-function seasonDetails({ config }: DestinationData): Record<string, SeasonPanel> | undefined {
-  if (config.slug !== 'japan') return undefined;
-  const out: Record<string, SeasonPanel> = {};
-  for (const [name, x] of Object.entries(JAPAN_SEASONS)) {
-    const temps = config.bestTimeByMonth.filter((m) => x.months.includes(m.month)).map((m) => parseInt(m.temp, 10)).filter(Number.isFinite);
-    const lo = Math.min(...temps), hi = Math.max(...temps);
-    const range = !temps.length ? '' : lo === hi ? `Highs ${lo}°C` : `Highs ${lo}–${hi}°C`;
-    out[name] = { weather: [range, x.feel].filter(Boolean).join(' · '), highlights: x.highlights };
-  }
-  return out;
-}
-
 /**
  * "One country, four seasons" (themed page, config.seasons): the Discover intro on the left, one arch card per season
  * on the right with the season's clip playing behind it (SeasonCards). It takes Discover's place and its #discover anchor.
@@ -116,7 +101,7 @@ export function Seasons({ d }: { d: DestinationData }) {
           </ReadMore>
         )}
       </div>
-      <SeasonCards seasons={config.seasons} lang={config.nativeName?.lang} videoBase={`/videos/${config.slug}/seasons`} details={seasonDetails(d)} />
+      <SeasonCards seasons={config.seasons} lang={config.nativeName?.lang} videoBase={`/videos/${config.slug}/seasons`} />
     </section>
   );
 }
