@@ -64,5 +64,53 @@
     },
     "role": "photo",
     "width": 2000
+  },
+  {
+    "key": "place-sharjah",
+    "file": "place-sharjah.jpg",
+    "download": "https://images.pexels.com/photos/10875089/pexels-photo-10875089.jpeg",
+    "source": "https://www.pexels.com/photo/view-of-a-mosque-10875089/",
+    "licence": "Pexels License",
+    "photographer": "Safwan C K",
+    "profile": "https://www.pexels.com/@safwanck/",
+    "caption": "Al Noor Mosque, Sharjah",
+    "alt": "The white domes and twin minarets of Al Noor Mosque on the Sharjah waterfront behind a row of palm trees, with a Ferris wheel at the left, under a clear blue sky",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.6
+    },
+    "role": "photo"
+  },
+  {
+    "key": "place-abu-dhabi",
+    "file": "place-abu-dhabi.jpg",
+    "download": "https://images.pexels.com/photos/20027344/pexels-photo-20027344.jpeg",
+    "source": "https://www.pexels.com/photo/dome-of-a-white-mosque-in-abu-dhabi-20027344/",
+    "licence": "Pexels License",
+    "photographer": "Mehmet Eymen Ceylan",
+    "profile": "https://www.pexels.com/@meymen/",
+    "caption": "Sheikh Zayed Grand Mosque, Abu Dhabi",
+    "alt": "The white marble domes of the Sheikh Zayed Grand Mosque in Abu Dhabi, topped with gold finials, against a clear blue sky",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.45
+    },
+    "role": "photo"
+  },
+  {
+    "key": "place-hatta",
+    "file": "place-hatta.jpg",
+    "download": "https://images.pexels.com/photos/37095945/pexels-photo-37095945.jpeg",
+    "source": "https://www.pexels.com/photo/scenic-view-of-boats-at-hatta-dam-dubai-37095945/",
+    "licence": "Pexels License",
+    "photographer": "Prime_PM",
+    "profile": "https://www.pexels.com/@prime_pm-595843061/",
+    "caption": "Hatta Dam, Hatta",
+    "alt": "Pedal boats and kayaks moored on pontoons on the green water of Hatta Dam, below the rocky slopes of the Hajar Mountains",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "role": "photo"
   }
 ]

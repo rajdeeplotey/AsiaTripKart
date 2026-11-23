@@ -712,3 +712,27 @@
 /* The real trip count as a small peach pill (Dubai look; PlaceTiles). */
 .placeCount { margin-top: 7px; padding: 3px 10px; border-radius: 999px; background: var(--dest-theme-accent, var(--brand-gold)); color: var(--dest-theme-accent-ink, rgb(var(--ink-900-rgb))); font-size: 11px; font-weight: 600; font-style: normal; }
 @media (prefers-reduced-motion: reduce) { .themed[data-dest-ornament] .placeLink { transition: none; } }
+
+/* ── "One city, three worlds" (Sections.tsx Worlds; Dubai): the intro on the left, three pointed-arch photo cards ── */
+.worldsWrap { position: relative; isolation: isolate; display: grid; gap: 28px; }
+@media (min-width: 1024px) { .worldsWrap { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 34px; align-items: center; } }
+/* The destination's name in its own script, very pale, behind the top right (decoration; hidden on phones). */
+.worldsMark {
+  position: absolute; right: -30px; top: -20px; z-index: -1; font: 700 150px/1 var(--font-display), serif;
+  color: var(--dest-theme-accent, var(--brand-gold)); opacity: .18; pointer-events: none; user-select: none;
+}
+@media (max-width: 759.98px) { .worldsMark { display: none; } }
+.worlds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .worlds { gap: 12px; } }
+.world {
+  position: relative; isolation: isolate; display: grid; align-content: end; justify-items: center; gap: 3px; height: 190px;
+  padding: 0 6px 16px; overflow: hidden; text-align: center; color: #fff; background: var(--dest-theme-primary, var(--brand-primary-800));
+  -webkit-mask: var(--dest-arch) center / 100% 100% no-repeat; mask: var(--dest-arch) center / 100% 100% no-repeat;
+}
+@media (min-width: 640px) { .world { height: 240px; padding-inline: 12px; padding-bottom: 18px; } }
+.world img { z-index: -2; object-fit: cover; }
+.world::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(10 10 10 / 0) 30%, rgb(10 10 10 / .88)); }
+.world::after { content: ''; position: absolute; inset: 5px 5px -2px; background: var(--dest-archline) center / 100% 100% no-repeat; pointer-events: none; }
+.world b { font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.2; }
+.world small { font-size: 11.5px; line-height: 1.45; opacity: .92; }
+@media (min-width: 640px) { .world b { font-size: 19px; } .world small { font-size: 12px; } }

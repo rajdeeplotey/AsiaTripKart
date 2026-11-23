@@ -84,5 +84,59 @@
       "source": "https://www.pexels.com/photo/sand-dunes-in-the-desert-13720189/",
       "licence": "Pexels License"
     }
+  },
+  "place-sharjah": {
+    "src": "/images/destinations/dubai/place-sharjah.webp",
+    "width": 800,
+    "height": 1200,
+    "alt": "The white domes and twin minarets of Al Noor Mosque on the Sharjah waterfront behind a row of palm trees, with a Ferris wheel at the left, under a clear blue sky",
+    "caption": "Al Noor Mosque, Sharjah",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.6
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQBACdASoQABgAPu1kqU4ppaOiMAgBMB2JaACdMoR3JoADmvEtnFoGbpSPxAAA/lG4VQd0x9GCzsifk6UgHDO5KLe++QaLtBjpkqovNol3Q3ymhDBMxZr33eYpt0yh3FwjrLsSEBn2owff9dxnufA5xTD+5/6H/7gAAA==",
+    "credit": {
+      "photographer": "Safwan C K",
+      "profile": "https://www.pexels.com/@safwanck/",
+      "source": "https://www.pexels.com/photo/view-of-a-mosque-10875089/",
+      "licence": "Pexels License"
+    }
+  },
+  "place-abu-dhabi": {
+    "src": "/images/destinations/dubai/place-abu-dhabi.webp",
+    "width": 676,
+    "height": 1200,
+    "alt": "The white marble domes of the Sheikh Zayed Grand Mosque in Abu Dhabi, topped with gold finials, against a clear blue sky",
+    "caption": "Sheikh Zayed Grand Mosque, Abu Dhabi",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoQABwAPu1mqk4ppaOiMAgBMB2JZACw7CHXS2Igie+4WanPRmQAAP0K15XfGTXFOjpwJJAkf8b2wvBoBm/0uyif1kSm13QuMC33+teb7TJ+RPj9fvKrbFduC3PQ2f5a+o07qJOoQTNfgAAA",
+    "credit": {
+      "photographer": "Mehmet Eymen Ceylan",
+      "profile": "https://www.pexels.com/@meymen/",
+      "source": "https://www.pexels.com/photo/dome-of-a-white-mosque-in-abu-dhabi-20027344/",
+      "licence": "Pexels License"
+    }
+  },
+  "place-hatta": {
+    "src": "/images/destinations/dubai/place-hatta.webp",
+    "width": 960,
+    "height": 1200,
+    "alt": "Pedal boats and kayaks moored on pontoons on the green water of Hatta Dam, below the rocky slopes of the Hajar Mountains",
+    "caption": "Hatta Dam, Hatta",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYgCdABDxzTsJOOAA/uMEYYU9k5sSpT5U7Tq6GXEh5uHdRzp9b1gcS3FER9XHb4x7BMgOvZN6UbG6EeIPr9kB271WBPUea3GNU8g4mmI/AAAA",
+    "credit": {
+      "photographer": "Prime_PM",
+      "profile": "https://www.pexels.com/@prime_pm-595843061/",
+      "source": "https://www.pexels.com/photo/scenic-view-of-boats-at-hatta-dam-dubai-37095945/",
+      "licence": "Pexels License"
+    }
   }
 }

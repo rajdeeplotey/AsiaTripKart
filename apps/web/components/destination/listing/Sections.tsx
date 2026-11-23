@@ -1,5 +1,7 @@
 import { CloudRain, Headset, MapPinned, ReceiptText, Sun, SunMedium, Thermometer, WalletCards } from 'lucide-react';
+import Image from 'next/image';
 import type { DestinationData } from '@/lib/destinations';
+import { focalStyle } from '../focal';
 import { ReadMore } from './DiscoverClient';
 import { SeasonCards } from './SeasonCards';
 import u from '../ui/ui.module.css';
@@ -73,6 +75,45 @@ export function WhyBook({ d }: { d: DestinationData }) {
               <span className={s.whyIcon}><Icon aria-hidden size={24} strokeWidth={1.6} /></span>
               <h3>{w.title}</h3>
               <p>{w.body}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/**
+ * "One city, three worlds" (themed page, config.worlds; Dubai): the Discover intro on the left, one pointed-arch photo
+ * card per "world" on the right, and the destination's name in its own script as one pale decorative mark. It takes
+ * Discover's place and its #discover anchor.
+ */
+export function Worlds({ d }: { d: DestinationData }) {
+  const { config, images } = d;
+  const w = config.worlds;
+  if (!w?.cards.length) return null;
+  const [first, ...rest] = config.discover.intro;
+  return (
+    <section id="discover" className={`container-av ${s.section} ${s.worldsWrap}`} aria-labelledby="discover-title">
+      {config.nativeName && <span className={s.worldsMark} lang={config.nativeName.lang} aria-hidden>{config.nativeName.text}</span>}
+      <div>
+        <p className={u.kicker}>{`Discover ${config.name}`}</p>
+        <h2 id="discover-title" className={u.h2}><span>{`${w.title} `}<em>{w.accent}</em></span><i className={u.orn} aria-hidden /></h2>
+        <p className={u.lead}>{first}</p>
+        {rest.length > 0 && (
+          <ReadMore>
+            {rest.map((p) => <p key={p.slice(0, 20)} className={u.lead}>{p}</p>)}
+          </ReadMore>
+        )}
+      </div>
+      <ul className={s.worlds}>
+        {w.cards.map((c) => {
+          const im = images[c.image]!;
+          return (
+            <li key={c.name} className={s.world}>
+              <Image src={im.src} alt={im.alt} fill sizes="(min-width: 1024px) 220px, 33vw" placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} style={focalStyle(im)} />
+              <b>{c.name}</b>
+              <small>{c.line}</small>
             </li>
           );
         })}

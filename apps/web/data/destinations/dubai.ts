@@ -108,6 +108,28 @@ export const dubai: DestinationConfig = {
     tintLine: '#F6D2B3', pageBg: '#FFFBF7', headingFont: 'reem-kufi', cover: true, ornament: 'star',
   },
   resultsHeading: { title: 'Choose your', accent: 'journey' },
+  // The Arabic name, used once as a pale decorative mark behind "One city, three worlds" (no other Arabic text).
+  nativeName: { text: 'دبي', lang: 'ar' },
+  // "One city, three worlds" (after the trips, in place of Discover), on the photos of the old Discover mosaic.
+  worlds: {
+    title: 'One city,',
+    accent: 'three worlds',
+    cards: [
+      { name: 'The city', line: 'Burj Khalifa and Downtown', image: 'mosaic-1' },
+      { name: 'The creek', line: 'Souks and abra boats', image: 'mosaic-2' },
+      { name: 'The desert', line: 'Dunes at sunset', image: 'mosaic-3' },
+    ],
+  },
+  // "Dubai's best-loved places": lines from the place blurbs above. Photos: Burj Al Arab, Jumeirah (the old hero's phone
+  // crop) for Dubai; Al Noor Mosque, the Sheikh Zayed Grand Mosque and Hatta Dam (scripts/destination-photos/dubai.json,
+  // credits in CREDITS.md). No photo names the Dubai Desert Conservation Reserve, so its tile is the plain themed one.
+  placeTiles: {
+    Dubai: { line: 'Downtown, Jumeirah’s beaches and the Creek', image: 'hero-mobile' },
+    Sharjah: { line: 'The UAE’s cultural capital', image: 'place-sharjah' },
+    'Abu Dhabi': { line: 'The Grand Mosque and the Louvre', image: 'place-abu-dhabi' },
+    Hatta: { line: 'Kayaking on Hatta Dam', image: 'place-hatta' },
+    'Desert reserve': { line: 'Red dunes and Arabian oryx' },
+  },
   seo: {
     title: 'Dubai Tour Packages 2026–27: Burj Khalifa, Dubai Creek, Desert & More',
     description: 'Dubai trips from India: the Burj Khalifa, Dubai Creek’s souks and a desert safari, with family and luxury options. Planned by specialists, fully customisable.',

@@ -14,7 +14,7 @@ import { ListingNavSummary } from '@/components/destination/listing/ListingNavSu
 import { ListingState } from '@/components/destination/listing/ListingState';
 import { LeadCard, Results } from '@/components/destination/listing/Results';
 import { PlaceTiles } from '@/components/destination/listing/PlaceTiles';
-import { BestTime, Seasons, WhyBook } from '@/components/destination/listing/Sections';
+import { BestTime, Seasons, WhyBook, Worlds } from '@/components/destination/listing/Sections';
 import { accentStyle } from '@/components/destination/accent';
 import { themePageStyle, themeScope } from '@/components/destination/theme';
 import { Themed, ThemeScopeProvider } from '@/components/destination/ThemeScope';
@@ -69,6 +69,7 @@ export default async function DestinationPage({ params, searchParams }: { params
         </div>
       </section>
       {theme && <Seasons d={d} />}
+      {theme && <Worlds d={d} />}
       {theme && <PlaceTiles />}
       <BestTime d={d} />
       <WhyBook d={d} />
