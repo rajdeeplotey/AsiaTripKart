@@ -524,22 +524,24 @@
 .seasonCard {
   position: relative; isolation: isolate; display: grid; align-content: end; justify-items: center; height: 190px; padding: 0 10px 16px;
   overflow: hidden; border-radius: 999px 999px 16px 16px; text-align: center; color: #fff;
-  /* Until the clip has a frame (and with data saver on): the season colour deepening to its ink. */
-  background: linear-gradient(180deg, color-mix(in srgb, var(--ring) 70%, var(--ci)), var(--ci));
+  /* Only until the poster photo has loaded: a neutral placeholder (the photo, then the clip, cover it). */
+  background: #E4DED3;
   box-shadow: 0 0 0 3px var(--surface-warm), 0 0 0 6px var(--ring), 0 18px 28px -20px rgb(8 37 82 / .6);
 }
 @media (min-width: 640px) { .seasonCard { height: 230px; } }
 .seasonCard::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(8 37 82 / 0) 25%, rgb(8 37 82 / .92) 100%); }
-/* Decorative clip: no controls, no icon (also none from the browser if autoplay is blocked); fades in on its first frame. */
+/* The clip's first frame as a photo, always at the bottom: whatever the videos do, the card shows a picture.
+   Same box, fit and crop as the videos, so a video fading in over it lines up exactly. */
+.seasonPoster { z-index: -4; object-fit: cover; object-position: center; pointer-events: none; }
+/* Decorative clip: no controls, no icon (also none from the browser if autoplay is blocked); fades in once it has
+   painted a frame. The looping pair (SeasonCards.tsx LoopingClip): the pass fading in sits on top; the fade takes
+   1s (FADE_MS). */
 .seasonVideo {
   position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center;
-  opacity: 0; transition: opacity .5s var(--ease-standard); pointer-events: none;
+  opacity: 0; transition: opacity 1s var(--ease-standard); pointer-events: none;
 }
-.seasonVideo[data-ready], .seasonVideo[data-show] { opacity: 1; }
-/* The looping pair (SeasonCards.tsx LoopingClip): the pass fading in sits on top; the loop cross-fade takes 1s
-   (FADE_MS). The first appearance keeps the 0.5s fade above. */
+.seasonVideo[data-show] { opacity: 1; }
 .seasonVideo:not([data-front]) { z-index: -3; }
-.seasonVideo[data-xfade] { transition-duration: 1s; }
 .seasonVideo::-webkit-media-controls, .seasonVideo::-webkit-media-controls-start-playback-button,
 .seasonVideo::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
 .seasonBadge {
