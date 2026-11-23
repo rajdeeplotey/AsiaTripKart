@@ -144,7 +144,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
     return (
       <section
         className={`${s.hero} ${s.heroPoster}`}
-        style={{ '--poster-r': posterRatio.toFixed(4), '--poster-w': `${hero.width}px` } as CSSProperties}
+        style={{ '--poster-r': posterRatio.toFixed(4), '--poster-w': `${hero.width}px`, ...(hero.bg ? { '--poster-bg': hero.bg } : {}) } as CSSProperties}
         aria-labelledby="th-title"
       >
         {poster(hero)}

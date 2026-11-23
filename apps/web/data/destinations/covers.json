@@ -165,10 +165,10 @@
   },
   "japan": {
     "cover": {
-      "src": "/cover%20images/japan1.png",
-      "width": 1672,
+      "src": "/cover%20images/japan1.0.png",
+      "width": 1671,
       "height": 941,
-      "alt": "Snow-capped Mount Fuji rising above a band of clouds under a pale sky, with the word JAPAN in large letters behind it",
+      "alt": "Snow-capped Mount Fuji rising above a band of clouds under a blue sky, with cherry blossom in the foreground and the word JAPAN in large letters behind it",
       "caption": "Mount Fuji",
       "focal": {
         "fx": 0.5,
@@ -179,8 +179,8 @@
         "fy": 0.5
       },
       "fit": "poster",
-      "top": 0.23485653560042508,
-      "bg": "#fcf3f4",
+      "top": 0.20722635494155153,
+      "bg": "linear-gradient(90deg, #94c6fc 0%, #9acbfd 10%, #a7d3fd 20%, #acd7fd 30%, #aed7fd 40%, #add7fd 50%, #a7d4fe 60%, #add6fd 70%, #aad3fd 80%, #8fc5fd 90%, #88c1fd 100%)",
       "credit": {
         "photographer": "AsiaTripKart",
         "profile": null,

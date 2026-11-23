@@ -736,3 +736,9 @@
 .world b { font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.2; }
 .world small { font-size: 11.5px; line-height: 1.45; opacity: .92; }
 @media (min-width: 640px) { .world b { font-size: 19px; } .world small { font-size: 12px; } }
+
+/* fit 'poster' (Japan): a light dark layer (--poster-dim) over the poster and the strip of sky above it, so the bright
+   picture is easier on the eyes. Phones keep their navy band; only the picture gets the layer there. */
+.heroPoster:not(.heroPosterFull) { --poster-dim: rgb(8 20 40 / .14); background: linear-gradient(var(--poster-dim), var(--poster-dim)), var(--poster-bg, #fcf3f4); }
+.poster::after { content: ''; position: absolute; inset: 0; background: var(--poster-dim); pointer-events: none; }
+@media (max-width: 759.98px) { .heroPoster:not(.heroPosterFull) { background: #0b2f66; } }
