@@ -47,23 +47,26 @@
   },
   "dubai": {
     "cover": {
-      "src": "/cover%20images/dubai.png",
-      "width": 2095,
-      "height": 750,
-      "alt": "The Burj Khalifa above Downtown Dubai with palm trees and the Dubai Fountain lake",
-      "caption": "Downtown Dubai",
+      "src": "/dubaicover.png",
+      "width": 1490,
+      "height": 1056,
+      "alt": "A sunset poster of Downtown Dubai: the Burj Khalifa rising through the word DUBAI in large white letters, with the city’s towers below",
+      "caption": "Dubai",
       "focal": {
-        "fx": 0,
+        "fx": 0.5,
         "fy": 0.5
       },
       "focalSm": {
-        "fx": 0.48,
+        "fx": 0.5,
         "fy": 0.5
       },
+      "fit": "poster",
+      "full": true,
+      "boxTop": 0.59,
       "credit": {
         "photographer": "AsiaTripKart",
         "profile": null,
-        "source": "Owner-supplied cover image (public/cover images)",
+        "source": "Owner-supplied cover image (public/dubaicover.png)",
         "licence": "Owned by AsiaTripKart"
       }
     }

@@ -28,6 +28,11 @@ export type ImageMeta = {
   fit?: 'cover' | 'whole' | 'poster';
   /** fit 'poster': where the shown part starts, as a fraction of the picture's height (what is above stays hidden). */
   top?: number;
+  /** fit 'poster', full: the whole picture edge to edge at the page's full width with no height limit (the cover takes
+   *  the picture's own shape), the breadcrumb on the picture, the hero block's top at `boxTop` of the cover's height
+   *  (phones: the tagline on the picture's bottom edge, the search bar across it, the buttons below). Dubai. */
+  full?: boolean;
+  boxTop?: number;
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;
   credit: { photographer: string; profile: string | null; source: string; licence?: string };

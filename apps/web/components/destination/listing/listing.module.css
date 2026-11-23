@@ -637,3 +637,40 @@
 .themed[data-dest-ornament] .lead .leadText p { color: rgb(255 255 255 / .92); }
 .themed[data-dest-ornament] .leadBtn { background: var(--dest-theme-accent); color: var(--dest-theme-accent-ink); }
 .themed[data-dest-ornament] .leadBtn:hover { background: var(--dest-cta-hover); }
+
+/* fit 'poster', full (ListingHero; Dubai): the whole poster edge to edge at the page's width, the cover exactly its
+   shape (--poster-r, width ÷ height), so object-fit cover shows all of it: nothing cut, no height limit. */
+.heroPosterFull { height: auto; min-height: 0; aspect-ratio: var(--poster-r); background: #5a2a14; }
+.posterWhole { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.posterWholeImg { object-fit: cover; }
+/* Breadcrumb: top left on the picture, white with a soft shadow. */
+.heroPosterFull .posterCrumbs { top: 14px; }
+.heroPosterFull .posterCrumbs .crumbs ol { color: #fff; font-size: 12px; font-weight: 500; text-shadow: 0 1px 8px rgb(0 0 0 / .5); }
+.heroPosterFull .posterCrumbs .crumbs a { color: #fff; }
+/* The centred column (tagline, search bar, buttons): its top at boxTop of the cover's height, just under the word, on a
+   soft warm-dark spot so the text reads over the buildings. */
+.heroPosterFull .posterBox { top: var(--box-top); gap: 12px; }
+.heroPosterFull .posterBox::before { inset: -40px -100px -34px; background: radial-gradient(closest-side, rgb(40 18 8 / .62), rgb(40 18 8 / .3) 60%, rgb(40 18 8 / 0)); }
+.heroPosterFull .posterTag { font-weight: 600; font-size: clamp(17px, 2vw, 27px); letter-spacing: .01em; text-shadow: 0 2px 16px rgb(0 0 0 / .7); }
+.heroPosterFull .posterTag em { font-style: normal; color: var(--dest-theme-accent, var(--brand-gold)); }
+.heroPosterFull .search { min-height: 54px; height: 54px; border: 1px solid var(--dest-theme-tint-line, var(--line)); box-shadow: 0 20px 40px -18px rgb(5 25 50 / .7); }
+/* Buttons on the sunset: the peach one with dark text, then the white one with a primary outline. */
+.heroPosterFull .heroBtnPrimary { background: var(--dest-theme-accent, var(--brand-gold)); color: var(--dest-theme-accent-ink, rgb(var(--ink-900-rgb))); }
+.heroPosterFull .heroBtnPrimary:hover { background: var(--dest-cta-hover, var(--brand-gold)); }
+.heroPosterFull .heroBtnGhost { border-color: var(--dest-theme-primary, #fff); background: #fff; color: rgb(var(--ink-900-rgb)); }
+/* The facts strip overlaps the bottom of the cover by 34px (desktop and tablet). */
+.heroPosterFull + :global(#th-facts) .facts { margin-top: -34px; }
+/* Phones (below 760px): the poster at full width, the tagline on its bottom edge, the search bar across that edge,
+   the buttons just below, then the facts strip (no overlap). */
+@media (max-width: 759.98px) {
+  .heroPosterFull { aspect-ratio: auto; height: auto; padding: 0 0 4px; background: none; }
+  .heroPosterFull .posterWhole { position: relative; inset: auto; aspect-ratio: var(--poster-r); }
+  .heroPosterFull .posterCrumbs { display: none; }
+  .heroPosterFull .posterBox { position: relative; left: auto; top: auto; z-index: 1; width: calc(100% - 32px); margin: -56px auto 0; transform: none; gap: 8px; }
+  .heroPosterFull .posterTag { font-size: 15px; text-shadow: 0 1px 10px rgb(40 18 8 / .9); }
+  /* A short shade along the picture's bottom edge only, under the tagline (not over the word or the tower's top). */
+  .heroPosterFull .posterWhole::after { content: ''; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(180deg, rgb(40 18 8 / 0), rgb(40 18 8 / .6)); }
+  .heroPosterFull .search { min-height: 48px; height: 48px; }
+  .heroPosterFull .heroActions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .heroPosterFull + :global(#th-facts) .facts { margin-top: 16px; }
+}

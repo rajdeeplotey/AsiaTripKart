@@ -106,6 +106,36 @@ export function ListingHero({ d }: { d: DestinationData }) {
       </ol>
     </nav>
   );
+  if (hero.fit === 'poster' && hero.full) {
+    // fit 'poster', full (Dubai): the whole poster, edge to edge at the page's width, in a cover of exactly its shape
+    // (nothing cut, no height limit); its own word is the headline, so the H1 is for search engines and screen readers
+    // only. The breadcrumb sits on the picture; the tagline, search bar and buttons form one centred column whose top
+    // is at boxTop of the cover's height, on a soft dark spot. Phones: the tagline on the picture's bottom edge, the
+    // search bar across that edge and the buttons below it.
+    const [lead = '', ...rest] = config.heading.accentWords.split(' ');
+    return (
+      <section
+        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}`}
+        style={{ '--poster-r': (hero.width / hero.height).toFixed(4), '--box-top': `${Math.round((hero.boxTop ?? 0.59) * 1000) / 10}%` } as CSSProperties}
+        aria-labelledby="th-title"
+      >
+        <div className={s.posterWhole}>
+          <Image src={hero.src} alt={hero.alt} fill priority quality={90} sizes="100vw" className={s.posterWholeImg} />
+        </div>
+        <h1 id="th-title" className={s.vh}>
+          {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
+        </h1>
+        <div className={`container-av ${s.posterCrumbs}`}>{crumbs}</div>
+        <div className={s.posterBox}>
+          <p className={s.posterTag}>
+            {`${lead.charAt(0).toUpperCase()}${lead.slice(1)} `}<em>{rest.join(' ')}</em>{` ${config.heading.year}`}
+          </p>
+          <HeroSearch />
+          <HeroActions />
+        </div>
+      </section>
+    );
+  }
   if (posterRatio) {
     // The poster's own word is the headline: the H1 stays for search engines and screen readers only, the intro moves
     // below the facts strip (Discover), and the cover keeps a small tagline, the search bar and the two buttons, centred
