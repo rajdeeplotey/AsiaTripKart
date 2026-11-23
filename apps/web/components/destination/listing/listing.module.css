@@ -152,6 +152,8 @@
    Above the picture, below everything else in the hero; it never takes a click. */
 .coverBirds { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 1672 / 941; pointer-events: none; }
 .coverEraser { position: absolute; left: 3.828%; top: 28.905%; width: 22.488%; max-width: none; height: auto; display: block; }
+/* The A's true left edge beside the last bird, over the eraser's straight-line guess (CoverBirds.tsx A_EDGE). */
+.coverAEdge { position: absolute; inset: 0; background: rgb(1 50 103); }
 .coverBird { position: absolute; }
 .coverBird i { position: absolute; inset: 0; background: var(--im) center / 100% 100% no-repeat; }
 /* Own compositor layers only once the birds move (data-live, set by the script): with motion off nothing is promoted,
