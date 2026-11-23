@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import type { DestinationData } from '@/lib/destinations';
 import { HeroEffect } from '../HeroEffect';
+import { CoverBirds } from './CoverBirds';
 import { HeroActions, HeroSearch } from './HeroSearch';
 import s from './listing.module.css';
 
@@ -69,6 +70,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
     <div className={s.poster} style={{ '--poster-bg': im.bg ?? 'transparent' } as CSSProperties}>
       <div className={s.posterFrame}>
         <Image src={im.src} alt={im.alt} width={im.width} height={im.height} priority quality={95} sizes="100vw" className={s.posterImg} />
+        {/* Japan: the six birds painted in the sky glide and beat their wings (laid over the picture, same box). */}
+        {config.coverBirds && <CoverBirds />}
       </div>
     </div>
   );

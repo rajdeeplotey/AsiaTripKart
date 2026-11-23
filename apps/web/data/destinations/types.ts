@@ -244,6 +244,9 @@ export type DestinationConfig = {
    * used must reach 4.5:1; `accent` is never text on cream or white (use `primary` there).
    */
   theme?: DestinationTheme;
+  /** Japan's poster cover only: the six birds painted in its sky glide and beat their wings (CoverBirds.tsx, using the
+   *  owner's cut-outs in public/cover images/japan-birds/, placed for japan1.png). */
+  coverBirds?: boolean;
   /** The country's name in its own script and language tag (decoration on a themed page), e.g. 日本 / ja. */
   nativeName?: { text: string; lang: string };
   /** "One country, four seasons" on a themed page (after the trips): one arch card per season. `color` is the card's

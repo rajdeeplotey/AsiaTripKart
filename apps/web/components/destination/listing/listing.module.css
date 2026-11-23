@@ -146,6 +146,17 @@
   overflow: hidden; transform: translateX(-50%);
 }
 .posterImg { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; height: auto; }
+/* The moving birds (CoverBirds.tsx, config.coverBirds; Japan). .coverBirds is the WHOLE poster picture's box, the same
+   geometry as .posterImg (bottom-left of the frame, its width, the picture's own 1672 x 941 shape), so the % positions
+   from the owner's reference land on the painted birds at every width; the frame clips its top band like the picture.
+   Above the picture, below everything else in the hero; it never takes a click. */
+.coverBirds { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 1672 / 941; pointer-events: none; }
+.coverEraser { position: absolute; left: 3.828%; top: 28.905%; width: 22.488%; max-width: none; height: auto; display: block; }
+.coverBird { position: absolute; }
+.coverBird i { position: absolute; inset: 0; background: var(--im) center / 100% 100% no-repeat; }
+/* Own compositor layers only once the birds move (data-live, set by the script): with motion off nothing is promoted,
+   so the hero (the centred block's text and soft spot included) renders exactly as without the birds. */
+.coverBirds[data-live] .coverBird, .coverBirds[data-live] .coverBird i { will-change: transform; }
 /* Breadcrumb: small navy text on the pale sky, in the strip above the poster. */
 .posterCrumbs { position: absolute; left: 0; right: 0; top: 9px; }
 .posterCrumbs .crumbs ol { color: rgb(var(--ink-900-rgb)); font-weight: 500; text-shadow: none; }
