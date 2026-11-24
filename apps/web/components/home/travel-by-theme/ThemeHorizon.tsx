@@ -2,7 +2,7 @@
 
 import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import { ArchRing } from './ArchRing';
 import type { Img, ThemeView } from './data';
 import { FPanel, TEXT_SHADE } from './FPanel';
@@ -16,30 +16,31 @@ import s from './ThemeHorizon.module.css';
 /**
  * Travel by theme ("Horizon"): the active theme's top three packages as full-height panels, with the arch ring of
  * the nine themes rising out of a low cream curve at the bottom. The ring turns by arrows, taps, swipes and every 5 s.
- * The photos start at the section's top edge: the heading sits on them, in a reserved band (132px, 96px on phones),
- * and every trip block starts 16px under that band. The curve and (on phones) the block under the panels take a soft
- * tint of the active theme.
+ * The photos start at the section's top edge. The heading is one dark glass pill centred at the top ("TRAVEL BY THEME"
+ * chip, then "Trips for …"), in the photo's top 60px row, which holds nothing else; each trip block sits in its own
+ * panel's top-left corner below that row. The curve and (on phones) the block under the panels take a soft tint of
+ * the active theme.
  */
 
 /**
  * Per theme: tint (--theme-tint: the cream curve and the block under it), accent (--theme-accent: the theme name and
- * price on the cream), light (--theme-light: a light tint of the accent for the eyebrow, the heading's phrase and its
- * line on the photo), dark (--theme-dark: "View trip" text on its white pill) and btn (--theme-btn: the "See all …
- * trips" pill under white text; the accent itself, a shade deeper for Family and Luxury, whose accents give white text
- * under 4.5:1). head (--head-spot): a stronger shade behind the heading, for themes whose first photos are too bright
- * there (the lowest value that keeps the eyebrow at 4.5:1 and the large heading at 3:1; others need none).
+ * price on the cream), light (--theme-light: a light tint of the accent for the heading's phrase on the photo), dark
+ * (--theme-dark: the "TRAVEL BY THEME" chip's text and "View trip" text, on white) and btn (--theme-btn: the "See all
+ * … trips" pill under white text; the accent itself, a shade deeper for Family and Luxury, whose accents give white
+ * text under 4.5:1). strongPill: the heading pill's darker background (rgba(20,30,55,.55)), for a theme whose photo is
+ * too bright behind it.
  */
-type Colours = { tint: string; accent: string; light: string; dark: string; btn?: string; head?: number };
+type Colours = { tint: string; accent: string; light: string; dark: string; btn?: string; strongPill?: boolean };
 const COLOURS: Record<string, Colours> = {
-  honeymoon: { tint: '#FBEDEC', accent: '#C2456B', light: '#FFC6D6', dark: '#8E2747', head: 0.3 },
-  family: { tint: '#FFF6DC', accent: '#D9620C', light: '#FFD0A8', dark: '#9A430A', btn: '#B44F08', head: 0.45 },
-  adventure: { tint: '#EDF4E7', accent: '#2F6B3F', light: '#C4EBC9', dark: '#1F4A2B', head: 0.3 },
+  honeymoon: { tint: '#FBEDEC', accent: '#C2456B', light: '#FFC6D6', dark: '#8E2747' },
+  family: { tint: '#FFF6DC', accent: '#D9620C', light: '#FFD0A8', dark: '#9A430A', btn: '#B44F08', strongPill: true },
+  adventure: { tint: '#EDF4E7', accent: '#2F6B3F', light: '#C4EBC9', dark: '#1F4A2B' },
   luxury: { tint: '#F5EDD8', accent: '#A97F24', light: '#F6DE9E', dark: '#6E5214', btn: '#8A6618' },
-  pilgrimage: { tint: '#FBEFDB', accent: '#A3441C', light: '#FFCBB0', dark: '#74300F', head: 0.3 },
-  wellness: { tint: '#E8F4EE', accent: '#1F7A6B', light: '#B5EEDF', dark: '#145247', head: 0.3 },
-  festival: { tint: '#FFEEDF', accent: '#C2337A', light: '#FFC4DB', dark: '#8C1F55' },
+  pilgrimage: { tint: '#FBEFDB', accent: '#A3441C', light: '#FFCBB0', dark: '#74300F' },
+  wellness: { tint: '#E8F4EE', accent: '#1F7A6B', light: '#B5EEDF', dark: '#145247' },
+  festival: { tint: '#FFEEDF', accent: '#C2337A', light: '#FFC4DB', dark: '#9C215C' },
   wildlife: { tint: '#F0F2DD', accent: '#55691B', light: '#DDEBA6', dark: '#3A4812' },
-  cruise: { tint: '#E6F1F9', accent: '#1B6CA8', light: '#BFE0FA', dark: '#114B76' },
+  cruise: { tint: '#E6F1F9', accent: '#1B6CA8', light: '#BFE0FA', dark: '#114B76', strongPill: true },
 };
 const FALLBACK = COLOURS.honeymoon!;
 
@@ -227,7 +228,7 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
     '--theme-light': col.light,
     '--theme-dark': col.dark,
     '--theme-btn': col.btn ?? col.accent,
-    '--head-spot': col.head ?? 0,
+    '--pill-bg': col.strongPill ? 'rgba(20, 30, 55, 0.55)' : 'rgba(20, 30, 55, 0.38)',
   } as CSSProperties;
 
   // Desktop: the stage fits the screen under the header (--hdr-h, --band-h), and a scroll that stops with the section
@@ -239,37 +240,45 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
   // The front ring card, the trip panels and the button open their page with a quick cream fade (quickFade.ts).
   const fade = useQuickFade();
 
-  // The heading's phrase rolls in (and its line redraws) on each theme change, not on load: the animation class goes
-  // on once the first change has happened, and a phrase starts it each time it becomes the visible one.
+  // The heading's phrase rolls in on each theme change, not on load: the animation class goes on once the first change
+  // has happened, and a phrase starts it each time it becomes the visible one.
   const [rolled, setRolled] = useState(false);
   if (!rolled && stage.active !== start) setRolled(true);
+
+  // Phones: the pill drops its chip when the whole pill (chip and heading) would be wider than the screen less 32px.
+  // Measured with the chip shown, before paint, on every theme change and resize. Until then the CSS default applies.
+  const pillRef = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState<'chip' | 'compact' | null>(null);
+  useLayoutEffect(() => {
+    const pill = pillRef.current;
+    if (!pill) return;
+    const measure = () => {
+      pill.dataset.fit = 'chip';
+      const next = pill.offsetWidth > window.innerWidth - 32 ? 'compact' : 'chip';
+      pill.dataset.fit = next;
+      setFit(next);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [theme.slug]);
 
   const n = text.count;
   const trips = `${n} ${n === 1 ? 'trip' : 'trips'}`;
 
   return (
     <section ref={stage.rootRef} className={`${c.root} ${s.section}`} style={vars} {...stage.rootProps} aria-label="Travel by theme">
+      {/* The heading pill, centred in the photo's top row: the "TRAVEL BY THEME" chip (the eyebrow) and the section's
+          real <h2>, "Trips for {phrase}", which follows the active theme. The pill's width follows the phrase. */}
       <div ref={bandRef} className={s.band}>
-        <div className={`container-av ${s.head}`}>
-          <div>
-            <p className={c.eyebrow}>Travel by theme</p>
-            {/* Screen readers and search engines get the stable sentence; the visible phrase follows the theme. All nine
-                phrases share one grid cell (the others hidden), so the heading keeps the widest one's size and
-                wrapping for every theme. */}
-            <h2 className={`${c.h2} ${s.h2}`}>
-              <span className="sr-only">Trips for every kind of traveller</span>
-              <span aria-hidden="true">
-                Trips for{' '}
-                <span className={c.who}>
-                  {themes.map((t) => (
-                    <span key={t.slug} className={t === theme ? `${c.mark} ${rolled ? c.roll : ''}` : c.ghost}>
-                      {t.who}
-                    </span>
-                  ))}
-                </span>
-              </span>
-            </h2>
-          </div>
+        <div ref={pillRef} className={s.pill} data-fit={fit ?? undefined}>
+          <p className={s.chip}>Travel by theme</p>
+          <h2 className={`${c.h2} ${s.h2}`}>
+            Trips for{' '}
+            <span key={theme.slug} className={`${c.mark} ${rolled ? c.roll : ''}`}>
+              {theme.who}
+            </span>
+          </h2>
         </div>
       </div>
 

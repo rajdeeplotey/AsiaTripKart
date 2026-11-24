@@ -13,20 +13,18 @@ import p from './panel.module.css';
  * need none.
  */
 export const TEXT_SHADE: Record<string, number> = {
-  '/images/honeymoon/phuket-krabi-island-hopper.webp': 0.6,
-  '/images/honeymoon/bali-ubud-seminyak-escape.webp': 0.3,
-  '/images/honeymoon/maldives-water-villa-retreat.webp': 0.45,
-  '/images/themes/trips/phuket-krabi-island-hopper.webp': 0.6,
+  '/images/honeymoon/phuket-krabi-island-hopper.webp': 0.3,
+  '/images/honeymoon/maldives-water-villa-retreat.webp': 0.3,
+  '/images/themes/trips/phuket-krabi-island-hopper.webp': 0.45,
   '/images/themes/trips/vietnam-hanoi-halong-hoian.webp': 0.45,
-  '/images/themes/family/dubai-city-desert-getaway-15131322.webp': 0.45,
-  '/images/themes/adventure/vietnam-hanoi-halong-hoian-14434964.webp': 0.7,
-  '/images/themes/trips/silk-road-samarkand-bukhara.webp': 0.3,
-  '/images/themes/trips/japan-cherry-blossom-trail.webp': 0.6,
+  '/images/themes/family/dubai-city-desert-getaway-15131322.webp': 0.3,
+  '/images/themes/adventure/vietnam-hanoi-halong-hoian-14434964.webp': 0.3,
   '/images/themes/trips/maldives-water-villa-retreat.webp': 0.3,
-  '/images/themes/trips/bhutan-happiness-trail.webp': 0.6,
-  '/images/themes/trips/nepal-kathmandu-pokhara.webp': 0.45,
-  '/bvali5.jpg': 0.45,
-  '/images/themes/trips/kerala-backwaters-hills.webp': 0.6,
+  '/images/themes/trips/bhutan-happiness-trail.webp': 0.3,
+  '/images/themes/trips/nepal-kathmandu-pokhara.webp': 0.3,
+  '/bvali5.jpg': 0.3,
+  '/images/themes/wellness/bhutan-happiness-trail-35594049.webp': 0.3,
+  '/images/themes/trips/kerala-backwaters-hills.webp': 0.3,
   '/images/themes/trips/sri-lanka-hill-country-coast.webp': 0.3,
 };
 

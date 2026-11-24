@@ -1,5 +1,5 @@
 /* 5 · Travel by theme, "Horizon" layout (ThemeHorizon.tsx): a stage of trip photos from the section's top edge, the
-   heading on them in a reserved band, and a low, flat cream curve the arch ring rises out of. */
+   heading as a glass pill at their top centre, and a low, flat cream curve the arch ring rises out of. */
 
 /* The theme tint (--theme-tint, set per active theme by ThemeHorizon.tsx) is the curve's colour; the 40px under the
    curve fades from it back to the page's cream. */
@@ -21,60 +21,62 @@
   pointer-events: none;
 }
 
-/* The heading band: the top 132px of the photos (96px on phones), laid over them and reserved for the eyebrow and the
-   heading; nothing else is placed in it. It takes no clicks, so the panels under it stay links. */
+/* The heading row: the photo's top 60px, holding only the heading pill, centred on the section 16px from the top. It
+   takes no clicks, so the panels under it stay links. */
 .band {
   position: absolute;
-  top: 0;
+  top: 16px;
   left: 0;
   right: 0;
   z-index: 6;
-  height: 132px;
+  display: flex;
+  justify-content: center;
   pointer-events: none;
 }
 
-.head {
+/* The pill: dark glass, one row (chip, then the heading), never wrapping; about 44px tall. --pill-bg: rgba(20,30,55,.38),
+   or .55 for a theme whose photo is too bright behind it (ThemeHorizon.tsx). */
+.pill {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding-block: 34px 0;
-  color: #fff;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 24px 6px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: var(--pill-bg, rgba(20, 30, 55, 0.38));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  transition: background-color 0.9s ease;
 }
 
-/* The same size as the page's "Handpicked Asia Deals" heading (.hd-heading, components/handpicked-deals.css), on one
-   line on desktop (the widest phrase, "wellness seekers", fits the column at every desktop width). */
-.h2 {
-  margin: 10px 0 0;
-  font-size: clamp(30px, 3.6vw, 46px);
-}
-
-@media (min-width: 901px) {
-  .h2 {
-    white-space: nowrap;
+@supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  .pill {
+    background: rgba(20, 30, 55, 0.62);
   }
 }
 
-/* The heading's stronger shade, for a theme whose photos are too bright behind it (--head-spot, set per theme in
-   ThemeHorizon.tsx; 0 = none): a soft-edged dark patch just behind the eyebrow and heading. */
-.head > div {
-  position: relative;
-  isolation: isolate;
+/* "TRAVEL BY THEME": the eyebrow, a small white chip with its text in the theme's dark colour. */
+.chip {
+  margin: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--theme-dark);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.9s ease;
 }
 
-.head > div::before {
-  content: '';
-  position: absolute;
-  inset: -18px -44px -16px -44px;
-  z-index: -1;
-  background: rgba(14, 24, 48, var(--head-spot, 0));
-  -webkit-mask: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent), linear-gradient(180deg, transparent, #000 18px, #000 calc(100% - 16px), transparent);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent), linear-gradient(180deg, transparent, #000 18px, #000 calc(100% - 16px), transparent);
-  mask-composite: intersect;
-  transition: background-color 0.9s ease;
-  pointer-events: none;
+/* "Trips for {phrase}": Marcellus 22px (17px on phones), white, the phrase in the light tint. */
+.pill .h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  text-shadow: none;
 }
 
 .stage {
@@ -125,7 +127,7 @@
 
 /* Desktop and tablet (wider than the 900px phone layout): the whole section (the stage, and the 40px fade under the
    curve) is exactly the screen's height under the stuck header, so it fits in one view. The stage takes all of it from
-   the top edge (at least 360px); the heading band lies over its top. useFrameAssist.ts keeps --hdr-h (the
+   the top edge (at least 360px); the heading pill lies over its top. useFrameAssist.ts keeps --hdr-h (the
    header's bottom edge) measured; 94px is the server render's. The stage is a size container, so the ring and curve
    shrink on short stages (below). Links that jump to the section land under the header (scroll-margin-top). */
 @media (min-width: 901px) {
@@ -139,10 +141,6 @@
     scroll-margin-top: var(--hdr-h);
   }
 
-  .band {
-    flex: none;
-  }
-
   .stage {
     container-type: size;
     flex: 1 1 auto;
@@ -154,13 +152,6 @@
      on the cream where the curve dips towards the edges. */
   .hz {
     height: max(20cqh, 145px);
-  }
-}
-
-/* Short windows: the heading higher in its band. The heading keeps its size, as the other section headings do. */
-@media (min-width: 901px) and (max-height: 779px) {
-  .head {
-    padding-block: 20px 0;
   }
 }
 
@@ -230,30 +221,33 @@
     display: none;
   }
 
-  /* 1. Heading band, on the photo */
-  .band {
-    height: 96px;
+  /* 1. Heading pill, on the photo: 17px. When the whole pill would be wider than the screen less 32px, the chip goes
+     and the pill is just the heading (data-fit, measured in ThemeHorizon.tsx; before that, below 480px wide, where it
+     never fits). */
+  .section .pill .h2 {
+    font-size: 17px;
   }
 
-  .head {
-    padding: 20px 16px 0;
+  .pill[data-fit='compact'] {
+    padding: 8px 18px;
   }
 
-  .head > div > p:first-child {
-    gap: 10px;
-    font-size: 10.5px;
+  .pill[data-fit='compact'] .chip {
+    display: none;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .pill:not([data-fit]) {
+    padding: 8px 18px;
   }
 
-  .head > div > p:first-child::before {
-    width: 26px;
+  .pill:not([data-fit]) .chip {
+    display: none;
   }
+}
 
-  .section .h2 {
-    margin-top: 8px;
-    font-size: 27px;
-    line-height: 1.15;
-    min-height: 1.15em;
-  }
+@media (max-width: 900px) {
 
   /* 2. Photo stage */
   .stage {
@@ -264,7 +258,7 @@
     display: none;
   }
 
-  /* The photo from the section's top: the 96px heading band, then the tabs and the trip text, as before. */
+  /* The photo from the section's top: the pill's 60px row, then the tabs and the trip text. */
   .mStage {
     display: block;
     position: relative;
@@ -313,23 +307,23 @@
     -webkit-user-drag: none;
   }
 
-  /* Under the tabs (96px band + tabs + 8px); with one trip (no tabs), 16px under the band. */
+  /* Under the tabs (60px pill row + 44px tabs + 8px); with one trip (no tabs), 4px under the pill's row. */
   .mText {
     position: relative;
     z-index: 2;
     display: block;
-    padding: 150px 16px 0;
+    padding: 112px 16px 0;
   }
 
   .mSingle .mText {
-    padding-top: 112px;
+    padding-top: 64px;
   }
 
   /* A stronger shade for a photo too bright behind the trip text (--spot per photo, as on desktop). */
   .mText::before {
     content: '';
     position: absolute;
-    inset: calc(var(--mt-top, 150px) - 14px) 0 -14px;
+    inset: calc(var(--mt-top, 112px) - 14px) 0 -14px;
     z-index: -1;
     background: rgba(14, 24, 48, var(--spot, 0));
     -webkit-mask: linear-gradient(180deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
@@ -338,21 +332,15 @@
   }
 
   .mSingle .mText::before {
-    --mt-top: 112px;
+    --mt-top: 64px;
   }
 
   .mTitle {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-    padding-bottom: 0.14em; /* keeps the last line's descenders unclipped (taken back by the margin) */
-    margin-bottom: -0.14em;
+    display: block;
     font-family: var(--font-marcellus), Georgia, serif;
     font-weight: 400;
     font-synthesis-weight: none;
-    font-size: 24px;
+    font-size: 22px;
     line-height: 1.22;
     color: #fff;
     text-shadow: 0 1px 12px rgba(14, 24, 48, 0.55);
@@ -385,7 +373,7 @@
 
   .mTabs {
     position: absolute;
-    top: 96px;
+    top: 60px;
     left: 16px;
     right: 16px;
     z-index: 4;
@@ -548,7 +536,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .section,
-  .band,
+  .pill,
+  .chip,
   .hz,
   .hzg,
   .mPanel,

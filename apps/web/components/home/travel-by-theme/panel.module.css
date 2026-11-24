@@ -1,8 +1,8 @@
 /* Travel by theme: the row of tall trip panels (FPanel.tsx). Sizes can be tuned through custom properties on .fp:
-   --pad-top, --pl (the trip block's left edge in its panel) and, under 900px, --mh, --mpad.
-   The photos start at the section's top edge, under the heading band (132px, ThemeHorizon.module.css); every trip block
-   starts 16px below it (--pad-top), so the trip names form one level row. Panel 1's block lines up with the page's
-   content column (the heading's left edge: container-av, 80rem wide with 2rem side padding; 1rem below 1024px). */
+   --pad-top and, under 900px, --mh, --mpad.
+   The photos start at the section's top edge; their top 60px row holds only the heading pill (ThemeHorizon.module.css).
+   Every trip block sits in its own panel's top-left corner, 28px from the left and 68px from the top (--pad-top), so
+   the trip names in a theme start at one height, below the pill's row. */
 
 .fp {
   position: absolute;
@@ -12,29 +12,16 @@
 }
 
 .fpan {
-  --pl: 28px;
   position: relative;
   flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
-  padding: var(--pad-top, 148px) 28px 0;
+  padding: var(--pad-top, 68px) 28px 0;
   color: #fff;
   text-decoration: none;
   transition: flex-grow 450ms cubic-bezier(0.22, 0.8, 0.2, 1);
   animation: rise 0.6s both;
   background: var(--panel-bg, #052943);
-}
-
-/* Panel 1: its trip block starts at the content column's left edge (cqw: the stage, a size container on desktop, is
-   as wide as the page). Set as the block's margin (.text), not the panel's padding, so the panels stay equal widths. */
-.fpan:first-child {
-  --pl: max(28px, calc((100cqw - var(--container-max)) / 2 + 2rem));
-}
-
-@media (max-width: 1023.98px) {
-  .fpan:first-child {
-    --pl: max(16px, calc((100cqw - var(--container-max)) / 2 + 1rem));
-  }
 }
 
 /* Hover (after the cursor rests 120ms, FPanel.tsx) or keyboard focus: the panel grows only slightly (1.12, about 4% of
@@ -80,15 +67,14 @@
 /* Text in the hero heading's style ("Discover Asia, Crafted Around You", components/home/Hero.tsx): Marcellus via
    the same --font-marcellus variable, 400, normal letter-spacing, line-height 1.1, white with amber #FEB112. The site
    loads Marcellus at 400 only, so the 500/600 weights below render as 400 (no synthetic bold: it smears). */
-/* The resting width less the side padding (--pl and 28px), kept while a neighbour widens, so the name wraps the same at
+/* The resting width less the side padding (28px each), kept while a neighbour widens, so the name wraps the same at
    rest and on hover (the name itself stops at 20ch, well inside a narrowed panel). */
 .text {
   position: relative;
   z-index: 2;
   display: block;
   width: fit-content;
-  max-width: calc(var(--rest-w, 100%) - var(--pl) - 28px);
-  margin-left: calc(var(--pl) - 28px);
+  max-width: calc(var(--rest-w, 100%) - 56px);
   font-family: var(--font-marcellus), Georgia, serif;
   font-synthesis-weight: none;
 }
@@ -108,17 +94,10 @@
   pointer-events: none;
 }
 
-/* At most two lines (the full name is in the title attribute); it wraps inside its own panel. The 0.14em of padding
-   (taken back by the margin) keeps the descenders of the last line (p, g, y) from being clipped. */
+/* The name wraps inside its own panel (the block keeps the panel's resting width, less its padding). */
 .title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-  font-size: 34px;
+  display: block;
+  font-size: 30px;
   font-weight: 400;
   font-style: normal;
   letter-spacing: normal;
