@@ -69,7 +69,7 @@
 .td-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(36px, 5.6vw, 68px);
+  font-size: var(--td-h); /* .td-top: clamp(32px, 4.9vw, 60px) */
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.015em;
@@ -139,46 +139,9 @@
   .td-trail { top: 0.5em; height: 0.34em; }
 }
 
-/* Short line, then the "included" pills. The swoosh hangs below the heading's box by --td-swoosh-drop (set from the
-   heading size), so the 26px gap is measured from the swoosh, not from the text. */
-.td-head { --td-h: clamp(36px, 5.6vw, 68px); --td-swoosh-drop: calc(var(--td-h) * 0.335); }
-.td-sub {
-  margin: calc(26px + var(--td-swoosh-drop)) auto 0;
-  font-family: var(--aj-sans), var(--font-body);
-  font-size: clamp(16px, 1.5vw, 19px);
-  font-weight: 500;
-  line-height: 1.4;
-  color: #052943;
-  text-wrap: balance;
-}
-@media (min-width: 768px) { .td-sub { white-space: nowrap; } }
-
-.td-incl-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 10px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--aj-sans), var(--font-body);
-}
-.td-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 13px 6px 9px;
-  border: 1px solid #E6DECF;
-  border-radius: 99px;
-  background: #FFFFFF;
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: #052943;
-}
-.td-pill svg { flex: none; width: 16px; height: 16px; }
-.td-incl-word { font-size: 13.5px; font-weight: 400; color: #4E6170; }
+/* The swoosh hangs below the heading's box by --td-swoosh-drop (set from the heading size), so the gap to the tabs
+   is measured from the swoosh, not from the text. */
+.td-top { --td-h: clamp(32px, 4.9vw, 60px); --td-swoosh-drop: calc(var(--td-h) * 0.335); }
 
 /* Intro, armed by JS only (the server HTML is the finished state) and played once per visit: the swoosh draws left
    to right, the trail fades in, the plane flies up the trail (JS, 550ms in, 900ms long), then the float starts. */
@@ -211,18 +174,20 @@
   .td-head.is-armed .td-jet { opacity: 1; }
 }
 
-/* Region tabs. Mobile keeps its one swipeable row; 26px below the subheading (22px + the row's 4px padding). */
-.td-tabs { margin-top: 22px; }
+/* Region tabs, directly under the heading: 14px from the swoosh (margin + the row's 4px top padding). Phones keep the
+   one sideways-scrolling row (16px side padding, no scrollbar); from 768px they wrap, centred. */
+.td-tabs { margin-top: calc(10px + var(--td-swoosh-drop)); column-gap: 8px; }
 .td-tab {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   gap: 7px;
-  padding: 9px 16px;
+  padding: 6px 13px;
   border: 1px solid #E6DECF;
   border-radius: 99px;
   background: #FFFFFF;
-  font-size: 13.5px;
+  font-size: 13px;
+  font-weight: 500;
   color: #052943;
   transition: background-color 200ms, border-color 200ms, color 200ms;
 }
@@ -230,6 +195,20 @@
 .td-tab.is-on { background: #FEB112; border-color: #FEB112; color: #052943; box-shadow: 0 10px 20px -12px rgba(254, 177, 18, 0.75); }
 .td-tab.is-on .td-tab-dot { background: #052943; }
 .td-tab-dot { width: 7px; height: 7px; border-radius: 50%; background: #FCB213; }
+
+/* One small line under the tabs (10px below them: 6px margin + the row's 4px bottom padding): muted, with what every
+   package includes in the dark ink. May wrap to two centred lines on phones. */
+.td-line {
+  margin: 6px auto 0;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-500);
+  text-align: center;
+  text-wrap: balance;
+}
+.td-line-incl { font-weight: 500; color: rgb(var(--ink-900-rgb)); }
 
 /* ---------- Card row ---------- */
 

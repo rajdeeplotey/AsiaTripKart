@@ -35,12 +35,28 @@ function listFor(tab: TabId): TrendingDestination[] {
   return TRENDING.filter((d) => d.region === tab);
 }
 
+/** What every package includes, as words for the line under the tabs: "hotels, sightseeing & transfers". */
+const included = ((l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} & ${l.at(-1)}` : (l[0] ?? '')))(
+  TRENDING_INCLUDED.map((s) => s.toLowerCase()),
+);
+
 /* 3 · Trending destinations */
 export function TrendingDestinations() {
   const [tab, setTab] = useState<TabId>('trending');
   const [row, setRow] = useState<HTMLUListElement | null>(null);
   const reduce = useReducedMotion();
   const list = listFor(tab);
+
+  // Phones: the tabs are one sideways-scrolling row; keep the active tab fully in view (16px from the row's edges).
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = tabsRef.current;
+    const on = el?.querySelector<HTMLElement>('.td-tab.is-on');
+    if (!el || !on || el.scrollWidth <= el.clientWidth) return;
+    const r = el.getBoundingClientRect(), c = on.getBoundingClientRect();
+    const dx = c.left < r.left + 16 ? c.left - r.left - 16 : c.right > r.right - 16 ? c.right - r.right + 16 : 0;
+    if (dx) el.scrollBy({ left: dx, behavior: reduce ? 'auto' : 'smooth' });
+  }, [tab, reduce]);
 
   // Scrolling never re-renders React: the arrows and the grab-cursor class are switched on the DOM directly, once per
   // frame and only when the start/end state changes; card width and the furthest scroll position are cached (re-read
@@ -263,7 +279,7 @@ export function TrendingDestinations() {
 
           <TrendingHeader />
 
-          <div role="group" aria-label="Filter destinations by region" className="td-tabs no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
+          <div ref={tabsRef} role="group" aria-label="Filter destinations by region" className="td-tabs no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
             {TRENDING_TABS.map((t) => {
               const on = t.id === tab;
               return (
@@ -280,10 +296,21 @@ export function TrendingDestinations() {
               );
             })}
           </div>
+
+          {/* One small line under the tabs: the week's most-booked note and what every package includes. */}
+          <p className="td-line">
+            Asia&rsquo;s most-booked holidays this week
+            {included && (
+              <>
+                {' · '}
+                <span className="td-line-incl">{included}</span> included
+              </>
+            )}
+          </p>
         </div>
 
-        {/* Tabs to the cards' number badges: 32px phones, 40px tablets, 48px desktop (margin + 4px tab padding + 20px row padding - 15px half badge). */}
-        <div ref={stage} className="relative mt-[23px] md:mt-[31px] lg:mt-[39px]">
+        {/* The line to the cards' number badges: 16px (10px margin + the row's 20px top padding - the badge's half height). */}
+        <div ref={stage} className="relative mt-[10px]">
           <button type="button" aria-label="Previous destinations" ref={prevBtn} disabled onClick={() => step(-1)} className={`${arrow} invisible opacity-0 left-1 lg:-left-5`}>
             <ChevronLeft aria-hidden className="h-5 w-5" />
           </button>
@@ -499,21 +526,6 @@ const TrendingHeader = memo(function TrendingHeader() {
           </span>
         </em>
       </h2>
-      <p className="td-sub">Asia&rsquo;s most-booked holidays this week</p>
-      {TRENDING_INCLUDED.length > 0 && (
-        <ul className="td-incl-row" aria-label="Included in every package">
-          {TRENDING_INCLUDED.map((label) => (
-            <li key={label} className="td-pill">
-              <svg viewBox="0 0 16 16" aria-hidden focusable="false">
-                <circle cx="8" cy="8" r="8" fill="#FCB213" />
-                <path d="M4.6 8.3 7 10.6l4.4-4.8" fill="none" stroke="#052943" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-              </svg>
-              {label}
-            </li>
-          ))}
-          <li className="td-incl-word">included</li>
-        </ul>
-      )}
     </header>
   );
 });
