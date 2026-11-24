@@ -162,13 +162,3 @@
 [data-dest-ornament] .pillGreen { color: var(--dest-theme-primary-dark); }
 /* Eyebrows are plain text labels: no mark before them (and so no gap), flush with the left edge. */
 [data-dest-ornament] .kicker::before { content: none; }
-/* Section headings end in a row of small eight-point stars in the tint-line colour (hidden on phones). The heading's
-   text is one flex item, so its words and spaces stay as they are. */
-@media (min-width: 760px) {
-  [data-dest-ornament] .h2 { display: flex; align-items: center; gap: 16px; }
-  [data-dest-ornament] .h2 > span { flex: 0 1 auto; min-width: 0; }
-  [data-dest-ornament] .orn {
-    display: block; flex: 1; min-width: 40px; height: 16px; background: var(--dest-theme-tint-line);
-    -webkit-mask: var(--dest-star-row) left center / 26px 16px space no-repeat; mask: var(--dest-star-row) left center / 26px 16px space no-repeat;
-  }
-}
