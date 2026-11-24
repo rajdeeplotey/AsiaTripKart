@@ -21,7 +21,7 @@ const COVERS = {
   vietnam: { file: 'veitnam.png', caption: 'Golden Bridge, Ba Na Hills', alt: 'The Golden Bridge held up by two giant stone hands in the Ba Na Hills near Da Nang, Vietnam', pos: 0.3, subject: 0.65 },
   // The owner's poster (public/dubaicover.png, 1490 × 1056): its own word DUBAI is the headline, shown whole and edge to
   // edge (ListingHero, fit 'poster', full), the hero block's top at 59% of its height, just under the word.
-  dubai: { file: '../dubaicover.png', src: '/dubaicover.png', caption: 'Dubai', alt: 'A sunset poster of Downtown Dubai: the Burj Khalifa rising through the word DUBAI in large white letters, with the city’s towers below', pos: 0.5, subject: 0.5, fit: 'poster', full: true, boxTop: 0.59, source: 'Owner-supplied cover image (public/dubaicover.png)' },
+  dubai: { file: '../dubaicover.png', src: '/dubaicover.png', caption: 'Dubai', alt: 'A sunset poster of Downtown Dubai: the Burj Khalifa rising through the word DUBAI in large white letters, with the city’s towers below', pos: 0.5, subject: 0.5, fit: 'poster', full: true, boxTop: 0.59, wordBottom: 0.519, source: 'Owner-supplied cover image (public/dubaicover.png)' },
   bali: { file: 'balii.png', caption: 'Ulun Danu Beratan, Bali', alt: 'The tiered shrines of Ulun Danu Beratan temple on Lake Beratan, Bali, behind red flowers', pos: 0.1, subject: 0.55 },
   maldives: { file: 'maldives.png', caption: 'Maldives', alt: 'A palm-fringed Maldives island with a white beach, a jetty and boats on a turquoise lagoon', pos: 0.3, subject: 0.6 },
   'sri-lanka': { file: 'shrilanka.png', caption: 'Sigiriya', alt: 'The Sigiriya rock fortress rising above green forest in Sri Lanka', pos: 0, subject: 0.5 },
@@ -49,7 +49,7 @@ const meta = async (c) => {
     focalSm: { fx: c.subject, fy: 0.5 },
     ...(c.fit ? { fit: c.fit } : {}),
     ...(c.top ? { top: c.top } : {}),
-    ...(c.full ? { full: true, boxTop: c.boxTop } : {}),
+    ...(c.full ? { full: true, boxTop: c.boxTop, ...(c.wordBottom ? { wordBottom: c.wordBottom } : {}) } : {}),
     ...(c.bg ? { bg: c.bg } : {}),
     credit: c.source ? { ...credit, source: c.source } : credit,
   };

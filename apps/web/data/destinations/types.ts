@@ -33,6 +33,9 @@ export type ImageMeta = {
    *  (phones: the tagline on the picture's bottom edge, the search bar across it, the buttons below). Dubai. */
   full?: boolean;
   boxTop?: number;
+  /** fit 'poster', full: where the poster's own big word ends, as a fraction of its height. On a short, wide window the
+   *  poster is scaled down just enough to keep the hero column below it (ListingHero, listing.module.css). */
+  wordBottom?: number;
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;
   credit: { photographer: string; profile: string | null; source: string; licence?: string };
