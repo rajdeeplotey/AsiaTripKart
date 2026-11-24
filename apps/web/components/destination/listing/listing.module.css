@@ -630,8 +630,11 @@
 /* "Best time" summary cards: a thin line border with the primary along the left, the title in ink. */
 .themed[data-dest-ornament] .tip { border: 1px solid var(--line); border-left: 3px solid var(--dest-theme-primary); }
 .themed[data-dest-ornament] .tip h3 { color: rgb(var(--ink-900-rgb)); }
-/* Facts strip: white card with a tint-line border, labels in the primary. */
-.themed[data-dest-ornament] .facts { border-color: var(--dest-theme-tint-line); box-shadow: 0 18px 32px -24px rgb(7 60 130 / .4); }
+/* Facts strip: white card with a tint-line border, labels in the primary. From 760px it overlaps the cover's bottom
+   edge with the shared rule (.facts, margin-top -32px) and keeps the shared card shadow, exactly as on Japan; phones
+   keep the soft blue shadow under the cover. */
+.themed[data-dest-ornament] .facts { border-color: var(--dest-theme-tint-line); }
+@media (max-width: 759.98px) { .themed[data-dest-ornament] .facts { box-shadow: 0 18px 32px -24px rgb(7 60 130 / .4); } }
 .themed[data-dest-ornament] .fact dt { color: var(--dest-theme-primary); }
 /* "Let us help you decide" (Results.tsx LeadCard as a block): the blue block (below), a gold eyebrow and heading
    word, and the gold button with dark text. */
@@ -651,10 +654,10 @@
 .heroPosterFull .posterCrumbs { top: 12px; }
 .heroPosterFull .posterCrumbs .crumbs ol { color: #fff; font-size: 12px; font-weight: 500; text-shadow: 0 1px 6px rgb(4 40 90 / .9), 0 0 2px rgb(4 40 90 / .8); }
 .heroPosterFull .posterCrumbs .crumbs a { color: #fff; }
-/* The column (tagline, search bar, buttons) over the water: centred, at most 640px wide, its bottom edge 3.2% of the
-   cover's height above the cover's bottom; 9px between its rows. Behind it only a soft shade over the cover's lowest
-   38%, so nothing covers the word or the sky. */
-.heroPosterFull .posterBox { top: auto; bottom: 3.2%; gap: 9px; width: min(640px, calc(100% - 32px)); }
+/* The column (tagline, search bar, buttons) over the water: centred, at most 640px wide, 9px between its rows. Its
+   bottom edge is 50px above the cover's bottom: the facts strip's 32px overlap plus 18px of clear space above it.
+   Behind it only a soft shade over the cover's lowest 38%, so nothing covers the word or the sky. */
+.heroPosterFull .posterBox { top: auto; bottom: calc(32px + 18px); gap: 9px; width: min(640px, calc(100% - 32px)); }
 .heroPosterFull .posterBox::before { display: none; }
 .posterWhole::after { content: ''; position: absolute; inset: 62% 0 0; background: linear-gradient(180deg, rgb(4 40 90 / 0), rgb(4 40 90 / .5)); pointer-events: none; }
 .heroPosterFull .posterTag { font-weight: 600; font-size: clamp(17px, 2vw, 27px); line-height: 1.2; letter-spacing: .01em; text-shadow: 0 2px 14px rgb(4 40 90 / .75); }
@@ -679,8 +682,6 @@
 .heroPosterFull .heroBtnPrimary { background: var(--dest-theme-accent, var(--brand-gold)); color: var(--dest-theme-accent-ink, rgb(var(--ink-900-rgb))); box-shadow: 0 8px 16px -8px rgb(255 170 40 / .8); }
 .heroPosterFull .heroBtnPrimary:hover { background: var(--dest-cta-hover, var(--brand-gold)); }
 .heroPosterFull .heroBtnGhost { border-color: var(--dest-theme-primary, #fff); background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: inset 0 0 0 .5px var(--dest-theme-primary, #fff); }
-/* The facts strip sits under the cover with an 18px gap (no overlap: this poster's water is the hero's ground). */
-.heroPosterFull + :global(#th-facts) .facts { margin-top: 18px; }
 /* Desktop and tablet (760px and wider): a window too short for the whole poster (cover taller than the window minus the
    header and 40px) caps the cover at that height; the picture, top-anchored, is cut at the bottom (the water) only. */
 @media (min-width: 760px) {
