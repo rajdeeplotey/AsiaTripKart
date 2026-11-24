@@ -1,5 +1,8 @@
 /* Travel by theme: the row of tall trip panels (FPanel.tsx). Sizes can be tuned through custom properties on .fp:
-   --pad and, under 900px, --mh, --mpad. */
+   --pad-top, --pl (the trip block's left edge in its panel) and, under 900px, --mh, --mpad.
+   The photos start at the section's top edge, under the heading band (132px, ThemeHorizon.module.css); every trip block
+   starts 16px below it (--pad-top), so the trip names form one level row. Panel 1's block lines up with the page's
+   content column (the heading's left edge: container-av, 80rem wide with 2rem side padding; 1rem below 1024px). */
 
 .fp {
   position: absolute;
@@ -9,16 +12,29 @@
 }
 
 .fpan {
+  --pl: 28px;
   position: relative;
   flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
-  padding: var(--pad, 30px 28px);
+  padding: var(--pad-top, 148px) 28px 0;
   color: #fff;
   text-decoration: none;
   transition: flex-grow 450ms cubic-bezier(0.22, 0.8, 0.2, 1);
   animation: rise 0.6s both;
   background: var(--panel-bg, #052943);
+}
+
+/* Panel 1: its trip block starts at the content column's left edge (cqw: the stage, a size container on desktop, is
+   as wide as the page). Set as the block's margin (.text), not the panel's padding, so the panels stay equal widths. */
+.fpan:first-child {
+  --pl: max(28px, calc((100cqw - var(--container-max)) / 2 + 2rem));
+}
+
+@media (max-width: 1023.98px) {
+  .fpan:first-child {
+    --pl: max(16px, calc((100cqw - var(--container-max)) / 2 + 1rem));
+  }
 }
 
 /* Hover (after the cursor rests 120ms, FPanel.tsx) or keyboard focus: the panel grows only slightly (1.12, about 4% of
@@ -47,44 +63,69 @@
   }
 }
 
+/* Shade for the text only, never a tint over the rest of the photo: a top shade across the whole row (each panel
+   carries its own copy, so they line up) for the heading, and a left shade on each panel behind its trip block.
+   --shade-l: the left shade's strength (1 = as specified), raised for a photo that is too bright behind the text. */
 .fpan::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(5, 41, 67, 0.88), rgba(5, 41, 67, 0.15) 46%, rgba(5, 41, 67, 0.3));
-}
-
-/* Photos with their own sunset colours (Img.clear): dark only behind the trip text, gone by 45% of the panel's height,
-   so the rest of the photo shows in its real colours. */
-.clear::before {
-  background: linear-gradient(180deg, rgba(5, 41, 67, 0.8), rgba(5, 41, 67, 0.5) 20%, rgba(5, 41, 67, 0) 45%);
+  --k: var(--shade-l, 1);
+  background:
+    linear-gradient(180deg, rgba(14, 24, 48, 0.45) 0, rgba(14, 24, 48, 0) 34%),
+    linear-gradient(100deg, rgba(14, 24, 48, calc(0.7 * var(--k))) 0, rgba(14, 24, 48, calc(0.35 * var(--k))) 30%, rgba(14, 24, 48, 0) 58%);
 }
 
 /* Text in the hero heading's style ("Discover Asia, Crafted Around You", components/home/Hero.tsx): Marcellus via
    the same --font-marcellus variable, 400, normal letter-spacing, line-height 1.1, white with amber #FEB112. The site
    loads Marcellus at 400 only, so the 500/600 weights below render as 400 (no synthetic bold: it smears). */
-/* The resting width less the side padding (28px each), kept while a neighbour widens, so the name wraps the same at
+/* The resting width less the side padding (--pl and 28px), kept while a neighbour widens, so the name wraps the same at
    rest and on hover (the name itself stops at 20ch, well inside a narrowed panel). */
 .text {
   position: relative;
   z-index: 2;
   display: block;
-  width: calc(var(--rest-w, 100%) - 56px);
+  width: fit-content;
+  max-width: calc(var(--rest-w, 100%) - var(--pl) - 28px);
+  margin-left: calc(var(--pl) - 28px);
   font-family: var(--font-marcellus), Georgia, serif;
   font-synthesis-weight: none;
 }
 
+/* The panel's stronger shade, for a photo too bright behind its trip block (--spot, set per photo in FPanel.tsx; 0 =
+   none): a soft-edged dark patch just behind the block, so the rest of the photo keeps its own colours. */
+.text::before {
+  content: '';
+  position: absolute;
+  inset: -22px -40px -24px -40px;
+  z-index: -1;
+  background: rgba(14, 24, 48, var(--spot, 0));
+  -webkit-mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent), linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 24px), transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent), linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 24px), transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* At most two lines (the full name is in the title attribute); it wraps inside its own panel. The 0.14em of padding
+   (taken back by the margin) keeps the descenders of the last line (p, g, y) from being clipped. */
 .title {
-  display: block;
-  font-size: clamp(22px, 2vw, 28px);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  font-size: 34px;
   font-weight: 400;
   font-style: normal;
   letter-spacing: normal;
   line-height: 1.1;
   max-width: 20ch;
   color: #fff;
-  text-shadow: 0 1px 12px rgba(5, 41, 67, 0.55);
+  text-shadow: 0 1px 12px rgba(14, 24, 48, 0.55);
 }
 
 /* "Vietnam:" — the part of the name before a colon, in the hero's amber (like "Asia,"). */
@@ -97,7 +138,7 @@
   margin-top: 8px;
   font-size: 14.5px;
   font-weight: 400;
-  text-shadow: 0 1px 12px rgba(5, 41, 67, 0.55);
+  text-shadow: 0 1px 12px rgba(14, 24, 48, 0.55);
 }
 
 .price strong {
@@ -106,13 +147,14 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* "View trip": a white pill, its text in the theme's dark colour. */
 .pill {
   display: inline-block;
   margin-top: 14px;
   padding: 8px 15px;
   border-radius: 99px;
-  background: #fcb213;
-  color: #052943;
+  background: #fff;
+  color: var(--theme-dark, #052943);
   font-style: normal;
   font-weight: 500;
   font-size: 13px;
@@ -162,18 +204,6 @@
   .pill {
     margin-top: 8px;
     padding: 5px 12px;
-  }
-}
-
-/* On a short desktop stage (under 600px; the stage is the size container, phones have none) a long trip name stops at
-   two lines, so it stays clear of the ring; the full name is in the title attribute. */
-@container (max-height: 599px) {
-  .title {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
   }
 }
 

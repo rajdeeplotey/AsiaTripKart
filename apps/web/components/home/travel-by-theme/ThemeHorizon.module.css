@@ -1,8 +1,8 @@
-/* 5 · Travel by theme, "Horizon" layout (ThemeHorizon.tsx): heading, a dark stage of trip panels, and a low cream
-   curve the arch ring rises out of. */
+/* 5 · Travel by theme, "Horizon" layout (ThemeHorizon.tsx): a stage of trip photos from the section's top edge, the
+   heading on them in a reserved band, and a low, flat cream curve the arch ring rises out of. */
 
-/* The theme tint (--theme-tint, set per active theme by ThemeHorizon.tsx) runs from the top of the heading band to the
-   bottom of the curve; the 40px under the curve fades from it back to the page's cream. */
+/* The theme tint (--theme-tint, set per active theme by ThemeHorizon.tsx) is the curve's colour; the 40px under the
+   curve fades from it back to the page's cream. */
 .section {
   position: relative;
   padding-bottom: 40px;
@@ -21,9 +21,16 @@
   pointer-events: none;
 }
 
+/* The heading band: the top 132px of the photos (96px on phones), laid over them and reserved for the eyebrow and the
+   heading; nothing else is placed in it. It takes no clicks, so the panels under it stay links. */
 .band {
-  background-color: var(--theme-tint);
-  transition: background-color 0.9s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  height: 132px;
+  pointer-events: none;
 }
 
 .head {
@@ -32,14 +39,42 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px 24px;
-  padding-block: 34px 26px;
-  color: #052943;
+  padding-block: 34px 0;
+  color: #fff;
 }
 
-/* The same size as the page's "Handpicked Asia Deals" heading (.hd-heading, components/handpicked-deals.css). */
+/* The same size as the page's "Handpicked Asia Deals" heading (.hd-heading, components/handpicked-deals.css), on one
+   line on desktop (the widest phrase, "wellness seekers", fits the column at every desktop width). */
 .h2 {
   margin: 10px 0 0;
   font-size: clamp(30px, 3.6vw, 46px);
+}
+
+@media (min-width: 901px) {
+  .h2 {
+    white-space: nowrap;
+  }
+}
+
+/* The heading's stronger shade, for a theme whose photos are too bright behind it (--head-spot, set per theme in
+   ThemeHorizon.tsx; 0 = none): a soft-edged dark patch just behind the eyebrow and heading. */
+.head > div {
+  position: relative;
+  isolation: isolate;
+}
+
+.head > div::before {
+  content: '';
+  position: absolute;
+  inset: -18px -44px -16px -44px;
+  z-index: -1;
+  background: rgba(14, 24, 48, var(--head-spot, 0));
+  -webkit-mask: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent), linear-gradient(180deg, transparent, #000 18px, #000 calc(100% - 16px), transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent), linear-gradient(180deg, transparent, #000 18px, #000 calc(100% - 16px), transparent);
+  mask-composite: intersect;
+  transition: background-color 0.9s ease;
+  pointer-events: none;
 }
 
 .stage {
@@ -50,13 +85,15 @@
   background: #052943;
 }
 
+/* The curve: the top of a wide, flat ellipse (150% of the stage's width), so it rises only gently towards the centre.
+   Its height is set below (desktop). */
 .hz {
   position: absolute;
-  left: -6%;
-  right: -6%;
+  left: -25%;
+  right: -25%;
   bottom: 0;
   z-index: 4;
-  height: 196px;
+  height: 145px;
   background-color: var(--theme-tint);
   transition: background-color 0.9s ease;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
@@ -77,7 +114,7 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 24px;
   align-items: end;
-  padding-bottom: 22px;
+  padding-bottom: 16px;
 }
 
 .ring {
@@ -86,9 +123,9 @@
   margin-inline: auto;
 }
 
-/* Desktop and tablet (wider than the 900px phone layout): the whole section (heading band, stage, and the 40px fade
-   under the curve) is exactly the screen's height under the stuck header, so it fits in one view. It is a column: the
-   band keeps its natural height and the stage takes the rest (at least 360px). useFrameAssist.ts keeps --hdr-h (the
+/* Desktop and tablet (wider than the 900px phone layout): the whole section (the stage, and the 40px fade under the
+   curve) is exactly the screen's height under the stuck header, so it fits in one view. The stage takes all of it from
+   the top edge (at least 360px); the heading band lies over its top. useFrameAssist.ts keeps --hdr-h (the
    header's bottom edge) measured; 94px is the server render's. The stage is a size container, so the ring and curve
    shrink on short stages (below). Links that jump to the section land under the header (scroll-margin-top). */
 @media (min-width: 901px) {
@@ -113,16 +150,17 @@
     min-height: 360px;
   }
 
+  /* About 20% of the photo's height at the centre, but at least 145px, so the theme name and price at the left stay
+     on the cream where the curve dips towards the edges. */
   .hz {
-    height: 230px;
+    height: max(20cqh, 145px);
   }
 }
 
-/* Short windows: a tighter heading band (the stage gets the room). The heading keeps its size, as the other section
-   headings do. */
+/* Short windows: the heading higher in its band. The heading keeps its size, as the other section headings do. */
 @media (min-width: 901px) and (max-height: 779px) {
   .head {
-    padding-block: 20px 16px;
+    padding-block: 20px 0;
   }
 }
 
@@ -139,12 +177,9 @@
   }
 }
 
-/* A stage under 600px tall keeps the smaller ring and curve, so the ring stays clear of the trip names above it. */
-@container (max-height: 599px) {
-  .hz {
-    height: 196px;
-  }
-
+/* A stage under 739px tall (the photo now runs under the heading, so this is the old 600px stage plus the heading
+   band) keeps the smaller ring, so each window size shows the same ring as before and it stays clear of the trip text. */
+@container (max-height: 738px) {
   .ring {
     --arch-cw: 126px;
     --arch-ch: 186px;
@@ -157,7 +192,7 @@
 
 .name {
   margin: 0;
-  font-size: clamp(34px, 3.6vw, 52px);
+  font-size: clamp(30px, 3.2vw, 46px);
 }
 
 .price {
@@ -195,9 +230,13 @@
     display: none;
   }
 
-  /* 1. Heading band */
+  /* 1. Heading band, on the photo */
+  .band {
+    height: 96px;
+  }
+
   .head {
-    padding: 20px 16px 14px;
+    padding: 20px 16px 0;
   }
 
   .head > div > p:first-child {
@@ -225,10 +264,11 @@
     display: none;
   }
 
+  /* The photo from the section's top: the 96px heading band, then the tabs and the trip text, as before. */
   .mStage {
     display: block;
     position: relative;
-    height: 300px;
+    height: 396px;
     overflow: hidden;
     background: #052943;
     touch-action: pan-y;
@@ -256,17 +296,15 @@
     -webkit-user-drag: none;
   }
 
+  /* Shade behind the heading and the trip text only (they run the full width here), gone by 75% of the height. */
   .mLink::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(180deg, rgba(5, 41, 67, 0.9), rgba(5, 41, 67, 0.2) 52%, rgba(5, 41, 67, 0.25));
-  }
-
-  /* Photos with their own sunset colours (Img.clear): dark only behind the trip text, gone by 45% of the height. */
-  .mClear::before {
-    background: linear-gradient(180deg, rgba(5, 41, 67, 0.82), rgba(5, 41, 67, 0.5) 22%, rgba(5, 41, 67, 0) 45%);
+    background:
+      linear-gradient(180deg, rgba(14, 24, 48, 0.62) 0, rgba(14, 24, 48, 0.5) 50%, rgba(14, 24, 48, 0) 75%),
+      linear-gradient(100deg, rgba(14, 24, 48, 0.45) 0, rgba(14, 24, 48, 0.2) 30%, rgba(14, 24, 48, 0) 58%);
   }
 
   .mImg {
@@ -275,26 +313,49 @@
     -webkit-user-drag: none;
   }
 
+  /* Under the tabs (96px band + tabs + 8px); with one trip (no tabs), 16px under the band. */
   .mText {
     position: relative;
     z-index: 2;
     display: block;
-    padding: 50px 16px 0;
+    padding: 150px 16px 0;
   }
 
   .mSingle .mText {
-    padding-top: 20px;
+    padding-top: 112px;
+  }
+
+  /* A stronger shade for a photo too bright behind the trip text (--spot per photo, as on desktop). */
+  .mText::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--mt-top, 150px) - 14px) 0 -14px;
+    z-index: -1;
+    background: rgba(14, 24, 48, var(--spot, 0));
+    -webkit-mask: linear-gradient(180deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+    mask: linear-gradient(180deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+    pointer-events: none;
+  }
+
+  .mSingle .mText::before {
+    --mt-top: 112px;
   }
 
   .mTitle {
-    display: block;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    padding-bottom: 0.14em; /* keeps the last line's descenders unclipped (taken back by the margin) */
+    margin-bottom: -0.14em;
     font-family: var(--font-marcellus), Georgia, serif;
     font-weight: 400;
     font-synthesis-weight: none;
-    font-size: 22px;
+    font-size: 24px;
     line-height: 1.22;
     color: #fff;
-    text-shadow: 0 1px 12px rgba(5, 41, 67, 0.55);
+    text-shadow: 0 1px 12px rgba(14, 24, 48, 0.55);
   }
 
   .mPrice {
@@ -315,8 +376,8 @@
     margin-top: 10px;
     padding: 8px 14px;
     border-radius: 99px;
-    background: #fcb213;
-    color: #052943;
+    background: #fff;
+    color: var(--theme-dark);
     font-style: normal;
     font-size: 12.5px;
     font-weight: 600;
@@ -324,7 +385,7 @@
 
   .mTabs {
     position: absolute;
-    top: 4px;
+    top: 96px;
     left: 16px;
     right: 16px;
     z-index: 4;
@@ -357,15 +418,15 @@
   }
 
   .mTab[aria-selected='true'] {
-    color: #fcb213;
+    color: var(--theme-light);
   }
 
   .mTab[aria-selected='true']::before {
-    background: #fcb213;
+    background: var(--theme-light);
   }
 
   .mTab:focus-visible {
-    outline: 2px solid #fcb213;
+    outline: 2px solid var(--theme-light);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -376,7 +437,7 @@
     right: -22%;
     bottom: -1px;
     z-index: 3;
-    height: 74px;
+    height: 56px;
     background-color: var(--theme-tint);
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
     box-shadow: 0 -18px 34px -20px rgba(5, 41, 67, 0.85);

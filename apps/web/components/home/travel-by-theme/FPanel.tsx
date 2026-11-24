@@ -1,9 +1,34 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type ComponentProps, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type PointerEvent } from 'react';
 import { restBox, useFocalFit } from './focalFit';
 import type { PanelItem } from './useThemeStage';
 import p from './panel.module.css';
+
+/**
+ * Stronger shade behind the trip text, per photo (--spot: the alpha of a soft dark patch just behind the text block,
+ * panel.module.css .text::before; phones: .mText::before). Only for photos too bright behind white text under the
+ * section's standard shades: each value is the lowest that keeps the trip name and price at 4.5:1 or more (measured
+ * against the brightest 10% of the background behind each line, at 1920, 1440, 1280 and 390 wide). Photos not listed
+ * need none.
+ */
+export const TEXT_SHADE: Record<string, number> = {
+  '/images/honeymoon/phuket-krabi-island-hopper.webp': 0.6,
+  '/images/honeymoon/bali-ubud-seminyak-escape.webp': 0.3,
+  '/images/honeymoon/maldives-water-villa-retreat.webp': 0.45,
+  '/images/themes/trips/phuket-krabi-island-hopper.webp': 0.6,
+  '/images/themes/trips/vietnam-hanoi-halong-hoian.webp': 0.45,
+  '/images/themes/family/dubai-city-desert-getaway-15131322.webp': 0.45,
+  '/images/themes/adventure/vietnam-hanoi-halong-hoian-14434964.webp': 0.7,
+  '/images/themes/trips/silk-road-samarkand-bukhara.webp': 0.3,
+  '/images/themes/trips/japan-cherry-blossom-trail.webp': 0.6,
+  '/images/themes/trips/maldives-water-villa-retreat.webp': 0.3,
+  '/images/themes/trips/bhutan-happiness-trail.webp': 0.6,
+  '/images/themes/trips/nepal-kathmandu-pokhara.webp': 0.45,
+  '/bvali5.jpg': 0.45,
+  '/images/themes/trips/kerala-backwaters-hills.webp': 0.6,
+  '/images/themes/trips/sri-lanka-hill-country-coast.webp': 0.3,
+};
 
 /** Like the hero's "Discover Asia,": the part before a colon ("Vietnam:") in amber, the rest in white. */
 function TwoTone({ title }: { title: string }) {
@@ -70,7 +95,7 @@ export function FPanel({
       ref={panelRef}
       href={item.href}
       prefetch={false}
-      className={`${p.fpan} ${item.img.clear ? p.clear : ''} ${on ? p.on : ''}`}
+      className={`${p.fpan} ${on ? p.on : ''}`}
       style={{ animationDelay: `${index * 110}ms` }}
       {...linkProps}
       onPointerEnter={enter}
@@ -92,7 +117,7 @@ export function FPanel({
           style={focal ? { objectPosition: `${focal.fx * 100}% ${focal.fy * 100}%` } : focus ? { objectPosition: focus } : undefined}
         />
       </span>
-      <span ref={textRef} className={p.text}>
+      <span ref={textRef} className={p.text} style={TEXT_SHADE[src] ? ({ '--spot': TEXT_SHADE[src] } as CSSProperties) : undefined}>
         <b className={p.title} title={item.title}>
           <TwoTone title={item.title} />
         </b>

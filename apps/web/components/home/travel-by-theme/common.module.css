@@ -12,7 +12,7 @@
 
 /* --theme-accent and --theme-tint are set on the section by ThemeHorizon.tsx, per active theme. */
 
-/* "TRAVEL BY THEME", in the theme's accent, after a short line of the same colour. */
+/* "TRAVEL BY THEME", on the photo in a light tint of the theme colour, after a short line of the same colour. */
 .eyebrow {
   display: flex;
   align-items: center;
@@ -22,7 +22,8 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--theme-accent);
+  color: var(--theme-light);
+  text-shadow: 0 1px 10px rgba(14, 24, 48, 0.55);
   transition: color 0.9s ease;
 }
 
@@ -35,13 +36,14 @@
   background: currentColor;
 }
 
-/* The heading, in the hero heading's font (Marcellus, --font-marcellus). */
+/* The heading, in the hero heading's font (Marcellus, --font-marcellus): white on the photo, with a soft shadow. */
 .h2 {
   font-family: var(--font-marcellus), Georgia, serif;
   font-style: normal;
   font-weight: 400;
   line-height: 1.1;
-  color: #052943;
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(14, 24, 48, 0.5);
 }
 
 /* "Trips for {who}": all nine phrases in one grid cell, so the slot is always as wide as the widest one (and wraps
@@ -61,11 +63,11 @@
   visibility: hidden;
 }
 
-/* The active phrase: the theme's accent, with a thin half-strength line under it, exactly as wide as the words. */
+/* The active phrase: a light tint of the theme colour, with a thin line under it, exactly as wide as the words. */
 .mark {
   position: relative;
   display: inline-block;
-  color: var(--theme-accent);
+  color: var(--theme-light);
 }
 
 .mark::after {
@@ -76,8 +78,8 @@
   bottom: -0.1em;
   height: calc(3px + clamp(0px, (1em - 36px) * 1000, 1px)); /* 4px above a 36px heading, 3px at or below */
   border-radius: 3px;
-  background-color: var(--theme-accent);
-  opacity: 0.5;
+  background-color: var(--theme-light);
+  opacity: 0.7;
   transform-origin: left;
 }
 
@@ -153,24 +155,24 @@
   transform: translateY(8px);
 }
 
-/* The dark green "See all … trips" button. */
+/* The "See all … trips" button: a solid pill in the theme's colour (--theme-btn), white text; darker on hover. */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   border-radius: 99px;
-  background: var(--brand-primary-800);
+  background: var(--theme-btn);
   color: #fff;
   font-family: var(--font-marcellus), Georgia, serif;
   font-synthesis-weight: none;
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, color 0.9s ease;
 }
 
 .btn:hover {
-  background: var(--brand-primary);
+  background: var(--theme-dark);
 }
 
 .btn:focus-visible {

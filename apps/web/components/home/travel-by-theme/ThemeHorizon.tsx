@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import { ArchRing } from './ArchRing';
 import type { Img, ThemeView } from './data';
-import { FPanel } from './FPanel';
+import { FPanel, TEXT_SHADE } from './FPanel';
 import { panelItems, useSwap, useThemeStage, type PanelItem } from './useThemeStage';
 import { useFrameAssist } from './useFrameAssist';
 import { useQuickFade } from './quickFade';
@@ -16,22 +16,32 @@ import s from './ThemeHorizon.module.css';
 /**
  * Travel by theme ("Horizon"): the active theme's top three packages as full-height panels, with the arch ring of
  * the nine themes rising out of a low cream curve at the bottom. The ring turns by arrows, taps, swipes and every 5 s.
- * The heading band, the curve and (on phones) the block under the panels take a soft tint of the active theme.
+ * The photos start at the section's top edge: the heading sits on them, in a reserved band (132px, 96px on phones),
+ * and every trip block starts 16px under that band. The curve and (on phones) the block under the panels take a soft
+ * tint of the active theme.
  */
 
-/** Per theme: [--theme-tint (background of the heading band and curve), --theme-accent (name, eyebrow, highlight)]. */
-const COLOURS: Record<string, [tint: string, accent: string]> = {
-  honeymoon: ['#FBEDEC', '#C2456B'],
-  family: ['#FFF6DC', '#D9620C'],
-  adventure: ['#EDF4E7', '#2F6B3F'],
-  luxury: ['#F5EDD8', '#A97F24'],
-  pilgrimage: ['#FBEFDB', '#A3441C'],
-  wellness: ['#E8F4EE', '#1F7A6B'],
-  festival: ['#FFEEDF', '#C2337A'],
-  wildlife: ['#F0F2DD', '#55691B'],
-  cruise: ['#E6F1F9', '#1B6CA8'],
+/**
+ * Per theme: tint (--theme-tint: the cream curve and the block under it), accent (--theme-accent: the theme name and
+ * price on the cream), light (--theme-light: a light tint of the accent for the eyebrow, the heading's phrase and its
+ * line on the photo), dark (--theme-dark: "View trip" text on its white pill) and btn (--theme-btn: the "See all …
+ * trips" pill under white text; the accent itself, a shade deeper for Family and Luxury, whose accents give white text
+ * under 4.5:1). head (--head-spot): a stronger shade behind the heading, for themes whose first photos are too bright
+ * there (the lowest value that keeps the eyebrow at 4.5:1 and the large heading at 3:1; others need none).
+ */
+type Colours = { tint: string; accent: string; light: string; dark: string; btn?: string; head?: number };
+const COLOURS: Record<string, Colours> = {
+  honeymoon: { tint: '#FBEDEC', accent: '#C2456B', light: '#FFC6D6', dark: '#8E2747', head: 0.3 },
+  family: { tint: '#FFF6DC', accent: '#D9620C', light: '#FFD0A8', dark: '#9A430A', btn: '#B44F08', head: 0.45 },
+  adventure: { tint: '#EDF4E7', accent: '#2F6B3F', light: '#C4EBC9', dark: '#1F4A2B', head: 0.3 },
+  luxury: { tint: '#F5EDD8', accent: '#A97F24', light: '#F6DE9E', dark: '#6E5214', btn: '#8A6618' },
+  pilgrimage: { tint: '#FBEFDB', accent: '#A3441C', light: '#FFCBB0', dark: '#74300F', head: 0.3 },
+  wellness: { tint: '#E8F4EE', accent: '#1F7A6B', light: '#B5EEDF', dark: '#145247', head: 0.3 },
+  festival: { tint: '#FFEEDF', accent: '#C2337A', light: '#FFC4DB', dark: '#8C1F55' },
+  wildlife: { tint: '#F0F2DD', accent: '#55691B', light: '#DDEBA6', dark: '#3A4812' },
+  cruise: { tint: '#E6F1F9', accent: '#1B6CA8', light: '#BFE0FA', dark: '#114B76' },
 };
-const FALLBACK: [string, string] = ['#FBEDEC', '#C2456B'];
+const FALLBACK = COLOURS.honeymoon!;
 
 /** "Vietnam: Hanoi…" with the part before the colon in amber, as on the desktop panels. */
 function TwoTone({ title }: { title: string }) {
@@ -91,7 +101,7 @@ function PhoneTrips({ items, fallback, link }: { items: PanelItem[]; fallback: T
             <Link
               href={it.href}
               prefetch={false}
-              className={img.clear ? `${s.mLink} ${s.mClear}` : s.mLink}
+              className={s.mLink}
               tabIndex={on ? 0 : -1}
               {...props}
               onClick={(e) => {
@@ -104,7 +114,7 @@ function PhoneTrips({ items, fallback, link }: { items: PanelItem[]; fallback: T
               }}
             >
               <Image src={img.src} alt="" fill sizes={phoneSizes(img)} quality={img.quality} placeholder={img.blur ? 'blur' : 'empty'} blurDataURL={img.blur} loading="lazy" fetchPriority={on ? 'high' : 'low'} className={s.mImg} style={pos ? { objectPosition: pos } : undefined} />
-              <span className={s.mText}>
+              <span className={s.mText} style={TEXT_SHADE[img.src] ? ({ '--spot': TEXT_SHADE[img.src] } as CSSProperties) : undefined}>
                 <b className={s.mTitle}>
                   <TwoTone title={it.title} />
                 </b>
@@ -210,8 +220,15 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
   const items = panelItems(theme, 3);
   const sizes = panelSizes(items.length);
   usePreloadNeighbours(themes, stage.active, stage.rootRef);
-  const [tint, accent] = COLOURS[theme.slug] ?? FALLBACK;
-  const vars = { '--theme-tint': tint, '--theme-accent': accent } as CSSProperties;
+  const col = COLOURS[theme.slug] ?? FALLBACK;
+  const vars = {
+    '--theme-tint': col.tint,
+    '--theme-accent': col.accent,
+    '--theme-light': col.light,
+    '--theme-dark': col.dark,
+    '--theme-btn': col.btn ?? col.accent,
+    '--head-spot': col.head ?? 0,
+  } as CSSProperties;
 
   // Desktop: the stage fits the screen under the header (--hdr-h, --band-h), and a scroll that stops with the section
   // nearly in place is finished so it sits exactly under the header.
