@@ -109,8 +109,6 @@ export const dubai: DestinationConfig = {
     tintLine: '#CADFF6', pageBg: '#FFFDF8', headingFont: 'reem-kufi', cover: true, ornament: 'star',
   },
   resultsHeading: { title: 'Choose your', accent: 'journey' },
-  // The Arabic name, used once as a pale decorative mark behind "One city, three worlds" (no other Arabic text).
-  nativeName: { text: 'دبي', lang: 'ar' },
   // "One city, three worlds" (after the trips, in place of Discover), on the photos of the old Discover mosaic.
   worlds: {
     title: 'One city,',

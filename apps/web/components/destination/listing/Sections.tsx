@@ -85,8 +85,7 @@ export function WhyBook({ d }: { d: DestinationData }) {
 
 /**
  * "One city, three worlds" (themed page, config.worlds; Dubai): the Discover intro on the left, one pointed-arch photo
- * card per "world" on the right, and the destination's name in its own script as one pale decorative mark. It takes
- * Discover's place and its #discover anchor.
+ * card per "world" on the right. It takes Discover's place and its #discover anchor.
  */
 export function Worlds({ d }: { d: DestinationData }) {
   const { config, images } = d;
@@ -95,7 +94,6 @@ export function Worlds({ d }: { d: DestinationData }) {
   const [first, ...rest] = config.discover.intro;
   return (
     <section id="discover" className={`container-av ${s.section} ${s.worldsWrap}`} aria-labelledby="discover-title">
-      {config.nativeName && <span className={s.worldsMark} lang={config.nativeName.lang} aria-hidden>{config.nativeName.text}</span>}
       <div>
         <p className={u.kicker}>{`Discover ${config.name}`}</p>
         <h2 id="discover-title" className={u.h2}><span>{`${w.title} `}<em>{w.accent}</em></span><i className={u.orn} aria-hidden /></h2>

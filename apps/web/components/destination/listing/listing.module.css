@@ -751,12 +751,6 @@
 /* ── "One city, three worlds" (Sections.tsx Worlds; Dubai): the intro on the left, three pointed-arch photo cards ── */
 .worldsWrap { position: relative; isolation: isolate; display: grid; gap: 28px; }
 @media (min-width: 1024px) { .worldsWrap { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 34px; align-items: center; } }
-/* The destination's name in its own script, very pale, behind the top right (decoration; hidden on phones). */
-.worldsMark {
-  position: absolute; right: -30px; top: -20px; z-index: -1; font: 700 150px/1 var(--font-display), serif;
-  color: var(--dest-theme-accent, var(--brand-gold)); opacity: .18; pointer-events: none; user-select: none;
-}
-@media (max-width: 759.98px) { .worldsMark { display: none; } }
 .worlds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 640px) { .worlds { gap: 12px; } }
 .world {
