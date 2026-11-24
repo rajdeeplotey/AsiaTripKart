@@ -18,11 +18,15 @@
       "full": true,
       "poster": {
         "bg": "#D98B6A",
-        "whole": true,
-        "colBottom": 0.065,
+        "cut": 44,
+        "tip": {
+          "y": 0.1348,
+          "gap": 40
+        },
+        "colBottom": 52,
         "shade": "rgb(40 15 10 / .62)",
         "shadeFrom": "rgb(40 15 10 / 0)",
-        "shadeHeight": 0.3,
+        "shadeHeight": 0.34,
         "block": "linear-gradient(180deg, color-mix(in srgb, var(--dest-theme-primary) 85%, var(--dest-theme-primary-dark)), var(--dest-theme-primary-dark))",
         "lightButtons": true,
         "tagShade": 0.8,

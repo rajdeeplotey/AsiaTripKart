@@ -114,14 +114,17 @@ export function ListingHero({ d }: { d: DestinationData }) {
     // centred column along its bottom. Phones: the picture alone, the column in a block under it. The picture is the
     // headline, so the H1 is for search engines and screen readers only. A destination's own cover values (hero.poster)
     // become CSS variables; without them the cover is Dubai's.
-    // poster.whole (Thailand): no height cap, so the whole picture always shows; poster.colBottom: the column's bottom
-    // edge as a share of the cover's height above its bottom edge.
+    // poster.tip (Thailand): when the window cuts the picture, its subject's top (tip.y of the picture's height) sits
+    // tip.gap px below the cover's top at every width. The picture is drawn at the cover's full width, so its drawn
+    // height is 100cqw / ratio (the photo wrapper is a size container); its top edge goes to gap − y × that height,
+    // kept between 0 and (cover − picture) height, so only spare sky is cut at the top and the rest comes off the bottom.
     const [lead = '', ...rest] = config.heading.accentWords.split(' ');
     const pv = hero.poster;
     const vars: Record<string, string> = { '--poster-r': (hero.width / hero.height).toFixed(4) };
     if (pv?.bg) vars['--cover-bg'] = pv.bg;
-    if (pv?.whole) vars['--cover-max'] = 'none';
-    if (pv?.colBottom !== undefined) vars['--cover-col-bottom'] = `${Math.round(pv.colBottom * 1000) / 10}%`;
+    if (pv?.cut !== undefined) vars['--cover-cut'] = `${pv.cut}px`;
+    if (pv?.tip) vars['--cover-pos'] = `50% clamp(100cqh - 100cqw / var(--poster-r), ${pv.tip.gap}px - ${pv.tip.y} * 100cqw / var(--poster-r), 0px)`;
+    if (pv?.colBottom !== undefined) vars['--cover-col-bottom'] = `${pv.colBottom}px`;
     if (pv?.shade) vars['--cover-shade'] = pv.shade;
     if (pv?.shadeFrom) vars['--cover-shade-from'] = pv.shadeFrom;
     if (pv?.shadeHeight !== undefined) vars['--cover-shade-at'] = `${Math.round((1 - pv.shadeHeight) * 100)}%`;
@@ -132,7 +135,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
     if (pv?.tagRgb) vars['--tag-rgb'] = pv.tagRgb;
     return (
       <section
-        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}${pv?.lightButtons ? ` ${s.heroPosterLight}` : ''}`}
+        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}${pv?.lightButtons ? ` ${s.heroPosterLight}` : ''}${pv?.tip ? ` ${s.heroPosterTip}` : ''}`}
         style={vars as CSSProperties}
         aria-labelledby="th-title"
       >
