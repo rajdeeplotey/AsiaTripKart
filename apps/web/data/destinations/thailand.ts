@@ -23,6 +23,8 @@ export const thailand: DestinationConfig = {
   theme: {
     primary: '#A83A4B', primaryDark: '#7F2636', accent: '#FFD08A', accentInk: '#2A1B1E', tint: '#FDF1EF', tintLine: '#F3D2CE', onPrimary: '#FFFFFF',
     pageBg: '#FFFBF8', ink: '#2A1B1E', muted: '#6A5B5C', layout: 'standard', cover: true,
+    // Headings (section and block headings, the cover tagline) in Sarabun, a Thai typeface family: 600, upright.
+    headingFont: 'sarabun',
   },
   bestTime: THAILAND.bestTime,
   currency: THAILAND.currency,
