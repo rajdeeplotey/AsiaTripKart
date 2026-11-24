@@ -176,13 +176,20 @@ export type DestinationTheme = {
   font?: 'zen-kaku-gothic-new';
   /** Typeface for headings only (section and block headings, the cover tagline); body, buttons and forms keep the
    *  site's sans. Weight 600, upright. */
-  headingFont?: 'reem-kufi';
+  headingFont?: 'reem-kufi' | 'sarabun';
   /** Borders on tint panels and the heading ornament row (a shade between tint and accent). */
   tintLine?: string;
   /** The page background (cards stay white); the site's cream when left out. */
   pageBg?: string;
   /** The theme also covers the hero and the facts strip (Japan's starts below them). */
   cover?: boolean;
+  /** 'standard': only the colours and the heading face change; the page keeps the standard layout (Discover first, the
+   *  sections in their usual order, "Let us help you decide" inside the trips grid) and none of the themed pages' own
+   *  shapes or type changes (Thailand). Left out: the themed layout (Japan, Dubai). */
+  layout?: 'standard';
+  /** Main and muted text colours (standard layout only); the site's own when left out. */
+  ink?: string;
+  muted?: string;
   /** 'star': eyebrows open with a small four-point star, section headings end in a row of eight-point stars, coloured
    *  blocks carry a faint eight-point-star lattice, and arch shapes are pointed (Dubai). */
   ornament?: 'star';

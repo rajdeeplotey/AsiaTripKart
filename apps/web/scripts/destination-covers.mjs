@@ -26,7 +26,7 @@ const COVERS = {
   // Thailand keeps the site's own colours: white buttons, the dark green block on phones. bg: the photo's sky.
   thailand: {
     file: 'thailandcover1.jpg', caption: 'Wat Arun, Bangkok', alt: 'Wat Arun’s central prang and corner towers lit up at sunset across the Chao Phraya River in Bangkok, Thailand', pos: 0.5, subject: 0.5, fit: 'poster', full: true,
-    poster: { bg: '#D98B6A', tip: { y: 0.1348, gap: 44 }, shade: 'rgb(40 15 10 / .55)', shadeFrom: 'rgb(40 15 10 / 0)', shadeHeight: 0.34, block: 'var(--brand-primary-800)', accent: 'var(--brand-accent)', lightButtons: true, tagShade: 0.8, tagPad: 16, tagRgb: '40 15 10' },
+    poster: { bg: '#D98B6A', tip: { y: 0.1348, gap: 44 }, shade: 'rgb(40 15 10 / .55)', shadeFrom: 'rgb(40 15 10 / 0)', shadeHeight: 0.34, block: 'linear-gradient(180deg, color-mix(in srgb, var(--dest-theme-primary) 85%, var(--dest-theme-primary-dark)), var(--dest-theme-primary-dark))', lightButtons: true, tagShade: 0.8, tagPad: 16, tagRgb: '40 15 10' },
   },
   vietnam: { file: 'veitnam.png', caption: 'Golden Bridge, Ba Na Hills', alt: 'The Golden Bridge held up by two giant stone hands in the Ba Na Hills near Da Nang, Vietnam', pos: 0.3, subject: 0.65 },
   // The owner's poster (1855 × 848, about 2.19 : 1): its own word DUBAI is the headline, shown whole and edge to edge

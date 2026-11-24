@@ -152,6 +152,12 @@
 
 /* Themed destination (components/destination/theme.ts): eyebrows carry a short accent line. */
 [data-dest-theme] .kicker::before { width: 26px; height: 2px; background: var(--dest-theme-accent); }
+/* Standard-layout theme (Thailand): the eyebrow's short line keeps its size, in the accent; section headings in the
+   heading face at weight 600, letter-spacing 0, upright; the trip-fact chips (rating, hotels) keep the site's grey. */
+[data-dest-layout='standard'] .kicker::before { width: 22px; height: 1px; background: var(--dest-theme-accent); }
+[data-dest-layout='standard'] .h2 { font-weight: 600; letter-spacing: 0; }
+[data-dest-layout='standard'] :is(.h2 em, .accent) { font-style: normal; }
+[data-dest-layout='standard'] .pill:not(.pillGreen, .pillAccent) { color: #4B5563; }
 
 /* The ornament row after a section heading (an empty element inside the heading): only a themed page with the star
    ornament shows it (Dubai, below). Everywhere else it takes no space. */

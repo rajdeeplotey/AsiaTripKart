@@ -112,6 +112,24 @@
 [data-dest-theme] .pulse { animation: none; }
 [data-dest-theme] .arch { border-color: var(--dest-theme-accent); }
 
+/* Standard-layout theme (Thailand): the primaryDark → primary gradient; its map watermark, dashed flight path and plane
+   in white at low opacity, the hairline frame and the button's pulse as on the standard page (in the accent). The title
+   in the heading face at 600, upright. Sizes, shapes (the round arch) and layout are the standard card's. */
+[data-dest-layout='standard'] .card {
+  background: linear-gradient(135deg, var(--dest-theme-primary-dark), var(--dest-theme-primary));
+  box-shadow: 0 24px 48px -24px rgb(127 38 54 / .5), 0 10px 24px -14px rgb(127 38 54 / .45);
+}
+[data-dest-layout='standard'] :is(.deco, .frame) { display: block; }
+[data-dest-layout='standard'] .map { fill: #fff; opacity: .12; }
+[data-dest-layout='standard'] .mapLine { stroke: #fff; opacity: .5; }
+[data-dest-layout='standard'] .flight { opacity: .4; }
+[data-dest-layout='standard'] .route { stroke: #fff; }
+[data-dest-layout='standard'] .plane { fill: #fff; }
+[data-dest-layout='standard'] .pulse { --brand-accent: var(--dest-theme-accent); }
+@media (prefers-reduced-motion: no-preference) { [data-dest-layout='standard'] .pulse { animation: pulse 4s ease-out infinite; } }
+[data-dest-layout='standard'] .title { font-weight: 600; letter-spacing: 0; }
+[data-dest-layout='standard'] .title em { font-style: normal; }
+
 /* ── Dubai look (theme.ornament 'star'): a small, calm card on the pale sky tint. No pattern, gradient, glow or map;
    the label, the "10 minutes" and the step numbers in the primary blue; the heading in dark ink; a solid primary-blue
    "Start building"; the desert photo in a pointed arch on the right (at most 150px wide, as tall as the text beside it,

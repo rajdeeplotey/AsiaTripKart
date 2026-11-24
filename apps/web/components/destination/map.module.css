@@ -2,6 +2,8 @@
 .map { position: relative; width: 100%; }
 .map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .land { fill: color-mix(in srgb, var(--brand-gold) 22%, transparent); stroke: color-mix(in srgb, var(--brand-gold) 95%, #a77b1c); stroke-width: 1.2; stroke-linejoin: round; }
+/* Standard-layout theme (Thailand): land in the tint, its outline in the tint line (the location pins stay red). */
+[data-dest-layout='standard'] .land { fill: var(--dest-theme-tint); stroke: var(--dest-theme-tint-line); }
 /* pathLength=1, so dash sizes are fractions of the route: fades in when scrolled into view, then the dashes travel along it */
 .route { fill: none; stroke: var(--brand-primary); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: .022 .016; opacity: 0; transition: opacity .6s var(--ease-standard); }
 .routeOn { opacity: 1; animation: march 2.4s linear infinite; }

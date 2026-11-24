@@ -57,23 +57,26 @@ export default async function DestinationPage({ params, searchParams }: { params
   const href = destinationHref(config.slug);
   // A themed destination (config.theme, Japan): the content below the hero and facts strip carries the theme.
   const theme = themeScope(config);
+  // The themed page layout (Japan, Dubai): trips first, the destination's own sections in place of Discover, the help
+  // block after "Why book". A standard-layout theme (Thailand) only recolours the standard page.
+  const themedLayout = !!theme && config.theme?.layout !== 'standard';
   const content = (
     <>
       <SectionNav sections={[...LISTING_SECTIONS]} heroId="th-facts" label="Page sections" aliases={LISTING_ALIASES} aside={<ListingNavSummary />} />
       {/* A themed page opens with its trips; its own sections (seasons, places) follow them in place of Discover. */}
-      {!theme && <Discover d={d} />}
+      {!themedLayout && <Discover d={d} />}
       <section id="results" className={`container-av ${s.resultsWrap}`} aria-labelledby="results-title">
         <Results />
         <div className={s.aside}>
           <QuoteCard fromPrice={min} source="listing-sticky" />
         </div>
       </section>
-      {theme && <Seasons d={d} />}
-      {theme && <Worlds d={d} />}
-      {theme && <PlaceTiles />}
+      {themedLayout && <Seasons d={d} />}
+      {themedLayout && <Worlds d={d} />}
+      {themedLayout && <PlaceTiles />}
       <BestTime d={d} />
       <WhyBook d={d} />
-      {theme && (
+      {themedLayout && (
         <div className={`container-av ${s.helpWrap}`}>
           {/* Japan: a pale panel; the Dubai look (theme.ornament): the coloured block with its pattern. */}
           <LeadCard panel={!config.theme?.ornament} />

@@ -16,6 +16,14 @@ export const thailand: DestinationConfig = {
   searchWords: ['Phuket', 'Krabi', 'Honeymoon', 'Family', 'Bangkok + Pattaya'],
   askExample: 'e.g. Can we add a night in Phi Phi and travel in late December?',
   hero: { image: 'hero-phi-phi-sunrise' },
+  // "Temple sunset", from the Wat Arun cover: the standard page recoloured (theme.layout 'standard': same sections, same
+  // order, same sizes), the cover and facts strip included. Contrast (WCAG 2.1): white on #A83A4B 6.25:1 and on #7F2636
+  // 9.40:1; #A83A4B on the page #FFFBF8 6.05:1, on white 6.25:1, on the tint #FDF1EF 5.66:1; #2A1B1E on the gold
+  // #FFD08A 11.7:1; gold on #7F2636 6.63:1. Gold is never text on white or cream.
+  theme: {
+    primary: '#A83A4B', primaryDark: '#7F2636', accent: '#FFD08A', accentInk: '#2A1B1E', tint: '#FDF1EF', tintLine: '#F3D2CE', onPrimary: '#FFFFFF',
+    pageBg: '#FFFBF8', ink: '#2A1B1E', muted: '#6A5B5C', layout: 'standard', cover: true,
+  },
   bestTime: THAILAND.bestTime,
   currency: THAILAND.currency,
   visaForIndians: THAILAND.visaForIndians,

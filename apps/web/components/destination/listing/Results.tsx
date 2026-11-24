@@ -146,8 +146,9 @@ function CompareTray() {
 export function Results() {
   const { filters, update, clearAll, compare, setCompare, openQuote } = useListing();
   const { config, packages } = useDest();
-  // A themed page (config.theme) shows the lead card as its own panel further down, not inside the grid.
-  const themed = !!config.theme;
+  // A themed page (config.theme) shows the lead card as its own panel further down, not inside the grid; a
+  // standard-layout theme (Thailand) keeps it in the grid like any other page.
+  const themed = !!config.theme && config.theme.layout !== 'standard';
   const deferred = useDeferredValue(filters);
   const stale = deferred !== filters;
   const results = useMemo(() => filterPackages(deferred, packages), [deferred, packages]);

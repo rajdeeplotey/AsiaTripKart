@@ -1,4 +1,4 @@
-import { Reem_Kufi, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Reem_Kufi, Sarabun, Zen_Kaku_Gothic_New } from 'next/font/google';
 import type { DestinationConfig } from '@/data/destinations/types';
 import s from './listing/listing.module.css';
 
@@ -12,7 +12,9 @@ import s from './listing/listing.module.css';
 const zenKaku = Zen_Kaku_Gothic_New({ weight: ['400', '500', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-font' });
 const reemKufi = Reem_Kufi({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
 const FONTS = { 'zen-kaku-gothic-new': zenKaku } as const;
-const HEADING_FONTS = { 'reem-kufi': reemKufi } as const;
+// Sarabun: Thailand's headings (a Thai typeface family; latin subset).
+const sarabun = Sarabun({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
+const HEADING_FONTS = { 'reem-kufi': reemKufi, sarabun } as const;
 
 /** What the themed wrapper (and dialogs opened from it, which render in a portal) carry: a class, CSS variables and
  *  data attributes (data-dest-ornament for the star ornaments and pointed arches, data-dest-heading for a heading face). */
@@ -74,11 +76,23 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
     style['--font-playfair'] = 'var(--dest-heading-font)';
     style['--font-display'] = 'var(--dest-heading-font)';
   }
+  // A standard-layout theme (Thailand) recolours the page and changes the heading face only: its own wrapper class
+  // (no themed-page shapes or type), main and muted text colours, and a data attribute for its few own rules.
+  const standard = t.layout === 'standard';
+  if (standard && t.ink) style['--ink-900-rgb'] = rgbTriplet(t.ink);
+  if (standard && t.muted) { style['--ink-600'] = t.muted; style['--ink-500'] = t.muted; }
   const attrs: Record<string, string> = {};
+  if (standard) attrs['data-dest-layout'] = 'standard';
   if (t.ornament) attrs['data-dest-ornament'] = t.ornament;
   if (heading) attrs['data-dest-heading'] = '';
   const fonts = [font?.variable, heading?.variable].filter(Boolean).join(' ');
-  return { className: `${s.themed}${fonts ? ` ${fonts}` : ''}`, style, attrs };
+  return { className: `${standard ? s.recolour : s.themed}${fonts ? ` ${fonts}` : ''}`, style, attrs };
+}
+
+/** "#2A1B1E" → "42 27 30" (the site's --ink-900-rgb form). */
+function rgbTriplet(hex: string) {
+  const n = hex.replace('#', '');
+  return [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16)).join(' ');
 }
 
 /** The page root's own style for a themed destination: its background (theme.pageBg). */
