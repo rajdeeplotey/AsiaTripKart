@@ -339,6 +339,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Lan_Ha_Bay_05.jpg",
   "remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Lan_Ha_Bay_05.jpg/3840px-Lan_Ha_Bay_05.jpg"
  },
+ "hero_thailand": {
+  "src": "/cover%20images/thailandcover.png",
+  "width": 1672,
+  "height": 941,
+  "title": "Limestone islands around a beach bay at sunset, Thailand (cover images/thailandcover.png)",
+  "author": "AsiaTripKart",
+  "license": "Owned by AsiaTripKart",
+  "page": "/cover%20images/thailandcover.png"
+ },
  "hero_maldives": {
   "src": "/cover%20images/maldives3.jpg",
   "width": 1376,

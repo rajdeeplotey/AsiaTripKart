@@ -329,7 +329,12 @@ export const stories = [
 // `focus` is the photo's subject (CSS object-position), so narrow screens crop around it rather than the centre.
 export const heroSlides = [
   // Same order as TYPEWRITER_WORDS, so the first word typed matches the photo already on screen.
-  { photo: 'phiphi', name: 'Phi Phi Islands', country: 'Thailand', destination: 'thailand', focus: '50% 50%' },
+  // The owner's Thailand cover (cover images/thailandcover.png, 1672 × 941): focus 50% 42% keeps the sun and the beach
+  // between the islands in view; wide, short screens lose sky and the lower water. previousPhoto: the slide's earlier
+  // photo, kept on purpose (owner's request), not used; switch back by setting photo: 'phiphi' and focus: '50% 50%'.
+  // sizes: on a phone the 16:9 photo fills the tall hero, so it is drawn about 3.6 screen widths wide (the file is only
+  // 1672px wide): ask for that width there, so phones get the full file rather than a small copy enlarged.
+  { photo: 'hero_thailand', previousPhoto: 'phiphi', name: 'Phi Phi Islands', country: 'Thailand', destination: 'thailand', focus: '50% 42%', sizes: '(max-width: 767px) 356vw, 100vw' },
   { photo: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '45% 100%' },
   { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', destination: null, focus: '50% 50%' },
   { photo: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '55% 50%' },

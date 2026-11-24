@@ -23,9 +23,11 @@ export type HeroOffer = { name: string; href: string; count: number; minPrice: n
    and the bottom row. */
 
 /* Slides too bright behind the heading get an extra soft scrim there (on top of OVERLAY), and only those slides:
-   the Taj Mahal's white marble sits right behind the sub-line. */
+   the Taj Mahal's white marble sits right behind the sub-line; on the Thailand cover the setting sun sits right
+   behind the heading. */
 const EXTRA_SCRIM: Record<string, string> = {
   hero_taj: 'radial-gradient(ellipse 60% 38% at 50% 48%, rgba(5,41,67,.34) 0%, rgba(5,41,67,0) 100%)',
+  hero_thailand: 'radial-gradient(ellipse 46% 30% at 50% 38%, rgba(8,20,40,.45) 0%, rgba(8,20,40,0) 100%)',
 };
 const OVERLAY = 'linear-gradient(180deg, rgba(5,41,67,.62) 0%, rgba(5,41,67,.28) 26%, rgba(5,41,67,.30) 62%, rgba(5,41,67,.72) 100%)';
 /* Phones (below 768px): clear through the middle, dark at the top for the header and search bar and at the bottom for
@@ -117,8 +119,9 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             // Eager, so no slide can fade in before its photo has arrived.
             loading="eager"
             // A panorama (wider than 2:1, e.g. the Maldives cover) fills a portrait phone's height, so it shows far wider
-            // than the screen: ask for that width there, or phones get a blurry small copy. Others: the screen width.
-            sizes={p.width / p.height > 2 ? `(max-width: 767px) ${Math.round((p.width / p.height) * 200)}vw, 100vw` : '100vw'}
+            // than the screen: ask for that width there, or phones get a blurry small copy. Others: the screen width,
+            // unless the slide gives its own (s.sizes).
+            sizes={'sizes' in s && s.sizes ? s.sizes : p.width / p.height > 2 ? `(max-width: 767px) ${Math.round((p.width / p.height) * 200)}vw, 100vw` : '100vw'}
             quality={90}
             style={{ objectPosition: s.focus }}
             className={`object-cover transition-opacity duration-[900ms] ${i === slide ? 'opacity-100' : 'opacity-0'}`}
