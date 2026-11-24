@@ -160,12 +160,8 @@
    tint uses the dark shade. */
 [data-dest-ornament] .kickerGold { color: var(--dest-theme-accent); }
 [data-dest-ornament] .pillGreen { color: var(--dest-theme-primary-dark); }
-/* Eyebrows open with a small four-point star in the text colour (gold on the blue blocks). */
-[data-dest-ornament] .kicker::before {
-  width: 11px; height: 11px; background: currentColor;
-  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-}
-[data-dest-ornament] .kickerGold::before { background: var(--dest-theme-accent); }
+/* Eyebrows are plain text labels: no mark before them (and so no gap), flush with the left edge. */
+[data-dest-ornament] .kicker::before { content: none; }
 /* Section headings end in a row of small eight-point stars in the tint-line colour (hidden on phones). The heading's
    text is one flex item, so its words and spaces stay as they are. */
 @media (min-width: 760px) {
