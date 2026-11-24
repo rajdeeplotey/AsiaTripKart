@@ -15,7 +15,7 @@
 // - Map coordinates: the Wikipedia pages above (scripts/destination-maps.json).
 // - The cost FAQ doesn't call flights optional: the catalogue's Dubai package includes flights.
 // Photos: scripts/destination-photos/dubai.json (credits in public/images/destinations/dubai/CREDITS.md).
-import { BUSINESS, importantInfo, whyBook } from './shared';
+import { BUSINESS, importantInfo } from './shared';
 import type { DestinationConfig } from './types';
 
 // Lattice screen: a diamond lattice with a small open diamond at each crossing, after the carved screens and
@@ -79,7 +79,9 @@ export const dubai: DestinationConfig = {
     { title: 'Apr, May & Oct: hot shoulder months', body: 'Daytime highs in the mid-to-high 30s, so mornings and evenings are best for sightseeing. Global Village opens for its new season in October.' },
     { title: 'Jun – Sep: summer heat', body: 'Highs of around 40°C or more. Plan malls, museums and water parks for the afternoon and take the desert safari in the cooler early morning or evening; Dubai Summer Surprises brings sales in July and August.' },
   ],
-  whyBook: whyBook('Dubai’s neighbourhoods, desert and seasons'),
+  // No "Why book Dubai with AsiaTripKart" section on this page (owner's choice): an empty list leaves it out, and the
+  // section bar drops its tab because the section is not there.
+  whyBook: [],
   faq: [
     { q: 'Do Indian passport holders need a visa for Dubai?', a: 'The UAE’s entry rules for Indian travellers change from time to time, so we don’t publish a fixed rule here. Our visa desk confirms the current requirement for your dates when you enquire, and packages marked “Visa” include the paperwork.' },
     { q: 'What is the best time to visit Dubai?', a: 'November to March is the most popular time: sunny days of about 24–31°C and pleasant evenings, ideal for the beach and the desert. April, May and October are hot shoulder months, and June to September is very hot (around 40°C), when sightseeing moves indoors and summer deals run across the city.' },

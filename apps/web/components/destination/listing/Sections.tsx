@@ -61,8 +61,10 @@ export function BestTime({ d }: { d: DestinationData }) {
 
 const WHY_ICONS = { headset: Headset, map: MapPinned, receipt: ReceiptText, wallet: WalletCards } as const;
 
+/** "Why book <name> with AsiaTripKart": left out when the destination lists no reasons (config.whyBook empty; Dubai). */
 export function WhyBook({ d }: { d: DestinationData }) {
   const { config } = d;
+  if (!config.whyBook.length) return null;
   return (
     <section id="why-book" className={`container-av ${s.section}`} aria-labelledby="why-title">
       <p className={u.kicker}>Travel with confidence</p>
