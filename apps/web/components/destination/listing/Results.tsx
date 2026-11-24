@@ -273,7 +273,7 @@ export function Results() {
       <ActiveChips />
 
       {results.length ? (
-        <div ref={grid} key={key} className={`${s.grid} ${filters.view === 'list' ? s.gridList : ''} ${stale ? s.stale : ''}`}>
+        <div ref={grid} key={key} className={`${s.grid} ${filters.view === 'list' ? s.gridList : ''} ${stale ? s.stale : ''}`} data-view={filters.view}>
           {items}
         </div>
       ) : (

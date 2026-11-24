@@ -112,13 +112,50 @@
 [data-dest-theme] .pulse { animation: none; }
 [data-dest-theme] .arch { border-color: var(--dest-theme-accent); }
 
-/* Dubai look (theme.ornament 'star'): the small label on the card is gold (5.8:1 on the primary). */
-[data-dest-ornament] .kicker { color: var(--dest-theme-accent); }
-/* The eyebrow is a plain text label: no mark before it, flush left. */
+/* ── Dubai look (theme.ornament 'star'): a small, calm card on the pale sky tint. No pattern, gradient, glow or map;
+   the label, the "10 minutes" and the step numbers in the primary blue; the heading in dark ink; a solid primary-blue
+   "Start building"; the desert photo in a pointed arch on the right (at most 150px wide, as tall as the text beside it,
+   so it never makes the card taller). In grid view the card stretches to its row, so it is exactly as tall as the trip
+   card beside it; in list view it stays under 220px. Phones: no arch. ── */
+[data-dest-ornament] .card {
+  margin-top: 0; padding: 20px 22px; border: 1px solid var(--dest-theme-tint-line); border-radius: 18px;
+  background: var(--dest-theme-tint); box-shadow: none; color: rgb(var(--ink-900-rgb));
+  grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'text arch' 'steps arch' 'actions arch'; grid-template-rows: auto auto auto;
+  align-content: center; align-items: start; gap: 12px 22px; container: byo / inline-size;
+}
+[data-dest-ornament] .kicker { gap: 0; font-size: 12px; color: var(--dest-theme-primary); }
 [data-dest-ornament] .kicker::before { content: none; }
-/* Dubai look: the blue block (sunset glow, star lattice, gradient) instead of Japan's waves, and the photo in a pointed
-   arch with the thin pale inner outline (no ring). */
-[data-dest-ornament] .card { background-image: var(--dest-block); background-size: auto; box-shadow: 0 20px 34px -24px rgb(7 40 90 / .55); }
-[data-dest-ornament] .arch { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 18px 22px rgb(4 30 70 / .4)); }
-[data-dest-ornament] .archPhoto { border-radius: 0; -webkit-mask: var(--dest-arch) center / 100% 100% no-repeat; mask: var(--dest-arch) center / 100% 100% no-repeat; }
-[data-dest-ornament] .archPhoto::after { content: ''; position: absolute; inset: 6px 6px -2px; z-index: 1; background: var(--dest-archline) center / 100% 100% no-repeat; pointer-events: none; }
+[data-dest-ornament] .title { margin: 6px 0 0; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: rgb(var(--ink-900-rgb)); }
+[data-dest-ornament] .title em { font-style: normal; color: var(--dest-theme-primary); }
+[data-dest-ornament] .sub { max-width: 60ch; margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-600); }
+[data-dest-ornament] .steps { align-self: start; gap: 6px; margin: 0; }
+[data-dest-ornament] .steps li { gap: 6px; padding: 3px 10px 3px 3px; white-space: nowrap; border: 1px solid var(--dest-theme-tint-line); background: #fff; font-size: 12px; color: rgb(var(--ink-900-rgb)); }
+[data-dest-ornament] .steps li span { width: 19px; height: 19px; background: var(--dest-theme-primary); color: #fff; font-size: 11px; }
+[data-dest-ornament] .steps li + li::before { content: none; }
+[data-dest-ornament] .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+[data-dest-ornament] .cta { margin: 0; padding: 11px 20px; background: var(--dest-theme-primary); color: #fff; font-size: 14px; font-weight: 600; box-shadow: none; }
+[data-dest-ornament] .cta:hover { background: var(--dest-theme-primary-dark); }
+[data-dest-ornament] .cta:focus-visible { outline: 2px solid var(--dest-theme-primary); outline-offset: 3px; }
+[data-dest-ornament] .pulse { display: none; }
+[data-dest-ornament] .ticks { gap: 4px 14px; margin: 0; font-size: 12px; color: var(--ink-600); }
+[data-dest-ornament] .ticks svg { color: var(--dest-theme-primary); }
+/* The arch fills its column's height (the text rows decide it) and is at most 150px wide; in a narrower card it gives up
+   a little width (not below 110px) so the three step chips keep to one row. */
+[data-dest-ornament] .archWrap { align-self: stretch; justify-self: end; width: clamp(110px, 100cqw - 44px - 22px - 430px, 150px); margin: 0; }
+/* List view (data-view on the results grid): the paragraph may run on one line, and the spacing is a little tighter,
+   so the card stays at most 220px tall. */
+[data-dest-ornament] [data-view='list'] .card { padding-block: 16px; row-gap: 8px; }
+[data-dest-ornament] [data-view='list'] .kicker { line-height: 1.2; }
+[data-dest-ornament] [data-view='list'] .sub { line-height: 1.4; }
+@container byo (min-width: 760px) { [data-dest-ornament] .sub { max-width: none; } }
+[data-dest-ornament] .arch { position: absolute; inset: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 10px 14px rgb(4 30 70 / .25)); }
+[data-dest-ornament] .archPhoto { height: 100%; aspect-ratio: auto; border-radius: 0; -webkit-mask: var(--dest-arch) center / 100% 100% no-repeat; mask: var(--dest-arch) center / 100% 100% no-repeat; }
+[data-dest-ornament] .archPhoto::after { content: ''; position: absolute; inset: 5px 5px -2px; z-index: 1; background: var(--dest-archline) center / 100% 100% no-repeat; pointer-events: none; }
+[data-dest-ornament] .chip { bottom: 10px; gap: 4px; padding: 5px 9px; font-size: 11px; }
+@media (max-width: 640px) {
+  [data-dest-ornament] .card { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'steps' 'actions'; margin-top: 0; padding: 18px; gap: 12px; }
+  [data-dest-ornament] .archWrap { display: none; }
+  [data-dest-ornament] .title { font-size: 18px; }
+  [data-dest-ornament] .steps { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
+  [data-dest-ornament] .cta { justify-content: center; width: auto; }
+}
