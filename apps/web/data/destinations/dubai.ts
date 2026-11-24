@@ -111,14 +111,14 @@ export const dubai: DestinationConfig = {
     tintLine: '#CADFF6', pageBg: '#FFFDF8', headingFont: 'reem-kufi', cover: true, ornament: 'star',
   },
   resultsHeading: { title: 'Choose your', accent: 'journey' },
-  // "One city, three worlds" (after the trips, in place of Discover), on the photos of the old Discover mosaic.
+  // "One city, three worlds" (after the trips, in place of Discover): three photos made as a set for these arch cards.
   worlds: {
     title: 'One city,',
     accent: 'three worlds',
     cards: [
-      { name: 'The city', line: 'Burj Khalifa and Downtown', image: 'mosaic-1' },
-      { name: 'The creek', line: 'Souks and abra boats', image: 'mosaic-2' },
-      { name: 'The desert', line: 'Dunes at sunset', image: 'mosaic-3' },
+      { name: 'The city', line: 'Burj Khalifa and Downtown', image: 'world-city' },
+      { name: 'The creek', line: 'Souks and abra boats', image: 'world-creek' },
+      { name: 'The desert', line: 'Dunes at sunset', image: 'world-desert' },
     ],
   },
   // "Dubai's best-loved places": lines from the place blurbs above. Photos: Burj Al Arab, Jumeirah (the old hero's phone

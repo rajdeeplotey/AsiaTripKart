@@ -111,7 +111,7 @@ export function Worlds({ d }: { d: DestinationData }) {
           const im = images[c.image]!;
           return (
             <li key={c.name} className={s.world}>
-              <Image src={im.src} alt={im.alt} fill sizes="(min-width: 1024px) 220px, 33vw" placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} style={focalStyle(im)} />
+              <Image src={im.src} alt={im.alt} fill quality={90} sizes="(min-width: 1024px) 240px, (min-width: 640px) 200px, 120px" placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} style={focalStyle(im)} />
               <b>{c.name}</b>
               <small>{c.line}</small>
             </li>

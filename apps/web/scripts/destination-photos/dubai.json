@@ -66,50 +66,182 @@
     "width": 2000
   },
   {
+    "key": "world-city",
+    "file": "world-city.jpg",
+    "download": "https://images.pexels.com/photos/33349001/pexels-photo-33349001.jpeg",
+    "source": "https://www.pexels.com/photo/burj-khalifa-towering-over-dubai-skyline-33349001/",
+    "licence": "Pexels License",
+    "photographer": "Azamat Hatypov",
+    "profile": "https://www.pexels.com/@azamat-hatypov-97167739/",
+    "caption": "Burj Khalifa, Downtown Dubai",
+    "alt": "The Burj Khalifa rising high above the towers of Downtown Dubai under a clear blue sky",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.3
+    },
+    "out": {
+      "width": 480,
+      "height": 500
+    },
+    "role": "photo"
+  },
+  {
+    "key": "world-creek",
+    "file": "world-creek.jpg",
+    "download": "https://images.unsplash.com/photo-1579524655638-351438cb80d2",
+    "source": "https://unsplash.com/photos/a-group-of-boats-floating-on-top-of-a-body-of-water-wpBHI547h34",
+    "licence": "Unsplash License",
+    "photographer": "Nick Fewings",
+    "profile": "https://unsplash.com/@jannerboy62",
+    "caption": "Dubai Creek",
+    "alt": "Wooden abra boats and dhows on Dubai Creek, with a minaret and the old waterfront buildings of Bur Dubai behind",
+    "focal": {
+      "fx": 0.2,
+      "fy": 0.5
+    },
+    "out": {
+      "width": 480,
+      "height": 500
+    },
+    "role": "photo"
+  },
+  {
+    "key": "world-desert",
+    "file": "world-desert.jpg",
+    "download": "https://images.unsplash.com/photo-1637935068558-a1f39612620d",
+    "source": "https://unsplash.com/photos/a-desert-landscape-with-sand-dunes-and-a-blue-sky-Mz5DQNWnNc0",
+    "licence": "Unsplash License",
+    "photographer": "Haris khan",
+    "profile": "https://unsplash.com/@hariskhan488",
+    "caption": "Desert near Dubai",
+    "alt": "Rippled red-gold sand dunes in the desert near Dubai in low evening light under a deep blue sky",
+    "focal": {
+      "fx": 0.5,
+      "fy": 1
+    },
+    "out": {
+      "width": 480,
+      "height": 500
+    },
+    "role": "photo"
+  },
+  {
+    "key": "place-dubai-marina",
+    "file": "place-dubai-marina.jpg",
+    "download": "https://images.pexels.com/photos/16358925/pexels-photo-16358925.jpeg",
+    "source": "https://www.pexels.com/photo/marina-of-dubai-16358925/",
+    "licence": "Pexels License",
+    "photographer": "Rashed Monir",
+    "profile": "https://www.pexels.com/@rashed-monir-522601555/",
+    "caption": "Dubai Marina",
+    "alt": "Motor yachts and a wooden dhow on the water of Dubai Marina, lined with high-rise towers",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "out": {
+      "width": 480,
+      "height": 520
+    },
+    "role": "photo"
+  },
+  {
     "key": "place-sharjah",
     "file": "place-sharjah.jpg",
-    "download": "https://images.pexels.com/photos/10875089/pexels-photo-10875089.jpeg",
-    "source": "https://www.pexels.com/photo/view-of-a-mosque-10875089/",
+    "download": "https://images.pexels.com/photos/10875087/pexels-photo-10875087.jpeg",
+    "source": "https://www.pexels.com/photo/view-of-a-mosque-10875087/",
     "licence": "Pexels License",
     "photographer": "Safwan C K",
     "profile": "https://www.pexels.com/@safwanck/",
     "caption": "Al Noor Mosque, Sharjah",
-    "alt": "The white domes and twin minarets of Al Noor Mosque on the Sharjah waterfront behind a row of palm trees, with a Ferris wheel at the left, under a clear blue sky",
+    "alt": "The white domes and twin minarets of Al Noor Mosque on Khalid Lagoon in Sharjah, behind a row of palm trees",
     "focal": {
       "fx": 0.5,
-      "fy": 0.6
+      "fy": 0.45
+    },
+    "out": {
+      "width": 480,
+      "height": 520
     },
     "role": "photo"
   },
   {
     "key": "place-abu-dhabi",
     "file": "place-abu-dhabi.jpg",
-    "download": "https://images.pexels.com/photos/20027344/pexels-photo-20027344.jpeg",
-    "source": "https://www.pexels.com/photo/dome-of-a-white-mosque-in-abu-dhabi-20027344/",
+    "download": "https://images.pexels.com/photos/20584925/pexels-photo-20584925.jpeg",
+    "source": "https://www.pexels.com/photo/sheikh-zayed-grand-mosque-in-abu-dhabi-in-uae-20584925/",
     "licence": "Pexels License",
-    "photographer": "Mehmet Eymen Ceylan",
-    "profile": "https://www.pexels.com/@meymen/",
+    "photographer": "Jackson Jacob",
+    "profile": "https://www.pexels.com/@jackson-jacob-143967477/",
     "caption": "Sheikh Zayed Grand Mosque, Abu Dhabi",
-    "alt": "The white marble domes of the Sheikh Zayed Grand Mosque in Abu Dhabi, topped with gold finials, against a clear blue sky",
+    "alt": "The white marble domes and a minaret of the Sheikh Zayed Grand Mosque in Abu Dhabi against a deep blue sky",
     "focal": {
-      "fx": 0.5,
-      "fy": 0.45
+      "fx": 0.6,
+      "fy": 0.5
+    },
+    "out": {
+      "width": 480,
+      "height": 520
     },
     "role": "photo"
   },
   {
     "key": "place-hatta",
     "file": "place-hatta.jpg",
-    "download": "https://images.pexels.com/photos/37095945/pexels-photo-37095945.jpeg",
-    "source": "https://www.pexels.com/photo/scenic-view-of-boats-at-hatta-dam-dubai-37095945/",
+    "download": "https://images.pexels.com/photos/34471736/pexels-photo-34471736.jpeg",
+    "source": "https://www.pexels.com/photo/scenic-view-of-hatta-dam-surrounded-by-mountains-34471736/",
     "licence": "Pexels License",
-    "photographer": "Prime_PM",
-    "profile": "https://www.pexels.com/@prime_pm-595843061/",
+    "photographer": "Maya Ali",
+    "profile": "https://www.pexels.com/@maya-ali-1763363404/",
     "caption": "Hatta Dam, Hatta",
-    "alt": "Pedal boats and kayaks moored on pontoons on the green water of Hatta Dam, below the rocky slopes of the Hajar Mountains",
+    "alt": "The turquoise lake of Hatta Dam among the rocky slopes of the Hajar Mountains at Hatta",
     "focal": {
       "fx": 0.5,
       "fy": 0.5
+    },
+    "out": {
+      "width": 480,
+      "height": 520
+    },
+    "role": "photo"
+  },
+  {
+    "key": "place-desert-reserve",
+    "file": "place-desert-reserve.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/af/Arabian_Oryx_in_Dubai_Desert_Conservation_Reserve_Picture_03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Arabian_Oryx_in_Dubai_Desert_Conservation_Reserve_Picture_03.jpg",
+    "licence": "CC BY 4.0",
+    "photographer": "Sobiarahim",
+    "profile": "https://commons.wikimedia.org/wiki/User:Sobiarahim",
+    "caption": "Dubai Desert Conservation Reserve",
+    "alt": "An Arabian oryx with long straight horns standing on red sand among desert grasses in the Dubai Desert Conservation Reserve",
+    "focal": {
+      "fx": 0.5,
+      "fy": 1
+    },
+    "out": {
+      "width": 480,
+      "height": 520
+    },
+    "role": "photo"
+  },
+  {
+    "key": "help-bg",
+    "file": "help-bg.jpg",
+    "download": "https://images.pexels.com/photos/18341554/pexels-photo-18341554.jpeg",
+    "source": "https://www.pexels.com/photo/outstanding-cityscape-of-dubai-across-sea-at-dusk-18341554/",
+    "licence": "Pexels License",
+    "photographer": "Dreamer Dude",
+    "profile": "https://www.pexels.com/@dreamer-dude-724231353/",
+    "caption": "Dubai skyline at dusk",
+    "alt": "The Dubai skyline with the Burj Khalifa across the sea at dusk, under a deep blue and orange sky",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.6
+    },
+    "out": {
+      "width": 2676,
+      "height": 1152
     },
     "role": "photo"
   }

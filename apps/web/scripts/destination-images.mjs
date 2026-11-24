@@ -97,6 +97,15 @@ for (const p of spec) {
     const fw = { fx: (p.focal.fx * W - ww.left) / ww.width, fy: (p.focal.fy * H - ww.top) / ww.height };
     manifest[p.key] = await entry(wide, p.alt, p.caption, p, fw);
     manifest[`${p.key}-mobile`] = await entry(tall, p.alt, p.caption, p);
+  } else if (p.out) {
+    // A photo for one fixed frame (e.g. an arch card): the frame's shape cut around the focal point, at exactly
+    // out.width × out.height (2× the frame's largest size), WebP at out.quality (default 88). Never enlarged.
+    const out = path.join(outDir, `${p.key}.webp`);
+    const ww = window(W, H, p.out.width / p.out.height, p.focal);
+    if (ww.width < p.out.width) throw new Error(`${slug}/${p.key}: only ${ww.width}px wide for a ${p.out.width}px export`);
+    await sharp(buf).extract(ww).resize(p.out.width, p.out.height).webp({ quality: p.out.quality ?? 88 }).toFile(out);
+    const fw = { fx: (p.focal.fx * W - ww.left) / ww.width, fy: (p.focal.fy * H - ww.top) / ww.height };
+    manifest[p.key] = await entry(out, p.alt, p.caption, p, fw);
   } else {
     const out = path.join(outDir, `${p.key}.webp`);
     const long = p.width ?? 1200;
@@ -107,18 +116,23 @@ for (const p of spec) {
 }
 fs.writeFileSync(dataFile, JSON.stringify(manifest, null, 2) + '\n');
 
+// Pexels and Unsplash need no attribution; a Creative Commons (CC BY) photo from Wikimedia Commons does, and is
+// credited here with its author, licence and source.
+const commons = spec.some((p) => /^CC BY/.test(p.licence));
+const sources = commons
+  ? 'Every photo is from Pexels, Unsplash or Wikimedia Commons, free for commercial use under the licence shown (Pexels\nand Unsplash need no attribution; a CC BY photo is credited here with its author, licence and source, as its licence\nrequires).'
+  : 'Every photo is from Pexels or Unsplash, free for commercial use under the licence shown (no attribution required;\ncredited here anyway).';
 const rows = spec.map((p) => {
   const files = p.role === 'hero' ? 'hero.webp, hero-mobile.webp' : p.role === 'cover' ? `${p.key}.webp, ${p.key}-mobile.webp` : `${p.key}.webp`;
   return `| ${files} | ${p.caption}: ${p.alt} | ${p.photographer}${p.profile ? ` (${p.profile})` : ''} | ${p.source} | ${p.licence} |`;
 });
 fs.writeFileSync(path.join(outDir, 'CREDITS.md'), `# ${slug} destination page photo credits
 
-Every photo is from Pexels or Unsplash, free for commercial use under the licence shown (no attribution required;
-credited here anyway). Each was opened and checked by eye before use: it shows the place in its caption, carries no
+${sources} Each was opened and checked by eye before use: it shows the place in its caption, carries no
 watermark, logo or text, shows no deity figure as decoration, and is not used anywhere else on the site. Files are made
 by \`scripts/destination-images.mjs ${slug}\` from \`scripts/destination-photos/${slug}.json\` (WebP q80; hero 3840 × 1372
 plus a 1200 × 1500 phone crop; a wide cover 3840 × 1420 plus a 1200 × 1500 phone crop at q88; other photos 1200 px
-on the long side).
+on the long side; a photo made for one fixed frame is cut to that frame's shape at twice its largest size, WebP q88).
 
 | File | Shows | Photographer | Source | Licence |
 | --- | --- | --- | --- | --- |
