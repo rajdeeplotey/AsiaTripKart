@@ -241,6 +241,9 @@ export type DestinationConfig = {
   /** Photos used by the "Build your own trip" card and the timed callback offer. */
   buildYourOwnImage: ImageKey;
   callbackImage: ImageKey;
+  /** Optional photo behind the "Let us help you decide" block (its coloured version), under a dark gradient, with the
+   *  callback form on a white card. Dubai. */
+  leadImage?: ImageKey;
   /** Small country character. Thailand has none: it keeps the site's own look exactly. */
   accent?: {
     /** Italic hero words, kicker, hairlines, active map dot, small icons. ≥ 4.5:1 on the cream background. */

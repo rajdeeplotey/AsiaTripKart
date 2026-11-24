@@ -27,7 +27,9 @@ const PAGE = 9;
  * (config.theme) shows on its own after "Why book", with the same form.
  */
 export function LeadCard({ panel = false }: { panel?: boolean }) {
-  const { config } = useDest();
+  const { config, img } = useDest();
+  // The coloured block can sit on a photo (config.leadImage): a dark gradient over it, the form on a white card.
+  const photo = !panel && config.leadImage ? img(config.leadImage) : null;
   const [c, setC] = useState<Contact>(EMPTY_CONTACT);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [ref, setRef] = useState('');
@@ -45,7 +47,8 @@ export function LeadCard({ panel = false }: { panel?: boolean }) {
     track('callback_submit', { source: 'listing-inline' });
   };
   return (
-    <section className={panel ? s.helpPanel : s.lead} aria-labelledby="lead-title">
+    <section className={`${panel ? s.helpPanel : s.lead}${photo ? ` ${s.leadPhoto}` : ''}`} aria-labelledby="lead-title">
+      {photo && <Image src={photo.src} alt="" fill quality={90} sizes="(min-width: 1440px) 1340px, (min-width: 768px) 105vw, 1400px" className={s.leadBg} placeholder={photo.blurDataURL ? 'blur' : 'empty'} blurDataURL={photo.blurDataURL} />}
       <div className={s.leadText}>
         <p className={panel ? u.kicker : `${u.kicker} ${u.kickerGold}`}>Not sure which trip?</p>
         <h3 id="lead-title" className={s.leadTitle}>Let us help you <em>decide</em></h3>
@@ -54,8 +57,8 @@ export function LeadCard({ panel = false }: { panel?: boolean }) {
       {ref ? (
         <p className={s.leadDone} role="status"><CheckCircle2 aria-hidden size={22} /> Thanks! We’ll call you soon. Reference <strong>{ref}</strong></p>
       ) : (
-        <form className={s.leadForm} onSubmit={submit} noValidate>
-          <ContactFields value={c} onChange={setC} errors={errors} tone={panel ? 'light' : 'dark'} compact />
+        <form className={`${s.leadForm}${photo ? ` ${s.leadFormCard}` : ''}`} onSubmit={submit} noValidate>
+          <ContactFields value={c} onChange={setC} errors={errors} tone={panel || photo ? 'light' : 'dark'} compact />
           {errors.form && <p className={u.error} role="alert">{errors.form}</p>}
           <button type="submit" className={`${u.btn} ${panel ? u.btnPrimary : s.leadBtn}`} disabled={busy}>{busy ? 'Sending…' : 'Get a callback'}</button>
         </form>

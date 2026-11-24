@@ -94,6 +94,8 @@ export const dubai: DestinationConfig = {
   styles: ['family', 'luxury', 'honeymoon', 'customisable', 'budget', 'adventure'],
   buildYourOwnImage: 'mosaic-3',
   callbackImage: 'mosaic-1',
+  // "Let us help you decide": the Dubai skyline across the sea at dusk behind the block.
+  leadImage: 'help-bg',
   accent: {
     // Gulf blue (the theme's primary): 8.77:1 on the page #FFFDF8. Sunset gold on dark: 8.00:1 on #06336E.
     color: '#0A4796',

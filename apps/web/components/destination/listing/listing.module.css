@@ -386,6 +386,14 @@
 .leadBtn { background: var(--brand-gold); color: rgb(var(--ink-900-rgb)); }
 .leadBtn:hover { background: color-mix(in srgb, var(--brand-gold) 85%, #fff); }
 .leadDone { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; }
+/* On a photo (config.leadImage): the photo fills the block under a dark gradient, darkest behind the text on the left;
+   no pattern or glow. The form sits on a white card with dark labels (ContactFields light tone). */
+.leadPhoto { position: relative; isolation: isolate; overflow: hidden; padding-block: 14px; }
+@media (min-width: 768px) { .leadPhoto { padding-block: 10px; } }
+.leadBg { z-index: -2; object-fit: cover; object-position: 50% 55%; }
+.leadPhoto::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(4 30 70 / .88) 0%, rgb(4 30 70 / .62) 45%, rgb(4 30 70 / .35) 100%); }
+.leadFormCard { padding: 22px; border-radius: 16px; background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: 0 18px 40px -20px rgb(4 30 70 / .6); }
+.leadFormCard p[role='alert'] { color: var(--danger, #B42318); }
 
 /* Inserted: "Build your own trip" card (styles in build.module.css). On the 3-column grid it spans 2 columns,
    sitting beside a package card like a featured tile; otherwise full width. */
@@ -721,6 +729,7 @@
 }
 /* "Let us help you decide": the blue block. */
 .themed[data-dest-ornament] .lead { background-image: var(--dest-block); }
+.themed[data-dest-ornament] .leadPhoto { background-image: none; }
 /* Place tiles (Dubai look): five in a row on desktop, two per row on phones, 16px apart. Each is a photo of its own
    place in a pointed arch with 16px bottom corners (the arch mask cuts the top, the radius rounds the bottom), 250px
    tall (210px on phones), with a soft shadow (on the list item, since a mask clips the tile's own shadow), a dark
