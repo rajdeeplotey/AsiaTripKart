@@ -19,17 +19,28 @@ const PHONE_QUERY = '(max-width: 767px)';
 /** One slide's offer on phones, computed on the server from its destination's real packages (Hero.tsx). */
 export type HeroOffer = { name: string; href: string; count: number; minPrice: number };
 
-/* Lighter than the site-wide --hero-gradient, so the photo reads clearly; top and bottom stay dark enough for the header
-   and the bottom row. */
+/* 768px and up: two soft shades only, nothing over the middle of the photo. The top one for the navigation, the bottom
+   one for the headline, search, chips and trust row (which sit low, see hero.module.css .group). */
+const OVERLAY =
+  'linear-gradient(180deg, rgba(8,18,40,.45) 0, rgba(8,18,40,0) 22%), linear-gradient(180deg, rgba(8,18,40,0) 50%, rgba(8,18,40,.74) 100%)';
 
-/* Slides too bright behind the heading get an extra soft scrim there (on top of OVERLAY), and only those slides:
-   the Taj Mahal's white marble sits right behind the sub-line; on the Thailand cover the setting sun sits right
-   behind the heading. */
+/* Slides too bright behind the headline get a stronger bottom shade (on top of OVERLAY), and only those slides. It fades
+   in over the 72px just above the headline (--h1-top, from hero.module.css, follows the headline at every window size),
+   so the middle of the photo stays clear. The number is how dark it is from the headline down. */
+const strongerBottom = (alpha: number) =>
+  `linear-gradient(180deg, rgba(8,18,40,0) calc(var(--h1-top) - 72px), rgba(8,18,40,${alpha}) calc(var(--h1-top) + 6px), rgba(8,18,40,${alpha}) 100%)`;
+/* Each set to the lightest that keeps the headline at 4.5:1 or more on every window size checked (1280–1920 wide, the
+   short 1366 × 633 is the hardest): the sunset clouds (Thailand), the snow cap (Fuji), the white marble (Taj Mahal), the
+   lit towers and reflections (Dubai, Marina Bay) and the pale sky over the bay (Vietnam) sit right behind the headline.
+   The Maldives needs none. */
 const EXTRA_SCRIM: Record<string, string> = {
-  hero_taj: 'radial-gradient(ellipse 60% 38% at 50% 48%, rgba(5,41,67,.34) 0%, rgba(5,41,67,0) 100%)',
-  hero_thailand: 'radial-gradient(ellipse 46% 30% at 50% 38%, rgba(8,20,40,.45) 0%, rgba(8,20,40,0) 100%)',
+  hero_thailand: strongerBottom(0.4),
+  hero_japan: strongerBottom(0.4),
+  hero_taj: strongerBottom(0.4),
+  hero_dubai: strongerBottom(0.5),
+  hero_vietnam: strongerBottom(0.3),
+  hero_singapore: strongerBottom(0.4),
 };
-const OVERLAY = 'linear-gradient(180deg, rgba(5,41,67,.62) 0%, rgba(5,41,67,.28) 26%, rgba(5,41,67,.30) 62%, rgba(5,41,67,.72) 100%)';
 /* Phones (below 768px): clear through the middle, dark at the top for the header and search bar and at the bottom for
    the offer (which adds its own scrim behind the text, see hero.module.css .offer). */
 const PHONE_OVERLAY = 'linear-gradient(180deg, rgba(5,41,67,.5) 0%, rgba(5,41,67,0) 20%, rgba(5,41,67,0) 42%, rgba(5,41,67,.9) 80%)';
@@ -105,7 +116,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         const dy = t.clientY - start.y;
         if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(slide + (dx < 0 ? 1 : -1));
       }}
-      className="relative isolate z-[1] flex min-h-[max(30rem,calc(100svh-var(--tabbar-h,calc(4rem+env(safe-area-inset-bottom)))))] flex-col pt-[calc(var(--header-sticky-h)+0.75rem)] max-md:pt-[calc(var(--header-sticky-h)+4px)] max-md:[touch-action:pan-y_pinch-zoom] lg:min-h-[max(35rem,100svh)] lg:pt-[calc(var(--header-utility-h)+var(--header-h)+1rem)]">
+      className={`${css.hero} relative isolate z-[1] flex min-h-[max(30rem,calc(100svh-var(--tabbar-h,calc(4rem+env(safe-area-inset-bottom)))))] flex-col pt-[calc(var(--header-sticky-h)+0.75rem)] max-md:pt-[calc(var(--header-sticky-h)+4px)] max-md:[touch-action:pan-y_pinch-zoom] lg:min-h-[max(35rem,100svh)] lg:pt-[calc(var(--header-utility-h)+var(--header-h)+1rem)]`}>
       <div className="absolute inset-0 -z-20 overflow-hidden">
       {heroSlides.map((s, i) => {
         const p = photo(s.photo);
@@ -136,20 +147,19 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
       ))}
 
       {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header; the heading stays as the
-          page's hidden H1. From 768px this is the centred heading, sub-line and search as before. */}
-      <div className="flex md:flex-1 md:items-center md:pb-4 lg:pb-6">
-        <div className="container-av text-center max-md:px-[clamp(14px,3.8vw,16px)] max-md:text-left">
-        {/* Always two lines, "Discover Asia," / "Crafted Around You": a real line break between them, and each half never
-            wraps, so it can't break anywhere else. The text size is never reduced to make it fit. */}
-        <h1 className="mx-auto text-[28px] font-normal leading-[1.15] text-white [font-family:var(--font-marcellus)] [text-shadow:0_2px_24px_rgba(5,41,67,0.5)] max-md:sr-only lg:text-[clamp(30px,2.9vw,44px)] lg:leading-[1.14]">
-          <span className="whitespace-nowrap">Discover <span className="text-[#FEB112]">Asia,</span></span>{' '}
-          <br />
-          <span className="whitespace-nowrap">Crafted Around You</span>
+          page's hidden H1. From 768px: the one-line headline, the search pill and the Popular chips as one group, placed
+          low over the photo (hero.module.css .group); this row is then just the space above the dots. */}
+      <div className="flex md:flex-1">
+        <div className={`${css.group} container-av text-center max-md:px-[clamp(14px,3.8vw,16px)] max-md:text-left`}>
+        {/* One line from 768px: it never wraps, the clamp in .group h1 shrinks it instead. */}
+        <h1 className="mx-auto text-[28px] font-normal leading-[1.15] text-white [font-family:var(--font-marcellus)] max-md:sr-only">
+          Discover <span className="text-[#FEB112]">Asia,</span> Crafted Around You
         </h1>
-        <p className="mx-auto mt-3.5 max-w-[46ch] max-md:hidden text-[13.5px] leading-[1.5] text-white [text-shadow:0_1px_10px_rgba(5,41,67,0.6)] lg:mt-[18px] lg:text-[14.5px]">
-          Handpicked holidays across 48 countries, planned by local experts and supported 24×7.
-        </p>
-        <HeroSearch onWordChange={onWordChange} />
+        {/* Not shown (at any width), but kept for search engines and screen readers. */}
+        <p className="sr-only">Handpicked holidays across 48 countries, planned by local experts and supported 24×7.</p>
+        <div className={css.search}>
+          <HeroSearch onWordChange={onWordChange} />
+        </div>
         </div>
       </div>
 

@@ -1,4 +1,127 @@
-/* Homepage hero, phone offer (HeroClient.tsx, below 768px). */
+/* Homepage hero (HeroClient.tsx): the 768px+ "one line" layout, and the phone offer (below 768px). */
+
+/* ---------- 768px and up: headline, search pill and Popular chips as one group, low over the photo ----------
+   The search pill's vertical centre sits at 72% of the hero's height, the headline 14px above it, the chips just below.
+   On short windows the group rises so the chips stay at least 40px clear of the trust row, but never above 55%.
+   All of it is plain CSS from known sizes (no measuring script), so nothing moves after the page loads.
+   The sizes live on the section (.hero), so a slide's stronger bottom shade (HeroClient EXTRA_SCRIM) can start just
+   above the headline wherever it sits: --h1-top, like every % here, is a share of the hero's height. */
+@media (min-width: 768px) {
+  .hero {
+    --h1-fs: clamp(26px, 2.5vw, 48px);
+    --bar-h: 84px; /* 11px padding + 62px button + 11px padding, the same on tablets and desktops */
+    --trust-h: 60px; /* the trust row at the foot of the hero (HeroTrustBar): 60px below 1024px, 64px from 1024px */
+    --above: calc(var(--h1-fs) * 1.15 + 14px + var(--bar-h) / 2); /* pill centre to the headline's top */
+    --below: calc(var(--bar-h) / 2 + 12px + 38px); /* pill centre to the chip row's bottom (row = 4px + 30px chip + 4px) */
+    --bar-c: clamp(55%, 72%, 100% - var(--trust-h) - 40px - var(--below));
+    --h1-top: calc(var(--bar-c) - var(--above));
+  }
+
+  .group {
+    position: absolute;
+    inset-inline: 0;
+    top: var(--h1-top);
+  }
+
+  .group h1 {
+    font-size: var(--h1-fs);
+    line-height: 1.15;
+    white-space: nowrap;
+    text-shadow: 0 2px 20px rgba(8, 18, 40, 0.55);
+  }
+
+  /* HeroSearch's outer block: 14px below the headline. */
+  .search > div {
+    margin-top: 14px;
+  }
+
+  /* Popular chips: their 30px pills start 16px below the search pill (the row has 4px of padding above them), centred. */
+  .search div:has(> a[href^='/packages?destination=']) {
+    margin-top: 12px;
+    justify-content: center;
+  }
+
+  /* The fields inside the pill: the hover and active highlight follows the pill's round shape. */
+  .search [data-search-field] > label {
+    border-radius: 999px;
+  }
+  /* Field text 16px (the labels stay 9.5px). Only the field itself: the popovers beside the label are untouched. */
+  .search [data-search-field] > label > span > button,
+  .search [data-search-field] > label > span > span > input,
+  .search [data-search-field] > label > span > span > span {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    --trust-h: 64px;
+  }
+
+  /* The three-field bar (HeroSearch, first block of the form) as one fully rounded pill. */
+  .search form[role='search'] > div:first-of-type {
+    height: auto;
+    width: min(920px, 94%);
+    max-width: none;
+    padding: 11px 11px 11px 30px;
+    border-radius: 999px;
+    box-shadow: 0 22px 44px -18px rgba(8, 18, 40, 0.7);
+  }
+  /* "View N packages / from ₹…": a fixed 62px tall pill, so the bar never changes height while the count loads. */
+  .search form[role='search'] > div:first-of-type > button[type='submit'] {
+    height: auto;
+    min-height: 62px;
+    padding: 16px 34px;
+    border-radius: 999px;
+  }
+}
+
+/* Tablets (768–1023px): HeroSearch's tablet fields (they open the same sheets as before) laid out as the same pill. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .search form[role='search'] > div:last-of-type {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    width: min(920px, 94%);
+    margin-inline: auto;
+    padding: 11px 11px 11px 30px;
+    border-radius: 999px;
+    box-shadow: 0 22px 44px -18px rgba(8, 18, 40, 0.7);
+  }
+  .search form[role='search'] > div:last-of-type > div {
+    display: contents;
+  }
+  /* When and Travellers keep their full text ("Any month", "2 adults"); Where to takes the rest of the room. */
+  .search form[role='search'] > div:last-of-type button[type='button'] {
+    flex: none;
+    width: auto;
+    min-height: 62px;
+    border-radius: 0;
+    background: transparent;
+  }
+  .search form[role='search'] > div:last-of-type > button[type='button'] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  /* The two dividers, as on the desktop bar. */
+  .search form[role='search'] > div:last-of-type > div > button[type='button'] {
+    border-left: 1px solid #e3ddd5;
+  }
+  .search form[role='search'] > div:last-of-type button[type='button'] > span > span:last-child,
+  .search form[role='search'] > div:last-of-type button[type='button'] > span > span:last-child > span {
+    font-size: 16px;
+  }
+  .search form[role='search'] > div:last-of-type > button[type='submit'] {
+    flex: none;
+    height: auto;
+    min-height: 62px;
+    margin-left: 6px;
+    padding: 16px 22px; /* 34px from 1024px; narrower here so the three fields keep their text at 768px */
+    border-radius: 999px;
+  }
+}
+
+/* ---------- Phones (below 768px) ---------- */
 
 /* A scrim that starts above the offer and deepens behind it, on top of the photo overlay, so the white text keeps at
    least 4.5:1 contrast on the brightest slides. */
