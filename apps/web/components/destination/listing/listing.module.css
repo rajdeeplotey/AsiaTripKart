@@ -779,3 +779,10 @@
 .heroPoster:not(.heroPosterFull) { --poster-dim: rgb(8 20 40 / .14); background: linear-gradient(var(--poster-dim), var(--poster-dim)), var(--poster-bg, #fcf3f4); }
 .poster::after { content: ''; position: absolute; inset: 0; background: var(--poster-dim); pointer-events: none; }
 @media (max-width: 759.98px) { .heroPoster:not(.heroPosterFull) { background: #0b2f66; } }
+/* Japan's cover buttons ("Search" in the search bar and "View all journeys"): soft cherry-blossom pink with the Japan
+   indigo for the text and arrow (5.78:1; 4.90:1 on the hover pink), indigo focus ring; the search icon in the indigo
+   too, so no green is left on the cover. Only the colours change. */
+.heroPoster:not(.heroPosterFull) :is(.searchGo, .heroBtnPrimary) { background: #EC92B1; color: #0B2F66; }
+.heroPoster:not(.heroPosterFull) :is(.searchGo, .heroBtnPrimary):is(:hover, :focus-visible) { background: #E57FA3; }
+.heroPoster:not(.heroPosterFull) :is(.searchGo, .heroBtnPrimary):focus-visible { outline: 2px solid #0B2F66; outline-offset: 2px; }
+.heroPoster:not(.heroPosterFull) .searchIcon { color: #0B2F66; }
