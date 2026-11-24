@@ -121,15 +121,15 @@ export const dubai: DestinationConfig = {
       { name: 'The desert', line: 'Dunes at sunset', image: 'world-desert' },
     ],
   },
-  // "Dubai's best-loved places": lines from the place blurbs above. Photos: Burj Al Arab, Jumeirah (the old hero's phone
-  // crop) for Dubai; Al Noor Mosque, the Sheikh Zayed Grand Mosque and Hatta Dam (scripts/destination-photos/dubai.json,
-  // credits in CREDITS.md). No photo names the Dubai Desert Conservation Reserve, so its tile is the plain themed one.
+  // "Dubai's best-loved places": lines from the place blurbs above, each tile on a photo of its own place: Dubai Marina,
+  // Al Noor Mosque (Sharjah), the Sheikh Zayed Grand Mosque (Abu Dhabi), Hatta Dam, and an Arabian oryx in the Dubai
+  // Desert Conservation Reserve (scripts/destination-photos/dubai.json, credits in CREDITS.md).
   placeTiles: {
-    Dubai: { line: 'Downtown, Jumeirah’s beaches and the Creek', image: 'hero-mobile' },
+    Dubai: { line: 'Downtown, Jumeirah’s beaches and the Creek', image: 'place-dubai-marina' },
     Sharjah: { line: 'The UAE’s cultural capital', image: 'place-sharjah' },
     'Abu Dhabi': { line: 'The Grand Mosque and the Louvre', image: 'place-abu-dhabi' },
     Hatta: { line: 'Kayaking on Hatta Dam', image: 'place-hatta' },
-    'Desert reserve': { line: 'Red dunes and Arabian oryx' },
+    'Desert reserve': { line: 'Red dunes and Arabian oryx', image: 'place-desert-reserve' },
   },
   seo: {
     title: 'Dubai Tour Packages 2026–27: Burj Khalifa, Dubai Creek, Desert & More',

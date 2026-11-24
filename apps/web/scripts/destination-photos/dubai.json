@@ -140,8 +140,8 @@
       "fy": 0.5
     },
     "out": {
-      "width": 480,
-      "height": 520
+      "width": 520,
+      "height": 514
     },
     "role": "photo"
   },
@@ -157,11 +157,11 @@
     "alt": "The white domes and twin minarets of Al Noor Mosque on Khalid Lagoon in Sharjah, behind a row of palm trees",
     "focal": {
       "fx": 0.5,
-      "fy": 0.45
+      "fy": 0.85
     },
     "out": {
-      "width": 480,
-      "height": 520
+      "width": 520,
+      "height": 514
     },
     "role": "photo"
   },
@@ -180,8 +180,8 @@
       "fy": 0.5
     },
     "out": {
-      "width": 480,
-      "height": 520
+      "width": 520,
+      "height": 514
     },
     "role": "photo"
   },
@@ -200,8 +200,8 @@
       "fy": 0.5
     },
     "out": {
-      "width": 480,
-      "height": 520
+      "width": 520,
+      "height": 514
     },
     "role": "photo"
   },
@@ -220,8 +220,8 @@
       "fy": 1
     },
     "out": {
-      "width": 480,
-      "height": 520
+      "width": 520,
+      "height": 514
     },
     "role": "photo"
   },

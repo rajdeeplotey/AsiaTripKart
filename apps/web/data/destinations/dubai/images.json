@@ -141,15 +141,15 @@
   },
   "place-dubai-marina": {
     "src": "/images/destinations/dubai/place-dubai-marina.webp",
-    "width": 480,
-    "height": 520,
+    "width": 520,
+    "height": 514,
     "alt": "Motor yachts and a wooden dhow on the water of Dubai Marina, lined with high-rise towers",
     "caption": "Dubai Marina",
     "focal": {
       "fx": 0.5,
-      "fy": 0.49984335839599
+      "fy": 0.4998282967032967
     },
-    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JQAAJVt0zFT5jgdlgAP6UPx7Czb/Pd28R4Ye/B2pKtt8OqqPilfUXDtHBfWBe9MlxxonM/Wj2ucHCTE03O2uHLFCzftdFVVWWagJ64fvpKTq8u9zmAAAA",
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQABAAA4BaJYgC7ADdYzfrHQAA/prn/kqr/oefh3pm+EDBmrjwZ8TqpdH/jYhikofHuKeWEy/2sWDQBfOA0lVeEhh+81/zG6O5o76rcQQf98WNip80aOe8AAA=",
     "credit": {
       "photographer": "Rashed Monir",
       "profile": "https://www.pexels.com/@rashed-monir-522601555/",
@@ -159,15 +159,15 @@
   },
   "place-sharjah": {
     "src": "/images/destinations/dubai/place-sharjah.webp",
-    "width": 480,
-    "height": 520,
+    "width": 520,
+    "height": 514,
     "alt": "The white domes and twin minarets of Al Noor Mosque on Khalid Lagoon in Sharjah, behind a row of palm trees",
     "caption": "Al Noor Mosque, Sharjah",
     "focal": {
       "fx": 0.5,
-      "fy": 0.4999088541666667
+      "fy": 0.7723886986301369
     },
-    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoQABEAPu1iqU2ppaQiMAgBMB2JZACw7Bug3Y8uf3cvexE0AP7TlSyJ4+zSaGXPqf+3bRnNGcQP7i1q52qrWc9uqqanzjChc9Tr1mWxYi3B5cdTD4AAAA==",
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQABAAA4BaJaACdAEPDp5KrwIAAP7nwgHu1BnNzMlTkyknV8JrJ9Dx5wrrZw4F93VnArOBwgpxpv81pclfVW9fwYUaaUlEKKBxJhqlgAA=",
     "credit": {
       "photographer": "Safwan C K",
       "profile": "https://www.pexels.com/@safwanck/",
@@ -177,15 +177,15 @@
   },
   "place-abu-dhabi": {
     "src": "/images/destinations/dubai/place-abu-dhabi.webp",
-    "width": 480,
-    "height": 520,
+    "width": 520,
+    "height": 514,
     "alt": "The white marble domes and a minaret of the Sheikh Zayed Grand Mosque in Abu Dhabi against a deep blue sky",
     "caption": "Sheikh Zayed Grand Mosque, Abu Dhabi",
     "focal": {
-      "fx": 0.5000695571527939,
+      "fx": 0.5000634651999154,
       "fy": 0.5
     },
-    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JaACdAB6FhHYaUleXgkAA/sv276fHtQQoQksWsWJPzbdo7clZqJqiDqE0fVbMGrwrAQfI7fghuqQeIoRT0YvYwOWtzj6yYPTjpK05v+AAAA==",
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQABAAA4BaJbACdAD0LwLrGAD+4013Uuwb5GaVhLNQ6kJopjXw/UL0CADKlSWi0n5SAfGhJBCfipufhf0/fQXz5H9lQD+onyqBdJ6NsME51AAA",
     "credit": {
       "photographer": "Jackson Jacob",
       "profile": "https://www.pexels.com/@jackson-jacob-143967477/",
@@ -195,15 +195,15 @@
   },
   "place-hatta": {
     "src": "/images/destinations/dubai/place-hatta.webp",
-    "width": 480,
-    "height": 520,
+    "width": 520,
+    "height": 514,
     "alt": "The turquoise lake of Hatta Dam among the rocky slopes of the Hajar Mountains at Hatta",
     "caption": "Hatta Dam, Hatta",
     "focal": {
       "fx": 0.5,
-      "fy": 0.5
+      "fy": 0.49983136593591904
     },
-    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JZQC7AB8mXrK2YQD65AD+09tHLt89t5fhcwZqaSecHOZ4hUeQL594xx0fD8/Rsz+lkbabWZktLVBuJz8J04Yo4wiPU5U139yNIAAA",
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQABAAA4BaJQBOgCHiFbJRPzAAAP7q1y9TaRk4Fjo8jKnDFbC+dtQW7g7SSBaSuVhZ1Kr4y97OP3D0VlDgMDspfSLGMIlUgX0b6rWjDprDAAAA",
     "credit": {
       "photographer": "Maya Ali",
       "profile": "https://www.pexels.com/@maya-ali-1763363404/",
@@ -213,15 +213,15 @@
   },
   "place-desert-reserve": {
     "src": "/images/destinations/dubai/place-desert-reserve.webp",
-    "width": 480,
-    "height": 520,
+    "width": 520,
+    "height": 514,
     "alt": "An Arabian oryx with long straight horns standing on red sand among desert grasses in the Dubai Desert Conservation Reserve",
     "caption": "Dubai Desert Conservation Reserve",
     "focal": {
       "fx": 0.5,
       "fy": 1
     },
-    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JZwC/OCIgGZggAP5z5GzoC1CaC9oSlSeCqcpWqQ9ZkDu7eB4KEKBS4vKwIMXuo4wAAA==",
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQABAAA4BaJYwAAvYzIb3qAcAA/sBJKZDPM3VkDVjJqWCunragsmj6VqhYcqekFPhMm/2KG4Z5eAAA",
     "credit": {
       "photographer": "Sobiarahim",
       "profile": "https://commons.wikimedia.org/wiki/User:Sobiarahim",

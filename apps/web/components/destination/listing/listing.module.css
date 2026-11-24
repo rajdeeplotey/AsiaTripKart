@@ -721,23 +721,31 @@
 }
 /* "Let us help you decide": the blue block. */
 .themed[data-dest-ornament] .lead { background-image: var(--dest-block); }
-/* Place tiles: pointed arches with the thin pale inner outline, five in a row on desktop. */
+/* Place tiles (Dubai look): five in a row on desktop, two per row on phones, 16px apart. Each is a photo of its own
+   place in a pointed arch with 16px bottom corners (the arch mask cuts the top, the radius rounds the bottom), 250px
+   tall (210px on phones), with a soft shadow (on the list item, since a mask clips the tile's own shadow), a dark
+   gradient over the lower part, and the name, line and gold trip count centred at the bottom in white. A tile that
+   links lifts 4px on hover while its photo scales to 1.04; a place without trips is not a link and does not move. */
+.themed[data-dest-ornament] .placeTiles { gap: 16px; }
 @media (min-width: 1024px) { .themed[data-dest-ornament] .placeTiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 1023.98px) { .themed[data-dest-ornament] .placeTiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.themed[data-dest-ornament] .placeTiles > li { filter: drop-shadow(0 12px 16px rgb(4 30 70 / .22)); }
 .themed[data-dest-ornament] .place {
-  height: 190px; border-radius: 0; box-shadow: none;
+  height: 210px; padding: 0 10px 16px; border-radius: 0 0 16px 16px; box-shadow: none;
   -webkit-mask: var(--dest-arch) center / 100% 100% no-repeat; mask: var(--dest-arch) center / 100% 100% no-repeat;
 }
-@media (min-width: 640px) { .themed[data-dest-ornament] .place { height: 230px; } }
-.themed[data-dest-ornament] .place::before { background: linear-gradient(180deg, rgb(10 10 10 / .1) 30%, rgb(10 10 10 / .9)); }
-.themed[data-dest-ornament] .place::after { content: ''; position: absolute; inset: 5px 5px -2px; background: var(--dest-archline) center / 100% 100% no-repeat; pointer-events: none; }
-.themed[data-dest-ornament] .place b { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
-/* A place with no photo of its own: the plain tile in the dark shade with the lattice, its name in gold. */
-.themed[data-dest-ornament] .placePlain { background-color: var(--dest-theme-primary-dark); background-image: var(--dest-pattern); }
-.themed[data-dest-ornament] .placePlain::before { background: linear-gradient(180deg, transparent 40%, rgb(0 0 0 / .35)); }
-.themed[data-dest-ornament] .placePlain b { color: var(--dest-theme-accent); }
+@media (min-width: 1024px) { .themed[data-dest-ornament] .place { height: 250px; } }
+.themed[data-dest-ornament] .place::before { background: linear-gradient(180deg, rgb(4 30 70 / 0) 40%, rgb(4 30 70 / .88) 100%); }
+.themed[data-dest-ornament] .place b { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.themed[data-dest-ornament] .place small { font-size: 12.5px; }
+.themed[data-dest-ornament] .place img { transition: transform .4s var(--ease-standard); }
+.themed[data-dest-ornament] .placeLink { transition: transform .4s var(--ease-standard); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .themed[data-dest-ornament] .placeLink:hover img { transform: scale(1.04); }
+}
 /* The real trip count as a small gold pill with dark text (Dubai look; PlaceTiles). */
 .placeCount { margin-top: 7px; padding: 3px 10px; border-radius: 999px; background: var(--dest-theme-accent, var(--brand-gold)); color: var(--dest-theme-accent-ink, rgb(var(--ink-900-rgb))); font-size: 11px; font-weight: 600; font-style: normal; }
-@media (prefers-reduced-motion: reduce) { .themed[data-dest-ornament] .placeLink { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .themed[data-dest-ornament] .placeLink, .themed[data-dest-ornament] .place img { transition: none; } }
 
 /* ── "One city, three worlds" (Sections.tsx Worlds; Dubai): the intro on the left, three pointed-arch photo cards ── */
 .worldsWrap { position: relative; isolation: isolate; display: grid; gap: 28px; }
