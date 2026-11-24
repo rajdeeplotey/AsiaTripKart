@@ -112,16 +112,15 @@
 [data-dest-theme] .pulse { animation: none; }
 [data-dest-theme] .arch { border-color: var(--dest-theme-accent); }
 
-/* Dubai look (theme.ornament 'star'): the small label on the card is white (peach is under 4.5:1 on the primary at
-   that size). */
-[data-dest-ornament] .kicker { color: #fff; }
+/* Dubai look (theme.ornament 'star'): the small label on the card is gold (5.8:1 on the primary). */
+[data-dest-ornament] .kicker { color: var(--dest-theme-accent); }
 [data-dest-ornament] .kicker::before { background: var(--dest-theme-accent); }
-/* Dubai look: the star eyebrow, the star lattice instead of Japan's waves, and the photo in a pointed arch with the thin
-   pale inner outline (no ring). */
+/* Dubai look: the star eyebrow, the blue block (sunset glow, star lattice, gradient) instead of Japan's waves, and the
+   photo in a pointed arch with the thin pale inner outline (no ring). */
 [data-dest-ornament] .kicker::before {
   width: 11px; height: 11px; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
 }
-[data-dest-ornament] .card { background-image: var(--dest-pattern); background-size: auto; }
-[data-dest-ornament] .arch { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 18px 22px rgb(40 18 8 / .35)); }
+[data-dest-ornament] .card { background-image: var(--dest-block); background-size: auto; box-shadow: 0 20px 34px -24px rgb(7 40 90 / .55); }
+[data-dest-ornament] .arch { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 18px 22px rgb(4 30 70 / .4)); }
 [data-dest-ornament] .archPhoto { border-radius: 0; -webkit-mask: var(--dest-arch) center / 100% 100% no-repeat; mask: var(--dest-arch) center / 100% 100% no-repeat; }
 [data-dest-ornament] .archPhoto::after { content: ''; position: absolute; inset: 6px 6px -2px; z-index: 1; background: var(--dest-archline) center / 100% 100% no-repeat; pointer-events: none; }

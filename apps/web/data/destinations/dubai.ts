@@ -20,7 +20,7 @@ import type { DestinationConfig } from './types';
 
 // Lattice screen: a diamond lattice with a small open diamond at each crossing, after the carved screens and
 // wind-tower openings of the old Creek houses (one 24 × 24 tile, repeated). No calligraphy or religious symbols.
-const LATTICE = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8C5E16" stroke-opacity=".14" stroke-width="1"><path d="M0 12L12 0L24 12L12 24Z"/><path d="M12 9l3 3-3 3-3-3z"/></svg>`;
+const LATTICE = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A4796" stroke-opacity=".14" stroke-width="1"><path d="M0 12L12 0L24 12L12 24Z"/><path d="M12 9l3 3-3 3-3-3z"/></svg>`;
 
 export const dubai: DestinationConfig = {
   slug: 'dubai',
@@ -93,19 +93,20 @@ export const dubai: DestinationConfig = {
   buildYourOwnImage: 'mosaic-3',
   callbackImage: 'mosaic-1',
   accent: {
-    // Dune gold: 5.32:1 on the cream #FBF8F3. Light sand on dark: 8.52:1 on #052943.
-    color: '#8C5E16',
-    onDark: '#E6BE72',
+    // Gulf blue (the theme's primary): 8.77:1 on the page #FFFDF8. Sunset gold on dark: 8.00:1 on #06336E.
+    color: '#0A4796',
+    onDark: '#FFC857',
     motif: { name: 'lattice screen', svg: LATTICE, size: 24 },
   },
-  // Page theme, top to bottom (cover and facts strip included): sunset coral from the poster's sky with pale peach, on a
-  // warm white page, Reem Kufi for headings, star ornaments and pointed arches. Contrast (WCAG 2.1): white on #C2491F
-  // 4.92:1; #C2491F on the page #FFFBF7 4.78:1 and on white 4.92:1; #9C3610 on the tint #FFF1E4 6.4:1 (text on the tint
-  // uses the dark shade: #C2491F there is 4.43:1); #9C3610 on the peach #FFD9B0 5.36:1. Peach on #C2491F is 3.7:1, so
-  // it is only used for large heading words there; small labels on coloured blocks are white.
+  // Page theme, top to bottom (cover and facts strip included), with colours taken from the cover poster: gulf blue (a
+  // little darker than the poster's letters), sunset gold and pale sky, on a warm white page; Reem Kufi for headings,
+  // star ornaments and pointed arches. Contrast (WCAG 2.1): white on #0A4796 8.92:1 and on #06336E 12.31:1; #0A4796 on
+  // the page #FFFDF8 8.77:1, on white 8.92:1 and on the tint #EEF6FE 8.18:1; gold #FFC857 on #0A4796 5.80:1 and on
+  // #06336E 8.00:1, so small gold labels are fine on the blue blocks; #14263B on the gold 9.96:1. Gold on white is
+  // 1.54:1, so gold is never text on a light ground (the primary is used there).
   theme: {
-    primary: '#C2491F', primaryDark: '#9C3610', accent: '#FFD9B0', accentInk: '#9C3610', tint: '#FFF1E4', onPrimary: '#FFFFFF',
-    tintLine: '#F6D2B3', pageBg: '#FFFBF7', headingFont: 'reem-kufi', cover: true, ornament: 'star',
+    primary: '#0A4796', primaryDark: '#06336E', accent: '#FFC857', accentInk: '#14263B', tint: '#EEF6FE', onPrimary: '#FFFFFF',
+    tintLine: '#CADFF6', pageBg: '#FFFDF8', headingFont: 'reem-kufi', cover: true, ornament: 'star',
   },
   resultsHeading: { title: 'Choose your', accent: 'journey' },
   // The Arabic name, used once as a pale decorative mark behind "One city, three worlds" (no other Arabic text).
