@@ -655,20 +655,16 @@
 /* fit 'poster', full (ListingHero; Dubai, Thailand): the whole picture edge to edge at the page's full width, the cover
    its own shape (--poster-r, width ÷ height), next/image fill + object-fit cover. While it loads, the picture's sky
    colour shows, never a blank block. No blur, no side fill, nothing stretched. A destination's own values come in as
-   CSS variables (ListingHero, hero.poster); each defaults to Dubai's: --cover-bg (loading colour), --cover-pos (the
-   anchor when a short window cuts the picture: Dubai the top), --cover-gap (room left under the cover on such a
-   window), --cover-shade (the foot of the bottom shade), --cover-block (the phones' block), --cover-accent ("& trips"). */
+   CSS variables (ListingHero, hero.poster); each defaults to Dubai's: --cover-bg (loading colour), --cover-pos (where
+   the picture sits when a short window cuts it: Dubai the top), --cover-shade-from / --cover-shade / --cover-shade-at
+   (the bottom shade's top and foot colours and where it starts), --cover-block (the phones' block), --cover-accent
+   ("& trips"). */
 .heroPosterFull { min-height: 0; height: auto; padding: 0; aspect-ratio: var(--poster-r); background: var(--cover-bg, #7DBDF5); }
 .posterWhole { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .posterWholeImg { object-fit: cover; object-position: var(--cover-pos, center top); }
-/* The destination's name drawn in the sky (hero.poster.name; Thailand): the visible H1, centred, its top at 9% of the
-   cover, in the site's serif display face at its heaviest weight, on one line (8 letters at 12.5vw leave well over 4%
-   each side), clear of the beach below. */
-.coverName {
-  position: absolute; left: 0; right: 0; top: 9%; z-index: 1; margin: 0; text-align: center; white-space: nowrap; pointer-events: none;
-  font-family: var(--font-playfair), var(--font-display), serif; font-weight: 900; font-size: clamp(56px, 12.5vw, 230px);
-  line-height: .9; letter-spacing: .04em; text-transform: uppercase; color: #fff; text-shadow: 0 6px 30px rgb(10 20 45 / .35);
-}
+/* hero.poster.tip (Thailand): the photo wrapper is a size container, so --cover-pos can place the picture from its
+   drawn height (100cqw / ratio) and the cover's (100cqh). */
+.heroPosterTip .posterWhole { container-type: size; }
 /* Breadcrumb: top left on the picture, small and white with a soft dark-blue shadow. */
 .heroPosterFull .posterCrumbs { top: 12px; }
 .heroPosterFull .posterCrumbs .crumbs ol { color: #fff; font-size: 12px; font-weight: 500; text-shadow: 0 1px 6px rgb(4 40 90 / .9), 0 0 2px rgb(4 40 90 / .8); }
@@ -678,7 +674,7 @@
    Behind it only a soft shade over the cover's lowest 38%, so nothing covers the word or the sky. */
 .heroPosterFull .posterBox { top: auto; bottom: calc(32px + 18px); gap: 9px; width: min(640px, calc(100% - 32px)); }
 .heroPosterFull .posterBox::before { display: none; }
-.posterWhole::after { content: ''; position: absolute; inset: 62% 0 0; background: linear-gradient(180deg, rgb(4 40 90 / 0), var(--cover-shade, rgb(4 40 90 / .5))); pointer-events: none; }
+.posterWhole::after { content: ''; position: absolute; inset: var(--cover-shade-at, 62%) 0 0; background: linear-gradient(180deg, var(--cover-shade-from, rgb(4 40 90 / 0)), var(--cover-shade, rgb(4 40 90 / .5))); pointer-events: none; }
 .heroPosterFull .posterTag { font-weight: 600; font-size: clamp(17px, 2vw, 27px); line-height: 1.2; letter-spacing: .01em; text-shadow: 0 2px 14px rgb(4 40 90 / .75); }
 .heroPosterFull .posterTag em { font-style: normal; color: var(--cover-accent, var(--dest-theme-accent, var(--brand-gold))); }
 /* The tagline crosses the poster's bright sunset sky, where white and gold read at only 1–2.4:1 over the bottom shade:
@@ -686,7 +682,7 @@
    minimum. Desktop only: on phones the tagline sits on the blue block. */
 .heroPosterFull .posterTag { position: relative; isolation: isolate; padding-inline: 14px; }
 .heroPosterFull .posterTag::before {
-  content: ''; position: absolute; inset: calc(-1 * var(--tag-pad, 8px)) -30px; z-index: -1; pointer-events: none; background: rgb(4 40 90 / var(--tag-shade, .72));
+  content: ''; position: absolute; inset: calc(-1 * var(--tag-pad, 8px)) -30px; z-index: -1; pointer-events: none; background: rgb(var(--tag-rgb, 4 40 90) / var(--tag-shade, .72));
   -webkit-mask: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent), linear-gradient(180deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
   -webkit-mask-composite: source-in;
   mask: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent), linear-gradient(180deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
@@ -707,10 +703,14 @@
 /* Desktop and tablet (760px and wider): a window too short for the whole poster (cover taller than the window minus the
    header and 40px) caps the cover at that height; the picture, top-anchored, is cut at the bottom (the water) only. */
 @media (min-width: 760px) {
-  .heroPosterFull { max-height: calc(100svh - var(--header-sticky-h) - var(--cover-gap, 40px)); }
+  .heroPosterFull { max-height: calc(100svh - var(--header-sticky-h) - 40px); }
 }
 @media (min-width: 1024px) {
-  .heroPosterFull { max-height: calc(100svh - var(--header-h) - var(--cover-gap, 40px)); }
+  .heroPosterFull { max-height: calc(100svh - var(--header-h) - 40px); }
+}
+/* A very short window (Thailand's anchored cover): the column's gaps tighten before it climbs any higher. */
+@media (min-width: 760px) and (max-height: 700px) {
+  .heroPosterTip .posterBox { gap: 5px; }
 }
 /* Phones (below 760px): the whole poster on top at its own shape with nothing on it; under it, a block in the primary
    blue (primary → primaryDark) with the tagline, the search bar and the two buttons, centred; then the facts strip. */

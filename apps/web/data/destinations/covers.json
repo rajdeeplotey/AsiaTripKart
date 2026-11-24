@@ -17,16 +17,20 @@
       "fit": "poster",
       "full": true,
       "poster": {
-        "name": true,
-        "bg": "#B7836D",
-        "capY": 0.4,
-        "capGap": 56,
-        "shade": "rgb(6 25 50 / .5)",
+        "bg": "#D98B6A",
+        "tip": {
+          "y": 0.1348,
+          "gap": 44
+        },
+        "shade": "rgb(40 15 10 / .55)",
+        "shadeFrom": "rgb(40 15 10 / 0)",
+        "shadeHeight": 0.34,
         "block": "var(--brand-primary-800)",
         "accent": "var(--brand-accent)",
         "lightButtons": true,
         "tagShade": 0.8,
-        "tagPad": 16
+        "tagPad": 16,
+        "tagRgb": "40 15 10"
       },
       "credit": {
         "photographer": "AsiaTripKart",
