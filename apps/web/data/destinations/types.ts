@@ -30,8 +30,17 @@ export type ImageMeta = {
   top?: number;
   /** fit 'poster', full: the whole picture edge to edge at the page's full width, the cover taking the picture's own
    *  shape (cut at the bottom only on a short window), the breadcrumb on the picture and the hero column along its
-   *  bottom edge (phones: the picture alone, the column in a block under it). Dubai. */
+   *  bottom edge (phones: the picture alone, the column in a block under it). Dubai, Thailand. */
   full?: boolean;
+  /** fit 'poster', full: a destination's own values for that cover (each one defaults to Dubai's).
+   *  name: draw the destination's name large in the sky as the H1 (a picture without its name painted in);
+   *  bg: the cover's colour while the picture loads; capY: the picture's vertical anchor (0–1) when a short window caps
+   *  the cover (Dubai: top); capGap: px kept free under the cover on such a window (Dubai: 40); shade: colour at the
+   *  foot of the soft bottom shade; block: background of the phones' block under the picture; accent: the colour of
+   *  "& trips" in the tagline; lightButtons: both hero
+   *  buttons as white pills with dark text; tagShade: strength of the patch behind the tagline (0 = none); tagPad: how
+   *  far it reaches above and below the line, in px (Dubai: 8). */
+  poster?: { name?: boolean; bg?: string; capY?: number; capGap?: number; shade?: string; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;
   credit: { photographer: string; profile: string | null; source: string; licence?: string };

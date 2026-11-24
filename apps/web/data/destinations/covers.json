@@ -1,18 +1,32 @@
 {
   "thailand": {
     "cover": {
-      "src": "/cover%20images/thailand.png",
-      "width": 2098,
-      "height": 749,
-      "alt": "A golden reclining Buddha under a blue sky in Thailand",
+      "src": "/cover%20images/thailandcover.png",
+      "width": 1672,
+      "height": 941,
+      "alt": "A white-sand beach between forested limestone islands in a turquoise bay at sunset, Thailand",
       "caption": "Thailand",
       "focal": {
-        "fx": 0,
+        "fx": 0.5,
         "fy": 0.5
       },
       "focalSm": {
-        "fx": 0.37,
+        "fx": 0.5,
         "fy": 0.5
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "name": true,
+        "bg": "#5D8FC9",
+        "capY": 0.4,
+        "capGap": 56,
+        "shade": "rgb(6 25 50 / .5)",
+        "block": "var(--brand-primary-800)",
+        "accent": "var(--brand-accent)",
+        "lightButtons": true,
+        "tagShade": 0.8,
+        "tagPad": 16
       },
       "credit": {
         "photographer": "AsiaTripKart",

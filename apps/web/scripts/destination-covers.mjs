@@ -17,7 +17,14 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(root, 'public', 'cover images');
 
 const COVERS = {
-  thailand: { file: 'thailand.png', caption: 'Thailand', alt: 'A golden reclining Buddha under a blue sky in Thailand', pos: 0, subject: 0.37 },
+  // The owner's Thailand cover (1672 × 941, 16:9; the earlier thailand.png stays in the folder, unused): shown whole
+  // and edge to edge like Dubai's poster (ListingHero, fit 'poster', full), with the word THAILAND drawn in the sky as
+  // the H1 (the picture has no name painted in). On a short window the picture is anchored at 40% so the islands, the
+  // sun and the beach stay in view. Thailand keeps the site's own colours: white buttons, the dark green block on phones.
+  thailand: {
+    file: 'thailandcover.png', caption: 'Thailand', alt: 'A white-sand beach between forested limestone islands in a turquoise bay at sunset, Thailand', pos: 0.5, subject: 0.5, fit: 'poster', full: true,
+    poster: { name: true, bg: '#5D8FC9', capY: 0.4, capGap: 56, shade: 'rgb(6 25 50 / .5)', block: 'var(--brand-primary-800)', accent: 'var(--brand-accent)', lightButtons: true, tagShade: 0.8, tagPad: 16 },
+  },
   vietnam: { file: 'veitnam.png', caption: 'Golden Bridge, Ba Na Hills', alt: 'The Golden Bridge held up by two giant stone hands in the Ba Na Hills near Da Nang, Vietnam', pos: 0.3, subject: 0.65 },
   // The owner's poster (1855 × 848, about 2.19 : 1): its own word DUBAI is the headline, shown whole and edge to edge
   // (ListingHero, fit 'poster', full); the hero column sits over the water along its bottom.
@@ -49,7 +56,7 @@ const meta = async (c) => {
     focalSm: { fx: c.subject, fy: 0.5 },
     ...(c.fit ? { fit: c.fit } : {}),
     ...(c.top ? { top: c.top } : {}),
-    ...(c.full ? { full: true } : {}),
+    ...(c.full ? { full: true, ...(c.poster ? { poster: c.poster } : {}) } : {}),
     ...(c.bg ? { bg: c.bg } : {}),
     credit: c.source ? { ...credit, source: c.source } : credit,
   };

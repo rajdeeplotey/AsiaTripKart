@@ -109,23 +109,45 @@ export function ListingHero({ d }: { d: DestinationData }) {
     </nav>
   );
   if (hero.fit === 'poster' && hero.full) {
-    // fit 'poster', full (Dubai): the whole poster, edge to edge at the page's width, in a cover of exactly its shape
-    // (cut at the bottom only on a short window); its own word is the headline, so the H1 is for search engines and
-    // screen readers only. The breadcrumb sits on the picture; the tagline, search bar and buttons form one centred
-    // column over the water along its bottom. Phones: the picture alone, the column in a block under it.
+    // fit 'poster', full (Dubai, Thailand): the whole picture, edge to edge at the page's width, in a cover of exactly
+    // its shape (cut on a short window); the breadcrumb sits on the picture; the tagline, search bar and buttons form one
+    // centred column over the water along its bottom. Phones: the picture alone, the column in a block under it.
+    // Dubai's poster has its own word painted in, so its H1 is for search engines and screen readers only; a picture
+    // without one (poster.name, Thailand) gets the destination's name drawn large in its sky as the visible H1, with
+    // the rest of the title visually hidden. A destination's own cover values (hero.poster) become CSS variables;
+    // without them the cover is Dubai's.
     const [lead = '', ...rest] = config.heading.accentWords.split(' ');
+    const pv = hero.poster;
+    const vars: Record<string, string> = { '--poster-r': (hero.width / hero.height).toFixed(4) };
+    if (pv?.bg) vars['--cover-bg'] = pv.bg;
+    if (pv?.capY !== undefined) vars['--cover-pos'] = `50% ${Math.round(pv.capY * 100)}%`;
+    if (pv?.capGap !== undefined) vars['--cover-gap'] = `${pv.capGap}px`;
+    if (pv?.shade) vars['--cover-shade'] = pv.shade;
+    if (pv?.block) vars['--cover-block'] = pv.block;
+    if (pv?.accent) vars['--cover-accent'] = pv.accent;
+    if (pv?.tagShade !== undefined) vars['--tag-shade'] = String(pv.tagShade);
+    if (pv?.tagPad !== undefined) vars['--tag-pad'] = `${pv.tagPad}px`;
+    const title = `${config.name} ${config.heading.accentWords} ${config.heading.year}`;
     return (
       <section
-        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}`}
-        style={{ '--poster-r': (hero.width / hero.height).toFixed(4) } as CSSProperties}
+        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}${pv?.lightButtons ? ` ${s.heroPosterLight}` : ''}`}
+        style={vars as CSSProperties}
         aria-labelledby="th-title"
       >
         <div className={s.posterWhole}>
           <Image src={hero.src} alt={hero.alt} fill priority quality={90} sizes="100vw" className={s.posterWholeImg} />
+          {pv?.name && (
+            <h1 id="th-title" className={s.coverName}>
+              {config.name}
+              <span className={s.vh}>{` ${config.heading.accentWords} ${config.heading.year}`}</span>
+            </h1>
+          )}
         </div>
-        <h1 id="th-title" className={s.vh}>
-          {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
-        </h1>
+        {!pv?.name && (
+          <h1 id="th-title" className={s.vh}>
+            {title}
+          </h1>
+        )}
         <div className={`container-av ${s.posterCrumbs}`}>{crumbs}</div>
         <div className={s.posterBox}>
           <p className={s.posterTag}>

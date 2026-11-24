@@ -9,8 +9,10 @@ import s from './listing.module.css';
 export function Discover({ d }: { d: DestinationData }) {
   const { config, images } = d;
   const [first, ...rest] = config.discover.intro;
-  // A poster cover (ListingHero, fit 'poster') shows no intro on the cover itself: it opens this section instead.
-  const posterIntro = images[config.hero.image]?.fit === 'poster' ? config.heroIntro : null;
+  // A poster cover (ListingHero, fit 'poster'; Japan) shows no intro on the cover itself: it opens this section instead.
+  // A full poster cover (Thailand) leaves the intro out of the page, so this section stays as it was.
+  const cover = images[config.hero.image];
+  const posterIntro = cover?.fit === 'poster' && !cover.full ? config.heroIntro : null;
   return (
     <section id="discover" className={`container-av ${s.discover}`} aria-labelledby="discover-title">
       <div className={s.discoverText}>
