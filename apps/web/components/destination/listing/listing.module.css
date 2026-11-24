@@ -627,6 +627,9 @@
 .themed[data-dest-ornament] .chip span { color: var(--dest-theme-primary-dark); }
 .themed[data-dest-ornament] .chipOn span { color: #fff; }
 .themed[data-dest-ornament] .popBtnOn:hover { color: var(--dest-theme-primary-dark); }
+/* "Best time" summary cards: a thin line border with the primary along the left, the title in ink. */
+.themed[data-dest-ornament] .tip { border: 1px solid var(--line); border-left: 3px solid var(--dest-theme-primary); }
+.themed[data-dest-ornament] .tip h3 { color: rgb(var(--ink-900-rgb)); }
 /* Facts strip: white card with a tint-line border, labels in the primary. */
 .themed[data-dest-ornament] .facts { border-color: var(--dest-theme-tint-line); box-shadow: 0 18px 32px -24px rgb(7 60 130 / .4); }
 .themed[data-dest-ornament] .fact dt { color: var(--dest-theme-primary); }
