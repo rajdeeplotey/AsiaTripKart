@@ -670,16 +670,13 @@
 /* fit 'poster', full (ListingHero; Dubai, Thailand): the whole picture edge to edge at the page's full width, the cover
    its own shape (--poster-r, width ÷ height), next/image fill + object-fit cover. While it loads, the picture's sky
    colour shows, never a blank block. No blur, no side fill, nothing stretched. A destination's own values come in as
-   CSS variables (ListingHero, hero.poster); each defaults to Dubai's: --cover-bg (loading colour), --cover-pos (where
-   the picture sits when a short window cuts it: Dubai the top), --cover-shade-from / --cover-shade / --cover-shade-at
+   CSS variables (ListingHero, hero.poster); each defaults to Dubai's: --cover-bg (loading colour), --cover-max (the
+   height cap on a short window), --cover-col-bottom (the column's bottom edge), --cover-shade-from / --cover-shade / --cover-shade-at
    (the bottom shade's top and foot colours and where it starts), --cover-block (the phones' block), --cover-accent
    ("& trips"). */
 .heroPosterFull { min-height: 0; height: auto; padding: 0; aspect-ratio: var(--poster-r); background: var(--cover-bg, #7DBDF5); }
 .posterWhole { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
-.posterWholeImg { object-fit: cover; object-position: var(--cover-pos, center top); }
-/* hero.poster.tip (Thailand): the photo wrapper is a size container, so --cover-pos can place the picture from its
-   drawn height (100cqw / ratio) and the cover's (100cqh). */
-.heroPosterTip .posterWhole { container-type: size; }
+.posterWholeImg { object-fit: cover; object-position: center top; }
 /* Breadcrumb: top left on the picture, small and white with a soft dark-blue shadow. */
 .heroPosterFull .posterCrumbs { top: 12px; }
 .heroPosterFull .posterCrumbs .crumbs ol { color: #fff; font-size: 12px; font-weight: 500; text-shadow: 0 1px 6px rgb(4 40 90 / .9), 0 0 2px rgb(4 40 90 / .8); }
@@ -687,7 +684,7 @@
 /* The column (tagline, search bar, buttons) over the water: centred, at most 640px wide, 9px between its rows. Its
    bottom edge is 50px above the cover's bottom: the facts strip's 32px overlap plus 18px of clear space above it.
    Behind it only a soft shade over the cover's lowest 38%, so nothing covers the word or the sky. */
-.heroPosterFull .posterBox { top: auto; bottom: calc(32px + 18px); gap: 9px; width: min(640px, calc(100% - 32px)); }
+.heroPosterFull .posterBox { top: auto; bottom: var(--cover-col-bottom, calc(32px + 18px)); gap: 9px; width: min(640px, calc(100% - 32px)); }
 .heroPosterFull .posterBox::before { display: none; }
 .posterWhole::after { content: ''; position: absolute; inset: var(--cover-shade-at, 62%) 0 0; background: linear-gradient(180deg, var(--cover-shade-from, rgb(4 40 90 / 0)), var(--cover-shade, rgb(4 40 90 / .5))); pointer-events: none; }
 .heroPosterFull .posterTag { font-weight: 600; font-size: clamp(17px, 2vw, 27px); line-height: 1.2; letter-spacing: .01em; text-shadow: 0 2px 14px rgb(4 40 90 / .75); }
@@ -720,14 +717,10 @@
 /* Desktop and tablet (760px and wider): a window too short for the whole poster (cover taller than the window minus the
    header and 40px) caps the cover at that height; the picture, top-anchored, is cut at the bottom (the water) only. */
 @media (min-width: 760px) {
-  .heroPosterFull { max-height: calc(100svh - var(--header-sticky-h) - 40px); }
+  .heroPosterFull { max-height: var(--cover-max, calc(100svh - var(--header-sticky-h) - 40px)); }
 }
 @media (min-width: 1024px) {
-  .heroPosterFull { max-height: calc(100svh - var(--header-h) - 40px); }
-}
-/* A very short window (Thailand's anchored cover): the column's gaps tighten before it climbs any higher. */
-@media (min-width: 760px) and (max-height: 700px) {
-  .heroPosterTip .posterBox { gap: 5px; }
+  .heroPosterFull { max-height: var(--cover-max, calc(100svh - var(--header-h) - 40px)); }
 }
 /* Phones (below 760px): the whole poster on top at its own shape with nothing on it; under it, a block in the primary
    blue (primary → primaryDark) with the tagline, the search bar and the two buttons, centred; then the facts strip. */

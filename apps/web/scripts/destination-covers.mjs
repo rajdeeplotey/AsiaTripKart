@@ -18,15 +18,14 @@ const SRC = path.join(root, 'public', 'cover images');
 
 const COVERS = {
   // The owner's Thailand cover, Wat Arun at sunset (thailandcover1.jpg, 2048 × 1365; the earlier thailandcover.png and
-  // thailand.png stay in the folder, unused): shown edge to edge like Dubai's poster (ListingHero, fit 'poster', full); the
-  // temple is the headline (no word drawn over it). A short window cuts the picture so the central spire's tip (row 184
-  // of 1365, 13.48% of its height) sits 44px below the cover's top: the empty sky above it goes first, the rest (the
-  // river) comes off the bottom. A warm soft shade (rgba(40,15,10)) over the cover's lowest 34% sits behind the column,
-  // and the tagline keeps a soft patch in the same warm colour (its words reach 4.2:1 and more over the bright sky).
-  // Thailand keeps the site's own colours: white buttons, the dark green block on phones. bg: the photo's sky.
+  // thailand.png stay in the folder, unused), in the Dubai cover layout (ListingHero, fit 'poster', full); the temple is
+  // the headline (no word drawn over it). The WHOLE photo always shows: the cover takes its 3:2 shape with no height
+  // cap (whole). The column's bottom edge is 6.5% of the cover's height above its bottom, over the river, on a warm soft
+  // shade (rgba(40,15,10), .62) over the cover's lowest 30%. White buttons; on phones the block under the photo is the
+  // page theme's primary → primaryDark. bg: the photo's sky.
   thailand: {
     file: 'thailandcover1.jpg', caption: 'Wat Arun, Bangkok', alt: 'Wat Arun’s central prang and corner towers lit up at sunset across the Chao Phraya River in Bangkok, Thailand', pos: 0.5, subject: 0.5, fit: 'poster', full: true,
-    poster: { bg: '#D98B6A', tip: { y: 0.1348, gap: 44 }, shade: 'rgb(40 15 10 / .55)', shadeFrom: 'rgb(40 15 10 / 0)', shadeHeight: 0.34, block: 'linear-gradient(180deg, color-mix(in srgb, var(--dest-theme-primary) 85%, var(--dest-theme-primary-dark)), var(--dest-theme-primary-dark))', lightButtons: true, tagShade: 0.8, tagPad: 16, tagRgb: '40 15 10' },
+    poster: { bg: '#D98B6A', whole: true, colBottom: 0.065, shade: 'rgb(40 15 10 / .62)', shadeFrom: 'rgb(40 15 10 / 0)', shadeHeight: 0.3, block: 'linear-gradient(180deg, color-mix(in srgb, var(--dest-theme-primary) 85%, var(--dest-theme-primary-dark)), var(--dest-theme-primary-dark))', lightButtons: true, tagShade: 0.8, tagPad: 16, tagRgb: '40 15 10' },
   },
   vietnam: { file: 'veitnam.png', caption: 'Golden Bridge, Ba Na Hills', alt: 'The Golden Bridge held up by two giant stone hands in the Ba Na Hills near Da Nang, Vietnam', pos: 0.3, subject: 0.65 },
   // The owner's poster (1855 × 848, about 2.19 : 1): its own word DUBAI is the headline, shown whole and edge to edge
