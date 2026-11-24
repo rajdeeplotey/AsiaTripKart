@@ -786,3 +786,14 @@
 .heroPoster:not(.heroPosterFull) :is(.searchGo, .heroBtnPrimary):is(:hover, :focus-visible) { background: #E57FA3; }
 .heroPoster:not(.heroPosterFull) :is(.searchGo, .heroBtnPrimary):focus-visible { outline: 2px solid #0B2F66; outline-offset: 2px; }
 .heroPoster:not(.heroPosterFull) .searchIcon { color: #0B2F66; }
+/* Japan's cover tagline ("Tours & trips 2026–27") in Marcellus (the site's next/font instance, --font-marcellus, loaded
+   in app/layout.tsx), upright throughout, 22px on phones up to 31px on desktop (the same 2.2vw scaling as before);
+   colours and text shadow unchanged. */
+.heroPoster:not(.heroPosterFull) .posterTag {
+  font-family: var(--font-marcellus), Georgia, serif; font-weight: 400; font-size: clamp(22px, 2.2vw, 31px); line-height: 1.15;
+  letter-spacing: .02em; white-space: nowrap;
+  /* The box keeps the old line's height (the same expression as before), so the search bar and buttons below stay
+     exactly where they were; the slightly taller new line overflows it by a few pixels into the gap. */
+  height: calc(1.2 * clamp(18px, 2.2vw, 30px));
+}
+.heroPoster:not(.heroPosterFull) .posterTag em { font-style: normal; }
