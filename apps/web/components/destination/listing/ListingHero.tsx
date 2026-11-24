@@ -118,16 +118,16 @@ export function ListingHero({ d }: { d: DestinationData }) {
     return (
       <section
         className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}`}
-        style={{ '--poster-r': (hero.width / hero.height).toFixed(4), '--box-top': `${Math.round((hero.boxTop ?? 0.59) * 1000) / 10}%`, '--word-bottom': String(hero.wordBottom ?? 0.52) } as CSSProperties}
+        style={{
+          '--poster-r': (hero.width / hero.height).toFixed(4),
+          '--box-top': `${Math.round((hero.boxTop ?? 0.59) * 1000) / 10}%`,
+          // --word-l: where the poster's word ends, as a share of its WIDTH (wordBottom is a share of its height).
+          '--word-l': (((hero.wordBottom ?? 0.52) * hero.height) / hero.width).toFixed(4),
+        } as CSSProperties}
         aria-labelledby="th-title"
       >
         <div className={s.posterWhole}>
-          {/* Side fill for short, wide windows, where the whole poster is scaled to the cover's height: the same picture
-              (same file and size, so nothing extra downloads), blurred, as a soft continuation of its sunset sky. */}
-          <Image src={hero.src} alt="" aria-hidden fill loading="eager" quality={90} sizes="100vw" className={s.posterBackdrop} />
-          <div className={s.posterWholeFrame}>
-            <Image src={hero.src} alt={hero.alt} fill priority quality={90} sizes="100vw" className={s.posterWholeImg} />
-          </div>
+          <Image src={hero.src} alt={hero.alt} fill priority quality={90} sizes="100vw" className={s.posterWholeImg} />
         </div>
         <h1 id="th-title" className={s.vh}>
           {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
