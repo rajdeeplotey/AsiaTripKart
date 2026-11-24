@@ -1,11 +1,11 @@
 {
   "thailand": {
     "cover": {
-      "src": "/cover%20images/thailandcover.png",
-      "width": 1672,
-      "height": 941,
-      "alt": "A white-sand beach between forested limestone islands in a turquoise bay at sunset, Thailand",
-      "caption": "Thailand",
+      "src": "/cover%20images/thailandcover1.jpg",
+      "width": 2048,
+      "height": 1365,
+      "alt": "Wat Arun’s central prang and corner towers lit up at sunset across the Chao Phraya River in Bangkok, Thailand",
+      "caption": "Wat Arun, Bangkok",
       "focal": {
         "fx": 0.5,
         "fy": 0.5
@@ -18,7 +18,7 @@
       "full": true,
       "poster": {
         "name": true,
-        "bg": "#5D8FC9",
+        "bg": "#B7836D",
         "capY": 0.4,
         "capGap": 56,
         "shade": "rgb(6 25 50 / .5)",
