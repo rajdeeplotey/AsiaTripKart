@@ -47,10 +47,10 @@
   },
   "dubai": {
     "cover": {
-      "src": "/dubaicover.png",
-      "width": 1490,
-      "height": 1056,
-      "alt": "A sunset poster of Downtown Dubai: the Burj Khalifa rising through the word DUBAI in large white letters, with the city’s towers below",
+      "src": "/cover%20images/dubaifinal1.png",
+      "width": 1855,
+      "height": 848,
+      "alt": "A poster of Dubai: the word DUBAI in large blue letters across the sky, the Burj Khalifa rising through it above the Downtown skyline, a palm on the left, the Burj Al Arab on the right and a yacht on turquoise water",
       "caption": "Dubai",
       "focal": {
         "fx": 0.5,
@@ -62,14 +62,12 @@
       },
       "fit": "poster",
       "full": true,
-      "boxTop": 0.59,
       "credit": {
         "photographer": "AsiaTripKart",
         "profile": null,
-        "source": "Owner-supplied cover image (public/dubaicover.png)",
+        "source": "Owner-supplied cover image (public/cover images)",
         "licence": "Owned by AsiaTripKart"
-      },
-      "wordBottom": 0.519
+      }
     }
   },
   "bali": {
