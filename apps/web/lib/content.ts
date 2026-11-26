@@ -346,9 +346,18 @@ export const heroSlides = [
   { photo: 'hero_maldives_lagoon', previousPhoto: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '60% 70%', focusPhone: '67% 50%', sizes: '(max-width: 767px) 356vw, 100vw' },
   // was: { photo: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '55% 50%' },
   { photo: 'hero_dubai_downtown', previousPhoto: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '48% 10%', focusPhone: '45% 50%', sizes: '(max-width: 767px) 300vw, 100vw' },
-  { photo: 'hero_vietnam', name: 'Lan Ha Bay', country: 'Vietnam', destination: 'vietnam', focus: '60% 50%' },
+  // Vietnam, Singapore and Malaysia: the owner's photos public/VEITNAM.jpg, public/SINGAPORE1.jpg and public/MALAYSIA.jpg,
+  // served from 3200px copies in public/images/hero. Same fields as above (focus / focusPhone / sizes). previousPhoto is
+  // kept on purpose (owner's request), not used: switch back by replacing the line with the one in its "was:" note.
+  // The Vietnam photo's exact location is to be confirmed by the owner, so its caption names no site.
+  // was: { photo: 'hero_vietnam', name: 'Lan Ha Bay', country: 'Vietnam', destination: 'vietnam', focus: '60% 50%' },
+  { photo: 'hero_vietnam_temple', previousPhoto: 'hero_vietnam', name: 'Temple below limestone cliffs', country: 'Vietnam', destination: 'vietnam', focus: '50% 68%', focusPhone: '52% 50%', sizes: '(max-width: 767px) 280vw, 100vw' },
+  // first owner's photo (public/singapore.jpg), kept too: previousPhoto: 'hero_singapore_marina_bay', focus: '40% 44%', focusPhone: '16% 50%', sizes: '(max-width: 767px) 267vw, 100vw'
   // was: { photo: 'hero_singapore', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '48% 50%' },
-  { photo: 'hero_singapore_marina_bay', previousPhoto: 'hero_singapore', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '40% 44%', focusPhone: '16% 50%', sizes: '(max-width: 767px) 267vw, 100vw' },
+  { photo: 'hero_singapore_aerial', previousPhoto: 'hero_singapore_marina_bay', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '50% 8%', focusPhone: '64% 50%', sizes: '(max-width: 767px) 259vw, 100vw' },
+  // Last, after Singapore, as the typewriter's last word (lib/search-config.ts). `country` holds the city here so the
+  // caption reads "Petronas Twin Towers, Kuala Lumpur"; the typewriter word "Malaysia" matches it by its destination.
+  { photo: 'hero_malaysia_petronas', name: 'Petronas Twin Towers', country: 'Kuala Lumpur', destination: 'malaysia', focus: '50% 0%', focusPhone: '51% 50%', sizes: '(max-width: 767px) 301vw, 100vw' },
 ];
 
 // DEMO VALUES: replace with the real figures before launch. The IATA number is an obvious placeholder on purpose.

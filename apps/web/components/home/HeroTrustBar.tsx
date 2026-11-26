@@ -108,9 +108,11 @@ export function HeroTrustBar({
 
         <div className="flex shrink-0 items-center gap-2.5">
           {/* Fixed size, so a longer destination name can't re-wrap the bar or shift the hero as the slides change.
+              The height is fixed too (h-8, a one-line caption's height): a name that wraps to two lines (e.g.
+              "Petronas Twin Towers, Kuala Lumpur") overflows it evenly above and below instead of making the row taller.
               Hidden until 768px because below that it would push the trust items past two lines. */}
           {current && (
-            <p className="hidden w-32 flex-col justify-center text-right md:flex lg:w-44">
+            <p className="hidden h-8 w-32 flex-col justify-center text-right md:flex lg:w-44">
               <span className="block text-[11px] text-[#E8E2D8]">Now showing</span>
               <span className="block text-[12.5px] font-bold leading-tight text-white">{current.name}, {current.country}</span>
             </p>

@@ -30,6 +30,10 @@ const OVERLAY =
    so the middle of the photo stays clear. The number is how dark it is from the headline down. */
 const strongerBottom = (alpha: number) =>
   `linear-gradient(180deg, rgba(8,18,40,0) calc(var(--h1-top) - 72px), rgba(8,18,40,${alpha}) calc(var(--h1-top) + 6px), rgba(8,18,40,${alpha}) 100%)`;
+/* The same for a slide too bright behind the navigation: a stronger top shade, even over the header (about 100px tall
+   from 768px) and gone by 240px, so the photo's subject below stays clear. */
+const strongerTop = (alpha: number) =>
+  `linear-gradient(180deg, rgba(8,18,40,${alpha}) 0, rgba(8,18,40,${alpha}) 100px, rgba(8,18,40,0) 240px)`;
 const EXTRA_SCRIM: Record<string, string> = {
   hero_thailand: strongerBottom(0.3),
   hero_japan: strongerBottom(0.35),
@@ -42,6 +46,12 @@ const EXTRA_SCRIM: Record<string, string> = {
   // (hero_singapore_marina_bay) already reads 50, so it has none.
   hero_maldives_lagoon: strongerBottom(0.5),
   hero_dubai_downtown: strongerBottom(0.25),
+  // Measured the same way, plus behind the navigation, where the slides above sit at 24–67: the temple (Vietnam) and the
+  // aerial Singapore photo are bright at the top (77–78), so they get a top shade; all three are bright behind the chips
+  // and trust row (69–81 against 49–61), so they get a bottom shade too.
+  hero_vietnam_temple: `${strongerTop(0.25)}, ${strongerBottom(0.25)}`,
+  hero_singapore_aerial: `${strongerTop(0.25)}, ${strongerBottom(0.3)}`,
+  hero_malaysia_petronas: strongerBottom(0.4),
 };
 
 /* The search bar's pickers (SearchPanel: position absolute, top-full) open below it. When one would not fit between the
@@ -65,6 +75,14 @@ function placePickers(root: HTMLElement) {
 /* Phones (below 768px): clear through the middle, dark at the top for the header and search bar and at the bottom for
    the offer (which adds its own scrim behind the text, see hero.module.css .offer). */
 const PHONE_OVERLAY = 'linear-gradient(180deg, rgba(5,41,67,.5) 0%, rgba(5,41,67,0) 20%, rgba(5,41,67,0) 42%, rgba(5,41,67,.9) 80%)';
+/* Phones: slides too bright behind the header and glass search bar get a stronger top shade (on top of PHONE_OVERLAY),
+   and only those. Measured at 390 wide, the other slides sit at a median luminance of 29–61 behind the header and 60–110
+   behind the search bar; the temple and the aerial Singapore photo read up to 74 and 114. It holds over the header and
+   search bar (about 110px) and is gone by 200px. */
+const PHONE_EXTRA_SCRIM: Record<string, string> = {
+  hero_vietnam_temple: 'linear-gradient(180deg, rgba(5,41,67,.2) 0, rgba(5,41,67,.2) 110px, rgba(5,41,67,0) 200px)',
+  hero_singapore_aerial: 'linear-gradient(180deg, rgba(5,41,67,.2) 0, rgba(5,41,67,.2) 110px, rgba(5,41,67,0) 200px)',
+};
 
 export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
   const [slide, setSlide] = useState(0);
@@ -136,7 +154,8 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
   const onWordChange = useCallback(
     (word: string) => {
       if (isPaused) return;
-      const match = heroSlides.findIndex((s) => s.name.includes(word) || s.country === word);
+      // Or by its destination: the Malaysia slide's caption names the city (Kuala Lumpur), not the country.
+      const match = heroSlides.findIndex((s) => s.name.includes(word) || s.country === word || s.destination === word.toLowerCase());
       if (match >= 0) setSlide(match);
     },
     [isPaused],
@@ -195,6 +214,9 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
       <div aria-hidden className="absolute inset-0 -z-10 md:hidden" style={{ background: PHONE_OVERLAY }} />
       {Object.entries(EXTRA_SCRIM).map(([key, bg]) => (
         <div key={key} aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-[900ms] max-md:hidden ${heroSlides[shown]?.photo === key ? 'opacity-100' : 'opacity-0'}`} style={{ background: bg }} />
+      ))}
+      {Object.entries(PHONE_EXTRA_SCRIM).map(([key, bg]) => (
+        <div key={`phone-${key}`} aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-[900ms] md:hidden ${heroSlides[shown]?.photo === key ? 'opacity-100' : 'opacity-0'}`} style={{ background: bg }} />
       ))}
 
       {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header; the heading stays as the

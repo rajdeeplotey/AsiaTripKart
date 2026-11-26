@@ -408,7 +408,25 @@
   "src": "/images/hero/petronas-twin-towers-kuala-lumpur-3200.jpg",
   "width": 3200,
   "height": 2128,
-  "title": "The Petronas Twin Towers and their skybridge at dusk, with light trails on the street below, Kuala Lumpur, Malaysia (owner's photo public/MALAYSIA.jpg, 6016 × 4000; 3200px copy; not used yet: the hero has no Malaysia slide)",
+  "title": "The Petronas Twin Towers and their skybridge at dusk, with light trails on the street below, Kuala Lumpur, Malaysia (owner's photo public/MALAYSIA.jpg, 6016 × 4000; served from a 3200px copy)",
+  "author": "to be confirmed by owner",
+  "license": "to be confirmed by owner",
+  "page": "to be confirmed by owner"
+ },
+ "hero_singapore_aerial": {
+  "src": "/images/hero/marina-bay-sands-aerial-singapore-3200.jpg",
+  "width": 3200,
+  "height": 2468,
+  "title": "Aerial view of Marina Bay Sands, its rooftop deck and the lotus-shaped ArtScience Museum above Marina Bay at sunset, Singapore (owner's photo public/SINGAPORE1.jpg, 4042 × 3118; served from a 3200px copy)",
+  "author": "to be confirmed by owner",
+  "license": "to be confirmed by owner",
+  "page": "to be confirmed by owner"
+ },
+ "hero_vietnam_temple": {
+  "src": "/images/hero/vietnam-temple-limestone-cliffs-3200.jpg",
+  "width": 3200,
+  "height": 2286,
+  "title": "A red-roofed temple below limestone cliffs, framed by leaves; location to be confirmed by owner (owner's photo public/VEITNAM.jpg, 5180 × 3700; served from a 3200px copy)",
   "author": "to be confirmed by owner",
   "license": "to be confirmed by owner",
   "page": "to be confirmed by owner"
