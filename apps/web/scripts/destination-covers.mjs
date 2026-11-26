@@ -30,14 +30,15 @@ const COVERS = {
   // nothing else over the photo (tagShade 0: no patch behind the tagline). Since the owner's final cover (an aerial bay,
   // 2026-11-26) the column sits over the water instead (colCenter 0.6: its vertical centre at 60% of the cover, owner's
   // choice; on a short window the CSS clamp lifts it just enough to keep its buttons 24px clear of the facts strip),
-  // with no bottom shade, one soft ellipse behind it and a light tagline shadow (tagShadow). Over the bright water the tagline read at only
+  // with no bottom shade, one soft ellipse behind it and a light tagline shadow (tagShadow). firstScreen: the cover and
+  // the facts strip fill the first screen exactly, the strip's bottom edge at the window's bottom (cut no longer applies). Over the bright water the tagline read at only
   // 2.3–3.5:1 (white) and 1.9–2.6:1 (gold "& trips"), so it gets a tighter text shadow (tagShadow): 4.2–6.5:1 and 3.2–4.9:1. bg: the water, while the photo loads.
   // Phones: the whole photo, then the block in the page theme's primary → primaryDark. Photographer, source and licence:
   // to be confirmed by the owner. previous: the earlier cover (Wat Arun, thailandcover1.jpg), kept on purpose (owner's
   // request) as covers.json thailand.previousCover, not used; switch back by making it the entry above again.
   thailand: {
     file: '../THAILAND.jpg', src: '/THAILAND.jpg', caption: 'Longtail boat between limestone cliffs', alt: 'A wooden longtail boat and a speedboat on turquoise water between two steep, jungle-covered limestone cliffs, Thailand', pos: 0.5, posY: 0.8, subject: 0.5, fit: 'poster', full: true,
-    poster: { bg: '#5FB8A4', cut: 44, pos: '50% 80%', quality: 92, colBottom: 52, shade: 'rgb(4 30 30 / .55)', shadeFrom: 'rgb(4 30 30 / 0)', shadeHeight: 0.34, block: 'linear-gradient(180deg, color-mix(in srgb, var(--dest-theme-primary) 85%, var(--dest-theme-primary-dark)), var(--dest-theme-primary-dark))', lightButtons: true, tagShade: 0, tagPad: 16, tagRgb: '4 30 30', tagShadow: '0 1px 2px rgba(0,0,0,.35)', colCenter: 0.6 },
+    poster: { bg: '#5FB8A4', cut: 44, pos: '50% 80%', quality: 92, colBottom: 52, shade: 'rgb(4 30 30 / .55)', shadeFrom: 'rgb(4 30 30 / 0)', shadeHeight: 0.34, block: 'linear-gradient(180deg, color-mix(in srgb, var(--dest-theme-primary) 85%, var(--dest-theme-primary-dark)), var(--dest-theme-primary-dark))', lightButtons: true, tagShade: 0, tagPad: 16, tagRgb: '4 30 30', tagShadow: '0 1px 2px rgba(0,0,0,.35)', colCenter: 0.6, firstScreen: true },
     credit: { photographer: 'to be confirmed by owner', profile: null, source: 'to be confirmed by owner', licence: 'to be confirmed by owner' },
     // The earlier cover, Wat Arun at sunset (thailandcover1.jpg, 2048 × 1365), with its own settings as they were.
     previous: {

@@ -31,7 +31,8 @@
         "tagPad": 16,
         "tagRgb": "4 30 30",
         "tagShadow": "0 1px 2px rgba(0,0,0,.35)",
-        "colCenter": 0.6
+        "colCenter": 0.6,
+        "firstScreen": true
       },
       "credit": {
         "photographer": "to be confirmed by owner",

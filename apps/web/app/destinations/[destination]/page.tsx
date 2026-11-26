@@ -88,7 +88,15 @@ export default async function DestinationPage({ params, searchParams }: { params
     </>
   );
   // theme.cover (Dubai): the theme starts at the top of the page, so the cover and the facts strip carry it too.
-  const top = (
+  // hero.poster.firstScreen (Thailand): the cover and the facts strip in one block that ends exactly at the bottom of
+  // the first screen (listing.module.css .firstScreen). Everywhere else they stay two plain siblings.
+  const firstScreen = !!d.images[config.hero.image]?.poster?.firstScreen;
+  const top = firstScreen ? (
+    <div className={s.firstScreen}>
+      <ListingHero d={d} />
+      <FactsStrip d={d} />
+    </div>
+  ) : (
     <>
       <ListingHero d={d} />
       <FactsStrip d={d} />

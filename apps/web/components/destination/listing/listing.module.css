@@ -733,6 +733,22 @@
   .heroPosterTip .posterBox { gap: 6px; }
   .heroPosterTip .posterTag { font-size: clamp(16px, 1.5vw, 21px); }
 }
+/* hero.poster.firstScreen (Thailand), desktop and tablet: the cover and the facts strip in one block (ListingHero's
+   section, then #th-facts; app/destinations/[destination]/page.tsx wraps them) that ends exactly at the bottom of the
+   first screen: at most the window's height less the site header's own height (the same tokens that reserve the fixed
+   header's room above the page: --header-sticky-h below 1024px, --header-h from 1024px), never less than 560px (a very
+   short window then scrolls to the strip). A column: the cover first, at its natural height (full width ÷ the photo's
+   ratio, never taller), shrinking to whatever the strip leaves (min-height 0); the strip after it at its own height,
+   overlapping the cover by its usual 32px. Pure CSS from known sizes, so the block has its height before the photo
+   arrives. The cover's own cap (window − header − cut) gives way to the block's. */
+@media (min-width: 760px) {
+  .firstScreen { display: flex; flex-direction: column; max-height: max(560px, calc(100svh - var(--header-sticky-h))); }
+  .firstScreen > .heroPosterFull { flex: 0 1 auto; min-height: 0; max-height: none; }
+  .firstScreen > :global(#th-facts) { flex: none; }
+}
+@media (min-width: 1024px) {
+  .firstScreen { max-height: max(560px, calc(100svh - var(--header-h))); }
+}
 /* hero.poster.colCenter (Thailand), desktop and tablet: the column (same width, gaps and content) centred vertically at
    --cover-col-centre, a share of the cover's height, so it holds at every window size. Clamped so it always keeps 24px
    clear of the breadcrumb (which ends about 29px down: 29 + 24 + 71, half the column's tallest height, = 124px) and
