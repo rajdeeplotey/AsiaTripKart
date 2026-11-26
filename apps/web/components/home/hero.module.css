@@ -255,16 +255,24 @@
 /* ---------- The header over the hero (home page only) ----------
    The header (components/header, not edited here) draws its own dark gradient, 176px tall, while it is see-through over
    a hero; it renders that layer (div.h-44) only in that state. On the home page (the body holds .hero) that layer is
-   removed, and the header's white text and icons read on the photo with shadows instead. All of this follows the
-   header's own state: once it turns solid (scrolled, or a menu open) the layer is gone and none of these rules apply.
-   White surfaces inside it (the currency popover) keep plain text. --nav-shadow can be strengthened per slide below. */
+   removed (the hero's own short top shade, .shadeTop, takes its place) and the header's white text and icons get a
+   readability shadow. Two states, both following the header's own: see-through (T, the layer is there) and solid (S:
+   a menu hovered or open, or scrolled; the layer is gone).
+   - The shadows (text-shadow, the icons' and logo's drop-shadow, the "Talk to an expert" glass) exist in T only.
+   - Timing (the fix for a dark, smeared flash when the cursor left the menus): the shadows used to switch on at the very
+     instant the header turned see-through, while its white background, dark text and dark logo were still fading out
+     (200–300ms). Now every colour change in the bar (background, text, icons, borders, top bar, the logo's cross-fade)
+     runs 180ms ease, no delay; entering S the shadows go at once (0s); entering T they fade in over 120ms only after
+     those 180ms, when the text is already white and the background already clear.
+   - The shadow is the readability value at most (0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.35)), no blur filter.
+   White surfaces inside the header (the currency popover) keep plain text. */
 :global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) > :global(div.h-44) {
   display: none;
 }
 /* Buttons too: the browser's own stylesheet sets text-shadow: none on <button> (the menu triggers, the currency button). */
 :global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])),
 :global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(button) {
-  text-shadow: var(--nav-shadow, 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.35));
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.35);
 }
 /* White text: the top bar (#E8E2D8) and the menu links (#F3EEE6) are off-white in the header. */
 :global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility),
@@ -273,7 +281,7 @@
 }
 :global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(svg),
 :global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(a[href='/'] img) {
-  filter: var(--nav-drop, drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(0, 0, 0, 0.35)));
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(0, 0, 0, 0.35));
 }
 :global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(a[href='/#plan-my-trip']) {
   background: rgba(0, 0, 0, 0.18);
@@ -289,6 +297,71 @@
 }
 :global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.bg-white svg) {
   filter: none;
+}
+
+/* Timing, both states. The bar's own elements only: the header, its two rows, the top bar's links and buttons, the menu
+   triggers, the logo, the round icon buttons and "Talk to an expert" (never the menu panels, which keep their own
+   fades). Colours: 180ms ease in both directions. */
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])),
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) {
+  transition: text-shadow 120ms ease 180ms;
+}
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) {
+  transition: text-shadow 0s;
+}
+/* The two rows: background, border, shadow and (top bar, on scroll) height. Not their text colour: all their text is in
+   links and buttons, which transition their own colour; a row fading the colour they inherit as well made the top bar
+   links lag behind (still grey when the shadow began). */
+:global(body):has(.hero) :global(header) > :global(div) {
+  transition: height 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+/* Links: their colours; their text shadow is the header's (inherited, so it follows the header's own delayed fade). */
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility a),
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(nav > ul > li > a),
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global([class~='lg:justify-self-end'] > a),
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global([class~='lg:hidden'] > a) {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease,
+    backdrop-filter 120ms ease 180ms, -webkit-backdrop-filter 120ms ease 180ms;
+}
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(.h-header-utility a),
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(nav > ul > li > a),
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global([class~='lg:justify-self-end'] > a),
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global([class~='lg:hidden'] > a) {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease,
+    backdrop-filter 0s, -webkit-backdrop-filter 0s;
+}
+/* Buttons (menu triggers, currency, phone icons): their colours, and their own text shadow (set on them directly,
+   because the browser's stylesheet gives buttons none), delayed the same way. */
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility button),
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(nav > ul > li > button),
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global([class~='lg:hidden'] > button) {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease,
+    text-shadow 120ms ease 180ms;
+}
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(.h-header-utility button),
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(nav > ul > li > button),
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global([class~='lg:hidden'] > button) {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, text-shadow 0s;
+}
+/* The logo's two images (dark and white) cross-fade over the same 180ms; its drop-shadow waits for them. */
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(a[href='/'] img) {
+  transition: opacity 180ms ease, filter 120ms ease 180ms;
+}
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(a[href='/'] img) {
+  transition: opacity 180ms ease, filter 0s;
+}
+/* Icons: the drop-shadow waits too; the menu chevrons keep their own rotation. */
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(svg) {
+  transition: filter 120ms ease 180ms;
+}
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(svg) {
+  transition: filter 0s;
+}
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(nav svg[class*='chevron']) {
+  transition: transform 0.2s ease-in-out, filter 120ms ease 180ms;
+}
+:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(nav svg[class*='chevron']) {
+  transition: transform 0.2s ease-in-out, filter 0s;
 }
 
 /* The destination name, price line and button change together with the slide. */
@@ -325,33 +398,9 @@
   --shadow-s1: 0 1px 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.6), 0 0 14px rgba(0, 0, 0, 0.45);
   --shadow-s2: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 0, 0, 0.4);
   --shadow-s3: 0 0 2px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.75), 0 0 16px rgba(0, 0, 0, 0.5);
-  --drop-s2: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 4px rgba(0, 0, 0, 0.6));
 }
-/* The top bar can be set apart from the menu row (Singapore's pink sky is brightest right behind it). */
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility),
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility button) {
-  text-shadow: var(--topbar-shadow, var(--nav-shadow, 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.35)));
-}
-
-/* Navigation (and top bar): default fell to 1.9–4.4:1 on these slides (white clouds or a bright sky behind it). */
-:global(body):has(.hero[data-slide='hero_thailand']),
-:global(body):has(.hero[data-slide='hero_japan']),
-:global(body):has(.hero[data-slide='hero_taj']),
-:global(body):has(.hero[data-slide='hero_maldives_lagoon']),
-:global(body):has(.hero[data-slide='hero_dubai_downtown']),
-:global(body):has(.hero[data-slide='hero_vietnam_temple']),
-:global(body):has(.hero[data-slide='hero_singapore_aerial']) {
-  --nav-shadow: var(--shadow-s2);
-  --nav-drop: var(--drop-s2);
-}
-:global(body):has(.hero[data-slide='hero_malaysia_petronas']) {
-  --nav-shadow: var(--shadow-s1);
-  --nav-drop: var(--drop-s2);
-}
-/* Singapore: the top bar's small text over the brightest part of the pink sky (3.7–4.1:1 even with the second tier). */
-:global(body):has(.hero[data-slide='hero_singapore_aerial']) {
-  --topbar-shadow: var(--shadow-s3);
-}
+/* The header (top bar and navigation) has no per-slide shadow: it keeps the one readability value above, read over the
+   hero's top shade (.shadeTop). */
 
 /* Headline: Maldives (2.5:1, white sand and lagoon) and Dubai (3.0:1, hazy sky); the temple (2.8:1 at 1366 × 633 once
    the ellipse behind the group went down to .26). */
