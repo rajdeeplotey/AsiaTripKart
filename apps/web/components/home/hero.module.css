@@ -1,5 +1,11 @@
 /* Homepage hero (HeroClient.tsx): the 768px+ "one line, low centre" layout, and the phone offer (below 768px). */
 
+/* The edge shades are desktop-only (from 768px, see .shadeTop / .shadeBottom below); phones keep their own look. */
+.shadeTop,
+.shadeBottom {
+  display: none;
+}
+
 /* ---------- 768px and up: headline, search pill and Popular chips as one centred group, low over the photo ----------
    The search pill's vertical centre sits at 72% of the hero's height, the one-line headline 14px above it, the chips
    14px below it. On short windows the group rises so the chips stay at least 40px clear of the trust row, but never
@@ -35,9 +41,49 @@
     width: min(900px, 100%);
     height: 300px;
     transform: translate(-50%, -50%);
-    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0));
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0));
     pointer-events: none;
     z-index: -1;
+  }
+
+  /* Two short, soft edge shades (HeroClient renders them; owner's request), and nothing in between: the photo shows its
+     true colours from just below the navigation to just above the trust row.
+     Top: behind the top bar and navigation only, 210px at every hero height (the navigation ends at 98px); eased so it
+     has no visible edge. --shade-1/2/3 are its first three stops, raised on a slide whose sky is too bright (below).
+     Bottom: behind the dots and trust row only, eased the same way. 170px, but never above the Popular chips: on shorter
+     heroes it ends at the chips' bottom edge (--bar-c + --below, the chips' position from .hero above), so the headline,
+     search bar and chips are never inside it (e.g. 150px at 1440 × 800, 105px at 1366 × 633). It never scales up. */
+  .shadeTop,
+  .shadeBottom {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    pointer-events: none;
+  }
+  .shadeTop {
+    top: 0;
+    height: 210px;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 14, 30, var(--shade-1, 0.62)) 0%,
+      rgba(6, 14, 30, var(--shade-2, 0.5)) 22%,
+      rgba(6, 14, 30, var(--shade-3, 0.33)) 45%,
+      rgba(6, 14, 30, 0.16) 68%,
+      rgba(6, 14, 30, 0.05) 88%,
+      rgba(6, 14, 30, 0) 100%
+    );
+  }
+  .shadeBottom {
+    bottom: 0;
+    height: min(170px, calc(100% - var(--bar-c) - var(--below)));
+    background: linear-gradient(
+      0deg,
+      rgba(6, 14, 30, 0.6) 0%,
+      rgba(6, 14, 30, 0.46) 25%,
+      rgba(6, 14, 30, 0.28) 50%,
+      rgba(6, 14, 30, 0.12) 75%,
+      rgba(6, 14, 30, 0) 100%
+    );
   }
 
   /* One line at every width: it never wraps, the clamp shrinks it instead. */
@@ -307,9 +353,11 @@
   --topbar-shadow: var(--shadow-s3);
 }
 
-/* Headline: Maldives (2.5:1, white sand and lagoon) and Dubai (3.0:1, hazy sky). */
+/* Headline: Maldives (2.5:1, white sand and lagoon) and Dubai (3.0:1, hazy sky); the temple (2.8:1 at 1366 × 633 once
+   the ellipse behind the group went down to .26). */
 :global(body):has(.hero[data-slide='hero_maldives_lagoon']),
-:global(body):has(.hero[data-slide='hero_dubai_downtown']) {
+:global(body):has(.hero[data-slide='hero_dubai_downtown']),
+:global(body):has(.hero[data-slide='hero_vietnam_temple']) {
   --h1-shadow: var(--shadow-s1);
 }
 
