@@ -19,11 +19,11 @@ const PHONE_QUERY = '(max-width: 767px)';
 /** One slide's offer on phones, computed on the server from its destination's real packages (Hero.tsx). */
 export type HeroOffer = { name: string; href: string; count: number; minPrice: number };
 
-/* 768px and up: one even 18% layer over the whole photo (the same on every slide, no blur), plus two soft shades: the
-   top one for the navigation, the bottom one for the headline, search, chips and trust row (which sit low, see
-   hero.module.css .group). */
+/* 768px and up: two soft shades only, the top one for the navigation, the bottom one for the headline, search, chips
+   and trust row (which sit low, see hero.module.css .group). No even layer over the whole photo (there was one at 18%
+   until the owner's sharpness fix), so the middle of the photo shows its true colours and contrast. */
 const OVERLAY =
-  'linear-gradient(180deg, rgba(8,18,40,.45) 0, rgba(8,18,40,0) 22%), linear-gradient(180deg, rgba(8,18,40,0) 50%, rgba(8,18,40,.74) 100%), rgb(8 18 40 / .18)';
+  'linear-gradient(180deg, rgba(8,18,40,.45) 0, rgba(8,18,40,0) 22%), linear-gradient(180deg, rgba(8,18,40,0) 50%, rgba(8,18,40,.74) 100%)';
 
 /* Slides too bright behind the headline get a stronger bottom shade (on top of OVERLAY), and only those slides. It fades
    in over the 72px just above the headline (--h1-top, from hero.module.css, follows the headline at every window size),
@@ -34,24 +34,22 @@ const strongerBottom = (alpha: number) =>
    from 768px) and gone by 240px, so the photo's subject below stays clear. */
 const strongerTop = (alpha: number) =>
   `linear-gradient(180deg, rgba(8,18,40,${alpha}) 0, rgba(8,18,40,${alpha}) 100px, rgba(8,18,40,0) 240px)`;
+/* Values set after the even 18% layer was removed (owner's sharpness fix). Measured at 1920 × 945 as median luminance
+   (0–255) behind each text area, every slide is brought back under the levels all slides met with that layer: navigation
+   67, headline 73, chips 61, trust row 39. A slide gets only the shade(s) it needs; the middle of every photo stays clear.
+   hero_vietnam, hero_singapore, hero_dubai, hero_singapore_marina_bay: earlier photos, not in use (values unchanged). */
 const EXTRA_SCRIM: Record<string, string> = {
-  hero_thailand: strongerBottom(0.3),
-  hero_japan: strongerBottom(0.35),
-  hero_taj: strongerBottom(0.35),
+  hero_thailand: `${strongerTop(0.1)}, ${strongerBottom(0.45)}`,
+  hero_japan: strongerBottom(0.42),
+  hero_taj: strongerBottom(0.41),
   hero_dubai: strongerBottom(0.5),
   hero_vietnam: strongerBottom(0.25),
   hero_singapore: strongerBottom(0.4),
-  // The owner's photos (lib/content.ts heroSlides). Measured behind the headline at 1920 × 945, the slides above sit at a
-  // median luminance of 48–73 (0–255) with their shades; these bring the new photos into that range. The Singapore photo
-  // (hero_singapore_marina_bay) already reads 50, so it has none.
-  hero_maldives_lagoon: strongerBottom(0.5),
-  hero_dubai_downtown: strongerBottom(0.25),
-  // Measured the same way, plus behind the navigation, where the slides above sit at 24–67: the temple (Vietnam) and the
-  // aerial Singapore photo are bright at the top (77–78), so they get a top shade; all three are bright behind the chips
-  // and trust row (69–81 against 49–61), so they get a bottom shade too.
-  hero_vietnam_temple: `${strongerTop(0.25)}, ${strongerBottom(0.25)}`,
-  hero_singapore_aerial: `${strongerTop(0.25)}, ${strongerBottom(0.3)}`,
-  hero_malaysia_petronas: strongerBottom(0.4),
+  hero_maldives_lagoon: `${strongerTop(0.25)}, ${strongerBottom(0.62)}`,
+  hero_dubai_downtown: `${strongerTop(0.2)}, ${strongerBottom(0.33)}`,
+  hero_vietnam_temple: `${strongerTop(0.35)}, ${strongerBottom(0.38)}`,
+  hero_singapore_aerial: `${strongerTop(0.35)}, ${strongerBottom(0.5)}`,
+  hero_malaysia_petronas: strongerBottom(0.54),
 };
 
 /* The search bar's pickers (SearchPanel: position absolute, top-full) open below it. When one would not fit between the
@@ -203,7 +201,8 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             // than the screen: ask for that width there, or phones get a blurry small copy. Others: the screen width,
             // unless the slide gives its own (s.sizes).
             sizes={'sizes' in s && s.sizes ? s.sizes : p.width / p.height > 2 ? `(max-width: 767px) ${Math.round((p.width / p.height) * 200)}vw, 100vw` : '100vw'}
-            quality={90}
+            // 92 (allowed in next.config images.qualities); served as WebP, see next.config images.formats.
+            quality={92}
             style={focus}
             className={`${css.photo} object-cover transition-opacity duration-[900ms] ${i === shown ? 'opacity-100' : 'opacity-0'}`}
           />
