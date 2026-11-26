@@ -11,6 +11,10 @@ const ROUND_BUTTON = `relative grid h-8 w-8 shrink-0 place-items-center rounded-
 const ICON = { size: 15, strokeWidth: 2, 'aria-hidden': true } as const;
 // The facts after the rating pill; any that don't fit on the one line are hidden (see useFitOneLine).
 const FACT = 'flex shrink-0 items-center gap-1.5 whitespace-nowrap';
+/* White text on the photo, with no strip behind it: a text shadow (and the same as a drop shadow on the icons).
+   --trust-shadow lets one slide strengthen it (hero.module.css, by the hero's data-slide). */
+const SHADOW =
+  '[text-shadow:var(--trust-shadow,0_1px_3px_rgba(0,0,0,.6),0_0_12px_rgba(0,0,0,.4))] [&_svg]:[filter:drop-shadow(0_1px_3px_rgba(0,0,0,.6))_drop-shadow(0_0_12px_rgba(0,0,0,.4))]';
 
 /** Keeps the list on one line: shows every item, then hides each one (after the first) whose right edge overflows. */
 function useFitOneLine() {
@@ -67,21 +71,18 @@ export function HeroTrustBar({
 
   return (
     <>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32"
-        style={{ background: 'linear-gradient(0deg, rgba(5,41,67,0.35) 0%, transparent 100%)' }}
-      />
-      {/* The list takes the room left of the controls and stays on one line (useFitOneLine hides what doesn't fit). */}
+      {/* No strip or gradient behind the row (owner's request): its white text and icons read on the photo with shadows
+          (SHADOW), the reviews badge keeps its own white pill. The list takes the room left of the controls and stays on one line (useFitOneLine hides what doesn't fit). */}
       <div className="container-av flex items-center justify-between gap-4 pb-4 [font-family:var(--font-manrope)] lg:pb-5">
-        <ul ref={listRef} className="-ml-1 flex min-w-0 flex-1 flex-nowrap items-center gap-x-4 overflow-hidden py-1.5 pl-1 text-[12px] font-semibold text-[#F3EEE6] lg:gap-x-6 lg:text-[12.5px]">
+        {/* py-3 with -my-1.5: the same height as before (py-1.5), with room inside the overflow clip for the shadows' glow. */}
+        <ul ref={listRef} className={`-ml-1 -my-1.5 flex min-w-0 flex-1 flex-nowrap items-center gap-x-4 overflow-hidden py-3 pl-1 text-[12px] font-semibold text-white lg:gap-x-6 lg:text-[12.5px] ${SHADOW}`}>
           <li className="shrink-0">
             {/* The pseudo-element extends the tap area to 44px without making the pill itself taller. */}
             <a
               href={reviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`relative flex items-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 py-1 text-[#14110F] before:absolute before:inset-x-0 before:-inset-y-2.5 ${FOCUS}`}
+              className={`relative flex items-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 py-1 text-[#14110F] [text-shadow:none] [&_svg]:[filter:none] before:absolute before:inset-x-0 before:-inset-y-2.5 ${FOCUS}`}
             >
               <span aria-hidden className="font-extrabold text-[#1A73E8]">G</span>
               <span className="font-extrabold">{rating.toFixed(1)}</span>
@@ -112,8 +113,8 @@ export function HeroTrustBar({
               "Petronas Twin Towers, Kuala Lumpur") overflows it evenly above and below instead of making the row taller.
               Hidden until 768px because below that it would push the trust items past two lines. */}
           {current && (
-            <p className="hidden h-8 w-32 flex-col justify-center text-right md:flex lg:w-44">
-              <span className="block text-[11px] text-[#E8E2D8]">Now showing</span>
+            <p className={`hidden h-8 w-32 flex-col justify-center text-right md:flex lg:w-44 ${SHADOW}`}>
+              <span className="block text-[11px] text-white">Now showing</span>
               <span className="block text-[12.5px] font-bold leading-tight text-white">{current.name}, {current.country}</span>
             </p>
           )}

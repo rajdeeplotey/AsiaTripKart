@@ -24,12 +24,42 @@
     top: var(--h1-top);
   }
 
+  /* The one local shade (no band over the photo): a soft ellipse, about 900 × 300px, centred on the headline, search
+     and chips. closest-side makes it reach 0 at its own edges, which stay well inside the hero, so it never reads as a
+     band or a box. Below the group's content (z-index -1), above the photo (-z-10 / -z-20 in HeroClient). */
+  .group::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(900px, 100%);
+    height: 300px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0));
+    pointer-events: none;
+    z-index: -1;
+  }
+
   /* One line at every width: it never wraps, the clamp shrinks it instead. */
   .group h1 {
     font-size: var(--h1-fs);
     line-height: 1.15;
     white-space: nowrap;
-    text-shadow: 0 2px 20px rgba(8, 18, 40, 0.55);
+    text-shadow: var(--h1-shadow, 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 30px rgba(0, 0, 0, 0.4));
+  }
+
+  /* Popular chips: their own small dark glass instead of a band behind them. */
+  .search a[href^='/packages?destination='] {
+    background: rgba(0, 0, 0, 0.38);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+  .search a[href^='/packages?destination=']:hover {
+    background: rgba(0, 0, 0, 0.52);
+  }
+  .search div:has(> a[href^='/packages?destination=']) > span {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 12px rgba(0, 0, 0, 0.4);
   }
 
   /* HeroSearch's outer block, 14px below the headline. Its rows: the form (full width), then the Popular chips. When a
@@ -153,18 +183,66 @@
 
 /* ---------- Phones (below 768px) ---------- */
 
-/* A scrim that starts above the offer and deepens behind it, on top of the photo overlay, so the white text keeps at
-   least 4.5:1 contrast on the brightest slides. */
+/* No band behind the offer (it had a full-width scrim rising 80px above it until the owner removed the bands): its text
+   reads on the photo with text shadows and one soft local ellipse, which reaches 0 at its own edges. The orange button
+   and the white rating pill keep their own solid backgrounds, so they get no shadow. */
 .offer {
   position: relative;
+  text-shadow: var(--offer-shadow, 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 12px rgba(0, 0, 0, 0.45));
 }
 .offer::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -80px 0 0;
-  background: linear-gradient(180deg, rgba(5, 41, 67, 0) 0, rgba(5, 41, 67, 0.5) 80px, rgba(5, 41, 67, 0.62) 100%);
+  inset: -40px 0 -10px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, var(--offer-shade, 0.34)), rgba(0, 0, 0, 0));
   pointer-events: none;
+}
+.offer a[class*='bg-[#C4401A]'],
+.offer span[class*='bg-white'] {
+  text-shadow: none;
+}
+.offer svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* ---------- The header over the hero (home page only) ----------
+   The header (components/header, not edited here) draws its own dark gradient, 176px tall, while it is see-through over
+   a hero; it renders that layer (div.h-44) only in that state. On the home page (the body holds .hero) that layer is
+   removed, and the header's white text and icons read on the photo with shadows instead. All of this follows the
+   header's own state: once it turns solid (scrolled, or a menu open) the layer is gone and none of these rules apply.
+   White surfaces inside it (the currency popover) keep plain text. --nav-shadow can be strengthened per slide below. */
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) > :global(div.h-44) {
+  display: none;
+}
+/* Buttons too: the browser's own stylesheet sets text-shadow: none on <button> (the menu triggers, the currency button). */
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])),
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(button) {
+  text-shadow: var(--nav-shadow, 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.35));
+}
+/* White text: the top bar (#E8E2D8) and the menu links (#F3EEE6) are off-white in the header. */
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility),
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(nav [class*='text-[#F3EEE6]']) {
+  color: #fff;
+}
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(svg),
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(a[href='/'] img) {
+  filter: var(--nav-drop, drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(0, 0, 0, 0.35)));
+}
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(a[href='/#plan-my-trip']) {
+  background: rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(a[href='/#plan-my-trip']:hover) {
+  background: rgba(0, 0, 0, 0.3);
+}
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.bg-white),
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.bg-white *) {
+  text-shadow: none;
+}
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.bg-white svg) {
+  filter: none;
 }
 
 /* The destination name, price line and button change together with the slide. */
@@ -187,5 +265,92 @@
 @media (max-width: 767px) {
   .photo {
     object-position: var(--focus-phone, var(--focus, 50% 50%));
+  }
+}
+
+/* ---------- Stronger text shadows, per slide (no band on any slide) ----------
+   With the bands gone, each text item was measured on every slide at 1920 × 945 and 1366 × 633: the contrast of the
+   white text against what is behind its letters (the photo and the shadow), taking the brightest 10% of those pixels.
+   Also checked at 1440 × 800. Pass marks: 4.5:1 for the small text (top bar, navigation, trust row, caption), 3:1 for the large headline. Where the
+   default shadow fell short on a slide, that item gets the first stronger tier that passes, on that slide only.
+   The tiers are set on the body because the header sits outside the hero; HeroClient puts the photo on screen in the
+   hero's data-slide. */
+:global(body):has(.hero) {
+  --shadow-s1: 0 1px 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.6), 0 0 14px rgba(0, 0, 0, 0.45);
+  --shadow-s2: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 0, 0, 0.4);
+  --shadow-s3: 0 0 2px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.75), 0 0 16px rgba(0, 0, 0, 0.5);
+  --drop-s2: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 4px rgba(0, 0, 0, 0.6));
+}
+/* The top bar can be set apart from the menu row (Singapore's pink sky is brightest right behind it). */
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility),
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility button) {
+  text-shadow: var(--topbar-shadow, var(--nav-shadow, 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.35)));
+}
+
+/* Navigation (and top bar): default fell to 1.9–4.4:1 on these slides (white clouds or a bright sky behind it). */
+:global(body):has(.hero[data-slide='hero_thailand']),
+:global(body):has(.hero[data-slide='hero_japan']),
+:global(body):has(.hero[data-slide='hero_taj']),
+:global(body):has(.hero[data-slide='hero_maldives_lagoon']),
+:global(body):has(.hero[data-slide='hero_dubai_downtown']),
+:global(body):has(.hero[data-slide='hero_vietnam_temple']),
+:global(body):has(.hero[data-slide='hero_singapore_aerial']) {
+  --nav-shadow: var(--shadow-s2);
+  --nav-drop: var(--drop-s2);
+}
+:global(body):has(.hero[data-slide='hero_malaysia_petronas']) {
+  --nav-shadow: var(--shadow-s1);
+  --nav-drop: var(--drop-s2);
+}
+/* Singapore: the top bar's small text over the brightest part of the pink sky (3.7–4.1:1 even with the second tier). */
+:global(body):has(.hero[data-slide='hero_singapore_aerial']) {
+  --topbar-shadow: var(--shadow-s3);
+}
+
+/* Headline: Maldives (2.5:1, white sand and lagoon) and Dubai (3.0:1, hazy sky). */
+:global(body):has(.hero[data-slide='hero_maldives_lagoon']),
+:global(body):has(.hero[data-slide='hero_dubai_downtown']) {
+  --h1-shadow: var(--shadow-s1);
+}
+
+/* Trust row and "Now showing" caption: default 2.5–4.3:1 on these slides. */
+:global(body):has(.hero[data-slide='hero_thailand']),
+:global(body):has(.hero[data-slide='hero_dubai_downtown']) {
+  --trust-shadow: var(--shadow-s1);
+}
+:global(body):has(.hero[data-slide='hero_maldives_lagoon']),
+:global(body):has(.hero[data-slide='hero_singapore_aerial']),
+:global(body):has(.hero[data-slide='hero_malaysia_petronas']) {
+  --trust-shadow: var(--shadow-s2);
+}
+
+/* Phones (below 768px), measured the same way at 390 × 844. Without the top band, the glass search bar's white
+   placeholder fell to 1.6–2.8:1 on every slide, so its text shadow is strengthened per slide (the bar itself is
+   unchanged); the offer's small text fell short on Japan and the Maldives (4.1 and 3.7:1). */
+.hero {
+  --shadow-s4: 0 0 1px rgba(0, 0, 0, 1), 0 0 3px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 767.98px) {
+  .search button[class*='md:hidden'] {
+    text-shadow: var(--phone-search-shadow, 0 1px 6px rgba(5, 41, 67, 0.45));
+  }
+  .hero[data-slide='hero_thailand'],
+  .hero[data-slide='hero_japan'],
+  .hero[data-slide='hero_taj'],
+  .hero[data-slide='hero_maldives_lagoon'],
+  .hero[data-slide='hero_malaysia_petronas'] {
+    --phone-search-shadow: var(--shadow-s2);
+  }
+  .hero[data-slide='hero_dubai_downtown'],
+  .hero[data-slide='hero_singapore_aerial'] {
+    --phone-search-shadow: var(--shadow-s3);
+  }
+  /* The temple's bright sky gap sits right behind the bar (4.4:1 even with the third tier). */
+  .hero[data-slide='hero_vietnam_temple'] {
+    --phone-search-shadow: var(--shadow-s4);
+  }
+  .hero[data-slide='hero_japan'],
+  .hero[data-slide='hero_maldives_lagoon'] {
+    --offer-shadow: var(--shadow-s2);
   }
 }

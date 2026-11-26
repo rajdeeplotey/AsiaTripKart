@@ -19,38 +19,11 @@ const PHONE_QUERY = '(max-width: 767px)';
 /** One slide's offer on phones, computed on the server from its destination's real packages (Hero.tsx). */
 export type HeroOffer = { name: string; href: string; count: number; minPrice: number };
 
-/* 768px and up: two soft shades only, the top one for the navigation, the bottom one for the headline, search, chips
-   and trust row (which sit low, see hero.module.css .group). No even layer over the whole photo (there was one at 18%
-   until the owner's sharpness fix), so the middle of the photo shows its true colours and contrast. */
-const OVERLAY =
-  'linear-gradient(180deg, rgba(8,18,40,.45) 0, rgba(8,18,40,0) 22%), linear-gradient(180deg, rgba(8,18,40,0) 50%, rgba(8,18,40,.74) 100%)';
-
-/* Slides too bright behind the headline get a stronger bottom shade (on top of OVERLAY), and only those slides. It fades
-   in over the 72px just above the headline (--h1-top, from hero.module.css, follows the headline at every window size),
-   so the middle of the photo stays clear. The number is how dark it is from the headline down. */
-const strongerBottom = (alpha: number) =>
-  `linear-gradient(180deg, rgba(8,18,40,0) calc(var(--h1-top) - 72px), rgba(8,18,40,${alpha}) calc(var(--h1-top) + 6px), rgba(8,18,40,${alpha}) 100%)`;
-/* The same for a slide too bright behind the navigation: a stronger top shade, even over the header (about 100px tall
-   from 768px) and gone by 240px, so the photo's subject below stays clear. */
-const strongerTop = (alpha: number) =>
-  `linear-gradient(180deg, rgba(8,18,40,${alpha}) 0, rgba(8,18,40,${alpha}) 100px, rgba(8,18,40,0) 240px)`;
-/* Values set after the even 18% layer was removed (owner's sharpness fix). Measured at 1920 × 945 as median luminance
-   (0–255) behind each text area, every slide is brought back under the levels all slides met with that layer: navigation
-   67, headline 73, chips 61, trust row 39. A slide gets only the shade(s) it needs; the middle of every photo stays clear.
-   hero_vietnam, hero_singapore, hero_dubai, hero_singapore_marina_bay: earlier photos, not in use (values unchanged). */
-const EXTRA_SCRIM: Record<string, string> = {
-  hero_thailand: `${strongerTop(0.1)}, ${strongerBottom(0.45)}`,
-  hero_japan: strongerBottom(0.42),
-  hero_taj: strongerBottom(0.41),
-  hero_dubai: strongerBottom(0.5),
-  hero_vietnam: strongerBottom(0.25),
-  hero_singapore: strongerBottom(0.4),
-  hero_maldives_lagoon: `${strongerTop(0.25)}, ${strongerBottom(0.62)}`,
-  hero_dubai_downtown: `${strongerTop(0.2)}, ${strongerBottom(0.33)}`,
-  hero_vietnam_temple: `${strongerTop(0.35)}, ${strongerBottom(0.38)}`,
-  hero_singapore_aerial: `${strongerTop(0.35)}, ${strongerBottom(0.5)}`,
-  hero_malaysia_petronas: strongerBottom(0.54),
-};
+/* No band, tint or even layer over the photo (owner's request): the hero shows each photo exactly as its file looks,
+   edge to edge. The text reads on it through text shadows and small local shades instead, all in hero.module.css: the
+   header's links and icons, the headline, one soft ellipse behind the headline + search + chips (.group::before), the
+   chips' own dark glass, the phone offer; the trust row and dots in HeroTrustBar / below. The section's data-slide (the
+   photo on screen) lets one slide strengthen a text shadow there, never a band. */
 
 /* The search bar's pickers (SearchPanel: position absolute, top-full) open below it. When one would not fit between the
    bar and the bottom of the window but does fit between the header and the bar, it opens upward instead. When it fits
@@ -70,18 +43,6 @@ function placePickers(root: HTMLElement) {
     if (need > below && need <= above) panel.dataset.openUp = '';
   });
 }
-/* Phones (below 768px): clear through the middle, dark at the top for the header and search bar and at the bottom for
-   the offer (which adds its own scrim behind the text, see hero.module.css .offer). */
-const PHONE_OVERLAY = 'linear-gradient(180deg, rgba(5,41,67,.5) 0%, rgba(5,41,67,0) 20%, rgba(5,41,67,0) 42%, rgba(5,41,67,.9) 80%)';
-/* Phones: slides too bright behind the header and glass search bar get a stronger top shade (on top of PHONE_OVERLAY),
-   and only those. Measured at 390 wide, the other slides sit at a median luminance of 29–61 behind the header and 60–110
-   behind the search bar; the temple and the aerial Singapore photo read up to 74 and 114. It holds over the header and
-   search bar (about 110px) and is gone by 200px. */
-const PHONE_EXTRA_SCRIM: Record<string, string> = {
-  hero_vietnam_temple: 'linear-gradient(180deg, rgba(5,41,67,.2) 0, rgba(5,41,67,.2) 110px, rgba(5,41,67,0) 200px)',
-  hero_singapore_aerial: 'linear-gradient(180deg, rgba(5,41,67,.2) 0, rgba(5,41,67,.2) 110px, rgba(5,41,67,0) 200px)',
-};
-
 export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
   const [slide, setSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -167,6 +128,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
     <section
       aria-label="Discover Asia"
       ref={sectionRef}
+      data-slide={heroSlides[shown]?.photo}
       onTouchStart={(e) => {
         const t = e.touches[0];
         touchStart.current = t && window.matchMedia(PHONE_QUERY).matches ? { x: t.clientX, y: t.clientY } : null;
@@ -209,14 +171,6 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         );
       })}
       </div>
-      <div aria-hidden className="absolute inset-0 -z-10 max-md:hidden" style={{ background: OVERLAY }} />
-      <div aria-hidden className="absolute inset-0 -z-10 md:hidden" style={{ background: PHONE_OVERLAY }} />
-      {Object.entries(EXTRA_SCRIM).map(([key, bg]) => (
-        <div key={key} aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-[900ms] max-md:hidden ${heroSlides[shown]?.photo === key ? 'opacity-100' : 'opacity-0'}`} style={{ background: bg }} />
-      ))}
-      {Object.entries(PHONE_EXTRA_SCRIM).map(([key, bg]) => (
-        <div key={`phone-${key}`} aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-[900ms] md:hidden ${heroSlides[shown]?.photo === key ? 'opacity-100' : 'opacity-0'}`} style={{ background: bg }} />
-      ))}
 
       {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header; the heading stays as the
           page's hidden H1. From 768px: the one-line headline, the search pill and the Popular chips as one centred group,
@@ -257,7 +211,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
                 onClick={() => goTo(i)}
                 className={`relative grid h-6 place-items-center before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-[''] ${i === slide ? 'w-[26px]' : 'w-[14px]'}`}
               >
-                <span className={`block h-[5px] rounded-full bg-white transition-all ${i === slide ? 'w-[18px]' : 'w-[6px] opacity-55'}`} />
+                <span className={`block h-[5px] rounded-full bg-white outline outline-1 outline-[rgba(0,0,0,.35)] transition-all ${i === slide ? 'w-[18px]' : 'w-[6px] opacity-55'}`} />
               </button>
             ))}
           </div>
@@ -328,7 +282,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             onClick={() => setSlide(i)}
             className="group grid h-6 min-w-6 place-items-center px-1"
           >
-            <span className={`block h-1.5 rounded-pill bg-white transition-all ${i === slide ? 'w-8' : 'w-3 opacity-60 group-hover:opacity-100'}`} />
+            <span className={`block h-1.5 rounded-pill bg-white outline outline-1 outline-[rgba(0,0,0,.35)] transition-all ${i === slide ? 'w-8' : 'w-3 opacity-60 group-hover:opacity-100'}`} />
           </button>
         ))}
       </div>
