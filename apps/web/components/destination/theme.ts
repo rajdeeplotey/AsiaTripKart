@@ -79,8 +79,11 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   // A standard-layout theme (Thailand) recolours the page and changes the heading face only: its own wrapper class
   // (no themed-page shapes or type), main and muted text colours, and a data attribute for its few own rules.
   const standard = t.layout === 'standard';
-  if (standard && t.ink) style['--ink-900-rgb'] = rgbTriplet(t.ink);
+  // Main text: the token in both its forms (Tailwind's rgb() one and the plain one some modules use), and the wrapper's
+  // own colour, so text that only inherits (from the page root, which sits outside the wrapper) takes the theme's ink.
+  if (standard && t.ink) { style['--ink-900-rgb'] = rgbTriplet(t.ink); style['--ink-900'] = t.ink; style.color = t.ink; }
   if (standard && t.muted) { style['--ink-600'] = t.muted; style['--ink-500'] = t.muted; }
+  if (standard && t.line) style['--line'] = t.line;
   const attrs: Record<string, string> = {};
   if (standard) attrs['data-dest-layout'] = 'standard';
   if (t.ornament) attrs['data-dest-ornament'] = t.ornament;

@@ -117,7 +117,8 @@
    in the heading face at 600, upright. Sizes, shapes (the round arch) and layout are the standard card's. */
 [data-dest-layout='standard'] .card {
   background: linear-gradient(135deg, var(--dest-theme-primary-dark), var(--dest-theme-primary));
-  box-shadow: 0 24px 48px -24px rgb(127 38 54 / .5), 0 10px 24px -14px rgb(127 38 54 / .45);
+  /* Its shadow tinted with the theme's primaryDark (it was a fixed rose, rgb(127 38 54), from the Temple sunset theme). */
+  box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--dest-theme-primary-dark) 50%, transparent), 0 10px 24px -14px color-mix(in srgb, var(--dest-theme-primary-dark) 45%, transparent);
 }
 [data-dest-layout='standard'] :is(.deco, .frame) { display: block; }
 [data-dest-layout='standard'] .map { fill: #fff; opacity: .12; }

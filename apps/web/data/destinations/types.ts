@@ -195,6 +195,8 @@ export type DestinationTheme = {
   /** Main and muted text colours (standard layout only); the site's own when left out. */
   ink?: string;
   muted?: string;
+  /** Hairline colour (standard layout only; the site's --line, #ECE7DF, when left out). */
+  line?: string;
   /** 'star': eyebrows open with a small four-point star, section headings end in a row of eight-point stars, coloured
    *  blocks carry a faint eight-point-star lattice, and arch shapes are pointed (Dubai). */
   ornament?: 'star';

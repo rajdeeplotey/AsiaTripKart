@@ -16,13 +16,15 @@ export const thailand: DestinationConfig = {
   searchWords: ['Phuket', 'Krabi', 'Honeymoon', 'Family', 'Bangkok + Pattaya'],
   askExample: 'e.g. Can we add a night in Phi Phi and travel in late December?',
   hero: { image: 'hero-phi-phi-sunrise' },
-  // "Temple sunset", from the Wat Arun cover: the standard page recoloured (theme.layout 'standard': same sections, same
-  // order, same sizes), the cover and facts strip included. Contrast (WCAG 2.1): white on #A83A4B 6.25:1 and on #7F2636
-  // 9.40:1; #A83A4B on the page #FFFBF8 6.05:1, on white 6.25:1, on the tint #FDF1EF 5.66:1; #2A1B1E on the gold
-  // #FFD08A 11.7:1; gold on #7F2636 6.63:1. Gold is never text on white or cream.
+  // "Lagoon teal", from the turquoise lagoon cover (it replaced "Temple sunset", deep rose #A83A4B with gold, with the
+  // Wat Arun cover): the standard page recoloured (theme.layout 'standard': same sections, same order, same sizes), the
+  // cover and facts strip included. Contrast (WCAG 2.1): white on #0B6B6B 6.31:1 and on #084F50 9.36:1; #0B6B6B on
+  // white 6.31:1, on the page #FBFDFC 6.17:1, on the tint #EAF6F4 5.70:1; #16282A on the gold #FFC76B 9.94:1; gold on
+  // #084F50 6.07:1 (on #0B6B6B 4.09:1: large text only). Gold is never text on white or the pale page. Text #16282A,
+  // muted #586769 (5.78:1 on the page), hairlines #E3EAE8.
   theme: {
-    primary: '#A83A4B', primaryDark: '#7F2636', accent: '#FFD08A', accentInk: '#2A1B1E', tint: '#FDF1EF', tintLine: '#F3D2CE', onPrimary: '#FFFFFF',
-    pageBg: '#FFFBF8', ink: '#2A1B1E', muted: '#6A5B5C', layout: 'standard', cover: true,
+    primary: '#0B6B6B', primaryDark: '#084F50', accent: '#FFC76B', accentInk: '#16282A', tint: '#EAF6F4', tintLine: '#C4E3DE', onPrimary: '#FFFFFF',
+    pageBg: '#FBFDFC', ink: '#16282A', muted: '#586769', line: '#E3EAE8', layout: 'standard', cover: true,
     // Headings (section and block headings, the cover tagline) in Sarabun, a Thai typeface family: 600, upright.
     headingFont: 'sarabun',
   },
