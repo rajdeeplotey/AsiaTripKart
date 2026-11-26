@@ -99,6 +99,16 @@ export const vietnam: DestinationConfig = {
     motif: { name: 'lotus line', svg: LOTUS, size: 30 },
     effect: 'lanterns',
   },
+  // "Temple vermilion", from the temple roofs in the cover photo (public/VEITNAM.jpg): the standard page recoloured
+  // (theme.layout 'standard': same sections, same order, same sizes), the cover and facts strip included. Contrast
+  // (WCAG 2.1): white on #A8401F 6.14:1 and on #7C2C13 9.43:1; #A8401F on white 6.14:1, on the page #FFFCF9 6.01:1,
+  // on the tint #FCF2EB 5.57:1; #2B1A12 on the gold #F7CF7A 11.25:1; gold on #7C2C13 6.36:1 (on #A8401F 4.14:1: large
+  // text only). Gold is never text on white or the pale page. Text #261C17 (16.29:1 on the page), muted #6B5F58 (6.04:1).
+  // A theme also turns the heading motif off (theme.ts), so the lotus row above no longer shows.
+  theme: {
+    primary: '#A8401F', primaryDark: '#7C2C13', accent: '#F7CF7A', accentInk: '#2B1A12', tint: '#FCF2EB', tintLine: '#F1D6C6', onPrimary: '#FFFFFF',
+    pageBg: '#FFFCF9', ink: '#261C17', muted: '#6B5F58', layout: 'standard', cover: true,
+  },
   seo: {
     title: 'Vietnam Tour Packages 2026–27: Hanoi, Ha Long Bay, Hoi An & More',
     description: 'Plan a Vietnam trip from India: Hanoi’s lakes and Old Quarter, a night on Ha Long Bay and lantern-lit Hoi An, in packages our specialists customise.',
