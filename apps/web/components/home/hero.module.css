@@ -1,8 +1,7 @@
 /* Homepage hero (HeroClient.tsx): the 768px+ "one line, low centre" layout, and the phone offer (below 768px). */
 
-/* The edge shades are desktop-only (from 768px, see .shadeTop / .shadeBottom below); phones keep their own look. */
-.shadeTop,
-.shadeBottom {
+/* The even layer over the photo is desktop-only (from 768px, see .layer below); phones keep their own look. */
+.layer {
   display: none;
 }
 
@@ -10,8 +9,7 @@
    The search pill's vertical centre sits at 72% of the hero's height, the one-line headline 14px above it, the chips
    14px below it. On short windows the group rises so the chips stay at least 40px clear of the trust row, but never
    above 55%. All of it is plain CSS from known sizes (no measuring script), so nothing moves after the page loads.
-   The sizes live on the section (.hero), so a slide's stronger bottom shade (HeroClient EXTRA_SCRIM) can start just
-   above the headline wherever it sits: --h1-top, like every % here, is a share of the hero's height.
+   The sizes live on the section (.hero): --h1-top, like every % here, is a share of the hero's height.
    The slide dots stay in their own row on the trust row (their bars end about 14px above it), below the chips' 40px. */
 @media (min-width: 768px) {
   .hero {
@@ -22,6 +20,8 @@
     --below: calc(var(--bar-h) / 2 + 14px + 30px); /* pill centre to the chips' bottom edge (30px pills, 14px gap) */
     --bar-c: clamp(55%, 72%, 100% - var(--trust-h) - 40px - var(--below));
     --h1-top: calc(var(--bar-c) - var(--above));
+    /* The one even layer's strength (owner's choice; change it here only). */
+    --hero-layer: 0.3;
   }
 
   .group {
@@ -30,60 +30,17 @@
     top: var(--h1-top);
   }
 
-  /* The one local shade (no band over the photo): a soft ellipse, about 900 × 300px, centred on the headline, search
-     and chips. closest-side makes it reach 0 at its own edges, which stay well inside the hero, so it never reads as a
-     band or a box. Below the group's content (z-index -1), above the photo (-z-10 / -z-20 in HeroClient). */
-  .group::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: min(900px, 100%);
-    height: 300px;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0));
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  /* Two short, soft edge shades (HeroClient renders them; owner's request), and nothing in between: the photo shows its
-     true colours from just below the navigation to just above the trust row.
-     Top: behind the top bar and navigation only, 210px at every hero height (the navigation ends at 98px); eased so it
-     has no visible edge. --shade-1/2/3 are its first three stops, raised on a slide whose sky is too bright (below).
-     Bottom: behind the dots and trust row only, eased the same way. 170px, but never above the Popular chips: on shorter
-     heroes it ends at the chips' bottom edge (--bar-c + --below, the chips' position from .hero above), so the headline,
-     search bar and chips are never inside it (e.g. 150px at 1440 × 800, 105px at 1366 × 633). It never scales up. */
-  .shadeTop,
-  .shadeBottom {
+  /* The one readability layer (owner's request): flat black at --hero-layer over the whole photo, edge to edge and top
+     to bottom, the same on every slide; no gradient, no blur, no shadow on any letter. HeroClient renders it right
+     above the photo (-z-10, over the photo's -z-20) and below all the content, so the white search bar, the reviews
+     badge and the red button keep their own colours. */
+  .layer {
     display: block;
     position: absolute;
-    inset-inline: 0;
+    inset: 0;
+    background: #000;
+    opacity: var(--hero-layer);
     pointer-events: none;
-  }
-  .shadeTop {
-    top: 0;
-    height: 210px;
-    background: linear-gradient(
-      180deg,
-      rgba(6, 14, 30, var(--shade-1, 0.62)) 0%,
-      rgba(6, 14, 30, var(--shade-2, 0.5)) 22%,
-      rgba(6, 14, 30, var(--shade-3, 0.33)) 45%,
-      rgba(6, 14, 30, 0.16) 68%,
-      rgba(6, 14, 30, 0.05) 88%,
-      rgba(6, 14, 30, 0) 100%
-    );
-  }
-  .shadeBottom {
-    bottom: 0;
-    height: min(170px, calc(100% - var(--bar-c) - var(--below)));
-    background: linear-gradient(
-      0deg,
-      rgba(6, 14, 30, 0.6) 0%,
-      rgba(6, 14, 30, 0.46) 25%,
-      rgba(6, 14, 30, 0.28) 50%,
-      rgba(6, 14, 30, 0.12) 75%,
-      rgba(6, 14, 30, 0) 100%
-    );
   }
 
   /* One line at every width: it never wraps, the clamp shrinks it instead. */
@@ -91,21 +48,22 @@
     font-size: var(--h1-fs);
     line-height: 1.15;
     white-space: nowrap;
-    text-shadow: var(--h1-shadow, 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 30px rgba(0, 0, 0, 0.4));
   }
 
-  /* Popular chips: their own small dark glass instead of a band behind them. */
+  /* Popular chips: a simple dark fill and a thin white border so they read as buttons; no blur, no shadow (the
+     component's own backdrop darkening is switched off here too, on the chips and the "Popular:" label). */
   .search a[href^='/packages?destination='] {
-    background: rgba(0, 0, 0, 0.38);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(255, 255, 255, 0.5);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .search a[href^='/packages?destination=']:hover {
-    background: rgba(0, 0, 0, 0.52);
+    background: rgba(0, 0, 0, 0.5);
   }
   .search div:has(> a[href^='/packages?destination=']) > span {
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 12px rgba(0, 0, 0, 0.4);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   /* HeroSearch's outer block, 14px below the headline. Its rows: the form (full width), then the Popular chips. When a
@@ -254,114 +212,38 @@
 
 /* ---------- The header over the hero (home page only) ----------
    The header (components/header, not edited here) draws its own dark gradient, 176px tall, while it is see-through over
-   a hero; it renders that layer (div.h-44) only in that state. On the home page (the body holds .hero) that layer is
-   removed (the hero's own short top shade, .shadeTop, takes its place) and the header's white text and icons get a
-   readability shadow. Two states, both following the header's own: see-through (T, the layer is there) and solid (S:
-   a menu hovered or open, or scrolled; the layer is gone).
-   - The shadows (text-shadow, the icons' and logo's drop-shadow, the "Talk to an expert" glass) exist in T only.
-   - Timing (the fix for a dark, smeared flash when the cursor left the menus): the shadows used to switch on at the very
-     instant the header turned see-through, while its white background, dark text and dark logo were still fading out
-     (200–300ms). Now every colour change in the bar (background, text, icons, borders, top bar, the logo's cross-fade)
-     runs 180ms ease, no delay; entering S the shadows go at once (0s); entering T they fade in over 120ms only after
-     those 180ms, when the text is already white and the background already clear.
-   - The shadow is the readability value at most (0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.35)), no blur filter.
-   White surfaces inside the header (the currency popover) keep plain text. */
+   a hero; it renders that layer (div.h-44) only in that state. On the home page (the body holds .hero) that gradient
+   is removed: the hero's one even layer (.layer) is the only thing over the photo. No text shadow, drop-shadow or glass
+   anywhere in the header. Two states, both following the header's own: see-through (T, the gradient element is there)
+   and solid (S: a menu hovered or open, or scrolled).
+   Timing: every colour change in the bar (background, text, icons, borders, top bar, the logo's cross-fade between its
+   dark and white images) runs 180ms ease with no delay, in both directions, so the text turns white exactly as the
+   white background fades out, and back. Home page only; other pages keep the header's own timings. */
 :global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) > :global(div.h-44) {
   display: none;
-}
-/* Buttons too: the browser's own stylesheet sets text-shadow: none on <button> (the menu triggers, the currency button). */
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])),
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(button) {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.35);
 }
 /* White text: the top bar (#E8E2D8) and the menu links (#F3EEE6) are off-white in the header. */
 :global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility),
 :global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(nav [class*='text-[#F3EEE6]']) {
   color: #fff;
 }
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(svg),
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(a[href='/'] img) {
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(0, 0, 0, 0.35));
-}
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(a[href='/#plan-my-trip']) {
-  background: rgba(0, 0, 0, 0.18);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(a[href='/#plan-my-trip']:hover) {
-  background: rgba(0, 0, 0, 0.3);
-}
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.bg-white),
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.bg-white *) {
-  text-shadow: none;
-}
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.bg-white svg) {
-  filter: none;
-}
-
-/* Timing, both states. The bar's own elements only: the header, its two rows, the top bar's links and buttons, the menu
-   triggers, the logo, the round icon buttons and "Talk to an expert" (never the menu panels, which keep their own
-   fades). Colours: 180ms ease in both directions. */
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])),
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) {
-  transition: text-shadow 120ms ease 180ms;
-}
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) {
-  transition: text-shadow 0s;
-}
 /* The two rows: background, border, shadow and (top bar, on scroll) height. Not their text colour: all their text is in
-   links and buttons, which transition their own colour; a row fading the colour they inherit as well made the top bar
-   links lag behind (still grey when the shadow began). */
+   links and buttons, which transition their own colour (a row fading the colour they inherit as well made the top bar
+   links lag behind the background). */
 :global(body):has(.hero) :global(header) > :global(div) {
   transition: height 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
-/* Links: their colours; their text shadow is the header's (inherited, so it follows the header's own delayed fade). */
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility a),
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(nav > ul > li > a),
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global([class~='lg:justify-self-end'] > a),
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global([class~='lg:hidden'] > a) {
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease,
-    backdrop-filter 120ms ease 180ms, -webkit-backdrop-filter 120ms ease 180ms;
+/* Links and buttons of the bar (top bar, menu triggers, wishlist, "Talk to an expert", phone icons): their colours.
+   Icons are currentColor, so they follow. Never the menu panels, which keep their own fades. */
+:global(body):has(.hero) :global(header) :global(.h-header-utility :is(a, button)),
+:global(body):has(.hero) :global(header) :global(nav > ul > li > :is(a, button)),
+:global(body):has(.hero) :global(header) :global([class~='lg:justify-self-end'] > a),
+:global(body):has(.hero) :global(header) :global([class~='lg:hidden'] > :is(a, button)) {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(.h-header-utility a),
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(nav > ul > li > a),
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global([class~='lg:justify-self-end'] > a),
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global([class~='lg:hidden'] > a) {
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease,
-    backdrop-filter 0s, -webkit-backdrop-filter 0s;
-}
-/* Buttons (menu triggers, currency, phone icons): their colours, and their own text shadow (set on them directly,
-   because the browser's stylesheet gives buttons none), delayed the same way. */
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility button),
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(nav > ul > li > button),
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global([class~='lg:hidden'] > button) {
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease,
-    text-shadow 120ms ease 180ms;
-}
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(.h-header-utility button),
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(nav > ul > li > button),
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global([class~='lg:hidden'] > button) {
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, text-shadow 0s;
-}
-/* The logo's two images (dark and white) cross-fade over the same 180ms; its drop-shadow waits for them. */
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(a[href='/'] img) {
-  transition: opacity 180ms ease, filter 120ms ease 180ms;
-}
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(a[href='/'] img) {
-  transition: opacity 180ms ease, filter 0s;
-}
-/* Icons: the drop-shadow waits too; the menu chevrons keep their own rotation. */
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(svg) {
-  transition: filter 120ms ease 180ms;
-}
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(svg) {
-  transition: filter 0s;
-}
-:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(nav svg[class*='chevron']) {
-  transition: transform 0.2s ease-in-out, filter 120ms ease 180ms;
-}
-:global(body):has(.hero) :global(header:not(:has(> div.h-44[aria-hidden]))) :global(nav svg[class*='chevron']) {
-  transition: transform 0.2s ease-in-out, filter 0s;
+/* The logo's two images (dark and white) cross-fade over the same 180ms. */
+:global(body):has(.hero) :global(header) :global(a[href='/'] img) {
+  transition: opacity 180ms ease;
 }
 
 /* The destination name, price line and button change together with the slide. */
@@ -387,38 +269,11 @@
   }
 }
 
-/* ---------- Stronger text shadows, per slide (no band on any slide) ----------
-   With the bands gone, each text item was measured on every slide at 1920 × 945 and 1366 × 633: the contrast of the
-   white text against what is behind its letters (the photo and the shadow), taking the brightest 10% of those pixels.
-   Also checked at 1440 × 800. Pass marks: 4.5:1 for the small text (top bar, navigation, trust row, caption), 3:1 for the large headline. Where the
-   default shadow fell short on a slide, that item gets the first stronger tier that passes, on that slide only.
-   The tiers are set on the body because the header sits outside the hero; HeroClient puts the photo on screen in the
-   hero's data-slide. */
+/* ---------- Phones: text-shadow tiers ----------
+   Used by the phone rules below only (the desktop hero and the header have no shadows). */
 :global(body):has(.hero) {
-  --shadow-s1: 0 1px 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.6), 0 0 14px rgba(0, 0, 0, 0.45);
   --shadow-s2: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 0, 0, 0.4);
   --shadow-s3: 0 0 2px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.75), 0 0 16px rgba(0, 0, 0, 0.5);
-}
-/* The header (top bar and navigation) has no per-slide shadow: it keeps the one readability value above, read over the
-   hero's top shade (.shadeTop). */
-
-/* Headline: Maldives (2.5:1, white sand and lagoon) and Dubai (3.0:1, hazy sky); the temple (2.8:1 at 1366 × 633 once
-   the ellipse behind the group went down to .26). */
-:global(body):has(.hero[data-slide='hero_maldives_lagoon']),
-:global(body):has(.hero[data-slide='hero_dubai_downtown']),
-:global(body):has(.hero[data-slide='hero_vietnam_temple']) {
-  --h1-shadow: var(--shadow-s1);
-}
-
-/* Trust row and "Now showing" caption: default 2.5–4.3:1 on these slides. */
-:global(body):has(.hero[data-slide='hero_thailand']),
-:global(body):has(.hero[data-slide='hero_dubai_downtown']) {
-  --trust-shadow: var(--shadow-s1);
-}
-:global(body):has(.hero[data-slide='hero_maldives_lagoon']),
-:global(body):has(.hero[data-slide='hero_singapore_aerial']),
-:global(body):has(.hero[data-slide='hero_malaysia_petronas']) {
-  --trust-shadow: var(--shadow-s2);
 }
 
 /* Phones (below 768px), measured the same way at 390 × 844. Without the top band, the glass search bar's white

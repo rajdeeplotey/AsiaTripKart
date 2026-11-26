@@ -19,12 +19,10 @@ const PHONE_QUERY = '(max-width: 767px)';
 /** One slide's offer on phones, computed on the server from its destination's real packages (Hero.tsx). */
 export type HeroOffer = { name: string; href: string; count: number; minPrice: number };
 
-/* No band, tint or even layer over the middle of the photo (owner's request): from 768px only two short, soft edge
-   shades (behind the navigation, 210px, and behind the trust row, at most 170px; rendered below, styled in
-   hero.module.css), phones none. The text reads through text shadows and small local shades, all in hero.module.css:
-   the header's links and icons, the headline, one soft ellipse behind the headline + search + chips (.group::before),
-   the chips' own dark glass, the phone offer; the trust row and dots in HeroTrustBar / below. The section's data-slide
-   (the photo on screen) lets one slide strengthen a text shadow or the top shade there. */
+/* Readability (owner's request): from 768px one flat, even black layer over the whole photo (hero.module.css .layer,
+   --hero-layer) and no shadow on any text, in the hero or the see-through header; the Popular chips keep a simple dark
+   fill. Phones keep their own look (text shadows and a soft local shade behind the offer, in hero.module.css). The
+   section's data-slide (the photo on screen) lets the phone rules strengthen a text shadow on one slide. */
 
 /* The search bar's pickers (SearchPanel: position absolute, top-full) open below it. When one would not fit between the
    bar and the bottom of the window but does fit between the header and the bar, it opens upward instead. When it fits
@@ -172,10 +170,9 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         );
       })}
       </div>
-      {/* From 768px: two short, soft edge shades (hero.module.css .shadeTop / .shadeBottom), one behind the top bar and
-          navigation, one behind the dots and trust row; nothing over the photo between them. Phones: none. */}
-      <div aria-hidden className={`${css.shadeTop} -z-10`} />
-      <div aria-hidden className={`${css.shadeBottom} -z-10`} />
+      {/* From 768px: the one even layer over the whole photo (hero.module.css .layer, strength --hero-layer), above the
+          photo and below all the content. Phones: none. */}
+      <div aria-hidden className={`${css.layer} -z-10`} />
 
       {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header; the heading stays as the
           page's hidden H1. From 768px: the one-line headline, the search pill and the Popular chips as one centred group,
