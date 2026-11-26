@@ -124,6 +124,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
     if (pv?.bg) vars['--cover-bg'] = pv.bg;
     if (pv?.cut !== undefined) vars['--cover-cut'] = `${pv.cut}px`;
     if (pv?.tip) vars['--cover-pos'] = `50% clamp(100cqh - 100cqw / var(--poster-r), ${pv.tip.gap}px - ${pv.tip.y} * 100cqw / var(--poster-r), 0px)`;
+    // poster.pos (Thailand): a fixed object-position instead of tip.
+    if (pv?.pos) vars['--cover-pos'] = pv.pos;
     if (pv?.colBottom !== undefined) vars['--cover-col-bottom'] = `${pv.colBottom}px`;
     if (pv?.shade) vars['--cover-shade'] = pv.shade;
     if (pv?.shadeFrom) vars['--cover-shade-from'] = pv.shadeFrom;
@@ -133,14 +135,16 @@ export function ListingHero({ d }: { d: DestinationData }) {
     if (pv?.tagShade !== undefined) vars['--tag-shade'] = String(pv.tagShade);
     if (pv?.tagPad !== undefined) vars['--tag-pad'] = `${pv.tagPad}px`;
     if (pv?.tagRgb) vars['--tag-rgb'] = pv.tagRgb;
+    if (pv?.tagShadow) vars['--tag-text-shadow'] = pv.tagShadow;
     return (
       <section
-        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}${pv?.lightButtons ? ` ${s.heroPosterLight}` : ''}${pv?.tip ? ` ${s.heroPosterTip}` : ''}`}
+        // heroPosterTip: Thailand's cover (tip, or now a fixed pos): its tighter column on a very short window.
+        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}${pv?.lightButtons ? ` ${s.heroPosterLight}` : ''}${pv?.tip || pv?.pos ? ` ${s.heroPosterTip}` : ''}`}
         style={vars as CSSProperties}
         aria-labelledby="th-title"
       >
         <div className={s.posterWhole}>
-          <Image src={hero.src} alt={hero.alt} fill priority quality={90} sizes="100vw" className={s.posterWholeImg} />
+          <Image src={hero.src} alt={hero.alt} fill priority quality={pv?.quality ?? 90} sizes="100vw" className={s.posterWholeImg} />
         </div>
         <h1 id="th-title" className={s.vh}>
           {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}

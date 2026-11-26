@@ -691,7 +691,8 @@
 .heroPosterFull .posterBox { top: auto; bottom: var(--cover-col-bottom, calc(32px + 18px)); gap: 9px; width: min(640px, calc(100% - 32px)); }
 .heroPosterFull .posterBox::before { display: none; }
 .posterWhole::after { content: ''; position: absolute; inset: var(--cover-shade-at, 62%) 0 0; background: linear-gradient(180deg, var(--cover-shade-from, rgb(4 40 90 / 0)), var(--cover-shade, rgb(4 40 90 / .5))); pointer-events: none; }
-.heroPosterFull .posterTag { font-weight: 600; font-size: clamp(17px, 2vw, 27px); line-height: 1.2; letter-spacing: .01em; text-shadow: 0 2px 14px rgb(4 40 90 / .75); }
+/* --tag-text-shadow (hero.poster.tagShadow): a destination's own tagline shadow (Thailand: tighter, over bright water). */
+.heroPosterFull .posterTag { font-weight: 600; font-size: clamp(17px, 2vw, 27px); line-height: 1.2; letter-spacing: .01em; text-shadow: var(--tag-text-shadow, 0 2px 14px rgb(4 40 90 / .75)); }
 .heroPosterFull .posterTag em { font-style: normal; color: var(--cover-accent, var(--dest-theme-accent, var(--brand-gold))); }
 /* The tagline crosses the poster's bright sunset sky, where white and gold read at only 1–2.4:1 over the bottom shade:
    a soft dark-blue patch just behind its one line (feathered on every side, no blur) lifts it over 3:1, the large-text

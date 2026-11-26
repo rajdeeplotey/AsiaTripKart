@@ -490,5 +490,14 @@
   "license": "CC BY 4.0, cropped",
   "page": "https://commons.wikimedia.org/wiki/File:Emerald_tropical_lagoon_in_Phang_Nga_Bay,_Thailand.jpg",
   "remote": "https://upload.wikimedia.org/wikipedia/commons/4/42/Emerald_tropical_lagoon_in_Phang_Nga_Bay%2C_Thailand.jpg"
+ },
+ "thailand_cover_longtail": {
+  "src": "/THAILAND.jpg",
+  "width": 5472,
+  "height": 3648,
+  "title": "A wooden longtail boat and a speedboat on turquoise water between two jungle-covered limestone cliffs, Thailand (owner's photo public/THAILAND.jpg, 5472 × 3648; the Thailand page's cover)",
+  "author": "to be confirmed by owner",
+  "license": "to be confirmed by owner",
+  "page": "to be confirmed by owner"
  }
 }
