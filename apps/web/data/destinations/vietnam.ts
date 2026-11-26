@@ -108,6 +108,8 @@ export const vietnam: DestinationConfig = {
   theme: {
     primary: '#A8401F', primaryDark: '#7C2C13', accent: '#F7CF7A', accentInk: '#2B1A12', tint: '#FCF2EB', tintLine: '#F1D6C6', onPrimary: '#FFFFFF',
     pageBg: '#FFFCF9', ink: '#261C17', muted: '#6B5F58', layout: 'standard', cover: true,
+    // Headings (section and block headings, the cover title) in Be Vietnam Pro, 600, upright.
+    headingFont: 'be-vietnam-pro',
   },
   seo: {
     title: 'Vietnam Tour Packages 2026–27: Hanoi, Ha Long Bay, Hoi An & More',

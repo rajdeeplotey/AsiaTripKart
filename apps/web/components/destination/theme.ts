@@ -1,4 +1,4 @@
-import { Reem_Kufi, Sarabun, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Be_Vietnam_Pro, Reem_Kufi, Sarabun, Zen_Kaku_Gothic_New } from 'next/font/google';
 import type { DestinationConfig } from '@/data/destinations/types';
 import s from './listing/listing.module.css';
 
@@ -14,7 +14,9 @@ const reemKufi = Reem_Kufi({ weight: ['500', '600', '700'], subsets: ['latin'], 
 const FONTS = { 'zen-kaku-gothic-new': zenKaku } as const;
 // Sarabun: Thailand's headings (a Thai typeface family; latin subset).
 const sarabun = Sarabun({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
-const HEADING_FONTS = { 'reem-kufi': reemKufi, sarabun } as const;
+// Be Vietnam Pro: Vietnam's headings (latin subset).
+const beVietnamPro = Be_Vietnam_Pro({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
+const HEADING_FONTS = { 'reem-kufi': reemKufi, sarabun, 'be-vietnam-pro': beVietnamPro } as const;
 
 /** What the themed wrapper (and dialogs opened from it, which render in a portal) carry: a class, CSS variables and
  *  data attributes (data-dest-ornament for the star ornaments and pointed arches, data-dest-heading for a heading face). */
@@ -87,7 +89,8 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   const attrs: Record<string, string> = {};
   if (standard) attrs['data-dest-layout'] = 'standard';
   if (t.ornament) attrs['data-dest-ornament'] = t.ornament;
-  if (heading) attrs['data-dest-heading'] = '';
+  // Its value names the face (CSS that only checks for the attribute is unaffected; a page may tune one heading by it).
+  if (heading && t.headingFont) attrs['data-dest-heading'] = t.headingFont;
   const fonts = [font?.variable, heading?.variable].filter(Boolean).join(' ');
   return { className: `${standard ? s.recolour : s.themed}${fonts ? ` ${fonts}` : ''}`, style, attrs };
 }

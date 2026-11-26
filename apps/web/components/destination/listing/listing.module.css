@@ -526,6 +526,11 @@
 .recolour :is(.whereTitle, .leadTitle, .tip h3, .why h3) { font-weight: 600; letter-spacing: 0; }
 .recolour .leadTitle em { font-style: normal; }
 .recolour .heroPosterFull .posterTag { letter-spacing: 0; }
+/* Vietnam's heading face (Be Vietnam Pro) is a little wider than the serif: two headings would wrap onto a second line
+   ("Let us help you decide" in the help block, "Frequently asked questions" on phones), so they are set 2px smaller
+   (the owner's limit) and keep their one line. */
+.recolour[data-dest-heading='be-vietnam-pro'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
+.recolour[data-dest-heading='be-vietnam-pro'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
 /* "Let us help you decide" as its own pale panel after "Why book" (Results.tsx LeadCard panel). */
 .helpWrap { padding-block: clamp(48px, 6vw, 88px) 0; }
 .helpPanel {

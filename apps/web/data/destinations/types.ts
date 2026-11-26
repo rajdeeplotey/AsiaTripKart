@@ -189,7 +189,7 @@ export type DestinationTheme = {
   font?: 'zen-kaku-gothic-new';
   /** Typeface for headings only (section and block headings, the cover tagline); body, buttons and forms keep the
    *  site's sans. Weight 600, upright. */
-  headingFont?: 'reem-kufi' | 'sarabun';
+  headingFont?: 'reem-kufi' | 'sarabun' | 'be-vietnam-pro';
   /** Borders on tint panels and the heading ornament row (a shade between tint and accent). */
   tintLine?: string;
   /** The page background (cards stay white); the site's cream when left out. */
