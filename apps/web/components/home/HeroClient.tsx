@@ -19,28 +19,43 @@ const PHONE_QUERY = '(max-width: 767px)';
 /** One slide's offer on phones, computed on the server from its destination's real packages (Hero.tsx). */
 export type HeroOffer = { name: string; href: string; count: number; minPrice: number };
 
-/* 768px and up: two soft shades only, nothing over the middle of the photo. The top one for the navigation, the bottom
-   one for the headline, search, chips and trust row (which sit low, see hero.module.css .group). */
+/* 768px and up: one even 18% layer over the whole photo, plus two soft shades: the top one for the navigation, the
+   bottom one for the headline, sub-line, chips and trust row (which sit at the foot, see hero.module.css). */
 const OVERLAY =
-  'linear-gradient(180deg, rgba(8,18,40,.45) 0, rgba(8,18,40,0) 22%), linear-gradient(180deg, rgba(8,18,40,0) 50%, rgba(8,18,40,.74) 100%)';
+  'linear-gradient(180deg, rgba(8,18,40,.45) 0, rgba(8,18,40,0) 22%), linear-gradient(180deg, rgba(8,18,40,0) 50%, rgba(8,18,40,.74) 100%), rgb(8 18 40 / .18)';
 
-/* Slides too bright behind the headline get a stronger bottom shade (on top of OVERLAY), and only those slides. It fades
-   in over the 72px just above the headline (--h1-top, from hero.module.css, follows the headline at every window size),
-   so the middle of the photo stays clear. The number is how dark it is from the headline down. */
-const strongerBottom = (alpha: number) =>
-  `linear-gradient(180deg, rgba(8,18,40,0) calc(var(--h1-top) - 72px), rgba(8,18,40,${alpha}) calc(var(--h1-top) + 6px), rgba(8,18,40,${alpha}) 100%)`;
-/* Each set to the lightest that keeps the headline at 4.5:1 or more on every window size checked (1280–1920 wide, the
-   short 1366 × 633 is the hardest): the sunset clouds (Thailand), the snow cap (Fuji), the white marble (Taj Mahal), the
-   lit towers and reflections (Dubai, Marina Bay) and the pale sky over the bay (Vietnam) sit right behind the headline.
-   The Maldives needs none. */
-const EXTRA_SCRIM: Record<string, string> = {
-  hero_thailand: strongerBottom(0.4),
-  hero_japan: strongerBottom(0.4),
-  hero_taj: strongerBottom(0.4),
-  hero_dubai: strongerBottom(0.5),
-  hero_vietnam: strongerBottom(0.3),
-  hero_singapore: strongerBottom(0.4),
+/* Slides too bright behind the headline get a stronger bottom shade (on top of OVERLAY), and only those slides: even
+   from the bottom up to the headline's top, fading out over the 80px above it (--text-rise, from hero.module.css,
+   follows the headline at every window size), so the upper and middle photo stays clear.
+   Two strengths per slide: [side by side (1024px+), stacked (768–1023px)]; hero.module.css .scrim picks one. */
+const SHADE = 'linear-gradient(0deg, rgb(8 18 40 / var(--scrim-a)) 0, rgb(8 18 40 / var(--scrim-a)) var(--text-rise), rgb(8 18 40 / 0) calc(var(--text-rise) + 80px))';
+const EXTRA_SCRIM: Record<string, [side: number, stacked: number]> = {
+  hero_thailand: [0, 0.35],
+  hero_japan: [0.35, 0.45],
+  hero_taj: [0.15, 0.4],
+  hero_dubai: [0.3, 0.4],
+  hero_vietnam: [0, 0.35],
+  hero_singapore: [0, 0.25],
 };
+
+/* The search bar's pickers (SearchPanel: position absolute, top-full) open below it. When one would not fit between the
+   bar and the bottom of the window but does fit between the header and the bar, it opens upward instead. When it fits
+   neither way (a short window), it stays below and its own scroll-into-view brings it fully on screen. */
+const PICKER = '[class*="top-full"]';
+function placePickers(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>(PICKER).forEach((panel) => {
+    if (panel.dataset.placed) return;
+    panel.dataset.placed = '';
+    const bar = panel.closest('form')?.querySelector<HTMLElement>(':scope > div');
+    if (!bar) return;
+    const r = bar.getBoundingClientRect();
+    const headerBottom = Math.max(0, document.querySelector('header')?.getBoundingClientRect().bottom ?? 0);
+    const need = panel.offsetHeight + 16;
+    const below = window.innerHeight - r.bottom;
+    const above = r.top - headerBottom;
+    if (need > below && need <= above) panel.dataset.openUp = '';
+  });
+}
 /* Phones (below 768px): clear through the middle, dark at the top for the header and search bar and at the bottom for
    the offer (which adds its own scrim behind the text, see hero.module.css .offer). */
 const PHONE_OVERLAY = 'linear-gradient(180deg, rgba(5,41,67,.5) 0%, rgba(5,41,67,0) 20%, rgba(5,41,67,0) 42%, rgba(5,41,67,.9) 80%)';
@@ -49,7 +64,17 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
   const [slide, setSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  // Each picker is placed once, as it appears: the observer runs before the picker's own scroll-into-view check.
+  useEffect(() => {
+    const root = searchRef.current;
+    if (!root) return;
+    const mo = new MutationObserver(() => placePickers(root));
+    mo.observe(root, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, []);
 
   // Phones: picking a slide by hand (swipe, dot, previous / next) stops the slideshow for good, so the offer being read
   // never changes under the visitor.
@@ -142,24 +167,32 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
       </div>
       <div aria-hidden className="absolute inset-0 -z-10 max-md:hidden" style={{ background: OVERLAY }} />
       <div aria-hidden className="absolute inset-0 -z-10 md:hidden" style={{ background: PHONE_OVERLAY }} />
-      {Object.entries(EXTRA_SCRIM).map(([key, bg]) => (
-        <div key={key} aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-[900ms] max-md:hidden ${heroSlides[slide]?.photo === key ? 'opacity-100' : 'opacity-0'}`} style={{ background: bg }} />
+      {Object.entries(EXTRA_SCRIM).map(([key, [side, stacked]]) => (
+        <div
+          key={key}
+          aria-hidden
+          className={`${css.scrim} absolute inset-0 -z-10 transition-opacity duration-[900ms] max-md:hidden ${heroSlides[slide]?.photo === key ? 'opacity-100' : 'opacity-0'}`}
+          style={{ background: SHADE, '--scrim-side': side, '--scrim-stacked': stacked } as React.CSSProperties}
+        />
       ))}
 
-      {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header; the heading stays as the
-          page's hidden H1. From 768px: the one-line headline, the search pill and the Popular chips as one group, placed
-          low over the photo (hero.module.css .group); this row is then just the space above the dots. */}
-      <div className="flex md:flex-1">
-        <div className={`${css.group} container-av text-center max-md:px-[clamp(14px,3.8vw,16px)] max-md:text-left`}>
-        {/* One line from 768px: it never wraps, the clamp in .group h1 shrinks it instead. */}
-        <h1 className="mx-auto text-[28px] font-normal leading-[1.15] text-white [font-family:var(--font-marcellus)] max-md:sr-only">
-          Discover <span className="text-[#FEB112]">Asia,</span> Crafted Around You
-        </h1>
-        {/* Not shown (at any width), but kept for search engines and screen readers. */}
-        <p className="sr-only">Handpicked holidays across 48 countries, planned by local experts and supported 24×7.</p>
-        <div className={css.search}>
-          <HeroSearch onWordChange={onWordChange} />
-        </div>
+      {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header; the heading and sub-line
+          stay for search engines and screen readers. From 768px the group sits at the foot of this row, just above the
+          dots and trust row (hero.module.css): stacked below 1024px, then the copy bottom left and the search bottom right. */}
+      <div className={`${css.row} flex md:flex-1`}>
+        <div className={`${css.group} container-av text-left max-md:px-[clamp(14px,3.8vw,16px)]`}>
+          <div className={css.copy}>
+            {/* Always two lines, "Discover Asia," / "Crafted Around You": a real line break, and each half never wraps. */}
+            <h1 className="text-[28px] font-normal leading-[1.15] text-white [font-family:var(--font-marcellus)] max-md:sr-only">
+              <span className="whitespace-nowrap">Discover <span className="text-[#FEB112]">Asia,</span></span>{' '}
+              <br />
+              <span className="whitespace-nowrap">Crafted Around You</span>
+            </h1>
+            <p className="max-md:sr-only">Handpicked holidays across 48 countries, planned by local experts and supported 24×7.</p>
+          </div>
+          <div ref={searchRef} className={css.search}>
+            <HeroSearch onWordChange={onWordChange} />
+          </div>
         </div>
       </div>
 
