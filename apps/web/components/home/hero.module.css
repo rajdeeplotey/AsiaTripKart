@@ -178,3 +178,14 @@
 @media (prefers-reduced-motion: reduce) {
   .fade { animation: none; }
 }
+
+/* Each slide photo's focal point (object-position), set per slide in lib/content.ts heroSlides: --focus from 768px,
+   --focus-phone below it (HeroClient sets both; --focus-phone is --focus when a slide gives none). */
+.photo {
+  object-position: var(--focus, 50% 50%);
+}
+@media (max-width: 767px) {
+  .photo {
+    object-position: var(--focus-phone, var(--focus, 50% 50%));
+  }
+}

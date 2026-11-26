@@ -337,10 +337,18 @@ export const heroSlides = [
   { photo: 'hero_thailand', previousPhoto: 'phiphi', name: 'Phi Phi Islands', country: 'Thailand', destination: 'thailand', focus: '50% 42%', sizes: '(max-width: 767px) 356vw, 100vw' },
   { photo: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '45% 100%' },
   { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', destination: null, focus: '50% 50%' },
-  { photo: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '55% 50%' },
-  { photo: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '55% 50%' },
+  // Maldives, Dubai and Singapore: the owner's photos (public/MALDIVES.jpg, public/DUBAI.jpg, public/singapore.jpg; the two
+  // wider than 3200px are served from 3200px copies in public/images/hero). focus is the desktop focal point, focusPhone
+  // the one below 768px. sizes: on a phone the photo fills the tall hero, so it is drawn 2.7–3.6 screen widths wide: ask
+  // for that width there (as for Thailand), so phones get a sharp file. previousPhoto: the slide's earlier photo, kept on
+  // purpose (owner's request), not used; switch back by replacing the line with the one in its "was:" note.
+  // was: { photo: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '55% 50%' },
+  { photo: 'hero_maldives_lagoon', previousPhoto: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '60% 70%', focusPhone: '67% 50%', sizes: '(max-width: 767px) 356vw, 100vw' },
+  // was: { photo: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '55% 50%' },
+  { photo: 'hero_dubai_downtown', previousPhoto: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '48% 10%', focusPhone: '45% 50%', sizes: '(max-width: 767px) 300vw, 100vw' },
   { photo: 'hero_vietnam', name: 'Lan Ha Bay', country: 'Vietnam', destination: 'vietnam', focus: '60% 50%' },
-  { photo: 'hero_singapore', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '48% 50%' },
+  // was: { photo: 'hero_singapore', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '48% 50%' },
+  { photo: 'hero_singapore_marina_bay', previousPhoto: 'hero_singapore', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '40% 44%', focusPhone: '16% 50%', sizes: '(max-width: 767px) 267vw, 100vw' },
 ];
 
 // DEMO VALUES: replace with the real figures before launch. The IATA number is an obvious placeholder on purpose.

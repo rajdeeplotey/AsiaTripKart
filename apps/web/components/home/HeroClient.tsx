@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { heroSlides, heroTrust } from '@/lib/content';
 import { photo } from '@/lib/images';
 import { inr } from '@/lib/trips';
@@ -37,6 +37,11 @@ const EXTRA_SCRIM: Record<string, string> = {
   hero_dubai: strongerBottom(0.5),
   hero_vietnam: strongerBottom(0.25),
   hero_singapore: strongerBottom(0.4),
+  // The owner's photos (lib/content.ts heroSlides). Measured behind the headline at 1920 × 945, the slides above sit at a
+  // median luminance of 48–73 (0–255) with their shades; these bring the new photos into that range. The Singapore photo
+  // (hero_singapore_marina_bay) already reads 50, so it has none.
+  hero_maldives_lagoon: strongerBottom(0.5),
+  hero_dubai_downtown: strongerBottom(0.25),
 };
 
 /* The search bar's pickers (SearchPanel: position absolute, top-full) open below it. When one would not fit between the
@@ -85,6 +90,22 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
   };
   const current = heroSlides[slide]!;
   const offer = offers[slide] ?? null;
+
+  // Photos: only the first is loaded up front (priority). Every other one is put in the page one slide ahead, so it has
+  // arrived before the slider moves on, and stays once shown (no re-fetch when the slider comes round again). `shown` is
+  // the slide whose photo is on screen: it follows `slide` as soon as that photo has loaded, so a jump to a slide whose
+  // photo is still on its way (a dot) keeps the current photo up until the new one can fade in: never a blank frame.
+  const [mounted, setMounted] = useState<ReadonlySet<number>>(() => new Set([0, 1 % heroSlides.length]));
+  const [loaded, setLoaded] = useState<ReadonlySet<number>>(() => new Set());
+  const [shown, setShown] = useState(0);
+  const markLoaded = (i: number) => setLoaded((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
+  useEffect(() => {
+    const next = (slide + 1) % heroSlides.length;
+    setMounted((prev) => (prev.has(slide) && prev.has(next) ? prev : new Set(prev).add(slide).add(next)));
+  }, [slide]);
+  useEffect(() => {
+    if (slide === 0 || loaded.has(slide)) setShown(slide);
+  }, [slide, loaded]);
 
   // Phones: the hero ends exactly where the fixed bottom tab bar begins. The bar's real height (it includes the safe
   // area) is measured into --tabbar-h; until then the CSS falls back to 4rem + the safe area.
@@ -145,23 +166,27 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
       className={`${css.hero} relative isolate z-[1] flex min-h-[max(30rem,calc(100svh-var(--tabbar-h,calc(4rem+env(safe-area-inset-bottom)))))] flex-col pt-[calc(var(--header-sticky-h)+0.75rem)] max-md:pt-[calc(var(--header-sticky-h)+4px)] max-md:[touch-action:pan-y_pinch-zoom] lg:min-h-[max(35rem,100svh)] lg:pt-[calc(var(--header-utility-h)+var(--header-h)+1rem)]`}>
       <div className="absolute inset-0 -z-20 overflow-hidden">
       {heroSlides.map((s, i) => {
+        if (!mounted.has(i)) return null;
         const p = photo(s.photo);
+        // Focal point: s.focus from 768px, s.focusPhone below it (hero.module.css .photo); the same when not given.
+        const focus = { '--focus': s.focus, '--focus-phone': 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus } as CSSProperties;
         return (
           <Image
             key={s.photo}
             src={p.src}
             alt={i === slide ? p.alt : ''}
             fill
+            // The first slide's photo is preloaded; the others load lazily, when put in the page one slide ahead (above).
             priority={i === 0}
-            // Eager, so no slide can fade in before its photo has arrived.
-            loading="eager"
+            onLoad={() => markLoaded(i)}
+            onError={() => markLoaded(i)}
             // A panorama (wider than 2:1, e.g. the Maldives cover) fills a portrait phone's height, so it shows far wider
             // than the screen: ask for that width there, or phones get a blurry small copy. Others: the screen width,
             // unless the slide gives its own (s.sizes).
             sizes={'sizes' in s && s.sizes ? s.sizes : p.width / p.height > 2 ? `(max-width: 767px) ${Math.round((p.width / p.height) * 200)}vw, 100vw` : '100vw'}
             quality={90}
-            style={{ objectPosition: s.focus }}
-            className={`object-cover transition-opacity duration-[900ms] ${i === slide ? 'opacity-100' : 'opacity-0'}`}
+            style={focus}
+            className={`${css.photo} object-cover transition-opacity duration-[900ms] ${i === shown ? 'opacity-100' : 'opacity-0'}`}
           />
         );
       })}
@@ -169,7 +194,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
       <div aria-hidden className="absolute inset-0 -z-10 max-md:hidden" style={{ background: OVERLAY }} />
       <div aria-hidden className="absolute inset-0 -z-10 md:hidden" style={{ background: PHONE_OVERLAY }} />
       {Object.entries(EXTRA_SCRIM).map(([key, bg]) => (
-        <div key={key} aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-[900ms] max-md:hidden ${heroSlides[slide]?.photo === key ? 'opacity-100' : 'opacity-0'}`} style={{ background: bg }} />
+        <div key={key} aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-[900ms] max-md:hidden ${heroSlides[shown]?.photo === key ? 'opacity-100' : 'opacity-0'}`} style={{ background: bg }} />
       ))}
 
       {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header; the heading stays as the

@@ -377,6 +377,42 @@
   "page": "https://commons.wikimedia.org/wiki/File:Puente_Helix,_museo_ArtScience_y_hotel_Marina_Bay_Sands,_Marina_Bay,_Singapur,_2023-08-17,_DD_67-69_HDR.jpg",
   "remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Puente_Helix%2C_museo_ArtScience_y_hotel_Marina_Bay_Sands%2C_Marina_Bay%2C_Singapur%2C_2023-08-17%2C_DD_67-69_HDR.jpg/3840px-Puente_Helix%2C_museo_ArtScience_y_hotel_Marina_Bay_Sands%2C_Marina_Bay%2C_Singapur%2C_2023-08-17%2C_DD_67-69_HDR.jpg"
  },
+ "hero_singapore_marina_bay": {
+  "src": "/images/hero/marina-bay-sands-singapore-skyline-3200.jpg",
+  "width": 3200,
+  "height": 2398,
+  "title": "Marina Bay Sands, the ArtScience Museum and the Singapore skyline above Marina Bay at sunset (owner's photo public/singapore.jpg, 3992 × 2992; served from a 3200px copy)",
+  "author": "to be confirmed by owner",
+  "license": "to be confirmed by owner",
+  "page": "to be confirmed by owner"
+ },
+ "hero_maldives_lagoon": {
+  "src": "/images/hero/maldives-beach-villas-lagoon-3200.jpg",
+  "width": 3200,
+  "height": 1800,
+  "title": "Thatched beach villas and palm trees beside a white-sand beach and turquoise lagoon, Maldives (owner's photo public/MALDIVES.jpg, 5120 × 2880; served from a 3200px copy)",
+  "author": "to be confirmed by owner",
+  "license": "to be confirmed by owner",
+  "page": "to be confirmed by owner"
+ },
+ "hero_dubai_downtown": {
+  "src": "/DUBAI.jpg",
+  "width": 2400,
+  "height": 1600,
+  "title": "The Burj Khalifa above the Downtown Dubai skyline and the Sheikh Zayed Road interchange at sunset, UAE (owner's photo public/DUBAI.jpg, 2400 × 1600)",
+  "author": "to be confirmed by owner",
+  "license": "to be confirmed by owner",
+  "page": "to be confirmed by owner"
+ },
+ "hero_malaysia_petronas": {
+  "src": "/images/hero/petronas-twin-towers-kuala-lumpur-3200.jpg",
+  "width": 3200,
+  "height": 2128,
+  "title": "The Petronas Twin Towers and their skybridge at dusk, with light trails on the street below, Kuala Lumpur, Malaysia (owner's photo public/MALAYSIA.jpg, 6016 × 4000; 3200px copy; not used yet: the hero has no Malaysia slide)",
+  "author": "to be confirmed by owner",
+  "license": "to be confirmed by owner",
+  "page": "to be confirmed by owner"
+ },
  "deal_maldives": {
   "src": "/images/deals/maldives-water-villas-aerial.jpg",
   "width": 2880,
