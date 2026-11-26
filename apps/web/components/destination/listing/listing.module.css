@@ -733,6 +733,19 @@
   .heroPosterTip .posterBox { gap: 6px; }
   .heroPosterTip .posterTag { font-size: clamp(16px, 1.5vw, 21px); }
 }
+/* hero.poster.colCenter (Thailand), desktop and tablet: the column (same width, gaps and content) centred vertically at
+   --cover-col-centre, a share of the cover's height, so it holds at every window size. Clamped so it always keeps 24px
+   clear of the breadcrumb (which ends about 29px down: 29 + 24 + 71, half the column's tallest height, = 124px) and
+   of the facts strip (which overlaps the cover's last 32px: 32 + 24 + 71 = 127px). No bottom shade; behind the column
+   only one soft ellipse, 760 × 260px, centred on it (closest-side: it fades to nothing at its own edges). */
+@media (min-width: 760px) {
+  .heroPosterCentre .posterBox { top: clamp(124px, var(--cover-col-centre), 100% - 127px); bottom: auto; transform: translate(-50%, -50%); }
+  .heroPosterCentre .posterBox::before {
+    display: block; content: ''; inset: auto; left: 50%; top: 50%; width: 760px; height: 260px; transform: translate(-50%, -50%);
+    z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(3, 40, 40, .38), rgba(3, 40, 40, 0));
+  }
+  .heroPosterCentre .posterWhole::after { display: none; }
+}
 /* Phones (below 760px): the whole poster on top at its own shape with nothing on it; under it, a block in the primary
    blue (primary → primaryDark) with the tagline, the search bar and the two buttons, centred; then the facts strip. */
 @media (max-width: 759.98px) {

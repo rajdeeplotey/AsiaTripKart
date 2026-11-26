@@ -2,8 +2,8 @@
   "thailand": {
     "cover": {
       "src": "/THAILAND.jpg",
-      "width": 5472,
-      "height": 3648,
+      "width": 4889,
+      "height": 3257,
       "alt": "A wooden longtail boat and a speedboat on turquoise water between two steep, jungle-covered limestone cliffs, Thailand",
       "caption": "Longtail boat between limestone cliffs",
       "focal": {
@@ -30,7 +30,8 @@
         "tagShade": 0,
         "tagPad": 16,
         "tagRgb": "4 30 30",
-        "tagShadow": "0 1px 2px rgba(4,30,30,.85), 0 0 6px rgba(4,30,30,.6), 0 2px 16px rgba(4,30,30,.55)"
+        "tagShadow": "0 1px 2px rgba(0,0,0,.35)",
+        "colCenter": 0.5
       },
       "credit": {
         "photographer": "to be confirmed by owner",

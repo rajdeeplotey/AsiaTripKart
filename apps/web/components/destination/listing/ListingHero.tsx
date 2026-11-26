@@ -136,10 +136,12 @@ export function ListingHero({ d }: { d: DestinationData }) {
     if (pv?.tagPad !== undefined) vars['--tag-pad'] = `${pv.tagPad}px`;
     if (pv?.tagRgb) vars['--tag-rgb'] = pv.tagRgb;
     if (pv?.tagShadow) vars['--tag-text-shadow'] = pv.tagShadow;
+    // poster.colCenter (Thailand): the column centred at this share of the cover's height (heroPosterCentre).
+    if (pv?.colCenter !== undefined) vars['--cover-col-centre'] = `${Math.round(pv.colCenter * 1000) / 10}%`;
     return (
       <section
         // heroPosterTip: Thailand's cover (tip, or now a fixed pos): its tighter column on a very short window.
-        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}${pv?.lightButtons ? ` ${s.heroPosterLight}` : ''}${pv?.tip || pv?.pos ? ` ${s.heroPosterTip}` : ''}`}
+        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}${pv?.lightButtons ? ` ${s.heroPosterLight}` : ''}${pv?.tip || pv?.pos ? ` ${s.heroPosterTip}` : ''}${pv?.colCenter !== undefined ? ` ${s.heroPosterCentre}` : ''}`}
         style={vars as CSSProperties}
         aria-labelledby="th-title"
       >

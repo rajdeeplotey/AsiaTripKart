@@ -44,8 +44,10 @@ export type ImageMeta = {
    *  patch behind the tagline (0 = none); tagPad: how far it reaches above and below the line, in px (Dubai: 8);
    *  tagRgb: the patch's colour as "r g b" (Dubai: dark blue 4 40 90); pos: instead of tip, a fixed object-position
    *  for the picture when the window cuts it (Thailand: '50% 46%'); quality: next/image quality for the picture
-   *  (Dubai: 90); tagShadow: the tagline's text-shadow (Dubai: 0 2px 14px rgb(4 40 90 / .75)). */
-  poster?: { bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
+   *  (Dubai: 90); tagShadow: the tagline's text-shadow (Dubai: 0 2px 14px rgb(4 40 90 / .75)); colCenter:
+   *  instead of colBottom, the column's vertical centre as a share of the cover's height (desktop and tablet), with no
+   *  bottom shade and a soft ellipse behind the column (Thailand: 0.5). */
+  poster?: { bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;
   credit: { photographer: string; profile: string | null; source: string; licence?: string };
