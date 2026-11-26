@@ -47,8 +47,13 @@ export type ImageMeta = {
    *  (Dubai: 90); tagShadow: the tagline's text-shadow (Dubai: 0 2px 14px rgb(4 40 90 / .75)); colCenter:
    *  instead of colBottom, the column's vertical centre as a share of the cover's height (desktop and tablet), with no
    *  bottom shade and a soft ellipse behind the column (Thailand: 0.5); firstScreen: the first screen ends exactly at the
-   *  facts strip's bottom edge (desktop and tablet; listing.module.css .firstScreen). */
-  poster?: { bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
+   *  facts strip's bottom edge (desktop and tablet; listing.module.css .firstScreen); whole: the cover is the
+   *  photo's own shape at full width with no height cap, so the whole photo shows (Vietnam); colBottomShare: the
+   *  column's bottom edge at this share of the cover's height above its bottom; colWidth / colGap: the column's max
+   *  width and row gap in px; glow: one soft ellipse behind the column (its radial-gradient, and how far it reaches
+   *  beyond the column as a CSS inset); title: the tagline is the page's visible H1 ("<Name> tours & trips <year>",
+   *  one line on desktop); alignLeftSm: the phones' block under the photo is left aligned. */
+  poster?: { bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;
   credit: { photographer: string; profile: string | null; source: string; licence?: string };

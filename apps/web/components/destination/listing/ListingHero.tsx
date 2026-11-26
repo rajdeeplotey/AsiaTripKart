@@ -138,24 +138,47 @@ export function ListingHero({ d }: { d: DestinationData }) {
     if (pv?.tagShadow) vars['--tag-text-shadow'] = pv.tagShadow;
     // poster.colCenter (Thailand): the column centred at this share of the cover's height (heroPosterCentre).
     if (pv?.colCenter !== undefined) vars['--cover-col-centre'] = `${Math.round(pv.colCenter * 1000) / 10}%`;
+    // poster.colBottomShare (Vietnam): the column's bottom edge at this share of the cover's height above its bottom.
+    if (pv?.colBottomShare !== undefined) vars['--cover-col-bottom'] = `${Math.round(pv.colBottomShare * 1000) / 10}%`;
+    if (pv?.colWidth !== undefined) vars['--cover-col-w'] = `${pv.colWidth}px`;
+    if (pv?.colGap !== undefined) vars['--cover-col-gap'] = `${pv.colGap}px`;
+    // poster.glow (Vietnam): one soft ellipse behind the column, reaching inset px beyond it (heroPosterGlow).
+    if (pv?.glow) { vars['--cover-glow'] = pv.glow.color; vars['--cover-glow-inset'] = pv.glow.inset; }
+    const extra = [
+      pv?.whole && s.heroPosterUncut,
+      pv?.glow && s.heroPosterGlow,
+      pv?.title && s.heroPosterTitle,
+      pv?.alignLeftSm && s.heroPosterLeftSm,
+      (pv?.colWidth !== undefined || pv?.colGap !== undefined) && s.heroPosterCol,
+    ].filter(Boolean).map((c) => ` ${c}`).join('');
+    // poster.title (Vietnam): the tagline is the page's visible H1, "<Name> tours <em>& trips</em> <year>", on one line.
+    const tagText = (
+      <>
+        {pv?.title ? `${config.name} ${lead} ` : `${lead.charAt(0).toUpperCase()}${lead.slice(1)} `}<em>{rest.join(' ')}</em>{` ${config.heading.year}`}
+      </>
+    );
     return (
       <section
         // heroPosterTip: Thailand's cover (tip, or now a fixed pos): its tighter column on a very short window.
-        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}${pv?.lightButtons ? ` ${s.heroPosterLight}` : ''}${pv?.tip || pv?.pos ? ` ${s.heroPosterTip}` : ''}${pv?.colCenter !== undefined ? ` ${s.heroPosterCentre}` : ''}`}
+        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}${pv?.lightButtons ? ` ${s.heroPosterLight}` : ''}${pv?.tip || pv?.pos ? ` ${s.heroPosterTip}` : ''}${pv?.colCenter !== undefined ? ` ${s.heroPosterCentre}` : ''}${extra}`}
         style={vars as CSSProperties}
         aria-labelledby="th-title"
       >
         <div className={s.posterWhole}>
           <Image src={hero.src} alt={hero.alt} fill priority quality={pv?.quality ?? 90} sizes="100vw" className={s.posterWholeImg} />
         </div>
-        <h1 id="th-title" className={s.vh}>
-          {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
-        </h1>
+        {!pv?.title && (
+          <h1 id="th-title" className={s.vh}>
+            {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
+          </h1>
+        )}
         <div className={`container-av ${s.posterCrumbs}`}>{crumbs}</div>
         <div className={s.posterBox}>
-          <p className={s.posterTag}>
-            {`${lead.charAt(0).toUpperCase()}${lead.slice(1)} `}<em>{rest.join(' ')}</em>{` ${config.heading.year}`}
-          </p>
+          {pv?.title ? (
+            <h1 id="th-title" className={s.posterTag}>{tagText}</h1>
+          ) : (
+            <p className={s.posterTag}>{tagText}</p>
+          )}
           <HeroSearch />
           <HeroActions />
         </div>

@@ -749,6 +749,32 @@
 @media (min-width: 1024px) {
   .firstScreen { max-height: max(560px, calc(100svh - var(--header-h))); }
 }
+/* Vietnam's cover options (hero.poster; ListingHero adds the classes, each only when set):
+   - heroPosterUncut (whole): the cover keeps the photo's own shape at the page's full width with no height cap, so the
+     whole photo shows, uncropped (desktop and tablet; phones already show it whole).
+   - --cover-col-bottom as a % (colBottomShare) puts the column's bottom edge at that share of the cover's height; its
+     width and gap come from --cover-col-w / --cover-col-gap (heroPosterCol, desktop and tablet).
+   - heroPosterGlow: no bottom shade; behind the column one soft ellipse only (--cover-glow), reaching --cover-glow-inset
+     beyond it (closest-side: it fades to nothing at its own edges). No text shadow (tagShadow 'none').
+   - heroPosterTitle: the tagline is the visible H1, on one line, clamp(24px, 2.6vw, 34px), in the heading face.
+   - heroPosterLeftSm: phones, the block under the photo is left aligned. */
+@media (min-width: 760px) {
+  .heroPosterCol .posterBox { width: min(var(--cover-col-w, 640px), calc(100% - 32px)); gap: var(--cover-col-gap, 9px); }
+  .heroPosterUncut { max-height: none !important; }
+  .heroPosterGlow .posterWhole::after { display: none; }
+  .heroPosterGlow .posterBox::before {
+    display: block; content: ''; position: absolute; inset: var(--cover-glow-inset); z-index: -1; pointer-events: none;
+    background: var(--cover-glow);
+  }
+  .heroPosterTitle .posterTag { margin: 0; white-space: nowrap; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; font-style: normal; }
+}
+.heroPosterTitle .posterTag em { font-style: normal; }
+@media (max-width: 759.98px) {
+  /* The title on the block: one line on a 390px phone (the shared phone tagline rule sets 15px; this wins). */
+  .heroPosterFull.heroPosterTitle .posterTag { margin: 0; font-size: clamp(18px, 5.2vw, 22px); font-weight: 600; }
+  .heroPosterLeftSm .posterBox { justify-items: start; text-align: left; }
+  .heroPosterLeftSm .posterBox .heroActions { justify-content: flex-start; }
+}
 /* hero.poster.colCenter (Thailand), desktop and tablet: the column (same width, gaps and content) centred vertically at
    --cover-col-centre, a share of the cover's height, so it holds at every window size. Clamped so it always keeps 24px
    clear of the breadcrumb (which ends about 29px down: 29 + 24 + 71, half the column's tallest height, = 124px) and

@@ -47,7 +47,22 @@ const COVERS = {
       poster: { bg: '#D98B6A', cut: 44, tip: { y: 0.1348, gap: 40 }, colBottom: 52, shade: 'rgb(40 15 10 / .62)', shadeFrom: 'rgb(40 15 10 / 0)', shadeHeight: 0.34, block: 'linear-gradient(180deg, color-mix(in srgb, var(--dest-theme-primary) 85%, var(--dest-theme-primary-dark)), var(--dest-theme-primary-dark))', lightButtons: true, tagShade: 0.8, tagPad: 16, tagRgb: '40 15 10' },
     },
   },
-  vietnam: { file: 'veitnam.png', caption: 'Golden Bridge, Ba Na Hills', alt: 'The Golden Bridge held up by two giant stone hands in the Ba Na Hills near Da Nang, Vietnam', pos: 0.3, subject: 0.65 },
+  // The owner's Vietnam cover (2026-11-26): public/VEITNAM.jpg (5180 × 3700), a red-roofed temple below limestone
+  // cliffs with large green leaves at the top. Its place is not confirmed yet, so no caption and an alt that names none.
+  // The whole photo shows (whole: the cover is its own shape at full width, no height cap), in the full-poster cover
+  // layout (ListingHero, fit 'poster', full): the page's H1 as a one-line title (title), the search bar and the two
+  // white buttons in one centred column, 620px at most, 10px gaps, its bottom edge 15% of the cover's height above
+  // the cover's bottom (colBottomShare), on one soft dark ellipse (glow: 50px above, 90px each side, 30px below), with
+  // no bottom shade and no text shadow. bg: the leaves' dark green while it loads. Phones: the whole photo, then the
+  // column left aligned on the primary → primaryDark block. Photographer, source and licence to be confirmed by the
+  // owner. previous: the earlier cover (the Golden Bridge, veitnam.png), kept on purpose (owner's request) as
+  // covers.json vietnam.previousCover, not used; switch back by making it the entry above again.
+  vietnam: {
+    file: '../VEITNAM.jpg', src: '/VEITNAM.jpg', caption: '', alt: 'A red-roofed temple below steep limestone cliffs, framed by large green leaves', pos: 0.5, subject: 0.5, fit: 'poster', full: true,
+    poster: { bg: '#2E4A2C', whole: true, colBottomShare: 0.15, colWidth: 620, colGap: 10, title: true, alignLeftSm: true, lightButtons: true, tagShade: 0, tagShadow: 'none', glow: { color: 'radial-gradient(closest-side, rgba(8,22,10,.62), rgba(8,22,10,0))', inset: '-50px -90px -30px' } },
+    credit: { photographer: 'to be confirmed by owner', profile: null, source: 'to be confirmed by owner', licence: 'to be confirmed by owner' },
+    previous: { note: "kept on purpose, owner's request; not used", file: 'veitnam.png', caption: 'Golden Bridge, Ba Na Hills', alt: 'The Golden Bridge held up by two giant stone hands in the Ba Na Hills near Da Nang, Vietnam', pos: 0.3, subject: 0.65 },
+  },
   // The owner's poster (1855 × 848, about 2.19 : 1): its own word DUBAI is the headline, shown whole and edge to edge
   // (ListingHero, fit 'poster', full); the hero column sits over the water along its bottom.
   dubai: { file: 'dubaifinal1.png', caption: 'Dubai', alt: 'A poster of Dubai: the word DUBAI in large blue letters across the sky, the Burj Khalifa rising through it above the Downtown skyline, a palm on the left, the Burj Al Arab on the right and a yacht on turquoise water', pos: 0.5, subject: 0.5, fit: 'poster', full: true },
