@@ -19,23 +19,24 @@ const PHONE_QUERY = '(max-width: 767px)';
 /** One slide's offer on phones, computed on the server from its destination's real packages (Hero.tsx). */
 export type HeroOffer = { name: string; href: string; count: number; minPrice: number };
 
-/* 768px and up: one even 18% layer over the whole photo, plus two soft shades: the top one for the navigation, the
-   bottom one for the headline, sub-line, chips and trust row (which sit at the foot, see hero.module.css). */
+/* 768px and up: one even 18% layer over the whole photo (the same on every slide, no blur), plus two soft shades: the
+   top one for the navigation, the bottom one for the headline, search, chips and trust row (which sit low, see
+   hero.module.css .group). */
 const OVERLAY =
   'linear-gradient(180deg, rgba(8,18,40,.45) 0, rgba(8,18,40,0) 22%), linear-gradient(180deg, rgba(8,18,40,0) 50%, rgba(8,18,40,.74) 100%), rgb(8 18 40 / .18)';
 
-/* Slides too bright behind the headline get a stronger bottom shade (on top of OVERLAY), and only those slides: even
-   from the bottom up to the headline's top, fading out over the 80px above it (--text-rise, from hero.module.css,
-   follows the headline at every window size), so the upper and middle photo stays clear.
-   Two strengths per slide: [side by side (1024px+), stacked (768–1023px)]; hero.module.css .scrim picks one. */
-const SHADE = 'linear-gradient(0deg, rgb(8 18 40 / var(--scrim-a)) 0, rgb(8 18 40 / var(--scrim-a)) var(--text-rise), rgb(8 18 40 / 0) calc(var(--text-rise) + 80px))';
-const EXTRA_SCRIM: Record<string, [side: number, stacked: number]> = {
-  hero_thailand: [0, 0.35],
-  hero_japan: [0.35, 0.45],
-  hero_taj: [0.15, 0.4],
-  hero_dubai: [0.3, 0.4],
-  hero_vietnam: [0, 0.35],
-  hero_singapore: [0, 0.25],
+/* Slides too bright behind the headline get a stronger bottom shade (on top of OVERLAY), and only those slides. It fades
+   in over the 72px just above the headline (--h1-top, from hero.module.css, follows the headline at every window size),
+   so the middle of the photo stays clear. The number is how dark it is from the headline down. */
+const strongerBottom = (alpha: number) =>
+  `linear-gradient(180deg, rgba(8,18,40,0) calc(var(--h1-top) - 72px), rgba(8,18,40,${alpha}) calc(var(--h1-top) + 6px), rgba(8,18,40,${alpha}) 100%)`;
+const EXTRA_SCRIM: Record<string, string> = {
+  hero_thailand: strongerBottom(0.3),
+  hero_japan: strongerBottom(0.35),
+  hero_taj: strongerBottom(0.35),
+  hero_dubai: strongerBottom(0.5),
+  hero_vietnam: strongerBottom(0.25),
+  hero_singapore: strongerBottom(0.4),
 };
 
 /* The search bar's pickers (SearchPanel: position absolute, top-full) open below it. When one would not fit between the
@@ -167,29 +168,21 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
       </div>
       <div aria-hidden className="absolute inset-0 -z-10 max-md:hidden" style={{ background: OVERLAY }} />
       <div aria-hidden className="absolute inset-0 -z-10 md:hidden" style={{ background: PHONE_OVERLAY }} />
-      {Object.entries(EXTRA_SCRIM).map(([key, [side, stacked]]) => (
-        <div
-          key={key}
-          aria-hidden
-          className={`${css.scrim} absolute inset-0 -z-10 transition-opacity duration-[900ms] max-md:hidden ${heroSlides[slide]?.photo === key ? 'opacity-100' : 'opacity-0'}`}
-          style={{ background: SHADE, '--scrim-side': side, '--scrim-stacked': stacked } as React.CSSProperties}
-        />
+      {Object.entries(EXTRA_SCRIM).map(([key, bg]) => (
+        <div key={key} aria-hidden className={`absolute inset-0 -z-10 transition-opacity duration-[900ms] max-md:hidden ${heroSlides[slide]?.photo === key ? 'opacity-100' : 'opacity-0'}`} style={{ background: bg }} />
       ))}
 
-      {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header; the heading and sub-line
-          stay for search engines and screen readers. From 768px the group sits at the foot of this row, just above the
-          dots and trust row (hero.module.css): stacked below 1024px, then the copy bottom left and the search bottom right. */}
-      <div className={`${css.row} flex md:flex-1`}>
-        <div className={`${css.group} container-av text-left max-md:px-[clamp(14px,3.8vw,16px)]`}>
-          <div className={css.copy}>
-            {/* Always two lines, "Discover Asia," / "Crafted Around You": a real line break, and each half never wraps. */}
-            <h1 className="text-[28px] font-normal leading-[1.15] text-white [font-family:var(--font-marcellus)] max-md:sr-only">
-              <span className="whitespace-nowrap">Discover <span className="text-[#FEB112]">Asia,</span></span>{' '}
-              <br />
-              <span className="whitespace-nowrap">Crafted Around You</span>
-            </h1>
-            <p className="max-md:sr-only">Handpicked holidays across 48 countries, planned by local experts and supported 24×7.</p>
-          </div>
+      {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header; the heading stays as the
+          page's hidden H1. From 768px: the one-line headline, the search pill and the Popular chips as one centred group,
+          placed low over the photo (hero.module.css .group); this row is then just the space above the dots. */}
+      <div className="flex md:flex-1">
+        <div className={`${css.group} container-av text-center max-md:px-[clamp(14px,3.8vw,16px)] max-md:text-left`}>
+          {/* One line from 768px: it never wraps, the clamp in .group h1 shrinks it instead. */}
+          <h1 className="mx-auto text-[28px] font-normal leading-[1.15] text-white [font-family:var(--font-marcellus)] max-md:sr-only">
+            Discover <span className="text-[#FEB112]">Asia,</span> Crafted Around You
+          </h1>
+          {/* Not shown (at any width, as before on phones), but kept for search engines and screen readers. */}
+          <p className="sr-only">Handpicked holidays across 48 countries, planned by local experts and supported 24×7.</p>
           <div ref={searchRef} className={css.search}>
             <HeroSearch onWordChange={onWordChange} />
           </div>
