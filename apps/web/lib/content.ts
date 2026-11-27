@@ -355,7 +355,8 @@ export const heroSlides = [
   // 50% 60% on phones. previousPhoto: 'hero_japan' is kept on purpose, owner's request, not used: switch back by
   // replacing this line with the one in its "was" note.
   { photo: 'hero_japan_fuji_enhanced', previousPhoto: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '50% 62%', focusPhone: '50% 60%', sizes: '100vw', original: true },
-  { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', destination: null, focus: '50% 50%' },
+  // Removed from the hero (owner's request); kept here so it can come back in one line:
+  // { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', destination: null, focus: '50% 50%' },
   // Maldives, Dubai and Singapore: the owner's photos (public/MALDIVES.jpg, public/DUBAI.jpg, public/singapore.jpg; the two
   // wider than 3200px are served from 3200px copies in public/images/hero). focus is the desktop focal point, focusPhone
   // the one below 768px. sizes: on a phone the photo fills the tall hero, so it is drawn 2.7–3.6 screen widths wide: ask
