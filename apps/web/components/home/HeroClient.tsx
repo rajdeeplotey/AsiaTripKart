@@ -198,6 +198,9 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
       {/* From 768px: the one even layer over the whole photo (hero.module.css .layer, strength --hero-layer), above the
           photo and below all the content. Phones: none. */}
       <div aria-hidden className={`${css.layer} -z-10`} />
+      {/* A very soft black fade behind the see-through top bar and header only (hero.module.css .topShade, strength
+          --hero-top-shade), on every slide: above the photo and its layer, below all the content and the header. */}
+      <div aria-hidden className={`${css.topShade} -z-10`} />
 
       {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header; the heading stays as the
           page's hidden H1. From 768px: the one-line headline, the search pill and the Popular chips as one centred group,

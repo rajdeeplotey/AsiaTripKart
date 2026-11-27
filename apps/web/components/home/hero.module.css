@@ -332,6 +332,36 @@
   .fade { animation: none; }
 }
 
+/* The top shade (owner's request): a very soft black fade behind the see-through top bar and header only, so the logo,
+   menu and top links read on any photo, on every slide (in addition to a slide's own layer). It covers the top 130px
+   (phones) / 190px (768px and up) and fades to nothing with no visible edge; nothing over the rest of the photo.
+   Pure black, no tint, no blur. --hero-top-shade is its one strength (change it here only). The header sits above the
+   hero, so when it turns solid it simply covers the shade: its own look and timing are untouched. */
+.hero {
+  --hero-top-shade: 0.26;
+}
+.topShade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 130px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, var(--hero-top-shade)) 0%,
+    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.72)) 30%,
+    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.36)) 62%,
+    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.1)) 86%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+@media (min-width: 768px) {
+  .topShade {
+    height: 190px;
+  }
+}
+
 /* The photos' wrapper is a size container, so a slide's focus can use the drawn size (cqw, cqh; HeroClient, topGuard). */
 .photos {
   container-type: size;
