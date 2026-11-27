@@ -20,8 +20,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      {/* Everything after the hero, as one block. From 768px it is drawn above the sticky hero and slides up over it, a
-          rounded panel overlapping its last 56px (hero.module.css .next). The sections inside are unchanged. */}
+      {/* Everything after the hero, as one block. From 768px it is drawn above the sticky hero, starts at the window's foot
+          and slides up over it as a rounded panel (hero.module.css .next). The sections inside are unchanged. */}
       <div className={heroCss.next}>
         <TrendingDestinations />
         <div id="offers">

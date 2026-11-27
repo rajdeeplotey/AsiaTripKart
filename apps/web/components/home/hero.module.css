@@ -6,9 +6,9 @@
 }
 
 /* ---------- 768px and up: one screen, laid out from the bottom up ----------
-   The hero (section.hero, below) is exactly one screen, behind the see-through header, the same on every slide. The
-   page after it slides over its last 56px (.next), so its content is stacked from the bottom, in the section's own
-   column: the trust row (HeroTrustBar) ends 26px above that panel, the slide dots sit 14px above the trust row, and the
+   The hero (section.hero, below) is exactly one screen, behind the see-through header, the same on every slide, with
+   nothing of the page after it in view until the visitor scrolls. Its content is stacked from the bottom, in the
+   section's own column: the trust row (HeroTrustBar) ends 26px above the window's foot, the slide dots sit 14px above it, and the
    headline, search pill and Popular chips stay one centred group (same sizes and gaps as before) whose chips end 34px
    above the dots. The group's row takes the space left (flex: 1) and puts the group at its foot. Plain CSS from known
    sizes, so nothing moves after the page loads. */
@@ -110,19 +110,20 @@
 
 /* ---------- 768px and up: one screen, and the page sliding over it ----------
    The hero, the area behind the see-through top bar and header included, is exactly one screen tall (100svh, at least
-   560px), on every slide. Its bottom padding puts the trust row's foot 26px above the panel (the 56px overlap plus 26px,
-   less the trust row's own bottom padding, --trust-pb).
-   Scrolling (pure CSS): the hero is sticky at the top, under the page that follows (.next, z-index 1), so the photo and
-   the copy stay still while the page slides up over them; once the hero is covered the page scrolls on as usual. Its
-   parent is <main>, which neither clips nor transforms, so sticky works. With reduced motion it scrolls normally. */
+   560px), on every slide, and the photo reaches the window's foot. Its bottom padding puts the trust row's foot 26px
+   above it (26px less the trust row's own bottom padding, --trust-pb).
+   Scrolling (pure CSS): the hero is sticky at the top, under the page that follows (.next, z-index 1), which starts
+   right below it, at the window's foot; so the photo and the copy stay still while the page's rounded panel rises
+   over them from the bottom (the photo shows behind its rounded corners); once the hero is covered the page scrolls on
+   as usual. Its parent is <main>, which neither clips nor transforms, so sticky works. With reduced motion it scrolls
+   normally. */
 @media (min-width: 768px) {
   section.hero {
-    --panel-overlap: 56px;
     --trust-pb: 1rem; /* the trust row's pb-4 (pb-5 from 1024px); rem, as the site scales type by 110% from 1440px */
     z-index: 0;
     height: 100svh;
     min-height: 560px;
-    padding-bottom: calc(var(--panel-overlap) + 26px - var(--trust-pb));
+    padding-bottom: calc(26px - var(--trust-pb));
   }
 }
 @media (min-width: 1024px) {
@@ -143,13 +144,13 @@
   }
 }
 /* Everything after the hero (app/page.tsx wraps it in this; the sections themselves are unchanged), 768px and up: one
-   opaque block on the page's own background, drawn above the hero, pulled up over its last 56px, top corners rounded
-   28px, with a soft shadow upward. Phones: a plain block. */
+   opaque block on the page's own background, drawn above the hero, starting right below it (no overlap, so it is out
+   of view until the visitor scrolls), top corners rounded 28px, with a soft shadow upward. Phones: a plain block. */
 @media (min-width: 768px) {
   .next {
     position: relative;
     z-index: 1;
-    margin-top: -56px;
+    margin-top: 0;
     border-radius: 28px 28px 0 0;
     background: var(--surface-warm);
     box-shadow: 0 -18px 40px -24px rgba(0, 30, 40, 0.5);
