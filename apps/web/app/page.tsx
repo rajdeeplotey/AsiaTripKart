@@ -3,6 +3,7 @@ import { HandpickedDeals } from '@/components/HandpickedDeals';
 import { OffersThemedPasses } from '@/components/OffersThemedPasses';
 import { OFFERS } from '@/data/offers';
 import { Hero } from '@/components/home/Hero';
+import heroCss from '@/components/home/hero.module.css';
 import { PaymentSlider } from '@/components/home/PaymentSlider';
 import { PlanMyTrip } from '@/components/home/PlanMyTrip';
 import {
@@ -19,7 +20,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TrendingDestinations />
+      {/* From 768px: slides up over the hero's photo as a rounded panel (hero.module.css .next). */}
+      <div className={heroCss.next}>
+        <TrendingDestinations />
+      </div>
       <div id="offers">
         <OffersThemedPasses offers={OFFERS} title="Offers For You" accent="For You" subtitle="Handpicked savings on holidays, hotels and experiences across Asia." viewAllHref="/offers" />
       </div>

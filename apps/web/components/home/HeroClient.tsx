@@ -66,6 +66,9 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
   };
   const current = heroSlides[slide]!;
   const offer = offers[slide] ?? null;
+  // From 768px the hero takes the first slide photo's own shape at the page's full width (hero.module.css, --hero-ar),
+  // the same for every slide, so it never changes height when the slides change.
+  const firstPhoto = photo(heroSlides[0]!.photo);
 
   // Photos: only the first is loaded up front (priority). Every other one is put in the page one slide ahead, so it has
   // arrived before the slider moves on, and stays once shown (no re-fetch when the slider comes round again). `shown` is
@@ -128,6 +131,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
       aria-label="Discover Asia"
       ref={sectionRef}
       data-slide={heroSlides[shown]?.photo}
+      style={{ '--hero-ar': `${firstPhoto.width} / ${firstPhoto.height}` } as CSSProperties}
       onTouchStart={(e) => {
         const t = e.touches[0];
         touchStart.current = t && window.matchMedia(PHONE_QUERY).matches ? { x: t.clientX, y: t.clientY } : null;
@@ -142,7 +146,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(slide + (dx < 0 ? 1 : -1));
       }}
       className={`${css.hero} relative isolate z-[1] flex min-h-[max(30rem,calc(100svh-var(--tabbar-h,calc(4rem+env(safe-area-inset-bottom)))))] flex-col pt-[calc(var(--header-sticky-h)+0.75rem)] max-md:pt-[calc(var(--header-sticky-h)+4px)] max-md:[touch-action:pan-y_pinch-zoom] lg:min-h-[max(35rem,100svh)] lg:pt-[calc(var(--header-utility-h)+var(--header-h)+1rem)]`}>
-      <div className="absolute inset-0 -z-20 overflow-hidden">
+      <div className={`${css.photos} absolute inset-0 -z-20 overflow-hidden`}>
       {heroSlides.map((s, i) => {
         if (!mounted.has(i)) return null;
         const p = photo(s.photo);

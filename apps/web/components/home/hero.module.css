@@ -106,6 +106,70 @@
   }
 }
 
+/* ---------- 768px and up: the first slide's photo shown whole (owner's request) ----------
+   The hero is the first slide photo's own shape at the page's full width (--hero-ar, set by HeroClient from the file's
+   real pixel size), the same height on every slide; never taller than the window + 520px, never shorter than 640px (a
+   narrow tablet window, where the photo then crops a little at the sides). Every slide fills it (object-fit: cover).
+   The page that follows slides up over its last --panel-overlap px as a rounded panel (.next below), so:
+   - the bottom row (slide dots, trust row, "Now showing") ends --row-gap above that panel: the bottom padding is the
+     overlap plus the gap, less the trust row's own bottom padding (--trust-pb);
+   - the headline, search bar and chips stay one group on the first screen: the chips' bottom edge sits 150px above the
+     bottom of the window, or higher when the hero is too short to fit the bottom row below them (--row-room: the panel
+     overlap, the gap, the bottom row and 24px of air). The rest of the group's sizes are as before (--below, --above). */
+@media (min-width: 768px) {
+  section.hero {
+    --panel-overlap: 230px;
+    --row-gap: 22px;
+    --trust-pb: 1rem; /* the trust row's pb-4 (1.25rem, pb-5, from 1024px); rem, as the site scales type by 110% from 1440px */
+    --row-room: calc(var(--panel-overlap) + var(--row-gap) + 92px + 24px);
+    --bar-c: calc(min(100svh - 150px, 100% - var(--row-room)) - var(--below));
+    width: 100%; /* a definite width, so the min / max height never narrows it through the ratio */
+    height: auto;
+    aspect-ratio: var(--hero-ar, 16 / 9);
+    min-height: 640px;
+    max-height: calc(100svh + 520px);
+    padding-bottom: calc(var(--panel-overlap) + var(--row-gap) - var(--trust-pb));
+  }
+}
+@media (min-width: 1024px) {
+  section.hero {
+    --trust-pb: 1.25rem;
+  }
+}
+/* The section after the hero (app/page.tsx wraps it in this; the section itself is unchanged), 768px and up: pulled up
+   over the hero's last 230px, drawn above it, on the page's own background, its top corners rounded, with a soft
+   shadow upward. Phones: nothing (the wrapper is a plain block). */
+@media (min-width: 768px) {
+  .next {
+    position: relative;
+    z-index: 2;
+    margin-top: -230px;
+    border-radius: 28px 28px 0 0;
+    background: var(--surface-warm);
+    box-shadow: 0 -18px 40px -24px rgba(0, 30, 40, 0.5);
+  }
+  /* While a search picker is open (it exists only then), the hero is drawn above that panel, so a picker reaching down
+     past the panel's top edge is never hidden under it. Meanwhile its photo and layer are masked off below that edge
+     (keeping the panel's two rounded corners), so the panel still shows exactly as before, only its shadow is hidden. */
+  section.hero:has(.search [class*='top-full']) {
+    z-index: 3;
+  }
+  section.hero:has(.search [class*='top-full']) :is(.photos, .layer) {
+    /* The photo down to the panel's top edge, plus the two 28px corner squares just below it, each less its quarter
+       circle (the corner pieces are placed from the bottom: the edge is --panel-overlap above it). */
+    --edge: calc(100% - var(--panel-overlap));
+    --corner: calc(var(--panel-overlap) - 28px);
+    -webkit-mask:
+      linear-gradient(#000 0 0) 0 0 / 100% var(--edge) no-repeat,
+      radial-gradient(circle at 100% 100%, transparent 27.5px, #000 28px) left 0 bottom var(--corner) / 28px 28px no-repeat,
+      radial-gradient(circle at 0 100%, transparent 27.5px, #000 28px) right 0 bottom var(--corner) / 28px 28px no-repeat;
+    mask:
+      linear-gradient(#000 0 0) 0 0 / 100% var(--edge) no-repeat,
+      radial-gradient(circle at 100% 100%, transparent 27.5px, #000 28px) left 0 bottom var(--corner) / 28px 28px no-repeat,
+      radial-gradient(circle at 0 100%, transparent 27.5px, #000 28px) right 0 bottom var(--corner) / 28px 28px no-repeat;
+  }
+}
+
 /* 1024px and up: the three-field bar (HeroSearch, the form's first block) as one fully rounded white pill. */
 @media (min-width: 1024px) {
   .search form[role='search'] > div:first-of-type {
