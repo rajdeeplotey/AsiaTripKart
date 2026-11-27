@@ -362,7 +362,14 @@ export const heroSlides = [
   // for that width there (as for Thailand), so phones get a sharp file. previousPhoto: the slide's earlier photo, kept on
   // purpose (owner's request), not used; switch back by replacing the line with the one in its "was:" note.
   // was: { photo: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '55% 50%' },
-  { photo: 'hero_maldives_lagoon', previousPhoto: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '60% 70%', focusPhone: '67% 50%', sizes: '(max-width: 767px) 356vw, 100vw' },
+  // was (kept on purpose, owner's request): { photo: 'hero_maldives_lagoon', previousPhoto: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '60% 70%', focusPhone: '67% 50%', sizes: '(max-width: 767px) 356vw, 100vw' },
+  // temporary: Maldives slide shows a Japan photo until a Maldives photo is chosen. The owner's enhanced Fuji Five Lakes
+  // photo (public/JAPAN ENHANCED.jpg, 3840 × 2160), served as the file on disk (original: next/image unoptimized), with
+  // no layer over the whole photo (hero.module.css). The slide stays the Maldives slide otherwise (its place, its
+  // destination, its trips on phones). focus 50% 30%: Mount Fuji and the lake above the headline, the copy on the
+  // golden grass; 45% 35% on phones. previousPhoto: 'hero_maldives_lagoon' is kept on purpose, owner's request, not
+  // used: switch back by replacing this line with the one in its "was" note.
+  { photo: 'hero_japan_lakes_enhanced', previousPhoto: 'hero_maldives_lagoon', name: 'Fuji Five Lakes', country: 'Japan', destination: 'maldives', focus: '50% 30%', focusPhone: '45% 35%', sizes: '100vw', original: true },
   // was: { photo: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '55% 50%' },
   // was (kept on purpose, owner's request): { photo: 'hero_dubai_downtown', previousPhoto: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '48% 10%', focusPhone: '45% 50%', sizes: '(max-width: 767px) 300vw, 100vw' },
   // Now the owner's enhanced Burj Al Arab at dusk (public/DUBAI ENHANCED.jpg, 3840 × 2160), served as the file on disk
