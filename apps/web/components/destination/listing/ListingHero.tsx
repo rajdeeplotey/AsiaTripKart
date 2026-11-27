@@ -126,6 +126,14 @@ export function ListingHero({ d }: { d: DestinationData }) {
     if (pv?.tip) vars['--cover-pos'] = `50% clamp(100cqh - 100cqw / var(--poster-r), ${pv.tip.gap}px - ${pv.tip.y} * 100cqw / var(--poster-r), 0px)`;
     // poster.pos (Thailand): a fixed object-position instead of tip.
     if (pv?.pos) vars['--cover-pos'] = pv.pos;
+    // poster.pos and tip together (Vietnam): pos's vertical value, lowered only where it would bring the subject's top
+    // (tip.y of the picture's height) closer than tip.gap px to the cover's top, never raised. A cover taller than the
+    // picture at full width (a tall tablet window: the picture fills its height instead) keeps the picture's top edge.
+    if (pv?.pos && pv.tip) {
+      const [x = '50%', y = '50%'] = pv.pos.split(' ');
+      const spare = '(100cqh - 100cqw / var(--poster-r))';
+      vars['--cover-pos'] = `${x} min(0px, max(${spare} * ${parseFloat(y) / 100}, ${pv.tip.gap}px - ${pv.tip.y} * 100cqw / var(--poster-r)))`;
+    }
     if (pv?.colBottom !== undefined) vars['--cover-col-bottom'] = `${pv.colBottom}px`;
     if (pv?.shade) vars['--cover-shade'] = pv.shade;
     if (pv?.shadeFrom) vars['--cover-shade-from'] = pv.shadeFrom;
@@ -146,6 +154,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
     if (pv?.glow) { vars['--cover-glow'] = pv.glow.color; vars['--cover-glow-inset'] = pv.glow.inset; }
     const extra = [
       pv?.whole && s.heroPosterUncut,
+      pv?.fillScreen && s.heroPosterFill,
       pv?.glow && s.heroPosterGlow,
       pv?.title && s.heroPosterTitle,
       pv?.alignLeftSm && s.heroPosterLeftSm,

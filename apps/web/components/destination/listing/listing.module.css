@@ -754,6 +754,17 @@
 @media (min-width: 1024px) {
   .firstScreen { max-height: max(560px, calc(100svh - var(--header-h))); }
 }
+/* hero.poster.fillScreen (Vietnam), desktop and tablet: the same block, as grid rows "1fr auto", exactly the window
+   less the header (min-height, so on a very short window it grows to keep the cover at 480px and scrolls a little). The
+   cover takes the 1fr row at any shape (no aspect-ratio), the photo cropped by --cover-pos; the facts strip is the auto
+   row, overlapping the cover by its usual 32px (.facts margin-top), its bottom edge at the bottom of the window. */
+@media (min-width: 760px) {
+  .firstScreen:has(> .heroPosterFill) { display: grid; grid-template-rows: 1fr auto; max-height: none; min-height: calc(100svh - var(--header-sticky-h)); }
+  .firstScreen > .heroPosterFill { aspect-ratio: auto; min-height: 480px; max-height: none; }
+}
+@media (min-width: 1024px) {
+  .firstScreen:has(> .heroPosterFill) { min-height: calc(100svh - var(--header-h)); }
+}
 /* Vietnam's cover options (hero.poster; ListingHero adds the classes, each only when set):
    - heroPosterUncut (whole): the cover keeps the photo's own shape at the page's full width with no height cap, so the
      whole photo shows, uncropped (desktop and tablet; phones already show it whole).
