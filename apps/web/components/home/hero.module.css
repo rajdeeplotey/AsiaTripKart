@@ -41,6 +41,13 @@
     background: #000;
     opacity: var(--hero-layer);
     pointer-events: none;
+    /* Follows the photos' 900ms cross-fade when a slide without a layer (El Nido) comes or goes. */
+    transition: opacity 900ms;
+  }
+  /* The El Nido slide (owner's request): no layer at all while its photo is on screen (data-slide follows the photo
+     shown). Every other slide keeps --hero-layer. */
+  .hero[data-slide='hero_el_nido'] {
+    --hero-layer: 0;
   }
 
   /* One line at every width: it never wraps, the clamp shrinks it instead. */
@@ -304,5 +311,18 @@
   .hero[data-slide='hero_japan'],
   .hero[data-slide='hero_maldives_lagoon'] {
     --offer-shadow: var(--shadow-s2);
+  }
+  /* The El Nido slide (owner's request): nothing over its photo on phones either: no shade behind the offer, no text
+     shadow, no drop-shadow on the icons. */
+  .hero[data-slide='hero_el_nido'] {
+    --phone-search-shadow: none;
+    --offer-shadow: none;
+    --offer-shade: 0;
+  }
+  .hero[data-slide='hero_el_nido'] .offer::before {
+    display: none;
+  }
+  .hero[data-slide='hero_el_nido'] .offer svg {
+    filter: none;
   }
 }

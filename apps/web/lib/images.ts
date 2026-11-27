@@ -57,6 +57,7 @@ const ALT: Record<string, string> = {
   hero_malaysia_petronas: 'The Petronas Twin Towers and their skybridge at dusk, Kuala Lumpur, Malaysia',
   hero_singapore_aerial: 'Aerial view of Marina Bay Sands, its rooftop deck and the ArtScience Museum on Marina Bay, Singapore',
   hero_vietnam_temple: 'A red-roofed temple below limestone cliffs, framed by leaves',
+  hero_el_nido: 'El Nido, Philippines',
   thailand_cover_longtail: 'A wooden longtail boat and a speedboat on turquoise water between two steep, jungle-covered limestone cliffs, Thailand',
   deal_maldives: 'Aerial view of overwater villas and a white sandbar in a turquoise lagoon, Maldives',
   deal_japan: 'Cherry blossom branches framing snow-capped Mount Fuji above Lake Kawaguchi, Japan',

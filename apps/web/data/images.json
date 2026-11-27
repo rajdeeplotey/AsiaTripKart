@@ -348,6 +348,15 @@
   "license": "Owned by AsiaTripKart",
   "page": "/cover%20images/thailandcover.png"
  },
+ "hero_el_nido": {
+  "src": "/THAILAND1.jpg",
+  "width": 4011,
+  "height": 3004,
+  "title": "Aerial view of a dark-blue lagoon among limestone cliffs, El Nido, Philippines (owner's photo public/THAILAND1.jpg, 4011 × 3004)",
+  "author": "AsiaTripKart",
+  "license": "Owned by AsiaTripKart",
+  "page": "/THAILAND1.jpg"
+ },
  "hero_maldives": {
   "src": "/cover%20images/maldives3.jpg",
   "width": 1376,
