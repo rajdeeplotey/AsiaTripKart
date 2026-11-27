@@ -364,13 +364,17 @@ export const heroSlides = [
   // purpose (owner's request), not used; switch back by replacing the line with the one in its "was:" note.
   // was: { photo: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '55% 50%' },
   // was (kept on purpose, owner's request): { photo: 'hero_maldives_lagoon', previousPhoto: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '60% 70%', focusPhone: '67% 50%', sizes: '(max-width: 767px) 356vw, 100vw' },
-  // temporary: Maldives slide shows a Japan photo until a Maldives photo is chosen. The owner's enhanced Fuji Five Lakes
-  // photo (public/JAPAN ENHANCED.jpg, 3840 × 2160), served as the file on disk (original: next/image unoptimized), with
-  // no layer over the whole photo (hero.module.css). The slide stays the Maldives slide otherwise (its place, its
-  // destination, its trips on phones). focus 50% 30%: Mount Fuji and the lake above the headline, the copy on the
-  // golden grass; 45% 35% on phones. previousPhoto: 'hero_maldives_lagoon' is kept on purpose, owner's request, not
-  // used: switch back by replacing this line with the one in its "was" note.
-  { photo: 'hero_japan_lakes_enhanced', previousPhoto: 'hero_maldives_lagoon', name: 'Fuji Five Lakes', country: 'Japan', destination: 'maldives', focus: '50% 30%', focusPhone: '45% 35%', sizes: '100vw', original: true },
+  //   (its file, public/MALDIVES.jpg, now holds the boat photo below; the beach-villas original is in git history and
+  //   as a 3200px copy, public/images/hero/maldives-beach-villas-lagoon-3200.jpg)
+  // was (kept on purpose, owner's request): { photo: 'hero_japan_lakes_enhanced', previousPhoto: 'hero_maldives_lagoon', name: 'Fuji Five Lakes', country: 'Japan', destination: 'maldives', focus: '50% 30%', focusPhone: '45% 35%', sizes: '100vw', original: true },
+  // Now the owner's Maldives photo (public/MALDIVES.jpg, 5078 × 3613): a small boat from directly above, crossing
+  // turquoise reef water with a white trail. Served as the file on disk (original: next/image unoptimized), with no layer
+  // over the whole photo (hero.module.css). Caption just "Maldives" (no country). focus 50% 35%: the boat in the centre
+  // just above the headline, its trail running down behind the headline and the search bar; 48% 40% on phones.
+  // headlineShade: one soft shade behind the headline group only (the trail and pale water sit there); it moves with
+  // this photo. previousPhoto: 'hero_japan_lakes_enhanced' is kept on purpose, owner's request, not used: switch back by
+  // replacing this line with the one in its "was" note.
+  { photo: 'hero_maldives_boat', previousPhoto: 'hero_japan_lakes_enhanced', name: 'Maldives', country: '', destination: 'maldives', focus: '50% 35%', focusPhone: '48% 40%', sizes: '100vw', original: true, headlineShade: true },
   // was: { photo: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '55% 50%' },
   // was (kept on purpose, owner's request): { photo: 'hero_dubai_downtown', previousPhoto: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '48% 10%', focusPhone: '45% 50%', sizes: '(max-width: 767px) 300vw, 100vw' },
   // Now the owner's enhanced Burj Al Arab at dusk (public/DUBAI ENHANCED.jpg, 3840 × 2160), served as the file on disk

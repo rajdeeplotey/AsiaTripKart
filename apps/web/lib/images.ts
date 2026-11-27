@@ -62,6 +62,7 @@ const ALT: Record<string, string> = {
   hero_dubai_burj_enhanced: 'Burj Al Arab, Dubai',
   hero_japan_fuji_enhanced: 'Mount Fuji, Japan',
   hero_japan_lakes_enhanced: 'Fuji Five Lakes, Japan',
+  hero_maldives_boat: 'Maldives',
   thailand_cover_longtail: 'A wooden longtail boat and a speedboat on turquoise water between two steep, jungle-covered limestone cliffs, Thailand',
   deal_maldives: 'Aerial view of overwater villas and a white sandbar in a turquoise lagoon, Maldives',
   deal_japan: 'Cherry blossom branches framing snow-capped Mount Fuji above Lake Kawaguchi, Japan',

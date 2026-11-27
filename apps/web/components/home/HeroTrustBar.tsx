@@ -3,6 +3,7 @@
 import { ChevronRight, Headphones, Pause, Play, ShieldCheck, Star, User } from 'lucide-react';
 import { useLayoutEffect, useRef } from 'react';
 
+/** A slide's caption: "name, country", or just the name when country is empty (e.g. "Maldives"). */
 export type HeroTrustSlide = { name: string; country: string };
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
@@ -110,7 +111,7 @@ export function HeroTrustBar({
           {current && (
             <p className="hidden h-8 w-32 flex-col justify-center text-right md:flex lg:w-44">
               <span className="block text-[11px] text-white">Now showing</span>
-              <span className="block text-[12.5px] font-bold leading-tight text-white">{current.name}, {current.country}</span>
+              <span className="block text-[12.5px] font-bold leading-tight text-white">{[current.name, current.country].filter(Boolean).join(', ')}</span>
             </p>
           )}
           <button

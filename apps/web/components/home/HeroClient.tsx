@@ -364,7 +364,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
               <button
                 key={sl.photo}
                 type="button"
-                aria-label={`Show ${sl.name}, ${sl.country}`}
+                aria-label={`Show ${[sl.name, sl.country].filter(Boolean).join(', ')}`}
                 aria-current={i === slide}
                 onClick={() => goTo(i, 'nearest')}
                 className={`relative grid h-6 place-items-center before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-[''] ${i === slide ? 'w-[26px]' : 'w-[14px]'}`}
@@ -435,7 +435,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
           <button
             key={s.photo}
             type="button"
-            aria-label={`Show ${s.name}, ${s.country}`}
+            aria-label={`Show ${[s.name, s.country].filter(Boolean).join(', ')}`}
             aria-current={i === slide}
             onClick={() => request(i, 'nearest')}
             className="group grid h-6 min-w-6 place-items-center px-1"

@@ -64,7 +64,8 @@
       [data-photo='hero_el_nido_enhanced'],
       [data-photo='hero_dubai_burj_enhanced'],
       [data-photo='hero_japan_fuji_enhanced'],
-      [data-photo='hero_japan_lakes_enhanced']
+      [data-photo='hero_japan_lakes_enhanced'],
+      [data-photo='hero_maldives_boat']
     )
     .layer {
     display: none;
@@ -363,9 +364,9 @@
   /* A slide's own strength (below) is reached smoothly when its caption switches, mid slide-over. */
   transition: --hero-top-shade 500ms ease;
 }
-/* The Fuji Five Lakes photo (on the Maldives slide for now): its top is bright sky with the sun, so the shade is
-   stronger there, 0.36 (owner's limit), on this slide only. */
-.hero[data-slide='hero_japan_lakes_enhanced'] {
+/* The Maldives slide's photos, whose top is pale (the boat photo's left side; the Fuji Five Lakes photo's sunny sky,
+   kept for switching back): the shade is stronger there, 0.36 (owner's limit), on that slide only. */
+.hero:is([data-slide='hero_maldives_boat'], [data-slide='hero_japan_lakes_enhanced']) {
   --hero-top-shade: 0.36;
 }
 /* Registered as a number, so the change above can be eased (an unregistered custom property would jump). */
@@ -434,6 +435,7 @@
   .hero[data-slide='hero_taj'],
   .hero[data-slide='hero_maldives_lagoon'],
   .hero[data-slide='hero_japan_lakes_enhanced'],
+  .hero[data-slide='hero_maldives_boat'],
   .hero[data-slide='hero_malaysia_petronas'] {
     --phone-search-shadow: var(--shadow-s2);
   }
@@ -450,6 +452,7 @@
   .hero[data-slide='hero_japan_fuji_enhanced'],
   .hero[data-slide='hero_maldives_lagoon'],
   .hero[data-slide='hero_japan_lakes_enhanced'],
+  .hero[data-slide='hero_maldives_boat'],
   .hero[data-slide='hero_dubai_burj_enhanced'] {
     --offer-shadow: var(--shadow-s2);
   }
