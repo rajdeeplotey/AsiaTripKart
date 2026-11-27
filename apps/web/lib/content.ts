@@ -393,7 +393,16 @@ export const heroSlides = [
   { photo: 'hero_vietnam_temple', previousPhoto: 'hero_vietnam', name: 'Temple below limestone cliffs', country: 'Vietnam', destination: 'vietnam', focus: '50% 68%', focusPhone: '52% 50%', sizes: '(max-width: 767px) 280vw, 100vw' },
   // first owner's photo (public/singapore.jpg), kept too: previousPhoto: 'hero_singapore_marina_bay', focus: '40% 44%', focusPhone: '16% 50%', sizes: '(max-width: 767px) 267vw, 100vw'
   // was: { photo: 'hero_singapore', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '48% 50%' },
-  { photo: 'hero_singapore_aerial', previousPhoto: 'hero_singapore_marina_bay', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '50% 8%', focusPhone: '64% 50%', sizes: '(max-width: 767px) 259vw, 100vw' },
+  // was (kept on purpose, owner's request): { photo: 'hero_singapore_aerial', previousPhoto: 'hero_singapore_marina_bay', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '50% 8%', focusPhone: '64% 50%', sizes: '(max-width: 767px) 259vw, 100vw' },
+  // Now the owner's wide sunset view (public/SINGAPORE (2).png, 3840 × 1600, 2.4:1), served as the file on disk
+  // (original: next/image unoptimized), with no layer over the whole photo (hero.module.css). Wider than the hero, so
+  // its full height shows and only the sides are cut: focus 42% 50%, lowered by leftGuard where needed so Marina Bay
+  // Sands' roof deck (its left tip 4.6% across the file) stays 8px inside the left edge (HeroClient); whole at the left, the
+  // business district at the right; 14% 50% on phones (Marina Bay Sands in view). headlineShade: one soft shade behind
+  // the headline group only (it sits over buildings and bright street lights), stronger and wider than the default;
+  // it moves with this photo. previousPhoto: 'hero_singapore_aerial' is kept on purpose, owner's request, not used:
+  // switch back by replacing this line with the one in its "was" note.
+  { photo: 'hero_singapore_marina_sunset', previousPhoto: 'hero_singapore_aerial', name: 'Marina Bay', country: 'Singapore', destination: 'singapore', focus: '42% 50%', leftGuard: { x: 0.046, gap: 8 }, focusPhone: '14% 50%', sizes: '100vw', original: true, headlineShade: { strength: 0.42, side: 120, below: 40 } },
   // Last, after Singapore, as the typewriter's last word (lib/search-config.ts). `country` holds the city here so the
   // caption reads "Petronas Twin Towers, Kuala Lumpur"; the typewriter word "Malaysia" matches it by its destination.
   { photo: 'hero_malaysia_petronas', name: 'Petronas Twin Towers', country: 'Kuala Lumpur', destination: 'malaysia', focus: '50% 0%', focusPhone: '51% 50%', sizes: '(max-width: 767px) 301vw, 100vw' },

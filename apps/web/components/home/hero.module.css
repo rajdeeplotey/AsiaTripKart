@@ -65,7 +65,8 @@
       [data-photo='hero_dubai_burj_enhanced'],
       [data-photo='hero_japan_fuji_enhanced'],
       [data-photo='hero_japan_lakes_enhanced'],
-      [data-photo='hero_maldives_boat']
+      [data-photo='hero_maldives_boat'],
+      [data-photo='hero_singapore_marina_sunset']
     )
     .layer {
     display: none;
@@ -82,11 +83,13 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: calc(var(--group-foot) - 30px);
-    height: calc(var(--group-head) - var(--group-foot) + 90px);
-    width: calc(min(747px, 92%) + 220px);
+    /* A slide may give its own strength and reach (HeroClient: --shade-strength, --shade-side, --shade-below); the
+       defaults are 0.34, 110px and 30px; it always reaches 60px above the headline. */
+    bottom: calc(var(--group-foot) - var(--shade-below, 30px));
+    height: calc(var(--group-head) - var(--group-foot) + 60px + var(--shade-below, 30px));
+    width: calc(min(747px, 92%) + 2 * var(--shade-side, 110px));
     margin-inline: auto;
-    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0));
+    background: radial-gradient(closest-side, rgba(0, 0, 0, var(--shade-strength, 0.34)), rgba(0, 0, 0, 0));
     pointer-events: none;
   }
 
@@ -441,7 +444,8 @@
   }
   .hero[data-slide='hero_dubai_downtown'],
   .hero[data-slide='hero_dubai_burj_enhanced'],
-  .hero[data-slide='hero_singapore_aerial'] {
+  .hero[data-slide='hero_singapore_aerial'],
+  .hero[data-slide='hero_singapore_marina_sunset'] {
     --phone-search-shadow: var(--shadow-s3);
   }
   /* The temple's bright sky gap sits right behind the bar (4.4:1 even with the third tier). */

@@ -279,7 +279,20 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
           if (tipGuard) up = `min(${up}, ${drawn} * ${tipGuard.y} - ${tipGuard.gap}px)`;
           desktopFocus = `${x} calc(-1 * max(0px, ${up}))`;
         }
-        const focus = { '--focus': desktopFocus, '--focus-phone': 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus } as CSSProperties;
+        // s.leftGuard (Singapore): a photo wider than the hero (its full height shows, the sides are cut). The left edge
+        // shifts by the focus share of the spare width, but never so far that the photo's column at leftGuard.x (Marina
+        // Bay Sands' left tip) comes closer than leftGuard.gap px to the hero's left edge. For focus values with a plain
+        // horizontal share only (desktop and phone alike).
+        const leftGuard = 'leftGuard' in s ? s.leftGuard : undefined;
+        const guardLeft = (pos: string) => {
+          if (!leftGuard) return pos;
+          const [x = '50%', y = '50%'] = pos.split(' ');
+          const drawnW = `100cqh * ${p.width / p.height}`;
+          const spareW = `(${drawnW} - 100cqw)`;
+          return `calc(-1 * max(0px, min(${spareW} * ${parseFloat(x) / 100}, ${drawnW} * ${leftGuard.x} - ${leftGuard.gap}px))) ${y}`;
+        };
+        const phoneFocus = 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus;
+        const focus = { '--focus': guardLeft(desktopFocus), '--focus-phone': guardLeft(phoneFocus) } as CSSProperties;
         // Each photo and its own layer are one box, so they move as one. At rest only the photo shown is visible; in a
         // move, the incoming one is on top and the outgoing one under it, both fully opaque.
         const incoming = move?.to === i;
@@ -319,9 +332,20 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             {/* From 768px: this photo's even layer (hero.module.css .layer, strength --hero-layer; none on El Nido),
                 over the photo and moving with it. Phones: none. */}
             <div aria-hidden className={css.layer} />
-            {/* s.headlineShade (Dubai): one soft shade behind the headline group only, moving with this photo
-                (hero.module.css .headlineShade). From 768px. */}
-            {'headlineShade' in s && s.headlineShade && <div aria-hidden className={css.headlineShade} />}
+            {/* s.headlineShade (Dubai, Maldives, Singapore): one soft shade behind the headline group only, moving with
+                this photo (hero.module.css .headlineShade). `true` uses the defaults; an object gives this slide's own
+                strength and reach (px to each side and below the group). From 768px. */}
+            {'headlineShade' in s && s.headlineShade && (
+              <div
+                aria-hidden
+                className={css.headlineShade}
+                style={
+                  typeof s.headlineShade === 'object'
+                    ? ({ '--shade-strength': s.headlineShade.strength, '--shade-side': `${s.headlineShade.side}px`, '--shade-below': `${s.headlineShade.below}px` } as CSSProperties)
+                    : undefined
+                }
+              />
+            )}
           </div>
         );
       })}
