@@ -20,22 +20,23 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      {/* From 768px: slides up over the hero's photo as a rounded panel (hero.module.css .next). */}
+      {/* Everything after the hero, as one block. From 768px it is drawn above the sticky hero and slides up over it, a
+          rounded panel overlapping its last 56px (hero.module.css .next). The sections inside are unchanged. */}
       <div className={heroCss.next}>
         <TrendingDestinations />
+        <div id="offers">
+          <OffersThemedPasses offers={OFFERS} title="Offers For You" accent="For You" subtitle="Handpicked savings on holidays, hotels and experiences across Asia." viewAllHref="/offers" />
+        </div>
+        <HandpickedDeals />
+        <BestSellers />
+        <TravelByTheme />
+        <ThingsToDo />
+        <WhyUs />
+        <PlanMyTrip />
+        <Stories />
+        <PaymentSlider />
+        <AppBanner />
       </div>
-      <div id="offers">
-        <OffersThemedPasses offers={OFFERS} title="Offers For You" accent="For You" subtitle="Handpicked savings on holidays, hotels and experiences across Asia." viewAllHref="/offers" />
-      </div>
-      <HandpickedDeals />
-      <BestSellers />
-      <TravelByTheme />
-      <ThingsToDo />
-      <WhyUs />
-      <PlanMyTrip />
-      <Stories />
-      <PaymentSlider />
-      <AppBanner />
     </>
   );
 }

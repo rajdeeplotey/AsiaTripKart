@@ -24,22 +24,29 @@ export type HeroOffer = { name: string; href: string; count: number; minPrice: n
    fill. Phones keep their own look (text shadows and a soft local shade behind the offer, in hero.module.css). The
    section's data-slide (the photo on screen) lets the phone rules strengthen a text shadow on one slide. */
 
-/* The search bar's pickers (SearchPanel: position absolute, top-full) open below it. When one would not fit between the
-   bar and the bottom of the window but does fit between the header and the bar, it opens upward instead. When it fits
-   neither way (a short window), it stays below and its own scroll-into-view brings it fully on screen. */
+/* The search bar's pickers (SearchPanel: position absolute, top-full, 16px off the bar) open below it, or above it when
+   only that fits, or else on the roomier side. From 768px the hero stays still while the page slides over it
+   (hero.module.css), so scrolling cannot bring a picker into view: each one is held to the room it has on screen,
+   between the header and the window's foot or the top of the page sliding over the hero, whichever is higher, and
+   scrolls inside itself when longer (so SearchPanel's own scroll-into-view never has to scroll the page). Each picker
+   is placed once, as it appears. */
 const PICKER = '[class*="top-full"]';
+const PICKER_GAP = 16; // SearchPanel's 16px off the bar, and 16px clear of the window's foot (its scroll-mb-4)
 function placePickers(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>(PICKER).forEach((panel) => {
-    if (panel.dataset.placed) return;
+    if ('placed' in panel.dataset) return;
     panel.dataset.placed = '';
     const bar = panel.closest('form')?.querySelector<HTMLElement>(':scope > div');
     if (!bar) return;
     const r = bar.getBoundingClientRect();
     const headerBottom = Math.max(0, document.querySelector('header')?.getBoundingClientRect().bottom ?? 0);
-    const need = panel.offsetHeight + 16;
-    const below = window.innerHeight - r.bottom;
-    const above = r.top - headerBottom;
-    if (need > below && need <= above) panel.dataset.openUp = '';
+    const cover = root.closest('section')?.nextElementSibling?.getBoundingClientRect().top ?? Infinity;
+    const below = Math.min(window.innerHeight, cover) - r.bottom - PICKER_GAP * 2;
+    const above = r.top - headerBottom - PICKER_GAP * 2;
+    const up = panel.offsetHeight > below && (panel.offsetHeight <= above || above > below);
+    if (up) panel.dataset.openUp = '';
+    panel.style.maxHeight = `${Math.max(160, Math.floor(up ? above : below))}px`;
+    panel.style.overflowY = 'auto';
   });
 }
 export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
@@ -66,9 +73,6 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
   };
   const current = heroSlides[slide]!;
   const offer = offers[slide] ?? null;
-  // From 768px the hero takes the first slide photo's own shape at the page's full width (hero.module.css, --hero-ar),
-  // the same for every slide, so it never changes height when the slides change.
-  const firstPhoto = photo(heroSlides[0]!.photo);
 
   // Photos: only the first is loaded up front (priority). Every other one is put in the page one slide ahead, so it has
   // arrived before the slider moves on, and stays once shown (no re-fetch when the slider comes round again). `shown` is
@@ -126,12 +130,12 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
     // Desktop: the whole first screen (100svh, 560px floor), under the see-through header. Phones: the screen down to the
     // top of the bottom tab bar (--tabbar-h, measured above). The top padding clears the header; the copy centres in the
     // space left between it and the dots and trust bar.
-    // Only the photo layer clips, and z-[1] lifts the hero above later sections, so search popovers can float past its bottom edge.
+    // Only the photo layer clips, and z-[1] lifts the hero above later sections on phones, so search popovers can float
+    // past its bottom edge. From 768px the hero is one screen, sticky, under the page that follows (hero.module.css).
     <section
       aria-label="Discover Asia"
       ref={sectionRef}
       data-slide={heroSlides[shown]?.photo}
-      style={{ '--hero-ar': `${firstPhoto.width} / ${firstPhoto.height}` } as CSSProperties}
       onTouchStart={(e) => {
         const t = e.touches[0];
         touchStart.current = t && window.matchMedia(PHONE_QUERY).matches ? { x: t.clientX, y: t.clientY } : null;
@@ -146,7 +150,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(slide + (dx < 0 ? 1 : -1));
       }}
       className={`${css.hero} relative isolate z-[1] flex min-h-[max(30rem,calc(100svh-var(--tabbar-h,calc(4rem+env(safe-area-inset-bottom)))))] flex-col pt-[calc(var(--header-sticky-h)+0.75rem)] max-md:pt-[calc(var(--header-sticky-h)+4px)] max-md:[touch-action:pan-y_pinch-zoom] lg:min-h-[max(35rem,100svh)] lg:pt-[calc(var(--header-utility-h)+var(--header-h)+1rem)]`}>
-      <div className={`${css.photos} absolute inset-0 -z-20 overflow-hidden`}>
+      <div className="absolute inset-0 -z-20 overflow-hidden">
       {heroSlides.map((s, i) => {
         if (!mounted.has(i)) return null;
         const p = photo(s.photo);
@@ -279,7 +283,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         </div>
       </div>
 
-      <div className="flex justify-center pb-1 max-md:hidden">
+      <div className={`${css.dots} flex justify-center pb-1 max-md:hidden`}>
         {heroSlides.map((s, i) => (
           // The thin bar is the visible dot; the 24px button around it is the tap target.
           <button

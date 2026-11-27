@@ -5,29 +5,31 @@
   display: none;
 }
 
-/* ---------- 768px and up: headline, search pill and Popular chips as one centred group, low over the photo ----------
-   The search pill's vertical centre sits at 72% of the hero's height, the one-line headline 14px above it, the chips
-   14px below it. On short windows the group rises so the chips stay at least 40px clear of the trust row, but never
-   above 55%. All of it is plain CSS from known sizes (no measuring script), so nothing moves after the page loads.
-   The sizes live on the section (.hero): --h1-top, like every % here, is a share of the hero's height.
-   The slide dots stay in their own row on the trust row (their bars end about 14px above it), below the chips' 40px. */
+/* ---------- 768px and up: one screen, laid out from the bottom up ----------
+   The hero (section.hero, below) is exactly one screen, behind the see-through header, the same on every slide. The
+   page after it slides over its last 56px (.next), so its content is stacked from the bottom, in the section's own
+   column: the trust row (HeroTrustBar) ends 26px above that panel, the slide dots sit 14px above the trust row, and the
+   headline, search pill and Popular chips stay one centred group (same sizes and gaps as before) whose chips end 34px
+   above the dots. The group's row takes the space left (flex: 1) and puts the group at its foot. Plain CSS from known
+   sizes, so nothing moves after the page loads. */
 @media (min-width: 768px) {
   .hero {
     --h1-fs: clamp(26px, 2.5vw, 48px);
     --bar-h: 60px; /* 7px padding + 46px button + 7px padding, on tablets and desktops */
-    --trust-h: 65px; /* the trust row (HeroTrustBar): 55–65px from 768 to 1920px wide, so its tallest */
-    --above: calc(var(--h1-fs) * 1.15 + 14px + var(--bar-h) / 2); /* pill centre to the headline's top */
-    --below: calc(var(--bar-h) / 2 + 14px + 30px); /* pill centre to the chips' bottom edge (30px pills, 14px gap) */
-    --bar-c: clamp(55%, 72%, 100% - var(--trust-h) - 40px - var(--below));
-    --h1-top: calc(var(--bar-c) - var(--above));
     /* The one even layer's strength (owner's choice; change it here only). */
     --hero-layer: 0.3;
   }
 
+  /* The margins below make the visible gaps (chips' foot to the dot bars: 34px; dot bars to the trust row: 14px) after
+     the space the dots' 24px buttons and the trust row's own padding already leave; those are in rem, which the site
+     scales by 110% from 1440px, hence the second pair. */
   .group {
-    position: absolute;
-    inset-inline: 0;
-    top: var(--h1-top);
+    width: 100%;
+    align-self: flex-end;
+    margin-bottom: var(--group-gap, 21px);
+  }
+  .dots {
+    margin-bottom: var(--dots-gap, 1px);
   }
 
   /* The one readability layer (owner's request): flat black at --hero-layer over the whole photo, edge to edge and top
@@ -46,7 +48,7 @@
   }
   /* The El Nido slide (owner's request): no layer at all while its photo is on screen (data-slide follows the photo
      shown). Every other slide keeps --hero-layer. */
-  .hero[data-slide='hero_el_nido'] {
+  .hero[data-slide='hero_el_nido_enhanced'] {
     --hero-layer: 0;
   }
 
@@ -106,29 +108,21 @@
   }
 }
 
-/* ---------- 768px and up: the first slide's photo shown whole (owner's request) ----------
-   The hero is the first slide photo's own shape at the page's full width (--hero-ar, set by HeroClient from the file's
-   real pixel size), the same height on every slide; never taller than the window + 520px, never shorter than 640px (a
-   narrow tablet window, where the photo then crops a little at the sides). Every slide fills it (object-fit: cover).
-   The page that follows slides up over its last --panel-overlap px as a rounded panel (.next below), so:
-   - the bottom row (slide dots, trust row, "Now showing") ends --row-gap above that panel: the bottom padding is the
-     overlap plus the gap, less the trust row's own bottom padding (--trust-pb);
-   - the headline, search bar and chips stay one group on the first screen: the chips' bottom edge sits 150px above the
-     bottom of the window, or higher when the hero is too short to fit the bottom row below them (--row-room: the panel
-     overlap, the gap, the bottom row and 24px of air). The rest of the group's sizes are as before (--below, --above). */
+/* ---------- 768px and up: one screen, and the page sliding over it ----------
+   The hero, the area behind the see-through top bar and header included, is exactly one screen tall (100svh, at least
+   560px), on every slide. Its bottom padding puts the trust row's foot 26px above the panel (the 56px overlap plus 26px,
+   less the trust row's own bottom padding, --trust-pb).
+   Scrolling (pure CSS): the hero is sticky at the top, under the page that follows (.next, z-index 1), so the photo and
+   the copy stay still while the page slides up over them; once the hero is covered the page scrolls on as usual. Its
+   parent is <main>, which neither clips nor transforms, so sticky works. With reduced motion it scrolls normally. */
 @media (min-width: 768px) {
   section.hero {
-    --panel-overlap: 230px;
-    --row-gap: 22px;
-    --trust-pb: 1rem; /* the trust row's pb-4 (1.25rem, pb-5, from 1024px); rem, as the site scales type by 110% from 1440px */
-    --row-room: calc(var(--panel-overlap) + var(--row-gap) + 92px + 24px);
-    --bar-c: calc(min(100svh - 150px, 100% - var(--row-room)) - var(--below));
-    width: 100%; /* a definite width, so the min / max height never narrows it through the ratio */
-    height: auto;
-    aspect-ratio: var(--hero-ar, 16 / 9);
-    min-height: 640px;
-    max-height: calc(100svh + 520px);
-    padding-bottom: calc(var(--panel-overlap) + var(--row-gap) - var(--trust-pb));
+    --panel-overlap: 56px;
+    --trust-pb: 1rem; /* the trust row's pb-4 (pb-5 from 1024px); rem, as the site scales type by 110% from 1440px */
+    z-index: 0;
+    height: 100svh;
+    min-height: 560px;
+    padding-bottom: calc(var(--panel-overlap) + 26px - var(--trust-pb));
   }
 }
 @media (min-width: 1024px) {
@@ -136,37 +130,29 @@
     --trust-pb: 1.25rem;
   }
 }
-/* The section after the hero (app/page.tsx wraps it in this; the section itself is unchanged), 768px and up: pulled up
-   over the hero's last 230px, drawn above it, on the page's own background, its top corners rounded, with a soft
-   shadow upward. Phones: nothing (the wrapper is a plain block). */
+@media (min-width: 1440px) {
+  section.hero {
+    --group-gap: 20px; /* see .group and .dots above */
+    --dots-gap: 0px;
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  section.hero {
+    position: sticky;
+    top: 0;
+  }
+}
+/* Everything after the hero (app/page.tsx wraps it in this; the sections themselves are unchanged), 768px and up: one
+   opaque block on the page's own background, drawn above the hero, pulled up over its last 56px, top corners rounded
+   28px, with a soft shadow upward. Phones: a plain block. */
 @media (min-width: 768px) {
   .next {
     position: relative;
-    z-index: 2;
-    margin-top: -230px;
+    z-index: 1;
+    margin-top: -56px;
     border-radius: 28px 28px 0 0;
     background: var(--surface-warm);
     box-shadow: 0 -18px 40px -24px rgba(0, 30, 40, 0.5);
-  }
-  /* While a search picker is open (it exists only then), the hero is drawn above that panel, so a picker reaching down
-     past the panel's top edge is never hidden under it. Meanwhile its photo and layer are masked off below that edge
-     (keeping the panel's two rounded corners), so the panel still shows exactly as before, only its shadow is hidden. */
-  section.hero:has(.search [class*='top-full']) {
-    z-index: 3;
-  }
-  section.hero:has(.search [class*='top-full']) :is(.photos, .layer) {
-    /* The photo down to the panel's top edge, plus the two 28px corner squares just below it, each less its quarter
-       circle (the corner pieces are placed from the bottom: the edge is --panel-overlap above it). */
-    --edge: calc(100% - var(--panel-overlap));
-    --corner: calc(var(--panel-overlap) - 28px);
-    -webkit-mask:
-      linear-gradient(#000 0 0) 0 0 / 100% var(--edge) no-repeat,
-      radial-gradient(circle at 100% 100%, transparent 27.5px, #000 28px) left 0 bottom var(--corner) / 28px 28px no-repeat,
-      radial-gradient(circle at 0 100%, transparent 27.5px, #000 28px) right 0 bottom var(--corner) / 28px 28px no-repeat;
-    mask:
-      linear-gradient(#000 0 0) 0 0 / 100% var(--edge) no-repeat,
-      radial-gradient(circle at 100% 100%, transparent 27.5px, #000 28px) left 0 bottom var(--corner) / 28px 28px no-repeat,
-      radial-gradient(circle at 0 100%, transparent 27.5px, #000 28px) right 0 bottom var(--corner) / 28px 28px no-repeat;
   }
 }
 
@@ -378,15 +364,15 @@
   }
   /* The El Nido slide (owner's request): nothing over its photo on phones either: no shade behind the offer, no text
      shadow, no drop-shadow on the icons. */
-  .hero[data-slide='hero_el_nido'] {
+  .hero[data-slide='hero_el_nido_enhanced'] {
     --phone-search-shadow: none;
     --offer-shadow: none;
     --offer-shade: 0;
   }
-  .hero[data-slide='hero_el_nido'] .offer::before {
+  .hero[data-slide='hero_el_nido_enhanced'] .offer::before {
     display: none;
   }
-  .hero[data-slide='hero_el_nido'] .offer svg {
+  .hero[data-slide='hero_el_nido_enhanced'] .offer svg {
     filter: none;
   }
 }
