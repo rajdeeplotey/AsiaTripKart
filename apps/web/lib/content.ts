@@ -339,11 +339,12 @@ export const heroSlides = [
   // Now the owner's enhanced aerial lagoon (public/THAILAND1-enhanced.jpg, 2576 × 1929, about 4:3), with no layer over
   // it (hero.module.css, data-slide 'hero_el_nido_enhanced'). previousPhoto: 'hero_el_nido' (public/THAILAND1.jpg) is
   // kept on purpose, owner's request, not used: switch back by replacing this line with the one in its "was:" note (and
-  // the data-slide rules in hero.module.css). focus 50% 54% (from 768px, in the one-screen hero) crops the pale sky and
-  // the far islands off the top, so the see-through header sits on the green islands; 50% 60% on phones.
+  // the data-slide rules in hero.module.css). focus 50% 32% (from 768px, in the one-screen hero) starts the photo on the
+  // open sea just below the horizon; topGuard raises it where needed (up to 38%) so the pale sky, the far islands and the
+  // haze under them (the top 10.6% of the file) stay off screen (HeroClient); 50% 60% on phones.
   // original: served as the file on disk, untouched (next/image unoptimized: no resize, no re-encode), so it is as sharp
   // as the owner's file; sizes stays 100vw (the browser gets the one file whatever the size).
-  { photo: 'hero_el_nido_enhanced', previousPhoto: 'hero_el_nido', name: 'El Nido', country: 'Philippines', destination: 'thailand', focus: '50% 54%', focusPhone: '50% 60%', sizes: '100vw', original: true },
+  { photo: 'hero_el_nido_enhanced', previousPhoto: 'hero_el_nido', name: 'El Nido', country: 'Philippines', destination: 'thailand', focus: '50% 32%', topGuard: { y: 0.106, max: 0.38 }, focusPhone: '50% 60%', sizes: '100vw', original: true },
   { photo: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '45% 100%' },
   { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', destination: null, focus: '50% 50%' },
   // Maldives, Dubai and Singapore: the owner's photos (public/MALDIVES.jpg, public/DUBAI.jpg, public/singapore.jpg; the two

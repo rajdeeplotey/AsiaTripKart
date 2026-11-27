@@ -315,6 +315,10 @@
   .fade { animation: none; }
 }
 
+/* The photos' wrapper is a size container, so a slide's focus can use the drawn size (cqw, cqh; HeroClient, topGuard). */
+.photos {
+  container-type: size;
+}
 /* Each slide photo's focal point (object-position), set per slide in lib/content.ts heroSlides: --focus from 768px,
    --focus-phone below it (HeroClient sets both; --focus-phone is --focus when a slide gives none). */
 .photo {

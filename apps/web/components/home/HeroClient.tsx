@@ -150,12 +150,24 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(slide + (dx < 0 ? 1 : -1));
       }}
       className={`${css.hero} relative isolate z-[1] flex min-h-[max(30rem,calc(100svh-var(--tabbar-h,calc(4rem+env(safe-area-inset-bottom)))))] flex-col pt-[calc(var(--header-sticky-h)+0.75rem)] max-md:pt-[calc(var(--header-sticky-h)+4px)] max-md:[touch-action:pan-y_pinch-zoom] lg:min-h-[max(35rem,100svh)] lg:pt-[calc(var(--header-utility-h)+var(--header-h)+1rem)]`}>
-      <div className="absolute inset-0 -z-20 overflow-hidden">
+      {/* A size container (hero.module.css .photos), so a slide's focus can be worked out from the photo's drawn size. */}
+      <div className={`${css.photos} absolute inset-0 -z-20 overflow-hidden`}>
       {heroSlides.map((s, i) => {
         if (!mounted.has(i)) return null;
         const p = photo(s.photo);
         // Focal point: s.focus from 768px, s.focusPhone below it (hero.module.css .photo); the same when not given.
-        const focus = { '--focus': s.focus, '--focus-phone': 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus } as CSSProperties;
+        // s.topGuard (El Nido): from 768px the photo fills the hero's width, so it is drawn 100cqw × its ratio tall and
+        // (drawn − hero) is what the vertical % of s.focus shares out. Its top edge goes to that share, but at least
+        // topGuard.y of the drawn height down (what lies above, the pale sky and the horizon, stays off screen), and at
+        // most topGuard.max of the spare height; never below the top edge (a window taller than the photo).
+        let desktopFocus: string = s.focus;
+        if ('topGuard' in s && s.topGuard) {
+          const [x = '50%', y = '50%'] = s.focus.split(' ');
+          const drawn = `100cqw * ${p.height / p.width}`;
+          const spare = `(${drawn} - 100cqh)`;
+          desktopFocus = `${x} calc(-1 * max(0px, clamp(${spare} * ${parseFloat(y) / 100}, ${drawn} * ${s.topGuard.y}, ${spare} * ${s.topGuard.max})))`;
+        }
+        const focus = { '--focus': desktopFocus, '--focus-phone': 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus } as CSSProperties;
         return (
           <Image
             key={s.photo}
