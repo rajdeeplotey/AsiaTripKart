@@ -283,7 +283,10 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         // shifts by the focus share of the spare width, but never so far that the photo's column at leftGuard.x (Marina
         // Bay Sands' left tip) comes closer than leftGuard.gap px to the hero's left edge. For focus values with a plain
         // horizontal share only (desktop and phone alike).
-        const leftGuard = 'leftGuard' in s ? s.leftGuard : undefined;
+        // Optional per-slide fields, read loosely so the code stays valid whichever slides use them.
+        const opt = s as { leftGuard?: { x: number; gap: number }; headlineShade?: boolean | { strength: number; side: number; below: number } };
+        const leftGuard = opt.leftGuard;
+        const headlineShade = opt.headlineShade;
         const guardLeft = (pos: string) => {
           if (!leftGuard) return pos;
           const [x = '50%', y = '50%'] = pos.split(' ');
@@ -335,13 +338,13 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             {/* s.headlineShade (Dubai, Maldives, Singapore): one soft shade behind the headline group only, moving with
                 this photo (hero.module.css .headlineShade). `true` uses the defaults; an object gives this slide's own
                 strength and reach (px to each side and below the group). From 768px. */}
-            {'headlineShade' in s && s.headlineShade && (
+            {headlineShade && (
               <div
                 aria-hidden
                 className={css.headlineShade}
                 style={
-                  typeof s.headlineShade === 'object'
-                    ? ({ '--shade-strength': s.headlineShade.strength, '--shade-side': `${s.headlineShade.side}px`, '--shade-below': `${s.headlineShade.below}px` } as CSSProperties)
+                  typeof headlineShade === 'object'
+                    ? ({ '--shade-strength': headlineShade.strength, '--shade-side': `${headlineShade.side}px`, '--shade-below': `${headlineShade.below}px` } as CSSProperties)
                     : undefined
                 }
               />

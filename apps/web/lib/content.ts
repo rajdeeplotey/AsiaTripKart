@@ -402,12 +402,14 @@ export const heroSlides = [
   // the headline group only (it sits over buildings and bright street lights), stronger and wider than the default;
   // it moves with this photo. previousPhoto: 'hero_singapore_aerial' is kept on purpose, owner's request, not used:
   // switch back by replacing this line with the one in its "was" note.
-  { photo: 'hero_singapore_marina_sunset', previousPhoto: 'hero_singapore_aerial', name: 'Marina Bay', country: 'Singapore', destination: 'singapore', focus: '42% 50%', leftGuard: { x: 0.046, gap: 8 }, focusPhone: '14% 50%', sizes: '100vw', original: true, headlineShade: { strength: 0.42, side: 120, below: 40 } },
+  // Removed from the hero (owner's request); kept so it can come back in one line:
+  // { photo: 'hero_singapore_marina_sunset', previousPhoto: 'hero_singapore_aerial', name: 'Marina Bay', country: 'Singapore', destination: 'singapore', focus: '42% 50%', leftGuard: { x: 0.046, gap: 8 }, focusPhone: '14% 50%', sizes: '100vw', original: true, headlineShade: { strength: 0.42, side: 120, below: 40 } },
   // Added right after the Marina Bay slide (owner's request): the owner's enhanced copy of the same sunset view
   // (public/SINGAPORE_2_ENHANCED.jpg, 3840 × 1600), served as the file on disk (original: next/image unoptimized), with
   // no layer over the whole photo. Same fitting as the Marina Bay slide above (same framing): focus 42% 50% held by
   // leftGuard so Marina Bay Sands stays whole, 14% 50% on phones, and the same stronger headline shade.
-  { photo: 'hero_singapore_sunset_enhanced', name: 'Marina Bay at sunset', country: 'Singapore', destination: 'singapore', focus: '42% 50%', leftGuard: { x: 0.046, gap: 8 }, focusPhone: '14% 50%', sizes: '100vw', original: true, headlineShade: { strength: 0.42, side: 120, below: 40 } },
+  // Removed from the hero (owner's request); kept so it can come back in one line:
+  // { photo: 'hero_singapore_sunset_enhanced', name: 'Marina Bay at sunset', country: 'Singapore', destination: 'singapore', focus: '42% 50%', leftGuard: { x: 0.046, gap: 8 }, focusPhone: '14% 50%', sizes: '100vw', original: true, headlineShade: { strength: 0.42, side: 120, below: 40 } },
   // Added right after the Singapore slide, so the two Singapore photos play one after the other: the owner's enhanced
   // Jewel Changi Airport waterfall (public/SINGAPORE ENHANCED.jpg, 3840 × 2160), served as the file on disk (original:
   // next/image unoptimized), with no layer over the whole photo (hero.module.css) and no headline shade (the copy sits
