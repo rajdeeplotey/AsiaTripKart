@@ -67,7 +67,8 @@
       [data-photo='hero_japan_lakes_enhanced'],
       [data-photo='hero_maldives_boat'],
       [data-photo='hero_singapore_marina_sunset'],
-      [data-photo='hero_singapore_jewel_enhanced']
+      [data-photo='hero_singapore_jewel_enhanced'],
+      [data-photo='hero_singapore_sunset_enhanced']
     )
     .layer {
     display: none;
@@ -458,7 +459,8 @@
   .hero[data-slide='hero_dubai_burj_enhanced'],
   .hero[data-slide='hero_singapore_aerial'],
   .hero[data-slide='hero_singapore_marina_sunset'],
-  .hero[data-slide='hero_singapore_jewel_enhanced'] {
+  .hero[data-slide='hero_singapore_jewel_enhanced'],
+  .hero[data-slide='hero_singapore_sunset_enhanced'] {
     --phone-search-shadow: var(--shadow-s3);
   }
   /* The temple's bright sky gap sits right behind the bar (4.4:1 even with the third tier). */

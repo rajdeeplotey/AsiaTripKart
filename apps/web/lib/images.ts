@@ -65,6 +65,7 @@ const ALT: Record<string, string> = {
   hero_maldives_boat: 'Maldives',
   hero_singapore_marina_sunset: 'Marina Bay, Singapore',
   hero_singapore_jewel_enhanced: 'Jewel Changi Airport, Singapore',
+  hero_singapore_sunset_enhanced: 'Marina Bay at sunset, Singapore',
   thailand_cover_longtail: 'A wooden longtail boat and a speedboat on turquoise water between two steep, jungle-covered limestone cliffs, Thailand',
   deal_maldives: 'Aerial view of overwater villas and a white sandbar in a turquoise lagoon, Maldives',
   deal_japan: 'Cherry blossom branches framing snow-capped Mount Fuji above Lake Kawaguchi, Japan',
