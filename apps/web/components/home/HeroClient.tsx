@@ -261,13 +261,23 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         // enough that the photo's row at topGuard.keepAbove (El Nido: the small boat's foot) sits above the headline
         // (--copy-top: the headline's top, plus some air, measured up from the hero's foot; hero.module.css); at most
         // topGuard.max of the spare height; never below the top edge (a window taller than the photo).
+        // s.tipGuard (Dubai): the other way round, the top edge goes up by the focus share at most until the photo's row
+        // at tipGuard.y (the mast's tip) is tipGuard.gap px below the hero's top, so it is never cut.
         let desktopFocus: string = s.focus;
-        if ('topGuard' in s && s.topGuard) {
+        const topGuard = 'topGuard' in s ? s.topGuard : undefined;
+        const tipGuard = 'tipGuard' in s ? s.tipGuard : undefined;
+        if (topGuard || tipGuard) {
           const [x = '50%', y = '50%'] = s.focus.split(' ');
           const drawn = `100cqw * ${p.height / p.width}`;
           const spare = `(${drawn} - 100cqh)`;
-          const keep = `${drawn} * ${s.topGuard.keepAbove} - 100cqh + var(--copy-top, 0px)`;
-          desktopFocus = `${x} calc(-1 * max(0px, clamp(${spare} * ${parseFloat(y) / 100}, max(${drawn} * ${s.topGuard.y}, ${keep}), ${spare} * ${s.topGuard.max})))`;
+          // How far the photo's top edge goes up: the focus share, raised to the lower limits, held to the upper ones.
+          let up = `${spare} * ${parseFloat(y) / 100}`;
+          if (topGuard) {
+            const keep = `${drawn} * ${topGuard.keepAbove} - 100cqh + var(--copy-top, 0px)`;
+            up = `min(max(${up}, ${drawn} * ${topGuard.y}, ${keep}), ${spare} * ${topGuard.max})`;
+          }
+          if (tipGuard) up = `min(${up}, ${drawn} * ${tipGuard.y} - ${tipGuard.gap}px)`;
+          desktopFocus = `${x} calc(-1 * max(0px, ${up}))`;
         }
         const focus = { '--focus': desktopFocus, '--focus-phone': 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus } as CSSProperties;
         // Each photo and its own layer are one box, so they move as one. At rest only the photo shown is visible; in a
@@ -309,6 +319,9 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             {/* From 768px: this photo's even layer (hero.module.css .layer, strength --hero-layer; none on El Nido),
                 over the photo and moving with it. Phones: none. */}
             <div aria-hidden className={css.layer} />
+            {/* s.headlineShade (Dubai): one soft shade behind the headline group only, moving with this photo
+                (hero.module.css .headlineShade). From 768px. */}
+            {'headlineShade' in s && s.headlineShade && <div aria-hidden className={css.headlineShade} />}
           </div>
         );
       })}

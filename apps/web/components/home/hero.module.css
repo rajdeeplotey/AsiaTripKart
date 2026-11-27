@@ -1,7 +1,9 @@
 /* Homepage hero (HeroClient.tsx): the 768px+ "one line, low centre" layout, and the phone offer (below 768px). */
 
-/* The even layer over the photo is desktop-only (from 768px, see .layer below); phones keep their own look. */
-.layer {
+/* The even layer over the photo and a slide's headline shade are desktop-only (from 768px, see below); phones keep their
+   own look. */
+.layer,
+.headlineShade {
   display: none;
 }
 
@@ -56,9 +58,33 @@
     opacity: var(--hero-layer);
     pointer-events: none;
   }
-  /* The El Nido photo (owner's request): no layer at all. Every other photo keeps --hero-layer. */
-  .slide:is([data-photo='hero_el_nido'], [data-photo='hero_el_nido_enhanced']) .layer {
+  /* The owner's enhanced photos (El Nido, Burj Al Arab, …): no layer at all. Every other photo keeps --hero-layer. */
+  .slide:is(
+      [data-photo='hero_el_nido'],
+      [data-photo='hero_el_nido_enhanced'],
+      [data-photo='hero_dubai_burj_enhanced']
+    )
+    .layer {
     display: none;
+  }
+  /* A slide's headline shade (lib/content.ts headlineShade; Dubai): one soft black ellipse behind the headline, the search
+     pill and the chips only, reaching about 60px above them, 110px to each side and 30px below, fading to nothing at its
+     own edges (closest-side), so it has no visible edge. It sits in the photo's box, so it moves with the photo. Placed
+     from the hero's foot like the group itself: the chips end about 121px up (--group-foot) and the headline's top is
+     about 243px + its line up (--group-head); the group is about 740px wide (the search pill). */
+  .headlineShade {
+    display: block;
+    --group-foot: 121px;
+    --group-head: calc(243px + var(--h1-fs) * 1.15);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--group-foot) - 30px);
+    height: calc(var(--group-head) - var(--group-foot) + 90px);
+    width: calc(min(747px, 92%) + 220px);
+    margin-inline: auto;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0));
+    pointer-events: none;
   }
 
   /* One line at every width: it never wraps, the clamp shrinks it instead. */
@@ -395,6 +421,7 @@
     --phone-search-shadow: var(--shadow-s2);
   }
   .hero[data-slide='hero_dubai_downtown'],
+  .hero[data-slide='hero_dubai_burj_enhanced'],
   .hero[data-slide='hero_singapore_aerial'] {
     --phone-search-shadow: var(--shadow-s3);
   }
@@ -403,7 +430,8 @@
     --phone-search-shadow: var(--shadow-s4);
   }
   .hero[data-slide='hero_japan'],
-  .hero[data-slide='hero_maldives_lagoon'] {
+  .hero[data-slide='hero_maldives_lagoon'],
+  .hero[data-slide='hero_dubai_burj_enhanced'] {
     --offer-shadow: var(--shadow-s2);
   }
   /* The El Nido slide (owner's request): nothing over its photo on phones either: no shade behind the offer, no text
