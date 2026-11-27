@@ -335,13 +335,15 @@ export const heroSlides = [
   // sizes: on a phone the 16:9 photo fills the tall hero, so it is drawn about 3.6 screen widths wide (the file is only
   // 1672px wide): ask for that width there, so phones get the full file rather than a small copy enlarged.
   // was: { photo: 'hero_thailand', previousPhoto: 'phiphi', name: 'Phi Phi Islands', country: 'Thailand', destination: 'thailand', focus: '50% 42%', sizes: '(max-width: 767px) 356vw, 100vw' },
-  // Now the owner's aerial lagoon (public/THAILAND1.jpg, 4011 × 3004, about 4:3), with no layer over it
-  // (hero.module.css, data-slide 'hero_el_nido'). previousPhoto: 'hero_thailand' (cover images/thailandcover.png) is
-  // kept on purpose, owner's request, not used: switch back by replacing this line with the one in its "was:" note.
-  // From 768px the hero is this photo's own shape (hero.module.css), so focus 50% 50% shows it whole; 50% 60% on
-  // phones. original: served as the file on disk, untouched (next/image unoptimized: no resize, no re-encode), so it is
-  // as sharp as the owner's original; sizes stays 100vw (the browser gets the one file whatever the size).
-  { photo: 'hero_el_nido', previousPhoto: 'hero_thailand', name: 'El Nido', country: 'Philippines', destination: 'thailand', focus: '50% 50%', focusPhone: '50% 60%', sizes: '100vw', original: true },
+  // was: { photo: 'hero_el_nido', previousPhoto: 'hero_thailand', name: 'El Nido', country: 'Philippines', destination: 'thailand', focus: '50% 50%', focusPhone: '50% 60%', sizes: '100vw', original: true },
+  // Now the owner's enhanced aerial lagoon (public/THAILAND1-enhanced.jpg, 2576 × 1929, about 4:3), with no layer over
+  // it (hero.module.css, data-slide 'hero_el_nido_enhanced'). previousPhoto: 'hero_el_nido' (public/THAILAND1.jpg) is
+  // kept on purpose, owner's request, not used: switch back by replacing this line with the one in its "was:" note (and
+  // the data-slide rules in hero.module.css). focus 50% 54% (from 768px, in the one-screen hero) crops the pale sky and
+  // the far islands off the top, so the see-through header sits on the green islands; 50% 60% on phones.
+  // original: served as the file on disk, untouched (next/image unoptimized: no resize, no re-encode), so it is as sharp
+  // as the owner's file; sizes stays 100vw (the browser gets the one file whatever the size).
+  { photo: 'hero_el_nido_enhanced', previousPhoto: 'hero_el_nido', name: 'El Nido', country: 'Philippines', destination: 'thailand', focus: '50% 54%', focusPhone: '50% 60%', sizes: '100vw', original: true },
   { photo: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '45% 100%' },
   { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', destination: null, focus: '50% 50%' },
   // Maldives, Dubai and Singapore: the owner's photos (public/MALDIVES.jpg, public/DUBAI.jpg, public/singapore.jpg; the two
