@@ -338,7 +338,7 @@
    Pure black, no tint, no blur. --hero-top-shade is its one strength (change it here only). The header sits above the
    hero, so when it turns solid it simply covers the shade: its own look and timing are untouched. */
 .hero {
-  --hero-top-shade: 0.26;
+  --hero-top-shade: 0.20;
 }
 .topShade {
   position: absolute;
@@ -350,10 +350,10 @@
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, var(--hero-top-shade)) 0%,
-    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.72)) 30%,
-    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.36)) 62%,
-    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.1)) 86%,
-    rgba(0, 0, 0, 0) 100%
+    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.72)) 20%,
+    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.36)) 55%,
+    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.1)) 75%,
+    rgba(0, 0, 0, 0) 80%
   );
 }
 @media (min-width: 768px) {
