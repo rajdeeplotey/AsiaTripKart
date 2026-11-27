@@ -339,9 +339,9 @@ export const heroSlides = [
   // (hero.module.css, data-slide 'hero_el_nido'). previousPhoto: 'hero_thailand' (cover images/thailandcover.png) is
   // kept on purpose, owner's request, not used: switch back by replacing this line with the one in its "was:" note.
   // From 768px the hero is this photo's own shape (hero.module.css), so focus 50% 50% shows it whole; 50% 60% on
-  // phones. sizes: a 4:3 photo filling the hero is drawn at least as wide as the screen and, on a tall window (a phone,
-  // a portrait tablet), 4/3 of the hero's height (about 134vh): ask for whichever is wider, so it is never enlarged.
-  { photo: 'hero_el_nido', previousPhoto: 'hero_thailand', name: 'El Nido', country: 'Philippines', destination: 'thailand', focus: '50% 50%', focusPhone: '50% 60%', sizes: 'max(100vw, 134vh)' },
+  // phones. original: served as the file on disk, untouched (next/image unoptimized: no resize, no re-encode), so it is
+  // as sharp as the owner's original; sizes stays 100vw (the browser gets the one file whatever the size).
+  { photo: 'hero_el_nido', previousPhoto: 'hero_thailand', name: 'El Nido', country: 'Philippines', destination: 'thailand', focus: '50% 50%', focusPhone: '50% 60%', sizes: '100vw', original: true },
   { photo: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '45% 100%' },
   { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', destination: null, focus: '50% 50%' },
   // Maldives, Dubai and Singapore: the owner's photos (public/MALDIVES.jpg, public/DUBAI.jpg, public/singapore.jpg; the two

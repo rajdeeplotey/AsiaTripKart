@@ -166,8 +166,10 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             // than the screen: ask for that width there, or phones get a blurry small copy. Others: the screen width,
             // unless the slide gives its own (s.sizes).
             sizes={'sizes' in s && s.sizes ? s.sizes : p.width / p.height > 2 ? `(max-width: 767px) ${Math.round((p.width / p.height) * 200)}vw, 100vw` : '100vw'}
-            // 92 (allowed in next.config images.qualities); served as WebP, see next.config images.formats.
+            // 92 (allowed in next.config images.qualities); served as WebP, see next.config images.formats. A slide with
+            // `original` (lib/content.ts) is served as its file on disk instead, untouched: no resize, no re-encode.
             quality={92}
+            unoptimized={'original' in s && s.original === true}
             style={focus}
             className={`${css.photo} object-cover transition-opacity duration-[900ms] ${i === shown ? 'opacity-100' : 'opacity-0'}`}
           />
