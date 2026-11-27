@@ -158,14 +158,17 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         // Focal point: s.focus from 768px, s.focusPhone below it (hero.module.css .photo); the same when not given.
         // s.topGuard (El Nido): from 768px the photo fills the hero's width, so it is drawn 100cqw × its ratio tall and
         // (drawn − hero) is what the vertical % of s.focus shares out. Its top edge goes to that share, but at least
-        // topGuard.y of the drawn height down (what lies above, the pale sky and the horizon, stays off screen), and at
-        // most topGuard.max of the spare height; never below the top edge (a window taller than the photo).
+        // topGuard.y of the drawn height down (what lies above, the pale sky and the horizon, stays off screen), and far
+        // enough that the photo's row at topGuard.keepAbove (El Nido: the small boat's foot) sits above the headline
+        // (--copy-top: the headline's top, plus some air, measured up from the hero's foot; hero.module.css); at most
+        // topGuard.max of the spare height; never below the top edge (a window taller than the photo).
         let desktopFocus: string = s.focus;
         if ('topGuard' in s && s.topGuard) {
           const [x = '50%', y = '50%'] = s.focus.split(' ');
           const drawn = `100cqw * ${p.height / p.width}`;
           const spare = `(${drawn} - 100cqh)`;
-          desktopFocus = `${x} calc(-1 * max(0px, clamp(${spare} * ${parseFloat(y) / 100}, ${drawn} * ${s.topGuard.y}, ${spare} * ${s.topGuard.max})))`;
+          const keep = `${drawn} * ${s.topGuard.keepAbove} - 100cqh + var(--copy-top, 0px)`;
+          desktopFocus = `${x} calc(-1 * max(0px, clamp(${spare} * ${parseFloat(y) / 100}, max(${drawn} * ${s.topGuard.y}, ${keep}), ${spare} * ${s.topGuard.max})))`;
         }
         const focus = { '--focus': desktopFocus, '--focus-phone': 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus } as CSSProperties;
         return (

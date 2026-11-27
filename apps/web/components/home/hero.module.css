@@ -16,9 +16,21 @@
   .hero {
     --h1-fs: clamp(26px, 2.5vw, 48px);
     --bar-h: 60px; /* 7px padding + 46px button + 7px padding, on tablets and desktops */
+    /* The headline's top, plus 8px of air, measured up from the hero's foot: the stack below it (trust row, dots, chips,
+       search pill and their gaps, about 242px) plus its one line. A slide's topGuard.keepAbove uses it (HeroClient). */
+    --copy-top: calc(250px + var(--h1-fs) * 1.15);
     /* The one even layer's strength (owner's choice; change it here only). */
     --hero-layer: 0.3;
   }
+}
+/* A short window (under 760px tall): the headline sits too high for the El Nido boat to clear it within topGuard.max,
+   so the photo is not raised for it at all (it stays at its focus, still below the horizon guard). */
+@media (min-width: 768px) and (max-height: 759.98px) {
+  .hero {
+    --copy-top: -100vh;
+  }
+}
+@media (min-width: 768px) {
 
   /* The margins below make the visible gaps (chips' foot to the dot bars: 34px; dot bars to the trust row: 14px) after
      the space the dots' 24px buttons and the trust row's own padding already leave; those are in rem, which the site
@@ -49,10 +61,10 @@
   }
   /* The El Nido slide (owner's request): no layer at all while its photo is on screen (data-slide follows the photo
      shown): fully transparent and not rendered. Every other slide keeps --hero-layer. */
-  .hero[data-slide='hero_el_nido_enhanced'] {
+  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) {
     --hero-layer: 0;
   }
-  .hero[data-slide='hero_el_nido_enhanced'] .layer {
+  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) .layer {
     visibility: hidden;
   }
 
@@ -373,15 +385,15 @@
   }
   /* The El Nido slide (owner's request): nothing over its photo on phones either: no shade behind the offer, no text
      shadow, no drop-shadow on the icons. */
-  .hero[data-slide='hero_el_nido_enhanced'] {
+  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) {
     --phone-search-shadow: none;
     --offer-shadow: none;
     --offer-shade: 0;
   }
-  .hero[data-slide='hero_el_nido_enhanced'] .offer::before {
+  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) .offer::before {
     display: none;
   }
-  .hero[data-slide='hero_el_nido_enhanced'] .offer svg {
+  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) .offer svg {
     filter: none;
   }
 }
