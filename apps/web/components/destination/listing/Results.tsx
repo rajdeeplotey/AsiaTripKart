@@ -231,6 +231,9 @@ export function Results() {
             <button type="button" className={`${u.btn} ${u.btnPrimary}`} onClick={() => openQuote('listing-no-packages')}>Tell us what you want</button>
           </div>
         </div>
+        {/* Every destination shows the build-your-own block, this one too (owner's request): in the trips grid's columns,
+            so it has the same width as on a page with trips (two of three columns from 1280px). */}
+        <div className={s.grid}><div className={s.promoSpan}><BuildYourOwnCard onOpen={() => openQuote('listing-build-your-own')} /></div></div>
         <div className={s.span}><LeadCard /></div>
       </div>
     );

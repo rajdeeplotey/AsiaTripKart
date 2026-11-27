@@ -7,26 +7,47 @@ import { useDest } from '../DestinationContext';
 import s from './build.module.css';
 
 const STEPS = ['Pick cities', 'Choose nights & hotels', 'Get your price'];
-// Flight path across the card (viewBox 1000 × 420).
+// Flight path across the card (viewBox 1000 × 420), and the same curve's points for placing the aeroplane on it.
 const FLIGHT = 'M -30 360 C 220 140, 560 400, 1030 70';
+const CURVE = [[-30, 360], [220, 140], [560, 400], [1030, 70]] as const;
+const bez = (t: number, k: 0 | 1) => { const u = 1 - t; const [a, b, c, d] = CURVE; return u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k]; };
+const bezD = (t: number, k: 0 | 1) => { const u = 1 - t; const [a, b, c, d] = CURVE; return 3 * u * u * (b[k] - a[k]) + 6 * u * t * (c[k] - b[k]) + 3 * t * t * (d[k] - c[k]); };
+// The standard aeroplane symbol (nose up), drawn with the page theme's colour (build.module.css .plane).
+const PLANE = 'M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z';
 
-/**
- * "Build your own Thailand trip" — the one dark card in the results: deep-green gradient, gold hairline frame and
- * glow, dotted Thailand map texture, a plane gliding along a dashed flight path, and the island photo in the
- * homepage arch shape. Clicking anywhere on the card does the same as "Start building" (the only control), so
- * there is no nested link or button.
- */
+/** Where the aeroplane sits on the dashed line, in the card's pixels, and its heading (degrees from nose-up). The line's
+ *  SVG covers the card (preserveAspectRatio slice), so its scale and crop follow the card's size. The spot is the one
+ *  nearest t 0.70 on the curve (heading about 79°, in the open band under the photo on Thailand's card) where the
+ *  aeroplane, with a 6px margin, sits fully inside the card and clear of every piece of content (`content`: the
+ *  text, steps, button, ticks, photo and chip, in card pixels). Where no such spot exists (on phones the line only crosses
+ *  a narrow gap above the step pills; a short card with no trip beside it) there is no aeroplane, only the line: the
+ *  owner's choice, so it never covers any content. */
+function planeAt(w: number, h: number, size: number, content: DOMRect[]) {
+  const sc = Math.max(w / 1000, h / 420);
+  const ox = (w - 1000 * sc) / 2, oy = (h - 420 * sc) / 2;
+  const half = size / 2 + 6;
+  let best: { x: number; y: number; angle: number; d: number } | null = null;
+  for (let i = 0; i <= 400; i++) {
+    const t = i / 400;
+    const x = ox + bez(t, 0) * sc, y = oy + bez(t, 1) * sc;
+    if (x - half < 0 || x + half > w || y - half < 0 || y + half > h) continue;
+    if (content.some((r) => r.left < x + half && r.right > x - half && r.top < y + half && r.bottom > y - half)) continue;
+    const d = Math.abs(t - 0.7);
+    if (!best || d < best.d) best = { x, y, angle: (Math.atan2(bezD(t, 1), bezD(t, 0)) * 180) / Math.PI + 90, d };
+  }
+  return best;
+}
+
 export function BuildYourOwnCard({ onOpen }: { onOpen: () => void }) {
   const ref = useRef<HTMLElement>(null);
   // 'shown' until JS runs (never invisible without it); 'wait' if still below the fold, then 'in' once it scrolls in.
   const [phase, setPhase] = useState<'shown' | 'wait' | 'in'>('shown');
-  const [motion, setMotion] = useState(false);
+  const [plane, setPlane] = useState<{ x: number; y: number; angle: number } | null>(null);
   const { config, map: MAP, img } = useDest();
   const photo = img(config.buildYourOwnImage);
   const hours = `${config.enquiryHours.from}–${config.enquiryHours.to} ${config.enquiryHours.tz}`;
 
   useEffect(() => {
-    setMotion(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const el = ref.current;
     if (!el) return;
     // Fade and rise once when it first scrolls into view (IntersectionObserver, no scroll listener).
@@ -36,7 +57,19 @@ export function BuildYourOwnCard({ onOpen }: { onOpen: () => void }) {
       else if (e.boundingClientRect.top > 0) setPhase((p) => (p === 'shown' ? 'wait' : p));
     }, { threshold: 0.2 });
     io.observe(el);
-    return () => io.disconnect();
+    // The aeroplane's spot follows the card's size and content (no scroll listener).
+    const place = () => {
+      const box = el.getBoundingClientRect();
+      const pieces = [...el.querySelectorAll(`.${s.text} > *, .${s.steps} li, .${s.actions} button, .${s.ticks} li, .${s.archPhoto}, .${s.chip}`)]
+        .map((n) => n.getBoundingClientRect()).filter((r) => r.width && r.height)
+        .map((r) => new DOMRect(r.left - box.left, r.top - box.top, r.width, r.height));
+      // the aeroplane's size (build.module.css .plane): 34px on phones, 44px from 641px
+      const size = window.matchMedia('(max-width: 640px)').matches ? 34 : 44;
+      setPlane(planeAt(el.offsetWidth, el.offsetHeight, size, pieces));
+    };
+    const ro = new ResizeObserver(place);
+    ro.observe(el);
+    return () => { io.disconnect(); ro.disconnect(); };
   }, []);
 
   return (
@@ -53,15 +86,17 @@ export function BuildYourOwnCard({ onOpen }: { onOpen: () => void }) {
         </svg>
         <svg className={s.flight} viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice">
           <path id="byo-route" d={FLIGHT} className={s.route} />
-          <g className={s.plane}>
-            <path d="M-11 -3 L5 -3 L12 0 L5 3 L-11 3 L-7 0 Z M-2 -3 L3 -12 L6 -12 L5 -3 Z M-2 3 L3 12 L6 12 L5 3 Z" />
-            {motion ? (
-              <animateMotion dur="8s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
-                <mpath href="#byo-route" />
-              </animateMotion>
-            ) : null}
-          </g>
         </svg>
+        {plane && (
+          <svg
+            className={s.plane}
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            style={{ left: plane.x, top: plane.y, transform: `translate(-50%, -50%) rotate(${plane.angle.toFixed(1)}deg)` }}
+          >
+            <path d={PLANE} fill="currentColor" />
+          </svg>
+        )}
       </div>
       <span className={s.frame} aria-hidden />
 

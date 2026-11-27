@@ -30,7 +30,9 @@
 .mapLine { fill: none; stroke: var(--brand-gold); stroke-width: 1.2; opacity: .8; }
 .flight { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
 .route { fill: none; stroke: var(--brand-gold); stroke-width: 2; stroke-dasharray: 7 9; stroke-linecap: round; }
-.plane { fill: var(--brand-gold); }
+/* The aeroplane on the line: the standard solid symbol, in the page theme's accent (the site's gold on a page with no
+   theme), 44px (34px on phones), positioned and turned by BuildYourOwnCard to fly along the line. Opacity 1. */
+.plane { position: absolute; width: 44px; height: 44px; color: var(--dest-theme-accent, var(--brand-gold)); pointer-events: none; }
 
 /* ── Text ─────────────────────────────────────────────────────────── */
 .text { grid-area: text; min-width: 0; }
@@ -83,6 +85,7 @@
   .archWrap { width: 70%; margin-top: -40px; }
   .archPhoto { aspect-ratio: 1.05; }
   .map { right: -10%; height: 90%; top: 10%; }
+  .plane { width: 34px; height: 34px; }
   .title { font-size: 1.7rem; }
   .sub { font-size: 14.5px; }
   .steps { flex-direction: column; align-items: stretch; gap: 6px; }
@@ -104,7 +107,8 @@
   background-size: 44px 22px;
   box-shadow: 0 20px 34px -24px rgb(5 25 50 / .6);
 }
-[data-dest-theme] .deco, [data-dest-theme] .frame { display: none; }
+/* No map or frame; the dashed flight path and the aeroplane do show (behind everything, so the card keeps its size). */
+[data-dest-theme] .frame, [data-dest-theme] .map { display: none; }
 [data-dest-theme] .steps li { border-color: color-mix(in srgb, var(--dest-theme-accent) 45%, transparent); background: rgb(255 255 255 / .1); }
 [data-dest-theme] .steps li span { color: var(--dest-theme-accent-ink); }
 [data-dest-theme] .cta { box-shadow: 0 10px 24px -12px rgb(5 25 50 / .7); }
@@ -120,12 +124,11 @@
   /* Its shadow tinted with the theme's primaryDark (it was a fixed rose, rgb(127 38 54), from the Temple sunset theme). */
   box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--dest-theme-primary-dark) 50%, transparent), 0 10px 24px -14px color-mix(in srgb, var(--dest-theme-primary-dark) 45%, transparent);
 }
-[data-dest-layout='standard'] :is(.deco, .frame) { display: block; }
+[data-dest-layout='standard'] :is(.deco, .frame, .map) { display: block; }
 [data-dest-layout='standard'] .map { fill: #fff; opacity: .12; }
 [data-dest-layout='standard'] .mapLine { stroke: #fff; opacity: .5; }
 [data-dest-layout='standard'] .flight { opacity: .4; }
 [data-dest-layout='standard'] .route { stroke: #fff; }
-[data-dest-layout='standard'] .plane { fill: #fff; }
 [data-dest-layout='standard'] .pulse { --brand-accent: var(--dest-theme-accent); }
 @media (prefers-reduced-motion: no-preference) { [data-dest-layout='standard'] .pulse { animation: pulse 4s ease-out infinite; } }
 [data-dest-layout='standard'] .title { font-weight: 600; letter-spacing: 0; }
@@ -142,6 +145,9 @@
   grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'text arch' 'steps arch' 'actions arch'; grid-template-rows: auto auto auto;
   align-content: center; align-items: start; gap: 12px 22px; container: byo / inline-size;
 }
+/* On this pale card the accent gold would be too weak: the dashed line and the aeroplane in the theme's primary. */
+[data-dest-ornament] .route { stroke: var(--dest-theme-primary); }
+[data-dest-ornament] .plane { color: var(--dest-theme-primary); }
 [data-dest-ornament] .kicker { gap: 0; font-size: 12px; color: var(--dest-theme-primary); }
 [data-dest-ornament] .kicker::before { content: none; }
 [data-dest-ornament] .title { margin: 6px 0 0; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: rgb(var(--ink-900-rgb)); }
