@@ -403,6 +403,13 @@ export const heroSlides = [
   // it moves with this photo. previousPhoto: 'hero_singapore_aerial' is kept on purpose, owner's request, not used:
   // switch back by replacing this line with the one in its "was" note.
   { photo: 'hero_singapore_marina_sunset', previousPhoto: 'hero_singapore_aerial', name: 'Marina Bay', country: 'Singapore', destination: 'singapore', focus: '42% 50%', leftGuard: { x: 0.046, gap: 8 }, focusPhone: '14% 50%', sizes: '100vw', original: true, headlineShade: { strength: 0.42, side: 120, below: 40 } },
+  // Added right after the Singapore slide, so the two Singapore photos play one after the other: the owner's enhanced
+  // Jewel Changi Airport waterfall (public/SINGAPORE ENHANCED.jpg, 3840 × 2160), served as the file on disk (original:
+  // next/image unoptimized), with no layer over the whole photo (hero.module.css) and no headline shade (the copy sits
+  // on the dark forest). Same destination and display time as the Singapore slide. focus 50% 40%: the waterfall down
+  // the centre, its top ring below the header, its glowing pool behind the search bar; 52% 45% on phones. Its bright
+  // roof sits behind the header, so this slide has a stronger, taller top shade (hero.module.css).
+  { photo: 'hero_singapore_jewel_enhanced', name: 'Jewel Changi Airport', country: 'Singapore', destination: 'singapore', focus: '50% 40%', focusPhone: '52% 45%', sizes: '100vw', original: true },
   // Last, after Singapore, as the typewriter's last word (lib/search-config.ts). `country` holds the city here so the
   // caption reads "Petronas Twin Towers, Kuala Lumpur"; the typewriter word "Malaysia" matches it by its destination.
   { photo: 'hero_malaysia_petronas', name: 'Petronas Twin Towers', country: 'Kuala Lumpur', destination: 'malaysia', focus: '50% 0%', focusPhone: '51% 50%', sizes: '(max-width: 767px) 301vw, 100vw' },

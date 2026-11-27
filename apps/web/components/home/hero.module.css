@@ -66,7 +66,8 @@
       [data-photo='hero_japan_fuji_enhanced'],
       [data-photo='hero_japan_lakes_enhanced'],
       [data-photo='hero_maldives_boat'],
-      [data-photo='hero_singapore_marina_sunset']
+      [data-photo='hero_singapore_marina_sunset'],
+      [data-photo='hero_singapore_jewel_enhanced']
     )
     .layer {
     display: none;
@@ -365,18 +366,29 @@
 .hero {
   --hero-top-shade: 0.20;
   /* A slide's own strength (below) is reached smoothly when its caption switches, mid slide-over. */
-  transition: --hero-top-shade 500ms ease;
+  transition: --hero-top-shade 500ms ease, --hero-top-shade-h 500ms ease;
 }
 /* The Maldives slide's photos, whose top is pale (the boat photo's left side; the Fuji Five Lakes photo's sunny sky,
    kept for switching back): the shade is stronger there, 0.36 (owner's limit), on that slide only. */
 .hero:is([data-slide='hero_maldives_boat'], [data-slide='hero_japan_lakes_enhanced']) {
   --hero-top-shade: 0.36;
 }
+/* The Jewel Changi photo: its bright, patterned glass roof sits behind the header, so the shade is stronger there, on
+   this slide only. */
+.hero[data-slide='hero_singapore_jewel_enhanced'] {
+  --hero-top-shade: 0.5;
+  --hero-top-shade-h: 220px; /* from 768px; phones keep 130px */
+}
 /* Registered as a number, so the change above can be eased (an unregistered custom property would jump). */
 @property --hero-top-shade {
   syntax: '<number>';
   inherits: true;
   initial-value: 0.2;
+}
+@property --hero-top-shade-h {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 190px;
 }
 .topShade {
   position: absolute;
@@ -396,7 +408,7 @@
 }
 @media (min-width: 768px) {
   .topShade {
-    height: 190px;
+    height: var(--hero-top-shade-h, 190px);
   }
 }
 
@@ -445,7 +457,8 @@
   .hero[data-slide='hero_dubai_downtown'],
   .hero[data-slide='hero_dubai_burj_enhanced'],
   .hero[data-slide='hero_singapore_aerial'],
-  .hero[data-slide='hero_singapore_marina_sunset'] {
+  .hero[data-slide='hero_singapore_marina_sunset'],
+  .hero[data-slide='hero_singapore_jewel_enhanced'] {
     --phone-search-shadow: var(--shadow-s3);
   }
   /* The temple's bright sky gap sits right behind the bar (4.4:1 even with the third tier). */
