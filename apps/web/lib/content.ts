@@ -348,7 +348,13 @@ export const heroSlides = [
   // original: served as the file on disk, untouched (next/image unoptimized: no resize, no re-encode), so it is as sharp
   // as the owner's file; sizes stays 100vw (the browser gets the one file whatever the size).
   { photo: 'hero_el_nido', previousPhoto: 'hero_el_nido_enhanced', name: 'El Nido', country: 'Philippines', destination: 'thailand', focus: '50% 32%', topGuard: { y: 0.106, max: 0.43, keepAbove: 0.582 }, focusPhone: '50% 60%', sizes: '100vw', original: true },
-  { photo: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '45% 100%' },
+  // was (kept on purpose, owner's request): { photo: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '45% 100%' },
+  // Now the owner's enhanced Mount Fuji (public/JAPAN1 ENHANCED.jpg, 3840 × 2160), served as the file on disk
+  // (original: next/image unoptimized), with no layer over the whole photo (hero.module.css). focus 50% 62%: the whole
+  // mountain and its snow cap above the headline, the copy on the dark hills and orange trees, the lake on the right;
+  // 50% 60% on phones. previousPhoto: 'hero_japan' is kept on purpose, owner's request, not used: switch back by
+  // replacing this line with the one in its "was" note.
+  { photo: 'hero_japan_fuji_enhanced', previousPhoto: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '50% 62%', focusPhone: '50% 60%', sizes: '100vw', original: true },
   { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', destination: null, focus: '50% 50%' },
   // Maldives, Dubai and Singapore: the owner's photos (public/MALDIVES.jpg, public/DUBAI.jpg, public/singapore.jpg; the two
   // wider than 3200px are served from 3200px copies in public/images/hero). focus is the desktop focal point, focusPhone

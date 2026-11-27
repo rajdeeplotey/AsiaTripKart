@@ -62,7 +62,8 @@
   .slide:is(
       [data-photo='hero_el_nido'],
       [data-photo='hero_el_nido_enhanced'],
-      [data-photo='hero_dubai_burj_enhanced']
+      [data-photo='hero_dubai_burj_enhanced'],
+      [data-photo='hero_japan_fuji_enhanced']
     )
     .layer {
     display: none;
@@ -415,6 +416,7 @@
   }
   .hero[data-slide='hero_thailand'],
   .hero[data-slide='hero_japan'],
+  .hero[data-slide='hero_japan_fuji_enhanced'],
   .hero[data-slide='hero_taj'],
   .hero[data-slide='hero_maldives_lagoon'],
   .hero[data-slide='hero_malaysia_petronas'] {
@@ -430,6 +432,7 @@
     --phone-search-shadow: var(--shadow-s4);
   }
   .hero[data-slide='hero_japan'],
+  .hero[data-slide='hero_japan_fuji_enhanced'],
   .hero[data-slide='hero_maldives_lagoon'],
   .hero[data-slide='hero_dubai_burj_enhanced'] {
     --offer-shadow: var(--shadow-s2);
