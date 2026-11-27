@@ -44,10 +44,10 @@
     margin-bottom: var(--dots-gap, 1px);
   }
 
-  /* The one readability layer (owner's request): flat black at --hero-layer over the whole photo, edge to edge and top
-     to bottom, the same on every slide; no gradient, no blur, no shadow on any letter. HeroClient renders it right
-     above the photo (-z-10, over the photo's -z-20) and below all the content, so the white search bar, the reviews
-     badge and the red button keep their own colours. */
+  /* The readability layer (owner's request): flat black at --hero-layer over the whole photo, edge to edge and top to
+     bottom; no gradient, no blur, no shadow on any letter. Each photo has its own (HeroClient: inside the photo's box,
+     .slide, right above the image), so in a slide-over it moves with its photo as one; all of it sits below the top
+     shade and all the content, so the white search bar, the reviews badge and the red button keep their own colours. */
   .layer {
     display: block;
     position: absolute;
@@ -55,17 +55,10 @@
     background: #000;
     opacity: var(--hero-layer);
     pointer-events: none;
-    /* Follows the photos' 900ms cross-fade when a slide without a layer (El Nido) comes or goes; visibility switches
-       with it (on at the start of a fade in, off at the end of a fade out). */
-    transition: opacity 900ms, visibility 900ms;
   }
-  /* The El Nido slide (owner's request): no layer at all while its photo is on screen (data-slide follows the photo
-     shown): fully transparent and not rendered. Every other slide keeps --hero-layer. */
-  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) {
-    --hero-layer: 0;
-  }
-  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) .layer {
-    visibility: hidden;
+  /* The El Nido photo (owner's request): no layer at all. Every other photo keeps --hero-layer. */
+  .slide:is([data-photo='hero_el_nido'], [data-photo='hero_el_nido_enhanced']) .layer {
+    display: none;
   }
 
   /* One line at every width: it never wraps, the clamp shrinks it instead. */

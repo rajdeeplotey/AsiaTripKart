@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { heroSlides, heroTrust } from '@/lib/content';
 import { photo } from '@/lib/images';
 import { inr } from '@/lib/trips';
@@ -12,6 +12,11 @@ import { HeroTrustBar } from './HeroTrustBar';
 import css from './hero.module.css';
 
 const ROTATE_MS = 10000;
+/** The slide-over between photos: its length and easing (the new photo covers the old one in this time). */
+const MOVE_MS = 1000;
+const MOVE_EASE = 'cubic-bezier(.65, .02, .2, 1)';
+/** A move between two slides; dir 1: the new photo comes in from the right (forward), -1: from the left (back). */
+type Move = { from: number; to: number; dir: 1 | -1 };
 /** Phone swipe: the least horizontal travel that counts, and it must be clearly more sideways than up or down. */
 const SWIPE_PX = 40;
 const PHONE_QUERY = '(max-width: 767px)';
@@ -22,7 +27,8 @@ export type HeroOffer = { name: string; href: string; count: number; minPrice: n
 /* Readability (owner's request): from 768px one flat, even black layer over the whole photo (hero.module.css .layer,
    --hero-layer) and no shadow on any text, in the hero or the see-through header; the Popular chips keep a simple dark
    fill. Phones keep their own look (text shadows and a soft local shade behind the offer, in hero.module.css). The
-   section's data-slide (the photo on screen) lets the phone rules strengthen a text shadow on one slide. */
+   section's data-slide (the slide on screen; it switches at 45% of a slide-over) lets the phone rules strengthen a text
+   shadow on one slide. */
 
 /* The search bar's pickers (SearchPanel: position absolute, top-full, 16px off the bar) open below it, or above it when
    only that fits, or else on the roomier side. From 768px the hero stays still while the page slides over it
@@ -65,30 +71,113 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
     return () => mo.disconnect();
   }, []);
 
+  /* Slides change by a "slide over": the new photo (with its own layer) slides in over the old one, which drifts a little
+     the other way underneath; nothing else in the hero moves. State:
+     - `shown`: the photo at rest on screen (during a move: the outgoing one);
+     - `slide`: what the dots, the caption, the phone offer and data-slide show; it switches at 45% of a move;
+     - `move`: the move in progress (from, to, direction), or null.
+     Every change (autoplay, Next, dots, phone arrows and swipes, the search placeholder) goes through `request`. It
+     ignores anything asked while a move is waiting or running, puts the target photo in the page, waits until it has
+     loaded and been decoded (so it never slides in blank or half drawn), then starts the move. */
+  const [shown, setShown] = useState(0);
+  const [move, setMove] = useState<Move | null>(null);
+  const [pending, setPending] = useState<Omit<Move, 'from'> | null>(null);
+  const shownRef = useRef(0);
+  const busy = useRef(false);
+  const slideEls = useRef<(HTMLDivElement | null)[]>([]);
+  const photoEls = useRef<(HTMLImageElement | null)[]>([]);
+  const request = useCallback((target: number, hint: 'forward' | 'back' | 'nearest'): boolean => {
+    const n = heroSlides.length;
+    const from = shownRef.current;
+    const to = ((target % n) + n) % n;
+    if (busy.current || to === from) return false;
+    busy.current = true;
+    const dir = hint === 'forward' ? 1 : hint === 'back' ? -1 : to > from ? 1 : -1;
+    setMounted((prev) => (prev.has(to) ? prev : new Set(prev).add(to)));
+    setPending({ to, dir });
+    return true;
+  }, []);
+
   // Phones: picking a slide by hand (swipe, dot, previous / next) stops the slideshow for good, so the offer being read
-  // never changes under the visitor.
-  const goTo = (i: number) => {
-    setSlide((i + heroSlides.length) % heroSlides.length);
-    setIsPaused(true);
+  // never changes under the visitor (only when the pick is taken, not while a move is still running).
+  const goTo = (i: number, hint: 'forward' | 'back' | 'nearest') => {
+    if (request(i, hint)) setIsPaused(true);
   };
   const current = heroSlides[slide]!;
   const offer = offers[slide] ?? null;
 
   // Photos: only the first is loaded up front (priority). Every other one is put in the page one slide ahead, so it has
-  // arrived before the slider moves on, and stays once shown (no re-fetch when the slider comes round again). `shown` is
-  // the slide whose photo is on screen: it follows `slide` as soon as that photo has loaded, so a jump to a slide whose
-  // photo is still on its way (a dot) keeps the current photo up until the new one can fade in: never a blank frame.
+  // arrived before the slider moves on, and stays once shown (no re-fetch when the slider comes round again); a dot
+  // puts its own photo in the page when picked, and the move waits for it.
   const [mounted, setMounted] = useState<ReadonlySet<number>>(() => new Set([0, 1 % heroSlides.length]));
   const [loaded, setLoaded] = useState<ReadonlySet<number>>(() => new Set());
-  const [shown, setShown] = useState(0);
   const markLoaded = (i: number) => setLoaded((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
   useEffect(() => {
-    const next = (slide + 1) % heroSlides.length;
-    setMounted((prev) => (prev.has(slide) && prev.has(next) ? prev : new Set(prev).add(slide).add(next)));
-  }, [slide]);
+    const next = (shown + 1) % heroSlides.length;
+    setMounted((prev) => (prev.has(next) ? prev : new Set(prev).add(next)));
+  }, [shown]);
+
+  // A requested photo that has arrived is decoded first, then the move starts.
   useEffect(() => {
-    if (slide === 0 || loaded.has(slide)) setShown(slide);
-  }, [slide, loaded]);
+    if (!pending) return;
+    const el = photoEls.current[pending.to];
+    if (!el || !(loaded.has(pending.to) || (el.complete && el.naturalWidth > 0))) return;
+    let live = true;
+    el.decode()
+      .catch(() => {})
+      .then(() => {
+        if (!live) return;
+        setPending(null);
+        setMove({ from: shownRef.current, to: pending.to, dir: pending.dir });
+      });
+    return () => {
+      live = false;
+    };
+  }, [pending, loaded]);
+
+  // The move itself (Web Animations API, transform only, plus the incoming photo's shadow on its leading edge). Both
+  // photos stay fully opaque; the incoming one is on top. will-change is set for the move only, and when it ends the
+  // animations are gone (fill: none), so the photo at rest carries no transform at all; the outgoing one is hidden.
+  // Reduced motion: no sliding, the new photo fades in over 200ms instead.
+  useLayoutEffect(() => {
+    if (!move) return;
+    const inEl = slideEls.current[move.to];
+    const outEl = slideEls.current[move.from];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timing: KeyframeAnimationOptions = reduce ? { duration: 200, easing: 'linear' } : { duration: MOVE_MS, easing: MOVE_EASE };
+    const anims: Animation[] = [];
+    const edge = `${move.dir > 0 ? -40 : 40}px 0 60px -30px rgba(0, 0, 0, 0.55)`;
+    if (inEl) {
+      if (reduce) anims.push(inEl.animate([{ opacity: 0 }, { opacity: 1 }], timing));
+      else {
+        inEl.style.willChange = 'transform';
+        anims.push(inEl.animate([{ transform: `translateX(${move.dir * 100}%)`, boxShadow: edge }, { transform: 'translateX(0)', boxShadow: edge }], timing));
+      }
+    }
+    if (outEl && !reduce) {
+      outEl.style.willChange = 'transform';
+      anims.push(outEl.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${move.dir * -16}%)` }], timing));
+    }
+    const caption = window.setTimeout(() => setSlide(move.to), (reduce ? 200 : MOVE_MS) * 0.45);
+    let live = true;
+    Promise.all(anims.map((a) => a.finished))
+      .catch(() => {})
+      .then(() => {
+        if (!live) return;
+        for (const el of [inEl, outEl]) if (el) el.style.willChange = '';
+        shownRef.current = move.to;
+        setSlide(move.to);
+        setShown(move.to);
+        setMove(null);
+        busy.current = false;
+      });
+    return () => {
+      live = false;
+      window.clearTimeout(caption);
+      anims.forEach((a) => a.cancel());
+      for (const el of [inEl, outEl]) if (el) el.style.willChange = '';
+    };
+  }, [move]);
 
   // Phones: the hero ends exactly where the fixed bottom tab bar begins. The bar's real height (it includes the safe
   // area) is measured into --tabbar-h; until then the CSS falls back to 4rem + the safe area.
@@ -108,22 +197,32 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setIsPaused(true);
   }, []);
 
+  // Autoplay: no slide change while the browser tab is hidden (it starts again, with a full display time, on return).
+  const [tabHidden, setTabHidden] = useState(false);
+  useEffect(() => {
+    const sync = () => setTabHidden(document.visibilityState === 'hidden');
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, []);
   // Re-armed on every slide change, so a slide picked by the visitor gets its full display time.
   useEffect(() => {
-    if (isPaused) return;
-    const t = setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), ROTATE_MS);
+    if (isPaused || tabHidden) return;
+    const t = setInterval(() => request(shownRef.current + 1, 'forward'), ROTATE_MS);
     return () => clearInterval(t);
-  }, [isPaused, slide]);
+  }, [isPaused, tabHidden, slide, request]);
 
-  // The search placeholder steers the photo while it types, unless the visitor paused the slideshow.
+  // The search placeholder steers the photo while it types, unless the visitor paused the slideshow or the tab is
+  // hidden (both pause the slideshow). Its words follow
+  // the slides' order, so each step (and the wrap back to the first) is a move forward.
   const onWordChange = useCallback(
     (word: string) => {
-      if (isPaused) return;
+      if (isPaused || tabHidden) return;
       // Or by its destination: the Malaysia slide's caption names the city (Kuala Lumpur), not the country.
       const match = heroSlides.findIndex((s) => s.name.includes(word) || s.country === word || s.destination === word.toLowerCase());
-      if (match >= 0) setSlide(match);
+      if (match >= 0) request(match, 'forward');
     },
-    [isPaused],
+    [isPaused, tabHidden, request],
   );
 
   return (
@@ -135,7 +234,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
     <section
       aria-label="Discover Asia"
       ref={sectionRef}
-      data-slide={heroSlides[shown]?.photo}
+      data-slide={heroSlides[slide]?.photo}
       onTouchStart={(e) => {
         const t = e.touches[0];
         touchStart.current = t && window.matchMedia(PHONE_QUERY).matches ? { x: t.clientX, y: t.clientY } : null;
@@ -147,7 +246,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         if (!start || !t) return;
         const dx = t.clientX - start.x;
         const dy = t.clientY - start.y;
-        if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(slide + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(shownRef.current + (dx < 0 ? 1 : -1), dx < 0 ? 'forward' : 'back');
       }}
       className={`${css.hero} relative isolate z-[1] flex min-h-[max(30rem,calc(100svh-var(--tabbar-h,calc(4rem+env(safe-area-inset-bottom)))))] flex-col pt-[calc(var(--header-sticky-h)+0.75rem)] max-md:pt-[calc(var(--header-sticky-h)+4px)] max-md:[touch-action:pan-y_pinch-zoom] lg:min-h-[max(35rem,100svh)] lg:pt-[calc(var(--header-utility-h)+var(--header-h)+1rem)]`}>
       {/* A size container (hero.module.css .photos), so a slide's focus can be worked out from the photo's drawn size. */}
@@ -171,9 +270,24 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
           desktopFocus = `${x} calc(-1 * max(0px, clamp(${spare} * ${parseFloat(y) / 100}, max(${drawn} * ${s.topGuard.y}, ${keep}), ${spare} * ${s.topGuard.max})))`;
         }
         const focus = { '--focus': desktopFocus, '--focus-phone': 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus } as CSSProperties;
+        // Each photo and its own layer are one box, so they move as one. At rest only the photo shown is visible; in a
+        // move, the incoming one is on top and the outgoing one under it, both fully opaque.
+        const incoming = move?.to === i;
+        const visible = incoming || (move ? move.from === i : shown === i);
         return (
-          <Image
+          <div
             key={s.photo}
+            ref={(el) => {
+              slideEls.current[i] = el;
+            }}
+            data-photo={s.photo}
+            className={`${css.slide} absolute inset-0`}
+            style={{ opacity: visible ? 1 : 0, zIndex: incoming ? 2 : visible ? 1 : 0 }}
+          >
+          <Image
+            ref={(el) => {
+              photoEls.current[i] = el;
+            }}
             src={p.src}
             alt={i === slide ? p.alt : ''}
             fill
@@ -190,14 +304,15 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             quality={92}
             unoptimized={'original' in s && s.original === true}
             style={focus}
-            className={`${css.photo} object-cover transition-opacity duration-[900ms] ${i === shown ? 'opacity-100' : 'opacity-0'}`}
+            className={`${css.photo} object-cover`}
           />
+            {/* From 768px: this photo's even layer (hero.module.css .layer, strength --hero-layer; none on El Nido),
+                over the photo and moving with it. Phones: none. */}
+            <div aria-hidden className={css.layer} />
+          </div>
         );
       })}
       </div>
-      {/* From 768px: the one even layer over the whole photo (hero.module.css .layer, strength --hero-layer), above the
-          photo and below all the content. Phones: none. */}
-      <div aria-hidden className={`${css.layer} -z-10`} />
       {/* A very soft black fade behind the see-through top bar and header only (hero.module.css .topShade, strength
           --hero-top-shade), on every slide: above the photo and its layer, below all the content and the header. */}
       <div aria-hidden className={`${css.topShade} -z-10`} />
@@ -238,7 +353,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
                 type="button"
                 aria-label={`Show ${sl.name}, ${sl.country}`}
                 aria-current={i === slide}
-                onClick={() => goTo(i)}
+                onClick={() => goTo(i, 'nearest')}
                 className={`relative grid h-6 place-items-center before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-[''] ${i === slide ? 'w-[26px]' : 'w-[14px]'}`}
               >
                 <span className={`block h-[5px] rounded-full bg-white outline outline-1 outline-[rgba(0,0,0,.35)] transition-all ${i === slide ? 'w-[18px]' : 'w-[6px] opacity-55'}`} />
@@ -284,7 +399,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             <button
               type="button"
               aria-label="Previous destination"
-              onClick={() => goTo(slide - 1)}
+              onClick={() => goTo(shownRef.current - 1, 'back')}
               className="relative grid h-[clamp(30px,8vw,34px)] w-[clamp(30px,8vw,34px)] place-items-center rounded-full border border-white/45 bg-white/[0.14] text-white before:absolute before:-inset-[7px] before:content-['']"
             >
               <ChevronLeft size={17} strokeWidth={2.2} aria-hidden />
@@ -292,7 +407,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             <button
               type="button"
               aria-label="Next destination"
-              onClick={() => goTo(slide + 1)}
+              onClick={() => goTo(shownRef.current + 1, 'forward')}
               className="relative grid h-[clamp(30px,8vw,34px)] w-[clamp(30px,8vw,34px)] place-items-center rounded-full bg-white text-[#052943] before:absolute before:-inset-[7px] before:content-['']"
             >
               <ChevronRight size={17} strokeWidth={2.2} aria-hidden />
@@ -309,7 +424,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             type="button"
             aria-label={`Show ${s.name}, ${s.country}`}
             aria-current={i === slide}
-            onClick={() => setSlide(i)}
+            onClick={() => request(i, 'nearest')}
             className="group grid h-6 min-w-6 place-items-center px-1"
           >
             <span className={`block h-1.5 rounded-pill bg-white outline outline-1 outline-[rgba(0,0,0,.35)] transition-all ${i === slide ? 'w-8' : 'w-3 opacity-60 group-hover:opacity-100'}`} />
@@ -323,7 +438,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
           slides={heroSlides}
           currentIndex={slide}
           isPaused={isPaused}
-          onNext={() => setSlide((s) => (s + 1) % heroSlides.length)}
+          onNext={() => request(shownRef.current + 1, 'forward')}
           onTogglePause={() => setIsPaused((p) => !p)}
           {...heroTrust}
         />
