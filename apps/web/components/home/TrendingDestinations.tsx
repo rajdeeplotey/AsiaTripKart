@@ -568,14 +568,14 @@ function Card({ d, rank, keyOn, onPoint }: { d: TrendingDestination; rank: numbe
       >
         <span aria-hidden className="td-rank">{rank}</span>
         <div className="td-photo">
-          {/* Card widths: ~240px from 1280px, a third of the row on tablets, ~70% of the screen on phones. The first five
-              (all visible on desktop) load eagerly, the rest lazily. Hover zoom: .td-img in the CSS (mouse only). */}
+          {/* Card widths: a quarter of the container from 1200px (316px at most), a third of the row from 760px, ~70% of
+              the screen on phones. The first five load eagerly, the rest lazily. Hover zoom: .td-img in the CSS (mouse only). */}
           <Image
             src={d.image}
             alt={d.alt}
             fill
             quality={90}
-            sizes="(min-width:1280px) 260px, (min-width:768px) 33vw, 72vw"
+            sizes="(min-width:1400px) 316px, (min-width:1200px) calc((100vw - 136px) / 4), (min-width:760px) 31vw, 72vw"
             loading={rank <= 5 ? 'eager' : 'lazy'}
             decoding="async"
             className="td-img object-cover"

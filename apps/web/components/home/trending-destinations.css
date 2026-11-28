@@ -322,6 +322,9 @@
   transform-origin: 50% 22%;
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+/* The owner's enhanced portrait photos (titleInImage: the name is printed in the picture): centred, never moved or
+   scaled to fit the arch. */
+.td-card.is-poster .td-img { object-position: 50% 50%; }
 @media (prefers-reduced-motion: reduce) {
   .td-img { transition: none; transform: none; }
 }
