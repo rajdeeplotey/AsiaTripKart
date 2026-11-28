@@ -63,7 +63,21 @@ export type ImageMeta = {
    *  centred, its top at `top` (a share of the cover's height), at most `width` px wide, text centred: the region label,
    *  the H1 as the name on its own large line and "tours & trips <year>" under it, the intro, the search bar and both
    *  buttons (desktop and tablet; phones keep the block under the photo with the title on one line, search and buttons). */
-  poster?: { leftCol?: { top: number; width: number }; centreCol?: { top: number; width: number }; layer?: string; caption?: boolean; bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; fillScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
+  poster?: {
+    leftCol?: {
+      top: number; width: number;
+      /** Bali: from 1440px the column and breadcrumb 32px from the page's left edge. */ pageEdge?: boolean;
+      /** Bali: 760–1439px, the column in the primary block under the photo (as on phones). */ stack?: boolean;
+      /** Maldives: the H1 as the name on its own large line, then "tours & trips <year>". */ split?: boolean;
+      /** Colours of the label, title, accent words, intro and breadcrumb on the photo (desktop and tablet). */
+      colors?: { kicker?: string; title?: string; accent?: string; text?: string; crumbs?: string };
+      /** Accent words upright (Bali: italic). */ upright?: boolean;
+      /** Title weight (Bali: 700). */ titleWeight?: number;
+      /** Intro's max width (Bali: 44ch). */ textWidth?: string;
+    };
+    /** Maldives: the cover about one screen tall (height, a CSS length) with the photo at pos (an object-position). */
+    screen?: { height: string; pos: string };
+    centreCol?: { top: number; width: number }; layer?: string; caption?: boolean; bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; fillScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;
   credit: { photographer: string; profile: string | null; source: string; licence?: string };
@@ -238,6 +252,8 @@ export type DestinationConfig = {
   heading: { accentWords: string; year: string };
   /** One sentence under the H1. */
   heroIntro: string;
+  /** A shorter line for the cover only (hero.poster.leftCol; Maldives); heroIntro stays for everything else. */
+  heroLine?: string;
   /** 'full': a full-screen cover under a see-through header (set in data/destinations/hero-layout.ts). */
   heroLayout?: 'wide' | 'full';
   /** The `country` value of this destination's packages in the site-wide catalogue (lib/content.ts), e.g.

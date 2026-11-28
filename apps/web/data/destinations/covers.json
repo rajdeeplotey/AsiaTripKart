@@ -244,7 +244,9 @@
         "whole": true,
         "leftCol": {
           "top": 0.24,
-          "width": 380
+          "width": 380,
+          "pageEdge": true,
+          "stack": true
         },
         "alignLeftSm": true,
         "block": "linear-gradient(180deg, var(--dest-theme-primary), var(--dest-theme-primary-dark))"
@@ -281,6 +283,55 @@
   },
   "maldives": {
     "cover": {
+      "src": "/MALDIVES%20WEB%20PAGE.jpg",
+      "width": 5120,
+      "height": 2880,
+      "alt": "A tropical island with palms and grey thatched villas on a white beach at the right, a large white cloud over the sea at the upper left, deep blue sky and a bright turquoise lagoon with a stone breakwater, Maldives",
+      "caption": "",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.62
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#CFE6F2",
+        "quality": 90,
+        "screen": {
+          "height": "clamp(500px, calc(100svh - 150px), 900px)",
+          "pos": "50% 62%"
+        },
+        "leftCol": {
+          "top": 0.13,
+          "width": 600,
+          "split": true,
+          "upright": true,
+          "titleWeight": 400,
+          "textWidth": "46ch",
+          "colors": {
+            "kicker": "rgb(11 42 74 / .85)",
+            "title": "#0B2A4A",
+            "accent": "#9C6B1E",
+            "text": "#0B2A4A",
+            "crumbs": "#0B2A4A"
+          }
+        },
+        "alignLeftSm": true,
+        "block": "linear-gradient(180deg, var(--dest-theme-primary), var(--dest-theme-primary-dark))"
+      },
+      "credit": {
+        "photographer": "to be confirmed by owner",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/MALDIVES WEB PAGE.jpg)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner's request; not used",
       "src": "/cover%20images/maldives.png",
       "width": 2098,
       "height": 749,

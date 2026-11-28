@@ -158,10 +158,27 @@ export function ListingHero({ d }: { d: DestinationData }) {
     const mid = left ? undefined : pv?.centreCol;
     const col = left ?? mid;
     if (col) { vars['--cover-col-top'] = `${Math.round(col.top * 1000) / 10}%`; vars['--cover-col-w'] = `${col.width}px`; }
+    // poster.leftCol's own colours, weight and intro width (Maldives; Bali keeps the CSS defaults).
+    if (left?.colors) {
+      const { kicker, title, accent, text, crumbs: crumbInk } = left.colors;
+      if (kicker) vars['--col-kicker'] = kicker;
+      if (title) vars['--col-title'] = title;
+      if (accent) vars['--col-accent'] = accent;
+      if (text) vars['--col-text'] = text;
+      if (crumbInk) vars['--col-crumbs'] = crumbInk;
+    }
+    if (left?.upright) vars['--col-accent-style'] = 'normal';
+    if (left?.titleWeight) vars['--col-title-weight'] = String(left.titleWeight);
+    if (left?.textWidth) vars['--col-text-w'] = left.textWidth;
+    // poster.screen (Maldives): the cover about one screen tall, the photo at a fixed object-position (heroPosterScreen).
+    if (pv?.screen) { vars['--cover-h'] = pv.screen.height; vars['--cover-pos'] = pv.screen.pos; }
     // poster.layer (Vietnam): one flat colour over the whole photo (heroPosterLayer, desktop and tablet).
     if (pv?.layer) vars['--cover-layer'] = pv.layer;
     const extra = [
       left && s.heroPosterLeft,
+      left?.pageEdge && s.heroPosterLeftPage,
+      left?.stack && s.heroPosterLeftStack,
+      pv?.screen && s.heroPosterScreen,
       mid && s.heroPosterMid,
       pv?.layer && s.heroPosterLayer,
       pv?.caption && s.heroPosterCaptioned,
@@ -195,15 +212,23 @@ export function ListingHero({ d }: { d: DestinationData }) {
         )}
         <div className={`container-av ${s.posterCrumbs}`}>{crumbs}</div>
         {left ? (
-          // poster.leftCol (Bali): the region label, the visible H1 on two lines, the intro, the search bar and the
-          // two buttons, in one left-aligned column: on the photo's sky from 1440px, under the photo below that.
+          // poster.leftCol (Bali, Maldives): the region label, the visible H1 on two lines, the intro (or the cover's
+          // own short line, config.heroLine), the search bar and the two buttons, in one left-aligned column.
           <div className={`container-av ${s.posterBox}`}>
             <p className={s.posterKicker}>{config.region}</p>
-            <h1 id="th-title" className={s.posterTitle}>
-              <span>{`${config.name} `}<em>{config.heading.accentWords}</em></span>
-              <span>{config.heading.year}</span>
-            </h1>
-            <p className={s.posterIntro}>{config.heroIntro}</p>
+            {left.split ? (
+              // Maldives: "Maldives" on its own large line, then "tours & trips 2026–27".
+              <h1 id="th-title" className={s.posterTitle}>
+                <span className={s.posterTitleName}>{config.name}</span>{' '}
+                <span className={s.posterTitleSub}><em>{config.heading.accentWords}</em>{` ${config.heading.year}`}</span>
+              </h1>
+            ) : (
+              <h1 id="th-title" className={s.posterTitle}>
+                <span>{`${config.name} `}<em>{config.heading.accentWords}</em></span>
+                <span>{config.heading.year}</span>
+              </h1>
+            )}
+            <p className={s.posterIntro}>{config.heroLine ?? config.heroIntro}</p>
             <HeroSearch />
             <HeroActions />
           </div>

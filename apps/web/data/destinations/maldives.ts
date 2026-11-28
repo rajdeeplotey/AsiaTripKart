@@ -69,6 +69,8 @@ export const maldives: DestinationConfig = {
   region: 'South Asia',
   heading: { accentWords: 'tours & trips', year: '2026–27' },
   heroIntro: 'Overwater villas in South Malé Atoll, sandbank picnics on turquoise lagoons, house-reef snorkelling and manta season in Baa Atoll, planned by Maldives specialists and fully customisable.',
+  // The cover's own short line (owner's text); heroIntro above stays for the meta description and listings.
+  heroLine: 'Overwater villas, sandbank picnics and reef snorkelling, planned by Maldives specialists.',
   packagePhotos: { 'maldives-water-villa-retreat': ['mosaic-1', 'mosaic-2', 'mosaic-3'] },
   searchWords: ['South Malé Atoll', 'Honeymoon', 'Water villas', 'Luxury', 'Baa Atoll'],
   askExample: 'e.g. Can we split our stay between a beach villa and a water villa in February?',

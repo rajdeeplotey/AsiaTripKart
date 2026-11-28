@@ -860,41 +860,45 @@
   .heroPosterMid :is(.posterTagName, .posterTagSub) { display: inline; }
 }
 
-/* hero.poster.leftCol (Bali; ListingHero adds .heroPosterLeft): the whole photo (heroPosterUncut) with nothing laid
-   over it (no shade, no glow, no text shadow) and one left-aligned column: the region label, the H1 on two lines, the
-   intro, the search bar (at most 440px) and the two buttons.
-   - From 1440px wide: the column in dark text on the photo's bright morning mist, 32px from the page's left edge (the
-     owner's choice: at the container's edge it crossed the side shrine), its top at --cover-col-top (a share of the
-     cover's height), at most --cover-col-w wide, 14px between its rows; the breadcrumb on the same edge. "View all
+/* hero.poster.leftCol (ListingHero adds .heroPosterLeft; Bali, Maldives): nothing laid over the photo (no shade, no
+   glow, no text shadow) and one left-aligned column: the region label, the H1, the intro (or the destination's short
+   hero line, config.heroLine), the search bar (at most 440px) and the two buttons.
+   - From 760px wide: the column in dark text on the photo's bright sky, at the container's left edge, its top at
+     --cover-col-top (a share of the cover's height), at most --cover-col-w wide, 14px between its rows. "View all
      journeys" in the primary, "Help me plan my trip" white with a tint-line border.
-   - Below 1440px (the photo is too short there for the column to clear the temple; owner's choice) and on phones: the
-     photo alone at its own shape, the column under it in the primary block (--cover-block), in white, both buttons
-     white pills; from 760px the facts strip overlaps the block's bottom edge by its usual 32px. */
-.posterKicker { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--dest-theme-primary, #14596B); }
+   - Phones: the photo alone at its own shape, the column under it in the primary block (--cover-block), in white,
+     both buttons white pills.
+   - Colours of the label, title, accent words, intro and breadcrumb: --col-* (leftCol.colors); without them Bali's
+     (primary label, primaryDark title, terracotta italic accent words, ink intro and breadcrumb).
+   - leftCol.pageEdge (Bali), from 1440px: the column and the breadcrumb 32px from the page's left edge (the owner's
+     choice: at the container's edge it crossed the side shrine).
+   - leftCol.stack (Bali), 760–1439px: the phones' arrangement (the photo too short there for the column to clear the
+     temple; owner's choice); the facts strip overlaps the block's bottom edge by its usual 32px.
+   - leftCol.split (Maldives): the H1 as the name on its own large line, then "tours & trips <year>". */
+.posterKicker { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--col-kicker, var(--dest-theme-primary, #14596B)); }
 .posterTitle {
-  margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 3.9vw, 54px); line-height: 1.04;
-  letter-spacing: -0.01em; color: var(--dest-theme-primary-dark, #0D3F4D);
+  margin: 0; font-family: var(--font-display); font-weight: var(--col-title-weight, 700); font-size: clamp(34px, 3.9vw, 54px); line-height: 1.04;
+  letter-spacing: -0.01em; color: var(--col-title, var(--dest-theme-primary-dark, #0D3F4D));
 }
-/* Exactly two lines ("Bali tours & trips" / year), even where the column is narrower than the first line. */
+/* Exactly two lines (Bali: "Bali tours & trips" / year), even where the column is narrower than the first line. */
 .posterTitle span { display: block; white-space: nowrap; }
-/* "tours & trips": italic, in the terracotta of the shrine's brick walls (this colour is used only here). */
-.posterTitle em { font-style: italic; color: #B4551A; }
-.posterIntro { margin: 0; max-width: 44ch; font-size: 14px; line-height: 1.65; color: var(--ink-900, #17282D); }
+/* The accent words: Bali italic, in the terracotta of the shrine's brick walls (used only there). */
+.posterTitle em { font-style: var(--col-accent-style, italic); color: var(--col-accent, #B4551A); }
+.posterIntro { margin: 0; max-width: var(--col-text-w, 44ch); font-size: 14px; line-height: 1.65; color: var(--col-text, var(--ink-900, #17282D)); }
+/* leftCol.split (Maldives): the name, then "tours & trips <year>" 8px under it in the same face. */
+.posterTitleName { font-size: clamp(60px, 6.4vw, 88px); line-height: .92; }
+.posterTitleSub { margin-top: 8px; font-size: clamp(20px, 2.05vw, 28px); line-height: 1.25; letter-spacing: 0; }
 @media (min-width: 760px) {
   .heroPosterLeft .posterWhole::after { display: none; }
-  .heroPosterLeft .posterCrumbs .crumbs ol { color: var(--ink-900, #17282D); text-shadow: none; }
-  .heroPosterLeft .posterCrumbs .crumbs a { color: var(--ink-900, #17282D); }
-  .heroPosterLeft .posterBox { justify-items: start; align-content: start; gap: 14px; text-align: left; }
+  .heroPosterLeft .posterCrumbs .crumbs ol { color: var(--col-crumbs, var(--ink-900, #17282D)); text-shadow: none; }
+  .heroPosterLeft .posterCrumbs .crumbs a { color: var(--col-crumbs, var(--ink-900, #17282D)); }
+  .heroPosterLeft .posterBox {
+    left: 0; right: 0; top: var(--cover-col-top, 24%); bottom: auto; width: 100%; transform: none;
+    grid-template-columns: minmax(0, var(--cover-col-w, 480px)); justify-items: start; align-content: start; gap: 14px; text-align: left;
+  }
   .heroPosterLeft .search { width: 100%; max-width: 440px; border: 1px solid var(--dest-theme-tint-line, #CDE2E6); box-shadow: 0 14px 28px -18px rgba(10, 40, 50, .45); }
   /* Side by side even where the column is narrower than the two buttons together. */
   .heroPosterLeft .heroActions { justify-content: flex-start; flex-wrap: nowrap; width: max-content; }
-}
-@media (min-width: 1440px) {
-  .heroPosterLeft .posterCrumbs { max-width: none; padding-inline: 32px; }
-  .heroPosterLeft .posterBox {
-    left: 0; right: 0; top: var(--cover-col-top, 24%); bottom: auto; width: 100%; max-width: none; padding-inline: 32px; transform: none;
-    grid-template-columns: minmax(0, var(--cover-col-w, 480px));
-  }
   .heroPosterLeft .heroBtnPrimary { border: 1px solid transparent; background: var(--dest-theme-primary, #14596B); color: #fff; box-shadow: none; }
   .heroPosterLeft .heroBtnPrimary:hover { background: var(--dest-theme-primary-dark, #0D3F4D); }
   .heroPosterLeft .heroBtnGhost { border: 1px solid var(--dest-theme-tint-line, #CDE2E6); background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
@@ -902,31 +906,45 @@
   /* The buttons sit on the pale sky: a visible ring in the primary instead of the white one. */
   .heroPosterLeft .heroBtn:focus-visible { outline-color: var(--dest-theme-primary, #14596B); }
 }
-/* 760–1439px: the photo, then the block (the phones' arrangement, at the container's padding: 16px, 32px from 1024px). */
+@media (min-width: 1440px) {
+  .heroPosterLeftPage .posterCrumbs { max-width: none; padding-inline: 32px; }
+  .heroPosterLeftPage .posterBox { max-width: none; padding-inline: 32px; }
+}
+/* leftCol.stack, 760–1439px: the photo, then the block (the phones' arrangement, at the container's padding: 16px,
+   32px from 1024px), its text in white and both buttons white pills. */
 @media (min-width: 760px) and (max-width: 1439.98px) {
-  .heroPosterLeft { aspect-ratio: auto; height: auto; max-height: none; padding: 0; background: none; }
-  .heroPosterLeft .posterWhole { position: relative; inset: auto; aspect-ratio: var(--poster-r); background: var(--cover-bg, #BFDCE6); }
-  .heroPosterLeft .posterBox {
+  .heroPosterLeftStack { aspect-ratio: auto; height: auto; max-height: none; padding: 0; background: none; }
+  .heroPosterLeftStack .posterWhole { position: relative; inset: auto; aspect-ratio: var(--poster-r); background: var(--cover-bg, #BFDCE6); }
+  .heroPosterLeftStack .posterBox {
     position: relative; left: auto; right: auto; top: auto; bottom: auto; z-index: 1; width: 100%; max-width: none; transform: none;
     grid-template-columns: minmax(0, 560px); padding: 28px 16px calc(32px + 28px);
     background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary, #14596B), var(--dest-theme-primary-dark, #0D3F4D)));
   }
+  .heroPosterLeftStack .posterKicker, .heroPosterLeftStack .posterTitle, .heroPosterLeftStack .posterIntro { color: #fff; }
+  .heroPosterLeftStack .posterTitle em { color: var(--dest-theme-accent, #F4B63F); }
+  .heroPosterLeftStack .heroBtnPrimary { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeftStack .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
+  .heroPosterLeftStack .heroBtnGhost { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeftStack .heroBtn:focus-visible { outline-color: #fff; }
 }
 @media (min-width: 1024px) and (max-width: 1439.98px) {
-  .heroPosterLeft .posterBox { padding-inline: max(32px, calc((100% - 1338px) / 2)); }
-}
-@media (max-width: 1439.98px) {
-  .heroPosterLeft .posterKicker { color: #fff; }
-  .heroPosterLeft .posterTitle { color: #fff; }
-  .heroPosterLeft .posterTitle em { color: var(--dest-theme-accent, #F4B63F); }
-  .heroPosterLeft .posterIntro { color: #fff; }
-  .heroPosterLeft .heroBtnPrimary { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
-  .heroPosterLeft .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
-  .heroPosterLeft .heroBtnGhost { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeftStack .posterBox { padding-inline: max(32px, calc((100% - 1338px) / 2)); }
 }
 @media (max-width: 759.98px) {
   .heroPosterLeft .posterBox { gap: 12px; }
   .heroPosterLeft .posterTitle { font-size: 32px; }
+  .heroPosterLeft .posterTitleName { font-size: 36px; }
+  .heroPosterLeft .posterKicker, .heroPosterLeft .posterTitle, .heroPosterLeft .posterIntro { color: #fff; }
+  .heroPosterLeft .posterTitle em { color: var(--dest-theme-accent, #F4B63F); }
+  .heroPosterLeft .heroBtnPrimary { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeft .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
+  .heroPosterLeft .heroBtnGhost { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+}
+/* hero.poster.screen (Maldives), desktop and tablet: the cover is about one screen tall (--cover-h), the photo
+   cropped by --cover-pos, so the column and the top of the facts strip are in view without scrolling. Phones keep the
+   whole photo at its own shape. */
+@media (min-width: 760px) {
+  .heroPosterScreen { aspect-ratio: auto; height: var(--cover-h); max-height: none; }
 }
 
 /* Dubai look: the shapes and patterns from the reference, as custom properties on the themed wrapper (inherited by
