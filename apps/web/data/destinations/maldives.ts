@@ -149,6 +149,8 @@ export const maldives: DestinationConfig = {
     pageBg: '#FBFEFE', ink: '#12292E', muted: '#54696E', line: '#DDEBED', layout: 'standard', cover: true,
     // The facts strip's labels in the primary and its border in the tint line.
     factsInPrimary: true,
+    // Headings (the cover title, section and block headings) in Tenor Sans, 400, upright.
+    headingFont: 'tenor-sans',
   },
   seo: {
     title: 'Maldives Tour Packages 2026–27: Malé, South Malé Atoll, Baa Atoll & More',

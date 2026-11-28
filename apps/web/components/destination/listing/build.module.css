@@ -136,6 +136,8 @@
 /* Bali's heading face (Philosopher): weight 700, the accent words in its italic. */
 [data-dest-layout='standard'][data-dest-heading='philosopher'] .title { font-weight: 700; }
 [data-dest-layout='standard'][data-dest-heading='philosopher'] .title em { font-style: italic; }
+/* The Maldives' heading face (Tenor Sans): its one weight, 400, upright, never synthesised. */
+[data-dest-layout='standard'][data-dest-heading='tenor-sans'] .title { font-weight: 400; font-synthesis: none; }
 
 /* ── Dubai look (theme.ornament 'star'): a small, calm card on the pale sky tint. No pattern, gradient, glow or map;
    the label, the "10 minutes" and the step numbers in the primary blue; the heading in dark ink; a solid primary-blue

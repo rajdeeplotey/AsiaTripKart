@@ -160,6 +160,8 @@
 /* Bali's heading face (theme.headingFont 'philosopher'): weight 700, the accent words in its italic. */
 [data-dest-layout='standard'][data-dest-heading='philosopher'] .h2 { font-weight: 700; }
 [data-dest-layout='standard'][data-dest-heading='philosopher'] :is(.h2 em, .accent) { font-style: italic; }
+/* The Maldives' heading face (theme.headingFont 'tenor-sans'): its one weight, 400, upright, never synthesised. */
+[data-dest-layout='standard'][data-dest-heading='tenor-sans'] .h2 { font-weight: 400; font-synthesis: none; }
 [data-dest-layout='standard'] .pill:not(.pillGreen, .pillAccent) { color: #4B5563; }
 
 /* The ornament row after a section heading (an empty element inside the heading): only a themed page with the star
