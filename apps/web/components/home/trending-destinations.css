@@ -228,9 +228,9 @@
   scroll-snap-stop: normal;
   container-type: inline-size;
 }
-/* Three cards in view from 760px, four from 1200px, filling the container. */
+/* Three cards in view from 760px, five from 1200px, filling the container. */
 @media (min-width: 760px) { .td-item { flex-basis: calc((100% - 2 * var(--td-gap)) / 3); } }
-@media (min-width: 1200px) { .td-item { flex-basis: calc((100% - 3 * var(--td-gap)) / 4); } }
+@media (min-width: 1200px) { .td-item { flex-basis: calc((100% - 4 * var(--td-gap)) / 5); } }
 
 /* Arch: a full semicircle on top (50cqw = half the card width), 22px corners at the bottom. No frame: the card is the
    photo, with one soft shadow under it. The photo box sets the card height (width × 1.45). */

@@ -127,7 +127,7 @@ export function TrendingDestinations() {
   }, [row, readMetrics, applyEdges]);
 
   /**
-   * Arrows: one full view (as many cards as are in view: 4 on desktop) from the card already being headed to, so fast
+   * Arrows: one full view (as many cards as are in view: 5 on desktop) from the card already being headed to, so fast
    * double clicks never stop between cards. The last press forward stops at the end of the list.
    */
   const step = (dir: 1 | -1) => {
@@ -554,14 +554,14 @@ function Card({ d, rank, keyOn, onPoint }: { d: TrendingDestination; rank: numbe
         className={`td-card group ${d.titleInImage ? 'is-poster' : ''} ${keyOn ? 'is-key-on' : ''}`}
       >
         <div className="td-photo">
-          {/* Card widths: a quarter of the container from 1200px (316px at most), a third of the row from 760px, ~70% of
+          {/* Card widths: a fifth of the container from 1200px (249px at most), a third of the row from 760px, ~70% of
               the screen on phones. The first five load eagerly, the rest lazily. Hover zoom: .td-img in the CSS (mouse only). */}
           <Image
             src={d.image}
             alt={d.alt}
             fill
             quality={90}
-            sizes="(min-width:1400px) 316px, (min-width:1200px) calc((100vw - 136px) / 4), (min-width:760px) 31vw, 72vw"
+            sizes="(min-width:1400px) 249px, (min-width:1200px) calc((100vw - 160px) / 5), (min-width:760px) 31vw, 72vw"
             loading={rank <= 5 ? 'eager' : 'lazy'}
             decoding="async"
             className="td-img object-cover"
