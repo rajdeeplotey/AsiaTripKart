@@ -137,6 +137,19 @@ export const maldives: DestinationConfig = {
     heroShade: 0.5,
     effect: 'waves',
   },
+  // "Lagoon + sand": the turquoise of the lagoon in the cover photo (public/MALDIVES WEB PAGE.jpg), deepened so white
+  // text reads on it, with pale sandbank gold: the standard page recoloured (theme.layout 'standard': same sections, same
+  // order, same sizes), the cover and facts strip included. Contrast (WCAG 2.1): #08727F on white 5.64:1, on the page
+  // #FBFEFE 5.56:1, on the tint #EAF7F8 5.14:1; white on #08727F 5.64:1 and on #064C57 9.64:1; #2A2414 on the sand
+  // #F3D08B 10.44:1; sand on #064C57 6.52:1 (on #08727F 3.82:1: large text only). Sand is never text on white or the pale
+  // page. Text #12292E (14.98:1 on the page), muted #54696E (5.72:1). A theme also turns the heading motif off
+  // (theme.ts), so the wave lines above no longer show.
+  theme: {
+    primary: '#08727F', primaryDark: '#064C57', accent: '#F3D08B', accentInk: '#2A2414', tint: '#EAF7F8', tintLine: '#C4E6EA', onPrimary: '#FFFFFF',
+    pageBg: '#FBFEFE', ink: '#12292E', muted: '#54696E', line: '#DDEBED', layout: 'standard', cover: true,
+    // The facts strip's labels in the primary and its border in the tint line.
+    factsInPrimary: true,
+  },
   seo: {
     title: 'Maldives Tour Packages 2026–27: Malé, South Malé Atoll, Baa Atoll & More',
     description: 'Plan a Maldives trip from India: overwater villas in South Malé Atoll, sandbank picnics and reef snorkelling, in packages our specialists customise.',
