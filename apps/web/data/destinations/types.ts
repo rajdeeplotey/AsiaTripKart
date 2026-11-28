@@ -209,6 +209,8 @@ export type DestinationTheme = {
   muted?: string;
   /** Hairline colour (standard layout only; the site's --line, #ECE7DF, when left out). */
   line?: string;
+  /** The facts strip's labels in the primary and its border in the tint line (standard layout; Bali). */
+  factsInPrimary?: boolean;
   /** 'star': eyebrows open with a small four-point star, section headings end in a row of eight-point stars, coloured
    *  blocks carry a faint eight-point-star lattice, and arch shapes are pointed (Dubai). */
   ornament?: 'star';

@@ -526,6 +526,9 @@
 .recolour :is(.whereTitle, .leadTitle, .tip h3, .why h3) { font-weight: 600; letter-spacing: 0; }
 .recolour .leadTitle em { font-style: normal; }
 .recolour .heroPosterFull .posterTag { letter-spacing: 0; }
+/* theme.factsInPrimary (Bali): the facts strip's labels in the primary, its border in the tint line. */
+.recolour[data-dest-facts='primary'] .facts { border-color: var(--dest-theme-tint-line); }
+.recolour[data-dest-facts='primary'] .fact dt { color: var(--dest-theme-primary); }
 /* Vietnam's heading face (Be Vietnam Pro) is a little wider than the serif: two headings would wrap onto a second line
    ("Let us help you decide" in the help block, "Frequently asked questions" on phones), so they are set 2px smaller
    (the owner's limit) and keep their one line. */

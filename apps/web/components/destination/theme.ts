@@ -88,6 +88,7 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   if (standard && t.line) style['--line'] = t.line;
   const attrs: Record<string, string> = {};
   if (standard) attrs['data-dest-layout'] = 'standard';
+  if (standard && t.factsInPrimary) attrs['data-dest-facts'] = 'primary';
   if (t.ornament) attrs['data-dest-ornament'] = t.ornament;
   // Its value names the face (CSS that only checks for the attribute is unaffected; a page may tune one heading by it).
   if (heading && t.headingFont) attrs['data-dest-heading'] = t.headingFont;

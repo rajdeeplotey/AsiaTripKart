@@ -139,6 +139,19 @@ export const bali: DestinationConfig = {
     motif: { name: 'batik kawung circles', svg: MOTIF, size: 32 },
     effect: 'petals',
   },
+  // "Lake Beratan", from the water and sky of the cover photo (public/BALI.png), with marigold from Balinese temple
+  // offerings: the standard page recoloured (theme.layout 'standard': same sections, same order, same sizes), the cover
+  // and facts strip included. Contrast (WCAG 2.1): #14596B on white 7.86:1, on the page #FBFDFD 7.70:1, on the tint
+  // #EEF6F7 7.17:1; white on #14596B 7.86:1 and on #0D3F4D 11.44:1; #1C2A2E on the marigold #F4B63F 8.18:1; marigold on
+  // #0D3F4D 6.33:1 (on #14596B 4.35:1: large text only). Marigold is never text on white or the pale page. Text #17282D
+  // (14.93:1 on the page), muted #586A70 (5.54:1). A theme also turns the heading motif off (theme.ts), so the kawung
+  // circles above no longer show.
+  theme: {
+    primary: '#14596B', primaryDark: '#0D3F4D', accent: '#F4B63F', accentInk: '#1C2A2E', tint: '#EEF6F7', tintLine: '#CDE2E6', onPrimary: '#FFFFFF',
+    pageBg: '#FBFDFD', ink: '#17282D', muted: '#586A70', line: '#E1EAEC', layout: 'standard', cover: true,
+    // The facts strip's labels in the primary and its border in the tint line (Thailand and Vietnam keep theirs).
+    factsInPrimary: true,
+  },
   seo: {
     title: 'Bali Tour Packages 2026–27: Ubud, Seminyak, Uluwatu & More',
     description: 'Plan a Bali trip from India: rice terraces and yoga in Ubud, sunsets on Seminyak’s beach and clifftop Uluwatu, in packages our specialists customise.',
