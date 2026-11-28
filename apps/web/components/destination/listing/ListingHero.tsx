@@ -155,8 +155,12 @@ export function ListingHero({ d }: { d: DestinationData }) {
     // poster.leftCol (Bali): one left-aligned column on the bright sky, its top at this share of the cover's height.
     const left = pv?.leftCol;
     if (left) { vars['--cover-col-top'] = `${Math.round(left.top * 1000) / 10}%`; vars['--cover-col-w'] = `${left.width}px`; }
+    // poster.layer (Vietnam): one flat colour over the whole photo (heroPosterLayer, desktop and tablet).
+    if (pv?.layer) vars['--cover-layer'] = pv.layer;
     const extra = [
       left && s.heroPosterLeft,
+      pv?.layer && s.heroPosterLayer,
+      pv?.caption && s.heroPosterCaptioned,
       pv?.whole && s.heroPosterUncut,
       pv?.fillScreen && s.heroPosterFill,
       pv?.glow && s.heroPosterGlow,
@@ -210,6 +214,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
           <HeroActions />
         </div>
         )}
+        {/* poster.caption (Vietnam): the photo's caption at the bottom right (hidden on phones, .heroPoster .heroCredit). */}
+        {pv?.caption && <p className={s.heroCredit}>{hero.caption}</p>}
       </section>
     );
   }

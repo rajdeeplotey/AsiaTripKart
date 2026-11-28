@@ -86,6 +86,71 @@
   "vietnam": {
     "cover": {
       "src": "/VEITNAM.jpg",
+      "width": 5046,
+      "height": 3029,
+      "alt": "Aerial view of a pale jade-green river winding through yellow and red-brown rice fields between steep green limestone peaks, with a small village on the right and far blue mountains at the top, Cao Bang, northern Vietnam",
+      "caption": "Cao Bang, Northern Vietnam",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#2C4A2A",
+        "quality": 90,
+        "whole": true,
+        "layer": "rgba(6, 18, 8, 0.14)",
+        "caption": true,
+        "colBottom": 54,
+        "colWidth": 620,
+        "colGap": 10,
+        "title": true,
+        "alignLeftSm": true,
+        "lightButtons": true,
+        "tagShade": 0,
+        "tagShadow": "none",
+        "glow": {
+          "color": "radial-gradient(closest-side, rgba(8,22,10,.62), rgba(8,22,10,0))",
+          "inset": "-50px -90px -30px"
+        }
+      },
+      "credit": {
+        "photographer": "to be confirmed by owner",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/VEITNAM.jpg)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner's request; not used",
+      "src": "/cover%20images/veitnam.png",
+      "width": 2098,
+      "height": 749,
+      "alt": "The Golden Bridge held up by two giant stone hands in the Ba Na Hills near Da Nang, Vietnam",
+      "caption": "Golden Bridge, Ba Na Hills",
+      "focal": {
+        "fx": 0.3,
+        "fy": 0.5
+      },
+      "focalSm": {
+        "fx": 0.65,
+        "fy": 0.5
+      },
+      "credit": {
+        "photographer": "AsiaTripKart",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/cover images)",
+        "licence": "Owned by AsiaTripKart"
+      }
+    },
+    "previousCoverTemple": {
+      "note": "kept on purpose, owner's request; not used (the red-roofed temple, the cover until 28 Nov 2026; its original file restored byte-for-byte as public/VEITNAM-temple.jpg after the new photo was saved over public/VEITNAM.jpg)",
+      "src": "/VEITNAM-temple.jpg",
       "width": 5180,
       "height": 3700,
       "alt": "A red-roofed temple below steep limestone cliffs, framed by large green leaves",
@@ -127,28 +192,6 @@
         "profile": null,
         "source": "to be confirmed by owner",
         "licence": "to be confirmed by owner"
-      }
-    },
-    "previousCover": {
-      "note": "kept on purpose, owner's request; not used",
-      "src": "/cover%20images/veitnam.png",
-      "width": 2098,
-      "height": 749,
-      "alt": "The Golden Bridge held up by two giant stone hands in the Ba Na Hills near Da Nang, Vietnam",
-      "caption": "Golden Bridge, Ba Na Hills",
-      "focal": {
-        "fx": 0.3,
-        "fy": 0.5
-      },
-      "focalSm": {
-        "fx": 0.65,
-        "fy": 0.5
-      },
-      "credit": {
-        "photographer": "AsiaTripKart",
-        "profile": null,
-        "source": "Owner-supplied cover image (public/cover images)",
-        "licence": "Owned by AsiaTripKart"
       }
     }
   },

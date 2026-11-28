@@ -829,6 +829,16 @@
   .heroPosterFull + :global(#th-facts) .facts { margin-top: 14px; }
 }
 
+/* hero.poster.layer (Vietnam), desktop and tablet: one flat colour over the whole photo (--cover-layer) in place of the
+   bottom shade (it also wins over heroPosterGlow, which turns that shade off), and no text shadow on the cover's letters
+   (the breadcrumb included). Phones: nothing on the photo (the shared phone rules hide the shade and the breadcrumb).
+   hero.poster.caption: the photo's caption at the bottom right, 46px above the cover's bottom edge, in plain white. */
+@media (min-width: 760px) {
+  .heroPosterLayer .posterWhole::after { display: block; inset: 0; background: var(--cover-layer); }
+  .heroPosterLayer .posterCrumbs .crumbs ol { text-shadow: none; }
+  .heroPosterCaptioned .heroCredit { bottom: 46px; font-size: 11.5px; font-weight: 500; color: #fff; text-shadow: none; }
+}
+
 /* hero.poster.leftCol (Bali; ListingHero adds .heroPosterLeft): the whole photo (heroPosterUncut) with nothing laid
    over it (no shade, no glow, no text shadow) and one left-aligned column: the region label, the H1 on two lines, the
    intro, the search bar (at most 440px) and the two buttons.
