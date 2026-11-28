@@ -15,6 +15,30 @@
 @media (min-width: 768px) { .td { padding-top: 60px; } }
 @media (min-width: 1024px) { .td { padding: 72px 0 7rem; } }
 @media (min-width: 1280px) { .td { --td-gap: 22px; } }
+/* One screen from 1024px (owner's request): the homepage settles with this section's top edge right under the solid
+   header (HomeAfterHero), so its top padding and the gaps between its blocks are smaller there; card and text sizes
+   are unchanged, and so are the card row's own paddings (room for the rank circle and the hover shadow). Was: 72px
+   top padding; tabs 10px under the swoosh; info line 6px, cards 10px, info strip 26.4px and buttons 35.2px below the
+   block above. Windows from about 930px tall fit it all, label to buttons (1920 × 945); shorter ones down to the info
+   strip (1440 × 800); under 700px the heading and the cards (1366 × 633). */
+@media (min-width: 1024px) {
+  .td { padding-top: 36px; }
+  .td .td-trust { margin-top: 20px; }
+  .td .td-trust + div { margin-top: 24px; }
+}
+@media (min-width: 1024px) and (max-height: 860px) {
+  .td { padding-top: 20px; }
+  .td .td-tabs { margin-top: calc(4px + var(--td-swoosh-drop)); }
+  .td .td-line { margin-top: 3px; }
+  .td .td-top + div { margin-top: 4px; }
+  .td .td-trust { margin-top: 8px; }
+}
+@media (min-width: 1024px) and (max-height: 700px) {
+  .td { padding-top: 14px; }
+  .td .td-tabs { margin-top: var(--td-swoosh-drop); }
+  .td .td-line { margin-top: 2px; }
+  .td .td-top + div { margin-top: 0; }
+}
 
 /* Centre glow: one soft sky-blue layer above the decorations (.td-deco: scenery, skyline, wave, plane) and below the
    content (.container-av, z 1, which also holds the Asia map, heading, tabs, cards and trust strip). Multiply keeps

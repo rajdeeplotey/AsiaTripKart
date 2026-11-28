@@ -387,9 +387,24 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
   // normally does (the first press has to be held back, so the pause lands SPACE_DOUBLE_MS after the press). Space in a
   // field, on a button or link (which it presses) or with a modifier key is left to the browser, and so is Space once
   // the page has scrolled half the hero away.
+  // The Left and Right arrow keys (owner's request) show the previous and next slide, like the Next button (the
+  // slideshow keeps playing, and the slide picked gets its full display time). Also only while the hero fills the
+  // screen and without a modifier key; left to the browser in a field and in widgets that use the arrows themselves
+  // (the search's suggestion list and calendar, the header menus, sliders).
   useEffect(() => {
     let pendingToggle: number | undefined;
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const t = e.target as HTMLElement | null;
+        if (t?.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="dialog"], [role="listbox"], [role="combobox"], [role="grid"], [role="slider"], [role="tablist"], [role="tab"], [role="menu"], [role="menubar"], [role="menuitem"], [role="radiogroup"], [role="option"]')) return;
+        const section = sectionRef.current;
+        if (!section || window.scrollY > section.offsetHeight / 2) return;
+        e.preventDefault();
+        if (e.key === 'ArrowRight') request(shownRef.current + 1, 'forward');
+        else request(shownRef.current - 1, 'back');
+        return;
+      }
       if (e.code !== 'Space' && e.key !== ' ') return;
       if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const t = e.target as HTMLElement | null;
@@ -415,7 +430,7 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
       window.removeEventListener('keydown', onKey);
       window.clearTimeout(pendingToggle);
     };
-  }, []);
+  }, [request]);
 
   // The search placeholder follows the slideshow (owner's request): it types the place in the photo, the name its copy
   // links to (Philippines, Japan, Maldives, Dubai, Singapore, Malaysia). It switches to the next slide's word as soon as
