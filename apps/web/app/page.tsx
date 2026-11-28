@@ -3,7 +3,7 @@ import { HandpickedDeals } from '@/components/HandpickedDeals';
 import { OffersThemedPasses } from '@/components/OffersThemedPasses';
 import { OFFERS } from '@/data/offers';
 import { Hero } from '@/components/home/Hero';
-import { HomeAfterHero } from '@/components/home/HomeAfterHero';
+import heroCss from '@/components/home/hero.module.css';
 import { PaymentSlider } from '@/components/home/PaymentSlider';
 import { PlanMyTrip } from '@/components/home/PlanMyTrip';
 import {
@@ -21,9 +21,8 @@ export default function HomePage() {
     <>
       <Hero />
       {/* Everything after the hero, as one block. From 768px it is drawn above the sticky hero, starts at the window's foot
-          and slides up over it as a rounded panel (hero.module.css .next), and the page settles with the first section
-          right under the header when it comes to rest just below the hero (HomeAfterHero). The sections inside are unchanged. */}
-      <HomeAfterHero>
+          and slides up over it as a rounded panel (hero.module.css .next). Plain browser scrolling (owner's request). */}
+      <div className={heroCss.next}>
         <TrendingDestinations />
         <div id="offers">
           <OffersThemedPasses offers={OFFERS} title="Offers For You" accent="For You" subtitle="Handpicked savings on holidays, hotels and experiences across Asia." viewAllHref="/offers" />
@@ -37,7 +36,7 @@ export default function HomePage() {
         <Stories />
         <PaymentSlider />
         <AppBanner />
-      </HomeAfterHero>
+      </div>
     </>
   );
 }
