@@ -399,6 +399,17 @@ export const heroSlides = [
   // the one below 768px. sizes: on a phone the photo fills the tall hero, so it is drawn 2.7–3.6 screen widths wide: ask
   // for that width there (as for Thailand), so phones get a sharp file. previousPhoto: the slide's earlier photo, kept on
   // purpose (owner's request), not used; switch back by replacing the line with the one in its "was:" note.
+  // was: { photo: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '55% 50%' },
+  // was (kept on purpose, owner's request): { photo: 'hero_dubai_downtown', previousPhoto: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '48% 10%', focusPhone: '45% 50%', sizes: '(max-width: 767px) 300vw, 100vw' },
+  // Now the owner's enhanced Burj Al Arab at dusk (public/DUBAI ENHANCED.jpg, 3840 × 2160), served as the file on disk
+  // (original: next/image unoptimized), with no layer over the whole photo (hero.module.css). focus 50% 55%, held by
+  // tipGuard so the mast's tip (5.8% down the file) stays 12px below the top on every window (HeroClient): the whole
+  // building, mast tip included, on the right and the sea behind the search bar; 72% 55% on phones, so the building is
+  // in view. Its headline shade was removed (owner's request: no shade behind any headline); the copy sits in the
+  // evening sky at the left. previousPhoto: 'hero_dubai_downtown' is kept on purpose, owner's request, not used:
+  // switch back by replacing this line with the one in its "was" note.
+  { photo: 'hero_dubai_burj_enhanced', previousPhoto: 'hero_dubai_downtown', name: 'Burj Al Arab', country: 'Dubai', destination: 'dubai', focus: '50% 55%', tipGuard: { y: 0.058, gap: 12 }, focusPhone: '72% 55%', sizes: '100vw', original: true,
+    copy: { label: 'Burj Al Arab · Dubai', lines: ['Evenings on the', 'Arabian *Gulf*'], font: 'reemKufi', size: 60, accent: '#FFC857', at: 'left', top: 0.32, fx: 'focus', link: { slug: 'dubai', name: 'Dubai' } } satisfies HeroCopy },
   // was: { photo: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '55% 50%' },
   // was (kept on purpose, owner's request): { photo: 'hero_maldives_lagoon', previousPhoto: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '60% 70%', focusPhone: '67% 50%', sizes: '(max-width: 767px) 356vw, 100vw' },
   //   (its file, public/MALDIVES.jpg, now holds the boat photo below; the beach-villas original is in git history and
@@ -413,17 +424,6 @@ export const heroSlides = [
   // replacing this line with the one in its "was" note.
   { photo: 'hero_maldives_boat', previousPhoto: 'hero_japan_lakes_enhanced', name: 'Maldives', country: '', destination: 'maldives', focus: '50% 35%', focusPhone: '48% 40%', sizes: '100vw', original: true,
     copy: { label: 'Indian Ocean', lines: ['The *Maldives*', 'is calling'], font: 'cormorant', size: 74, accent: '#FFE2A8', at: 'split', boat: { x: 0.48, y: 0.457, w: 0.06 }, fx: 'split', link: { slug: 'maldives', name: 'Maldives' } } satisfies HeroCopy },
-  // was: { photo: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '55% 50%' },
-  // was (kept on purpose, owner's request): { photo: 'hero_dubai_downtown', previousPhoto: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '48% 10%', focusPhone: '45% 50%', sizes: '(max-width: 767px) 300vw, 100vw' },
-  // Now the owner's enhanced Burj Al Arab at dusk (public/DUBAI ENHANCED.jpg, 3840 × 2160), served as the file on disk
-  // (original: next/image unoptimized), with no layer over the whole photo (hero.module.css). focus 50% 55%, held by
-  // tipGuard so the mast's tip (5.8% down the file) stays 12px below the top on every window (HeroClient): the whole
-  // building, mast tip included, on the right and the sea behind the search bar; 72% 55% on phones, so the building is
-  // in view. Its headline shade was removed (owner's request: no shade behind any headline); the copy sits in the
-  // evening sky at the left. previousPhoto: 'hero_dubai_downtown' is kept on purpose, owner's request, not used:
-  // switch back by replacing this line with the one in its "was" note.
-  { photo: 'hero_dubai_burj_enhanced', previousPhoto: 'hero_dubai_downtown', name: 'Burj Al Arab', country: 'Dubai', destination: 'dubai', focus: '50% 55%', tipGuard: { y: 0.058, gap: 12 }, focusPhone: '72% 55%', sizes: '100vw', original: true,
-    copy: { label: 'Burj Al Arab · Dubai', lines: ['Evenings on the', 'Arabian *Gulf*'], font: 'reemKufi', size: 60, accent: '#FFC857', at: 'left', top: 0.32, fx: 'focus', link: { slug: 'dubai', name: 'Dubai' } } satisfies HeroCopy },
   // Vietnam, Singapore and Malaysia: the owner's photos public/VEITNAM.jpg, public/SINGAPORE1.jpg and public/MALAYSIA.jpg,
   // served from 3200px copies in public/images/hero. Same fields as above (focus / focusPhone / sizes). previousPhoto is
   // kept on purpose (owner's request), not used: switch back by replacing the line with the one in its "was:" note.
