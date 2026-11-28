@@ -11,10 +11,10 @@
     radial-gradient(70% 30% at 50% 88%, color-mix(in srgb, var(--brand-gold) 8%, transparent), transparent 75%);
   padding: 48px 0 5.5rem; /* top: section edge to heading */
 }
-@media (min-width: 768px) { .td { --td-gap: 18px; } }
 @media (min-width: 768px) { .td { padding-top: 60px; } }
 @media (min-width: 1024px) { .td { padding: 72px 0 7rem; } }
-@media (min-width: 1280px) { .td { --td-gap: 22px; } }
+/* Card gaps: 14px on phones, 24px from 760px. */
+@media (min-width: 760px) { .td { --td-gap: 24px; } }
 /* One screen from 1024px (owner's request): the homepage settles with this section's top edge right under the solid
    header (HomeAfterHero), so its top padding and the gaps between its blocks are smaller there; card and text sizes
    are unchanged, and so are the card row's own paddings (room for the rank circle and the hover shadow). Was: 72px
@@ -243,12 +243,13 @@
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   touch-action: pan-x pan-y;
-  /* room for the rank circle above, the hover lift and shadow below, and focus rings at the sides */
-  padding: 20px 16px 28px;
+  /* room for the hover lift and keyboard ring above, the cards' shadow below (also the 30px gap to the bottom row),
+     and focus rings at the sides */
+  padding: 10px 16px 30px;
   margin-inline: -16px;
   scroll-padding-inline: 16px;
 }
-@media (min-width: 768px) {
+@media (min-width: 760px) {
   .td-row { padding-inline: 4px; margin-inline: -4px; scroll-padding-inline: 4px; }
 }
 /* Trackpads and mice: proximity snap, so a slow trackpad scroll is never pulled back mid-gesture. Touch keeps mandatory. */
@@ -264,22 +265,19 @@
   scroll-snap-stop: normal;
   container-type: inline-size;
 }
-@media (min-width: 768px) { .td-item { flex-basis: calc((100% - 2 * var(--td-gap)) / 3); } }
-@media (min-width: 1280px) { .td-item { flex-basis: calc((100% - 4 * var(--td-gap)) / 5); } }
+/* Three cards in view from 760px, four from 1200px, filling the container. */
+@media (min-width: 760px) { .td-item { flex-basis: calc((100% - 2 * var(--td-gap)) / 3); } }
+@media (min-width: 1200px) { .td-item { flex-basis: calc((100% - 3 * var(--td-gap)) / 4); } }
 
-/* Arch: a full semicircle on top (50cqw = half the card width), slightly rounded at the bottom.
-   Thin gold frame, a small white gap, then the photo. The photo box sets the card height: every card crops its image
-   the same way (1200 × 1840 template, 0.652), so names lettered into the photos line up across the row. */
+/* Arch: a full semicircle on top (50cqw = half the card width), 22px corners at the bottom. No frame: the card is the
+   photo, with one soft shadow under it. The photo box sets the card height (width × 1.45). */
 .td-card {
   position: relative;
   display: block;
-  padding: 5px;
-  border: 1px solid color-mix(in srgb, var(--brand-gold) 70%, transparent);
-  border-radius: 50cqw 50cqw 20px 20px;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+  border-radius: 50cqw 50cqw 22px 22px;
+  box-shadow: 0 26px 36px -28px rgba(0, 0, 0, 0.6);
   transition: transform 0.35s var(--ease-standard);
-  contain: layout; /* not paint: the rank circle sits half outside the card */
+  contain: layout;
 }
 /* The deeper hover shadow sits on a pseudo-element and fades in with opacity (box-shadow itself is never animated). */
 .td-card::after {
@@ -292,7 +290,7 @@
   transition: opacity 0.35s var(--ease-standard);
   pointer-events: none;
 }
-.td-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 50cqw 50cqw 20px 20px; }
+.td-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 50cqw 50cqw 22px 22px; }
 /* Hover lift and photo zoom only with a real mouse; touch screens get no hover transforms. */
 @media (hover: hover) and (pointer: fine) {
   .td-card:hover::after { opacity: 1; }
@@ -304,11 +302,11 @@
 
 .td-photo {
   position: relative;
-  aspect-ratio: 3 / 4.6;
+  aspect-ratio: 1 / 1.45;
   overflow: hidden;
   isolation: isolate;
   contain: layout paint;
-  border-radius: calc(50cqw - 6px) calc(50cqw - 6px) 15px 15px;
+  border-radius: 50cqw 50cqw 22px 22px;
   background: var(--line);
 }
 
@@ -328,31 +326,6 @@
 @media (prefers-reduced-motion: reduce) {
   .td-img { transition: none; transform: none; }
 }
-
-.td-rank {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  transform: translate(-50%, -50%);
-  border: 1.5px solid var(--brand-gold);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink-900);
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 2px 6px rgb(var(--ink-900-rgb) / 0.12);
-}
-/* Hovering (or keyboard-focusing) any card fills its rank circle with the theme orange (the 'heading' accent). */
-.td-rank { transition: background-color 0.25s var(--ease-standard), border-color 0.25s var(--ease-standard), color 0.25s var(--ease-standard); }
-@media (hover: hover) and (pointer: fine) {
-  .td-card:hover .td-rank { border-color: #D9620C; background: #D9620C; color: #fff; }
-}
-.td-card:focus-visible .td-rank { border-color: #D9620C; background: #D9620C; color: #fff; }
 
 .td-shade {
   position: absolute;
@@ -552,14 +525,14 @@
 @media (min-width: 1024px) { .td-side { display: block; } }
 @media (min-width: 1280px) { .td-flight { display: block; } }
 
-/* Keyboard browsing ring (Left/Right arrow keys, see TrendingDestinations): a thin solid line in the number-circle
-   orange around whichever card is current. Sits in the row's padding, so the row's overflow never clips it. */
+/* Keyboard browsing ring (Left/Right arrow keys, see TrendingDestinations): a thin solid orange line around whichever
+   card is current. Sits in the row's padding, so the row's overflow never clips it. */
 .td-card.is-key-on::before {
   content: '';
   position: absolute;
   inset: -3px;
-  z-index: 1; /* under the number circle (z 2) */
+  z-index: 1;
   border: 1.5px solid #D9620C;
-  border-radius: calc(50cqw + 3px) calc(50cqw + 3px) 23px 23px;
+  border-radius: calc(50cqw + 3px) calc(50cqw + 3px) 25px 25px;
   pointer-events: none;
 }

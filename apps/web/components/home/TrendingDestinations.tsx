@@ -128,14 +128,20 @@ export function TrendingDestinations() {
     };
   }, [row, readMetrics, applyEdges]);
 
-  /** Arrows: exactly one card from the card already being headed to, so fast double clicks never stop between cards. */
+  /**
+   * Arrows: one full view (as many cards as are in view: 4 on desktop) from the card already being headed to, so fast
+   * double clicks never stop between cards. The last press forward stops at the end of the list.
+   */
   const step = (dir: 1 | -1) => {
     if (!row) return;
     readMetrics();
     const { step: size, max } = metrics.current;
     if (!size) return;
+    const cs = getComputedStyle(row);
+    const inner = row.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    const perView = Math.max(1, Math.round((inner + (parseFloat(cs.columnGap) || 0)) / size));
     const base = target.current ?? Math.round(row.scrollLeft / size);
-    const next = Math.max(0, Math.min(Math.ceil(max / size), base + dir));
+    const next = Math.max(0, Math.min(Math.ceil(max / size), base + dir * perView));
     target.current = next;
     row.scrollTo({ left: Math.min(max, next * size), behavior: reduce ? 'auto' : 'smooth' });
   };
@@ -309,8 +315,7 @@ export function TrendingDestinations() {
           </p>
         </div>
 
-        {/* The line to the cards' number badges: 16px (10px margin + the row's 20px top padding - the badge's half height). */}
-        <div ref={stage} className="relative mt-[10px]">
+        <div ref={stage} className="td-stage relative">
           <button type="button" aria-label="Previous destinations" ref={prevBtn} disabled onClick={() => step(-1)} className={`${arrow} invisible opacity-0 left-1 lg:-left-5`}>
             <ChevronLeft aria-hidden className="h-5 w-5" />
           </button>
@@ -563,10 +568,9 @@ function Card({ d, rank, keyOn, onPoint }: { d: TrendingDestination; rank: numbe
     <li className="td-item" onPointerEnter={(e) => { if (e.pointerType === 'mouse') onPoint(); }}>
       <Link
         href={trendingHref(d)}
-        aria-label={`${d.name} – holidays from ${price} per person`}
+        aria-label={`${d.name} trips from ${price} per person`}
         className={`td-card group ${d.titleInImage ? 'is-poster' : ''} ${keyOn ? 'is-key-on' : ''}`}
       >
-        <span aria-hidden className="td-rank">{rank}</span>
         <div className="td-photo">
           {/* Card widths: a quarter of the container from 1200px (316px at most), a third of the row from 760px, ~70% of
               the screen on phones. The first five load eagerly, the rest lazily. Hover zoom: .td-img in the CSS (mouse only). */}
