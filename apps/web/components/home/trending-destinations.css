@@ -353,38 +353,26 @@
   .td-foot-end { margin-top: 16px; }
 }
 
-/* ---------- Asia watermark map behind the header and tabs (public/maps/asia-watermark.svg, from npm run gen:map) ----------
-   No names on the map, only small destination dots. Centred, whole, top edge ~30px above the heading, no mask (the SVG
-   has its own transparent margin, so Turkey and Japan stay whole). Width and height are set separately: the map is
-   stretched wider than its 1200:860 shape (~1.3x on tablet/desktop, a little on phones; the SVG uses
-   preserveAspectRatio=none) because the heading, subheading and tabs are only ~210-250px tall and the bottom edge
-   (Indonesia) has to end just below the tabs, clear of the cards' number badges. */
+/* ---------- Asia map (public/asia-map.svg): faint, in the top-right corner, behind everything ----------
+   Sized and placed in vw so it scales with the screen; it runs off the section's top and right edges (the section
+   clips it: overflow hidden on .td only, never on an ancestor of the sticky hero) and fades out completely before its
+   bottom edge. Hidden on phones. The previous watermark (public/maps/asia-watermark.svg) is no longer shown. */
 
-.td-top { position: relative; isolation: isolate; }
-
-.td-map {
+.td { overflow: hidden; }
+.td-asia {
   position: absolute;
-  z-index: -1;
-  top: -30px;
-  left: 50%;
-  width: 94vw; /* phones */
-  height: 250px;
-  transform: translateX(-50%);
-  opacity: 0.2;
+  z-index: 0; /* the content (.container-av) sits above at z 1 */
+  top: -5vw;
+  right: -7.9vw;
+  width: 55.6vw;
+  aspect-ratio: 1000 / 632;
+  background: url(/asia-map.svg) center / contain no-repeat;
+  opacity: 0.7;
   pointer-events: none;
-  user-select: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 80%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 80%);
 }
-.td-map img { display: block; width: 100%; height: 100%; object-fit: fill; }
-
-/* From ~400px the subheading fits on one line, so the header is shorter and the map must be too. */
-@media (min-width: 400px) { .td-map { width: 92vw; height: 222px; } }
-@media (min-width: 768px) { .td-map { width: 400px; height: 222px; opacity: 0.35; } }
-@media (min-width: 1024px) {
-  .td-map { width: clamp(410px, 9.6vw + 312px, 450px); height: clamp(226px, 5.3vw + 172px, 248px); }
-}
-
-/* Dark theme (tokens.css, behind a flag): lighter lines at a lower opacity. */
-:root[data-theme='dark'] .td-map { opacity: 0.22; filter: brightness(1.5) saturate(0.6); }
+@media (max-width: 759px) { .td-asia { display: none; } }
 
 /* ---------- Decorations (never above content, never interactive) ---------- */
 

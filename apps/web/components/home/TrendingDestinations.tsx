@@ -267,17 +267,14 @@ export function TrendingDestinations() {
   }, [keyOn, row, reduce]);
 
   return (
-    <section aria-labelledby="td-title" className="td relative overflow-x-clip [font-family:var(--aj-sans),var(--font-body)]">
+    <section aria-labelledby="td-title" className="td [font-family:var(--aj-sans),var(--font-body)]">
       <TrendingBackdrop />
+      {/* The pale Asia map (public/asia-map.svg), top-right, fading downward; the section clips it. */}
+      <div aria-hidden className="td-asia" />
 
       <div className="container-av relative z-[1]">
         {/* Header on the left, tabs on the right, bottom-aligned with the line under the heading. */}
         <div className="td-top">
-          {/* Whole map at its real 1200:860 shape, centred behind the header. No names on it, only small destination dots. */}
-          <div className="td-map" aria-hidden>
-            <Image src="/maps/asia-watermark.svg" alt="" width={1200} height={860} unoptimized />
-          </div>
-
           <TrendingHeader />
 
           {/* Plain words; data-label reserves the bold width, so the row never shifts when the active tab changes. */}
