@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TRENDING, TRENDING_INCLUDED, TRENDING_TABS, trendingHref, type TrendingDestination } from '@/data/trending';
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
+import { headingSans } from './trending-fonts';
 import { nameFont } from './trending-name-fonts';
 import './trending-destinations.css';
 
@@ -364,7 +365,7 @@ const TrendingHeader = memo(function TrendingHeader() {
   return (
     <header className="td-head">
       <p className="td-kick">This week&rsquo;s top picks</p>
-      <h2 id="td-title" className="td-title">
+      <h2 id="td-title" className={`td-title ${headingSans.variable}`}>
         Where travellers are <span className="td-title-accent">heading</span>
       </h2>
       {/* The week's most-booked note and what every package includes. */}

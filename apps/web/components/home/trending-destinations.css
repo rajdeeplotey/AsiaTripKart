@@ -46,18 +46,21 @@
 }
 .td-kick::before { content: ''; flex-shrink: 0; width: 34px; height: 1.5px; background: currentColor; }
 
-/* Marcellus, the hero's headline font (app's --font-marcellus): upright, one line from 760px. */
+/* Be Vietnam Pro 600 (trending-fonts.ts, --td-heading-font). Phones: the earlier mobile size (32–34px), may wrap onto
+   two balanced lines; from 760px one line, 34px growing to 47px. "heading" is upright, in the accent orange. */
 .td-title {
   margin: 12px 0 8px;
-  font-family: var(--font-marcellus), Georgia, serif;
+  font-family: var(--td-heading-font), system-ui, sans-serif;
   font-size: clamp(32px, 4.5vw, 54px);
-  font-weight: 400;
+  font-weight: 600;
   font-style: normal;
-  line-height: 1.1;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
   color: var(--td-ink);
+  text-wrap: balance;
 }
-@media (min-width: 760px) { .td-title { white-space: nowrap; } }
-.td-title-accent { color: var(--td-accent); }
+@media (min-width: 760px) { .td-title { font-size: clamp(34px, 3.3vw, 47px); white-space: nowrap; } }
+.td-title-accent { color: var(--td-accent); white-space: nowrap; }
 
 .td-line {
   margin: 0;
