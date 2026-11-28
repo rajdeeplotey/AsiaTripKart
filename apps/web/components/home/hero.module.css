@@ -1,9 +1,7 @@
 /* Homepage hero (HeroClient.tsx): the 768px+ "one line, low centre" layout, and the phone offer (below 768px). */
 
-/* The even layer over the photo and a slide's headline shade are desktop-only (from 768px, see below); phones keep their
-   own look. */
-.layer,
-.headlineShade {
+/* The even layer over the photo is desktop-only (from 768px, see below); phones keep their own look. */
+.layer {
   display: none;
 }
 
@@ -16,10 +14,12 @@
    sizes, so nothing moves after the page loads. */
 @media (min-width: 768px) {
   .hero {
+    /* The size of the former one-line headline. It is no longer drawn (each slide has its own copy block, .copy below),
+       but El Nido's photo framing (topGuard, through --copy-top) was set from it, so it stays to keep that framing. */
     --h1-fs: clamp(26px, 2.5vw, 48px);
     --bar-h: 60px; /* 7px padding + 46px button + 7px padding, on tablets and desktops */
-    /* The headline's top, plus 8px of air, measured up from the hero's foot: the stack below it (trust row, dots, chips,
-       search pill and their gaps, about 242px) plus its one line. A slide's topGuard.keepAbove uses it (HeroClient). */
+    /* The former headline's top, plus 8px of air, measured up from the hero's foot: the stack below it (trust row, dots,
+       chips, search pill and their gaps, about 242px) plus its one line. A slide's topGuard.keepAbove uses it (HeroClient). */
     --copy-top: calc(250px + var(--h1-fs) * 1.15);
     /* The one even layer's strength (owner's choice; change it here only). */
     --hero-layer: 0.3;
@@ -73,35 +73,10 @@
     .layer {
     display: none;
   }
-  /* A slide's headline shade (lib/content.ts headlineShade; Dubai): one soft black ellipse behind the headline, the search
-     pill and the chips only, reaching about 60px above them, 110px to each side and 30px below, fading to nothing at its
-     own edges (closest-side), so it has no visible edge. It sits in the photo's box, so it moves with the photo. Placed
-     from the hero's foot like the group itself: the chips end about 121px up (--group-foot) and the headline's top is
-     about 243px + its line up (--group-head); the group is about 740px wide (the search pill). */
-  .headlineShade {
-    display: block;
-    --group-foot: 121px;
-    --group-head: calc(243px + var(--h1-fs) * 1.15);
-    position: absolute;
-    left: 0;
-    right: 0;
-    /* A slide may give its own strength and reach (HeroClient: --shade-strength, --shade-side, --shade-below); the
-       defaults are 0.34, 110px and 30px; it always reaches 60px above the headline. */
-    bottom: calc(var(--group-foot) - var(--shade-below, 30px));
-    height: calc(var(--group-head) - var(--group-foot) + 60px + var(--shade-below, 30px));
-    width: calc(min(747px, 92%) + 2 * var(--shade-side, 110px));
-    margin-inline: auto;
-    background: radial-gradient(closest-side, rgba(0, 0, 0, var(--shade-strength, 0.34)), rgba(0, 0, 0, 0));
-    pointer-events: none;
+  /* Petronas Twin Towers (Malaysia): a lighter layer than --hero-layer (owner's request, was 0.3). */
+  .slide[data-photo='hero_malaysia_petronas'] .layer {
+    opacity: 0.2;
   }
-
-  /* One line at every width: it never wraps, the clamp shrinks it instead. */
-  .group h1 {
-    font-size: var(--h1-fs);
-    line-height: 1.15;
-    white-space: nowrap;
-  }
-
   /* Popular chips: a simple dark fill and a thin white border so they read as buttons; no blur, no shadow (the
      component's own backdrop darkening is switched off here too, on the chips and the "Popular:" label). */
   .search a[href^='/packages?destination='] {
@@ -487,5 +462,190 @@
   }
   .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) .offer svg {
     filter: none;
+  }
+}
+
+/* ---------- The per-slide copy block (HeroClient: label, two-line headline, link) ----------
+   Each slide's own text, headline font (--hf, --fw), accent (--acc) and size at a 1920px window (--size), set by
+   HeroClient. Nothing behind or on the text: no shade, no box, no blur, no text shadow; each block is placed on a calm,
+   darker part of its photo. The label and the link keep the site's font. */
+.copy {
+  --fs: clamp(30px, 8.6vw, 34px);
+  color: #fff;
+  text-shadow: none;
+}
+.eb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.eb::before {
+  content: '';
+  flex: none;
+  width: 34px;
+  height: 2px;
+  background: var(--acc);
+}
+.hl {
+  margin: 0;
+  color: #fff; /* the site's own h1 colour is dark */
+  font-family: var(--hf);
+  font-weight: var(--fw);
+  font-size: var(--fs);
+  line-height: 1.08;
+}
+.hl em {
+  font-style: normal;
+  color: var(--acc);
+}
+/* Each headline line: one line, never wrapped. The rise and split entrances slide a line out from behind its own edge. */
+.ln {
+  display: block;
+  white-space: nowrap;
+}
+.copy:is([data-fx='rise'], [data-fx='split']) .ln {
+  overflow: hidden;
+  padding-block: 0.04em 0.08em;
+}
+.li {
+  display: inline-block;
+}
+.go {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--acc);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  transition: border-color 200ms ease;
+}
+.go:hover {
+  border-bottom-color: #fff;
+}
+.go:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+/* Before its entrance (the first slide waits for its photo) the block is not shown; without scripts it simply shows. */
+@media (scripting: enabled) {
+  .copy[data-pending] {
+    visibility: hidden;
+  }
+}
+
+/* Phones (below 768px): every block centred, in the flow between the search bar and the offer (HeroClient), 30–34px,
+   two lines; the Maldives line as two centred lines. The label may wrap; its accent line on both sides, shorter. */
+@media (max-width: 767.98px) {
+  .copyLayer {
+    width: 100%;
+    padding-block: 12px;
+  }
+  .copy {
+    text-align: center;
+  }
+  .eb {
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    text-wrap: balance;
+  }
+  .eb::before,
+  .eb::after {
+    content: '';
+    flex: none;
+    width: 20px;
+    height: 2px;
+    background: var(--acc);
+  }
+  .go {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+}
+
+/* 768px and up: the block lies over the whole hero, in the content column (.copyBox: the column's content box, the
+   hero's full height); HeroClient sets its top (--y) from the search bar and the hero's height, or for the split line
+   the boat's place (--l-end, --r-start, --by). The headline scales with the window: 60% of its 1920px size at the
+   least, its full size at the most. */
+@media (min-width: 768px) {
+  .copyLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .copyBox {
+    position: relative;
+    height: 100%;
+  }
+  .copy {
+    --fs: clamp(calc(var(--size) * 0.6px), calc(var(--size) * 100vw / 1905), calc(var(--size) * 1px));
+    position: absolute;
+    top: var(--y, 40%);
+    left: 0;
+    max-width: 640px;
+    pointer-events: auto;
+  }
+  /* Centred (El Nido, and any slide without its own copy): an accent line on both sides of the label. */
+  .copy[data-at='low-centre'] {
+    right: 0;
+    width: max-content;
+    max-width: min(900px, 100%);
+    margin-inline: auto;
+    text-align: center;
+  }
+  .copy[data-at='low-centre'] .eb {
+    justify-content: center;
+  }
+  .copy[data-at='low-centre'] .eb::after {
+    content: '';
+    flex: none;
+    width: 34px;
+    height: 2px;
+    background: var(--acc);
+  }
+  /* Split around the boat (Maldives): the left half ends --l-end from the column's left edge, the right half starts at
+     --r-start, both centred on the boat's line (--by). The label sits over the left half (right-aligned, its accent
+     line after it); the link under the right half. */
+  .copy[data-at='split'] {
+    inset: 0;
+    max-width: none;
+    pointer-events: none;
+  }
+  .copy[data-at='split'] .ln {
+    position: absolute;
+    top: var(--by);
+    translate: 0 -50%;
+  }
+  .copy[data-at='split'] .ln:first-child {
+    right: calc(100% - var(--l-end));
+  }
+  .copy[data-at='split'] .ln:last-child {
+    left: var(--r-start);
+  }
+  .copy[data-at='split'] .eb {
+    position: absolute;
+    right: calc(100% - var(--l-end));
+    top: calc(var(--by) - var(--fs) * 0.6 - 14px);
+    translate: 0 -100%;
+    margin: 0;
+    flex-direction: row-reverse;
+  }
+  .copy[data-at='split'] .go {
+    position: absolute;
+    left: var(--r-start);
+    top: calc(var(--by) + var(--fs) * 0.6 + 18px);
+    margin: 0;
+    pointer-events: auto;
   }
 }

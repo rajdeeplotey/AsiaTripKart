@@ -74,7 +74,7 @@ function resultsUrl({ destinationId, destinationText, when, travellers }: Search
   return `/packages?${parts.join('&')}`;
 }
 
-export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => void }) {
+export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; until?: number | null } }) {
   const router = useRouter();
   const [search, setSearch] = useState<SearchState>(INITIAL_SEARCH);
   const [openField, setOpenField] = useState<SearchField | null>(null);
@@ -251,7 +251,7 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
               onSelect={(item: DestinationSuggestion) => chooseDestination(item.id, item.name)}
               onOpen={() => setOpenField('where')}
               onClose={() => setOpenField(null)}
-              onWordChange={onWordChange}
+              typed={typed}
             />
           </div>
           {/* In exact-dates mode the wide calendar anchors to the bar rather than this column. */}
@@ -290,7 +290,7 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
             <>
               {search.destinationText}
               {!search.destinationText && <span className="sr-only">Search destinations</span>}
-              <TypewriterPlaceholder active={!search.destinationText} paused={!!sheet} onWordChange={onWordChange} className="block text-[14px]" />
+              <TypewriterPlaceholder active={!search.destinationText} paused={!!sheet} word={typed?.word} wordMs={typed?.ms} wordUntil={typed?.until} className="block text-[14px]" />
             </>,
           )}
           <div className="grid grid-cols-2 gap-1.5">
@@ -342,6 +342,7 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
               }}
               onOpen={() => {}}
               onClose={closeSheet}
+              typed={typed}
             />
           )}
           {sheet === 'when' && <WhenContent stacked value={search.when} onChange={(when) => setSearch((s) => ({ ...s, when }))} />}

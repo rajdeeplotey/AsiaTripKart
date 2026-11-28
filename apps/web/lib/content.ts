@@ -327,8 +327,43 @@ export const stories = [
 // `destination`: the site destination (data/destinations) the photo shows; the phone hero sells its real trips. null
 // when the site has no destination for it (Taj Mahal: no India-wide page), and the hero shows its general fallback.
 // `focus` is the photo's subject (CSS object-position), so narrow screens crop around it rather than the centre.
+// `copy`: the slide's own text block on the photo (HeroClient): a small label, a two-line headline (the word between
+// *asterisks* in the accent colour), the headline font (hero-fonts.ts), its size at a 1920px window, where it sits
+// (`at`, see HeroCopy) and its entrance (`fx`). `link` names the country page for "Explore <name> trips"; it is shown
+// only when that page exists (Hero.tsx). A slide without `copy` gets the brand block (heroCopy below).
+export type HeroCopy = {
+  label: string;
+  lines: [string, string];
+  font: 'marcellus' | 'shippori' | 'cormorant' | 'reemKufi' | 'outfit' | 'elMessiri';
+  size: number;
+  accent: string;
+  /** low-centre: centred, ending 34px above the search bar. left: at the content column's left edge, its top at `top`
+   *  of the hero's height. left-low: at the left edge, ending `gap` px above the search bar. split: one line split
+   *  around the boat in the photo (`boat`: its centre and width as fractions of the photo file). */
+  at: 'low-centre' | 'left' | 'left-low' | 'split';
+  top?: number;
+  gap?: number;
+  boat?: { x: number; y: number; w: number };
+  fx: 'rise' | 'left' | 'split' | 'focus' | 'settle' | 'wipe';
+  link?: { slug: string; name: string };
+};
+/** A slide's copy block; a slide with none gets the brand line for its country, placed and animated as El Nido's. */
+export function heroCopy(s: { name: string; country: string; destination: string | null; copy?: HeroCopy }): HeroCopy {
+  if (s.copy) return s.copy;
+  const country = s.country || s.name;
+  return {
+    label: [s.name, s.country].filter(Boolean).join(' · '),
+    lines: [`Discover *${country},*`, 'Crafted Around You'],
+    font: 'marcellus',
+    size: 58,
+    accent: '#FEB112',
+    at: 'low-centre',
+    fx: 'rise',
+    ...(s.destination ? { link: { slug: s.destination, name: country } } : {}),
+  };
+}
 export const heroSlides = [
-  // Same order as TYPEWRITER_WORDS, so the first word typed matches the photo already on screen.
+  // The hero's search placeholder types each slide's country (copy.link.name) while that slide shows (HeroClient).
   // The owner's Thailand cover (cover images/thailandcover.png, 1672 × 941): focus 50% 42% keeps the sun and the beach
   // between the islands in view; wide, short screens lose sky and the lower water. previousPhoto: the slide's earlier
   // photo, kept on purpose (owner's request), not used; switch back by setting photo: 'phiphi' and focus: '50% 50%'.
@@ -347,14 +382,16 @@ export const heroSlides = [
   // above the headline (HeroClient); 50% 60% on phones.
   // original: served as the file on disk, untouched (next/image unoptimized: no resize, no re-encode), so it is as sharp
   // as the owner's file; sizes stays 100vw (the browser gets the one file whatever the size).
-  { photo: 'hero_el_nido', previousPhoto: 'hero_el_nido_enhanced', name: 'El Nido', country: 'Philippines', destination: 'thailand', focus: '50% 32%', topGuard: { y: 0.106, max: 0.43, keepAbove: 0.582 }, focusPhone: '50% 60%', sizes: '100vw', original: true },
+  { photo: 'hero_el_nido', previousPhoto: 'hero_el_nido_enhanced', name: 'El Nido', country: 'Philippines', destination: 'thailand', focus: '50% 32%', topGuard: { y: 0.106, max: 0.43, keepAbove: 0.582 }, focusPhone: '50% 60%', sizes: '100vw', original: true,
+    copy: { label: 'El Nido · Philippines', lines: ['Discover *Asia,*', 'Crafted Around You'], font: 'marcellus', size: 58, accent: '#FEB112', at: 'low-centre', fx: 'rise', link: { slug: 'philippines', name: 'Philippines' } } satisfies HeroCopy },
   // was (kept on purpose, owner's request): { photo: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '45% 100%' },
   // Now the owner's enhanced Mount Fuji (public/JAPAN1 ENHANCED.jpg, 3840 × 2160), served as the file on disk
   // (original: next/image unoptimized), with no layer over the whole photo (hero.module.css). focus 50% 62%: the whole
   // mountain and its snow cap above the headline, the copy on the dark hills and orange trees, the lake on the right;
   // 50% 60% on phones. previousPhoto: 'hero_japan' is kept on purpose, owner's request, not used: switch back by
   // replacing this line with the one in its "was" note.
-  { photo: 'hero_japan_fuji_enhanced', previousPhoto: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '50% 62%', focusPhone: '50% 60%', sizes: '100vw', original: true },
+  { photo: 'hero_japan_fuji_enhanced', previousPhoto: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '50% 62%', focusPhone: '50% 60%', sizes: '100vw', original: true,
+    copy: { label: 'Mount Fuji · Japan', lines: ['Autumn at the foot', 'of Mount *Fuji*'], font: 'shippori', size: 60, accent: '#FFB7CD', at: 'left', top: 0.48, fx: 'left', link: { slug: 'japan', name: 'Japan' } } satisfies HeroCopy },
   // Removed from the hero (owner's request); kept here so it can come back in one line:
   // { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', destination: null, focus: '50% 50%' },
   // Maldives, Dubai and Singapore: the owner's photos (public/MALDIVES.jpg, public/DUBAI.jpg, public/singapore.jpg; the two
@@ -371,26 +408,30 @@ export const heroSlides = [
   // turquoise reef water with a white trail. Served as the file on disk (original: next/image unoptimized), with no layer
   // over the whole photo (hero.module.css). Caption just "Maldives" (no country). focus 50% 35%: the boat in the centre
   // just above the headline, its trail running down behind the headline and the search bar; 48% 40% on phones.
-  // headlineShade: one soft shade behind the headline group only (the trail and pale water sit there); it moves with
-  // this photo. previousPhoto: 'hero_japan_lakes_enhanced' is kept on purpose, owner's request, not used: switch back by
+  // Its headline shade was removed (owner's request: no shade behind any headline); the copy is split around the boat.
+  // previousPhoto: 'hero_japan_lakes_enhanced' is kept on purpose, owner's request, not used: switch back by
   // replacing this line with the one in its "was" note.
-  { photo: 'hero_maldives_boat', previousPhoto: 'hero_japan_lakes_enhanced', name: 'Maldives', country: '', destination: 'maldives', focus: '50% 35%', focusPhone: '48% 40%', sizes: '100vw', original: true, headlineShade: true },
+  { photo: 'hero_maldives_boat', previousPhoto: 'hero_japan_lakes_enhanced', name: 'Maldives', country: '', destination: 'maldives', focus: '50% 35%', focusPhone: '48% 40%', sizes: '100vw', original: true,
+    copy: { label: 'Indian Ocean', lines: ['The *Maldives*', 'is calling'], font: 'cormorant', size: 74, accent: '#FFE2A8', at: 'split', boat: { x: 0.48, y: 0.457, w: 0.06 }, fx: 'split', link: { slug: 'maldives', name: 'Maldives' } } satisfies HeroCopy },
   // was: { photo: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '55% 50%' },
   // was (kept on purpose, owner's request): { photo: 'hero_dubai_downtown', previousPhoto: 'hero_dubai', name: 'Dubai skyline', country: 'UAE', destination: 'dubai', focus: '48% 10%', focusPhone: '45% 50%', sizes: '(max-width: 767px) 300vw, 100vw' },
   // Now the owner's enhanced Burj Al Arab at dusk (public/DUBAI ENHANCED.jpg, 3840 × 2160), served as the file on disk
   // (original: next/image unoptimized), with no layer over the whole photo (hero.module.css). focus 50% 55%, held by
   // tipGuard so the mast's tip (5.8% down the file) stays 12px below the top on every window (HeroClient): the whole
   // building, mast tip included, on the right and the sea behind the search bar; 72% 55% on phones, so the building is
-  // in view. headlineShade: one soft shade behind the headline group only (the sunset band sits behind the headline);
-  // it moves with this photo. previousPhoto: 'hero_dubai_downtown' is kept on purpose, owner's request, not used:
+  // in view. Its headline shade was removed (owner's request: no shade behind any headline); the copy sits in the
+  // evening sky at the left. previousPhoto: 'hero_dubai_downtown' is kept on purpose, owner's request, not used:
   // switch back by replacing this line with the one in its "was" note.
-  { photo: 'hero_dubai_burj_enhanced', previousPhoto: 'hero_dubai_downtown', name: 'Burj Al Arab', country: 'Dubai', destination: 'dubai', focus: '50% 55%', tipGuard: { y: 0.058, gap: 12 }, focusPhone: '72% 55%', sizes: '100vw', original: true, headlineShade: true },
+  { photo: 'hero_dubai_burj_enhanced', previousPhoto: 'hero_dubai_downtown', name: 'Burj Al Arab', country: 'Dubai', destination: 'dubai', focus: '50% 55%', tipGuard: { y: 0.058, gap: 12 }, focusPhone: '72% 55%', sizes: '100vw', original: true,
+    copy: { label: 'Burj Al Arab · Dubai', lines: ['Evenings on the', 'Arabian *Gulf*'], font: 'reemKufi', size: 60, accent: '#FFC857', at: 'left', top: 0.32, fx: 'focus', link: { slug: 'dubai', name: 'Dubai' } } satisfies HeroCopy },
   // Vietnam, Singapore and Malaysia: the owner's photos public/VEITNAM.jpg, public/SINGAPORE1.jpg and public/MALAYSIA.jpg,
   // served from 3200px copies in public/images/hero. Same fields as above (focus / focusPhone / sizes). previousPhoto is
   // kept on purpose (owner's request), not used: switch back by replacing the line with the one in its "was:" note.
   // The Vietnam photo's exact location is to be confirmed by the owner, so its caption names no site.
   // was: { photo: 'hero_vietnam', name: 'Lan Ha Bay', country: 'Vietnam', destination: 'vietnam', focus: '60% 50%' },
-  { photo: 'hero_vietnam_temple', previousPhoto: 'hero_vietnam', name: 'Temple below limestone cliffs', country: 'Vietnam', destination: 'vietnam', focus: '50% 68%', focusPhone: '52% 50%', sizes: '(max-width: 767px) 280vw, 100vw' },
+  // Removed from the hero for now (owner's request); kept so it can come back in one line (and 'Vietnam' back in
+  // TYPEWRITER_WORDS, lib/search-config.ts):
+  // { photo: 'hero_vietnam_temple', previousPhoto: 'hero_vietnam', name: 'Temple below limestone cliffs', country: 'Vietnam', destination: 'vietnam', focus: '50% 68%', focusPhone: '52% 50%', sizes: '(max-width: 767px) 280vw, 100vw' },
   // first owner's photo (public/singapore.jpg), kept too: previousPhoto: 'hero_singapore_marina_bay', focus: '40% 44%', focusPhone: '16% 50%', sizes: '(max-width: 767px) 267vw, 100vw'
   // was: { photo: 'hero_singapore', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '48% 50%' },
   // was (kept on purpose, owner's request): { photo: 'hero_singapore_aerial', previousPhoto: 'hero_singapore_marina_bay', name: 'Marina Bay Sands', country: 'Singapore', destination: 'singapore', focus: '50% 8%', focusPhone: '64% 50%', sizes: '(max-width: 767px) 259vw, 100vw' },
@@ -416,10 +457,12 @@ export const heroSlides = [
   // on the dark forest). Same destination and display time as the Singapore slide. focus 50% 40%: the waterfall down
   // the centre, its top ring below the header, its glowing pool behind the search bar; 52% 45% on phones. Its bright
   // roof sits behind the header, so this slide has a stronger, taller top shade (hero.module.css).
-  { photo: 'hero_singapore_jewel_enhanced', name: 'Jewel Changi Airport', country: 'Singapore', destination: 'singapore', focus: '50% 40%', focusPhone: '52% 45%', sizes: '100vw', original: true },
+  { photo: 'hero_singapore_jewel_enhanced', name: 'Jewel Changi Airport', country: 'Singapore', destination: 'singapore', focus: '50% 40%', focusPhone: '52% 45%', sizes: '100vw', original: true,
+    copy: { label: 'Jewel Changi · Singapore', lines: ['A *waterfall*', 'under a glass sky'], font: 'outfit', size: 60, accent: '#F0B4FF', at: 'left-low', gap: 55, fx: 'settle', link: { slug: 'singapore', name: 'Singapore' } } satisfies HeroCopy },
   // Last, after Singapore, as the typewriter's last word (lib/search-config.ts). `country` holds the city here so the
   // caption reads "Petronas Twin Towers, Kuala Lumpur"; the typewriter word "Malaysia" matches it by its destination.
-  { photo: 'hero_malaysia_petronas', name: 'Petronas Twin Towers', country: 'Kuala Lumpur', destination: 'malaysia', focus: '50% 0%', focusPhone: '51% 50%', sizes: '(max-width: 767px) 301vw, 100vw' },
+  { photo: 'hero_malaysia_petronas', name: 'Petronas Twin Towers', country: 'Kuala Lumpur', destination: 'malaysia', focus: '50% 0%', focusPhone: '51% 50%', sizes: '(max-width: 767px) 301vw, 100vw',
+    copy: { label: 'Petronas Twin Towers · Malaysia', lines: ['Twin towers over', 'Kuala *Lumpur*'], font: 'elMessiri', size: 50, accent: '#FFD98A', at: 'left', top: 0.48, fx: 'wipe', link: { slug: 'malaysia', name: 'Malaysia' } } satisfies HeroCopy },
 ];
 
 // DEMO VALUES: replace with the real figures before launch. The IATA number is an obvious placeholder on purpose.

@@ -4,17 +4,23 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { heroSlides, heroTrust } from '@/lib/content';
+import { heroCopy, heroSlides, heroTrust, type HeroCopy } from '@/lib/content';
 import { photo } from '@/lib/images';
 import { inr } from '@/lib/trips';
 import { HeroSearch } from '@/components/search/HeroSearch';
 import { HeroTrustBar } from './HeroTrustBar';
+import { HERO_FONTS } from './hero-fonts';
 import css from './hero.module.css';
 
-const ROTATE_MS = 10000;
+/** Every slide's display time (the search placeholder types each slide's country within it). */
+const ROTATE_MS = 6000;
+/** Space: a second press within this time scrolls down instead of pausing (the keyboard handler below). */
+const SPACE_DOUBLE_MS = 350;
 /** The slide-over between photos: its length and easing (the new photo covers the old one in this time). */
 const MOVE_MS = 1000;
 const MOVE_EASE = 'cubic-bezier(.65, .02, .2, 1)';
+/** How far into a move the dots, caption and data-slide switch to the new slide (and the autoplay re-arms). */
+const CAPTION_AT = 0.45;
 /** A move between two slides; dir 1: the new photo comes in from the right (forward), -1: from the left (back). */
 type Move = { from: number; to: number; dir: 1 | -1 };
 /** Phone swipe: the least horizontal travel that counts, and it must be clearly more sideways than up or down. */
@@ -23,6 +29,68 @@ const PHONE_QUERY = '(max-width: 767px)';
 
 /** One slide's offer on phones, computed on the server from its destination's real packages (Hero.tsx). */
 export type HeroOffer = { name: string; href: string; count: number; minPrice: number };
+/** A slide's "Explore <name> trips" link, given by Hero.tsx only when that destination page exists. */
+export type HeroLink = { href: string; name: string };
+
+/* ---------- The per-slide copy block (label, two-line headline, link) ----------
+   Each slide has its own text, headline font, accent colour, place on the photo and entrance (lib/content.ts `copy`).
+   Only one block exists at a time. When a slide change starts, the block fades out (300ms); about 620ms into the
+   1000ms slide-over the new slide's block is put in its place and plays its entrance, so the words arrive as the photo
+   settles. Entrances animate only transform, opacity, clip-path, filter and letter-spacing, with the Web Animations
+   API (fill: backwards, so nothing stays on the elements once they end). */
+const COPY_IN_MS = 620;
+const COPY_OUT_MS = 300;
+const COPY_EASE = 'cubic-bezier(.2, .7, .2, 1)';
+
+/** "Discover *Asia,*": the text, with the word between asterisks in <em> (the slide's accent colour). */
+function CopyLine({ text }: { text: string }) {
+  return <>{text.split('*').map((part, k) => (part ? k % 2 ? <em key={k}>{part}</em> : part : null))}</>;
+}
+
+/** Plays a block's entrance: its own one from 768px, one fade-up for every slide on phones, a 200ms fade with reduced
+ *  motion (the Maldives line then simply appears in place). */
+function enterCopy(block: HTMLElement, fx: HeroCopy['fx']) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    block.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'linear', fill: 'backwards' });
+    return;
+  }
+  const o = { fill: 'backwards', easing: COPY_EASE } as const;
+  if (window.matchMedia(PHONE_QUERY).matches) {
+    block.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { ...o, duration: 600 });
+    return;
+  }
+  const eb = block.querySelector<HTMLElement>('[data-eb]');
+  const lines = [...block.querySelectorAll<HTMLElement>('[data-li]')];
+  const fade = (el: HTMLElement | null, duration: number, delay = 0) => el?.animate([{ opacity: 0 }, { opacity: 1 }], { ...o, duration, delay });
+  if (fx === 'rise') {
+    eb?.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { ...o, duration: 600 });
+    lines.forEach((el, k) => el.animate([{ transform: 'translateY(115%)' }, { transform: 'none' }], { ...o, duration: 900, delay: 120 + k * 140 }));
+  } else if (fx === 'left') {
+    [eb, ...lines].forEach((el, k) =>
+      el?.animate([{ opacity: 0, transform: 'translateX(-70px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { ...o, duration: 900, delay: k * 130 }),
+    );
+  } else if (fx === 'split') {
+    // The two halves are one line: same start, same length, opening outward from behind the boat.
+    const t = { ...o, duration: 1300, delay: 150, easing: 'cubic-bezier(.2, .75, .2, 1)' };
+    lines[0]?.animate([{ transform: 'translateX(105%)' }, { transform: 'none' }], t);
+    lines[1]?.animate([{ transform: 'translateX(-105%)' }, { transform: 'none' }], t);
+    fade(eb, 600, 700);
+  } else if (fx === 'focus') {
+    fade(eb, 700);
+    lines.forEach((el, k) =>
+      el.animate([{ opacity: 0, letterSpacing: '.22em', filter: 'blur(10px)' }, { opacity: 1, letterSpacing: '0em', filter: 'blur(0)' }], { ...o, duration: 1200, delay: 100 + k * 160 }),
+    );
+  } else if (fx === 'wipe') {
+    fade(eb, 500);
+    lines.forEach((el, k) =>
+      el.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { ...o, duration: 1000, delay: 120 + k * 200, easing: 'cubic-bezier(.6, .05, .3, 1)' }),
+    );
+  } else {
+    // settle: the whole block, from slightly large.
+    block.animate([{ opacity: 0, transform: 'scale(1.1)' }, { opacity: 1, transform: 'none' }], { ...o, duration: 1300 });
+  }
+  block.querySelector<HTMLElement>('[data-go]')?.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { ...o, duration: 600, delay: 900 });
+}
 
 /* Readability (owner's request): from 768px one flat, even black layer over the whole photo (hero.module.css .layer,
    --hero-layer) and no shadow on any text, in the hero or the see-through header; the Popular chips keep a simple dark
@@ -55,7 +123,7 @@ function placePickers(root: HTMLElement) {
     panel.style.overflowY = 'auto';
   });
 }
-export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
+export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; links: (HeroLink | null)[] }) {
   const [slide, setSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -82,17 +150,23 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
   const [shown, setShown] = useState(0);
   const [move, setMove] = useState<Move | null>(null);
   const [pending, setPending] = useState<Omit<Move, 'from'> | null>(null);
+  // The copy block on screen: which slide's, and whether it has entered yet (the first slide's waits for its photo).
+  const [copy, setCopy] = useState({ idx: 0, on: false });
+  const copyRef = useRef<HTMLDivElement>(null);
   const shownRef = useRef(0);
   const busy = useRef(false);
   const slideEls = useRef<(HTMLDivElement | null)[]>([]);
   const photoEls = useRef<(HTMLImageElement | null)[]>([]);
+  // Photos that failed to load: never slid in (a blank slide with its text over the page background), skipped instead.
+  const failed = useRef(new Set<number>());
   const request = useCallback((target: number, hint: 'forward' | 'back' | 'nearest'): boolean => {
     const n = heroSlides.length;
     const from = shownRef.current;
-    const to = ((target % n) + n) % n;
+    let to = ((target % n) + n) % n;
+    const dir = hint === 'forward' ? 1 : hint === 'back' ? -1 : to > from ? 1 : -1;
+    for (let k = 0; k < n && failed.current.has(to); k++) to = (to + dir + n) % n;
     if (busy.current || to === from) return false;
     busy.current = true;
-    const dir = hint === 'forward' ? 1 : hint === 'back' ? -1 : to > from ? 1 : -1;
     setMounted((prev) => (prev.has(to) ? prev : new Set(prev).add(to)));
     setPending({ to, dir });
     return true;
@@ -112,19 +186,33 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
   const [mounted, setMounted] = useState<ReadonlySet<number>>(() => new Set([0, 1 % heroSlides.length]));
   const [loaded, setLoaded] = useState<ReadonlySet<number>>(() => new Set());
   const markLoaded = (i: number) => setLoaded((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
+  // A slide's headline font, asked for and waited on (at most 2.5s; next/font's size-adjusted fallback stands in after).
+  const fontReady = useCallback((i: number) => {
+    const f = HERO_FONTS[heroCopy(heroSlides[i]!).font];
+    const family = f.family.startsWith('var(')
+      ? getComputedStyle(sectionRef.current ?? document.body).getPropertyValue('--font-marcellus') || 'serif'
+      : f.family;
+    return Promise.race([document.fonts.load(`${f.weight} 48px ${family}`).catch(() => {}), new Promise((r) => window.setTimeout(r, 2500))]);
+  }, []);
   useEffect(() => {
     const next = (shown + 1) % heroSlides.length;
     setMounted((prev) => (prev.has(next) ? prev : new Set(prev).add(next)));
-  }, [shown]);
+    void fontReady(next); // the next slide's font arrives with its photo, one slide ahead
+  }, [shown, fontReady]);
 
-  // A requested photo that has arrived is decoded first, then the move starts.
+  // A requested photo that has arrived is decoded (and its slide's headline font loaded) first, then the move starts.
+  // Until then the current photo and its text stay. A photo that failed to load is never moved in: the request ends.
   useEffect(() => {
     if (!pending) return;
+    if (failed.current.has(pending.to)) {
+      setPending(null);
+      busy.current = false;
+      return;
+    }
     const el = photoEls.current[pending.to];
     if (!el || !(loaded.has(pending.to) || (el.complete && el.naturalWidth > 0))) return;
     let live = true;
-    el.decode()
-      .catch(() => {})
+    Promise.all([el.decode().catch(() => {}), fontReady(pending.to)])
       .then(() => {
         if (!live) return;
         setPending(null);
@@ -133,7 +221,7 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
     return () => {
       live = false;
     };
-  }, [pending, loaded]);
+  }, [pending, loaded, fontReady]);
 
   // The move itself (Web Animations API, transform only, plus the incoming photo's shadow on its leading edge). Both
   // photos stay fully opaque; the incoming one is on top. will-change is set for the move only, and when it ends the
@@ -158,7 +246,13 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
       outEl.style.willChange = 'transform';
       anims.push(outEl.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${move.dir * -16}%)` }], timing));
     }
-    const caption = window.setTimeout(() => setSlide(move.to), (reduce ? 200 : MOVE_MS) * 0.45);
+    const caption = window.setTimeout(() => setSlide(move.to), (reduce ? 200 : MOVE_MS) * CAPTION_AT);
+    // The copy block: the current one fades out now (it may still be finishing its own entrance: it simply fades with
+    // it), and the new slide's block takes its place COPY_IN_MS into the move (with reduced motion, just after a 150ms
+    // fade), or at the latest when the move ends.
+    copyRef.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 150 : COPY_OUT_MS, fill: 'forwards' });
+    const showCopy = () => setCopy((c) => (c.idx === move.to && c.on ? c : { idx: move.to, on: true }));
+    const copyTimer = window.setTimeout(showCopy, reduce ? 160 : COPY_IN_MS);
     let live = true;
     Promise.all(anims.map((a) => a.finished))
       .catch(() => {})
@@ -168,16 +262,86 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         shownRef.current = move.to;
         setSlide(move.to);
         setShown(move.to);
+        showCopy();
         setMove(null);
         busy.current = false;
       });
     return () => {
       live = false;
       window.clearTimeout(caption);
+      window.clearTimeout(copyTimer);
       anims.forEach((a) => a.cancel());
       for (const el of [inEl, outEl]) if (el) el.style.willChange = '';
     };
   }, [move]);
+
+  /* Where the copy block sits, from 768px (on phones it is in the flow, centred between the search bar and the offer).
+     Worked out from the real layout, on entrance and on every resize: the search bar's top (the bar itself never moves),
+     the hero's height and, for the split line, the boat in the photo. Never higher than the header's foot (the
+     section's top padding). For the split line (Maldives): where the boat lands on screen, from the photo's drawn size
+     (object-fit: cover) and this slide's focus (a plain "x% y%"), as CSS variables: --l-end (where the left half ends),
+     --r-start (where the right half starts), --by (the boat's centre line), the same gap on both sides. */
+  const placeCopy = useCallback(() => {
+    const block = copyRef.current;
+    const sec = sectionRef.current;
+    const box = block?.parentElement;
+    if (!block || !sec || !box || window.matchMedia(PHONE_QUERY).matches) return;
+    const s = heroSlides[Number(block.dataset.idx)]!;
+    const c = heroCopy(s);
+    const b = box.getBoundingClientRect();
+    const secR = sec.getBoundingClientRect();
+    if (c.at === 'split' && c.boat) {
+      const p = photo(s.photo);
+      const [fx = 50, fy = 50] = s.focus.split(' ').map(parseFloat);
+      const k = Math.max(secR.width / p.width, secR.height / p.height);
+      const dw = p.width * k;
+      const dh = p.height * k;
+      const bx = ((secR.width - dw) * fx) / 100 + c.boat.x * dw - (b.left - secR.left);
+      const by = ((secR.height - dh) * fy) / 100 + c.boat.y * dh - (b.top - secR.top);
+      const half = (c.boat.w * dw) / 2;
+      const gap = Math.min(135, Math.max(80, window.innerWidth * 0.071));
+      block.style.setProperty('--l-end', `${bx - half - gap}px`);
+      block.style.setProperty('--r-start', `${bx + half + gap}px`);
+      block.style.setProperty('--by', `${by}px`);
+      return;
+    }
+    const bar = [...(searchRef.current?.querySelectorAll<HTMLElement>('form[role="search"] > div') ?? [])].find((d) => d.offsetHeight >= 40);
+    const barTop = (bar ? bar.getBoundingClientRect().top : secR.bottom - 230) - b.top;
+    const height = block.offsetHeight;
+    const y = c.at === 'left' ? Math.min(b.height * (c.top ?? 0.48), barTop - 34 - height) : barTop - (c.at === 'left-low' ? (c.gap ?? 55) : 34) - height;
+    block.style.setProperty('--y', `${Math.round(Math.max(parseFloat(getComputedStyle(sec).paddingTop) + 8, y))}px`);
+  }, []);
+  useEffect(() => {
+    const sec = sectionRef.current;
+    if (!sec) return;
+    const ro = new ResizeObserver(() => placeCopy());
+    ro.observe(sec);
+    return () => ro.disconnect();
+  }, [placeCopy]);
+
+  // A block that has just been put in place (first load, or COPY_IN_MS into a move) is placed and plays its entrance
+  // before it is first painted.
+  useLayoutEffect(() => {
+    const block = copyRef.current;
+    if (!copy.on || !block) return;
+    placeCopy();
+    enterCopy(block, heroCopy(heroSlides[copy.idx]!).fx);
+  }, [copy, placeCopy]);
+
+  // First load: the first slide's block enters once its photo is fully loaded and decoded (and its font is in), so the
+  // text never shows over an empty hero. If that photo fails to load, the text shows anyway (it holds the page's h1).
+  useEffect(() => {
+    if (copy.on) return;
+    const el = photoEls.current[0];
+    if (!el || !(loaded.has(0) || (el.complete && el.naturalWidth > 0))) return;
+    let live = true;
+    void Promise.all([el.decode().catch(() => {}), fontReady(0)]).then(() => {
+      if (live && !busy.current) setCopy((c) => (c.on ? c : { idx: shownRef.current, on: true }));
+    });
+    return () => {
+      live = false;
+    };
+  }, [loaded, copy.on, fontReady]);
 
   // Phones: the hero ends exactly where the fixed bottom tab bar begins. The bar's real height (it includes the safe
   // area) is measured into --tabbar-h; until then the CSS falls back to 4rem + the safe area.
@@ -205,25 +369,62 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
     document.addEventListener('visibilitychange', sync);
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
-  // Re-armed on every slide change, so a slide picked by the visitor gets its full display time.
+  // Re-armed on every slide change, so a slide picked by the visitor gets its full display time. nextAt: when the next
+  // change is due (Date.now() time), so the search placeholder can finish erasing its word just before it.
+  const [nextAt, setNextAt] = useState<number | null>(null);
   useEffect(() => {
     if (isPaused || tabHidden) return;
-    const t = setInterval(() => request(shownRef.current + 1, 'forward'), ROTATE_MS);
+    setNextAt(Date.now() + ROTATE_MS);
+    const t = setInterval(() => {
+      setNextAt(Date.now() + ROTATE_MS);
+      request(shownRef.current + 1, 'forward');
+    }, ROTATE_MS);
     return () => clearInterval(t);
   }, [isPaused, tabHidden, slide, request]);
 
-  // The search placeholder steers the photo while it types, unless the visitor paused the slideshow or the tab is
-  // hidden (both pause the slideshow). Its words follow
-  // the slides' order, so each step (and the wrap back to the first) is a move forward.
-  const onWordChange = useCallback(
-    (word: string) => {
-      if (isPaused || tabHidden) return;
-      // Or by its destination: the Malaysia slide's caption names the city (Kuala Lumpur), not the country.
-      const match = heroSlides.findIndex((s) => s.name.includes(word) || s.country === word || s.destination === word.toLowerCase());
-      if (match >= 0) request(match, 'forward');
-    },
-    [isPaused, tabHidden, request],
-  );
+  // Keyboard (owner's request): while the hero fills the screen, one Space press pauses the slideshow and the next one
+  // resumes it, like the pause button. Two presses in quick succession scroll the page down instead, the way Space
+  // normally does (the first press has to be held back, so the pause lands SPACE_DOUBLE_MS after the press). Space in a
+  // field, on a button or link (which it presses) or with a modifier key is left to the browser, and so is Space once
+  // the page has scrolled half the hero away.
+  useEffect(() => {
+    let pendingToggle: number | undefined;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code !== 'Space' && e.key !== ' ') return;
+      if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t?.closest('input, textarea, select, button, a[href], summary, [contenteditable=""], [contenteditable="true"], [role="button"], [role="dialog"], [role="listbox"], [role="combobox"], [role="slider"], [role="tab"], [role="menuitem"], [role="option"]')) return;
+      const section = sectionRef.current;
+      if (!section || window.scrollY > section.offsetHeight / 2) return;
+      e.preventDefault();
+      if (pendingToggle !== undefined) {
+        // Second press: no pause; scroll down one screen, as Space would have.
+        window.clearTimeout(pendingToggle);
+        pendingToggle = undefined;
+        const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollBy({ top: window.innerHeight * 0.875, behavior: smooth ? 'smooth' : 'auto' });
+        return;
+      }
+      pendingToggle = window.setTimeout(() => {
+        pendingToggle = undefined;
+        setIsPaused((p) => !p);
+      }, SPACE_DOUBLE_MS);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.clearTimeout(pendingToggle);
+    };
+  }, []);
+
+  // The search placeholder follows the slideshow (owner's request): it types the place in the photo, the name its copy
+  // links to (Philippines, Japan, Maldives, Dubai, Singapore, Malaysia). It switches to the next slide's word as soon as
+  // that slide is asked for (pending, then move), so the new word starts typing while its photo is still sliding in.
+  // Each word gets the time from one slide change to the next (ROTATE_MS, plus the part of the move before the caption
+  // switches, as the autoplay re-arms there), so short and long names take the same time and the erase ends as the next
+  // slide starts. With the slideshow paused, the word just stays.
+  const typedSlide = heroSlides[pending?.to ?? move?.to ?? slide]!;
+  const typedWord = heroCopy(typedSlide).link?.name || typedSlide.country || typedSlide.name;
 
   return (
     // Desktop: the whole first screen (100svh, 560px floor), under the see-through header. Phones: the screen down to the
@@ -283,10 +484,8 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
         // shifts by the focus share of the spare width, but never so far that the photo's column at leftGuard.x (Marina
         // Bay Sands' left tip) comes closer than leftGuard.gap px to the hero's left edge. For focus values with a plain
         // horizontal share only (desktop and phone alike).
-        // Optional per-slide fields, read loosely so the code stays valid whichever slides use them.
-        const opt = s as { leftGuard?: { x: number; gap: number }; headlineShade?: boolean | { strength: number; side: number; below: number } };
-        const leftGuard = opt.leftGuard;
-        const headlineShade = opt.headlineShade;
+        // An optional per-slide field, read loosely so the code stays valid whichever slides use it.
+        const leftGuard = (s as { leftGuard?: { x: number; gap: number } }).leftGuard;
         const guardLeft = (pos: string) => {
           if (!leftGuard) return pos;
           const [x = '50%', y = '50%'] = pos.split(' ');
@@ -320,7 +519,10 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             // The first slide's photo is preloaded; the others load lazily, when put in the page one slide ahead (above).
             priority={i === 0}
             onLoad={() => markLoaded(i)}
-            onError={() => markLoaded(i)}
+            onError={() => {
+              failed.current.add(i);
+              markLoaded(i);
+            }}
             // A panorama (wider than 2:1, e.g. the Maldives cover) fills a portrait phone's height, so it shows far wider
             // than the screen: ask for that width there, or phones get a blurry small copy. Others: the screen width,
             // unless the slide gives its own (s.sizes).
@@ -335,20 +537,6 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
             {/* From 768px: this photo's even layer (hero.module.css .layer, strength --hero-layer; none on El Nido),
                 over the photo and moving with it. Phones: none. */}
             <div aria-hidden className={css.layer} />
-            {/* s.headlineShade (Dubai, Maldives, Singapore): one soft shade behind the headline group only, moving with
-                this photo (hero.module.css .headlineShade). `true` uses the defaults; an object gives this slide's own
-                strength and reach (px to each side and below the group). From 768px. */}
-            {headlineShade && (
-              <div
-                aria-hidden
-                className={css.headlineShade}
-                style={
-                  typeof headlineShade === 'object'
-                    ? ({ '--shade-strength': headlineShade.strength, '--shade-side': `${headlineShade.side}px`, '--shade-below': `${headlineShade.below}px` } as CSSProperties)
-                    : undefined
-                }
-              />
-            )}
           </div>
         );
       })}
@@ -357,26 +545,75 @@ export function HeroClient({ offers }: { offers: (HeroOffer | null)[] }) {
           --hero-top-shade), on every slide: above the photo and its layer, below all the content and the header. */}
       <div aria-hidden className={`${css.topShade} -z-10`} />
 
-      {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header; the heading stays as the
-          page's hidden H1. From 768px: the one-line headline, the search pill and the Popular chips as one centred group,
-          placed low over the photo (hero.module.css .group); this row is then just the space above the dots. */}
+      {/* The slide's copy block (label, two-line headline, link), one at a time (see enterCopy). From 768px it lies over
+          the whole hero in the content column, placed per slide (placeCopy; hero.module.css .copy); on phones it sits
+          in the flow, centred between the search bar and the offer (order: after the search row). Its headline is the
+          page's h1 on the first slide (the brand line); on the others it is a <p>, and the h1 is kept, hidden, in the
+          search row below. Nothing is drawn behind the text. */}
+      {(() => {
+        const c = heroCopy(heroSlides[copy.idx]!);
+        const font = HERO_FONTS[c.font];
+        const link = links[copy.idx];
+        const Headline = copy.idx === 0 ? 'h1' : 'p';
+        return (
+          <div className={`${css.copyLayer} max-md:order-1 max-md:mt-auto`}>
+            <div className="container-av h-full max-md:px-[clamp(14px,3.8vw,16px)]">
+              <div className={css.copyBox}>
+                <div
+                  key={copy.idx}
+                  ref={copyRef}
+                  data-copy={heroSlides[copy.idx]!.photo}
+                  data-idx={copy.idx}
+                  data-at={c.at}
+                  data-fx={c.fx}
+                  data-pending={copy.on ? undefined : ''}
+                  className={css.copy}
+                  style={{ '--hf': font.family, '--fw': font.weight, '--acc': c.accent, '--size': c.size } as CSSProperties}
+                >
+                  <p data-eb className={css.eb}>
+                    {c.label}
+                  </p>
+                  <Headline data-hl className={css.hl}>
+                    {c.lines.map((text, k) => (
+                      <span key={k} data-line className={css.ln}>
+                        <span data-li className={css.li}>
+                          <CopyLine text={text} />
+                        </span>
+                        {k === 0 ? ' ' : null}
+                      </span>
+                    ))}
+                  </Headline>
+                  {link && (
+                    <Link data-go href={link.href} className={css.go}>
+                      Explore {link.name} trips <span aria-hidden>→</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* Phones: only the glass search bar (HeroSearch) sits up here, just under the header. From 768px: the search pill
+          and the Popular chips as one centred group, placed low over the photo (hero.module.css .group); this row is
+          then just the space above the dots. The group sits at the row's foot, so the bar keeps its place. */}
       <div className="flex md:flex-1">
         <div className={`${css.group} container-av text-center max-md:px-[clamp(14px,3.8vw,16px)] max-md:text-left`}>
-          {/* One line from 768px: it never wraps, the clamp in .group h1 shrinks it instead. */}
-          <h1 className="mx-auto text-[28px] font-normal leading-[1.15] text-white [font-family:var(--font-marcellus)] max-md:sr-only">
-            Discover <span className="text-[#FEB112]">Asia,</span> Crafted Around You
-          </h1>
+          {/* The page's one h1 (the brand line): the first slide's visible headline (above); on every other slide it is
+              kept here, visually hidden, for search engines and screen readers. */}
+          {copy.idx !== 0 && <h1 className="sr-only">Discover Asia, Crafted Around You</h1>}
           {/* Not shown (at any width, as before on phones), but kept for search engines and screen readers. */}
           <p className="sr-only">Handpicked holidays across 48 countries, planned by local experts and supported 24×7.</p>
           <div ref={searchRef} className={css.search}>
-            <HeroSearch onWordChange={onWordChange} />
+            <HeroSearch typed={{ word: typedWord, ms: isPaused || tabHidden ? undefined : ROTATE_MS + MOVE_MS * CAPTION_AT, until: nextAt }} />
           </div>
         </div>
       </div>
 
       {/* Phones only: the offer for the place in the photo, at the foot of the hero. Sizes scale with the screen width
           between a minimum (360px) and a maximum (about 430px). */}
-      <div className={`${css.offer} mt-auto flex flex-col gap-3 px-[clamp(14px,3.8vw,16px)] pb-[clamp(12px,3.4vw,16px)] text-white [--focus-ring:#FFFFFF] [font-family:var(--font-manrope)] md:hidden`}>
+      <div className={`${css.offer} order-2 mt-auto flex flex-col gap-3 px-[clamp(14px,3.8vw,16px)] pb-[clamp(12px,3.4vw,16px)] text-white [--focus-ring:#FFFFFF] [font-family:var(--font-manrope)] md:hidden`}>
         <p aria-live="polite" className="sr-only">
           {current.name}. {offer ? `${offer.name}: ${offer.count} ${offer.count === 1 ? 'trip' : 'trips'} from ${inr(offer.minPrice)} per person.` : ''}
         </p>

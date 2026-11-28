@@ -70,9 +70,9 @@ export const DestinationCombobox = forwardRef<
     onSelect: (item: DestinationSuggestion) => void;
     onOpen: () => void;
     onClose: () => void;
-    onWordChange?: (word: string) => void;
+    typed?: { word: string; ms?: number; until?: number | null };
   }
->(function DestinationCombobox({ value, open, active = false, inline = false, onTextChange, onSelect, onOpen, onClose, onWordChange }, ref) {
+>(function DestinationCombobox({ value, open, active = false, inline = false, onTextChange, onSelect, onOpen, onClose, typed }, ref) {
   const [items, setItems] = useState<DestinationSuggestion[] | null>(null);
   const [highlight, setHighlight] = useState(-1);
   const [focused, setFocused] = useState(false);
@@ -180,7 +180,7 @@ export const DestinationCombobox = forwardRef<
         onKeyDown={onKeyDown}
         className={`block w-full min-w-0 bg-transparent placeholder:font-medium focus-visible:outline-none ${animating ? 'placeholder:text-transparent' : 'placeholder:text-[#8A8178]'} ${className}`}
       />
-      <TypewriterPlaceholder active={animating} onWordChange={onWordChange} className={`absolute inset-0 block ${placeholderSize}`} />
+      <TypewriterPlaceholder active={animating} word={typed?.word} wordMs={typed?.ms} wordUntil={typed?.until} className={`absolute inset-0 block ${placeholderSize}`} />
     </span>
   );
 
