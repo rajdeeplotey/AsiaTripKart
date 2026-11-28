@@ -315,7 +315,8 @@
 }
 .td-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 3px; }
 
-.td-foot-end { display: flex; align-items: center; gap: 24px; }
+/* Always at the right end, also when it wraps under the links (760–1199px). */
+.td-foot-end { display: flex; align-items: center; gap: 24px; margin-left: auto; }
 /* The three services as one small line, separated by middle dots. */
 .td-services {
   display: flex;
