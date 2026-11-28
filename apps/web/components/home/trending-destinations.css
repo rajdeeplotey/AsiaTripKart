@@ -285,31 +285,72 @@
 
 .td-arrow:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 50%; }
 
-/* ---------- Trust strip ---------- */
+/* ---------- Bottom row (30px under the cards: the row's bottom padding) ---------- */
 
-.td-trust {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--line);
-  box-shadow: var(--shadow-card);
+.td-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  font-family: var(--aj-sans), var(--font-body);
 }
-.td-trust > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-@media (min-width: 1024px) {
-  .td-trust { display: flex; gap: 0; background: var(--surface); }
-  .td-trust > li { position: relative; flex: 1 1 0; }
-  .td-trust > li + li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 24%;
-    bottom: 24%;
-    width: 1px;
-    background: var(--line);
-  }
+.td-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.td-link {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--td-muted);
+  transition: color 0.2s var(--ease-standard);
+}
+.td-link:hover { color: var(--td-ink); }
+.td-link--main {
+  font-weight: 600;
+  color: var(--td-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--td-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.td-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 3px; }
+
+.td-foot-end { display: flex; align-items: center; gap: 24px; }
+/* The three services as one small line, separated by middle dots. */
+.td-services {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--td-muted);
+}
+.td-services > li + li::before { content: '\00B7'; margin: 0 8px; }
+
+/* Slider arrows: two small round outline buttons, 10px apart. The component hides "previous" at the start and "next"
+   at the end (invisible + opacity-0, so the row never shifts). */
+.td-arrows { display: none; gap: 10px; }
+@media (min-width: 760px) { .td-arrows { display: flex; } }
+.td-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid #E3DBCE;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--td-ink);
+  transition: opacity 0.2s var(--ease-standard), visibility 0.2s, border-color 0.2s var(--ease-standard);
+}
+.td-arrow:hover { border-color: var(--td-ink); }
+
+/* Phones: the two links stacked, the services line under them (it may wrap). */
+@media (max-width: 759px) {
+  .td-foot { display: block; }
+  .td-links { flex-direction: column; align-items: flex-start; }
+  .td-foot-end { margin-top: 16px; }
 }
 
 /* ---------- Asia watermark map behind the header and tabs (public/maps/asia-watermark.svg, from npm run gen:map) ----------

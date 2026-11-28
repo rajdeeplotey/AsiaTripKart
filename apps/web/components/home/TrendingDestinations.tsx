@@ -4,9 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import {
-  ArrowRight, ChevronLeft, ChevronRight, CreditCard, Headset, IdCard, type LucideIcon,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TRENDING, TRENDING_INCLUDED, TRENDING_TABS, trendingHref, type TrendingDestination } from '@/data/trending';
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
 import { TrendingBackdrop } from './TrendingBackdrop';
@@ -15,15 +13,16 @@ import './trending-destinations.css';
 
 type TabId = (typeof TRENDING_TABS)[number]['id'];
 
-// Only claims the site already makes elsewhere (lib/content.ts valueProps, data/deals.ts, data/offers.ts).
-const TRUST: Array<{ icon: LucideIcon; title: string; sub: string }> = [
+// Only claims the site already makes elsewhere (lib/content.ts valueProps, data/deals.ts, data/offers.ts). The bottom
+// row shows the titles in one line; the second lines (`sub`) are not shown, kept for later.
+const TRUST: Array<{ title: string; sub: string }> = [
   // TODO: add back once the tour-operator registration is real (heroTrust.iataNumber is still a placeholder):
-  // { icon: ShieldCheck, title: 'Registered Tour Operator', sub: 'Trusted & Certified' },
-  { icon: IdCard, title: 'Visa Assistance', sub: 'End-to-End Support' },
-  { icon: Headset, title: '24×7 Travel Support', sub: 'Always Here for You' },
-  { icon: CreditCard, title: 'No-Cost EMI', sub: 'Travel Now, Pay Later' },
+  // { title: 'Registered Tour Operator', sub: 'Trusted & Certified' },
+  { title: 'Visa Assistance', sub: 'End-to-End Support' },
+  { title: '24×7 Travel Support', sub: 'Always Here for You' },
+  { title: 'No-Cost EMI', sub: 'Travel Now, Pay Later' },
   // TODO: add back once family & group discounts are an actual offer:
-  // { icon: Users, title: 'Family & Group Discounts', sub: 'Travel Together, Save More' },
+  // { title: 'Family & Group Discounts', sub: 'Travel Together, Save More' },
 ];
 
 function listFor(tab: TabId): TrendingDestination[] {
@@ -267,8 +266,6 @@ export function TrendingDestinations() {
     }
   }, [keyOn, row, reduce]);
 
-  const arrow = 'td-arrow absolute top-1/2 z-[2] hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-pill bg-surface text-ink-900 shadow-card transition-[opacity,visibility,box-shadow] duration-200 hover:shadow-card-hover md:grid';
-
   return (
     <section aria-labelledby="td-title" className="td relative overflow-x-clip [font-family:var(--aj-sans),var(--font-body)]">
       <TrendingBackdrop />
@@ -304,10 +301,6 @@ export function TrendingDestinations() {
         </div>
 
         <div ref={stage} className="td-stage relative">
-          <button type="button" aria-label="Previous destinations" ref={prevBtn} disabled onClick={() => step(-1)} className={`${arrow} invisible opacity-0 left-1 lg:-left-5`}>
-            <ChevronLeft aria-hidden className="h-5 w-5" />
-          </button>
-
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={tab}
@@ -335,38 +328,34 @@ export function TrendingDestinations() {
             </motion.div>
           </AnimatePresence>
 
-          <button type="button" aria-label="Next destinations" ref={nextBtn} onClick={() => step(1)} className={`${arrow} right-1 lg:-right-5`}>
-            <ChevronRight aria-hidden className="h-5 w-5" />
-          </button>
         </div>
 
-        <ul className="td-trust mt-4 md:mt-6" aria-label="Why book with us">
-          {TRUST.map(({ icon: I, title, sub }) => (
-            <li key={title} className="flex items-center gap-3 bg-surface px-4 py-4 lg:justify-center lg:px-6 lg:py-5">
-              <I aria-hidden className="h-7 w-7 shrink-0 text-primary-800 lg:h-8 lg:w-8" strokeWidth={1.4} />
-              <span className="min-w-0">
-                <span className="block text-[13.5px] font-semibold leading-snug text-ink-900">{title}</span>
-                <span className="block text-[12px] leading-snug text-ink-500">{sub}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-7 flex flex-col items-stretch gap-3 md:mt-8 md:flex-row md:items-center md:justify-center">
-          <Link
-            href="/tour-packages"
-            className="inline-flex items-center justify-center gap-2 rounded-pill bg-primary-800 px-7 py-3.5 text-[14.5px] font-semibold text-white shadow-card transition-colors duration-200 hover:bg-primary"
-          >
-            Browse all holiday packages <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
-          <a
-            href={WHATSAPP_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-pill border border-primary-800 bg-surface px-7 py-3.5 text-[14.5px] font-semibold text-primary-800 transition-colors duration-200 hover:bg-primary-50"
-          >
-            <Headset aria-hidden className="h-[18px] w-[18px]" /> Talk to a travel expert
-          </a>
+        {/* One bottom row: two text links (same places as the old buttons); the services in one line and the slider
+            arrows on the right. Arrows from 760px only (phones swipe). */}
+        <div className="td-foot">
+          <div className="td-links">
+            <Link href="/tour-packages" className="td-link td-link--main">
+              Browse all holiday packages &rarr;
+            </Link>
+            <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="td-link">
+              Talk to a travel expert
+            </a>
+          </div>
+          <div className="td-foot-end">
+            <ul className="td-services" aria-label="Why book with us">
+              {TRUST.map(({ title }) => (
+                <li key={title}>{title}</li>
+              ))}
+            </ul>
+            <div className="td-arrows">
+              <button type="button" aria-label="Previous destinations" ref={prevBtn} disabled onClick={() => step(-1)} className="td-arrow invisible opacity-0">
+                <ChevronLeft aria-hidden className="h-5 w-5" strokeWidth={1.8} />
+              </button>
+              <button type="button" aria-label="Next destinations" ref={nextBtn} onClick={() => step(1)} className="td-arrow">
+                <ChevronRight aria-hidden className="h-5 w-5" strokeWidth={1.8} />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
