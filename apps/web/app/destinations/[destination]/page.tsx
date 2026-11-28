@@ -64,7 +64,8 @@ export default async function DestinationPage({ params, searchParams }: { params
     <>
       <SectionNav sections={[...LISTING_SECTIONS]} heroId="th-facts" label="Page sections" aliases={LISTING_ALIASES} aside={<ListingNavSummary />} />
       {/* A themed page opens with its trips; its own sections (seasons, places) follow them in place of Discover. */}
-      {!themedLayout && <Discover d={d} />}
+      {/* config.showDiscover false (Bali): the standard page leaves Discover out; the section bar follows the facts strip. */}
+      {!themedLayout && config.showDiscover !== false && <Discover d={d} />}
       <section id="results" className={`container-av ${s.resultsWrap}`} aria-labelledby="results-title">
         <Results />
         <div className={s.aside}>

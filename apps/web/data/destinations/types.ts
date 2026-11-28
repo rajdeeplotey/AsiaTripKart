@@ -264,6 +264,9 @@ export type DestinationConfig = {
   /** Dots on the "Where you'll go" map (positions come from the map). */
   mapCities: City[];
   discover: { intro: string[]; mosaic: { image: ImageKey; label: string }[] };
+  /** false: the standard page leaves its "Discover <Name>" section out (Bali); its texts, places and photos stay in the
+   *  data. Shown when left out. */
+  showDiscover?: boolean;
   bestTimeByMonth: Month[];
   bestTimeTips: { title: string; body: string }[];
   whyBook: readonly { icon: 'headset' | 'map' | 'receipt' | 'wallet'; title: string; body: string }[];

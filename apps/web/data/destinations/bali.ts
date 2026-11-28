@@ -89,6 +89,8 @@ export const bali: DestinationConfig = {
     'Mount Batur': { blurb: 'An active volcano near Kintamani, inside a vast caldera with a crater lake; the pre-dawn trek to its 1,717 m summit is timed for sunrise.' },
   },
   mapCities: ['Ubud', 'Seminyak', 'Tanah Lot', 'Uluwatu', 'Nusa Dua', 'Mount Batur'],
+  // The "Discover Bali" section is not shown (owner's request); its texts, places and photos below stay in the data.
+  showDiscover: false,
   discover: {
     intro: [
       'Bali is a small volcanic island in Indonesia, just east of Java, and the country’s only Hindu-majority province, where temple ceremonies are part of daily life. Its green interior is lined with rice terraces and crater lakes, while the south has white-sand surf beaches and high sea cliffs.',
