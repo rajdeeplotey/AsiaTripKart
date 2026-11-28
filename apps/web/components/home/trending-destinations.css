@@ -20,15 +20,16 @@
 
 /* ---------- Header: label, heading and the line under it on the left; the tabs on the right ---------- */
 
-.td-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  column-gap: 40px;
-  row-gap: 18px;
+/* One grid: the header's own lines (label, heading, sub-line) are its rows (.td-head is display: contents). From 1200px
+   the tabs share the sub-line's row on the right, bottom-aligned with it, so the one-line heading may run above them;
+   below 1200px they sit under the sub-line. */
+.td-top { display: grid; grid-template-columns: minmax(0, 1fr); }
+.td-head { display: contents; }
+@media (min-width: 1200px) {
+  .td-top { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: end; }
+  .td-kick, .td-title { grid-column: 1 / -1; }
+  .td-line { grid-column: 1; grid-row: 3; }
 }
-.td-head { min-width: 0; }
 
 .td-kick {
   display: flex;
@@ -69,7 +70,8 @@
 
 /* Tabs as plain words, 28px apart. The row's 6px padding top and bottom (cancelled by its margins) holds the active
    underline and the focus ring, so the words stay bottom-aligned with the line under the heading. Phones: one
-   sideways-scrolling row under the header; from 760px they sit on the right and wrap under the line if they don't fit. */
+   sideways-scrolling row under the header; 760–1199px: under the sub-line, wrapping if needed; from 1200px: on the
+   sub-line's row, at the right. */
 .td-tabs {
   display: flex;
   column-gap: 28px;
@@ -78,9 +80,11 @@
   padding: 6px 16px;
   overflow-x: auto;
 }
-@media (max-width: 759px) { .td-top { display: block; } }
 @media (min-width: 760px) {
-  .td-tabs { flex-wrap: wrap; margin: -6px 0; padding: 6px 0; overflow: visible; }
+  .td-tabs { flex-wrap: wrap; margin: 12px 0 -6px; padding: 6px 0; overflow: visible; }
+}
+@media (min-width: 1200px) {
+  .td-tabs { grid-column: 2; grid-row: 3; flex-wrap: nowrap; margin: -6px 0; }
 }
 .td-tab {
   position: relative;
