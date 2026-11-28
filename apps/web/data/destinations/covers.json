@@ -179,6 +179,41 @@
   },
   "bali": {
     "cover": {
+      "src": "/BALI.png",
+      "width": 3840,
+      "height": 2160,
+      "alt": "The eleven-tier thatched shrine of Pura Ulun Danu Beratan standing in Lake Beratan, Bali, with morning mist over the water on the left and its reflection below",
+      "caption": "Ulun Danu Beratan, Bali",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#BFDCE6",
+        "quality": 90,
+        "whole": true,
+        "leftCol": {
+          "top": 0.24,
+          "width": 380
+        },
+        "alignLeftSm": true,
+        "block": "linear-gradient(180deg, var(--dest-theme-primary), var(--dest-theme-primary-dark))"
+      },
+      "credit": {
+        "photographer": "to be confirmed by owner",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/BALI.png)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner's request; not used",
       "src": "/cover%20images/balii.png",
       "width": 2098,
       "height": 749,

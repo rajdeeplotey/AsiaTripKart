@@ -152,7 +152,11 @@ export function ListingHero({ d }: { d: DestinationData }) {
     if (pv?.colGap !== undefined) vars['--cover-col-gap'] = `${pv.colGap}px`;
     // poster.glow (Vietnam): one soft ellipse behind the column, reaching inset px beyond it (heroPosterGlow).
     if (pv?.glow) { vars['--cover-glow'] = pv.glow.color; vars['--cover-glow-inset'] = pv.glow.inset; }
+    // poster.leftCol (Bali): one left-aligned column on the bright sky, its top at this share of the cover's height.
+    const left = pv?.leftCol;
+    if (left) { vars['--cover-col-top'] = `${Math.round(left.top * 1000) / 10}%`; vars['--cover-col-w'] = `${left.width}px`; }
     const extra = [
+      left && s.heroPosterLeft,
       pv?.whole && s.heroPosterUncut,
       pv?.fillScreen && s.heroPosterFill,
       pv?.glow && s.heroPosterGlow,
@@ -176,12 +180,26 @@ export function ListingHero({ d }: { d: DestinationData }) {
         <div className={s.posterWhole}>
           <Image src={hero.src} alt={hero.alt} fill priority quality={pv?.quality ?? 90} sizes="100vw" className={s.posterWholeImg} />
         </div>
-        {!pv?.title && (
+        {!pv?.title && !left && (
           <h1 id="th-title" className={s.vh}>
             {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
           </h1>
         )}
         <div className={`container-av ${s.posterCrumbs}`}>{crumbs}</div>
+        {left ? (
+          // poster.leftCol (Bali): the region label, the visible H1 on two lines, the intro, the search bar and the
+          // two buttons, in one column at the container's left edge.
+          <div className={`container-av ${s.posterBox}`}>
+            <p className={s.posterKicker}>{config.region}</p>
+            <h1 id="th-title" className={s.posterTitle}>
+              <span>{`${config.name} `}<em>{config.heading.accentWords}</em></span>
+              <span>{config.heading.year}</span>
+            </h1>
+            <p className={s.posterIntro}>{config.heroIntro}</p>
+            <HeroSearch />
+            <HeroActions />
+          </div>
+        ) : (
         <div className={s.posterBox}>
           {pv?.title ? (
             <h1 id="th-title" className={s.posterTag}>{tagText}</h1>
@@ -191,6 +209,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
           <HeroSearch />
           <HeroActions />
         </div>
+        )}
       </section>
     );
   }
