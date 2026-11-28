@@ -127,14 +127,12 @@
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   touch-action: pan-x pan-y;
-  /* room for the hover lift and keyboard ring above, the cards' shadow below (also the 30px gap to the bottom row),
-     and focus rings at the sides */
-  padding: 10px 16px 30px;
+  /* Room for the hover lift and keyboard ring above, and for the cards' whole soft shadow below and at the sides, so
+     the row's edges never cut it (the bottom row pulls back up to sit 30px under the cards). The next card never
+     peeks into the 16px at the sides: the gap between cards is wider. */
+  padding: 10px 16px 44px;
   margin-inline: -16px;
   scroll-padding-inline: 16px;
-}
-@media (min-width: 760px) {
-  .td-row { padding-inline: 4px; margin-inline: -4px; scroll-padding-inline: 4px; }
 }
 /* Trackpads and mice: proximity snap, so a slow trackpad scroll is never pulled back mid-gesture. Touch keeps mandatory. */
 @media (pointer: fine) { .td-row { scroll-snap-type: x proximity; } }
@@ -285,9 +283,12 @@
 
 .td-arrow:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 50%; }
 
-/* ---------- Bottom row (30px under the cards: the row's bottom padding) ---------- */
+/* ---------- Bottom row, 30px under the cards (the row's 44px bottom padding less 14px) ---------- */
 
 .td-foot {
+  position: relative;
+  z-index: 1; /* above the card row's bottom padding it overlaps, so the links get every click */
+  margin-top: -14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -373,70 +374,6 @@
   mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 80%);
 }
 @media (max-width: 759px) { .td-asia { display: none; } }
-
-/* ---------- Decorations (never above content, never interactive) ---------- */
-
-.td-deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-
-/* Sits up and right of the map so the dashed path stays clear of the Japan pin. */
-.td-flight {
-  position: absolute;
-  top: 1.75rem;
-  right: 1.5%;
-  display: none;
-  width: 260px;
-  aspect-ratio: 300 / 170;
-  color: var(--brand-primary-800);
-}
-.td-path { width: 100%; height: 100%; opacity: 0.5; }
-.td-plane { position: absolute; left: calc(86% - 4px); top: calc(28% - 26px); width: 34px; height: 34px; }
-
-/* Edge scenery: each image fades towards the centre (--td-side-dir) and at top and bottom into the section background. */
-.td-side {
-  --td-side-dir: to right;
-  position: absolute;
-  top: 38%;
-  bottom: 30%;
-  display: none;
-  width: clamp(150px, 17vw, 320px);
-  opacity: 0.42;
-  filter: saturate(0.8) contrast(0.92);
-  -webkit-mask-image: linear-gradient(var(--td-side-dir), #000 20%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(var(--td-side-dir), #000 20%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
-  mask-composite: intersect;
-}
-.td-side--l { left: 0; }
-.td-side--r { right: 0; --td-side-dir: to left; }
-
-.td-skyline {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: min(88vw, 420px);
-  height: auto;
-  opacity: 0.35;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
-  mask-image: linear-gradient(to right, transparent, #000 22%);
-}
-
-.td-wave {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: min(90vw, 820px);
-  height: auto;
-  opacity: 0.5;
-  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent);
-  mask-image: linear-gradient(to right, #000 55%, transparent);
-}
-
-@media (min-width: 768px) {
-  .td-skyline { width: min(52vw, 680px); opacity: 0.5; }
-  .td-wave { width: min(62vw, 820px); opacity: 0.65; }
-}
-@media (min-width: 1024px) { .td-side { display: block; } }
-@media (min-width: 1280px) { .td-flight { display: block; } }
 
 /* Keyboard browsing ring (Left/Right arrow keys, see TrendingDestinations): a thin solid orange line around whichever
    card is current. Sits in the row's padding, so the row's overflow never clips it. */

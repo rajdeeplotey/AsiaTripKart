@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TRENDING, TRENDING_INCLUDED, TRENDING_TABS, trendingHref, type TrendingDestination } from '@/data/trending';
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
-import { TrendingBackdrop } from './TrendingBackdrop';
 import { nameFont } from './trending-name-fonts';
 import './trending-destinations.css';
 
@@ -268,7 +267,6 @@ export function TrendingDestinations() {
 
   return (
     <section aria-labelledby="td-title" className="td [font-family:var(--aj-sans),var(--font-body)]">
-      <TrendingBackdrop />
       {/* The pale Asia map (public/asia-map.svg), top-right, fading downward; the section clips it. */}
       <div aria-hidden className="td-asia" />
 
