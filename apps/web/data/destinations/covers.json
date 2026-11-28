@@ -106,17 +106,18 @@
         "whole": true,
         "layer": "rgba(6, 18, 8, 0.14)",
         "caption": true,
-        "colBottom": 54,
-        "colWidth": 620,
-        "colGap": 10,
         "title": true,
         "alignLeftSm": true,
         "lightButtons": true,
         "tagShade": 0,
         "tagShadow": "none",
         "glow": {
-          "color": "radial-gradient(closest-side, rgba(8,22,10,.62), rgba(8,22,10,0))",
-          "inset": "-50px -90px -30px"
+          "color": "radial-gradient(closest-side, rgba(8,22,10,.5), rgba(8,22,10,0))",
+          "inset": "-40px -90px -34px"
+        },
+        "centreCol": {
+          "top": 0.22,
+          "width": 620
         }
       },
       "credit": {

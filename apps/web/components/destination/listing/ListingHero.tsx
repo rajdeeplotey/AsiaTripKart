@@ -154,11 +154,15 @@ export function ListingHero({ d }: { d: DestinationData }) {
     if (pv?.glow) { vars['--cover-glow'] = pv.glow.color; vars['--cover-glow-inset'] = pv.glow.inset; }
     // poster.leftCol (Bali): one left-aligned column on the bright sky, its top at this share of the cover's height.
     const left = pv?.leftCol;
-    if (left) { vars['--cover-col-top'] = `${Math.round(left.top * 1000) / 10}%`; vars['--cover-col-w'] = `${left.width}px`; }
+    // poster.centreCol (Vietnam): one centred column, its top at this share of the cover's height.
+    const mid = left ? undefined : pv?.centreCol;
+    const col = left ?? mid;
+    if (col) { vars['--cover-col-top'] = `${Math.round(col.top * 1000) / 10}%`; vars['--cover-col-w'] = `${col.width}px`; }
     // poster.layer (Vietnam): one flat colour over the whole photo (heroPosterLayer, desktop and tablet).
     if (pv?.layer) vars['--cover-layer'] = pv.layer;
     const extra = [
       left && s.heroPosterLeft,
+      mid && s.heroPosterMid,
       pv?.layer && s.heroPosterLayer,
       pv?.caption && s.heroPosterCaptioned,
       pv?.whole && s.heroPosterUncut,
@@ -184,7 +188,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
         <div className={s.posterWhole}>
           <Image src={hero.src} alt={hero.alt} fill priority quality={pv?.quality ?? 90} sizes="100vw" className={s.posterWholeImg} />
         </div>
-        {!pv?.title && !left && (
+        {!pv?.title && !col && (
           <h1 id="th-title" className={s.vh}>
             {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
           </h1>
@@ -198,6 +202,20 @@ export function ListingHero({ d }: { d: DestinationData }) {
             <h1 id="th-title" className={s.posterTitle}>
               <span>{`${config.name} `}<em>{config.heading.accentWords}</em></span>
               <span>{config.heading.year}</span>
+            </h1>
+            <p className={s.posterIntro}>{config.heroIntro}</p>
+            <HeroSearch />
+            <HeroActions />
+          </div>
+        ) : mid ? (
+          // poster.centreCol (Vietnam): the region label, the H1 (the name on its own line, then "tours & trips <year>"),
+          // the intro, the search bar and the two buttons, centred. Phones show the H1 on one line, the search bar and
+          // the buttons, as before (listing.module.css .heroPosterMid).
+          <div className={s.posterBox}>
+            <p className={s.posterKicker}>{config.region}</p>
+            <h1 id="th-title" className={s.posterTag}>
+              <span className={s.posterTagName}>{config.name}</span>{' '}
+              <span className={s.posterTagSub}>{`${lead} `}<em>{rest.join(' ')}</em>{` ${config.heading.year}`}</span>
             </h1>
             <p className={s.posterIntro}>{config.heroIntro}</p>
             <HeroSearch />

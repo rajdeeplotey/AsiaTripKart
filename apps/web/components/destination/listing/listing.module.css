@@ -839,6 +839,27 @@
   .heroPosterCaptioned .heroCredit { bottom: 46px; font-size: 11.5px; font-weight: 500; color: #fff; text-shadow: none; }
 }
 
+/* hero.poster.centreCol (Vietnam; ListingHero adds .heroPosterMid), desktop and tablet: one centred column, its top at
+   --cover-col-top (a share of the cover's height), at most --cover-col-w wide, 12px between its rows, all text centred
+   and white with no shadow: the region label in the accent; the H1 as the name on its own line (700, 50–78px) and
+   "tours & trips <year>" 8px under it (500, 19–25px, "& trips" in the accent); the intro; the search bar at the column's
+   full width; the two buttons as white pills (lightButtons). Behind it the one soft ellipse (heroPosterGlow).
+   Phones keep their block exactly as before: the H1 on one line, the search bar and the buttons (no label, no intro). */
+.posterTagName, .posterTagSub { display: block; }
+@media (min-width: 760px) {
+  .heroPosterMid .posterBox { top: var(--cover-col-top, 22%); bottom: auto; gap: 12px; width: min(var(--cover-col-w, 620px), calc(100% - 32px)); }
+  .heroPosterMid .posterKicker { color: var(--dest-theme-accent, var(--brand-gold)); letter-spacing: .22em; }
+  .heroPosterMid .posterTag { padding-inline: 0; }
+  .heroPosterMid .posterTag::before { display: none; }
+  .heroPosterMid .posterTagName { font-weight: 700; font-size: clamp(50px, 5.6vw, 78px); line-height: 1; letter-spacing: -0.01em; }
+  .heroPosterMid .posterTagSub { margin-top: 8px; font-weight: 500; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.2; letter-spacing: 0; }
+  .heroPosterMid .posterIntro { max-width: none; font-size: 13.5px; line-height: 1.6; color: #fff; }
+}
+@media (max-width: 759.98px) {
+  .heroPosterMid .posterKicker, .heroPosterMid .posterIntro { display: none; }
+  .heroPosterMid :is(.posterTagName, .posterTagSub) { display: inline; }
+}
+
 /* hero.poster.leftCol (Bali; ListingHero adds .heroPosterLeft): the whole photo (heroPosterUncut) with nothing laid
    over it (no shade, no glow, no text shadow) and one left-aligned column: the region label, the H1 on two lines, the
    intro, the search bar (at most 440px) and the two buttons.

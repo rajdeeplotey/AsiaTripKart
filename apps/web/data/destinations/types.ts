@@ -59,8 +59,11 @@ export type ImageMeta = {
    *  no shade, 32px from the page's left edge, its top at `top` (a share of the cover's height), at most `width` px
    *  wide; narrower, in the primary block under the photo, as on phones (listing.module.css .heroPosterLeft);
    *  layer (Vietnam): one flat colour over the whole photo, desktop and tablet only (phones: nothing on the photo);
-   *  caption: the photo's caption at the cover's bottom right, desktop and tablet only. */
-  poster?: { leftCol?: { top: number; width: number }; layer?: string; caption?: boolean; bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; fillScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
+   *  caption: the photo's caption at the cover's bottom right, desktop and tablet only; centreCol (Vietnam): the column
+   *  centred, its top at `top` (a share of the cover's height), at most `width` px wide, text centred: the region label,
+   *  the H1 as the name on its own large line and "tours & trips <year>" under it, the intro, the search bar and both
+   *  buttons (desktop and tablet; phones keep the block under the photo with the title on one line, search and buttons). */
+  poster?: { leftCol?: { top: number; width: number }; centreCol?: { top: number; width: number }; layer?: string; caption?: boolean; bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; fillScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;
   credit: { photographer: string; profile: string | null; source: string; licence?: string };
