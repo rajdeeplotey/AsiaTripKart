@@ -1,238 +1,122 @@
 /* "Where travellers are heading" (components/home/TrendingDestinations.tsx).
-   Built on the site tokens only. The section has no fill of its own: it sits on the page's --surface-warm and adds
-   soft glows that fade to transparent before the edges, so it joins the sections above and below without a seam. */
+   A clean section: flat background in the page's base colour, the Asia map faint in the top-right corner, a
+   left-aligned header with plain-word tabs, the arch photo cards and one bottom row of text links. */
 
 .td {
   --td-gap: 14px;
-  background-image:
-    radial-gradient(60% 34% at 50% 16%, rgb(var(--surface-rgb) / 0.75), transparent 72%),
-    radial-gradient(42% 36% at 8% 52%, color-mix(in srgb, var(--brand-gold) 11%, transparent), transparent 72%),
-    radial-gradient(42% 36% at 92% 58%, color-mix(in srgb, var(--brand-accent) 7%, transparent), transparent 72%),
-    radial-gradient(70% 30% at 50% 88%, color-mix(in srgb, var(--brand-gold) 8%, transparent), transparent 75%);
-  padding: 48px 0 5.5rem; /* top: section edge to heading */
+  --td-ink: #0E2A3A;
+  --td-muted: #5E6B70;
+  --td-accent: var(--brand-accent-700); /* the site's orange accent (#C4471B) */
+  position: relative;
+  isolation: isolate;
+  background-color: var(--surface-warm);
+  padding: 54px 0 50px;
 }
-@media (min-width: 768px) { .td { padding-top: 60px; } }
-@media (min-width: 1024px) { .td { padding: 72px 0 7rem; } }
+/* From 768px this section is the first thing in the rounded panel that slides over the hero (hero.module.css .next):
+   the same 28px top corners, so neither its background nor the map ever covers the hero in the panel's corners. */
+@media (min-width: 768px) { .td { border-radius: 28px 28px 0 0; } }
 /* Card gaps: 14px on phones, 24px from 760px. */
 @media (min-width: 760px) { .td { --td-gap: 24px; } }
-/* One screen from 1024px (owner's request): the homepage settles with this section's top edge right under the solid
-   header (HomeAfterHero), so its top padding and the gaps between its blocks are smaller there; card and text sizes
-   are unchanged, and so are the card row's own paddings (room for the rank circle and the hover shadow). Was: 72px
-   top padding; tabs 10px under the swoosh; info line 6px, cards 10px, info strip 26.4px and buttons 35.2px below the
-   block above. Windows from about 930px tall fit it all, label to buttons (1920 × 945); shorter ones down to the info
-   strip (1440 × 800); under 700px the heading and the cards (1366 × 633). */
-@media (min-width: 1024px) {
-  .td { padding-top: 36px; }
-  .td .td-trust { margin-top: 20px; }
-  .td .td-trust + div { margin-top: 24px; }
-}
-@media (min-width: 1024px) and (max-height: 860px) {
-  .td { padding-top: 20px; }
-  .td .td-tabs { margin-top: calc(4px + var(--td-swoosh-drop)); }
-  .td .td-line { margin-top: 3px; }
-  .td .td-top + div { margin-top: 4px; }
-  .td .td-trust { margin-top: 8px; }
-}
-@media (min-width: 1024px) and (max-height: 700px) {
-  .td { padding-top: 14px; }
-  .td .td-tabs { margin-top: var(--td-swoosh-drop); }
-  .td .td-line { margin-top: 2px; }
-  .td .td-top + div { margin-top: 0; }
-}
 
-/* Centre glow: one soft sky-blue layer above the decorations (.td-deco: scenery, skyline, wave, plane) and below the
-   content (.container-av, z 1, which also holds the Asia map, heading, tabs, cards and trust strip). Multiply keeps
-   the decorations visible, only cooler in the middle. The vertical mask fades the layer out at the section's top and
-   bottom so it meets the sections above and below without a seam. Off in the dark theme. */
-.td { position: relative; isolation: isolate; }
-.td::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse 62% 68% at 50% 55%,
-    rgb(223, 244, 255) 0%,
-    rgba(223, 244, 255, 0.75) 40%,
-    rgba(223, 244, 255, 0.3) 70%,
-    rgba(223, 244, 255, 0) 100%);
-  mix-blend-mode: multiply;
-  opacity: 0.55;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-}
-@media (max-width: 640px) {
-  .td::after {
-    background: radial-gradient(ellipse 90% 60% at 50% 50%,
-      rgb(223, 244, 255) 0%,
-      rgba(223, 244, 255, 0.75) 40%,
-      rgba(223, 244, 255, 0.3) 70%,
-      rgba(223, 244, 255, 0) 100%);
-  }
-}
-:root[data-theme='dark'] .td::after { display: none; }
+/* ---------- Header: label, heading and the line under it on the left; the tabs on the right ---------- */
 
-/* ---------- Header: "flight-path swoosh" (logo navy, amber and orange) ---------- */
+.td-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  column-gap: 40px;
+  row-gap: 18px;
+}
+.td-head { min-width: 0; }
 
 .td-kick {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 0 0 14px;
+  gap: 14px;
+  margin: 0;
   font-family: var(--aj-sans), var(--font-body);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  line-height: 1.4;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #D9620C;
+  color: var(--td-accent);
 }
-.td-kick::before,
-.td-kick::after { content: ''; width: 26px; height: 2px; border-radius: 2px; background: #FCB213; }
+.td-kick::before { content: ''; flex-shrink: 0; width: 34px; height: 1.5px; background: currentColor; }
 
+/* Marcellus, the hero's headline font (app's --font-marcellus): upright, one line from 760px. */
 .td-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--td-h); /* .td-top: clamp(32px, 4.9vw, 60px) */
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  color: #052943;
-  text-wrap: balance;
-  /* Soft glow in the page background colour so the heading stays crisp over the map. */
-  text-shadow: 0 0 24px var(--surface-warm), 0 0 10px var(--surface-warm);
-}
-.td-title em {
-  position: relative;
-  white-space: nowrap;
-  font-family: var(--td-serif-italic), var(--font-display);
-  font-style: italic;
-  font-weight: 700;
-  color: #D9620C;
-}
-
-/* Amber brushstroke under "heading" (two strokes, as in the reference). */
-.td-swoosh {
-  position: absolute;
-  left: -2%;
-  bottom: -0.2em;
-  width: 104%;
-  height: 0.32em;
-  overflow: visible;
-  pointer-events: none;
-}
-.td-swoosh path { fill: none; stroke: #FCB213; stroke-linecap: round; }
-
-/* Dashed trail from the swoosh's right end up to the plane. */
-.td-trail {
-  position: absolute;
-  left: calc(100% - 0.06em);
-  top: 0.18em;
-  width: 0.3em;
-  height: 0.62em;
-  overflow: visible;
-  pointer-events: none;
-}
-.td-trail path { fill: none; stroke: #FCB213; stroke-width: 1.5px; stroke-dasharray: 3 5; stroke-linecap: round; opacity: 0.7; }
-
-/* Logo plane at the top-right end of "heading", just taken off from the swoosh. */
-.td-jet {
-  position: absolute;
-  right: -0.7em;
-  top: -0.35em;
-  width: 0.62em;
-  height: 0.62em;
-  pointer-events: none;
-}
-/* Two layers, so the flight and the float never fight over one transform: .td-jet carries only the flight (a Web
-   Animation set up in TrendingDestinations.tsx), .td-jet-float only the idle float. */
-.td-jet-float {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 60%;
-  backface-visibility: hidden;
-  will-change: transform;
-  animation: td-float 4s ease-in-out infinite;
-}
-.td-jet-svg { display: block; width: 100%; height: 100%; transform: rotate(-12deg); shape-rendering: geometricPrecision; }
-/* Phones: the heading wraps, so "heading" sits under the end of "travellers"; drop the plane and its trail a little
-   so they stay beside the word instead of over the line above. */
-@media (max-width: 639px) {
-  .td-jet { top: 0.06em; right: -0.74em; }
-  .td-trail { top: 0.5em; height: 0.34em; }
-}
-
-/* The swoosh hangs below the heading's box by --td-swoosh-drop (set from the heading size), so the gap to the tabs
-   is measured from the swoosh, not from the text. */
-.td-top { --td-h: clamp(32px, 4.9vw, 60px); --td-swoosh-drop: calc(var(--td-h) * 0.335); }
-
-/* Intro, armed by JS only (the server HTML is the finished state) and played once per visit: the swoosh draws left
-   to right, the trail fades in, the plane flies up the trail (JS, 550ms in, 900ms long), then the float starts. */
-.td-head.is-armed .td-swoosh path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.td-head.is-armed .td-trail,
-.td-head.is-armed .td-jet { opacity: 0; }
-.td-head.is-armed.is-flown .td-jet { opacity: 1; }
-.td-head.is-in .td-swoosh path { animation: td-draw 700ms ease-out forwards; }
-.td-head.is-in .td-swoosh path + path { animation-delay: 120ms; }
-.td-head.is-in .td-trail { animation: td-fade 350ms ease-out 550ms forwards; }
-/* No float while armed; it starts fresh at rest (translate 0) the moment the flight lands: 550ms + 900ms. */
-.td-head.is-armed .td-jet-float { animation: none; }
-.td-head.is-armed.is-in .td-jet-float { animation: td-float 4s ease-in-out 1450ms infinite; }
-.td-head.is-paused .td-jet-float { animation-play-state: paused; }
-
-@keyframes td-draw { to { stroke-dashoffset: 0; } }
-@keyframes td-fade { to { opacity: 1; } }
-@keyframes td-float {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(0, -4px, 0) rotate(-2deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .td-jet-float,
-  .td-head.is-armed.is-in .td-jet-float,
-  .td-head.is-in .td-swoosh path,
-  .td-head.is-in .td-trail { animation: none; will-change: auto; }
-  .td-head.is-armed .td-swoosh path { stroke-dashoffset: 0; }
-  .td-head.is-armed .td-trail,
-  .td-head.is-armed .td-jet { opacity: 1; }
-}
-
-/* Region tabs, directly under the heading: 14px from the swoosh (margin + the row's 4px top padding). Phones keep the
-   one sideways-scrolling row (16px side padding, no scrollbar); from 768px they wrap, centred. */
-.td-tabs { margin-top: calc(10px + var(--td-swoosh-drop)); column-gap: 8px; }
-.td-tab {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 13px;
-  border: 1px solid #E6DECF;
-  border-radius: 99px;
-  background: #FFFFFF;
-  font-size: 13px;
-  font-weight: 500;
-  color: #052943;
-  transition: background-color 200ms, border-color 200ms, color 200ms;
-}
-.td-tab:not(.is-on):hover { background: #FEB112; border-color: #FEB112; color: #052943; }
-.td-tab.is-on { background: #FEB112; border-color: #FEB112; color: #052943; box-shadow: 0 10px 20px -12px rgba(254, 177, 18, 0.75); }
-.td-tab.is-on .td-tab-dot { background: #052943; }
-.td-tab-dot { width: 7px; height: 7px; border-radius: 50%; background: #FCB213; }
-
-/* One small line under the tabs (10px below them: 6px margin + the row's 4px bottom padding): muted, with what every
-   package includes in the dark ink. May wrap to two centred lines on phones. */
-.td-line {
-  margin: 6px auto 0;
-  font-family: var(--aj-sans), var(--font-body);
-  font-size: 12.5px;
+  margin: 12px 0 8px;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: clamp(32px, 4.5vw, 54px);
   font-weight: 400;
-  line-height: 1.45;
-  color: var(--ink-500);
-  text-align: center;
-  text-wrap: balance;
+  font-style: normal;
+  line-height: 1.1;
+  color: var(--td-ink);
 }
-.td-line-incl { font-weight: 500; color: rgb(var(--ink-900-rgb)); }
+@media (min-width: 760px) { .td-title { white-space: nowrap; } }
+.td-title-accent { color: var(--td-accent); }
+
+.td-line {
+  margin: 0;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--td-muted);
+}
+.td-line-incl { font-weight: 600; color: var(--td-ink); }
+
+/* Tabs as plain words, 28px apart. The row's 6px padding top and bottom (cancelled by its margins) holds the active
+   underline and the focus ring, so the words stay bottom-aligned with the line under the heading. Phones: one
+   sideways-scrolling row under the header; from 760px they sit on the right and wrap under the line if they don't fit. */
+.td-tabs {
+  display: flex;
+  column-gap: 28px;
+  row-gap: 10px;
+  margin: 18px -16px -6px;
+  padding: 6px 16px;
+  overflow-x: auto;
+}
+@media (max-width: 759px) { .td-top { display: block; } }
+@media (min-width: 760px) {
+  .td-tabs { flex-wrap: wrap; margin: -6px 0; padding: 6px 0; overflow: visible; }
+}
+.td-tab {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--td-muted);
+  cursor: pointer;
+  transition: color 0.2s var(--ease-standard);
+}
+/* An invisible bold copy of the label holds each tab at its bold width, so nothing moves when the active tab changes. */
+.td-tab::before { content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+.td-tab:hover { color: var(--td-ink); }
+.td-tab.is-on { font-weight: 600; color: var(--td-ink); }
+.td-tab.is-on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5.5px; /* 4px under the word */
+  height: 1.5px;
+  background: var(--td-accent);
+}
+.td-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 3px; }
+
+/* Cards start 34px under the header: 24px here plus the row's 10px top padding. */
+.td-stage { margin-top: 24px; }
 
 /* ---------- Card row ---------- */
 
