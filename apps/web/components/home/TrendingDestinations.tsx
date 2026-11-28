@@ -343,7 +343,9 @@ export function TrendingDestinations() {
               ))}
             </ul>
             <div className="td-arrows">
-              <button type="button" aria-label="Previous destinations" ref={prevBtn} disabled onClick={() => step(-1)} className="td-arrow invisible opacity-0">
+              {/* Not disabled in JSX: React drops clicks on a button whose disabled prop is true, even after applyEdges
+                  enables it on the page. applyEdges disables it at the start instead (and it starts invisible). */}
+              <button type="button" aria-label="Previous destinations" ref={prevBtn} onClick={() => step(-1)} className="td-arrow invisible opacity-0">
                 <ChevronLeft aria-hidden className="h-5 w-5" strokeWidth={1.8} />
               </button>
               <button type="button" aria-label="Next destinations" ref={nextBtn} onClick={() => step(1)} className="td-arrow">
