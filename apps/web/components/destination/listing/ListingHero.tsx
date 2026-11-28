@@ -188,7 +188,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
         <div className={`container-av ${s.posterCrumbs}`}>{crumbs}</div>
         {left ? (
           // poster.leftCol (Bali): the region label, the visible H1 on two lines, the intro, the search bar and the
-          // two buttons, in one column at the container's left edge.
+          // two buttons, in one left-aligned column: on the photo's sky from 1440px, under the photo below that.
           <div className={`container-av ${s.posterBox}`}>
             <p className={s.posterKicker}>{config.region}</p>
             <h1 id="th-title" className={s.posterTitle}>
