@@ -151,6 +151,8 @@ export const bali: DestinationConfig = {
     pageBg: '#FBFDFD', ink: '#17282D', muted: '#586A70', line: '#E1EAEC', layout: 'standard', cover: true,
     // The facts strip's labels in the primary and its border in the tint line (Thailand and Vietnam keep theirs).
     factsInPrimary: true,
+    // Headings (the cover title, section and block headings) in Philosopher, 700; their accent words in its italic.
+    headingFont: 'philosopher',
   },
   seo: {
     title: 'Bali Tour Packages 2026–27: Ubud, Seminyak, Uluwatu & More',

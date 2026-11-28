@@ -1,4 +1,4 @@
-import { Be_Vietnam_Pro, Reem_Kufi, Sarabun, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Be_Vietnam_Pro, Philosopher, Reem_Kufi, Sarabun, Zen_Kaku_Gothic_New } from 'next/font/google';
 import type { DestinationConfig } from '@/data/destinations/types';
 import s from './listing/listing.module.css';
 
@@ -16,7 +16,9 @@ const FONTS = { 'zen-kaku-gothic-new': zenKaku } as const;
 const sarabun = Sarabun({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
 // Be Vietnam Pro: Vietnam's headings (latin subset).
 const beVietnamPro = Be_Vietnam_Pro({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
-const HEADING_FONTS = { 'reem-kufi': reemKufi, sarabun, 'be-vietnam-pro': beVietnamPro } as const;
+// Philosopher: Bali's headings, 700, with its true italic for the accent words (latin subset).
+const philosopher = Philosopher({ weight: ['400', '700'], style: ['normal', 'italic'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
+const HEADING_FONTS = { 'reem-kufi': reemKufi, sarabun, 'be-vietnam-pro': beVietnamPro, philosopher } as const;
 
 /** What the themed wrapper (and dialogs opened from it, which render in a portal) carry: a class, CSS variables and
  *  data attributes (data-dest-ornament for the star ornaments and pointed arches, data-dest-heading for a heading face). */

@@ -133,6 +133,9 @@
 @media (prefers-reduced-motion: no-preference) { [data-dest-layout='standard'] .pulse { animation: pulse 4s ease-out infinite; } }
 [data-dest-layout='standard'] .title { font-weight: 600; letter-spacing: 0; }
 [data-dest-layout='standard'] .title em { font-style: normal; }
+/* Bali's heading face (Philosopher): weight 700, the accent words in its italic. */
+[data-dest-layout='standard'][data-dest-heading='philosopher'] .title { font-weight: 700; }
+[data-dest-layout='standard'][data-dest-heading='philosopher'] .title em { font-style: italic; }
 
 /* ── Dubai look (theme.ornament 'star'): a small, calm card on the pale sky tint. No pattern, gradient, glow or map;
    the label, the "10 minutes" and the step numbers in the primary blue; the heading in dark ink; a solid primary-blue

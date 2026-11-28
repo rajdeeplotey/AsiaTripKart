@@ -525,6 +525,9 @@
 /* Headings in the heading face: weight 600, letter-spacing 0, upright (accent words keep their colour). */
 .recolour :is(.whereTitle, .leadTitle, .tip h3, .why h3) { font-weight: 600; letter-spacing: 0; }
 .recolour .leadTitle em { font-style: normal; }
+/* Bali's heading face (Philosopher): weight 700, the accent words in its italic. */
+.recolour[data-dest-heading='philosopher'] :is(.whereTitle, .leadTitle, .tip h3, .why h3) { font-weight: 700; }
+.recolour[data-dest-heading='philosopher'] .leadTitle em { font-style: italic; }
 .recolour .heroPosterFull .posterTag { letter-spacing: 0; }
 /* theme.factsInPrimary (Bali): the facts strip's labels in the primary, its border in the tint line. */
 .recolour[data-dest-facts='primary'] .facts { border-color: var(--dest-theme-tint-line); }

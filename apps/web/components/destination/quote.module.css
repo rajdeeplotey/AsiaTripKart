@@ -11,6 +11,9 @@
 /* Standard-layout theme (Thailand): the heading face at 600, upright. */
 [data-dest-layout='standard'] .cardTitle { font-weight: 600; letter-spacing: 0; }
 [data-dest-layout='standard'] .cardTitle em { font-style: normal; }
+/* Bali's heading face (Philosopher): weight 700, the accent word in its italic. */
+[data-dest-layout='standard'][data-dest-heading='philosopher'] .cardTitle { font-weight: 700; }
+[data-dest-layout='standard'][data-dest-heading='philosopher'] .cardTitle em { font-style: italic; }
 .cardFrom { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-600); }
 .cardFrom strong { font-size: 17px; color: rgb(var(--ink-900-rgb)); }
 .cardBody { padding: 18px 22px 20px; }

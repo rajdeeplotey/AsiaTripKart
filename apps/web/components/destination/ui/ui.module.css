@@ -157,6 +157,9 @@
 [data-dest-layout='standard'] .kicker::before { width: 22px; height: 1px; background: var(--dest-theme-accent); }
 [data-dest-layout='standard'] .h2 { font-weight: 600; letter-spacing: 0; }
 [data-dest-layout='standard'] :is(.h2 em, .accent) { font-style: normal; }
+/* Bali's heading face (theme.headingFont 'philosopher'): weight 700, the accent words in its italic. */
+[data-dest-layout='standard'][data-dest-heading='philosopher'] .h2 { font-weight: 700; }
+[data-dest-layout='standard'][data-dest-heading='philosopher'] :is(.h2 em, .accent) { font-style: italic; }
 [data-dest-layout='standard'] .pill:not(.pillGreen, .pillAccent) { color: #4B5563; }
 
 /* The ornament row after a section heading (an empty element inside the heading): only a themed page with the star

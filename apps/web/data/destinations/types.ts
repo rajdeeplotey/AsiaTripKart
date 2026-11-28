@@ -192,8 +192,8 @@ export type DestinationTheme = {
   /** Typeface for the themed content (components/destination/theme.ts); the site's own fonts when left out. */
   font?: 'zen-kaku-gothic-new';
   /** Typeface for headings only (section and block headings, the cover tagline); body, buttons and forms keep the
-   *  site's sans. Weight 600, upright. */
-  headingFont?: 'reem-kufi' | 'sarabun' | 'be-vietnam-pro';
+   *  site's sans. Weight 600, upright; 'philosopher' (Bali): weight 700, the accent words in its italic. */
+  headingFont?: 'reem-kufi' | 'sarabun' | 'be-vietnam-pro' | 'philosopher';
   /** Borders on tint panels and the heading ornament row (a shade between tint and accent). */
   tintLine?: string;
   /** The page background (cards stay white); the site's cream when left out. */
