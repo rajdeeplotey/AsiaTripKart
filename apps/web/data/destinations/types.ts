@@ -67,7 +67,9 @@ export type ImageMeta = {
     leftCol?: {
       top: number; width: number;
       /** Bali: from 1440px the column and breadcrumb 32px from the page's left edge. */ pageEdge?: boolean;
-      /** Bali: 760–1439px, the column in the primary block under the photo (as on phones). */ stack?: boolean;
+      /** Below this width (from 760px), the column in the primary block under the whole photo, as on phones (Bali 1440,
+       *  Maldives 1200: there the column would cross the temple / the island). */ stack?: 1440 | 1200;
+      /** Maldives: 1200–1439px, the column 400px wide (at 1366 the search bar would touch the beach umbrellas). */ narrow?: boolean;
       /** Maldives: the H1 as the name on its own large line, then "tours & trips <year>". */ split?: boolean;
       /** Colours of the label, title, accent words, intro and breadcrumb on the photo (desktop and tablet). */
       colors?: { kicker?: string; title?: string; accent?: string; text?: string; crumbs?: string };

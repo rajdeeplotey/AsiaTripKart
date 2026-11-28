@@ -177,7 +177,9 @@ export function ListingHero({ d }: { d: DestinationData }) {
     const extra = [
       left && s.heroPosterLeft,
       left?.pageEdge && s.heroPosterLeftPage,
-      left?.stack && s.heroPosterLeftStack,
+      left?.stack === 1440 && s.heroPosterLeftStack,
+      left?.stack === 1200 && s.heroPosterLeftStackSm,
+      left?.narrow && s.heroPosterLeftNarrow,
       pv?.screen && s.heroPosterScreen,
       mid && s.heroPosterMid,
       pv?.layer && s.heroPosterLayer,

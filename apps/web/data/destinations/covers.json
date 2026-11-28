@@ -246,7 +246,7 @@
           "top": 0.24,
           "width": 380,
           "pageEdge": true,
-          "stack": true
+          "stack": 1440
         },
         "alignLeftSm": true,
         "block": "linear-gradient(180deg, var(--dest-theme-primary), var(--dest-theme-primary-dark))"
@@ -318,7 +318,9 @@
             "accent": "#9C6B1E",
             "text": "#0B2A4A",
             "crumbs": "#0B2A4A"
-          }
+          },
+          "stack": 1200,
+          "narrow": true
         },
         "alignLeftSm": true,
         "block": "linear-gradient(180deg, var(--dest-theme-primary), var(--dest-theme-primary-dark))"

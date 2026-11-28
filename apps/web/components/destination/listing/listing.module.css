@@ -948,6 +948,30 @@
 @media (min-width: 760px) {
   .heroPosterScreen { aspect-ratio: auto; height: var(--cover-h); max-height: none; }
 }
+/* leftCol.narrow (Maldives), 1200–1439px: the column 400px wide (at 1366 the search bar would touch the umbrellas). */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .heroPosterLeftNarrow .posterBox { grid-template-columns: minmax(0, 400px); }
+}
+/* leftCol.stack 1200 (Maldives), 760–1199px: the phones' arrangement (the island too close for the column; owner's
+   choice): the whole photo at its own shape, then the block, as leftCol.stack 1440 does below 1440px for Bali. */
+@media (min-width: 760px) and (max-width: 1199.98px) {
+  .heroPosterLeftStackSm { aspect-ratio: auto; height: auto; max-height: none; padding: 0; background: none; }
+  .heroPosterLeftStackSm .posterWhole { position: relative; inset: auto; aspect-ratio: var(--poster-r); background: var(--cover-bg, #BFDCE6); }
+  .heroPosterLeftStackSm .posterBox {
+    position: relative; left: auto; right: auto; top: auto; bottom: auto; z-index: 1; width: 100%; max-width: none; transform: none;
+    grid-template-columns: minmax(0, 560px); padding: 28px 16px calc(32px + 28px);
+    background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary, #14596B), var(--dest-theme-primary-dark, #0D3F4D)));
+  }
+  .heroPosterLeftStackSm .posterKicker, .heroPosterLeftStackSm .posterTitle, .heroPosterLeftStackSm .posterIntro { color: #fff; }
+  .heroPosterLeftStackSm .posterTitle em { color: var(--dest-theme-accent, #F4B63F); }
+  .heroPosterLeftStackSm .heroBtnPrimary { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeftStackSm .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
+  .heroPosterLeftStackSm .heroBtnGhost { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeftStackSm .heroBtn:focus-visible { outline-color: #fff; }
+}
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .heroPosterLeftStackSm .posterBox { padding-inline: max(32px, calc((100% - 1338px) / 2)); }
+}
 
 /* Dubai look: the shapes and patterns from the reference, as custom properties on the themed wrapper (inherited by
    every module below it). Pointed arch (an SVG mask stretched to the box) and its thin pale inner outline; the faint
