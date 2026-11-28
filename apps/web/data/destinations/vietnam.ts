@@ -99,15 +99,18 @@ export const vietnam: DestinationConfig = {
     motif: { name: 'lotus line', svg: LOTUS, size: 30 },
     effect: 'lanterns',
   },
-  // "Temple vermilion", from the temple roofs in the cover photo (public/VEITNAM.jpg): the standard page recoloured
-  // (theme.layout 'standard': same sections, same order, same sizes), the cover and facts strip included. Contrast
-  // (WCAG 2.1): white on #A8401F 6.14:1 and on #7C2C13 9.43:1; #A8401F on white 6.14:1, on the page #FFFCF9 6.01:1,
-  // on the tint #FCF2EB 5.57:1; #2B1A12 on the gold #F7CF7A 11.25:1; gold on #7C2C13 6.36:1 (on #A8401F 4.14:1: large
-  // text only). Gold is never text on white or the pale page. Text #261C17 (16.29:1 on the page), muted #6B5F58 (6.04:1).
+  // "Karst green", from the limestone forest of the Cao Bang cover photo (public/VEITNAM.jpg), with a harvest orange
+  // from its rice fields: the standard page recoloured (theme.layout 'standard': same sections, same order, same sizes),
+  // the cover and facts strip included. Contrast (WCAG 2.1): white on #2F5E3B 7.54:1 and on #1F4429 10.95:1; #2F5E3B on
+  // white 7.54:1, on the page #FBFDFA 7.37:1, on the tint #EFF6EE 6.85:1; #1D2A1F on the orange #F4A261 7.26:1; orange
+  // on #1F4429 5.31:1 (on #2F5E3B 3.66:1: large text only). Orange is never text on white or the pale page. Text #1B2A20
+  // (14.68:1 on the page), muted #5A685E (5.74:1).
+  // Was "Temple vermilion" (kept on purpose, owner's request): primary #A8401F, primaryDark #7C2C13, accent #F7CF7A,
+  // accentInk #2B1A12, tint #FCF2EB, tintLine #F1D6C6, pageBg #FFFCF9, ink #261C17, muted #6B5F58.
   // A theme also turns the heading motif off (theme.ts), so the lotus row above no longer shows.
   theme: {
-    primary: '#A8401F', primaryDark: '#7C2C13', accent: '#F7CF7A', accentInk: '#2B1A12', tint: '#FCF2EB', tintLine: '#F1D6C6', onPrimary: '#FFFFFF',
-    pageBg: '#FFFCF9', ink: '#261C17', muted: '#6B5F58', layout: 'standard', cover: true,
+    primary: '#2F5E3B', primaryDark: '#1F4429', accent: '#F4A261', accentInk: '#1D2A1F', tint: '#EFF6EE', tintLine: '#CFE3D0', onPrimary: '#FFFFFF',
+    pageBg: '#FBFDFA', ink: '#1B2A20', muted: '#5A685E', line: '#E2EAE3', layout: 'standard', cover: true,
     // Headings (section and block headings, the cover title) in Be Vietnam Pro, 600, upright.
     headingFont: 'be-vietnam-pro',
   },
