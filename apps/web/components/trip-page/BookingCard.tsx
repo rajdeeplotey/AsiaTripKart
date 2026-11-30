@@ -22,7 +22,7 @@ import t from './trip.module.css';
 export function BookingCard() {
   const { pkg, tier } = useDetail();
   const { config } = useDest();
-  const { choices, setChoices, bookUrl, openQuoteSheet } = useTrip();
+  const { choices, setChoices, bookUrl, openQuoteSheet, quote } = useTrip();
   const id = useId();
   const twin = pricesOf(pkg, tier).twin;
   const rooms = roomTypesOf(pkg, tier);
@@ -47,7 +47,7 @@ export function BookingCard() {
           </select>
         </div>
       )}
-      <div className={t.priceBox} aria-live="polite"><PriceLines /></div>
+      <div className={t.priceBox} aria-live="polite"><PriceLines quote={quote} choices={choices} discountPct={pkg.discountPct} /></div>
       <Link href={bookUrl} className={`${t.btn} ${t.btnFill} ${t.btnBlock}`}>Book now</Link>
       <p className={t.small}>You can change hotels and add extras on the next step.</p>
       {config.loyalty && <p className={t.small}>Earn {Math.round(fromPrice(pkg) * config.loyalty.pointsPerRupee)} {config.loyalty.name} points</p>}

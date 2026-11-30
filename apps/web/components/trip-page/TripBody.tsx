@@ -11,7 +11,7 @@ import { Place } from '@/components/destination/detail/Overview';
 import { Stepper } from '@/components/destination/ui/Stepper';
 import u from '@/components/destination/ui/ui.module.css';
 import { track } from '@/lib/analytics';
-import { ADULTS, CHILDREN, departureDates, fmtLongDate, ROOM_LABEL, roomTypesOf, todayIso } from '@/lib/trip-price';
+import { ADULTS, CHILDREN, departureDates, fmtLongDate, ROOM_LABEL, roomTypesOf, todayIso, type TripChoices, type TripQuote } from '@/lib/trip-price';
 import { beforeDiscount, inr, pricesOf, TIER_LABEL, TIER_STARS, tiersOf } from '@/lib/trips';
 import { departuresText, durationText, flightsText, hotelsText, mealCounts, mealsText, routeText, tripTypeText, visaText } from './facts';
 import { Row } from './Row';
@@ -248,10 +248,8 @@ export function DateField({ id, value, onChange }: { id: string; value: string; 
   );
 }
 
-/** The price lines of the current choices (quoteTrip), as in the price calculator. */
-export function PriceLines() {
-  const { pkg } = useDetail();
-  const { choices, quote } = useTrip();
+/** Price lines for a quote (quoteTrip), as in the price calculator: the trip page and the booking flow show these. */
+export function PriceLines({ quote, choices, discountPct }: { quote: TripQuote; choices: TripChoices; discountPct?: number }) {
   const { adults, children, childBed } = choices;
   return (
     <dl>
@@ -262,7 +260,7 @@ export function PriceLines() {
       {quote.extras.map((x) => (
         <div key={x.title}><dt>{x.title} <small>{x.pp ? `(${inr(x.pp)} × ${adults + children})` : ''}</small></dt><dd>{x.pp ? inr(x.amount) : <small>on request</small>}</dd></div>
       ))}
-      {quote.saved > 0 && <div className={t.saved}><dt>{pkg.discountPct}% discount applied</dt><dd>−{inr(quote.saved)}</dd></div>}
+      {quote.saved > 0 && <div className={t.saved}><dt>{discountPct}% discount applied</dt><dd>−{inr(quote.saved)}</dd></div>}
       {quote.taxes > 0 && <div><dt>GST ({quote.gstPct}%)</dt><dd>{inr(quote.taxes)}</dd></div>}
       <div className={t.total}><dt>Total</dt><dd>{inr(quote.total)}</dd></div>
     </dl>
@@ -272,7 +270,7 @@ export function PriceLines() {
 /** The price calculator (its fields and rules as before), on the shared choices; its button opens the booking flow. */
 function TripCalculator() {
   const { pkg, tier, setTier } = useDetail();
-  const { choices, setChoices, bookUrl } = useTrip();
+  const { choices, setChoices, bookUrl, quote } = useTrip();
   const id = useId();
   const tiers = tiersOf(pkg);
   const rooms = roomTypesOf(pkg, tier);
@@ -303,7 +301,7 @@ function TripCalculator() {
         </div>
       </div>
       <div className={t.priceBox} aria-live="polite">
-        <PriceLines />
+        <PriceLines quote={quote} choices={choices} discountPct={pkg.discountPct} />
         <p className={t.small}>TCS is collected as per current rules and can be claimed back against income tax. Final price is confirmed with hotel availability.</p>
         <Link href={bookUrl} className={`${t.btn} ${t.btnFill} ${t.btnBlock}`} onClick={() => track('quote_step', { step: 'calculator', package: pkg.slug })}>Book this trip</Link>
       </div>

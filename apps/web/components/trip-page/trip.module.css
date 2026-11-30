@@ -168,8 +168,8 @@
 .tiers { display: flex; flex-wrap: wrap; gap: 8px; }
 .tiers button { min-height: 38px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: rgb(var(--ink-900-rgb)); cursor: pointer; }
 .tiers button small { font-weight: 400; color: var(--ink-500); }
-.tiers button[aria-selected='true'] { border-color: var(--tp-primary); background: var(--tp-primary); color: var(--dest-theme-on-primary, #fff); }
-.tiers button[aria-selected='true'] small { color: inherit; }
+.tiers button:is([aria-selected='true'], [aria-checked='true']) { border-color: var(--tp-primary); background: var(--tp-primary); color: var(--dest-theme-on-primary, #fff); }
+.tiers button:is([aria-selected='true'], [aria-checked='true']) small { color: inherit; }
 .tiers button:focus-visible { outline: 2px solid var(--tp-primary); outline-offset: 2px; }
 .hp { display: grid; }
 @media (min-width: 720px) { .hp { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .hp > div + div { border-left: 1px solid var(--line); } }
