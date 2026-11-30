@@ -6,9 +6,9 @@ import { DestinationProvider } from '@/components/destination/DestinationContext
 import { breadcrumbLd, faqLd, JsonLd, SITE_URL } from '@/components/destination/JsonLd';
 import { AskExpert } from '@/components/destination/detail/AskExpert';
 import { DetailState } from '@/components/destination/detail/DetailState';
-import { PriceCard } from '@/components/destination/detail/HotelsPrices';
 import { SectionNav } from '@/components/trip/SectionNav';
 import { tripSections } from '@/components/trip/sections';
+import { BookingCard, PhoneBookBar } from '@/components/trip-page/BookingCard';
 import { TripFaqs, TripHotels, TripIncluded, TripItinerary, TripOverview, TripPolicies } from '@/components/trip-page/TripBody';
 import { TripHero } from '@/components/trip-page/TripHero';
 import { TripNavAside } from '@/components/trip-page/TripNavAside';
@@ -94,11 +94,12 @@ export default async function PackagePage({ params }: Params) {
                 <TripFaqs />
               </div>
               <aside className={t.aside} aria-label="Book this trip">
-                <PriceCard />
+                <BookingCard />
               </aside>
             </div>
             <TripRelated pkg={pkg} d={d} />
             <AskExpert />
+            <PhoneBookBar />
           </TripState>
         </DetailState>
       </DestinationProvider>

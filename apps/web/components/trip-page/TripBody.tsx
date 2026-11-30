@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Bus, CalendarDays, Check, Hotel, MapPin, StickyNote, Utensils, X } from 'lucide-react';
+import { Bus, Check, Hotel, MapPin, StickyNote, Utensils, X } from 'lucide-react';
 import { Fragment, useId, useMemo, useState } from 'react';
 import type { ItineraryDay, Meal, Tier } from '@/data/destinations/types';
 import { useDest } from '@/components/destination/DestinationContext';
@@ -234,7 +234,7 @@ export function DateField({ id, value, onChange }: { id: string; value: string; 
   const dates = departureDates(pkg);
   return (
     <div className={u.field}>
-      <label className={u.label} htmlFor={id}><CalendarDays aria-hidden size={15} style={{ verticalAlign: '-2px' }} /> Travel date</label>
+      <label className={u.label} htmlFor={id}>Travel date</label>
       {dates ? (
         dates.length ? (
           <select id={id} className={u.select} value={value} onChange={(e) => onChange(e.target.value)}>
