@@ -238,6 +238,9 @@ export type DestinationTheme = {
   line?: string;
   /** The facts strip's labels in the primary and its border in the tint line (standard layout; Bali). */
   factsInPrimary?: boolean;
+  /** The dashed border of the "New <name> trips are being added" / no-results box in the tint line instead of the
+   *  faint accent (standard layout; Singapore). */
+  emptyInTintLine?: boolean;
   /** 'star': eyebrows open with a small four-point star, section headings end in a row of eight-point stars, coloured
    *  blocks carry a faint eight-point-star lattice, and arch shapes are pointed (Dubai). */
   ornament?: 'star';

@@ -131,6 +131,20 @@ export const singapore: DestinationConfig = {
     heroShade: 0.45,
     effect: 'twinkle',
   },
+  // "Merlion red": the red of Singapore's flag, with a warm gold: the standard page recoloured (theme.layout 'standard':
+  // same sections, same order, same sizes), the cover band and facts strip included. It takes over from the orchid
+  // accent above (the theme redefines --dest-accent and turns the heading motif off, theme.ts). Contrast (WCAG 2.1):
+  // #A81E32 on white 7.27:1, on the page #FFFCFC 7.18:1, on the tint #FCEFF1 6.42:1; white on #A81E32 7.27:1 and on
+  // #7A1223 10.79:1; #2A1B0C on the gold #FFD27A 13.1:1; gold on #7A1223 7.6:1 and on #A81E32 5.1:1. The gold is never
+  // text on white or the pale page. Text #2A171A (17.1:1 on the page), muted #6B585B (6.5:1).
+  theme: {
+    primary: '#A81E32', primaryDark: '#7A1223', accent: '#FFD27A', accentInk: '#2A1B0C', tint: '#FCEFF1', tintLine: '#F2D0D5', onPrimary: '#FFFFFF',
+    pageBg: '#FFFCFC', ink: '#2A171A', muted: '#6B585B', line: '#EFE2E4', layout: 'standard', cover: true,
+    // The facts strip's labels in the primary and its border in the tint line.
+    factsInPrimary: true,
+    // The "New Singapore trips are being added" box's dashed border in the tint line.
+    emptyInTintLine: true,
+  },
   seo: {
     title: 'Singapore Tour Packages 2026–27: Marina Bay, Sentosa, Gardens by the Bay & More',
     description: 'Plan a Singapore trip from India: Marina Bay, the Supertrees of Gardens by the Bay, Sentosa and Universal Studios, built to your dates by our specialists.',
