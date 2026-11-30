@@ -16,6 +16,11 @@
 .cur .num { border-color: var(--tp-primary); background: var(--tp-primary); color: var(--dest-theme-on-primary, #fff); }
 .done { color: var(--tp-text); }
 .done .num { border-color: var(--tp-tint-line); background: var(--tp-tint); color: var(--tp-text); }
+/* A finished step is a button back to it. */
+.stepBtn { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.stepBtn:hover .stepLabel { text-decoration: underline; text-underline-offset: 3px; }
+.stepBtn:hover .num { border-color: var(--tp-primary); }
+.stepBtn:focus-visible { outline: 2px solid var(--tp-primary); outline-offset: 3px; border-radius: 999px; }
 @media (max-width: 759.98px) { .steps li:not(.cur) .stepLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 .grid { display: grid; gap: 24px; }
@@ -79,6 +84,8 @@
   position: fixed; left: 0; right: 0; bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; align-items: center; gap: 12px;
   padding: 10px 16px; background: rgb(var(--surface-rgb) / .97); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgb(17 24 39 / .08);
 }
+.barBack { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: rgb(var(--ink-900-rgb)); cursor: pointer; }
+.barBack:focus-visible { outline: 2px solid var(--tp-primary); outline-offset: 2px; }
 .bar p { flex: 1; margin: 0; font-size: 12px; color: var(--ink-500); }
 .bar strong { display: block; font-family: var(--tp-heading); font-size: 18px; font-weight: 700; color: rgb(var(--ink-900-rgb)); }
 .barSpacer { height: 72px; }

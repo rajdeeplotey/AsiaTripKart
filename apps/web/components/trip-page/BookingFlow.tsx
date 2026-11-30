@@ -112,7 +112,7 @@ export function BookingFlow() {
     <div className={`${t.container} ${b.wrap}`}>
       <Link href={packageHref(pkg)} className={b.back}><ChevronLeft aria-hidden size={17} /> Back to trip</Link>
       <h1 className={`${b.title} ${t.hd}`}>{`Book ${pkg.title}`}</h1>
-      <StepBar step={step} />
+      <StepBar step={step} onGo={goStep} />
       <div className={b.grid}>
         <div className={b.step}>
           {step === 1 && <StepChoices choices={choices} set={set} errors={errors} />}
@@ -134,6 +134,11 @@ export function BookingFlow() {
         <>
           <div className={b.barSpacer} aria-hidden />
           <div className={b.bar}>
+            {step > 1 && (
+              <button type="button" className={b.barBack} onClick={() => goStep((step - 1) as BookingStep)} aria-label={`Back to ${(BOOKING_STEPS[step - 2] ?? 'previous step').toLowerCase()}`}>
+                <ChevronLeft aria-hidden size={20} />
+              </button>
+            )}
             <p>Total <strong>{inr(quote.total)}</strong></p>
             <button type="button" className={`${t.btn} ${t.btnFill}`} onClick={onNext}>Continue</button>
           </div>
@@ -143,7 +148,8 @@ export function BookingFlow() {
   );
 }
 
-function StepBar({ step }: { step: BookingStep }) {
+/** The step bar. A finished step is a button back to it (not once the trip is booked); the details typed in are kept. */
+function StepBar({ step, onGo }: { step: BookingStep; onGo: (s: BookingStep) => void }) {
   return (
     <ol className={b.steps} aria-label="Booking steps">
       {BOOKING_STEPS.map((label, i) => {
@@ -151,8 +157,17 @@ function StepBar({ step }: { step: BookingStep }) {
         const cls = n === step ? b.cur : n < step ? b.done : undefined;
         return (
           <li key={label} className={cls} aria-current={n === step ? 'step' : undefined}>
-            <span className={b.num} aria-hidden>{n}</span>
-            <span className={b.stepLabel}>{label}{n < step ? <span className="sr-only"> (done)</span> : null}</span>
+            {n < step && step < 4 ? (
+              <button type="button" className={b.stepBtn} onClick={() => onGo(n as BookingStep)}>
+                <span className={b.num} aria-hidden>{n}</span>
+                <span className={b.stepLabel}>{label}<span className="sr-only"> (done, go back to this step)</span></span>
+              </button>
+            ) : (
+              <>
+                <span className={b.num} aria-hidden>{n}</span>
+                <span className={b.stepLabel}>{label}{n < step ? <span className="sr-only"> (done)</span> : null}</span>
+              </>
+            )}
           </li>
         );
       })}
