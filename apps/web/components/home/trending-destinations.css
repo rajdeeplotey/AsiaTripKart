@@ -398,6 +398,8 @@
 
 /* Always at the right end, also when it wraps under the links (760–1199px). */
 .td-foot-end { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+/* The row keeps the 40px height the slider arrows gave it before they moved onto the cards, so nothing below shifts. */
+@media (min-width: 760px) { .td-foot-end { min-height: 40px; } }
 /* The three services as one small line, separated by middle dots. */
 .td-services {
   display: flex;
@@ -412,22 +414,33 @@
 }
 .td-services > li + li::before { content: '\00B7'; margin: 0 8px; }
 
-/* Slider arrows: two small round outline buttons, 10px apart. The component hides "previous" at the start and "next"
-   at the end (invisible + opacity-0, so the row never shifts). */
-.td-arrows { display: none; gap: 10px; }
-@media (min-width: 760px) { .td-arrows { display: flex; } }
+/* Slider arrows: two small round white buttons on the card row's outer edges. The layer covers exactly the cards'
+   height (the row's 10px top and 44px bottom padding left out), so top 50% is the cards' middle; each arrow's centre
+   sits on the outer card edge (half over the card). It sits in .td-stage, outside the scrolling row, so nothing cuts
+   it. The component hides "previous" at the start and "next" at the end (invisible + opacity-0, faded over 150ms).
+   From 760px only: phones swipe. */
+.td-stage { position: relative; }
+.td-arrows { position: absolute; inset: 10px 0 44px; z-index: 2; display: none; pointer-events: none; }
+@media (min-width: 760px) { .td-arrows { display: block; } }
 .td-arrow {
+  position: absolute;
+  top: 50%;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1.5px solid #E3DBCE;
+  width: 30px;
+  height: 30px;
+  border: 0;
   border-radius: 50%;
-  background: transparent;
+  background: #fff;
   color: var(--td-ink);
-  transition: opacity 0.2s var(--ease-standard), visibility 0.2s, border-color 0.2s var(--ease-standard);
+  box-shadow: 0 10px 24px -10px rgba(10, 20, 30, 0.55), 0 0 0 1px rgba(20, 30, 40, 0.06);
+  transform: translateY(-50%);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.15s var(--ease-standard), visibility 0.15s;
 }
-.td-arrow:hover { border-color: var(--td-ink); }
+.td-arrow--prev { left: -15px; }
+.td-arrow--next { right: -15px; }
 
 /* Phones: the two links stacked, the services line under them (it may wrap). */
 @media (max-width: 759px) {

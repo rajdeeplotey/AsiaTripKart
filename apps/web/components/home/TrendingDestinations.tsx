@@ -325,10 +325,22 @@ export function TrendingDestinations() {
             </motion.div>
           </AnimatePresence>
 
+          {/* Slider arrows on the cards' outer edges, at the cards' middle height: outside the scrolling row, so they are
+              never cut. "Next" only while cards follow the last one in view, "previous" only while cards come before the
+              first one (applyEdges: invisible + faded out, so a hidden arrow takes no click and no keyboard focus).
+              From 760px only (phones swipe). Not disabled in JSX: React drops clicks on a button whose disabled prop is
+              true, even after applyEdges enables it on the page; applyEdges disables "previous" at the start instead. */}
+          <div className="td-arrows">
+            <button type="button" aria-label="Previous destinations" ref={prevBtn} onClick={() => step(-1)} className="td-arrow td-arrow--prev invisible opacity-0">
+              <ChevronLeft aria-hidden className="h-[13px] w-[13px]" strokeWidth={2.4} />
+            </button>
+            <button type="button" aria-label="Next destinations" ref={nextBtn} onClick={() => step(1)} className="td-arrow td-arrow--next">
+              <ChevronRight aria-hidden className="h-[13px] w-[13px]" strokeWidth={2.4} />
+            </button>
+          </div>
         </div>
 
-        {/* One bottom row: two text links (same places as the old buttons); the services in one line and the slider
-            arrows on the right. Arrows from 760px only (phones swipe). */}
+        {/* One bottom row: two text links (same places as the old buttons) and the services in one line on the right. */}
         <div className="td-foot">
           <div className="td-links">
             <Link href="/tour-packages" className="td-link td-link--main">
@@ -344,16 +356,6 @@ export function TrendingDestinations() {
                 <li key={title}>{title}</li>
               ))}
             </ul>
-            <div className="td-arrows">
-              {/* Not disabled in JSX: React drops clicks on a button whose disabled prop is true, even after applyEdges
-                  enables it on the page. applyEdges disables it at the start instead (and it starts invisible). */}
-              <button type="button" aria-label="Previous destinations" ref={prevBtn} onClick={() => step(-1)} className="td-arrow invisible opacity-0">
-                <ChevronLeft aria-hidden className="h-5 w-5" strokeWidth={1.8} />
-              </button>
-              <button type="button" aria-label="Next destinations" ref={nextBtn} onClick={() => step(1)} className="td-arrow">
-                <ChevronRight aria-hidden className="h-5 w-5" strokeWidth={1.8} />
-              </button>
-            </div>
           </div>
         </div>
       </div>
