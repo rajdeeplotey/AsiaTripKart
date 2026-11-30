@@ -175,6 +175,11 @@ export type Package = {
   overview?: string;
   highlights: { icon: 'boat' | 'temple' | 'villa' | 'food' | 'elephant' | 'beach' | 'city' | 'festival' | 'sunset' | 'shopping'; text: string }[];
   images: ImageKey[];
+  /** A photo for the trip page's cover and the booking summary strip instead of images[0] (which stays first in the
+   *  gallery): a file in public/ written as on disk (spaces allowed; encoded in code), with its alt text. Optional. */
+  coverImage?: { src: string; alt: string };
+  /** Focus of coverImage (CSS object-position): `desktop`, and `phone` below 760px (falls back to desktop). */
+  coverPosition?: { desktop: string; phone?: string };
   inclusions: Record<InclusionKey, boolean>;
   /** True only when the package's data says flights are included. */
   flightsIncluded?: boolean;

@@ -1,16 +1,31 @@
 'use client';
 
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { Award, CalendarDays, Camera, Clock, Route, Star, Users } from 'lucide-react';
 import { useDest } from '@/components/destination/DestinationContext';
 import { useDetail } from '@/components/destination/detail/DetailState';
+import type { Package } from '@/data/destinations/types';
 import { scrollToId } from '@/components/destination/detail/scroll';
 import u from '@/components/destination/ui/ui.module.css';
 import { destinationHref, fromPrice, inr, wasPrice } from '@/lib/trips';
 import { departuresText, durationText, routeText, tripTypeText } from './facts';
 import { useTrip } from './TripState';
 import t from './trip.module.css';
+
+/**
+ * The trip's cover photo (the hero and the booking summary strip): its coverImage with its focus when the data has one,
+ * else the first gallery photo, centred. The focus goes in --cover-pos / --cover-pos-phone (trip.module.css .coverImg,
+ * booking.module.css .strip). A space in a public file name is encoded here, the file keeps its name.
+ */
+export function tripCover(pkg: Package, img: ReturnType<typeof useDest>['img']): { src: string; alt: string; blurDataURL?: string; style?: CSSProperties } {
+  const pos = pkg.coverPosition;
+  const style = pos ? ({ '--cover-pos': pos.desktop, '--cover-pos-phone': pos.phone ?? pos.desktop } as CSSProperties) : undefined;
+  if (pkg.coverImage) return { src: encodeURI(pkg.coverImage.src), alt: pkg.coverImage.alt, style };
+  const first = img(pkg.images[0]!);
+  return { src: first.src, alt: first.alt, blurDataURL: first.blurDataURL, style };
+}
 
 /**
  * The top of the trip page: breadcrumb, the trip's main photo with nothing on it but the "See all N photos" pill, and a
@@ -21,7 +36,7 @@ export function TripHero() {
   const { pkg } = useDetail();
   const { config, img } = useDest();
   const { bookUrl, openPhotos, photoCount } = useTrip();
-  const hero = img(pkg.images[0]!);
+  const hero = tripCover(pkg, img);
   const home = destinationHref(config.slug);
   const price = fromPrice(pkg);
   const category = pkg.category.split(' · ')[0];
@@ -44,7 +59,7 @@ export function TripHero() {
         </ol>
       </nav>
       <div className={t.cover}>
-        <Image src={hero.src} alt={hero.alt} fill priority quality={88} sizes="100vw" placeholder={hero.blurDataURL ? 'blur' : 'empty'} blurDataURL={hero.blurDataURL} className={t.coverImg} />
+        <Image src={hero.src} alt={hero.alt} fill priority quality={88} sizes="100vw" placeholder={hero.blurDataURL ? 'blur' : 'empty'} blurDataURL={hero.blurDataURL} className={t.coverImg} style={hero.style} />
         {photoCount > 0 && (
           <button type="button" className={t.photosPill} onClick={() => openPhotos(0)} data-noprint>
             <Camera aria-hidden size={16} /> See all {photoCount} {photoCount === 1 ? 'photo' : 'photos'}

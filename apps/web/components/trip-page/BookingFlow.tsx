@@ -14,6 +14,7 @@ import { BOOKING_STEPS, bookingStoreKey, contactSchema, EMPTY_BOOKING_CONTACT, e
 import { ADULTS, CHILDREN, choicesFromQuery, choicesToQuery, departureDates, endDate, fmtLongDate, quoteTrip, ROOM_LABEL, ROOM_SHORT, roomsFor, roomTypesOf, type TripChoices, type TripQuote } from '@/lib/trip-price';
 import { inr, packageHref, TIER_LABEL, TIER_STARS, tiersOf } from '@/lib/trips';
 import { FinalSteps } from './FinalSteps';
+import { tripCover } from './TripHero';
 import { DateField, PriceLines } from './TripBody';
 import b from './booking.module.css';
 import t from './trip.module.css';
@@ -324,13 +325,13 @@ function StepTravellers({ contact, setContact, travellers, setTraveller, notes, 
 export function Summary({ choices, quote }: { choices: TripChoices; quote: TripQuote }) {
   const { pkg } = useDetail();
   const { config, img } = useDest();
-  const hero = img(pkg.images[0]!);
+  const hero = tripCover(pkg, img);
   const hotels = pkg.hotelsByTier[choices.tier] ?? [];
   const category = pkg.category.split(' · ')[0];
   const travellers = [plural(choices.adults, 'adult'), choices.children ? plural(choices.children, 'child', 'children') : ''].filter(Boolean).join(', ');
   return (
     <aside className={`${t.box} ${b.summary}`} aria-label="Your booking">
-      <div className={b.strip}><Image src={hero.src} alt="" fill sizes="350px" /></div>
+      <div className={b.strip}><Image src={hero.src} alt="" fill sizes="350px" style={hero.style} /></div>
       <div className={b.sumBody}>
         <p className={b.sumLabel}>{[config.name, category].filter(Boolean).join(' · ')}</p>
         <p className={`${b.sumTitle} ${t.hd}`}>{pkg.title}</p>

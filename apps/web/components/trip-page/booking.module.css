@@ -63,7 +63,9 @@
 /* Summary card. */
 .summary { overflow: hidden; }
 .strip { position: relative; height: 118px; background: var(--tp-tint); }
-.strip img { object-fit: cover; }
+/* Same photo and focus as the trip page's cover (tripCover in TripHero.tsx). */
+.strip img { object-fit: cover; object-position: var(--cover-pos, 50% 50%); }
+@media (max-width: 759.98px) { .strip img { object-position: var(--cover-pos-phone, var(--cover-pos, 50% 50%)); } }
 .sumBody { display: grid; gap: 14px; padding: 18px 20px 20px; }
 .sumLabel { margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--tp-text); }
 .sumTitle { margin: -6px 0 0; font-size: 20px; line-height: 1.25; }

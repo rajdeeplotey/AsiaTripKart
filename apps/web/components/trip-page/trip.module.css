@@ -41,7 +41,8 @@
 .crumbs a:hover { text-decoration: underline; color: var(--tp-text); }
 .crumbs [aria-current] { color: rgb(var(--ink-900-rgb)); font-weight: 500; }
 .cover { position: relative; height: clamp(340px, 50vh, 480px); background: var(--tp-tint); }
-.coverImg { object-fit: cover; }
+/* Focus from the trip's coverPosition (tripCover in TripHero.tsx); centred when the trip has none. */
+.coverImg { object-fit: cover; object-position: var(--cover-pos, 50% 50%); }
 .photosPill {
   position: absolute; top: 16px; right: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px;
   border: 0; border-radius: 999px; background: #fff; color: rgb(var(--ink-900-rgb)); font-size: 13px; font-weight: 600; cursor: pointer;
@@ -85,6 +86,7 @@
 .btnBlock { width: 100%; }
 @media (max-width: 759.98px) {
   .cover { height: 230px; }
+  .coverImg { object-position: var(--cover-pos-phone, var(--cover-pos, 50% 50%)); }
   .card { padding: 20px 18px; }
 }
 
