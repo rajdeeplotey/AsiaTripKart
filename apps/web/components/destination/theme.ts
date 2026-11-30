@@ -1,5 +1,5 @@
 import { Be_Vietnam_Pro, Lexend, Outfit, Philosopher, Plus_Jakarta_Sans, Reem_Kufi, Sarabun, Tenor_Sans, Zen_Kaku_Gothic_New } from 'next/font/google';
-import type { DestinationConfig } from '@/data/destinations/types';
+import type { DestinationConfig, DestinationTheme } from '@/data/destinations/types';
 import s from './listing/listing.module.css';
 
 // A destination's theme (DestinationConfig.theme): colours and a typeface for the page content below the hero and the
@@ -142,11 +142,18 @@ export function themePageStyle(config: DestinationConfig): Record<string, string
  * for it (the badge on related-trip cards); headings get the destination's heading face (Japan: its theme face) through
  * --trip-heading-font, while body text, buttons and forms keep the site's sans. Page background, main and muted text and
  * hairlines are the destination page's own (its theme's values where it sets them, else the site's). A destination
- * without a theme returns null: the page keeps the site's default theme.
+ * with its own trip-page colours (config.tripColours, Thailand) uses those instead of its theme's colours, keeping the
+ * theme's heading face. A destination with neither returns null: the page keeps the site's default theme.
  */
 export function tripTheme(config: DestinationConfig): ThemeScope | null {
-  const t = config.theme;
-  if (!t) return null;
+  const theme = config.theme;
+  const own = config.tripColours;
+  if (!theme && !own) return null;
+  // The trip-page colours replace all the theme's colour settings (its small-text and accent-word shades too); only
+  // the heading face is taken from the theme.
+  const t: DestinationTheme = own
+    ? { ...own, onPrimary: own.onPrimary ?? '#FFFFFF', headingFont: theme?.headingFont, font: theme?.font }
+    : theme!;
   const heading = t.headingFont ? HEADING_FONTS[t.headingFont] : t.font ? FONTS[t.font] : null;
   const style: Record<string, string> = {
     '--dest-theme-primary': t.primary,
@@ -172,9 +179,12 @@ export function tripTheme(config: DestinationConfig): ThemeScope | null {
     '--dest-badge-ink': t.accentInk,
     '--dest-cta-bg': t.primary,
     '--dest-cta-ink': t.onPrimary,
-    '--dest-nav-ink': t.textPrimary ?? t.primary,
+    // Trip-page colours (the approved reference): the section bar's active tab and price in the main text, its other
+    // tabs in the muted text, the underline in the primary.
+    '--dest-nav-ink': own ? own.ink : t.textPrimary ?? t.primary,
     '--dest-nav-marker': t.primary,
   };
+  if (own) { style['--dest-nav-muted'] = own.muted; style['--dest-nav-line'] = own.line; }
   if (heading) style['--trip-heading-font'] = t.headingFont ? 'var(--dest-heading-font)' : 'var(--dest-font)';
   if (t.pageBg) style['--surface-warm'] = t.pageBg;
   if (t.ink) { style['--ink-900-rgb'] = rgbTriplet(t.ink); style['--ink-900'] = t.ink; style.color = t.ink; }

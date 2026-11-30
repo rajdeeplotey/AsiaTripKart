@@ -268,6 +268,27 @@ export type DestinationTheme = {
 };
 
 /**
+ * A destination's own colours for its trip pages and booking steps only (components/destination/theme.ts tripTheme):
+ * when set, they replace the destination theme's colours there; the country page keeps the theme. The heading face
+ * still comes from the theme. Cards stay white.
+ */
+export type TripPageColours = {
+  primary: string;
+  primaryDark: string;
+  accent: string;
+  /** Text on the accent colour. */
+  accentInk: string;
+  tint: string;
+  tintLine: string;
+  /** Text on primary; white when left out. */
+  onPrimary?: string;
+  pageBg: string;
+  ink: string;
+  muted: string;
+  line: string;
+};
+
+/**
  * Everything one destination's pages say and show that is not package data. Packages, counts and prices are never
  * typed here: they come from the package data. Facts carry their sources in comments in the config file.
  */
@@ -356,6 +377,9 @@ export type DestinationConfig = {
    * used must reach 4.5:1; `accent` is never text on cream or white (use `primary` there).
    */
   theme?: DestinationTheme;
+  /** Optional colours for this destination's trip pages and booking steps only (see TripPageColours); without them
+   *  those pages follow `theme`. */
+  tripColours?: TripPageColours;
   /** Japan's poster cover only: the six birds painted in its sky glide and beat their wings (CoverBirds.tsx, using the
    *  owner's cut-outs in public/cover images/japan-birds/, placed for japan1.png). */
   coverBirds?: boolean;

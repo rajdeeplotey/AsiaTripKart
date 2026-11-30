@@ -28,6 +28,14 @@ export const thailand: DestinationConfig = {
     // Headings (section and block headings, the cover tagline) in Sarabun, a Thai typeface family: 600, upright.
     headingFont: 'sarabun',
   },
+  // Trip pages and booking steps only (the owner's approved trip-page reference): rose with warm gold; the country page
+  // above stays Lagoon teal. Contrast (WCAG 2.1): white on #A83A4B 6.23:1 and on #7F2636 9.40:1; #A83A4B on white
+  // 6.23:1, on the page #FFFBF8 6.05:1, on the tint #FDF1EF 5.64:1; #2A1B1E on the gold #FFD08A 11.49:1. Text #2A1B1E,
+  // muted #6A5B5C (6.25:1 on the page), hairlines #EFE4E1; cards white; headings Sarabun from the theme above.
+  tripColours: {
+    primary: '#A83A4B', primaryDark: '#7F2636', accent: '#FFD08A', accentInk: '#2A1B1E', tint: '#FDF1EF', tintLine: '#F3D2CE',
+    pageBg: '#FFFBF8', ink: '#2A1B1E', muted: '#6A5B5C', line: '#EFE4E1',
+  },
   bestTime: THAILAND.bestTime,
   currency: THAILAND.currency,
   visaForIndians: THAILAND.visaForIndians,

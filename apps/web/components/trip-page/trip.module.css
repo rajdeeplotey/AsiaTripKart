@@ -13,6 +13,12 @@
   --tp-tint-line: var(--dest-theme-tint-line, color-mix(in srgb, var(--brand-primary) 16%, #fff));
   --tp-heading: var(--trip-heading-font, var(--font-playfair)), var(--font-display);
   --tp-success: var(--success-text, #15803D);
+  /* Fixed colours, never themed: included ticks, "not included" crosses, star ratings, the discount pill, WhatsApp. */
+  --tp-tick: #1E7B5A;
+  --tp-cross: #A2948F;
+  --tp-star: #E0A52A;
+  --tp-wa: #1E8E4E;
+  --brand-accent-700: #C2392B;
   --th-head: var(--header-sticky-h);
   --th-jump: calc(var(--header-sticky-h) + 48px + 12px);
   background: var(--surface-warm); font-family: var(--aj-sans), var(--font-body); color: rgb(var(--ink-900-rgb)); overflow-x: clip;
@@ -145,7 +151,7 @@
 .dayHas b { display: block; font-weight: 600; }
 .dayHas ul { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .dayHas small { color: var(--ink-500); }
-.stars { margin-left: 4px; color: #F5A623; letter-spacing: 1px; }
+.stars { margin-left: 4px; color: var(--tp-star); letter-spacing: 1px; }
 
 /* What's included. */
 .inc { display: grid; }
@@ -154,8 +160,8 @@
 .inc > div { padding: 18px 20px; }
 .inc ul { display: grid; gap: 9px; margin: 12px 0 0; padding: 0; list-style: none; }
 .inc li { display: flex; gap: 10px; font-size: 14.5px; line-height: 1.45; }
-.yes svg { flex: none; margin-top: 2px; color: var(--tp-success); }
-.no svg { flex: none; margin-top: 3px; color: var(--ink-500); }
+.yes svg { flex: none; margin-top: 2px; color: var(--tp-tick); }
+.no svg { flex: none; margin-top: 3px; color: var(--tp-cross); }
 .good { padding: 18px 20px; border: 1px solid var(--tp-tint-line); border-radius: 16px; background: var(--tp-tint); }
 .good ul { display: grid; gap: 8px; margin: 10px 0 0; padding-left: 18px; font-size: 14.5px; line-height: 1.55; }
 .addon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 20px; }
@@ -210,7 +216,7 @@
 .bookFrom { margin: 0; font-family: var(--tp-heading); font-size: 34px; font-weight: 600; line-height: 1.1; }
 .bookFrom small { display: block; margin-top: 4px; font-family: var(--aj-sans), var(--font-body); font-size: 13px; font-weight: 400; color: var(--ink-500); }
 .bookFoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
-.wa { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #1A8F4C; text-decoration: none; }
+.wa { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--tp-wa); text-decoration: none; }
 .wa:hover { text-decoration: underline; }
 
 /* Phone bar. */
