@@ -64,7 +64,8 @@ function fit(panel: HTMLElement, img: HTMLImageElement, text: HTMLElement, f: Fo
   const x1 = x0 + W;
   const cx = curve ? curve.offsetLeft + curve.offsetWidth / 2 : 0;
   if (curve) {
-    hidden = Math.max(0, curve.offsetTop + curve.offsetHeight - curveTop(curve, Math.abs(x0 - cx) > Math.abs(x1 - cx) ? x0 : x1) - 2);
+    // The curve may reach below the stage's bottom edge (it is lowered on desktop): measured against the panel's height.
+    hidden = Math.max(0, H - curveTop(curve, Math.abs(x0 - cx) > Math.abs(x1 - cx) ? x0 : x1) - 2);
     top = text.offsetTop + text.offsetHeight + GAP;
     // The curve's highest point across the panel's middle half (where a centred subject sits): it rises towards the
     // stage's centre, so at the panel's centre alone it would be too low for the subject's inner side.

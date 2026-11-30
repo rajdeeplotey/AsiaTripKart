@@ -148,10 +148,14 @@
     min-height: 360px;
   }
 
-  /* About 20% of the photo's height at the centre, but at least 145px, so the theme name and price at the left stay
-     on the cream where the curve dips towards the edges. */
+  /* The same arc as before (the top of an ellipse about 20% of the stage's height, at least 145px), lowered by 36% of
+     its own height (56px on a 1905 x 914 screen, where the arc is 156px), so the photo fills the extra space: the cream
+     panel is then about 140px tall at the centre and 120px at the content column's left edge there, and scales with
+     the stage's height like the arc. The stage hides the part below its bottom edge. */
   .hz {
-    height: max(20cqh, 145px);
+    --hz-h: max(20cqh, 145px);
+    height: var(--hz-h);
+    bottom: calc(var(--hz-h) * -0.36);
   }
 }
 
