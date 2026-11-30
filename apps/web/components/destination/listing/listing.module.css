@@ -762,6 +762,17 @@
 @media (min-width: 1024px) {
   .firstScreen { max-height: max(560px, calc(100svh - var(--header-h))); }
 }
+/* firstScreen with a column of its own (Vietnam's centreCol, Bali's leftCol): on a window too short for the whole
+   column, the description goes first, so the label, title, search bar and buttons keep clear of the facts strip. */
+@media (min-width: 760px) and (max-height: 700px) {
+  .firstScreen > :is(.heroPosterMid, .heroPosterLeft) .posterIntro { display: none; }
+}
+/* … except where leftCol.stack puts the column in a block under the whole photo (Bali, 760–1279px): there the cover
+   and the strip stay as before, two plain blocks one after the other (the stacked cover cannot shrink to one screen). */
+@media (min-width: 760px) and (max-width: 1279.98px) {
+  .firstScreen:has(> .heroPosterLeftStack) { display: block; max-height: none; }
+  .firstScreen > .heroPosterLeftStack .posterIntro { display: block; }
+}
 /* hero.poster.fillScreen (Vietnam), desktop and tablet: the same block, as grid rows "1fr auto", exactly the window
    less the header (min-height, so on a very short window it grows to keep the cover at 480px and scrolls a little). The
    cover takes the 1fr row at any shape (no aspect-ratio), the photo cropped by --cover-pos; the facts strip is the auto
@@ -874,8 +885,8 @@
      (primary label, primaryDark title, terracotta italic accent words, ink intro and breadcrumb).
    - leftCol.pageEdge (Bali), from 1440px: the column and the breadcrumb 32px from the page's left edge (the owner's
      choice: at the container's edge it crossed the side shrine).
-   - leftCol.stack (Bali), 760–1439px: the phones' arrangement (the photo too short there for the column to clear the
-     temple; owner's choice); the facts strip overlaps the block's bottom edge by its usual 32px.
+   - leftCol.stack 1280 (Bali), 760–1279px: the phones' arrangement (there the column would touch or cross the side
+     shrine; owner's choice); the facts strip overlaps the block's bottom edge by its usual 32px.
    - leftCol.split (Maldives): the H1 as the name on its own large line, then "tours & trips <year>". */
 .posterKicker { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--col-kicker, var(--dest-theme-primary, #14596B)); }
 .posterTitle {
@@ -912,9 +923,9 @@
   .heroPosterLeftPage .posterCrumbs { max-width: none; padding-inline: 32px; }
   .heroPosterLeftPage .posterBox { max-width: none; padding-inline: 32px; }
 }
-/* leftCol.stack, 760–1439px: the photo, then the block (the phones' arrangement, at the container's padding: 16px,
+/* leftCol.stack 1280, 760–1279px: the photo, then the block (the phones' arrangement, at the container's padding: 16px,
    32px from 1024px), its text in white and both buttons white pills. */
-@media (min-width: 760px) and (max-width: 1439.98px) {
+@media (min-width: 760px) and (max-width: 1279.98px) {
   .heroPosterLeftStack { aspect-ratio: auto; height: auto; max-height: none; padding: 0; background: none; }
   .heroPosterLeftStack .posterWhole { position: relative; inset: auto; aspect-ratio: var(--poster-r); background: var(--cover-bg, #BFDCE6); }
   .heroPosterLeftStack .posterBox {
@@ -929,7 +940,7 @@
   .heroPosterLeftStack .heroBtnGhost { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
   .heroPosterLeftStack .heroBtn:focus-visible { outline-color: #fff; }
 }
-@media (min-width: 1024px) and (max-width: 1439.98px) {
+@media (min-width: 1024px) and (max-width: 1279.98px) {
   .heroPosterLeftStack .posterBox { padding-inline: max(32px, calc((100% - 1338px) / 2)); }
 }
 @media (max-width: 759.98px) {
@@ -953,7 +964,7 @@
   .heroPosterLeftNarrow .posterBox { grid-template-columns: minmax(0, 400px); }
 }
 /* leftCol.stack 1200 (Maldives), 760–1199px: the phones' arrangement (the island too close for the column; owner's
-   choice): the whole photo at its own shape, then the block, as leftCol.stack 1440 does below 1440px for Bali. */
+   choice): the whole photo at its own shape, then the block, as leftCol.stack 1280 does below 1280px for Bali. */
 @media (min-width: 760px) and (max-width: 1199.98px) {
   .heroPosterLeftStackSm { aspect-ratio: auto; height: auto; max-height: none; padding: 0; background: none; }
   .heroPosterLeftStackSm .posterWhole { position: relative; inset: auto; aspect-ratio: var(--poster-r); background: var(--cover-bg, #BFDCE6); }

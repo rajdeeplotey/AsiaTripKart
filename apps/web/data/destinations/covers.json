@@ -102,8 +102,9 @@
       "full": true,
       "poster": {
         "bg": "#2C4A2A",
+        "firstScreen": true,
+        "pos": "50% 30%",
         "quality": 90,
-        "whole": true,
         "layer": "rgba(6, 18, 8, 0.14)",
         "caption": true,
         "title": true,
@@ -240,13 +241,14 @@
       "full": true,
       "poster": {
         "bg": "#BFDCE6",
+        "firstScreen": true,
+        "pos": "50% 0%",
         "quality": 90,
-        "whole": true,
         "leftCol": {
-          "top": 0.24,
+          "top": 0.15,
           "width": 380,
           "pageEdge": true,
-          "stack": 1440
+          "stack": 1280
         },
         "alignLeftSm": true,
         "block": "linear-gradient(180deg, var(--dest-theme-primary), var(--dest-theme-primary-dark))"
