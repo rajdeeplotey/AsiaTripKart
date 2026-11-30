@@ -6,7 +6,6 @@ import { DestinationProvider } from '@/components/destination/DestinationContext
 import { Faq } from '@/components/destination/Faq';
 import { breadcrumbLd, faqLd, JsonLd, SITE_URL } from '@/components/destination/JsonLd';
 import { MobileQuoteBar } from '@/components/destination/QuoteCard';
-import { accentStyle } from '@/components/destination/accent';
 import { AskExpert } from '@/components/destination/detail/AskExpert';
 import { DetailFacts, DetailHero } from '@/components/destination/detail/DetailHero';
 import { DetailState } from '@/components/destination/detail/DetailState';
@@ -20,6 +19,7 @@ import s from '@/components/destination/detail/detail.module.css';
 import { SectionNav } from '@/components/trip/SectionNav';
 import { tripSections } from '@/components/trip/sections';
 import { tiersOf } from '@/lib/trips';
+import { TripTheme } from '@/components/trip-page/TripTheme';
 
 export const dynamicParams = false;
 // Static pages, refreshed daily so "next departure" dates stay current.
@@ -77,7 +77,7 @@ export default async function PackagePage({ params }: Params) {
   const description = pkg.description ?? `${durationLabel(pkg)} in ${config.name}: ${pkg.cities.map((c) => `${c.nights}N ${c.name}`).join(', ')}.`;
 
   return (
-    <div className={s.page} style={accentStyle(config)}>
+    <TripTheme config={config} className={s.page}>
       <DestinationProvider value={d}>
         <DetailState pkg={pkg}>
           <DetailHero pkg={pkg} d={d} />
@@ -119,6 +119,6 @@ export default async function PackagePage({ params }: Params) {
       />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Product', name: pkg.title, description, image, brand: { '@type': 'Brand', name: 'AsiaTripKart' }, offers: offer }} />
       {pkg.faq.length > 0 && <JsonLd data={faqLd(pkg.faq)} />}
-    </div>
+    </TripTheme>
   );
 }

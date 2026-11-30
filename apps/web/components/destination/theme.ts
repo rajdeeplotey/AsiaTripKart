@@ -133,3 +133,54 @@ function rgbTriplet(hex: string) {
 export function themePageStyle(config: DestinationConfig): Record<string, string> | undefined {
   return config.theme?.pageBg ? { '--surface-warm': config.theme.pageBg } : undefined;
 }
+
+/**
+ * The theme of a trip page and its booking pages (components/trip-page), from the trip's destination config: the same
+ * theme data and font instances as the destination page, but only what a trip page uses. The site's tokens are
+ * redefined (buttons, steppers, chips, focus rings and the quote form recolour with no per-component colour); the
+ * site's gold (hairlines, rings, card borders) becomes the tint line, so the accent shows only where a trip page asks
+ * for it (the badge on related-trip cards); headings get the destination's heading face (Japan: its theme face) through
+ * --trip-heading-font, while body text, buttons and forms keep the site's sans. Page background, main and muted text and
+ * hairlines are the destination page's own (its theme's values where it sets them, else the site's). A destination
+ * without a theme returns null: the page keeps the site's default theme.
+ */
+export function tripTheme(config: DestinationConfig): ThemeScope | null {
+  const t = config.theme;
+  if (!t) return null;
+  const heading = t.headingFont ? HEADING_FONTS[t.headingFont] : t.font ? FONTS[t.font] : null;
+  const style: Record<string, string> = {
+    '--dest-theme-primary': t.primary,
+    '--dest-theme-primary-dark': t.primaryDark,
+    '--dest-theme-accent': t.accent,
+    '--dest-theme-accent-ink': t.accentInk,
+    '--dest-theme-tint': t.tint,
+    '--dest-theme-tint-line': t.tintLine ?? t.tint,
+    '--dest-theme-on-primary': t.onPrimary,
+    // Small primary-coloured text (labels, links, "Day 1") in the destination's darker text shade where it has one.
+    '--dest-theme-text': t.textPrimary ?? t.primary,
+    '--brand-primary': t.primaryDark,
+    '--brand-primary-600': t.primary,
+    '--brand-primary-800': t.primary,
+    '--brand-primary-50': t.tint,
+    '--brand-gold': t.tintLine ?? t.tint,
+    '--brand-accent-text': t.textPrimary ?? t.primary,
+    '--focus-ring': t.primary,
+    '--dest-accent': t.headingAccent ?? t.primary,
+    '--dest-accent-dark': t.accent,
+    '--dest-motif': 'none',
+    '--dest-badge-bg': t.accent,
+    '--dest-badge-ink': t.accentInk,
+    '--dest-cta-bg': t.primary,
+    '--dest-cta-ink': t.onPrimary,
+    '--dest-nav-ink': t.textPrimary ?? t.primary,
+    '--dest-nav-marker': t.primary,
+  };
+  if (heading) style['--trip-heading-font'] = t.headingFont ? 'var(--dest-heading-font)' : 'var(--dest-font)';
+  if (t.pageBg) style['--surface-warm'] = t.pageBg;
+  if (t.ink) { style['--ink-900-rgb'] = rgbTriplet(t.ink); style['--ink-900'] = t.ink; style.color = t.ink; }
+  if (t.muted) { style['--ink-600'] = t.muted; style['--ink-500'] = t.muted; }
+  if (t.line) style['--line'] = t.line;
+  const attrs: Record<string, string> = { 'data-trip-theme': config.slug };
+  if (t.headingFont) attrs['data-dest-heading'] = t.headingFont;
+  return { className: heading?.variable ?? '', style, attrs };
+}
