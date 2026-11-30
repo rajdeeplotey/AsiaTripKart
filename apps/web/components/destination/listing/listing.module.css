@@ -1232,3 +1232,77 @@
   .heroPosterCard .posterCard .heroBtn:focus-visible { outline-color: #fff; }
 }
 @media (max-width: 479px) { .heroPosterCard .posterCard .searchPlaceholder { right: 16px; } }
+
+/* poster.frost (Sri Lanka; ListingHero adds .heroPosterFrost, with poster.firstScreen: Thailand's one-screen cover and
+   facts strip): nothing on the photo but the breadcrumb (white, no shadow), no shade or layer. Near its bottom, inside
+   the container and 52px clear of the facts strip (which overlaps the cover's last 32px), the caption (white, 11.5px)
+   and under it one frosted white bar (rgba(255,255,255,.86) + 10px backdrop blur; .94 without blur support; 18px
+   radius, padding 16px 22px, no border): the H1 on one line (500, 19–26px, -0.01em, "tours & trips" in primaryDark,
+   upright), the search bar (320px × 46px) and the two buttons ("View all journeys" in the primary, "Help me plan my
+   trip" white with a tint-line border), 16px apart, the title taking the remaining width (never shrinking: the search
+   bar gives way first, down to 240px). The title has
+   its own row (below 1200px). Phones (below 760px): the photo at most 62vw high at --cover-pos-sm, nothing on it; the bar's content
+   (region label, title 30px with "tours & trips" in the accent, intro, search bar, white buttons) in a block
+   (primaryDark → primary, so the small white label and intro sit on the dark end); then the facts strip. */
+.heroPosterFrost .posterWhole::after { display: none; }
+.heroPosterFrost .posterCrumbs .crumbs ol { text-shadow: none; }
+.posterFrostWrap { position: absolute; left: 0; right: 0; bottom: calc(32px + 52px); z-index: 1; display: grid; justify-items: end; gap: 10px; }
+.heroPosterFrost .posterFrostWrap .heroCredit { position: static; margin: 0; font-size: 11.5px; font-weight: 500; color: #fff; text-shadow: none; }
+.posterFrost {
+  justify-self: stretch; display: flex; align-items: center; gap: 16px; min-width: 0; padding: 16px 22px; border-radius: 18px;
+  background: rgba(255, 255, 255, .94); box-shadow: 0 24px 44px -28px rgba(0, 0, 0, .6); color: rgb(var(--ink-900-rgb));
+}
+@supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+  .posterFrost { background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+}
+.posterFrost .posterKicker, .posterFrost .posterIntro { display: none; }
+.posterFrostTitle {
+  flex: 1 0 auto; min-width: 0; margin: 0; font-family: var(--font-playfair), var(--font-display); font-weight: 500;
+  font-size: clamp(19px, 1.9vw, 26px); line-height: 1.2; letter-spacing: -.01em; color: rgb(var(--ink-900-rgb)); white-space: nowrap;
+}
+.posterFrostTitle em { font-style: normal; color: var(--dest-theme-primary-dark, var(--brand-primary)); }
+.heroPosterFrost .posterFrost .search {
+  flex: 0 1 320px; width: 320px; min-width: 240px; min-height: 46px; height: 46px; margin: 0; padding: 4px 4px 4px 50px;
+  border: 1px solid var(--dest-theme-tint-line, var(--line)); box-shadow: none;
+}
+.heroPosterFrost .posterFrost .searchInput { height: 38px; }
+.heroPosterFrost .posterFrost .searchGo { min-height: 38px; padding-inline: 18px; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; }
+.heroPosterFrost .posterFrost .searchGo:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+.heroPosterFrost .posterFrost .search:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--dest-theme-primary, var(--brand-primary)) 40%, transparent); }
+/* The placeholder stops short of the Search button; a word too long for the room ends in an ellipsis. */
+.heroPosterFrost .posterFrost .searchPlaceholder { right: 96px; display: flex; overflow: hidden; }
+.heroPosterFrost .posterFrost .searchWord { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.heroPosterFrost .posterFrost .heroActions { flex: none; flex-wrap: nowrap; gap: 10px; margin: 0; }
+.heroPosterFrost .posterFrost .heroBtn { min-height: 46px; height: 46px; padding-inline: 20px; white-space: nowrap; }
+.heroPosterFrost .posterFrost .heroBtnPrimary { border: 1px solid transparent; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; box-shadow: none; }
+.heroPosterFrost .posterFrost .heroBtnPrimary:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+.heroPosterFrost .posterFrost .heroBtnGhost { border: 1px solid var(--dest-theme-tint-line, var(--line)); background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
+.heroPosterFrost .posterFrost .heroBtnGhost:hover { background: var(--dest-theme-tint, var(--brand-primary-50)); }
+.heroPosterFrost .posterFrost .heroBtn:focus-visible { outline-color: var(--dest-theme-primary, var(--focus-ring)); }
+@media (min-width: 760px) and (max-width: 1199.98px) {
+  .posterFrost { flex-wrap: wrap; row-gap: 12px; }
+  .posterFrostTitle { flex-basis: 100%; }
+}
+@media (max-width: 759.98px) {
+  .heroPosterFrost .posterWhole { aspect-ratio: auto; height: min(62vw, 100vw / var(--poster-r)); }
+  .heroPosterFrost .posterWholeImg { object-position: var(--cover-pos-sm, 50% 50%); }
+  .posterFrostWrap { position: static; display: block; max-width: none; padding: 0; }
+  .heroPosterFrost .posterFrostWrap .heroCredit { display: none; }
+  .posterFrost {
+    display: grid; justify-items: start; gap: 12px; padding: 20px 16px 24px; border-radius: 0; box-shadow: none; color: #fff;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary-dark, var(--brand-primary)), var(--dest-theme-primary, var(--brand-primary-600))));
+  }
+  .posterFrost .posterKicker, .posterFrost .posterIntro { display: block; color: #fff; }
+  .posterFrost .posterIntro { max-width: none; font-size: 14px; line-height: 1.6; }
+  .posterFrostTitle { font-size: 30px; line-height: 1.15; color: #fff; white-space: normal; }
+  .posterFrostTitle em { color: var(--dest-theme-accent, var(--brand-gold)); }
+  .heroPosterFrost .posterFrost .search { width: 100%; min-width: 0; min-height: 48px; height: 48px; border: 0; }
+  .heroPosterFrost .posterFrost .searchInput { height: 40px; }
+  .heroPosterFrost .posterFrost .searchGo { min-height: 40px; }
+  .heroPosterFrost .posterFrost .heroActions { flex-wrap: wrap; justify-content: flex-start; }
+  .heroPosterFrost .posterFrost :is(.heroBtnPrimary, .heroBtnGhost) { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterFrost .posterFrost :is(.heroBtnPrimary, .heroBtnGhost):hover { background: rgb(255 255 255 / .88); }
+  .heroPosterFrost .posterFrost .heroBtn:focus-visible { outline-color: #fff; }
+}
+@media (max-width: 479px) { .heroPosterFrost .posterFrost .searchPlaceholder { right: 16px; } }

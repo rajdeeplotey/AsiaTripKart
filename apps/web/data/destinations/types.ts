@@ -88,6 +88,11 @@ export type ImageMeta = {
      *  the intro on the left, the search bar and the two buttons on the right; the facts strip 18px below the card.
      *  Phones: the photo cropped to 58vw high at posSm, then the card's content in a primary block. */
     card?: { posSm: string };
+    /** Sri Lanka: with firstScreen, the one-screen cover with nothing on the photo but the breadcrumb; a frosted white
+     *  bar near its bottom (52px clear of the facts strip) with the H1 on one line, the search bar and the two buttons
+     *  in one row, the caption just above it. Phones: the photo at most 62vw high (posSm), then the bar's content (region
+     *  label, title, intro, search bar, buttons) in a primary block. */
+    frost?: { posSm: string };
     centreCol?: { top: number; width: number }; layer?: string; caption?: boolean; bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; fillScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;

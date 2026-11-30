@@ -179,6 +179,11 @@ export function ListingHero({ d }: { d: DestinationData }) {
     // phones: the photo cropped at posSm, then the card's content in a primary block.
     const card = left || mid || band ? undefined : pv?.card;
     if (card?.posSm) vars['--cover-pos-sm'] = card.posSm;
+    // poster.frost (Sri Lanka): the one-screen cover (with poster.firstScreen) with nothing on the photo but the
+    // breadcrumb; near its bottom a frosted white bar with the H1, the search bar and the two buttons in one row, the
+    // caption just above it (heroPosterFrost); phones: the photo cropped at posSm, then the bar's content in a block.
+    const frost = left || mid || band || card ? undefined : pv?.frost;
+    if (frost?.posSm) vars['--cover-pos-sm'] = frost.posSm;
     // poster.screen (Maldives): the cover about one screen tall, the photo at a fixed object-position (heroPosterScreen).
     if (pv?.screen) { vars['--cover-h'] = pv.screen.height; vars['--cover-pos'] = pv.screen.pos; }
     // poster.layer (Vietnam): one flat colour over the whole photo (heroPosterLayer, desktop and tablet).
@@ -192,6 +197,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       pv?.screen && s.heroPosterScreen,
       band && s.heroPosterBand,
       card && s.heroPosterCard,
+      frost && s.heroPosterFrost,
       mid && s.heroPosterMid,
       pv?.layer && s.heroPosterLayer,
       pv?.caption && s.heroPosterCaptioned,
@@ -221,7 +227,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
               (the band follows it; the card overlaps the photo, so the caption sits above it, listing.module.css). */}
           {(band || card) && pv?.caption && <p className={s.heroCredit}>{hero.caption}</p>}
         </div>
-        {!pv?.title && !col && !band && !card && (
+        {!pv?.title && !col && !band && !card && !frost && (
           <h1 id="th-title" className={s.vh}>
             {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
           </h1>
@@ -233,6 +239,21 @@ export function ListingHero({ d }: { d: DestinationData }) {
           <div className={s.posterBand}>
             <div className={`container-av ${s.posterBandRow}`}>
               <h1 id="th-title" className={s.posterBandTitle}>
+                {`${config.name} `}<em>{config.heading.accentWords}</em>{` ${config.heading.year}`}
+              </h1>
+              <p className={s.posterIntro}>{config.heroIntro}</p>
+              <HeroSearch />
+              <HeroActions />
+            </div>
+          </div>
+        ) : frost ? (
+          // poster.frost (Sri Lanka): the caption, then the bar: the H1 on one line ("<Name> <em>tours & trips</em>
+          // <year>"), the search bar and the two buttons. The region label and the intro show on phones only.
+          <div className={`container-av ${s.posterFrostWrap}`}>
+            {pv?.caption && <p className={s.heroCredit}>{hero.caption}</p>}
+            <div className={s.posterFrost}>
+              <p className={s.posterKicker}>{config.region}</p>
+              <h1 id="th-title" className={s.posterFrostTitle}>
                 {`${config.name} `}<em>{config.heading.accentWords}</em>{` ${config.heading.year}`}
               </h1>
               <p className={s.posterIntro}>{config.heroIntro}</p>
@@ -305,7 +326,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
         </div>
         )}
         {/* poster.caption (Vietnam): the photo's caption at the bottom right (hidden on phones, .heroPoster .heroCredit). */}
-        {pv?.caption && !band && !card && <p className={s.heroCredit}>{hero.caption}</p>}
+        {pv?.caption && !band && !card && !frost && <p className={s.heroCredit}>{hero.caption}</p>}
       </section>
     );
   }

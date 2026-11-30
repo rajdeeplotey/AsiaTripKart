@@ -359,6 +359,40 @@
   },
   "sri-lanka": {
     "cover": {
+      "src": "/Srilanka.jpg",
+      "width": 6000,
+      "height": 4000,
+      "alt": "A sky-blue train curving across the stone arches of the Nine Arch Bridge near Ella through green jungle, with sun rays from the top left, a tunnel behind and tall grass with white flowers in front, Sri Lanka",
+      "caption": "Nine Arch Bridge, Ella",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.45
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0.45
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#2C4A2A",
+        "quality": 90,
+        "pos": "50% 45%",
+        "firstScreen": true,
+        "caption": true,
+        "frost": {
+          "posSm": "50% 45%"
+        }
+      },
+      "credit": {
+        "photographer": "to be confirmed by owner",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/Srilanka.jpg)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner’s request; not used",
       "src": "/cover%20images/shrilanka.png",
       "width": 2098,
       "height": 749,
