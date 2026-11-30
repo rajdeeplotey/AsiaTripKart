@@ -4,7 +4,7 @@
 .wrap { padding-block: 18px 56px; }
 .back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: var(--tp-text); text-decoration: none; }
 .back:hover { text-decoration: underline; }
-.title { margin: 10px 0 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; }
+.title { margin: 10px 0 0; font-size: 27px; line-height: 1.2; }
 
 /* Step bar: number in a circle + label, joined by a thin line. */
 .steps { display: flex; align-items: center; gap: 10px; margin: 18px 0 26px; padding: 0; list-style: none; }
@@ -22,7 +22,7 @@
 @media (min-width: 980px) { .grid { grid-template-columns: minmax(0, 1fr) 350px; gap: 40px; align-items: start; } .summary { position: sticky; top: calc(var(--th-head) + 16px); } }
 .step { display: grid; gap: 22px; min-width: 0; }
 .block { display: grid; gap: 16px; padding: 20px; }
-.blockTitle { margin: 0; font-size: 20px; line-height: 1.25; }
+.blockTitle { margin: 0; font-size: 18px; line-height: 1.25; }
 .fieldGrid { display: grid; gap: 14px; align-items: start; }
 @media (min-width: 640px) { .fieldGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .full { grid-column: 1 / -1; }
@@ -55,7 +55,7 @@
 /* Actions row: Back · Total · Continue. */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .actionsTotal { margin-left: auto; font-size: 14px; color: var(--ink-600); }
-.actionsTotal strong { margin-left: 6px; font-size: 20px; color: rgb(var(--ink-900-rgb)); }
+.actionsTotal strong { margin-left: 6px; font-family: var(--tp-heading); font-size: 20px; font-weight: 700; color: rgb(var(--ink-900-rgb)); }
 .btnBack { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-size: 14.5px; font-weight: 600; color: rgb(var(--ink-900-rgb)); cursor: pointer; text-decoration: none; }
 .btnBack:focus-visible { outline: 2px solid var(--tp-primary); outline-offset: 2px; }
 .formError { margin: 0; padding: 10px 14px; border-radius: 12px; background: #FEF2F2; color: #B91C1C; font-size: 14px; }
@@ -68,7 +68,7 @@
 @media (max-width: 759.98px) { .strip img { object-position: var(--cover-pos-phone, var(--cover-pos, 50% 50%)); } }
 .sumBody { display: grid; gap: 14px; padding: 18px 20px 20px; }
 .sumLabel { margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--tp-text); }
-.sumTitle { margin: -6px 0 0; font-size: 20px; line-height: 1.25; }
+.sumTitle { margin: -6px 0 0; font-size: 19px; line-height: 1.25; }
 .sumList { display: grid; gap: 10px; margin: 0; }
 .sumList > div { display: grid; gap: 2px; }
 .sumList dt { font-size: 12.5px; color: var(--ink-500); }
@@ -80,7 +80,7 @@
   padding: 10px 16px; background: rgb(var(--surface-rgb) / .97); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgb(17 24 39 / .08);
 }
 .bar p { flex: 1; margin: 0; font-size: 12px; color: var(--ink-500); }
-.bar strong { display: block; font-size: 18px; color: rgb(var(--ink-900-rgb)); }
+.bar strong { display: block; font-family: var(--tp-heading); font-size: 18px; font-weight: 700; color: rgb(var(--ink-900-rgb)); }
 .barSpacer { height: 72px; }
 @media (min-width: 980px) { .bar, .barSpacer { display: none; } }
 @media (max-width: 979.98px) { .actions .actionsTotal, .actions .continue { display: none; } }

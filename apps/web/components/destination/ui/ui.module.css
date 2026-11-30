@@ -137,8 +137,8 @@
 .stepperLabel small { display: block; font-size: 12px; font-weight: 500; color: var(--ink-500); }
 .stepperControls { display: inline-flex; align-items: center; gap: 4px; }
 .stepperControls button {
-  display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-strong); border-radius: 50%;
-  background: var(--surface); color: var(--brand-primary-800);
+  display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--stepper-line, var(--line-strong)); border-radius: 50%;
+  background: var(--surface); color: var(--stepper-ink, var(--brand-primary-800));
 }
 .stepperControls button:disabled { opacity: .35; cursor: not-allowed; }
 .stepperControls button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

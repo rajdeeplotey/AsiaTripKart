@@ -13,6 +13,8 @@
   --tp-tint-line: var(--dest-theme-tint-line, color-mix(in srgb, var(--brand-primary) 16%, #fff));
   --tp-heading: var(--trip-heading-font, var(--font-playfair)), var(--font-display);
   --tp-success: var(--success-text, #15803D);
+  /* Stepper circles (the shared Stepper, ui.module.css) in primary on trip pages only. */
+  --stepper-line: var(--tp-primary); --stepper-ink: var(--tp-primary);
   /* Fixed colours, never themed: included ticks, "not included" crosses, star ratings, the discount pill, WhatsApp. */
   --tp-tick: #1E7B5A;
   --tp-cross: #A2948F;
@@ -69,7 +71,7 @@
 .cardBuy { display: grid; gap: 14px; justify-items: start; }
 @media (min-width: 980px) { .cardBuy { justify-items: end; text-align: right; } }
 .priceFrom { margin: 0; font-size: 14px; color: var(--ink-600); }
-.priceFrom strong { font-size: 30px; font-weight: 700; color: rgb(var(--ink-900-rgb)); }
+.priceFrom strong { font-family: var(--tp-heading); font-size: 30px; font-weight: 700; color: rgb(var(--ink-900-rgb)); }
 .was { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 2px; font-size: 14px; color: var(--ink-500); }
 .cardBtns { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn {
@@ -104,7 +106,10 @@
 .section { display: grid; gap: 18px; min-width: 0; }
 .sectionHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
 .h2 { margin: 0; font-size: 27px; line-height: 1.2; color: rgb(var(--ink-900-rgb)); }
-.h3 { margin: 0; font-size: 19px; line-height: 1.3; color: rgb(var(--ink-900-rgb)); }
+/* Sub-titles 17px; "Included" / "Not included" 16px and "Price calculator" 19px, as in the approved reference. */
+.h3 { margin: 0; font-size: 17px; line-height: 1.3; color: rgb(var(--ink-900-rgb)); }
+.inc .h3 { font-size: 16px; }
+.calc .h3 { font-size: 19px; }
 .link { padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--tp-text); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .link:focus-visible { outline: 2px solid var(--tp-primary); outline-offset: 2px; border-radius: 4px; }
 .box { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
@@ -145,6 +150,8 @@
 /* Itinerary: a slim tinted row per city, then a row per day. */
 .cityRow { margin: 0; padding: 9px 20px; background: var(--tp-tint); border-top: 1px solid var(--tp-tint-line); border-bottom: 1px solid var(--tp-tint-line); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--tp-text); }
 .rows > .cityRow:first-child { border-top: 0; border-radius: 16px 16px 0 0; }
+/* Day titles (the itinerary rows, which have a "Day N" lead) in the heading face, 17px / 600. */
+.dayNo + .rowTitle { font-family: var(--tp-heading); font-size: 17px; font-weight: 600; }
 .dayNo { flex: none; min-width: 52px; font-size: 12.5px; font-weight: 600; color: var(--tp-text); }
 .dayText { margin: 0; font-size: 15px; line-height: 1.7; color: rgb(var(--ink-900-rgb)); }
 .dayHas { display: grid; gap: 10px; margin: 14px 0 0; }
@@ -170,7 +177,7 @@
 .addon strong { font-size: 15px; }
 .addon span { grid-column: 1; font-size: 14px; color: var(--ink-600); }
 .addon b { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 14px; font-weight: 600; color: var(--tp-text); white-space: nowrap; }
-.addonFoot { display: flex; justify-content: flex-end; padding: 14px 20px; }
+.addonFoot { display: flex; justify-content: flex-end; padding: 14px 20px; border-radius: 0 0 15px 15px; background: var(--tp-tint); }
 
 /* Hotels & prices. */
 .tiers { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -209,13 +216,15 @@
 .saved dd, .saved dt { color: var(--tp-success); }
 .total { padding-top: 10px; border-top: 1px solid var(--tp-tint-line); align-items: baseline; }
 .total dt { font-weight: 600; color: rgb(var(--ink-900-rgb)); }
-.total dd { font-size: 24px; font-weight: 700; }
+.total dd { font-family: var(--tp-heading); font-size: 24px; font-weight: 700; }
 .dateList { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; }
 .dateList legend { margin-bottom: 6px; }
 
 /* Booking card (right column). */
 .book { display: grid; gap: 14px; padding: 22px; }
-.bookFrom { margin: 0; font-family: var(--tp-heading); font-size: 34px; font-weight: 600; line-height: 1.1; }
+/* "From" on its own small line, then the figure (34px / 700, heading face), then the small print. */
+.bookFrom { margin: 0; font-size: 14px; color: var(--ink-500); }
+.bookFrom strong { display: block; font-family: var(--tp-heading); font-size: 34px; font-weight: 700; line-height: 1.1; color: rgb(var(--ink-900-rgb)); }
 .bookFrom small { display: block; margin-top: 4px; font-family: var(--aj-sans), var(--font-body); font-size: 13px; font-weight: 400; color: var(--ink-500); }
 .bookFoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
 .wa { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--tp-wa); text-decoration: none; }
@@ -228,13 +237,16 @@
   border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgb(17 24 39 / .08);
 }
 .phoneBar p { flex: 1; min-width: 0; margin: 0; font-size: 12px; line-height: 1.25; color: var(--ink-500); }
-.phoneBar strong { display: block; font-size: 18px; color: rgb(var(--ink-900-rgb)); }
+.phoneBar strong { display: block; font-family: var(--tp-heading); font-size: 18px; font-weight: 700; color: rgb(var(--ink-900-rgb)); }
 .phoneSpacer { height: 72px; }
 @media (min-width: 1024px) { .phoneBar, .phoneSpacer { display: none; } }
 
 /* Related trips. */
 .related { padding-block: 24px 56px; }
 .relatedGrid { display: grid; gap: 18px; margin-top: 18px; }
+/* The related cards (the shared PackageCard, unchanged elsewhere): title 17px / 600 and price 19px / 700 in the heading face. */
+.relatedGrid h3 { font-family: var(--tp-heading); font-size: 17px; font-weight: 600; }
+.relatedGrid strong { font-family: var(--tp-heading); font-size: 19px; font-weight: 700; }
 @media (min-width: 640px) { .relatedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .relatedGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .allLink { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 600; color: var(--tp-text); text-decoration: none; }

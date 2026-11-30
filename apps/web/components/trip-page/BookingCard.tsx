@@ -30,7 +30,7 @@ export function BookingCard() {
     <section className={`${t.box} ${t.book}`} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className="sr-only">Book this trip</h2>
       <p className={t.bookFrom}>
-        From {inr(twin)}
+        From <strong>{inr(twin)}</strong>
         <small>per adult · twin sharing{pkg.taxes ? ` · taxes ${pkg.taxes}` : ''}</small>
       </p>
       <DateField id={`${id}-date`} value={choices.date} onChange={(date) => setChoices({ date })} />
