@@ -1,5 +1,6 @@
 import { Be_Vietnam_Pro, Lexend, Outfit, Philosopher, Plus_Jakarta_Sans, Reem_Kufi, Sarabun, Tenor_Sans, Zen_Kaku_Gothic_New } from 'next/font/google';
 import type { DestinationConfig, DestinationTheme } from '@/data/destinations/types';
+import { TRIP_PAGE_COLOURS, TRIP_PAGE_HEADING_FONT } from '@/data/destinations/trip-page-theme';
 import s from './listing/listing.module.css';
 
 // A destination's theme (DestinationConfig.theme): colours and a typeface for the page content below the hero and the
@@ -135,26 +136,19 @@ export function themePageStyle(config: DestinationConfig): Record<string, string
 }
 
 /**
- * The theme of a trip page and its booking pages (components/trip-page), from the trip's destination config: the same
- * theme data and font instances as the destination page, but only what a trip page uses. The site's tokens are
- * redefined (buttons, steppers, chips, focus rings and the quote form recolour with no per-component colour); the
- * site's gold (hairlines, rings, card borders) becomes the tint line, so the accent shows only where a trip page asks
- * for it (the badge on related-trip cards); headings get the destination's heading face (Japan: its theme face) through
- * --trip-heading-font, while body text, buttons and forms keep the site's sans. Page background, main and muted text and
- * hairlines are the destination page's own (its theme's values where it sets them, else the site's). A destination
- * with its own trip-page colours (config.tripColours, Thailand) uses those instead of its theme's colours, keeping the
- * theme's heading face. A destination with neither returns null: the page keeps the site's default theme.
+ * The theme of every trip page and its booking pages (components/trip-page): one look for all destinations, the shared
+ * trip-page colours TRIP_PAGE_COLOURS and the Sarabun headings (data/destinations/trip-page-theme.ts), the owner's
+ * approved Phuket & Krabi page. A destination's own theme (config.theme) drives only its country page. A destination
+ * may still set its own trip-page colours (config.tripColours); none does now. The site's tokens are redefined
+ * (buttons, steppers, chips, focus rings and the quote form recolour with no per-component colour); the site's gold
+ * (hairlines, rings, card borders) becomes the tint line, so the accent shows only where a trip page asks for it (the
+ * badge on related-trip cards); headings get Sarabun through --trip-heading-font, while body text, buttons and forms
+ * keep the site's sans. Page background, main and muted text and hairlines are the trip-page set's.
  */
-export function tripTheme(config: DestinationConfig): ThemeScope | null {
-  const theme = config.theme;
-  const own = config.tripColours;
-  if (!theme && !own) return null;
-  // The trip-page colours replace all the theme's colour settings (its small-text and accent-word shades too); only
-  // the heading face is taken from the theme.
-  const t: DestinationTheme = own
-    ? { ...own, onPrimary: own.onPrimary ?? '#FFFFFF', headingFont: theme?.headingFont, font: theme?.font }
-    : theme!;
-  const heading = t.headingFont ? HEADING_FONTS[t.headingFont] : t.font ? FONTS[t.font] : null;
+export function tripTheme(config: DestinationConfig): ThemeScope {
+  const own = config.tripColours ?? TRIP_PAGE_COLOURS;
+  const t: DestinationTheme = { ...own, onPrimary: own.onPrimary ?? '#FFFFFF', headingFont: TRIP_PAGE_HEADING_FONT };
+  const heading = HEADING_FONTS[TRIP_PAGE_HEADING_FONT];
   const style: Record<string, string> = {
     '--dest-theme-primary': t.primary,
     '--dest-theme-primary-dark': t.primaryDark,
@@ -181,16 +175,16 @@ export function tripTheme(config: DestinationConfig): ThemeScope | null {
     '--dest-cta-ink': t.onPrimary,
     // Trip-page colours (the approved reference): the section bar's active tab and price in the main text, its other
     // tabs in the muted text, the underline in the primary.
-    '--dest-nav-ink': own ? own.ink : t.textPrimary ?? t.primary,
+    '--dest-nav-ink': own.ink,
     '--dest-nav-marker': t.primary,
+    '--dest-nav-muted': own.muted,
+    '--dest-nav-line': own.line,
+    '--trip-heading-font': 'var(--dest-heading-font)',
   };
-  if (own) { style['--dest-nav-muted'] = own.muted; style['--dest-nav-line'] = own.line; }
-  if (heading) style['--trip-heading-font'] = t.headingFont ? 'var(--dest-heading-font)' : 'var(--dest-font)';
   if (t.pageBg) style['--surface-warm'] = t.pageBg;
   if (t.ink) { style['--ink-900-rgb'] = rgbTriplet(t.ink); style['--ink-900'] = t.ink; style.color = t.ink; }
   if (t.muted) { style['--ink-600'] = t.muted; style['--ink-500'] = t.muted; }
   if (t.line) style['--line'] = t.line;
-  const attrs: Record<string, string> = { 'data-trip-theme': config.slug };
-  if (t.headingFont) attrs['data-dest-heading'] = t.headingFont;
-  return { className: heading?.variable ?? '', style, attrs };
+  const attrs: Record<string, string> = { 'data-trip-theme': config.slug, 'data-dest-heading': TRIP_PAGE_HEADING_FONT };
+  return { className: heading.variable, style, attrs };
 }

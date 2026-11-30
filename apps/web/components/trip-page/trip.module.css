@@ -33,7 +33,6 @@
 
 /* Headings: the destination's heading face, 600, upright (accent words keep the text colour, no italics). */
 .page :is(h1, h2, h3).hd, .hd { font-family: var(--tp-heading); font-weight: 600; font-style: normal; letter-spacing: -.01em; }
-.page[data-dest-heading='tenor-sans'] .hd { font-weight: 400; font-synthesis: none; }
 
 /* ── Top ─────────────────────────────────────────────────────────────── */
 .crumbs { padding-block: 12px; }
@@ -61,7 +60,7 @@
 .label { margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--tp-text); }
 .labelRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .rating { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: rgb(var(--ink-900-rgb)); }
-.rating svg { color: #F5A623; }
+.rating svg { color: var(--tp-star); }
 .rating small { font-weight: 400; color: var(--ink-500); }
 .title { margin: 8px 0 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; color: rgb(var(--ink-900-rgb)); overflow-wrap: anywhere; }
 .summary { max-width: 62ch; margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--ink-600); }
@@ -213,7 +212,8 @@
 .priceBox dt { color: var(--ink-600); }
 .priceBox dt small { color: var(--ink-500); }
 .priceBox dd { margin: 0; font-weight: 600; white-space: nowrap; }
-.saved dd, .saved dt { color: var(--tp-success); }
+/* The discount line in the fixed tick green (the site's success green stays for success messages only). */
+.saved dd, .saved dt { color: var(--tp-tick); }
 .total { padding-top: 10px; border-top: 1px solid var(--tp-tint-line); align-items: baseline; }
 .total dt { font-weight: 600; color: rgb(var(--ink-900-rgb)); }
 .total dd { font-family: var(--tp-heading); font-size: 24px; font-weight: 700; }

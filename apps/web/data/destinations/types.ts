@@ -272,10 +272,13 @@ export type DestinationTheme = {
   ornament?: 'star';
 };
 
+/** A heading face from components/destination/theme.ts (HEADING_FONTS). */
+export type HeadingFont = NonNullable<DestinationTheme['headingFont']>;
+
 /**
- * A destination's own colours for its trip pages and booking steps only (components/destination/theme.ts tripTheme):
- * when set, they replace the destination theme's colours there; the country page keeps the theme. The heading face
- * still comes from the theme. Cards stay white.
+ * Trip-page colours (components/destination/theme.ts tripTheme): the one set every trip page and booking step uses is
+ * TRIP_PAGE_COLOURS (data/destinations/trip-page-theme.ts). A destination may set its own (config.tripColours) to
+ * replace it on its trip pages; none does now. Country pages never use these. Cards stay white.
  */
 export type TripPageColours = {
   primary: string;
@@ -382,8 +385,8 @@ export type DestinationConfig = {
    * used must reach 4.5:1; `accent` is never text on cream or white (use `primary` there).
    */
   theme?: DestinationTheme;
-  /** Optional colours for this destination's trip pages and booking steps only (see TripPageColours); without them
-   *  those pages follow `theme`. */
+  /** Optional colours for this destination's trip pages and booking steps only, instead of the shared set
+   *  TRIP_PAGE_COLOURS (data/destinations/trip-page-theme.ts). Unused now: every trip page has the shared set. */
   tripColours?: TripPageColours;
   /** Japan's poster cover only: the six birds painted in its sky glide and beat their wings (CoverBirds.tsx, using the
    *  owner's cut-outs in public/cover images/japan-birds/, placed for japan1.png). */
