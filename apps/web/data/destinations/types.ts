@@ -246,6 +246,14 @@ export type DestinationTheme = {
   /** The dashed border of the "New <name> trips are being added" / no-results box in the tint line instead of the
    *  faint accent (standard layout; Singapore). */
   emptyInTintLine?: boolean;
+  /** Small text in the primary (below 14px bold: eyebrows, the facts strip's labels, "Read more", the quote form's
+   *  step tab, the section bar's links) in this darker shade instead, so it reaches 4.5:1 (Malaysia). */
+  textPrimary?: string;
+  /** The accent is white (Malaysia): the site's gold (borders and rings on light backgrounds) becomes the tint line; on
+   *  the coloured blocks the labels are white at 85%, the highlight words white with a 2px underline, the step circles
+   *  and buttons white with accentInk text, and their small body text solid white; the eyebrow line and the best-time
+   *  cards' left border are in the primary; trip card badges in primaryDark with white text. */
+  whiteAccent?: boolean;
   /** 'star': eyebrows open with a small four-point star, section headings end in a row of eight-point stars, coloured
    *  blocks carry a faint eight-point-star lattice, and arch shapes are pointed (Dubai). */
   ornament?: 'star';

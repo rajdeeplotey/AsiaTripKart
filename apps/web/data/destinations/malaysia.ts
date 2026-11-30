@@ -130,6 +130,24 @@ export const malaysia: DestinationConfig = {
     motif: { name: 'songket diamonds', svg: MOTIF, size: 20 },
     heroShade: 0.3,
   },
+  // "Bright orange + white": the sunset orange of the cover photo (public/MALAYSIA.png), with white highlights on it:
+  // the standard page recoloured (theme.layout 'standard': same sections, same order, same sizes), the cover card and
+  // facts strip included. It takes over from the teal accent above (the theme redefines --dest-accent and turns the
+  // heading motif off, theme.ts). Contrast (WCAG 2.1): white on #C2570A 4.50:1 (buttons, and text from 14px bold / 18px),
+  // white on #8F3E06 7.34:1; #C2570A on white 4.50:1, on the page #FFFDFB 4.44:1 and on the tint 4.12:1, so orange text
+  // below 14px bold is #A84A08 (textPrimary: 5.76:1 on white, 5.27:1 on the tint). Text #2A1C15 (16.2:1 on the page),
+  // muted #6B5C54 (6.3:1).
+  theme: {
+    primary: '#C2570A', primaryDark: '#8F3E06', accent: '#FFFFFF', accentInk: '#8F3E06', tint: '#FDF3EC', tintLine: '#F3D9C8', onPrimary: '#FFFFFF',
+    pageBg: '#FFFDFB', ink: '#2A1C15', muted: '#6B5C54', line: '#EFE4DD', layout: 'standard', cover: true,
+    // The facts strip's labels in the primary and its border in the tint line.
+    factsInPrimary: true,
+    // The "New Malaysia trips are being added" box's dashed border in the tint line.
+    emptyInTintLine: true,
+    // Small orange text (below 14px bold) in #A84A08; the accent is white (highlights on the orange blocks).
+    textPrimary: '#A84A08',
+    whiteAccent: true,
+  },
   seo: {
     title: 'Malaysia Tour Packages 2026–27: Kuala Lumpur, Langkawi, Penang & More',
     description: 'Plan a Malaysia trip from India: Kuala Lumpur’s twin towers, Langkawi’s islands, George Town’s heritage streets and Cameron Highlands’ tea hills, made to measure.',

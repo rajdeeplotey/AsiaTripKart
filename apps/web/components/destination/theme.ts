@@ -73,6 +73,17 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
     '--dest-font-jp': "'Yu Mincho', YuMincho, 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Noto Serif JP', serif",
   };
   if (t.pageBg) style['--surface-warm'] = t.pageBg;
+  // theme.textPrimary (Malaysia): small primary-coloured text in a darker shade (eyebrows, labels, the section bar).
+  if (t.textPrimary) { style['--dest-theme-text'] = t.textPrimary; style['--dest-nav-ink'] = t.textPrimary; }
+  // theme.whiteAccent (Malaysia): a white accent would vanish on light backgrounds, so the site's gold there (borders,
+  // rings) becomes the tint line; badges are primaryDark with white text; the white buttons on the blocks hover to the
+  // tint. The block rules themselves key on data-dest-accent='white' (listing, build, ui and quote CSS).
+  if (t.whiteAccent) {
+    style['--brand-gold'] = t.tintLine ?? t.tint;
+    style['--dest-badge-bg'] = t.primaryDark;
+    style['--dest-badge-ink'] = t.onPrimary;
+    style['--dest-cta-hover'] = t.tint;
+  }
   if (font) {
     style['--aj-sans'] = 'var(--dest-font)';
     style['--font-playfair'] = 'var(--dest-font)';
@@ -96,6 +107,7 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   if (standard) attrs['data-dest-layout'] = 'standard';
   if (standard && t.factsInPrimary) attrs['data-dest-facts'] = 'primary';
   if (standard && t.emptyInTintLine) attrs['data-dest-empty'] = 'tint-line';
+  if (t.whiteAccent) attrs['data-dest-accent'] = 'white';
   if (t.ornament) attrs['data-dest-ornament'] = t.ornament;
   // Its value names the face (CSS that only checks for the attribute is unaffected; a page may tune one heading by it).
   if (heading && t.headingFont) attrs['data-dest-heading'] = t.headingFont;
