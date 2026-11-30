@@ -254,6 +254,9 @@ export type DestinationTheme = {
   /** Small text in the primary (below 14px bold: eyebrows, the facts strip's labels, "Read more", the quote form's
    *  step tab, the section bar's links) in this darker shade instead, so it reaches 4.5:1 (Malaysia). */
   textPrimary?: string;
+  /** The heading accent words ("Sri Lanka", "journey", …) on the pale page in this colour instead of the primary
+   *  (Sri Lanka: primaryDark, as the primary is under 4.5:1 there). */
+  headingAccent?: string;
   /** The accent is white (Malaysia): the site's gold (borders and rings on light backgrounds) becomes the tint line; on
    *  the coloured blocks the labels are white at 85%, the highlight words white with a 2px underline, the step circles
    *  and buttons white with accentInk text, and their small body text solid white; the eyebrow line and the best-time

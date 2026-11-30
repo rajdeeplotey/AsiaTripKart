@@ -142,3 +142,5 @@
 
 /* Dubai look (theme.ornament 'star'): text on the pale tint uses the theme's dark shade. */
 [data-dest-ornament] .more { color: var(--dest-theme-primary-dark); }
+/* theme.textPrimary (Sri Lanka): the route line (13px) and the "+n more" bubble in the small-text shade. */
+[data-dest-text='dark'] :is(.route, .more) { color: var(--dest-theme-text, var(--dest-theme-primary)); }

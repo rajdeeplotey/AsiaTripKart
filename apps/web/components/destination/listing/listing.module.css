@@ -559,11 +559,17 @@
    facts strip's labels) in the darker text shade; the best-time cards' left border in the primary; in "Let us help you
    decide" the word "decide" white with a 2px underline, the intro in solid white (at 85% it fell below 4.5:1 on the
    orange) and "Get a callback" white with accentInk text; the search bar's focus ring in the primary. */
-.recolour[data-dest-accent='white'] :is(.moreBtn, .whereReset) { color: var(--dest-theme-text, var(--dest-theme-primary)); }
-.recolour[data-dest-accent='white'] .facts .fact dt { color: var(--dest-theme-text, var(--dest-theme-primary)); }
+/* (The small-text part is keyed on theme.textPrimary, data-dest-text, so Sri Lanka shares it; the facts strip's and
+   "Why book" icons stay in the primary even where the heading accent words take another colour.) */
+.recolour[data-dest-text='dark'] :is(.moreBtn, .whereReset) { color: var(--dest-theme-text, var(--dest-theme-primary)); }
+.recolour[data-dest-text='dark'] .facts .fact dt { color: var(--dest-theme-text, var(--dest-theme-primary)); }
+.recolour[data-dest-text='dark'] :is(.fact svg, .whyIcon) { color: var(--dest-theme-primary); }
 .recolour[data-dest-accent='white'] .tip { border-left-color: var(--dest-theme-primary); }
 .recolour[data-dest-accent='white'] .leadTitle em { color: #fff; text-decoration: underline 2px; text-underline-offset: 5px; }
-.recolour[data-dest-accent='white'] .leadText p:not([class]) { color: #fff; }
+.recolour[data-dest-text='dark'] .leadText p:not([class]) { color: #fff; }
+/* Sri Lanka (textPrimary, a gold accent): "Not sure which trip?" in the lighter gold of the build block's label
+   (at least 4.8:1 where it sits on the gradient). Malaysia keeps its white label (ui.module.css). */
+.recolour[data-dest-text='dark']:not([data-dest-accent='white']) .leadText p:first-child { color: color-mix(in srgb, var(--dest-theme-accent) 60%, #fff); }
 .recolour[data-dest-accent='white'] .leadBtn { background: #fff; color: var(--dest-theme-accent-ink); }
 .recolour[data-dest-accent='white'] .leadBtn:hover { background: var(--dest-theme-tint); }
 .recolour[data-dest-accent='white'] .search:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--dest-theme-primary) 45%, transparent); }

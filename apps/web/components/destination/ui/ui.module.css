@@ -166,10 +166,13 @@
 [data-dest-layout='standard'][data-dest-heading='plus-jakarta-sans'] .h2 { letter-spacing: -.01em; }
 /* Malaysia's heading face (theme.headingFont 'lexend'): 500, upright, -0.01em, 6% smaller (Lexend is wide). */
 [data-dest-layout='standard'][data-dest-heading='lexend'] .h2 { font-weight: 500; letter-spacing: -.01em; font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .94); }
-/* theme.whiteAccent (Malaysia): eyebrows in the small-text primary (theme.textPrimary), their short line in the primary;
-   the label on a coloured block (kickerGold, "Not sure which trip?") white at 85%, its line too. */
-[data-dest-accent='white'] .kicker { color: var(--dest-theme-text, var(--dest-theme-primary)); }
-[data-dest-accent='white'] .kicker::before { background: var(--dest-theme-primary); }
+/* theme.textPrimary (Malaysia, Sri Lanka): eyebrows in the small-text shade, their short line in the primary (the
+   label on a coloured block, kickerGold, keeps its own colour). theme.whiteAccent (Malaysia): that block label white at
+   85%, its line too. */
+[data-dest-text='dark'] .kicker:not(.kickerGold) { color: var(--dest-theme-text, var(--dest-theme-primary)); }
+[data-dest-text='dark'] .kicker:not(.kickerGold)::before { background: var(--dest-theme-primary); }
+/* … and the trip cards' duration pill (12px) in the small-text shade. */
+[data-dest-text='dark'] .pillGreen { color: var(--dest-theme-text, var(--dest-theme-primary)); }
 [data-dest-accent='white'] .kickerGold { color: rgb(255 255 255 / .85); }
 [data-dest-accent='white'] .kickerGold::before { background: rgb(255 255 255 / .85); }
 [data-dest-layout='standard'] .pill:not(.pillGreen, .pillAccent) { color: #4B5563; }

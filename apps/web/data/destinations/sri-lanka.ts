@@ -134,6 +134,23 @@ export const sriLanka: DestinationConfig = {
     onDark: '#F2B544',
     motif: { name: 'tea sprig line', svg: MOTIF, size: 24 },
   },
+  // "Bright sky blue + sunlight": the blue of the train in the cover photo (public/Srilanka.jpg), with the gold of the
+  // sunlight: the standard page recoloured (theme.layout 'standard': same sections, same order, same sizes), the cover
+  // bar and facts strip included. It takes over from the tea-green accent above (the theme redefines --dest-accent and
+  // turns the heading motif off, theme.ts). Contrast (WCAG 2.1): white on #1A7DB8 4.50:1 (buttons, and text from 14px
+  // bold / 18px), white on #125C8A 7.18:1; #1A7DB8 on white 4.50:1, on the page #FBFDFF 4.41:1, on the tint 4.11:1, so
+  // blue text under 18px and the heading accent words are #125C8A (7.04:1 on the page, 6.56:1 on the tint); gold on
+  // #125C8A 5.05:1 (on #1A7DB8 only 3.16:1: large text only); #2A1E0A on the gold 11.45:1. Gold is never text on the
+  // pale page. Text #14252F (15.4:1 on the page), muted #566872 (5.7:1).
+  theme: {
+    primary: '#1A7DB8', primaryDark: '#125C8A', accent: '#FFD27A', accentInk: '#2A1E0A', tint: '#EDF6FC', tintLine: '#CCE4F3', onPrimary: '#FFFFFF',
+    pageBg: '#FBFDFF', ink: '#14252F', muted: '#566872', line: '#E0EAF0', layout: 'standard', cover: true,
+    // The facts strip's labels in the primary (the small-text shade) and its border in the tint line.
+    factsInPrimary: true,
+    // Blue text under 18px, and the heading accent words, in primaryDark.
+    textPrimary: '#125C8A',
+    headingAccent: '#125C8A',
+  },
   seo: {
     title: 'Sri Lanka Tour Packages 2026–27: Kandy, Ella, Bentota & More',
     description: 'Plan a Sri Lanka trip from India: Kandy’s Temple of the Tooth, Ella’s tea hills, Sigiriya and the beaches of Bentota, in packages our specialists customise.',

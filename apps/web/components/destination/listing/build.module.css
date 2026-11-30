@@ -147,14 +147,20 @@
 /* theme.whiteAccent (Malaysia): on the orange block the highlights are white: the label at 85%, "10 minutes" white
    with a 2px underline (5px below, as the title is white too), the step circles white with accentInk numbers, the
    arrows and ticks white; the intro and the tick line in solid white (at 75–80% they fell below 4.5:1 on the orange). */
+/* theme.textPrimary (Malaysia, Sri Lanka): the intro and the tick line in solid white (at 75–80% they fall below
+   4.5:1 on the block's lighter end); the 12px label in a lighter gold (60% gold, 40% white: at least 4.8:1 on the
+   blue gradient where it sits, where the plain gold reached only 4.2–4.6:1). Malaysia's white label follows. */
+[data-dest-text='dark'] .sub { color: #fff; }
+[data-dest-text='dark'] .ticks { color: #fff; }
+[data-dest-text='dark'] .kicker { color: color-mix(in srgb, var(--dest-theme-accent) 60%, #fff); }
+[data-dest-text='dark'] .kicker::before { background: color-mix(in srgb, var(--dest-theme-accent) 60%, #fff); }
 [data-dest-accent='white'] .kicker { color: rgb(255 255 255 / .85); }
 [data-dest-accent='white'] .kicker::before { background: rgb(255 255 255 / .85); }
 [data-dest-accent='white'] .title em { color: #fff; text-decoration: underline 2px; text-underline-offset: 5px; }
-[data-dest-accent='white'] .sub { color: #fff; }
 [data-dest-accent='white'] .steps li { border-color: rgb(255 255 255 / .45); }
 [data-dest-accent='white'] .steps li span { background: #fff; color: var(--dest-theme-accent-ink); }
 [data-dest-accent='white'] .steps li + li::before { color: #fff; }
-[data-dest-accent='white'] .ticks, [data-dest-accent='white'] .ticks svg { color: #fff; }
+[data-dest-accent='white'] .ticks svg { color: #fff; }
 [data-dest-accent='white'] .arch { border-color: #fff; }
 /* Singapore's heading face (Plus Jakarta Sans): 600, upright, letter-spacing -0.01em. */
 [data-dest-layout='standard'][data-dest-heading='plus-jakarta-sans'] .title { letter-spacing: -.01em; }

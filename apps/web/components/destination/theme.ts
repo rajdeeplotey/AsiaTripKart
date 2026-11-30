@@ -77,6 +77,8 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   if (t.pageBg) style['--surface-warm'] = t.pageBg;
   // theme.textPrimary (Malaysia): small primary-coloured text in a darker shade (eyebrows, labels, the section bar).
   if (t.textPrimary) { style['--dest-theme-text'] = t.textPrimary; style['--dest-nav-ink'] = t.textPrimary; }
+  // theme.headingAccent (Sri Lanka): the heading accent words (and the eyebrows' default) in this colour, not the primary.
+  if (t.headingAccent) style['--dest-accent'] = t.headingAccent;
   // theme.whiteAccent (Malaysia): a white accent would vanish on light backgrounds, so the site's gold there (borders,
   // rings) becomes the tint line; badges are primaryDark with white text; the white buttons on the blocks hover to the
   // tint. The block rules themselves key on data-dest-accent='white' (listing, build, ui and quote CSS).
@@ -110,6 +112,7 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   if (standard && t.factsInPrimary) attrs['data-dest-facts'] = 'primary';
   if (standard && t.emptyInTintLine) attrs['data-dest-empty'] = 'tint-line';
   if (t.whiteAccent) attrs['data-dest-accent'] = 'white';
+  if (t.textPrimary) attrs['data-dest-text'] = 'dark';
   if (t.ornament) attrs['data-dest-ornament'] = t.ornament;
   // Its value names the face (CSS that only checks for the attribute is unaffected; a page may tune one heading by it).
   if (heading && t.headingFont) attrs['data-dest-heading'] = t.headingFont;
