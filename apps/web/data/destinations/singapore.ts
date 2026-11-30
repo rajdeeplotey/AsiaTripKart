@@ -144,6 +144,8 @@ export const singapore: DestinationConfig = {
     factsInPrimary: true,
     // The "New Singapore trips are being added" box's dashed border in the tint line.
     emptyInTintLine: true,
+    // Headings (the cover title, section and block headings) in Plus Jakarta Sans, 600, upright, letter-spacing -0.01em.
+    headingFont: 'plus-jakarta-sans',
   },
   seo: {
     title: 'Singapore Tour Packages 2026–27: Marina Bay, Sentosa, Gardens by the Bay & More',

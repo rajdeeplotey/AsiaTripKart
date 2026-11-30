@@ -162,6 +162,8 @@
 [data-dest-layout='standard'][data-dest-heading='philosopher'] :is(.h2 em, .accent) { font-style: italic; }
 /* The Maldives' heading face (theme.headingFont 'tenor-sans'): its one weight, 400, upright, never synthesised. */
 [data-dest-layout='standard'][data-dest-heading='tenor-sans'] .h2 { font-weight: 400; font-synthesis: none; }
+/* Singapore's heading face (theme.headingFont 'plus-jakarta-sans'): 600, upright, letter-spacing -0.01em. */
+[data-dest-layout='standard'][data-dest-heading='plus-jakarta-sans'] .h2 { letter-spacing: -.01em; }
 [data-dest-layout='standard'] .pill:not(.pillGreen, .pillAccent) { color: #4B5563; }
 
 /* The ornament row after a section heading (an empty element inside the heading): only a themed page with the star

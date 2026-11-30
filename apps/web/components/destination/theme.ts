@@ -1,4 +1,4 @@
-import { Be_Vietnam_Pro, Philosopher, Reem_Kufi, Sarabun, Tenor_Sans, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Be_Vietnam_Pro, Philosopher, Plus_Jakarta_Sans, Reem_Kufi, Sarabun, Tenor_Sans, Zen_Kaku_Gothic_New } from 'next/font/google';
 import type { DestinationConfig } from '@/data/destinations/types';
 import s from './listing/listing.module.css';
 
@@ -20,7 +20,9 @@ const beVietnamPro = Be_Vietnam_Pro({ weight: ['500', '600', '700'], subsets: ['
 const philosopher = Philosopher({ weight: ['400', '700'], style: ['normal', 'italic'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
 // Tenor Sans: the Maldives' headings; one weight (400), no italic (latin subset).
 const tenorSans = Tenor_Sans({ weight: '400', subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
-const HEADING_FONTS = { 'reem-kufi': reemKufi, sarabun, 'be-vietnam-pro': beVietnamPro, philosopher, 'tenor-sans': tenorSans } as const;
+// Plus Jakarta Sans: Singapore's headings, 600, upright (latin subset).
+const plusJakartaSans = Plus_Jakarta_Sans({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
+const HEADING_FONTS = { 'reem-kufi': reemKufi, sarabun, 'be-vietnam-pro': beVietnamPro, philosopher, 'tenor-sans': tenorSans, 'plus-jakarta-sans': plusJakartaSans } as const;
 
 /** What the themed wrapper (and dialogs opened from it, which render in a portal) carry: a class, CSS variables and
  *  data attributes (data-dest-ornament for the star ornaments and pointed arches, data-dest-heading for a heading face). */

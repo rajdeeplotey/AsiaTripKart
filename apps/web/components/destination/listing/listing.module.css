@@ -531,6 +531,13 @@
 /* The Maldives' heading face (Tenor Sans): its one weight, 400, upright, never synthesised (the cover title too). */
 .recolour[data-dest-heading='tenor-sans'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .posterTitle) { font-weight: 400; font-synthesis: none; }
 .recolour .heroPosterFull .posterTag { letter-spacing: 0; }
+/* Singapore's heading face (Plus Jakarta Sans): 600, upright, letter-spacing -0.01em, the "new trips" box's title too. */
+.recolour[data-dest-heading='plus-jakarta-sans'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 600; letter-spacing: -.01em; }
+/* … a little wider than the serif: "Best time to visit Singapore" and "Frequently asked questions" would wrap onto a
+   second line on phones, so they are set 2px smaller (the owner's limit) and keep their one line (from 375px wide). */
+@media (max-width: 759.98px) {
+  .recolour[data-dest-heading='plus-jakarta-sans'] :is(:global(#best-time-title), :global(#faq-title)) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+}
 /* theme.emptyInTintLine (Singapore): the "new trips" / no-results box's dashed border in the tint line. */
 .recolour[data-dest-empty='tint-line'] .empty { border-color: var(--dest-theme-tint-line); }
 /* theme.factsInPrimary (Bali): the facts strip's labels in the primary, its border in the tint line. */
