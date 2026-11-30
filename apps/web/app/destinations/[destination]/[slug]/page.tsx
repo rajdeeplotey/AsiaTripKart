@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { DESTINATION_SLUGS, getDestination } from '@/lib/destinations';
+import { withOwnerCover } from '@/lib/trip-cover-files';
 import { destinationHref, durationLabel, fromPrice, inr, packageHref, tiersOf } from '@/lib/trips';
 import { DestinationProvider } from '@/components/destination/DestinationContext';
 import { breadcrumbLd, faqLd, JsonLd, SITE_URL } from '@/components/destination/JsonLd';
@@ -33,7 +34,8 @@ async function load(params: Params['params']) {
   const { destination, slug } = await params;
   const d = getDestination(destination);
   const pkg = d?.packages.find((p) => p.slug === slug);
-  return d && pkg ? { d, pkg } : null;
+  // The owner's cover from public/trip covers/, when there is one (lib/trip-cover-files.ts).
+  return d && pkg ? { d, pkg: withOwnerCover(pkg, d.config) } : null;
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

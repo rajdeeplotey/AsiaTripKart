@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { DESTINATION_SLUGS, getDestination } from '@/lib/destinations';
+import { withOwnerCover } from '@/lib/trip-cover-files';
 import { DestinationProvider } from '@/components/destination/DestinationContext';
 import { DetailState } from '@/components/destination/detail/DetailState';
 import { BookingFlow } from '@/components/trip-page/BookingFlow';
@@ -21,7 +22,8 @@ async function load(params: Params['params']) {
   const { destination, slug } = await params;
   const d = getDestination(destination);
   const pkg = d?.packages.find((p) => p.slug === slug);
-  return d && pkg ? { d, pkg } : null;
+  // The owner's cover from public/trip covers/, when there is one (lib/trip-cover-files.ts).
+  return d && pkg ? { d, pkg: withOwnerCover(pkg, d.config) } : null;
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
