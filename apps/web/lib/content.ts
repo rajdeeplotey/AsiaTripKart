@@ -50,10 +50,11 @@ export const navigation: NavItem[] = [
         links: [
           { label: 'Dubai, UAE', href: '/tour-packages?q=Dubai', flag: '🇦🇪', from: 41999 },
           { label: 'Uzbekistan', href: '/tour-packages?q=Uzbekistan', flag: '🇺🇿', badge: 'new', from: 69999 },
-          { label: 'Georgia', href: '/tour-packages?q=Georgia', flag: '🇬🇪', from: 74999 },
-          { label: 'Turkey', href: '/tour-packages?q=Turkey', flag: '🇹🇷', from: 89999 },
-          { label: 'Jordan', href: '/tour-packages?q=Jordan', flag: '🇯🇴', from: 94999 },
-          { label: 'Kazakhstan', href: '/tour-packages?q=Kazakhstan', flag: '🇰🇿', from: 59999 },
+          { label: 'Turkey', href: '/tour-packages?q=Turkey', flag: '🇹🇷', badge: 'hot', from: 89999 },
+          // Removed from the menu (owner's request); their pages stay in the code:
+          // { label: 'Georgia', href: '/tour-packages?q=Georgia', flag: '🇬🇪', from: 74999 },
+          // { label: 'Jordan', href: '/tour-packages?q=Jordan', flag: '🇯🇴', from: 94999 },
+          // { label: 'Kazakhstan', href: '/tour-packages?q=Kazakhstan', flag: '🇰🇿', from: 59999 },
         ],
       },
     ],
