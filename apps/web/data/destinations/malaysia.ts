@@ -130,7 +130,7 @@ export const malaysia: DestinationConfig = {
     motif: { name: 'songket diamonds', svg: MOTIF, size: 20 },
     heroShade: 0.3,
   },
-  // "Bright orange + white": the sunset orange of the cover photo (public/malaysia.png), with white highlights on it:
+  // "Bright orange + white": the sunset orange of the cover photo (public/MALAYSIA_ENHANCED.jpg), with white highlights on it:
   // the standard page recoloured (theme.layout 'standard': same sections, same order, same sizes), the cover card and
   // facts strip included. It takes over from the teal accent above (the theme redefines --dest-accent and turns the
   // heading motif off, theme.ts). Contrast (WCAG 2.1): white on #C2570A 4.50:1 (buttons, and text from 14px bold / 18px),
