@@ -15,16 +15,18 @@ import { useTrip } from './TripState';
 import t from './trip.module.css';
 
 /**
- * The trip's cover photo (the hero and the booking summary strip): its coverImage with its focus when the data has one,
- * else the first gallery photo, centred. The focus goes in --cover-pos / --cover-pos-phone (trip.module.css .coverImg,
+ * The trip's cover photo (the hero and the booking summary strip): its coverImage (one of its own photos by key, or a
+ * public file; the owner's file from public/trip covers/ is put there by the page, lib/trip-cover-files.ts) with its
+ * focus, else the first gallery photo. The focus goes in --cover-pos / --cover-pos-phone (trip.module.css .coverImg,
  * booking.module.css .strip). A space in a public file name is encoded here, the file keeps its name.
  */
 export function tripCover(pkg: Package, img: ReturnType<typeof useDest>['img']): { src: string; alt: string; blurDataURL?: string; style?: CSSProperties } {
   const pos = pkg.coverPosition;
   const style = pos ? ({ '--cover-pos': pos.desktop, '--cover-pos-phone': pos.phone ?? pos.desktop } as CSSProperties) : undefined;
-  if (pkg.coverImage) return { src: encodeURI(pkg.coverImage.src), alt: pkg.coverImage.alt, style };
-  const first = img(pkg.images[0]!);
-  return { src: first.src, alt: first.alt, blurDataURL: first.blurDataURL, style };
+  const c = pkg.coverImage;
+  if (c && typeof c !== 'string') return { src: encodeURI(c.src), alt: c.alt, style };
+  const photo = img(typeof c === 'string' ? c : pkg.images[0]!);
+  return { src: photo.src, alt: photo.alt, blurDataURL: photo.blurDataURL, style };
 }
 
 /**

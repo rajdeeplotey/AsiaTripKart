@@ -5,6 +5,9 @@
  *  scripts/thailand-images.mjs). */
 export type ImageKey = string;
 
+/** A cover photo's focus (CSS object-position): `desktop`, and `phone` below 760px (falls back to desktop). */
+export type CoverPosition = { desktop: string; phone?: string };
+
 /** A place packages stay in. Its position on the map comes from the destination's map.json. */
 export type City = string;
 
@@ -175,11 +178,14 @@ export type Package = {
   overview?: string;
   highlights: { icon: 'boat' | 'temple' | 'villa' | 'food' | 'elephant' | 'beach' | 'city' | 'festival' | 'sunset' | 'shopping'; text: string }[];
   images: ImageKey[];
-  /** A photo for the trip page's cover and the booking summary strip instead of images[0] (which stays first in the
-   *  gallery): a file in public/ written as on disk (spaces allowed; encoded in code), with its alt text. Optional. */
-  coverImage?: { src: string; alt: string };
-  /** Focus of coverImage (CSS object-position): `desktop`, and `phone` below 760px (falls back to desktop). */
-  coverPosition?: { desktop: string; phone?: string };
+  /** The trip's cover (trip page hero and booking summary strip). Chosen in this order: the owner's photo
+   *  public/trip covers/<slug>.jpg|.jpeg|.png|.webp (lib/trip-cover-files.ts), else this field, else images[0]. Either one
+   *  of the trip's own photos (an image key; its alt text from the photo data) or a file in public/ written as on disk
+   *  (spaces allowed; encoded in code) with its alt text. Set per trip in data/destinations/trip-covers.ts. images[0]
+   *  stays first in the gallery. */
+  coverImage?: ImageKey | { src: string; alt: string };
+  /** Focus of the cover (CSS object-position): `desktop`, and `phone` below 760px (falls back to desktop). */
+  coverPosition?: CoverPosition;
   inclusions: Record<InclusionKey, boolean>;
   /** True only when the package's data says flights are included. */
   flightsIncluded?: boolean;

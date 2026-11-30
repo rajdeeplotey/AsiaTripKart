@@ -90,10 +90,6 @@ export const PACKAGES: Package[] = [
   {
     slug: 'bangkok-pattaya-classic',
     title: 'Bangkok & Pattaya Classic',
-    // Cover photo chosen by the owner: public/thailand phiphi.jpg, as on Phuket & Krabi (credits: data/images.json
-    // trip_phuket_krabi_phiphi). The gallery still opens on images[0].
-    coverImage: { src: '/thailand phiphi.jpg', alt: 'Phi Phi Don viewpoint, Thailand' },
-    coverPosition: { desktop: '50% 62%', phone: '50% 75%' },
     accentWords: 1,
     category: 'Family · City & beach',
     styles: ['family', 'customisable'],
@@ -126,10 +122,6 @@ export const PACKAGES: Package[] = [
   {
     slug: 'phuket-krabi-escape',
     title: 'Phuket & Krabi Island Escape',
-    // The approved trip-page cover: the owner's photo public/thailand phiphi.jpg (5760 × 3840; credits: data/images.json
-    // trip_phuket_krabi_phiphi). The gallery still opens on images[0].
-    coverImage: { src: '/thailand phiphi.jpg', alt: 'Phi Phi Don viewpoint, Thailand' },
-    coverPosition: { desktop: '50% 62%', phone: '50% 75%' },
     accentWords: 2,
     category: 'Island hopping · Beach',
     styles: ['island-hopping', 'customisable', 'honeymoon'],

@@ -43,6 +43,7 @@ import KAZAKHSTAN_MAP from '@/data/destinations/kazakhstan/map.json';
 import { PACKAGES as THAILAND_PACKAGES } from '@/data/thailand/packages';
 import { DESTINATIONS } from '@/data/destinations';
 import COVERS from '@/data/destinations/covers.json';
+import { TRIP_COVERS } from '@/data/destinations/trip-covers';
 import { heroLayoutOf } from '@/data/destinations/hero-layout';
 import type { DestinationConfig, ImageMeta, MapData, Package } from '@/data/destinations/types';
 import { cataloguePackages, sitePhotos } from './destination-packages';
@@ -86,10 +87,11 @@ export function getDestination(slug: string): DestinationData | undefined {
   const config = DESTINATIONS.find((d) => d.slug === slug);
   const assets = ASSETS[slug];
   if (!config || !assets) return undefined;
-  const packages =
+  const packages = (
     slug === 'thailand'
       ? THAILAND_PACKAGES.map((p) => ({ ...p, destination: 'thailand' }))
-      : cataloguePackages(config.catalogCountry, slug).map((p) => (config.packagePhotos?.[p.slug] ? { ...p, images: config.packagePhotos[p.slug]! } : p));
+      : cataloguePackages(config.catalogCountry, slug).map((p) => (config.packagePhotos?.[p.slug] ? { ...p, images: config.packagePhotos[p.slug]! } : p))
+  ).map((p) => ({ ...p, ...TRIP_COVERS[p.slug] })); // each trip's cover photo and focus (data/destinations/trip-covers.ts)
   // The owner's cover photo (scripts/destination-covers.mjs), when the destination has one, is its hero.
   const cover = (COVERS as Record<string, Record<string, ImageMeta>>)[slug];
   const images = { ...assets.images, ...cover, ...sitePhotos(packages.flatMap((p) => p.images.filter((k) => k.startsWith('site:')).map((k) => k.slice(5)))) };
