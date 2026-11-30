@@ -174,6 +174,11 @@ export function ListingHero({ d }: { d: DestinationData }) {
     // it with the H1, the search bar and the two buttons on one row (heroPosterBand); phones crop the photo at posSm.
     const band = left || mid ? undefined : pv?.band;
     if (band?.posSm) vars['--cover-pos-sm'] = band.posSm;
+    // poster.card (Malaysia): the whole photo, then a white card across its bottom edge (inside the container) with the
+    // region label, the H1 and the intro on the left, the search bar and the two buttons on the right (heroPosterCard);
+    // phones: the photo cropped at posSm, then the card's content in a primary block.
+    const card = left || mid || band ? undefined : pv?.card;
+    if (card?.posSm) vars['--cover-pos-sm'] = card.posSm;
     // poster.screen (Maldives): the cover about one screen tall, the photo at a fixed object-position (heroPosterScreen).
     if (pv?.screen) { vars['--cover-h'] = pv.screen.height; vars['--cover-pos'] = pv.screen.pos; }
     // poster.layer (Vietnam): one flat colour over the whole photo (heroPosterLayer, desktop and tablet).
@@ -186,6 +191,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       left?.narrow && s.heroPosterLeftNarrow,
       pv?.screen && s.heroPosterScreen,
       band && s.heroPosterBand,
+      card && s.heroPosterCard,
       mid && s.heroPosterMid,
       pv?.layer && s.heroPosterLayer,
       pv?.caption && s.heroPosterCaptioned,
@@ -211,10 +217,11 @@ export function ListingHero({ d }: { d: DestinationData }) {
       >
         <div className={s.posterWhole}>
           <Image src={hero.src} alt={hero.alt} fill priority quality={pv?.quality ?? 90} sizes="100vw" className={s.posterWholeImg} />
-          {/* poster.band with poster.caption (Singapore): the caption at the photo's own bottom right (the band follows it). */}
-          {band && pv?.caption && <p className={s.heroCredit}>{hero.caption}</p>}
+          {/* poster.band / poster.card with poster.caption (Singapore, Malaysia): the caption at the photo's own bottom right
+              (the band follows it; the card overlaps the photo, so the caption sits above it, listing.module.css). */}
+          {(band || card) && pv?.caption && <p className={s.heroCredit}>{hero.caption}</p>}
         </div>
-        {!pv?.title && !col && !band && (
+        {!pv?.title && !col && !band && !card && (
           <h1 id="th-title" className={s.vh}>
             {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
           </h1>
@@ -231,6 +238,24 @@ export function ListingHero({ d }: { d: DestinationData }) {
               <p className={s.posterIntro}>{config.heroIntro}</p>
               <HeroSearch />
               <HeroActions />
+            </div>
+          </div>
+        ) : card ? (
+          // poster.card (Malaysia): the region label, the H1 on one line ("<Name> <em>tours & trips</em> <year>") and the
+          // intro; then the search bar with the two buttons under it.
+          <div className={`container-av ${s.posterCardWrap}`}>
+            <div className={s.posterCard}>
+              <div className={s.posterCardText}>
+                <p className={s.posterKicker}>{config.region}</p>
+                <h1 id="th-title" className={s.posterCardTitle}>
+                  {`${config.name} `}<em>{config.heading.accentWords}</em>{` ${config.heading.year}`}
+                </h1>
+                <p className={s.posterIntro}>{config.heroIntro}</p>
+              </div>
+              <div className={s.posterCardSearch}>
+                <HeroSearch />
+                <HeroActions />
+              </div>
             </div>
           </div>
         ) : left ? (
@@ -280,7 +305,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
         </div>
         )}
         {/* poster.caption (Vietnam): the photo's caption at the bottom right (hidden on phones, .heroPoster .heroCredit). */}
-        {pv?.caption && !band && <p className={s.heroCredit}>{hero.caption}</p>}
+        {pv?.caption && !band && !card && <p className={s.heroCredit}>{hero.caption}</p>}
       </section>
     );
   }

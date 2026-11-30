@@ -463,6 +463,38 @@
   },
   "malaysia": {
     "cover": {
+      "src": "/MALAYSIA.png",
+      "width": 3840,
+      "height": 1600,
+      "alt": "A wide view of Kuala Lumpur at sunset under an orange and pink sky: the city skyline with the Petronas Twin Towers small at the left of centre, and curving elevated highways with light trails across the lower half, Malaysia",
+      "caption": "Kuala Lumpur, Malaysia",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalSm": {
+        "fx": 0.2,
+        "fy": 0.5
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#2A1436",
+        "quality": 90,
+        "caption": true,
+        "card": {
+          "posSm": "20% 50%"
+        }
+      },
+      "credit": {
+        "photographer": "to be confirmed by owner",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/MALAYSIA.png)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner’s request; not used",
       "src": "/cover%20images/malasiya.png",
       "width": 2098,
       "height": 750,

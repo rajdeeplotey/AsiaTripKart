@@ -83,6 +83,11 @@ export type ImageMeta = {
      *  (primaryDark → primary) with the H1 on one line, the search bar and the two buttons in one row. Phones: the photo
      *  cropped to 58vw high at posSm (an object-position), the band with the title, intro, search bar and buttons. */
     band?: { posSm: string };
+    /** Malaysia: the whole photo at its own shape with nothing on it but the breadcrumb and the caption; a white card
+     *  across its bottom edge (78px over the photo, inside the container) with the region label, the H1 on one line and
+     *  the intro on the left, the search bar and the two buttons on the right; the facts strip 18px below the card.
+     *  Phones: the photo cropped to 58vw high at posSm, then the card's content in a primary block. */
+    card?: { posSm: string };
     centreCol?: { top: number; width: number }; layer?: string; caption?: boolean; bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; fillScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;

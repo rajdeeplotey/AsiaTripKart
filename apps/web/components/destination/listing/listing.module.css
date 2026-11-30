@@ -1134,3 +1134,79 @@
   .heroPosterBand .posterBand .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
 }
 @media (max-width: 479px) { .heroPosterBand .posterBand .searchPlaceholder { right: 16px; } }
+
+/* poster.card (Malaysia; ListingHero adds .heroPosterCard): the whole photo at its own shape (--poster-r), full width,
+   uncropped, with nothing on it but the breadcrumb (white, no shadow) and the caption (white, 11.5px, just above the
+   card); then a white card inside the container, pulled 78px up over the photo's bottom edge: the region label (11px,
+   600, .24em), the H1 on one line (500, 24–34px, -0.015em; "tours & trips" in the primary, upright) and the intro
+   (13.5px, muted, about 62 characters wide) on the left; the search bar (column width, 50px) and the two buttons
+   ("View all journeys" in the primary, "Help me plan my trip" white with a tint-line border) on the right, at most
+   440px, 48px apart. Below 1100px the two columns stack. The facts strip sits 18px under the card (no overlap).
+   Phones (below 760px): the photo cropped to 58vw high at --cover-pos-sm, nothing on it; the card's content in a
+   block (primaryDark → primary, so the small white label and intro sit on the dark end), white text, both buttons
+   white pills, left aligned; then the facts strip as on the other pages. */
+.heroPosterFull.heroPosterCard { display: block; aspect-ratio: auto; height: auto; max-height: none; padding: 0; background: none; }
+.heroPosterCard .posterWhole { position: relative; inset: auto; z-index: 0; aspect-ratio: var(--poster-r); background: var(--cover-bg, #2A1436); }
+.heroPosterCard .posterWhole::after { display: none; }
+.heroPosterCard .posterCrumbs .crumbs ol { text-shadow: none; }
+.heroPosterCard .heroCredit { right: 16px; bottom: calc(78px + 10px); font-size: 11.5px; font-weight: 500; color: #fff; text-shadow: none; }
+.posterCardWrap { position: relative; z-index: 1; margin-top: -78px; }
+.posterCard {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: 48px; padding: 24px 30px;
+  border: 1px solid var(--dest-theme-tint-line, var(--line)); border-radius: 20px; background: #fff;
+  box-shadow: 0 26px 50px -30px rgba(20, 10, 30, .6); color: rgb(var(--ink-900-rgb));
+}
+.posterCardText { display: grid; gap: 8px; min-width: 0; }
+.posterCard .posterKicker { color: var(--dest-theme-text, var(--dest-theme-primary, var(--brand-primary))); }
+.posterCardTitle {
+  margin: 0; font-family: var(--font-playfair), var(--font-display); font-weight: 500; font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.15; letter-spacing: -.015em; color: rgb(var(--ink-900-rgb)); white-space: nowrap;
+}
+.posterCardTitle em { font-style: normal; color: var(--dest-theme-primary, var(--brand-primary)); }
+.posterCard .posterIntro { max-width: 62ch; font-size: 13.5px; line-height: 1.6; color: var(--ink-600); }
+.posterCardSearch { display: grid; gap: 12px; min-width: 0; }
+.heroPosterCard .posterCard .search {
+  width: 100%; max-width: none; min-height: 50px; height: 50px; margin: 0; padding: 4px 4px 4px 50px;
+  border: 1px solid var(--dest-theme-tint-line, var(--line)); box-shadow: none;
+}
+.heroPosterCard .posterCard .searchInput { height: 42px; }
+.heroPosterCard .posterCard .searchGo { min-height: 42px; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; }
+.heroPosterCard .posterCard .searchGo:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+/* The placeholder stops short of the Search button; a word too long for the room ends in an ellipsis. */
+.heroPosterCard .posterCard .searchPlaceholder { right: 100px; display: flex; overflow: hidden; }
+.heroPosterCard .posterCard .searchWord { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.heroPosterCard .posterCard .heroActions { flex-wrap: nowrap; gap: 10px; margin: 0; }
+.heroPosterCard .posterCard .heroBtn { min-height: 44px; height: 44px; padding-inline: 20px; white-space: nowrap; }
+.heroPosterCard .posterCard .heroBtnPrimary { border: 1px solid transparent; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; box-shadow: none; }
+.heroPosterCard .posterCard .heroBtnPrimary:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+.heroPosterCard .posterCard .heroBtnGhost { border: 1px solid var(--dest-theme-tint-line, var(--line)); background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
+.heroPosterCard .posterCard .heroBtnGhost:hover { background: var(--dest-theme-tint, var(--brand-primary-50)); }
+.heroPosterCard .posterCard .heroBtn:focus-visible { outline-color: var(--dest-theme-primary, var(--focus-ring)); }
+@media (min-width: 760px) {
+  .heroPosterCard + :global(#th-facts) .facts { margin-top: 18px; }
+}
+@media (min-width: 760px) and (max-width: 1099.98px) {
+  .posterCard { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .posterCardSearch { max-width: 560px; }
+}
+@media (max-width: 759.98px) {
+  .heroPosterCard .posterWhole { aspect-ratio: auto; height: 58vw; }
+  .heroPosterCard .posterWholeImg { object-position: var(--cover-pos-sm, 50% 50%); }
+  .heroPosterCard .heroCredit { display: none; }
+  .posterCardWrap { margin-top: 0; padding: 0; max-width: none; }
+  .posterCard {
+    grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px 16px 24px; border: 0; border-radius: 0; box-shadow: none; color: #fff;
+    background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary-dark, var(--brand-primary)), var(--dest-theme-primary, var(--brand-primary-600))));
+  }
+  .posterCard .posterKicker, .posterCard .posterIntro, .posterCardTitle, .posterCardTitle em { color: #fff; }
+  .posterCardTitle { font-size: 30px; white-space: normal; }
+  .posterCard .posterIntro { max-width: none; font-size: 14px; }
+  .heroPosterCard .posterCard .search { border: 0; min-height: 48px; height: 48px; }
+  .heroPosterCard .posterCard .searchInput { height: 40px; }
+  .heroPosterCard .posterCard .searchGo { min-height: 40px; }
+  .heroPosterCard .posterCard .heroActions { flex-wrap: wrap; justify-content: flex-start; }
+  .heroPosterCard .posterCard :is(.heroBtnPrimary, .heroBtnGhost) { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterCard .posterCard :is(.heroBtnPrimary, .heroBtnGhost):hover { background: rgb(255 255 255 / .88); }
+  .heroPosterCard .posterCard .heroBtn:focus-visible { outline-color: #fff; }
+}
+@media (max-width: 479px) { .heroPosterCard .posterCard .searchPlaceholder { right: 16px; } }
