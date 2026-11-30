@@ -66,6 +66,9 @@ export function ArchRing({
     };
     readCut();
     window.addEventListener('resize', readCut);
+    // Desktop hides the ring (the slim row turns the themes there): it jumps straight to its target, so the active
+    // theme changes once, never through the themes in between.
+    const hidden = window.matchMedia('(min-width: 901px)');
     let raf = 0;
     // What was last written: a frame with nothing new writes nothing, so a ring at rest costs the page no style, paint
     // or compositing work while the visitor scrolls past it.
@@ -73,7 +76,7 @@ export function ArchRing({
     let drawnCut = cut;
     const frame = () => {
       const t = target.current;
-      const p = reduce !== false ? t : pos.current + (t - pos.current) * 0.1;
+      const p = reduce !== false || hidden.matches ? t : pos.current + (t - pos.current) * 0.1;
       pos.current = Math.abs(t - p) < 0.0005 ? t : p;
       if (pos.current !== drawn || cut !== drawnCut) {
         drawn = pos.current;

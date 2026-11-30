@@ -6,5 +6,6 @@ export const playfairItalic = Playfair_Display({ subsets: ['latin'], weight: ['7
 
 // This section's heading, "Where travellers are heading": Be Vietnam Pro 600, the clean sans of the Vietnam page
 // (components/destination/theme.ts loads its own instance there and doesn't export it). next/font gives it a
-// size-matched fallback, so nothing moves when it swaps in.
-export const headingSans = Be_Vietnam_Pro({ subsets: ['latin'], weight: ['600'], display: 'swap', variable: '--td-heading-font' });
+// size-matched fallback, so nothing moves when it swaps in. The same instance sets the Travel by theme row's text
+// (travel-by-theme/ThemeRow.tsx, 500 and 600), so the family is loaded once for both.
+export const headingSans = Be_Vietnam_Pro({ subsets: ['latin'], weight: ['500', '600'], display: 'swap', variable: '--td-heading-font' });

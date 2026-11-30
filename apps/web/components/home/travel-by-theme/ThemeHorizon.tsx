@@ -4,6 +4,7 @@ import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import { ArchRing } from './ArchRing';
+import { headingSans } from '../trending-fonts';
 import type { Img, ThemeView } from './data';
 import { FPanel, TEXT_SHADE } from './FPanel';
 import { panelItems, useSwap, useThemeStage, type PanelItem } from './useThemeStage';
@@ -12,6 +13,9 @@ import { useQuickFade } from './quickFade';
 import c from './common.module.css';
 import p from './panel.module.css';
 import s from './ThemeHorizon.module.css';
+// After the style modules: ThemeRow also imports ThemeHorizon.module.css, which must load after panel.module.css (its
+// phone rules override .fp at the same specificity).
+import { ThemeRow } from './ThemeRow';
 
 /**
  * Travel by theme ("Horizon"): the active theme's top three packages as full-height panels, with the arch ring of
@@ -263,11 +267,18 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
     return () => window.removeEventListener('resize', measure);
   }, [theme.slug]);
 
+  // Desktop row (ThemeRow): an arrow or a theme name turns by `delta`; dir is the direction of travel for the change.
+  const dirRef = useRef(1);
+  const pick = (delta: number) => {
+    dirRef.current = delta < 0 ? -1 : 1;
+    stage.go(Math.round(stage.target.current) + delta);
+  };
+
   const n = text.count;
   const trips = `${n} ${n === 1 ? 'trip' : 'trips'}`;
 
   return (
-    <section ref={stage.rootRef} className={`${c.root} ${s.section}`} style={vars} {...stage.rootProps} aria-label="Travel by theme">
+    <section ref={stage.rootRef} className={`${c.root} ${s.section} ${headingSans.variable}`} style={vars} {...stage.rootProps} aria-label="Travel by theme">
       {/* The heading pill, centred in the photo's top row: the "TRAVEL BY THEME" chip (the eyebrow) and the section's
           real <h2>, "Trips for {phrase}", which follows the active theme. The pill's width follows the phrase. */}
       <div ref={bandRef} className={s.band}>
@@ -326,6 +337,7 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
           </div>
         </div>
       </div>
+      <ThemeRow themes={themes} shown={shown} phase={out ? 'out' : 'in'} dir={dirRef.current} onPick={pick} fade={fade} />
     </section>
   );
 }

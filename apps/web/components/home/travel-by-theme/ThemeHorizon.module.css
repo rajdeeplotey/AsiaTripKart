@@ -208,6 +208,249 @@
   padding: 11px 20px;
 }
 
+/* ── Desktop row (ThemeRow.tsx, wider than 900px): one slim row under the curve, in place of the arch ring, theme name,
+   price line and button block (.hzg, kept for phones). Its line is 60px above the section's bottom edge; every text in
+   it is set in Be Vietnam Pro (--td-heading-font, the "Where travellers are heading" heading's next/font instance,
+   500 and 600). ── */
+.drow {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .hzg {
+    display: none;
+  }
+
+  /* A line of no height: each part is centred on it. */
+  .drow {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 60px;
+    z-index: 6;
+    height: 0;
+    font-family: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
+    color: #5a6672;
+    white-space: nowrap;
+  }
+
+  .dgrid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 0;
+  }
+
+  /* Left, at the content column's left edge: the label with its 30px line, and 5px under it the trips line. */
+  .dl {
+    display: grid;
+    gap: 5px;
+  }
+
+  .dl p {
+    margin: 0;
+  }
+
+  /* The label: the theme name in capitals, 11.5px 600, .24em apart. Its colour is --theme-btn: the theme colour, a
+     shade deeper for Family and Luxury, whose own colour gives this small text under 4.5:1 on the cream. */
+  .dLabel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--theme-btn);
+    transition: color 0.6s ease;
+  }
+
+  .dLabel::before {
+    content: '';
+    flex: none;
+    width: 30px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .dLine {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .dLine strong {
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--theme-accent);
+    transition: color 0.6s ease;
+  }
+
+  /* Right: the "See all … trips" button, as before (a pill in --theme-btn, white text, darker on hover), its text in
+     Be Vietnam Pro 600 14px. */
+  .dBtn {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 20px;
+    border-radius: 99px;
+    background: var(--theme-btn);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: background-color 0.6s ease;
+  }
+
+  .dBtn:hover {
+    background: var(--theme-dark);
+    transition-duration: 0.2s;
+  }
+
+  .dBtn:focus-visible,
+  .dArrow:focus-visible,
+  .dWord:focus-visible {
+    outline: 2px solid #fcb213;
+    outline-offset: 3px;
+  }
+
+  /* Centre, on the page's centre: arrow, five names, arrow (24px apart), the names 28px apart on one baseline. */
+  .dMid {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    transform: translate(-50%, -50%);
+  }
+
+  .dWords {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+    transition: opacity 0.22s ease, translate 0.22s ease;
+  }
+
+  .dWord {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #5a6672;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .dWord:hover {
+    color: #14263b;
+  }
+
+  .dFar {
+    font-size: 13.5px;
+    opacity: 0.5;
+  }
+
+  .drow[data-names='3'] .dFar {
+    display: none;
+  }
+
+  /* The current theme: 23px 600 in the theme colour, with a 2px underline 4px below. */
+  .dOn {
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--theme-accent);
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--theme-accent);
+    transition: color 0.6s ease, border-color 0.6s ease;
+  }
+
+  /* The thin arrows: a 26px chevron (stroke 1.3px) in a 34 x 44 button; on hover it moves 3px outward in the theme
+     colour. */
+  .dArrow {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #14263b;
+    cursor: pointer;
+    transition: translate 0.2s ease, color 0.2s ease;
+  }
+
+  .dArrow svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .dPrev svg {
+    rotate: 180deg;
+  }
+
+  .dNext:hover {
+    translate: 3px 0;
+    color: var(--theme-accent);
+  }
+
+  .dPrev:hover {
+    translate: -3px 0;
+    color: var(--theme-accent);
+  }
+
+  /* "01 / 09", its top 31px under the row's line: the current number in dark ink, the rest muted. */
+  .dCount {
+    position: absolute;
+    left: 50%;
+    top: 31px;
+    margin: 0;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+  }
+
+  .dCount b {
+    font-weight: 600;
+    color: #14263b;
+  }
+
+  /* The text change (ThemeHorizon.tsx): texts fade out in 220ms, change, and fade back in 220ms; the names also move
+     14px in the direction of travel (--dir: 1 next, -1 previous), out one way and in from the other. */
+  .dSw {
+    transition: opacity 0.22s ease;
+  }
+
+  .dOut {
+    opacity: 0;
+  }
+
+  .dWords.dOut {
+    translate: calc(var(--dir, 1) * -14px) 0;
+  }
+
+  .drow[data-phase='pre'] .dWords {
+    translate: calc(var(--dir, 1) * 14px) 0;
+    transition: none;
+  }
+
+  /* The panel colour and the theme colour cross-fade in 600ms. */
+  .section,
+  .hz {
+    transition-duration: 0.6s;
+  }
+}
+
 /* ── Phones (≤ 900px): one trip at a time on a 300px photo stage with 01 / 02 / 03 tabs, the small curve, then the
    same ring, arrows, counter, theme name, price line and button, centred. About 670px tall at 390px wide, the same
    for every theme. The phone stage (PhoneTrips in ThemeHorizon.tsx) is hidden on desktop by CSS only. ── */
@@ -546,7 +789,15 @@
   .hzg,
   .mPanel,
   .mCurve,
-  .mTab::before {
+  .mTab::before,
+  .dLabel,
+  .dLine strong,
+  .dBtn,
+  .dWords,
+  .dWord,
+  .dOn,
+  .dArrow,
+  .dSw {
     transition: none;
   }
 }
