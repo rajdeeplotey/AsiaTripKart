@@ -230,7 +230,7 @@ export type DestinationTheme = {
   /** Typeface for headings only (section and block headings, the cover tagline); body, buttons and forms keep the
    *  site's sans. Weight 600, upright; 'philosopher' (Bali): weight 700, the accent words in its italic; 'tenor-sans'
    *  (Maldives): its one weight, 400, upright, never synthesised bold or italic. */
-  headingFont?: 'reem-kufi' | 'sarabun' | 'be-vietnam-pro' | 'philosopher' | 'tenor-sans' | 'plus-jakarta-sans' | 'lexend';
+  headingFont?: 'reem-kufi' | 'sarabun' | 'be-vietnam-pro' | 'philosopher' | 'tenor-sans' | 'plus-jakarta-sans' | 'lexend' | 'outfit';
   /** Borders on tint panels and the heading ornament row (a shade between tint and accent). */
   tintLine?: string;
   /** The page background (cards stay white); the site's cream when left out. */

@@ -1,4 +1,4 @@
-import { Be_Vietnam_Pro, Lexend, Philosopher, Plus_Jakarta_Sans, Reem_Kufi, Sarabun, Tenor_Sans, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Be_Vietnam_Pro, Lexend, Outfit, Philosopher, Plus_Jakarta_Sans, Reem_Kufi, Sarabun, Tenor_Sans, Zen_Kaku_Gothic_New } from 'next/font/google';
 import type { DestinationConfig } from '@/data/destinations/types';
 import s from './listing/listing.module.css';
 
@@ -24,7 +24,10 @@ const tenorSans = Tenor_Sans({ weight: '400', subsets: ['latin'], display: 'swap
 const plusJakartaSans = Plus_Jakarta_Sans({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
 // Lexend: Malaysia's headings, 500, upright, about 6% smaller than the serif (it is wide; latin subset).
 const lexend = Lexend({ weight: ['400', '500', '600'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
-const HEADING_FONTS = { 'reem-kufi': reemKufi, sarabun, 'be-vietnam-pro': beVietnamPro, philosopher, 'tenor-sans': tenorSans, 'plus-jakarta-sans': plusJakartaSans, lexend } as const;
+// Outfit: Sri Lanka's headings, 500, upright (latin subset). Its own instance: the homepage hero's (components/home/
+// hero-fonts.ts) loads weight 500 only, without a CSS variable, and is not exported.
+const outfit = Outfit({ weight: ['400', '500', '600'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
+const HEADING_FONTS = { 'reem-kufi': reemKufi, sarabun, 'be-vietnam-pro': beVietnamPro, philosopher, 'tenor-sans': tenorSans, 'plus-jakarta-sans': plusJakartaSans, lexend, outfit } as const;
 
 /** What the themed wrapper (and dialogs opened from it, which render in a portal) carry: a class, CSS variables and
  *  data attributes (data-dest-ornament for the star ornaments and pointed arches, data-dest-heading for a heading face). */

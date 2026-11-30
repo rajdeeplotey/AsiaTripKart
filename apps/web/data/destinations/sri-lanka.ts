@@ -150,6 +150,8 @@ export const sriLanka: DestinationConfig = {
     // Blue text under 18px, and the heading accent words, in primaryDark.
     textPrimary: '#125C8A',
     headingAccent: '#125C8A',
+    // Headings (the cover title, section and block headings) in Outfit, 500, upright, letter-spacing -0.01em.
+    headingFont: 'outfit',
   },
   seo: {
     title: 'Sri Lanka Tour Packages 2026–27: Kandy, Ella, Bentota & More',

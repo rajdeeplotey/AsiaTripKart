@@ -545,6 +545,8 @@
    hot with short showers" would take two lines around 900px): 2px and 1px smaller. */
 .recolour[data-dest-heading='plus-jakarta-sans'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
 .recolour[data-dest-heading='plus-jakarta-sans'] .tip h3 { font-size: 14px; }
+/* Sri Lanka's heading face (Outfit): 500, upright, -0.01em, at the serif's sizes. */
+.recolour[data-dest-heading='outfit'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 500; letter-spacing: -.01em; }
 /* Malaysia's heading face (Lexend): 500, upright, -0.01em, each about 6% smaller than the serif (Lexend is wide). */
 .recolour[data-dest-heading='lexend'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 500; letter-spacing: -.01em; }
 .recolour[data-dest-heading='lexend'] .whereTitle { font-size: calc(1.35rem * .94); }
@@ -1247,7 +1249,7 @@
    upright), the search bar (320px × 46px) and the two buttons ("View all journeys" in the primary, "Help me plan my
    trip" white with a tint-line border), 16px apart, the title taking the remaining width (never shrinking: the search
    bar gives way first, down to 240px). The title has
-   its own row (below 1200px). Phones (below 760px): the photo at most 62vw high at --cover-pos-sm, nothing on it; the bar's content
+   its own row below 1100px. Phones (below 760px): the photo at most 62vw high at --cover-pos-sm, nothing on it; the bar's content
    (region label, title 30px with "tours & trips" in the accent, intro, search bar, white buttons) in a block
    (primaryDark → primary, so the small white label and intro sit on the dark end); then the facts strip. */
 .heroPosterFrost .posterWhole::after { display: none; }
@@ -1285,7 +1287,7 @@
 .heroPosterFrost .posterFrost .heroBtnGhost { border: 1px solid var(--dest-theme-tint-line, var(--line)); background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
 .heroPosterFrost .posterFrost .heroBtnGhost:hover { background: var(--dest-theme-tint, var(--brand-primary-50)); }
 .heroPosterFrost .posterFrost .heroBtn:focus-visible { outline-color: var(--dest-theme-primary, var(--focus-ring)); }
-@media (min-width: 760px) and (max-width: 1199.98px) {
+@media (min-width: 760px) and (max-width: 1099.98px) {
   .posterFrost { flex-wrap: wrap; row-gap: 12px; }
   .posterFrostTitle { flex-basis: 100%; }
 }
