@@ -1,5 +1,8 @@
 'use client';
 
+// Kept on purpose, owner's request: the previous trip page's overview (photo mosaic, highlights, inclusion row) is no
+// longer rendered (components/trip-page); its Lightbox, Place pop-overs and galleryOf are used by the new trip page.
+
 import Image from 'next/image';
 import { Building2, Camera, ChevronLeft, ChevronRight, Landmark, PartyPopper, PawPrint, Plane, ShoppingBag, Sunset, TreePalm, Utensils, Waves } from 'lucide-react';
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
@@ -27,7 +30,7 @@ export function galleryOf(pkg: Package): ImageKey[] {
   return [...new Set(keys)];
 }
 
-function Place({ name }: { name: string }) {
+export function Place({ name }: { name: string }) {
   const { config, img } = useDest();
   const info = config.places[name];
   const [open, setOpen] = useState(false);
@@ -57,7 +60,7 @@ function Place({ name }: { name: string }) {
 }
 
 /** Full-screen lightbox: swipe (scroll-snap), arrows, ← → keys, counter and captions. */
-function Lightbox({ keys, start, open, onClose }: { keys: ImageKey[]; start: number; open: boolean; onClose: () => void }) {
+export function Lightbox({ keys, start, open, onClose }: { keys: ImageKey[]; start: number; open: boolean; onClose: () => void }) {
   const { img } = useDest();
   const [index, setIndex] = useState(start);
   const track = useRef<HTMLDivElement | null>(null);

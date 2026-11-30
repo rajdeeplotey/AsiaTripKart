@@ -7,19 +7,21 @@ import { Faq } from '@/components/destination/Faq';
 import { breadcrumbLd, faqLd, JsonLd, SITE_URL } from '@/components/destination/JsonLd';
 import { MobileQuoteBar } from '@/components/destination/QuoteCard';
 import { AskExpert } from '@/components/destination/detail/AskExpert';
-import { DetailFacts, DetailHero } from '@/components/destination/detail/DetailHero';
 import { DetailState } from '@/components/destination/detail/DetailState';
 import { HotelsPrices, PriceCard } from '@/components/destination/detail/HotelsPrices';
 import { ImportantInfo, Inclusions } from '@/components/destination/detail/Inclusions';
 import { Itinerary } from '@/components/destination/detail/Itinerary';
 import { Overview } from '@/components/destination/detail/Overview';
 import { Related } from '@/components/destination/detail/Related';
-import { NavSummary } from '@/components/destination/detail/NavSummary';
 import s from '@/components/destination/detail/detail.module.css';
 import { SectionNav } from '@/components/trip/SectionNav';
 import { tripSections } from '@/components/trip/sections';
 import { tiersOf } from '@/lib/trips';
 import { TripTheme } from '@/components/trip-page/TripTheme';
+import { TripHero } from '@/components/trip-page/TripHero';
+import { TripNavAside } from '@/components/trip-page/TripNavAside';
+import { TripState } from '@/components/trip-page/TripState';
+import t from '@/components/trip-page/trip.module.css';
 
 export const dynamicParams = false;
 // Static pages, refreshed daily so "next departure" dates stay current.
@@ -77,12 +79,12 @@ export default async function PackagePage({ params }: Params) {
   const description = pkg.description ?? `${durationLabel(pkg)} in ${config.name}: ${pkg.cities.map((c) => `${c.nights}N ${c.name}`).join(', ')}.`;
 
   return (
-    <TripTheme config={config} className={s.page}>
+    <TripTheme config={config} className={`${s.page} ${t.page}`}>
       <DestinationProvider value={d}>
         <DetailState pkg={pkg}>
-          <DetailHero pkg={pkg} d={d} />
-          <DetailFacts pkg={pkg} />
-          <SectionNav sections={sections} heroId="top" aside={<NavSummary />} />
+          <TripState>
+          <TripHero />
+          <SectionNav sections={sections} heroId="top" aside={<TripNavAside />} />
           <div className={`container-av ${s.layout}`}>
             <div className={s.main}>
               <Overview pkg={pkg} />
@@ -99,6 +101,7 @@ export default async function PackagePage({ params }: Params) {
           {pkg.faq.length > 0 && <Faq items={pkg.faq} id="faqs"title={<>Questions about this <em>trip</em></>} kicker="FAQ" />}
           <AskExpert />
           <MobileQuoteBar fromPrice={price} label="From" source="package" packageSlug={pkg.slug} cta="Get quote" />
+          </TripState>
         </DetailState>
       </DestinationProvider>
 

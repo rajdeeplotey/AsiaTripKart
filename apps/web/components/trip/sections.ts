@@ -12,7 +12,7 @@ export type TripSection = NavSection & { id: TripSectionId };
 export const TRIP_SECTIONS: readonly TripSection[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'itinerary', label: 'Itinerary' },
-  { id: 'inclusions', label: 'Inclusions' },
+  { id: 'inclusions', label: 'What’s included' },
   { id: 'hotels', label: 'Hotels & prices' },
   { id: 'map', label: 'Map' },
   { id: 'reviews', label: 'Reviews' },

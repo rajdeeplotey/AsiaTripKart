@@ -1,5 +1,8 @@
 'use client';
 
+// Kept on purpose, owner's request: the previous trip page's hotels, prices and price card. No longer rendered by the
+// trip page (components/trip-page); its calculator now calls the shared lib/trip-price.ts.
+
 import Image from 'next/image';
 import { CalendarDays, CheckCircle2, ChevronDown, MessageCircle } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
@@ -12,6 +15,7 @@ import { beforeDiscount, inr, pricesOf, TIER_LABEL, TIER_STARS, tiersOf, wasPric
 import { ContactFields, EMPTY_CONTACT, type Contact } from '../ui/ContactFields';
 import { Stepper } from '../ui/Stepper';
 import { useDetail } from './DetailState';
+import { quoteTrip } from '@/lib/trip-price';
 import { scrollToId } from './scroll';
 import u from '../ui/ui.module.css';
 import s from './detail.module.css';
@@ -61,20 +65,11 @@ function Calculator() {
   const [room, setRoom] = useState<RoomType>('twin');
   const roomType = rooms.includes(room) ? room : 'twin';
 
-  const calc = useMemo(() => {
-    // A fixed departure can carry its own price (for the default tier); other tiers move by the same ratio.
-    const datePrice = fixed?.prices?.[date];
-    const ratio = datePrice ? datePrice / pricesOf(pkg, pkg.defaultTier).twin : 1;
-    const adult = Math.round((prices[roomType] ?? prices.twin) * ratio);
-    const childRate = childBed ? prices.childWithBed : prices.childNoBed;
-    const child = childRate ? Math.round(childRate * ratio) : null;
-    const base = adult * adults;
-    const kids = child !== null ? child * children : 0;
-    const subtotal = base + kids;
-    const saved = pkg.discountPct ? (beforeDiscount(adult, pkg.discountPct) - adult) * adults + (child !== null ? (beforeDiscount(child, pkg.discountPct) - child) * children : 0) : 0;
-    const taxes = pkg.taxes === 'extra' ? Math.round(subtotal * config.gstRate) : 0;
-    return { adult, child, base, kids, subtotal, saved, taxes, total: subtotal + taxes };
-  }, [fixed, date, pkg, prices, roomType, childBed, adults, children]);
+  // The calculator's rules now live in lib/trip-price.ts (quoteTrip), shared with the new trip page and booking flow.
+  const calc = useMemo(
+    () => quoteTrip(pkg, config.gstRate, { date, tier, room: roomType, adults, children, childBed, addOns: [] }),
+    [pkg, config.gstRate, date, tier, roomType, adults, children, childBed],
+  );
 
   return (
     <div id="calculator" className={s.calc}>
