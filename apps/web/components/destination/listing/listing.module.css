@@ -1064,3 +1064,57 @@
   height: calc(1.2 * clamp(18px, 2.2vw, 30px));
 }
 .heroPoster:not(.heroPosterFull) .posterTag em { font-style: normal; }
+
+/* poster.band (Singapore; ListingHero adds .heroPosterBand): the whole photo at its own shape (--poster-r), full width,
+   uncropped, with nothing on it but the breadcrumb and the caption (no shade, no layer); then a band touching it,
+   primaryDark → primary (135deg), with one row inside the container: the H1 on one line ("<Name> tours & trips <year>",
+   the accent words in the accent, upright, 600, 21–28px), the search bar (330px × 46px; its rotating placeholder cut
+   with an ellipsis, never wrapped) and the two buttons ("View all journeys" accent / accentInk, "Help me plan my trip"
+   white), 16px apart, the title taking the remaining width. 22px above the row, 56px below it: the facts strip
+   overlaps the band's last 32px. Below 1280px the title has its own row, the search bar and buttons the next.
+   Phones (below 760px): the photo cropped to 58vw high at --cover-pos-sm, nothing on it; the band (primary →
+   primaryDark) with the title (30px, may wrap), the intro, the search bar and both buttons as white pills, left aligned. */
+.heroPosterFull.heroPosterBand { display: block; aspect-ratio: auto; height: auto; max-height: none; padding: 0; background: none; }
+.heroPosterBand .posterWhole { position: relative; inset: auto; z-index: 0; aspect-ratio: var(--poster-r); background: var(--cover-bg, #1B2A4A); }
+.heroPosterBand .posterWhole::after { display: none; }
+.heroPosterBand .heroCredit { right: 16px; bottom: 12px; font-size: 11.5px; font-weight: 500; color: #fff; }
+.posterBand { background: var(--cover-block, linear-gradient(135deg, var(--dest-theme-primary-dark, var(--brand-primary)), var(--dest-theme-primary, var(--brand-primary-600)))); color: #fff; }
+.posterBandRow { display: flex; align-items: center; gap: 16px; padding-block: 22px 56px; }
+.posterBandTitle {
+  flex: 1 1 auto; min-width: 0; margin: 0; font-family: var(--font-playfair), var(--font-display); font-weight: 600;
+  font-size: clamp(21px, 2vw, 28px); line-height: 1.2; letter-spacing: -.015em; color: #fff; white-space: nowrap;
+}
+.posterBandTitle em { font-style: normal; color: var(--dest-theme-accent, var(--brand-gold)); }
+.posterBand .posterIntro { display: none; }
+.heroPosterBand .posterBand .search { flex: 0 1 330px; width: 330px; min-width: 240px; min-height: 46px; height: 46px; margin: 0; padding: 4px 4px 4px 50px; }
+.heroPosterBand .posterBand .searchInput { height: 38px; }
+.heroPosterBand .posterBand .searchGo { min-height: 38px; padding-inline: 18px; }
+/* The placeholder stops short of the Search button; a word too long for the room ends in an ellipsis. */
+.heroPosterBand .posterBand .searchPlaceholder { right: 96px; display: flex; overflow: hidden; }
+.heroPosterBand .posterBand .searchWord { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.heroPosterBand .posterBand .heroActions { flex: none; flex-wrap: nowrap; gap: 10px; margin: 0; }
+.heroPosterBand .posterBand .heroBtn { min-height: 46px; height: 46px; padding-inline: 20px; white-space: nowrap; }
+.heroPosterBand .posterBand .heroBtnPrimary { border: 0; background: var(--dest-theme-accent, var(--brand-gold)); color: var(--dest-theme-accent-ink, rgb(var(--ink-900-rgb))); box-shadow: none; }
+.heroPosterBand .posterBand .heroBtnPrimary:hover { background: var(--dest-cta-hover, var(--brand-gold)); }
+.heroPosterBand .posterBand .heroBtnGhost { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
+.heroPosterBand .posterBand .heroBtnGhost:hover { background: rgb(255 255 255 / .88); }
+@media (min-width: 760px) and (max-width: 1279.98px) {
+  .posterBandRow { flex-wrap: wrap; row-gap: 14px; }
+  .posterBandTitle { flex-basis: 100%; }
+}
+@media (max-width: 759.98px) {
+  .heroPosterBand .posterWhole { aspect-ratio: auto; height: 58vw; }
+  .heroPosterBand .posterWholeImg { object-position: var(--cover-pos-sm, 50% 50%); }
+  .heroPosterBand .heroCredit { display: none; }
+  .posterBand { background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary, var(--brand-primary-600)), var(--dest-theme-primary-dark, var(--brand-primary)))); }
+  .posterBandRow { display: grid; justify-items: start; gap: 12px; padding-block: 20px 24px; text-align: left; }
+  .posterBandTitle { font-size: 30px; line-height: 1.15; white-space: normal; }
+  .posterBand .posterIntro { display: block; max-width: none; font-size: 14px; line-height: 1.6; color: #fff; }
+  .heroPosterBand .posterBand .search { width: 100%; min-width: 0; min-height: 48px; height: 48px; }
+  .heroPosterBand .posterBand .searchInput { height: 40px; }
+  .heroPosterBand .posterBand .searchGo { min-height: 40px; }
+  .heroPosterBand .posterBand .heroActions { flex-wrap: wrap; justify-content: flex-start; }
+  .heroPosterBand .posterBand .heroBtnPrimary { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterBand .posterBand .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
+}
+@media (max-width: 479px) { .heroPosterBand .posterBand .searchPlaceholder { right: 16px; } }

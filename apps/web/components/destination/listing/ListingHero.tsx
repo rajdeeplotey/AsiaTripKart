@@ -170,6 +170,10 @@ export function ListingHero({ d }: { d: DestinationData }) {
     if (left?.upright) vars['--col-accent-style'] = 'normal';
     if (left?.titleWeight) vars['--col-title-weight'] = String(left.titleWeight);
     if (left?.textWidth) vars['--col-text-w'] = left.textWidth;
+    // poster.band (Singapore): the whole photo with nothing on it but the breadcrumb and the caption, then a band under
+    // it with the H1, the search bar and the two buttons on one row (heroPosterBand); phones crop the photo at posSm.
+    const band = left || mid ? undefined : pv?.band;
+    if (band?.posSm) vars['--cover-pos-sm'] = band.posSm;
     // poster.screen (Maldives): the cover about one screen tall, the photo at a fixed object-position (heroPosterScreen).
     if (pv?.screen) { vars['--cover-h'] = pv.screen.height; vars['--cover-pos'] = pv.screen.pos; }
     // poster.layer (Vietnam): one flat colour over the whole photo (heroPosterLayer, desktop and tablet).
@@ -181,6 +185,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       left?.stack === 1200 && s.heroPosterLeftStackSm,
       left?.narrow && s.heroPosterLeftNarrow,
       pv?.screen && s.heroPosterScreen,
+      band && s.heroPosterBand,
       mid && s.heroPosterMid,
       pv?.layer && s.heroPosterLayer,
       pv?.caption && s.heroPosterCaptioned,
@@ -206,14 +211,29 @@ export function ListingHero({ d }: { d: DestinationData }) {
       >
         <div className={s.posterWhole}>
           <Image src={hero.src} alt={hero.alt} fill priority quality={pv?.quality ?? 90} sizes="100vw" className={s.posterWholeImg} />
+          {/* poster.band with poster.caption (Singapore): the caption at the photo's own bottom right (the band follows it). */}
+          {band && pv?.caption && <p className={s.heroCredit}>{hero.caption}</p>}
         </div>
-        {!pv?.title && !col && (
+        {!pv?.title && !col && !band && (
           <h1 id="th-title" className={s.vh}>
             {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
           </h1>
         )}
         <div className={`container-av ${s.posterCrumbs}`}>{crumbs}</div>
-        {left ? (
+        {band ? (
+          // poster.band (Singapore): under the photo, one row: the H1 on one line ("<Name> <em>tours & trips</em> <year>"),
+          // the search bar and the two buttons. The intro shows on phones only (listing.module.css .heroPosterBand).
+          <div className={s.posterBand}>
+            <div className={`container-av ${s.posterBandRow}`}>
+              <h1 id="th-title" className={s.posterBandTitle}>
+                {`${config.name} `}<em>{config.heading.accentWords}</em>{` ${config.heading.year}`}
+              </h1>
+              <p className={s.posterIntro}>{config.heroIntro}</p>
+              <HeroSearch />
+              <HeroActions />
+            </div>
+          </div>
+        ) : left ? (
           // poster.leftCol (Bali, Maldives): the region label, the visible H1 on two lines, the intro (or the cover's
           // own short line, config.heroLine), the search bar and the two buttons, in one left-aligned column.
           <div className={`container-av ${s.posterBox}`}>
@@ -260,7 +280,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
         </div>
         )}
         {/* poster.caption (Vietnam): the photo's caption at the bottom right (hidden on phones, .heroPoster .heroCredit). */}
-        {pv?.caption && <p className={s.heroCredit}>{hero.caption}</p>}
+        {pv?.caption && !band && <p className={s.heroCredit}>{hero.caption}</p>}
       </section>
     );
   }

@@ -79,6 +79,10 @@ export type ImageMeta = {
     };
     /** Maldives: the cover about one screen tall (height, a CSS length) with the photo at pos (an object-position). */
     screen?: { height: string; pos: string };
+    /** Singapore: the whole photo at its own shape with nothing on it but the breadcrumb and the caption; under it a band
+     *  (primaryDark → primary) with the H1 on one line, the search bar and the two buttons in one row. Phones: the photo
+     *  cropped to 58vw high at posSm (an object-position), the band with the title, intro, search bar and buttons. */
+    band?: { posSm: string };
     centreCol?: { top: number; width: number }; layer?: string; caption?: boolean; bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; fillScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;
