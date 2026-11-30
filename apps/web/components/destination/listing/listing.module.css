@@ -533,11 +533,18 @@
 .recolour .heroPosterFull .posterTag { letter-spacing: 0; }
 /* Singapore's heading face (Plus Jakarta Sans): 600, upright, letter-spacing -0.01em, the "new trips" box's title too. */
 .recolour[data-dest-heading='plus-jakarta-sans'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 600; letter-spacing: -.01em; }
-/* … a little wider than the serif: "Best time to visit Singapore" and "Frequently asked questions" would wrap onto a
-   second line on phones, so they are set 2px smaller (the owner's limit) and keep their one line (from 375px wide). */
+/* … a little wider than the serif, so a few headings would wrap onto one more line on phones; each is set at most 2px
+   smaller (the owner's limit) and keeps its line count: "Best time to visit Singapore", "Frequently asked questions"
+   and "Why book Singapore with AsiaTripKart" (2px), "New Singapore trips are being added" (2px), "Where you'll go" (1px). */
 @media (max-width: 759.98px) {
-  .recolour[data-dest-heading='plus-jakarta-sans'] :is(:global(#best-time-title), :global(#faq-title)) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+  .recolour[data-dest-heading='plus-jakarta-sans'] :is(:global(#best-time-title), :global(#faq-title), :global(#why-title)) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+  .recolour[data-dest-heading='plus-jakarta-sans'] .empty h3 { font-size: calc(1.5rem - 2px); }
+  .recolour[data-dest-heading='plus-jakarta-sans'] .whereTitle { font-size: calc(1.35rem - 1px); }
 }
+/* Likewise "Let us help you decide" (it would take two lines at 1280px) and the best-time summary titles ("May – Oct:
+   hot with short showers" would take two lines around 900px): 2px and 1px smaller. */
+.recolour[data-dest-heading='plus-jakarta-sans'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
+.recolour[data-dest-heading='plus-jakarta-sans'] .tip h3 { font-size: 14px; }
 /* theme.emptyInTintLine (Singapore): the "new trips" / no-results box's dashed border in the tint line. */
 .recolour[data-dest-empty='tint-line'] .empty { border-color: var(--dest-theme-tint-line); }
 /* theme.factsInPrimary (Bali): the facts strip's labels in the primary, its border in the tint line. */

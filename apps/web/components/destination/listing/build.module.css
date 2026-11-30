@@ -140,6 +140,11 @@
 [data-dest-layout='standard'][data-dest-heading='tenor-sans'] .title { font-weight: 400; font-synthesis: none; }
 /* Singapore's heading face (Plus Jakarta Sans): 600, upright, letter-spacing -0.01em. */
 [data-dest-layout='standard'][data-dest-heading='plus-jakarta-sans'] .title { letter-spacing: -.01em; }
+/* A little wider than the serif: on a narrow phone (below 414px) the title would take one more line; 2px smaller keeps
+   its line count (the owner's limit). */
+@media (max-width: 413.98px) {
+  [data-dest-layout='standard'][data-dest-heading='plus-jakarta-sans'] .title { font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px); }
+}
 
 /* ── Dubai look (theme.ornament 'star'): a small, calm card on the pale sky tint. No pattern, gradient, glow or map;
    the label, the "10 minutes" and the step numbers in the primary blue; the heading in dark ink; a solid primary-blue
