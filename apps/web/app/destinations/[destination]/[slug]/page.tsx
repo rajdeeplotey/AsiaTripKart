@@ -1,27 +1,25 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { DESTINATION_SLUGS, getDestination } from '@/lib/destinations';
-import { destinationHref, durationLabel, fromPrice, inr, packageHref } from '@/lib/trips';
+import { destinationHref, durationLabel, fromPrice, inr, packageHref, tiersOf } from '@/lib/trips';
 import { DestinationProvider } from '@/components/destination/DestinationContext';
-import { Faq } from '@/components/destination/Faq';
 import { breadcrumbLd, faqLd, JsonLd, SITE_URL } from '@/components/destination/JsonLd';
-import { MobileQuoteBar } from '@/components/destination/QuoteCard';
 import { AskExpert } from '@/components/destination/detail/AskExpert';
 import { DetailState } from '@/components/destination/detail/DetailState';
-import { HotelsPrices, PriceCard } from '@/components/destination/detail/HotelsPrices';
-import { ImportantInfo, Inclusions } from '@/components/destination/detail/Inclusions';
-import { Itinerary } from '@/components/destination/detail/Itinerary';
-import { Overview } from '@/components/destination/detail/Overview';
-import { Related } from '@/components/destination/detail/Related';
-import s from '@/components/destination/detail/detail.module.css';
+import { PriceCard } from '@/components/destination/detail/HotelsPrices';
 import { SectionNav } from '@/components/trip/SectionNav';
 import { tripSections } from '@/components/trip/sections';
-import { tiersOf } from '@/lib/trips';
-import { TripTheme } from '@/components/trip-page/TripTheme';
+import { TripFaqs, TripHotels, TripIncluded, TripItinerary, TripOverview, TripPolicies } from '@/components/trip-page/TripBody';
 import { TripHero } from '@/components/trip-page/TripHero';
 import { TripNavAside } from '@/components/trip-page/TripNavAside';
+import { TripRelated } from '@/components/trip-page/TripRelated';
 import { TripState } from '@/components/trip-page/TripState';
+import { TripTheme } from '@/components/trip-page/TripTheme';
 import t from '@/components/trip-page/trip.module.css';
+
+// The trip page: one layout for every trip of every country (components/trip-page), in the trip destination's theme.
+// The previous page's components (components/destination/detail: DetailHero, Overview, Itinerary, Inclusions, Related,
+// NavSummary, HotelsPrices) are kept on purpose, owner's request, and no longer rendered here.
 
 export const dynamicParams = false;
 // Static pages, refreshed daily so "next departure" dates stay current.
@@ -65,10 +63,11 @@ export default async function PackagePage({ params }: Params) {
   const url = `${SITE_URL}${packageHref(pkg)}`;
   const hasItinerary = pkg.itinerary.length > 0;
   const hasTiers = tiersOf(pkg).length > 0;
-  // The sections this page renders (no map or reviews section yet); sections without data are left out.
+  // The sections this page renders, in page order; sections without data are left out. Each tab reads exactly as its
+  // section's heading.
   const sections = tripSections({
     overview: true,
-    ...(hasItinerary ? { itinerary: { count: `${pkg.days} ${pkg.days === 1 ? 'day' : 'days'}` } } : {}),
+    ...(hasItinerary ? { itinerary: true as const } : {}),
     inclusions: true,
     ...(hasTiers ? { hotels: true as const } : {}),
     policies: true,
@@ -79,28 +78,27 @@ export default async function PackagePage({ params }: Params) {
   const description = pkg.description ?? `${durationLabel(pkg)} in ${config.name}: ${pkg.cities.map((c) => `${c.nights}N ${c.name}`).join(', ')}.`;
 
   return (
-    <TripTheme config={config} className={`${s.page} ${t.page}`}>
+    <TripTheme config={config} className={t.page}>
       <DestinationProvider value={d}>
         <DetailState pkg={pkg}>
           <TripState>
-          <TripHero />
-          <SectionNav sections={sections} heroId="top" aside={<TripNavAside />} />
-          <div className={`container-av ${s.layout}`}>
-            <div className={s.main}>
-              <Overview pkg={pkg} />
-              {hasItinerary && <Itinerary />}
-              <Inclusions />
-              {hasTiers && <HotelsPrices />}
-              <ImportantInfo />
+            <TripHero />
+            <SectionNav sections={sections} heroId="top" aside={<TripNavAside />} />
+            <div className={`${t.container} ${t.body}`}>
+              <div className={t.main}>
+                <TripOverview />
+                {hasItinerary && <TripItinerary />}
+                <TripIncluded />
+                {hasTiers && <TripHotels />}
+                <TripPolicies />
+                <TripFaqs />
+              </div>
+              <aside className={t.aside} aria-label="Book this trip">
+                <PriceCard />
+              </aside>
             </div>
-            <div className={s.aside}>
-              <PriceCard />
-            </div>
-          </div>
-          <Related pkg={pkg} d={d} />
-          {pkg.faq.length > 0 && <Faq items={pkg.faq} id="faqs"title={<>Questions about this <em>trip</em></>} kicker="FAQ" />}
-          <AskExpert />
-          <MobileQuoteBar fromPrice={price} label="From" source="package" packageSlug={pkg.slug} cta="Get quote" />
+            <TripRelated pkg={pkg} d={d} />
+            <AskExpert />
           </TripState>
         </DetailState>
       </DestinationProvider>
