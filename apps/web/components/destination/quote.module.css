@@ -16,6 +16,8 @@
 [data-dest-layout='standard'][data-dest-heading='philosopher'] .cardTitle em { font-style: italic; }
 /* The Maldives' heading face (Tenor Sans): its one weight, 400, upright, never synthesised. */
 [data-dest-layout='standard'][data-dest-heading='tenor-sans'] .cardTitle { font-weight: 400; font-synthesis: none; }
+/* Malaysia's heading face (Lexend): 500, upright, -0.01em, 6% smaller (Lexend is wide). */
+[data-dest-layout='standard'][data-dest-heading='lexend'] .cardTitle { font-weight: 500; letter-spacing: -.01em; font-size: calc(1.5rem * .94); }
 /* theme.textPrimary (Malaysia): the active step's 13px label in the darker text shade. */
 [data-dest-accent='white'] :is(.progress li.on, .back) { color: var(--dest-theme-text, var(--dest-theme-primary)); }
 /* Singapore's heading face (Plus Jakarta Sans): 600, upright, letter-spacing -0.01em. */

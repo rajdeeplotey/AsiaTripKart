@@ -545,6 +545,16 @@
    hot with short showers" would take two lines around 900px): 2px and 1px smaller. */
 .recolour[data-dest-heading='plus-jakarta-sans'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
 .recolour[data-dest-heading='plus-jakarta-sans'] .tip h3 { font-size: 14px; }
+/* Malaysia's heading face (Lexend): 500, upright, -0.01em, each about 6% smaller than the serif (Lexend is wide). */
+.recolour[data-dest-heading='lexend'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 500; letter-spacing: -.01em; }
+.recolour[data-dest-heading='lexend'] .whereTitle { font-size: calc(1.35rem * .94); }
+.recolour[data-dest-heading='lexend'] .empty h3 { font-size: calc(1.5rem * .94); }
+/* … and 1px more where a heading would still wrap differently (the owner's limit is 2px): "Let us help you decide",
+   "Best time to visit Malaysia", "Frequently asked questions" (here) and the build block's title (build.module.css). */
+.recolour[data-dest-heading='lexend'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .94 - 1px); }
+.recolour[data-dest-heading='lexend'] :is(:global(#best-time-title), :global(#faq-title)) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .94 - 1px); }
+.recolour[data-dest-heading='lexend'] .tip h3 { font-size: 14px; }
+.recolour[data-dest-heading='lexend'] .why h3 { font-size: 15px; }
 /* theme.whiteAccent with theme.textPrimary (Malaysia): small primary-coloured text ("Read more", "Show all places", the
    facts strip's labels) in the darker text shade; the best-time cards' left border in the primary; in "Let us help you
    decide" the word "decide" white with a 2px underline, the intro in solid white (at 85% it fell below 4.5:1 on the

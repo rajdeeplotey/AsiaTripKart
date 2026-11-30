@@ -147,6 +147,9 @@ export const malaysia: DestinationConfig = {
     // Small orange text (below 14px bold) in #A84A08; the accent is white (highlights on the orange blocks).
     textPrimary: '#A84A08',
     whiteAccent: true,
+    // Headings (the cover title, section and block headings) in Lexend, 500, upright, letter-spacing -0.01em, about 6%
+    // smaller than the serif sizes (Lexend is wide).
+    headingFont: 'lexend',
   },
   seo: {
     title: 'Malaysia Tour Packages 2026–27: Kuala Lumpur, Langkawi, Penang & More',

@@ -138,6 +138,12 @@
 [data-dest-layout='standard'][data-dest-heading='philosopher'] .title em { font-style: italic; }
 /* The Maldives' heading face (Tenor Sans): its one weight, 400, upright, never synthesised. */
 [data-dest-layout='standard'][data-dest-heading='tenor-sans'] .title { font-weight: 400; font-synthesis: none; }
+/* Malaysia's heading face (Lexend): 500, upright, -0.01em, 6% smaller (Lexend is wide). */
+/* … and 1px more, so it keeps its line count at every width (around 680px it would take one more line). */
+[data-dest-layout='standard'][data-dest-heading='lexend'] .title { font-weight: 500; letter-spacing: -.01em; font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * .94 - 1px); }
+@media (max-width: 640px) {
+  [data-dest-layout='standard'][data-dest-heading='lexend'] .title { font-size: calc(1.7rem * .94 - 1px); }
+}
 /* theme.whiteAccent (Malaysia): on the orange block the highlights are white: the label at 85%, "10 minutes" white
    with a 2px underline (5px below, as the title is white too), the step circles white with accentInk numbers, the
    arrows and ticks white; the intro and the tick line in solid white (at 75–80% they fell below 4.5:1 on the orange). */
