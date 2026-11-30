@@ -50,7 +50,9 @@ const STEPS = 30;
 function animateIn(row: HTMLElement, dir: number, still: boolean): Animation[] {
   if (still) return [row.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE_MS, easing: 'ease', fill: 'both' })];
   const W = row.clientWidth;
-  return [...row.querySelectorAll<HTMLElement>(`.${CSS.escape(p.media!)}`)].map((m) => {
+  const medias = [...row.querySelectorAll<HTMLElement>(`.${CSS.escape(p.media!)}`)];
+  if (medias.length > 1) return slideIn(row, medias, dir);
+  return medias.map((m) => {
     const x0 = (m.parentElement as HTMLElement).offsetLeft;
     const w = m.offsetWidth;
     const frames: Keyframe[] = [];
@@ -68,6 +70,37 @@ function animateIn(row: HTMLElement, dir: number, still: boolean): Animation[] {
     }
     return m.animate(frames, { duration: WIPE_MS, easing: 'linear', fill: 'both' });
   });
+}
+
+const SLIDE_MS = 820;
+const SLIDE_GAP = 130;
+
+/**
+ * THE RULE: an incoming theme with two or three photos ("one after another"). Each panel (photo, trip name, price and
+ * button together) slides in on its own from outside the row, over the old row, which stays still and dims to 62%.
+ * Next (dir 1): from the right, the left panel first; previous: from the left, the right panel first. 820ms each,
+ * cubic-bezier(.22, .61, .36, 1), 130ms apart; transform only. A single-photo theme keeps the wipe (animateIn).
+ */
+function slideIn(row: HTMLElement, medias: HTMLElement[], dir: number): Animation[] {
+  const W = row.clientWidth;
+  const panels = medias.map((m) => m.parentElement as HTMLElement);
+  const order = dir > 0 ? panels : [...panels].reverse();
+  const anims = order.map((el, i) => {
+    const x0 = el.offsetLeft;
+    const from = dir > 0 ? W - x0 : -(x0 + el.offsetWidth);
+    return el.animate([{ transform: `translateX(${Math.round(from)}px)` }, { transform: 'translateX(0px)' }], {
+      duration: SLIDE_MS,
+      delay: i * SLIDE_GAP,
+      easing: 'cubic-bezier(.22,.61,.36,1)',
+      fill: 'both',
+    });
+  });
+  const old = row.previousElementSibling as HTMLElement | null;
+  if (old) {
+    const total = SLIDE_MS + (order.length - 1) * SLIDE_GAP;
+    anims.push(old.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(.62)', offset: 0.35 }, { filter: 'brightness(.62)' }], { duration: total, easing: 'ease-out', fill: 'both' }));
+  }
+  return anims;
 }
 
 /**
