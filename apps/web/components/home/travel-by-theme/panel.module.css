@@ -77,6 +77,43 @@
   max-width: calc(var(--rest-w, 100%) - 56px);
   font-family: var(--font-marcellus), Georgia, serif;
   font-synthesis-weight: none;
+  transition: opacity 0.22s ease;
+}
+
+/* Desktop theme change (ThemeHorizon.tsx, PhotoRow): the leaving row's trip texts fade out in 220ms; the new row's
+   stay hidden until then and fade in over the next 220ms, in their places (they are never clipped by the wipe). */
+.txtOff .text {
+  opacity: 0;
+}
+
+/* A row that arrives by a theme change does not rise in like the first one. */
+.noRise .fpan {
+  animation: none;
+}
+
+/* While a row is wiped in, only its photos are uncovered (each photo is clipped and scaled on its own, so the edge
+   runs across the panels as one): the panel's own fill and its text shade move into the photo box, so the row below
+   shows through until the edge has passed. */
+.wiping .fpan {
+  background: transparent;
+}
+
+.wiping .fpan::before {
+  display: none;
+}
+
+.wiping .media {
+  background: var(--panel-bg, #052943);
+}
+
+.wiping .media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --k: var(--shade-l, 1);
+  background:
+    linear-gradient(180deg, rgba(14, 24, 48, 0.45) 0, rgba(14, 24, 48, 0) 34%),
+    linear-gradient(100deg, rgba(14, 24, 48, calc(0.7 * var(--k))) 0, rgba(14, 24, 48, calc(0.35 * var(--k))) 30%, rgba(14, 24, 48, 0) 58%);
 }
 
 /* The panel's stronger shade, for a photo too bright behind its trip block (--spot, set per photo in FPanel.tsx; 0 =
@@ -187,7 +224,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fpan {
+  .fpan,
+  .text {
     animation: none;
     transition: none;
   }

@@ -23,7 +23,7 @@ function Chevron() {
  * Centre, on the page's centre: a thin arrow, five theme names (the current one in the middle, the two before it on the
  * left, the two after it on the right, wrapping), a thin arrow, and the "01 / 09" counter under them. Right: the "See
  * all … trips" button. When the five names would come closer than 24px to the left block or the button, only three
- * show. phase: the text change (ThemeHorizon.tsx): 'out' fades the texts out (the names also move 14px in the direction
+ * show (only the current one on the narrowest desktops). phase: the text change (ThemeHorizon.tsx): 'out' fades the texts out (the names also move 14px in the direction
  * of travel, dir), 'pre' places the new names 14px back the other way, 'in' brings everything back.
  */
 export function ThemeRow({
@@ -48,8 +48,9 @@ export function ThemeRow({
   const midRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLAnchorElement>(null);
 
-  // Five names, or three where five would come within 24px of the left block or the button. Measured with five shown,
-  // before paint, on every theme change and resize.
+  // Five names, or three where five would come within 24px of the left block or the button; on the narrowest desktops
+  // (about 900 to 1000px), where three would too, the current name alone. Measured before paint, on every theme change
+  // and resize.
   useLayoutEffect(() => {
     const row = rowRef.current;
     const l = leftRef.current;
@@ -57,12 +58,12 @@ export function ThemeRow({
     const b = btnRef.current;
     if (!row || !l || !m || !b) return;
     const measure = () => {
-      row.dataset.names = '5';
-      if (!m.offsetWidth) return; // hidden (phones)
-      const mr = m.getBoundingClientRect();
-      const lr = l.getBoundingClientRect();
-      const br = b.getBoundingClientRect();
-      row.dataset.names = mr.left - lr.right < 24 || br.left - mr.right < 24 ? '3' : '5';
+      for (const k of ['5', '3', '1']) {
+        row.dataset.names = k;
+        if (!m.offsetWidth) return; // hidden (phones)
+        const mr = m.getBoundingClientRect();
+        if (mr.left - l.getBoundingClientRect().right >= 24 && b.getBoundingClientRect().left - mr.right >= 24) return;
+      }
     };
     measure();
     window.addEventListener('resize', measure);

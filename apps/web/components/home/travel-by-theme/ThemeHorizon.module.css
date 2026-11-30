@@ -357,7 +357,8 @@
     opacity: 0.5;
   }
 
-  .drow[data-names='3'] .dFar {
+  .drow[data-names='3'] .dFar,
+  .drow[data-names='1'] .dWord {
     display: none;
   }
 
@@ -442,6 +443,21 @@
   .drow[data-phase='pre'] .dWords {
     translate: calc(var(--dir, 1) * 14px) 0;
     transition: none;
+  }
+
+  /* Each photo row is its own layer, so a row wiped in covers the trip texts of the row below it. */
+  .row {
+    isolation: isolate;
+  }
+
+  /* The heading's phrase fades out and back in with the trip texts (ThemeHorizon.tsx), in place of the roll. */
+  .pill .phrase {
+    animation: none;
+    transition: opacity 0.22s ease;
+  }
+
+  .pill .phraseOut {
+    opacity: 0;
   }
 
   /* The panel colour and the theme colour cross-fade in 600ms. */
@@ -797,7 +813,8 @@
   .dWord,
   .dOn,
   .dArrow,
-  .dSw {
+  .dSw,
+  .pill .phrase {
     transition: none;
   }
 }

@@ -6,15 +6,16 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { ArchRing } from './ArchRing';
 import { headingSans } from '../trending-fonts';
 import type { Img, ThemeView } from './data';
-import { FPanel, TEXT_SHADE } from './FPanel';
+import { TEXT_SHADE } from './FPanel';
 import { panelItems, useSwap, useThemeStage, type PanelItem } from './useThemeStage';
 import { useFrameAssist } from './useFrameAssist';
 import { useQuickFade } from './quickFade';
 import c from './common.module.css';
 import p from './panel.module.css';
 import s from './ThemeHorizon.module.css';
-// After the style modules: ThemeRow also imports ThemeHorizon.module.css, which must load after panel.module.css (its
-// phone rules override .fp at the same specificity).
+// After the style modules: ThemeRow and PhotoRow also import ThemeHorizon.module.css, which must load after
+// panel.module.css (its phone rules override .fp at the same specificity).
+import { PhotoRow, panelSizes, useThemeWipe } from './PhotoRow';
 import { ThemeRow } from './ThemeRow';
 
 /**
@@ -162,12 +163,6 @@ function PhoneTrips({ items, fallback, link }: { items: PanelItem[]; fallback: T
     </div>
   );
 }
-// Panel photos fill a stage up to 760px tall with object-fit: cover, so a 3:2 photo is drawn up to ~1140px wide even
-// when the panel is narrower; a hovered panel widens to 1.45 shares (42vw of three, 60vw of two, all of one).
-function panelSizes(count: number) {
-  const share = Math.ceil((145 / (145 + 100 * (count - 1))) * 100);
-  return `(max-width: 900px) 100vw, max(${share}vw, 1140px)`;
-}
 
 /** Phones: the 300px-tall strip draws a photo as wide as 300px × its shape, often wider than the screen. */
 function phoneSizes(img: Img) {
@@ -223,7 +218,6 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
   const theme = themes[stage.active]!;
   const text = themes[shown]!;
   const items = panelItems(theme, 3);
-  const sizes = panelSizes(items.length);
   usePreloadNeighbours(themes, stage.active, stage.rootRef);
   const col = COLOURS[theme.slug] ?? FALLBACK;
   const vars = {
@@ -249,6 +243,17 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
   const [rolled, setRolled] = useState(false);
   if (!rolled && stage.active !== start) setRolled(true);
 
+  // Desktop (wider than 900px): the phrase is a text on the photo, so it fades out and back in with the trip texts
+  // (wipe.text) instead of rolling in. Phones keep the roll, with the active theme at once.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia('(min-width: 901px)');
+    const read = () => setWide(m.matches);
+    read();
+    m.addEventListener('change', read);
+    return () => m.removeEventListener('change', read);
+  }, []);
+
   // Phones: the pill drops its chip when the whole pill (chip and heading) would be wider than the screen less 32px.
   // Measured with the chip shown, before paint, on every theme change and resize. Until then the CSS default applies.
   const pillRef = useRef<HTMLDivElement>(null);
@@ -267,10 +272,12 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
     return () => window.removeEventListener('resize', measure);
   }, [theme.slug]);
 
-  // Desktop row (ThemeRow): an arrow or a theme name turns by `delta`; dir is the direction of travel for the change.
-  const dirRef = useRef(1);
+  // Desktop theme changes (PhotoRow.tsx): the photo rows wipe in, the texts fade. An arrow or a theme name in the slim
+  // row (ThemeRow) turns by `delta` in its direction; nothing happens while a wipe is running.
+  const wipe = useThemeWipe(stage.active, stage.reduce, start);
+  const phrase = wide ? themes[wipe.text.i]! : theme;
   const pick = (delta: number) => {
-    dirRef.current = delta < 0 ? -1 : 1;
+    if (!wipe.take(delta < 0 ? -1 : 1)) return;
     stage.go(Math.round(stage.target.current) + delta);
   };
 
@@ -286,19 +293,27 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
           <p className={s.chip}>Travel by theme</p>
           <h2 className={`${c.h2} ${s.h2}`}>
             Trips for{' '}
-            <span key={theme.slug} className={`${c.mark} ${rolled ? c.roll : ''}`}>
-              {theme.who}
+            <span key={phrase.slug} className={`${c.mark} ${rolled ? c.roll : ''} ${s.phrase} ${wide && wipe.text.phase !== 'in' ? s.phraseOut : ''}`}>
+              {phrase.who}
             </span>
           </h2>
         </div>
       </div>
 
       <div ref={stageRef} className={s.stage}>
-        <div key={theme.slug} className={`${p.fp} ${s.row}`}>
-          {items.map((it, j) => (
-            <FPanel key={it.key} item={it} index={j} sizes={sizes} linkProps={fade.link(it.href)} />
-          ))}
-        </div>
+        {wipe.layers.map((l) => (
+          <PhotoRow
+            key={l.id}
+            theme={themes[l.i]!}
+            enter={l.enter}
+            noRise={l.id > 0}
+            textOn={wipe.text.i === l.i && wipe.text.phase !== 'out'}
+            dir={l.dir}
+            still={stage.reduce !== false}
+            fade={fade}
+            onDone={() => wipe.done(l.id)}
+          />
+        ))}
         <PhoneTrips key={`m-${theme.slug}`} items={items} fallback={theme.img} link={fade.link} />
         <div className={s.hz} data-curve aria-hidden />
         <div className={s.hzg}>
@@ -337,7 +352,7 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
           </div>
         </div>
       </div>
-      <ThemeRow themes={themes} shown={shown} phase={out ? 'out' : 'in'} dir={dirRef.current} onPick={pick} fade={fade} />
+      <ThemeRow themes={themes} shown={wipe.text.i} phase={wipe.text.phase} dir={wipe.text.dir} onPick={pick} fade={fade} />
     </section>
   );
 }
