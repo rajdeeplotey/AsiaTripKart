@@ -157,11 +157,15 @@ export function TripIncluded() {
   return (
     <section id="inclusions" className={t.section} aria-labelledby="inclusions-title">
       <h2 id="inclusions-title" className={`${t.h2} ${t.hd}`}>What’s included</h2>
+      {/* A trip with only one of the two lists shows it across the box; with neither, no box. */}
+      {(pkg.included.length > 0 || pkg.notIncluded.length > 0) && (
       <div className={`${t.box} ${t.inc}`}>
-        <div className={t.yes}>
-          <h3 className={`${t.h3} ${t.hd}`}>Included</h3>
-          <ul>{pkg.included.map((x) => <li key={x}><Check aria-hidden size={17} />{x}</li>)}</ul>
-        </div>
+        {pkg.included.length > 0 && (
+          <div className={t.yes}>
+            <h3 className={`${t.h3} ${t.hd}`}>Included</h3>
+            <ul>{pkg.included.map((x) => <li key={x}><Check aria-hidden size={17} />{x}</li>)}</ul>
+          </div>
+        )}
         {pkg.notIncluded.length > 0 && (
           <div className={t.no}>
             <h3 className={`${t.h3} ${t.hd}`}>Not included</h3>
@@ -169,6 +173,7 @@ export function TripIncluded() {
           </div>
         )}
       </div>
+      )}
       {pkg.thingsToNote.length > 0 && (
         <div className={t.good}>
           <h3 className={`${t.h3} ${t.hd}`}>Good to know</h3>
