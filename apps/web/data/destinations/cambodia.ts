@@ -128,6 +128,23 @@ export const cambodia: DestinationConfig = {
     motif: { name: 'lotus-bud lintel line', svg: MOTIF, size: 20 },
     heroShade: 0.2,
   },
+  // "Angkor sky blue + gold": the deep blue of the sky in the cover photo (public/cambodia.png; also the blue of
+  // Cambodia's flag) with temple gold: the standard page recoloured (theme.layout 'standard': same sections, same order,
+  // same sizes), the cover band and facts strip included. It takes over from the terracotta accent above (the theme
+  // redefines --dest-accent and turns the heading motif off, theme.ts). Contrast (WCAG 2.1): white on #1D4FA0 7.84:1,
+  // on #143874 11.37:1; #1D4FA0 on the page #FBFCFF 7.64:1, on the tint 7.04:1; gold on #1D4FA0 5.51:1, on #143874
+  // 7.98:1; #2A1E0A on the gold 11.45:1. Gold is never text on the pale page. Text #15203A 15.75:1, muted #586279 5.95:1.
+  theme: {
+    primary: '#1D4FA0', primaryDark: '#143874', accent: '#FFD27A', accentInk: '#2A1E0A', tint: '#EEF3FC', tintLine: '#D0DDF3', onPrimary: '#FFFFFF',
+    pageBg: '#FBFCFF', ink: '#15203A', muted: '#586279', line: '#E1E7F2', layout: 'standard', cover: true,
+    // The facts strip's labels in the primary and its border in the tint line; the "new trips" box's dashed border in
+    // the tint line; the short line before eyebrows in the primary.
+    factsInPrimary: true,
+    emptyInTintLine: true,
+    kickerLinePrimary: true,
+    // Headings (the cover title, section and block headings) in Marcellus, 400, upright, letter-spacing 0.
+    headingFont: 'marcellus',
+  },
   seo: {
     title: 'Cambodia Tour Packages 2026–27: Angkor Wat, Siem Reap, Phnom Penh & More',
     description: 'Plan a Cambodia trip from India: sunrise at Angkor Wat, Ta Prohm and the Bayon, Phnom Penh’s Royal Palace and the Tonle Sap, built by our specialists.',

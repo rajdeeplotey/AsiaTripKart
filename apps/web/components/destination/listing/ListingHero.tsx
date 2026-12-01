@@ -174,6 +174,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
     // it with the H1, the search bar and the two buttons on one row (heroPosterBand); phones crop the photo at posSm.
     const band = left || mid ? undefined : pv?.band;
     if (band?.posSm) vars['--cover-pos-sm'] = band.posSm;
+    // poster.band.hSm (Cambodia): the phones' photo height; band.light: the band on the page background.
+    if (band?.hSm) vars['--cover-h-sm'] = band.hSm;
     // poster.card (Malaysia): the whole photo, then a white card across its bottom edge (inside the container) with the
     // region label, the H1 and the intro on the left, the search bar and the two buttons on the right (heroPosterCard);
     // phones: the photo cropped at posSm, then the card's content in a primary block.
@@ -196,6 +198,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       left?.narrow && s.heroPosterLeftNarrow,
       pv?.screen && s.heroPosterScreen,
       band && s.heroPosterBand,
+      band?.light && s.heroPosterBandLight,
       card && s.heroPosterCard,
       frost && s.heroPosterFrost,
       mid && s.heroPosterMid,
@@ -238,6 +241,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
           // the search bar and the two buttons. The intro shows on phones only (listing.module.css .heroPosterBand).
           <div className={s.posterBand}>
             <div className={`container-av ${s.posterBandRow}`}>
+              {/* band.light (Cambodia): the region label, shown on phones only. */}
+              {band.light && <p className={s.posterKicker}>{config.region}</p>}
               <h1 id="th-title" className={s.posterBandTitle}>
                 {`${config.name} `}<em>{config.heading.accentWords}</em>{` ${config.heading.year}`}
               </h1>

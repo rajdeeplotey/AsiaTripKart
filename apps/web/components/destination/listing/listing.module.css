@@ -547,6 +547,14 @@
 .recolour[data-dest-heading='plus-jakarta-sans'] .tip h3 { font-size: 14px; }
 /* Sri Lanka's heading face (Outfit): 500, upright, -0.01em, at the serif's sizes. */
 .recolour[data-dest-heading='outfit'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 500; letter-spacing: -.01em; }
+/* Cambodia's heading face (Marcellus): its one weight, 400, upright, letter-spacing 0, never synthesised (the cover
+   title too). */
+.recolour[data-dest-heading='marcellus'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .posterBandTitle) { font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+/* Nepal's heading face (Mukta): 600, upright, -0.005em (the cover title too, at clamp(20px, 2vw, 27px) on the bar). */
+.recolour[data-dest-heading='mukta'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .posterFrostTitle) { font-weight: 600; letter-spacing: -.005em; }
+@media (min-width: 760px) {
+  .recolour[data-dest-heading='mukta'] .posterFrostTitle { font-size: clamp(20px, 2vw, 27px); }
+}
 /* Malaysia's heading face (Lexend): 500, upright, -0.01em, each about 6% smaller than the serif (Lexend is wide). */
 .recolour[data-dest-heading='lexend'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 500; letter-spacing: -.01em; }
 .recolour[data-dest-heading='lexend'] .whereTitle { font-size: calc(1.35rem * .94); }
@@ -1149,7 +1157,7 @@
   .posterBandTitle { flex-basis: 100%; }
 }
 @media (max-width: 759.98px) {
-  .heroPosterBand .posterWhole { aspect-ratio: auto; height: 58vw; }
+  .heroPosterBand .posterWhole { aspect-ratio: auto; height: var(--cover-h-sm, 58vw); }
   .heroPosterBand .posterWholeImg { object-position: var(--cover-pos-sm, 50% 50%); }
   .heroPosterBand .heroCredit { display: none; }
   .posterBand { background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary, var(--brand-primary-600)), var(--dest-theme-primary-dark, var(--brand-primary)))); }
@@ -1164,6 +1172,36 @@
   .heroPosterBand .posterBand .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
 }
 @media (max-width: 479px) { .heroPosterBand .posterBand .searchPlaceholder { right: 16px; } }
+/* poster.band.light (Cambodia; ListingHero adds .heroPosterBandLight): the same photo and row, but the band has no fill
+   (the page background shows) and nothing on the photo carries a text shadow. Desktop and tablet: the H1 in the main
+   text, 400, clamp(22px, 2.1vw, 30px), letter-spacing 0, "tours & trips" in the primary (the gold cannot be read on
+   white); the search bar with a tint-line border and its button in the primary; "View all journeys" in the primary
+   with white text, "Help me plan my trip" white with a tint-line border. The row stays on one line down to 1200px (the
+   band's two rows below that). The region label is in the markup for phones only, where the band is Singapore's
+   primary block (with the label in white) and the photo is --cover-h-sm high. */
+.posterBand .posterKicker { display: none; }
+.heroPosterBandLight .posterCrumbs .crumbs ol, .heroPosterBandLight .heroCredit { text-shadow: none; }
+@media (min-width: 760px) {
+  .heroPosterBandLight .posterBand { background: none; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterBandLight .posterBandTitle { font-size: clamp(22px, 2.1vw, 30px); letter-spacing: 0; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterBandLight .posterBandTitle em { color: var(--dest-theme-primary, var(--brand-primary)); }
+  .heroPosterBandLight .posterBand .search { border: 1px solid var(--dest-theme-tint-line, var(--line)); box-shadow: none; }
+  .heroPosterBandLight .posterBand .search:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--dest-theme-primary, var(--brand-primary)) 40%, transparent); }
+  .heroPosterBandLight .posterBand .searchGo { background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; }
+  .heroPosterBandLight .posterBand .searchGo:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+  .heroPosterBandLight .posterBand .heroBtnPrimary { border: 1px solid transparent; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; }
+  .heroPosterBandLight .posterBand .heroBtnPrimary:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+  .heroPosterBandLight .posterBand .heroBtnGhost { border: 1px solid var(--dest-theme-tint-line, var(--line)); background: #fff; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterBandLight .posterBand .heroBtnGhost:hover { background: var(--dest-theme-tint, var(--brand-primary-50)); }
+  .heroPosterBandLight .posterBand .heroBtn:focus-visible { outline-color: var(--dest-theme-primary, var(--focus-ring)); }
+}
+@media (min-width: 1200px) and (max-width: 1279.98px) {
+  .heroPosterBandLight .posterBandRow { flex-wrap: nowrap; }
+  .heroPosterBandLight .posterBandTitle { flex-basis: auto; }
+}
+@media (max-width: 759.98px) {
+  .heroPosterBand .posterBand .posterKicker { display: block; color: #fff; }
+}
 
 /* poster.card (Malaysia; ListingHero adds .heroPosterCard): the whole photo at its own shape (--poster-r), full width,
    uncropped, with nothing on it but the breadcrumb (white, no shadow) and the caption (white, 11.5px, just above the

@@ -1,4 +1,4 @@
-import { Be_Vietnam_Pro, Lexend, Outfit, Philosopher, Plus_Jakarta_Sans, Reem_Kufi, Sarabun, Tenor_Sans, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Be_Vietnam_Pro, Lexend, Marcellus, Mukta, Outfit, Philosopher, Plus_Jakarta_Sans, Reem_Kufi, Sarabun, Tenor_Sans, Zen_Kaku_Gothic_New } from 'next/font/google';
 import type { DestinationConfig, DestinationTheme } from '@/data/destinations/types';
 import { TRIP_PAGE_COLOURS, TRIP_PAGE_HEADING_FONT } from '@/data/destinations/trip-page-theme';
 import s from './listing/listing.module.css';
@@ -28,7 +28,11 @@ const lexend = Lexend({ weight: ['400', '500', '600'], subsets: ['latin'], displ
 // Outfit: Sri Lanka's headings, 500, upright (latin subset). Its own instance: the homepage hero's (components/home/
 // hero-fonts.ts) loads weight 500 only, without a CSS variable, and is not exported.
 const outfit = Outfit({ weight: ['400', '500', '600'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
-const HEADING_FONTS = { 'reem-kufi': reemKufi, sarabun, 'be-vietnam-pro': beVietnamPro, philosopher, 'tenor-sans': tenorSans, 'plus-jakarta-sans': plusJakartaSans, lexend, outfit } as const;
+// Marcellus: Cambodia's headings; its one weight (400), upright, never synthesised (latin subset).
+const marcellus = Marcellus({ weight: '400', subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
+// Mukta: Nepal's headings, 600, upright, -0.005em (latin subset).
+const mukta = Mukta({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
+const HEADING_FONTS = { 'reem-kufi': reemKufi, sarabun, 'be-vietnam-pro': beVietnamPro, philosopher, 'tenor-sans': tenorSans, 'plus-jakarta-sans': plusJakartaSans, lexend, outfit, marcellus, mukta } as const;
 
 /** What the themed wrapper (and dialogs opened from it, which render in a portal) carry: a class, CSS variables and
  *  data attributes (data-dest-ornament for the star ornaments and pointed arches, data-dest-heading for a heading face). */
@@ -117,6 +121,7 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   if (standard && t.emptyInTintLine) attrs['data-dest-empty'] = 'tint-line';
   if (t.whiteAccent) attrs['data-dest-accent'] = 'white';
   if (t.textPrimary) attrs['data-dest-text'] = 'dark';
+  if (standard && t.kickerLinePrimary) attrs['data-dest-kicker'] = 'primary';
   if (t.ornament) attrs['data-dest-ornament'] = t.ornament;
   // Its value names the face (CSS that only checks for the attribute is unaffected; a page may tune one heading by it).
   if (heading && t.headingFont) attrs['data-dest-heading'] = t.headingFont;

@@ -84,8 +84,11 @@ export type ImageMeta = {
     screen?: { height: string; pos: string };
     /** Singapore: the whole photo at its own shape with nothing on it but the breadcrumb and the caption; under it a band
      *  (primaryDark → primary) with the H1 on one line, the search bar and the two buttons in one row. Phones: the photo
-     *  cropped to 58vw high at posSm (an object-position), the band with the title, intro, search bar and buttons. */
-    band?: { posSm: string };
+     *  cropped to 58vw high at posSm (an object-position), the band with the title, intro, search bar and buttons.
+     *  light (Cambodia): the band on the page background (no fill), the title in the main text with "tours & trips" in
+     *  the primary, the search button and "View all journeys" in the primary, the row on one line down to 1200px;
+     *  phones keep the primary block and add the region label. hSm: the phones' photo height (CSS length; 58vw). */
+    band?: { posSm: string; light?: boolean; hSm?: string };
     /** Malaysia: the whole photo at its own shape with nothing on it but the breadcrumb and the caption; a white card
      *  across its bottom edge (78px over the photo, inside the container) with the region label, the H1 on one line and
      *  the intro on the left, the search bar and the two buttons on the right; the facts strip 18px below the card.
@@ -241,7 +244,7 @@ export type DestinationTheme = {
   /** Typeface for headings only (section and block headings, the cover tagline); body, buttons and forms keep the
    *  site's sans. Weight 600, upright; 'philosopher' (Bali): weight 700, the accent words in its italic; 'tenor-sans'
    *  (Maldives): its one weight, 400, upright, never synthesised bold or italic. */
-  headingFont?: 'reem-kufi' | 'sarabun' | 'be-vietnam-pro' | 'philosopher' | 'tenor-sans' | 'plus-jakarta-sans' | 'lexend' | 'outfit';
+  headingFont?: 'reem-kufi' | 'sarabun' | 'be-vietnam-pro' | 'philosopher' | 'tenor-sans' | 'plus-jakarta-sans' | 'lexend' | 'outfit' | 'marcellus' | 'mukta';
   /** Borders on tint panels and the heading ornament row (a shade between tint and accent). */
   tintLine?: string;
   /** The page background (cards stay white); the site's cream when left out. */
@@ -268,6 +271,8 @@ export type DestinationTheme = {
   /** The heading accent words ("Sri Lanka", "journey", …) on the pale page in this colour instead of the primary
    *  (Sri Lanka: primaryDark, as the primary is under 4.5:1 there). */
   headingAccent?: string;
+  /** The short line before eyebrows in the primary instead of the accent (standard layout; Cambodia, Nepal). */
+  kickerLinePrimary?: boolean;
   /** The accent is white (Malaysia): the site's gold (borders and rings on light backgrounds) becomes the tint line; on
    *  the coloured blocks the labels are white at 85%, the highlight words white with a 2px underline, the step circles
    *  and buttons white with accentInk text, and their small body text solid white; the eyebrow line and the best-time
