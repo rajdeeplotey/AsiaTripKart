@@ -142,6 +142,14 @@
 [data-dest-layout='standard'][data-dest-heading='outfit'] .title { font-weight: 500; letter-spacing: -.01em; }
 /* Cambodia's heading face (Marcellus): its one weight, 400, upright, letter-spacing 0, never synthesised. */
 [data-dest-layout='standard'][data-dest-heading='marcellus'] .title { font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+/* … a little wider than the serif: in three narrow width ranges the title would take one more line than before; there
+   it is 2px smaller (the owner's limit) and keeps its line count (measured at 360–1920px against the serif). */
+@media (min-width: 384px) and (max-width: 394.98px), (min-width: 604px) and (max-width: 619.98px) {
+  [data-dest-layout='standard'][data-dest-heading='marcellus'] .title { font-size: calc(1.7rem - 2px); }
+}
+@media (min-width: 719px) and (max-width: 739.98px), (min-width: 1256px) and (max-width: 1274.98px) {
+  [data-dest-layout='standard'][data-dest-heading='marcellus'] .title { font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px); }
+}
 /* Nepal's heading face (Mukta): 600, upright, -0.005em. */
 [data-dest-layout='standard'][data-dest-heading='mukta'] .title { font-weight: 600; letter-spacing: -.005em; }
 /* Malaysia's heading face (Lexend): 500, upright, -0.01em, 6% smaller (Lexend is wide). */

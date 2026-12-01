@@ -550,6 +550,23 @@
 /* Cambodia's heading face (Marcellus): its one weight, 400, upright, letter-spacing 0, never synthesised (the cover
    title too). */
 .recolour[data-dest-heading='marcellus'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .posterBandTitle) { font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+/* … a little wider than the serif, so in a few width ranges a heading would take one more line than before; there it is
+   2px smaller (the owner's limit) and keeps its line count (measured at 360–1920px against the serif). */
+@media (min-width: 1279px) and (max-width: 1439.98px) {
+  .recolour[data-dest-heading='marcellus'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
+}
+@media (min-width: 370px) and (max-width: 379.98px) {
+  .recolour[data-dest-heading='marcellus'] :global(#best-time-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+}
+@media (min-width: 540px) and (max-width: 554.98px) {
+  .recolour[data-dest-heading='marcellus'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+}
+@media (min-width: 397px) and (max-width: 404.98px) {
+  .recolour[data-dest-heading='marcellus'] .whereTitle { font-size: calc(1.35rem - 2px); }
+}
+@media (min-width: 481px) and (max-width: 489.98px) {
+  .recolour[data-dest-heading='marcellus'] .empty h3 { font-size: calc(1.5rem - 2px); }
+}
 /* Nepal's heading face (Mukta): 600, upright, -0.005em (the cover title too, at clamp(20px, 2vw, 27px) on the bar). */
 .recolour[data-dest-heading='mukta'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .posterFrostTitle) { font-weight: 600; letter-spacing: -.005em; }
 @media (min-width: 760px) {
