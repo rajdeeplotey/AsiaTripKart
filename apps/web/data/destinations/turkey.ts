@@ -130,6 +130,23 @@ export const turkey: DestinationConfig = {
     motif: { name: 'Iznik tulip line', svg: MOTIF, size: 24 },
     heroShade: 0.3,
   },
+  // "Bosphorus petrol + gold": the deep blue-green of the sky in the cover photo (public/turkey.jpg, Hagia Sophia) with
+  // the gold of the dome finials: the standard page recoloured (theme.layout 'standard': same sections, same order,
+  // same sizes), the cover and facts strip included. It takes over from the Iznik-blue accent above (the theme
+  // redefines --dest-accent and turns the heading motif off, theme.ts). Contrast (WCAG 2.1): white on #12506B 8.80:1,
+  // on #0B3649 12.82:1; #12506B on the page #FBFDFE 8.63:1, on the tint 7.90:1; gold on #12506B 6.52:1, on #0B3649
+  // 9.49:1; #2A1E08 on the gold 12.07:1. Gold is never text on the pale page. Text #13252D 15.47:1, muted #56686F 5.71:1.
+  theme: {
+    primary: '#12506B', primaryDark: '#0B3649', accent: '#FFD98A', accentInk: '#2A1E08', tint: '#ECF4F7', tintLine: '#CADFE7', onPrimary: '#FFFFFF',
+    pageBg: '#FBFDFE', ink: '#13252D', muted: '#56686F', line: '#DEE9ED', layout: 'standard', cover: true,
+    // The facts strip's labels in the primary and its border in the tint line; the "new trips" box's dashed border in
+    // the tint line; the short line before eyebrows in the primary.
+    factsInPrimary: true,
+    emptyInTintLine: true,
+    kickerLinePrimary: true,
+    // Headings (section and block headings, the phone title) and the cover word in El Messiri.
+    headingFont: 'el-messiri',
+  },
   seo: {
     title: 'Turkey Tour Packages 2026–27: Istanbul, Cappadocia, Pamukkale & More',
     description: 'Plan a Turkey trip from India: Istanbul’s mosques and Bosphorus, sunrise balloons over Cappadocia and Pamukkale’s white terraces, customised by our specialists.',
