@@ -136,6 +136,24 @@ export const kerala: DestinationConfig = {
     motif: { name: 'kasavu border line', svg: MOTIF, size: 12 },
     heroShade: 0.2,
   },
+  // "Ghats blue + sunlight": the deep blue of the hills in the cover photo (public/kerala.jpg) and of the word KERALA
+  // in its sky, with warm sunlight gold: the standard page recoloured (theme.layout 'standard': same sections, same
+  // order, same sizes), the cover column and facts strip included. It takes over from the brown-orange accent above
+  // (the theme redefines --dest-accent and turns the heading motif off, theme.ts). Contrast (WCAG 2.1): white on #0F4C97
+  // 8.40:1, on #0A3570 11.96:1; #0F4C97 on the page #FBFCFF 8.18:1, on the tint 7.53:1; gold on #0F4C97 6.22:1, on
+  // #0A3570 8.85:1; #2A1E08 on the gold 12.07:1. Gold is never text on the pale page. Text #14203A 15.78:1, muted
+  // #576279 5.97:1.
+  theme: {
+    primary: '#0F4C97', primaryDark: '#0A3570', accent: '#FFD98A', accentInk: '#2A1E08', tint: '#EDF3FC', tintLine: '#CDDCF3', onPrimary: '#FFFFFF',
+    pageBg: '#FBFCFF', ink: '#14203A', muted: '#576279', line: '#E0E7F2', layout: 'standard', cover: true,
+    // The facts strip's labels in the primary and its border in the tint line; the "new trips" box's dashed border in
+    // the tint line; the short line before eyebrows in the primary.
+    factsInPrimary: true,
+    emptyInTintLine: true,
+    kickerLinePrimary: true,
+    // Headings (the cover tagline, section and block headings) in Outfit (Sri Lanka's instance), 500, upright, -0.01em.
+    headingFont: 'outfit',
+  },
   seo: {
     title: 'Kerala Tour Packages 2026–27: Munnar, Thekkady, Alleppey & More',
     description: 'Plan a Kerala trip: Munnar’s tea hills, Periyar Lake at Thekkady and a houseboat on the Alleppey backwaters, in packages our specialists customise.',
