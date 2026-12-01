@@ -1452,12 +1452,15 @@
    object-position) masked with the foreground mask at the photo's own size and position (mask-size: cover, as the
    mask has the photo's shape), so the ridges and the cloud sea pass in front of the bottom of the letters. Where
    mask-image is not supported the foreground copy is left out and the word simply sits on the sky.
+   Centred with left: 50% and translateX(-50%) (not a full-width box with centred text), so when Anton replaces its
+   fallback only the word's width changes, not where its text starts: no layout shift with display swap.
    Phones: the word at --word-size-sm, its top --word-top-sm below the photo's top, both copies on the phone crop. */
 .coverWord {
-  position: absolute; left: 0; right: 0; top: var(--word-top, 4%); margin: 0; padding-left: .05em;
+  position: absolute; left: 50%; top: var(--word-top, 4%); width: max-content; margin: 0; padding-left: .05em;
+  transform: translateX(-50%);
   font-size: var(--word-size, 19vw); font-weight: 400; line-height: 1; letter-spacing: .05em; text-align: center;
   text-transform: uppercase; white-space: nowrap; color: transparent;
-  background: linear-gradient(180deg, #06245A 0%, #0C3F86 40%, transparent 96%);
+  background-image: linear-gradient(180deg, #06245A 0%, #0C3F86 40%, transparent 96%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-user-select: none; user-select: none; pointer-events: none;
 }

@@ -777,10 +777,10 @@
         "word": {
           "text": "KERALA",
           "mask": "/kerala-hills-foreground-mask.png",
-          "top": 0.1,
+          "top": 0.04,
           "size": "19vw",
-          "topSm": "3vw",
-          "sizeSm": "24vw"
+          "topSm": "2.68vw",
+          "sizeSm": "19vw"
         }
       },
       "credit": {
