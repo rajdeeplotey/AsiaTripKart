@@ -567,7 +567,7 @@
 .recolour[data-dest-heading='plus-jakarta-sans'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
 .recolour[data-dest-heading='plus-jakarta-sans'] .tip h3 { font-size: 14px; }
 /* Sri Lanka's heading face (Outfit): 500, upright, -0.01em, at the serif's sizes. */
-.recolour[data-dest-heading='outfit'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 500; letter-spacing: -.01em; }
+.recolour[data-dest-heading='outfit'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .heroPosterLow .posterTag) { font-weight: 500; letter-spacing: -.01em; }
 /* Cambodia's heading face (Marcellus): its one weight, 400, upright, letter-spacing 0, never synthesised (the cover
    title too). */
 .recolour[data-dest-heading='marcellus'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .posterBandTitle) { font-weight: 400; font-synthesis: none; letter-spacing: 0; }
@@ -1427,4 +1427,51 @@
   .heroPosterLow :is(.heroBtnPrimary, .heroBtnGhost) { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
   .heroPosterLow :is(.heroBtnPrimary, .heroBtnGhost):hover { background: rgb(255 255 255 / .88); }
   .heroPosterLow .heroBtn:focus-visible { outline-color: #fff; }
+}
+/* poster.low options (Kerala): --cover-search-h, the search bar's height on desktop; tagline (.lowName / .lowLead), the
+   name visually hidden on desktop and "Tours & trips" capitalised, phones the whole title with "tours & trips" in the
+   accent; heroPosterLowCrop, phones: the photo --cover-h-sm high at --cover-pos-sm. */
+@media (min-width: 760px) {
+  .heroPosterLow .search { min-height: var(--cover-search-h, 50px); height: var(--cover-search-h, 50px); }
+  .heroPosterLow .searchInput { height: calc(var(--cover-search-h, 50px) - 8px); }
+  .heroPosterLow .searchGo { min-height: calc(var(--cover-search-h, 50px) - 10px); }
+  .lowName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .lowLead { text-transform: capitalize; }
+}
+@media (max-width: 759.98px) {
+  .lowLead { color: var(--dest-theme-accent, var(--brand-gold)); }
+  .heroPosterLowCrop .posterWhole { aspect-ratio: auto; height: var(--cover-h-sm); }
+  .heroPosterLowCrop .posterWholeImg { object-position: var(--cover-pos-sm, 50% 0%); }
+}
+
+/* poster.word (Kerala; ListingHero adds .heroPosterWord): three layers inside the photo box (.posterWhole), back to
+   front: the photo; the word (.coverWord: real text in Anton, aria-hidden, not selectable, no pointer events; centred
+   on one line, its top at --word-top of the cover's height, --word-size high, letter-spacing .05em with the same
+   padding on the left so it stays optically centred; filled through background-clip: text with a deep blue that fades
+   to transparent towards its bottom; no outline or shadow); then the same photo again (.coverFg: same file, sizes and
+   object-position) masked with the foreground mask at the photo's own size and position (mask-size: cover, as the
+   mask has the photo's shape), so the ridges and the cloud sea pass in front of the bottom of the letters. Where
+   mask-image is not supported the foreground copy is left out and the word simply sits on the sky.
+   Phones: the word at --word-size-sm, its top --word-top-sm below the photo's top, both copies on the phone crop. */
+.coverWord {
+  position: absolute; left: 0; right: 0; top: var(--word-top, 4%); margin: 0; padding-left: .05em;
+  font-size: var(--word-size, 19vw); font-weight: 400; line-height: 1; letter-spacing: .05em; text-align: center;
+  text-transform: uppercase; white-space: nowrap; color: transparent;
+  background: linear-gradient(180deg, #06245A 0%, #0C3F86 40%, transparent 96%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-user-select: none; user-select: none; pointer-events: none;
+}
+.coverFg {
+  pointer-events: none;
+  -webkit-mask-image: var(--cover-mask); mask-image: var(--cover-mask);
+  -webkit-mask-size: cover; mask-size: cover;
+  -webkit-mask-position: var(--cover-pos, center top); mask-position: var(--cover-pos, center top);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+@supports not ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+  .coverFg { display: none; }
+}
+@media (max-width: 759.98px) {
+  .coverWord { top: var(--word-top-sm, 3vw); font-size: var(--word-size-sm, 24vw); }
+  .heroPosterLowCrop .coverFg { -webkit-mask-position: var(--cover-pos-sm, 50% 0%); mask-position: var(--cover-pos-sm, 50% 0%); }
 }

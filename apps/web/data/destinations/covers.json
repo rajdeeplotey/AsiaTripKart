@@ -742,5 +742,71 @@
         "licence": "Unsplash License"
       }
     }
+  },
+  "kerala": {
+    "cover": {
+      "src": "/kerala.jpg",
+      "width": 6048,
+      "height": 4024,
+      "alt": "The view from a hilltop in the Western Ghats over forested green hills, with a white sea of cloud filling the valleys, blue ridges beyond and a clear blue sky with thin cloud, a tuft of grass in the corner, Kerala",
+      "caption": "Western Ghats, Kerala",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#1E5AA8",
+        "quality": 90,
+        "whole": true,
+        "caption": true,
+        "low": {
+          "width": 640,
+          "bottom": 0.12,
+          "titleSize": "clamp(22px, 2.3vw, 34px)",
+          "tagline": true,
+          "searchH": 54,
+          "hSm": "67vw",
+          "posSm": "50% 0%"
+        },
+        "word": {
+          "text": "KERALA",
+          "mask": "/kerala-hills-foreground-mask.png",
+          "top": 0.1,
+          "size": "19vw",
+          "topSm": "3vw",
+          "sizeSm": "24vw"
+        }
+      },
+      "credit": {
+        "photographer": "to be confirmed by owner",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/kerala.jpg)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner’s request; not used (the Chinese fishing nets hero)",
+      "src": "/images/destinations/kerala/hero.webp",
+      "width": 3840,
+      "height": 1372,
+      "alt": "A Chinese fishing net, a large cantilevered frame of wooden poles with its fine mesh net raised, on a wooden platform in calm blue water at Kochi, with a low green shoreline behind",
+      "caption": "Chinese fishing net, Kochi",
+      "focal": {
+        "fx": 0.75,
+        "fy": 0.5001216545012166
+      },
+      "credit": {
+        "photographer": "Nithin Thenkara",
+        "profile": "https://www.pexels.com/@nithin-thenkara-19419664",
+        "source": "https://www.pexels.com/photo/chinese-fishing-net-20214378/",
+        "licence": "Pexels License"
+      }
+    }
   }
 }

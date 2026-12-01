@@ -105,7 +105,21 @@ export type ImageMeta = {
      *  at `titleSize`, a CSS length), the search bar and the two buttons ("View all journeys" in the primary, the other a
      *  white pill), 12px apart. No shade, no text shadow. The region label and the intro show on phones only, where the
      *  column is a left-aligned primary block under the photo. */
-    low?: { width: number; bottom: number; titleSize: string };
+    low?: {
+      width: number; bottom: number; titleSize: string;
+      /** Kerala: on desktop the name is visually hidden and the visible tagline is "Tours <em>& trips</em> <year>";
+       *  phones show "<Name> tours & trips <year>" with "tours & trips" in the accent. */
+      tagline?: boolean;
+      /** The search bar's height on desktop, px (50 when left out). */
+      searchH?: number;
+      /** Phones: the photo's height (a CSS length; its own shape when left out) and object-position. */
+      hSm?: string; posSm?: string;
+    };
+    /** Kerala: a big word set in the photo's sky (real text, decoration only): `text` in Anton, centred, one line, its
+     *  top at `top` (a share of the cover's height), `size` high (a CSS length), filled with a deep blue that fades out
+     *  towards its bottom; over it a second copy of the photo masked with `mask` (a PNG of the photo's shape, transparent
+     *  where the photo shows sky), so the ridges pass in front of the letters. Phones: `topSm` / `sizeSm`. */
+    word?: { text: string; mask: string; top: number; size: string; topSm: string; sizeSm: string };
     centreCol?: { top: number; width: number }; layer?: string; caption?: boolean; bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; fillScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;

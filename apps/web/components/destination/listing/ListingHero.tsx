@@ -5,6 +5,7 @@ import { ChevronDown } from 'lucide-react';
 import type { DestinationData } from '@/lib/destinations';
 import { HeroEffect } from '../HeroEffect';
 import { CoverBirds } from './CoverBirds';
+import { anton } from './cover-word-font';
 import { HeroActions, HeroSearch } from './HeroSearch';
 import s from './listing.module.css';
 
@@ -192,6 +193,18 @@ export function ListingHero({ d }: { d: DestinationData }) {
       vars['--cover-col-w'] = `${low.width}px`;
       vars['--cover-col-bottom'] = `${Math.round(low.bottom * 1000) / 10}%`;
       vars['--cover-title-size'] = low.titleSize;
+      if (low.searchH) vars['--cover-search-h'] = `${low.searchH}px`;
+      if (low.hSm) vars['--cover-h-sm'] = low.hSm;
+      if (low.posSm) vars['--cover-pos-sm'] = low.posSm;
+    }
+    // poster.word (Kerala): the big word in the sky and the masked foreground copy of the photo (coverWord, coverFg).
+    const word = pv?.word;
+    if (word) {
+      vars['--word-top'] = `${Math.round(word.top * 1000) / 10}%`;
+      vars['--word-size'] = word.size;
+      vars['--word-top-sm'] = word.topSm;
+      vars['--word-size-sm'] = word.sizeSm;
+      vars['--cover-mask'] = `url("${word.mask}")`;
     }
     // poster.screen (Maldives): the cover about one screen tall, the photo at a fixed object-position (heroPosterScreen).
     if (pv?.screen) { vars['--cover-h'] = pv.screen.height; vars['--cover-pos'] = pv.screen.pos; }
@@ -209,6 +222,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
       card && s.heroPosterCard,
       frost && s.heroPosterFrost,
       low && s.heroPosterLow,
+      low?.hSm && s.heroPosterLowCrop,
+      word && s.heroPosterWord,
       mid && s.heroPosterMid,
       pv?.layer && s.heroPosterLayer,
       pv?.caption && s.heroPosterCaptioned,
@@ -234,6 +249,14 @@ export function ListingHero({ d }: { d: DestinationData }) {
       >
         <div className={s.posterWhole}>
           <Image src={hero.src} alt={hero.alt} fill priority quality={pv?.quality ?? 90} sizes="100vw" className={s.posterWholeImg} />
+          {word && (
+            <>
+              {/* poster.word (Kerala): the word in the sky (decoration), then the same photo again, masked to its
+                  foreground (same file, size and position), so the ridges pass in front of the letters. */}
+              <p className={`${s.coverWord} ${anton.className}`} aria-hidden="true">{word.text}</p>
+              <Image src={hero.src} alt="" fill quality={pv?.quality ?? 90} sizes="100vw" className={`${s.posterWholeImg} ${s.coverFg}`} aria-hidden="true" />
+            </>
+          )}
           {/* poster.band / poster.card with poster.caption (Singapore, Malaysia): the caption at the photo's own bottom right
               (the band follows it; the card overlaps the photo, so the caption sits above it, listing.module.css). */}
           {(band || card) && pv?.caption && <p className={s.heroCredit}>{hero.caption}</p>}
@@ -280,7 +303,17 @@ export function ListingHero({ d }: { d: DestinationData }) {
           <div className={s.posterBox}>
             <p className={s.posterKicker}>{config.region}</p>
             <h1 id="th-title" className={s.posterTag}>
-              {`${config.name} `}<em>{config.heading.accentWords}</em>{` ${config.heading.year}`}
+              {low.tagline ? (
+                // Kerala: desktop shows "Tours <em>& trips</em> <year>" (the name visually hidden, as the word in the
+                // sky names the page); phones show the whole title with "tours & trips" in the accent.
+                <>
+                  <span className={s.lowName}>{`${config.name} `}</span><span className={s.lowLead}>{lead}</span>{' '}
+                  <em>{rest.join(' ')}</em>
+                </>
+              ) : (
+                <>{`${config.name} `}<em>{config.heading.accentWords}</em></>
+              )}
+              {` ${config.heading.year}`}
             </h1>
             <p className={s.posterIntro}>{config.heroIntro}</p>
             <HeroSearch />
