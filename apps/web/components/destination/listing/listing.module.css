@@ -620,6 +620,8 @@
 .recolour[data-dest-text='dark']:not([data-dest-accent='white']) .leadText p:first-child { color: color-mix(in srgb, var(--dest-theme-accent) 60%, #fff); }
 .recolour[data-dest-accent='white'] .leadBtn { background: #fff; color: var(--dest-theme-accent-ink); }
 .recolour[data-dest-accent='white'] .leadBtn:hover { background: var(--dest-theme-tint); }
+/* theme.highlight (Kashmir): "decide" and "Not sure which trip?" in the pale highlight colour, no underline. */
+.recolour[data-dest-highlight] .leadTitle em { color: var(--dest-theme-highlight); text-decoration: none; }
 .recolour[data-dest-accent='white'] .search:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--dest-theme-primary) 45%, transparent); }
 /* theme.emptyInTintLine (Singapore): the "new trips" / no-results box's dashed border in the tint line. */
 .recolour[data-dest-empty='tint-line'] .empty { border-color: var(--dest-theme-tint-line); }

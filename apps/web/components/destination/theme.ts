@@ -96,6 +96,10 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
     style['--dest-badge-ink'] = t.onPrimary;
     style['--dest-cta-hover'] = t.tint;
   }
+  // theme.highlight (Kashmir): highlight words and small labels inside the coloured blocks (data-dest-highlight rules).
+  if (t.highlight) style['--dest-theme-highlight'] = t.highlight;
+  // theme.badgeBg (Kashmir): trip card badges in this colour with white text.
+  if (t.badgeBg) { style['--dest-badge-bg'] = t.badgeBg; style['--dest-badge-ink'] = t.onPrimary; }
   if (font) {
     style['--aj-sans'] = 'var(--dest-font)';
     style['--font-playfair'] = 'var(--dest-font)';
@@ -122,6 +126,7 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   if (standard && t.factsInPrimary) attrs['data-dest-facts'] = 'primary';
   if (standard && t.emptyInTintLine) attrs['data-dest-empty'] = 'tint-line';
   if (t.whiteAccent) attrs['data-dest-accent'] = 'white';
+  if (t.highlight) attrs['data-dest-highlight'] = 'on';
   if (t.textPrimary) attrs['data-dest-text'] = 'dark';
   if (standard && t.kickerLinePrimary) attrs['data-dest-kicker'] = 'primary';
   if (t.ornament) attrs['data-dest-ornament'] = t.ornament;

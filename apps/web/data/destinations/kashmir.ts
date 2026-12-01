@@ -129,6 +129,26 @@ export const kashmir: DestinationConfig = {
     motif: { name: 'chinar-leaf line', svg: MOTIF, size: 24 },
     heroShade: 0.6,
   },
+  // "Snow sky blue + white": the deep blue of the Gulmarg sky in the cover photo (public/kashmir.jpg) with snow white:
+  // the standard page recoloured (theme.layout 'standard': same sections, same order, same sizes), the cover and facts
+  // strip included. It takes over from the chinar-red accent above (the theme redefines --dest-accent and turns the
+  // heading motif off, theme.ts). The accent is white (whiteAccent, as on Malaysia): white buttons and step circles on
+  // the blue blocks, highlight words and small labels there in ice blue (theme.highlight); on white backgrounds the
+  // primary instead (best-time borders, eyebrow lines, trip card badges via theme.badgeBg). Contrast (WCAG 2.1): white
+  // on #1552A6 7.53:1, on #0D387A 11.27:1; #1552A6 on the page #FBFCFF 7.34:1, on the tint 6.76:1; #0D387A on white
+  // 11.27:1; ice blue #BFD9FF on #1552A6 5.23:1, on #0D387A 7.83:1. Text #14203A 15.78:1, muted #576279 5.97:1.
+  theme: {
+    primary: '#1552A6', primaryDark: '#0D387A', accent: '#FFFFFF', accentInk: '#0D387A', tint: '#EEF3FC', tintLine: '#CFDDF4', onPrimary: '#FFFFFF',
+    pageBg: '#FBFCFF', ink: '#14203A', muted: '#576279', line: '#E0E7F2', layout: 'standard', cover: true,
+    whiteAccent: true,
+    highlight: '#BFD9FF',
+    badgeBg: '#1552A6',
+    // The facts strip's labels in the primary and its border in the tint line; the "new trips" box's dashed border in
+    // the tint line; the short line before eyebrows in the primary.
+    factsInPrimary: true,
+    emptyInTintLine: true,
+    kickerLinePrimary: true,
+  },
   seo: {
     title: 'Kashmir Tour Packages 2026–27: Srinagar, Gulmarg, Pahalgam & More',
     description: 'Plan a Kashmir trip: a shikara ride on Dal Lake, Gulmarg’s meadows and snow, and Pahalgam’s Lidder valley, in packages our specialists customise.',

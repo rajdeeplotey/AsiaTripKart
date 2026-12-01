@@ -184,6 +184,9 @@
 [data-dest-text='dark'] .pillGreen { color: var(--dest-theme-text, var(--dest-theme-primary)); }
 [data-dest-accent='white'] .kickerGold { color: rgb(255 255 255 / .85); }
 [data-dest-accent='white'] .kickerGold::before { background: rgb(255 255 255 / .85); }
+/* theme.highlight (Kashmir): that block label in the pale highlight colour. */
+[data-dest-highlight] .kickerGold { color: var(--dest-theme-highlight); }
+[data-dest-highlight] .kickerGold::before { background: var(--dest-theme-highlight); }
 [data-dest-layout='standard'] .pill:not(.pillGreen, .pillAccent) { color: #4B5563; }
 
 /* The ornament row after a section heading (an empty element inside the heading): only a themed page with the star

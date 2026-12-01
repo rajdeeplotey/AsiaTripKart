@@ -318,6 +318,11 @@ export type DestinationTheme = {
    *  and buttons white with accentInk text, and their small body text solid white; the eyebrow line and the best-time
    *  cards' left border are in the primary; trip card badges in primaryDark with white text. */
   whiteAccent?: boolean;
+  /** With whiteAccent (Kashmir): the highlight words and small labels inside the coloured blocks in this colour (a pale
+   *  tint of the primary) instead of white with an underline. */
+  highlight?: string;
+  /** Badges on trip cards in this colour with onPrimary text (whiteAccent alone uses primaryDark). */
+  badgeBg?: string;
   /** 'star': eyebrows open with a small four-point star, section headings end in a row of eight-point stars, coloured
    *  blocks carry a faint eight-point-star lattice, and arch shapes are pointed (Dubai). */
   ornament?: 'star';
