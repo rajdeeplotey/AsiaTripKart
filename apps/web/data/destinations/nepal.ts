@@ -133,6 +133,23 @@ export const nepal: DestinationConfig = {
     onDark: '#8EC9F0',
     motif: { name: 'prayer-flag line', svg: MOTIF, size: 24 },
   },
+  // "Himalaya blue + sunlight": the clear blue of the mountain sky in the cover photo (public/nepal.jpg) with warm
+  // sunlight gold: the standard page recoloured (theme.layout 'standard': same sections, same order, same sizes), the
+  // cover bar and facts strip included. It takes over from the accent above (the theme redefines --dest-accent and turns
+  // the heading motif off, theme.ts). Contrast (WCAG 2.1): white on #1F64A8 6.09:1, on #15487A 9.38:1; #1F64A8 on the
+  // page #FBFDFF 5.98:1, on the tint 5.50:1; gold on #1F64A8 4.51:1, on #15487A 6.94:1; #2A1E08 on the gold 12.07:1.
+  // Gold is never text on the pale page. Text #14233A 15.47:1, muted #576579 5.81:1.
+  theme: {
+    primary: '#1F64A8', primaryDark: '#15487A', accent: '#FFD98A', accentInk: '#2A1E08', tint: '#EDF4FC', tintLine: '#CDDFF3', onPrimary: '#FFFFFF',
+    pageBg: '#FBFDFF', ink: '#14233A', muted: '#576579', line: '#E0E8F2', layout: 'standard', cover: true,
+    // The facts strip's labels in the primary and its border in the tint line; the "new trips" box's dashed border in
+    // the tint line; the short line before eyebrows in the primary.
+    factsInPrimary: true,
+    emptyInTintLine: true,
+    kickerLinePrimary: true,
+    // Headings (the cover title, section and block headings) in Mukta, 600, upright, -0.005em.
+    headingFont: 'mukta',
+  },
   seo: {
     title: 'Nepal Tour Packages 2026–27: Kathmandu, Pokhara, Chitwan & More',
     description: 'Plan a Nepal trip from India: Kathmandu’s temple squares and stupas, and Pokhara’s Phewa Lake beneath the Annapurnas, in packages our specialists customise.',

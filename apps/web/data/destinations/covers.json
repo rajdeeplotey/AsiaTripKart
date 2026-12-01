@@ -634,5 +634,58 @@
         "licence": "Unsplash License"
       }
     }
+  },
+  "nepal": {
+    "cover": {
+      "src": "/nepal.jpg",
+      "width": 4608,
+      "height": 2128,
+      "alt": "A green valley of rice terraces with a small village below forested hills, and the snow peaks of the Annapurna range with Machapuchare in the centre under a clear blue sky, near Pokhara, Nepal",
+      "caption": "Annapurna range, near Pokhara",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#2C5A3A",
+        "quality": 90,
+        "caption": true,
+        "whole": true,
+        "block": "linear-gradient(180deg, var(--dest-theme-primary), var(--dest-theme-primary-dark))",
+        "frost": {
+          "posSm": "50% 50%"
+        }
+      },
+      "credit": {
+        "photographer": "to be confirmed by owner",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/nepal.jpg)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner’s request; not used (the Machapuchare close-up hero)",
+      "src": "/images/destinations/nepal/hero.webp",
+      "width": 3840,
+      "height": 1372,
+      "alt": "The snow-covered, sharply pointed summit of Machapuchare (Fishtail) and its rocky ridges against a deep blue, cloudless sky, seen from Pokhara",
+      "caption": "Machapuchare, Pokhara",
+      "focal": {
+        "fx": 0.62,
+        "fy": 0.49988636363636374
+      },
+      "credit": {
+        "photographer": "Sanjeed Quazi",
+        "profile": "https://www.pexels.com/@sanjeed-quazi-50261515",
+        "source": "https://www.pexels.com/photo/majestic-machhapuchhre-mountain-in-nepal-39746326/",
+        "licence": "Pexels License"
+      }
+    }
   }
 }
