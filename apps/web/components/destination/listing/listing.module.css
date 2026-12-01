@@ -1506,3 +1506,9 @@
   .coverLine { display: none; }
   .heroPosterLowTitleOnly .posterKicker { display: none; }
 }
+/* … and on a narrow phone, where the heading face (Jost) breaks the title before the year, the year is on its own
+   line from the first paint, so the narrower fallback face (which fits the title on one line) does not move it when
+   the heading face arrives (no layout shift). */
+@media (max-width: 459.98px) {
+  .heroPosterLowTitleOnly .lowYear { display: block; }
+}

@@ -317,12 +317,13 @@ export function ListingHero({ d }: { d: DestinationData }) {
                 // sky names the page); phones show the whole title with "tours & trips" in the accent.
                 <>
                   <span className={s.lowName}>{`${config.name} `}</span><span className={s.lowLead}>{lead}</span>{' '}
-                  <em>{rest.join(' ')}</em>
+                  <em>{rest.join(' ')}</em>{` ${config.heading.year}`}
                 </>
               ) : (
-                <>{`${config.name} `}<em>{config.heading.accentWords}</em></>
+                // The year in its own span: Kashmir's phones put it on its own line from the first paint
+                // (listing.module.css .lowYear), so the heading face arriving does not move it.
+                <>{`${config.name} `}<em>{config.heading.accentWords}</em>{' '}<span className={s.lowYear}>{config.heading.year}</span></>
               )}
-              {` ${config.heading.year}`}
             </h1>
             <p className={s.posterIntro}>{config.heroIntro}</p>
             {/* low.actions false (Kashmir): no search bar and no buttons in the hero. */}
