@@ -99,6 +99,13 @@ export type ImageMeta = {
      *  in one row, the caption just above it. Phones: the photo at most 62vw high (posSm), then the bar's content (region
      *  label, title, intro, search bar, buttons) in a primary block. */
     frost?: { posSm: string };
+    /** Bhutan: nothing on the photo but the breadcrumb, the caption and one centred column (at most `width` px), its
+     *  bottom edge at `bottom` (a share of the cover's height) above the cover's bottom and at least 18px clear of the
+     *  facts strip: the H1 on one line ("<Name> <em>tours & trips</em> <year>", white, the accent words in the accent,
+     *  at `titleSize`, a CSS length), the search bar and the two buttons ("View all journeys" in the primary, the other a
+     *  white pill), 12px apart. No shade, no text shadow. The region label and the intro show on phones only, where the
+     *  column is a left-aligned primary block under the photo. */
+    low?: { width: number; bottom: number; titleSize: string };
     centreCol?: { top: number; width: number }; layer?: string; caption?: boolean; bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; fillScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;

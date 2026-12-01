@@ -1369,3 +1369,41 @@
   .heroPosterFrost .posterFrost .heroBtn:focus-visible { outline-color: #fff; }
 }
 @media (max-width: 479px) { .heroPosterFrost .posterFrost .searchPlaceholder { right: 16px; } }
+
+/* poster.low (Bhutan; ListingHero adds .heroPosterLow, with poster.firstScreen: Thailand's one-screen cover and facts
+   strip): nothing on the photo but the breadcrumb (white, no shadow), the caption (heroPosterCaptioned) and one centred
+   column, at most --cover-col-w wide, its bottom edge at --cover-col-bottom (a share of the cover's height) above the
+   cover's bottom edge and never closer than 18px to the facts strip (which overlaps the cover's last 32px). No shade,
+   no soft patch, no text shadow. In it, 12px apart: the H1 on one line (white, --cover-title-size, the heading face,
+   upright, "tours & trips" in the accent), the search bar (column width, 50px; "Search" in the primary) and the two
+   buttons ("View all journeys" in the primary with white text, "Help me plan my trip" a white pill). The region label
+   and the intro are for phones only. Phones (below 760px): the photo at its own shape, nothing on it; under it the
+   column as a left-aligned block (primary → primaryDark) with the label, the title (30px, may wrap), the intro, the
+   search bar and both buttons as white pills. */
+.heroPosterLow .posterWhole::after { display: none; }
+.heroPosterLow .posterCrumbs .crumbs ol { text-shadow: none; }
+.heroPosterLow .posterTag { text-shadow: none; }
+.heroPosterLow .posterTag::before { display: none; }
+.heroPosterLow .posterTag em { font-style: normal; color: var(--dest-theme-accent, var(--brand-gold)); }
+@media (min-width: 760px) {
+  .heroPosterLow .posterBox { bottom: max(var(--cover-col-bottom, 12%), calc(32px + 18px)); width: min(var(--cover-col-w, 600px), calc(100% - 32px)); gap: 12px; }
+  .heroPosterLow .posterKicker, .heroPosterLow .posterIntro { display: none; }
+  .heroPosterLow .posterTag { margin: 0; padding: 0; font-size: var(--cover-title-size, clamp(26px, 3vw, 42px)); line-height: 1.15; white-space: nowrap; color: #fff; }
+  .heroPosterLow .searchGo { background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; }
+  .heroPosterLow .searchGo:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+  .heroPosterLow .heroBtnPrimary { border: 1px solid transparent; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; box-shadow: none; }
+  .heroPosterLow .heroBtnPrimary:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+  .heroPosterLow .heroBtnGhost { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
+  .heroPosterLow .heroBtnGhost:hover { background: rgb(255 255 255 / .88); }
+}
+@media (max-width: 759.98px) {
+  .heroPosterLow .posterBox { justify-items: start; gap: 12px; padding: 20px 16px 24px; text-align: left; }
+  .heroPosterLow .posterKicker, .heroPosterLow .posterIntro { display: block; color: #fff; }
+  .heroPosterLow .posterIntro { max-width: none; font-size: 14px; line-height: 1.6; }
+  .heroPosterLow .posterTag { font-size: 30px; line-height: 1.15; white-space: normal; }
+  .heroPosterLow .search { border: 0; }
+  .heroPosterLow .heroActions { justify-content: flex-start; }
+  .heroPosterLow :is(.heroBtnPrimary, .heroBtnGhost) { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
+  .heroPosterLow :is(.heroBtnPrimary, .heroBtnGhost):hover { background: rgb(255 255 255 / .88); }
+  .heroPosterLow .heroBtn:focus-visible { outline-color: #fff; }
+}

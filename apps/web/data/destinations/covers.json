@@ -687,5 +687,60 @@
         "licence": "Pexels License"
       }
     }
+  },
+  "bhutan": {
+    "cover": {
+      "src": "/bhutan.jpg",
+      "width": 6240,
+      "height": 4160,
+      "alt": "The Tiger's Nest monastery, with white walls and red and gold roofs, built on a ledge of a sheer dark cliff above a forested valley under a blue sky, with pine branches hanging in at the top right, Paro, Bhutan",
+      "caption": "Tiger's Nest, Paro",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.34
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0.34
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#2C4A2A",
+        "quality": 90,
+        "pos": "50% 34%",
+        "firstScreen": true,
+        "caption": true,
+        "low": {
+          "width": 600,
+          "bottom": 0.12,
+          "titleSize": "clamp(26px, 3vw, 42px)"
+        }
+      },
+      "credit": {
+        "photographer": "to be confirmed by owner",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/bhutan.jpg)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner’s request; not used (the Punakha Dzong hero)",
+      "src": "/images/destinations/bhutan/hero.webp",
+      "width": 3840,
+      "height": 1372,
+      "alt": "Punakha Dzong, a large whitewashed fortress-monastery with tiered red and gold roofs, beside the Mo Chhu river among trees, with forested hills, blue sky and white clouds behind and a covered wooden bridge in the distance",
+      "caption": "Punakha Dzong",
+      "focal": {
+        "fx": 0.66,
+        "fy": 0.5
+      },
+      "credit": {
+        "photographer": "Pema Gyamtsho",
+        "profile": "https://unsplash.com/@pgyamtsho",
+        "source": "https://unsplash.com/photos/EG9Xtwx1NJM",
+        "licence": "Unsplash License"
+      }
+    }
   }
 }

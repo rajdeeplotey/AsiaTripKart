@@ -186,6 +186,13 @@ export function ListingHero({ d }: { d: DestinationData }) {
     // caption just above it (heroPosterFrost); phones: the photo cropped at posSm, then the bar's content in a block.
     const frost = left || mid || band || card ? undefined : pv?.frost;
     if (frost?.posSm) vars['--cover-pos-sm'] = frost.posSm;
+    // poster.low (Bhutan): one centred column low on the cover, nothing else on the photo (heroPosterLow).
+    const low = left || mid || band || card || frost ? undefined : pv?.low;
+    if (low) {
+      vars['--cover-col-w'] = `${low.width}px`;
+      vars['--cover-col-bottom'] = `${Math.round(low.bottom * 1000) / 10}%`;
+      vars['--cover-title-size'] = low.titleSize;
+    }
     // poster.screen (Maldives): the cover about one screen tall, the photo at a fixed object-position (heroPosterScreen).
     if (pv?.screen) { vars['--cover-h'] = pv.screen.height; vars['--cover-pos'] = pv.screen.pos; }
     // poster.layer (Vietnam): one flat colour over the whole photo (heroPosterLayer, desktop and tablet).
@@ -201,6 +208,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       band?.light && s.heroPosterBandLight,
       card && s.heroPosterCard,
       frost && s.heroPosterFrost,
+      low && s.heroPosterLow,
       mid && s.heroPosterMid,
       pv?.layer && s.heroPosterLayer,
       pv?.caption && s.heroPosterCaptioned,
@@ -230,7 +238,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
               (the band follows it; the card overlaps the photo, so the caption sits above it, listing.module.css). */}
           {(band || card) && pv?.caption && <p className={s.heroCredit}>{hero.caption}</p>}
         </div>
-        {!pv?.title && !col && !band && !card && !frost && (
+        {!pv?.title && !col && !band && !card && !frost && !low && (
           <h1 id="th-title" className={s.vh}>
             {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
           </h1>
@@ -265,6 +273,18 @@ export function ListingHero({ d }: { d: DestinationData }) {
               <HeroSearch />
               <HeroActions />
             </div>
+          </div>
+        ) : low ? (
+          // poster.low (Bhutan): the H1 on one line ("<Name> <em>tours & trips</em> <year>"), the search bar and the two
+          // buttons, centred low on the cover. The region label and the intro show on phones only.
+          <div className={s.posterBox}>
+            <p className={s.posterKicker}>{config.region}</p>
+            <h1 id="th-title" className={s.posterTag}>
+              {`${config.name} `}<em>{config.heading.accentWords}</em>{` ${config.heading.year}`}
+            </h1>
+            <p className={s.posterIntro}>{config.heroIntro}</p>
+            <HeroSearch />
+            <HeroActions />
           </div>
         ) : card ? (
           // poster.card (Malaysia): the region label, the H1 on one line ("<Name> <em>tours & trips</em> <year>") and the
