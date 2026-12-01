@@ -20,6 +20,8 @@
 [data-dest-layout='standard'][data-dest-heading='outfit'] .cardTitle { font-weight: 500; letter-spacing: -.01em; }
 /* Cambodia's heading face (Marcellus): its one weight, 400, upright, letter-spacing 0, never synthesised. */
 [data-dest-layout='standard'][data-dest-heading='marcellus'] .cardTitle { font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+/* Kashmir's heading face (Jost): 500, upright, letter-spacing 0. */
+[data-dest-layout='standard'][data-dest-heading='jost'] .cardTitle { font-weight: 500; letter-spacing: 0; }
 /* Nepal's heading face (Mukta): 600, upright, -0.005em. */
 [data-dest-layout='standard'][data-dest-heading='mukta'] .cardTitle { font-weight: 600; letter-spacing: -.005em; }
 /* Malaysia's heading face (Lexend): 500, upright, -0.01em, 6% smaller (Lexend is wide). */

@@ -148,6 +148,8 @@ export const kashmir: DestinationConfig = {
     factsInPrimary: true,
     emptyInTintLine: true,
     kickerLinePrimary: true,
+    // Headings (section and block headings, the phone title) in Jost, 500, upright, letter-spacing 0.
+    headingFont: 'jost',
   },
   seo: {
     title: 'Kashmir Tour Packages 2026–27: Srinagar, Gulmarg, Pahalgam & More',

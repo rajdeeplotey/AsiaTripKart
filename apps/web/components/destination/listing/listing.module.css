@@ -588,6 +588,12 @@
 @media (min-width: 481px) and (max-width: 489.98px) {
   .recolour[data-dest-heading='marcellus'] .empty h3 { font-size: calc(1.5rem - 2px); }
 }
+/* Kashmir's heading face (Jost): 500, upright, letter-spacing 0 (the phone title too). */
+.recolour[data-dest-heading='jost'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .heroPosterLow .posterTag) { font-weight: 500; letter-spacing: 0; }
+/* … where "Where you'll go" would take one more line than with the serif (397–398px), 2px smaller (the owner's limit). */
+@media (min-width: 397px) and (max-width: 398.98px) {
+  .recolour[data-dest-heading='jost'] .whereTitle { font-size: calc(1.35rem - 2px); }
+}
 /* Nepal's heading face (Mukta): 600, upright, -0.005em (the cover title too, at clamp(20px, 2vw, 27px) on the bar). */
 .recolour[data-dest-heading='mukta'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .posterFrostTitle) { font-weight: 600; letter-spacing: -.005em; }
 @media (min-width: 760px) {

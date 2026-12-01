@@ -168,6 +168,8 @@
 [data-dest-layout='standard'][data-dest-heading='outfit'] .h2 { font-weight: 500; letter-spacing: -.01em; }
 /* Cambodia's heading face (theme.headingFont 'marcellus'): its one weight, 400, upright, letter-spacing 0, never synthesised. */
 [data-dest-layout='standard'][data-dest-heading='marcellus'] .h2 { font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+/* Kashmir's heading face (theme.headingFont 'jost'): 500, upright, letter-spacing 0. */
+[data-dest-layout='standard'][data-dest-heading='jost'] .h2 { font-weight: 500; letter-spacing: 0; }
 /* Nepal's heading face (theme.headingFont 'mukta'): 600, upright, -0.005em. */
 [data-dest-layout='standard'][data-dest-heading='mukta'] .h2 { font-weight: 600; letter-spacing: -.005em; }
 /* theme.kickerLinePrimary (Cambodia, Nepal): the short line before eyebrows in the primary (the label on a coloured
