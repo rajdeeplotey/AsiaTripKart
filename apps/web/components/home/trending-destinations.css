@@ -260,7 +260,8 @@
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .td-card:hover { transform: translateY(-6px); }
-  .td-card:hover .td-img { transform: scale(1.03); }
+  /* 1.03 around the name line (--td-line), composed with the photo's own zoom and shift: no jump when it starts. */
+  .td-card:hover .td-img { transform: translateY(calc(var(--td-ty, 0%) * 1.03 - 0.03 * var(--td-line, 22%))) scale(calc(var(--td-k, 1) * 1.03)); }
 }
 
 .td-photo {
@@ -273,21 +274,29 @@
   background: var(--line);
 }
 
-/* No filters or resting transforms on the photo: cover, anchored to the top so the lettering zone is never cropped.
-   Same box and position on every card, no per-card offsets: the lettered posters are shifted in the files instead, so
-   every name's top edge sits at Thailand's height. The hover zoom grows from 22% down, about where the names sit, so
-   they barely move; with reduced motion there is no zoom (the hover rule above only applies with no-preference). */
+/* No filters on the photo: cover, never stretched. Each lettered photo gets its own small zoom and shift (below) so its
+   name's centre sits on one line across the row; the hover zoom grows from that line, so the names barely move; with
+   reduced motion there is no zoom (the hover rule above only applies with no-preference). */
 .td-img {
   object-fit: cover;
   object-position: center top;
-  transform-origin: 50% 22%;
+  /* The lettered name on one line across the row: each photo's zoom (--td-k) and shift (--td-ty, a share of the box's
+     height) come from its measured name centre (data/trending.ts nameCentre, TrendingDestinations.tsx nameFit), scaled
+     from the top edge. Without them the photo sits as before (no zoom, no shift). --td-line is the line itself, the
+     point the hover zoom grows from (22%, as before, for a card without nameCentre). */
+  --td-line: 22%;
+  transform-origin: 50% 0;
+  transform: translateY(var(--td-ty, 0%)) scale(var(--td-k, 1));
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+.td-card.is-poster .td-img { --td-line: 13%; }
 /* The owner's enhanced portrait photos (titleInImage: the name is printed in the picture): centred, never moved or
    scaled to fit the arch. */
 .td-card.is-poster .td-img { object-position: 50% 50%; }
+/* Reduced motion: no transition and no hover zoom (the hover rule above only applies with no-preference); the photo
+   keeps its position, which is not motion. */
 @media (prefers-reduced-motion: reduce) {
-  .td-img { transition: none; transform: none; }
+  .td-img { transition: none; }
 }
 
 .td-shade {

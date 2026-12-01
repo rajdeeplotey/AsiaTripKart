@@ -519,6 +519,25 @@ const TrendingHeader = memo(function TrendingHeader() {
   );
 });
 
+/**
+ * The line every lettered name is centred on, as a share of the card's height (all sizes: the photo box is always
+ * 1 : 1.45). The 3:4 photos fill the box's height exactly (no slack for object-position), so a name moves only with a
+ * zoom: up (the photo scaled from its top and lifted so its bottom edge stays on the box's bottom edge) costs
+ * (1 - line) / (1 - centre); down costs line / centre. The line sits at 13%, just under the highest names (Cambodia
+ * 12.0%, Maldives 12.5%, Nepal 12.8%): the largest zoom stays about 1.08 either way (Cambodia down 1.085, Thailand up
+ * 1.07), and the wide names (Singapore, South Korea, Uzbekistan) keep clear of the arch, which narrows towards the top.
+ */
+const NAME_LINE = 0.13;
+
+/** Zoom (k) and vertical shift (ty, a share of the box's height) that put a name centred at `centre` on NAME_LINE, the
+ *  photo always covering the box: scale from the top edge, then shift (see .td-img in trending-destinations.css). */
+function nameFit(centre: number | undefined) {
+  if (centre === undefined) return null;
+  // 0.3% more than the exact fit, so a photo whose bottom edge would land exactly on the box's never leaves a hairline.
+  const k = (centre > NAME_LINE ? (1 - NAME_LINE) / (1 - centre) : NAME_LINE / centre) * 1.003;
+  return { k, ty: NAME_LINE - k * centre };
+}
+
 /** Names longer than this many letters are scaled down so they always fit the card width. */
 const NAME_FIT_CHARS = 9;
 
@@ -547,6 +566,9 @@ function CardName({ d }: { d: TrendingDestination }) {
 
 function Card({ d, rank, keyOn, onPoint }: { d: TrendingDestination; rank: number; keyOn: boolean; onPoint: () => void }) {
   const price = formatINR(d.priceFrom);
+  // The lettered name on the shared line (NAME_LINE): the photo's zoom and shift as CSS variables for .td-img.
+  const fit = nameFit(d.nameCentre);
+  const fitStyle = fit ? ({ '--td-k': fit.k.toFixed(4), '--td-ty': `${(fit.ty * 100).toFixed(3)}%` } as React.CSSProperties) : undefined;
   return (
     // Mouse only (touch taps also fire mouseenter, which would leave a ring behind on phones).
     <li className="td-item" onPointerEnter={(e) => { if (e.pointerType === 'mouse') onPoint(); }}>
@@ -567,6 +589,7 @@ function Card({ d, rank, keyOn, onPoint }: { d: TrendingDestination; rank: numbe
             loading={rank <= 5 ? 'eager' : 'lazy'}
             decoding="async"
             className="td-img object-cover"
+            style={fitStyle}
           />
           <span className="td-shade" />
           <div className="td-body">
