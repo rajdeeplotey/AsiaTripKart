@@ -135,6 +135,22 @@ export const bhutan: DestinationConfig = {
     onDark: '#F4B03C',
     motif: { name: 'dzong window line', svg: MOTIF, size: 24 },
   },
+  // "Pine forest + gold": the green of the pine slopes around Tiger's Nest in the cover photo (public/bhutan.jpg) with
+  // the gold of the monastery roofs: the standard page recoloured (theme.layout 'standard': same sections, same order,
+  // same sizes), the cover column and facts strip included. It takes over from the saffron accent above (the theme
+  // redefines --dest-accent and turns the heading motif off, theme.ts). Close to Vietnam's green and to the months
+  // chart's "peak" green (accepted; the chart keeps its colours). Contrast (WCAG 2.1): white on #2C5A3A 7.98:1, on
+  // #1D4029 11.55:1; #2C5A3A on the page #FBFEFC 7.86:1, on the tint 7.25:1; gold on #2C5A3A 4.92:1, on #1D4029
+  // 7.12:1; #2A1D06 on the gold 10.13:1. Gold is never text on the pale page. Text #16281C 15.27:1, muted #57695C 5.78:1.
+  theme: {
+    primary: '#2C5A3A', primaryDark: '#1D4029', accent: '#F6C453', accentInk: '#2A1D06', tint: '#EEF6F0', tintLine: '#CFE4D5', onPrimary: '#FFFFFF',
+    pageBg: '#FBFEFC', ink: '#16281C', muted: '#57695C', line: '#E0EBE3', layout: 'standard', cover: true,
+    // The facts strip's labels in the primary and its border in the tint line; the "new trips" box's dashed border in
+    // the tint line; the short line before eyebrows in the primary.
+    factsInPrimary: true,
+    emptyInTintLine: true,
+    kickerLinePrimary: true,
+  },
   seo: {
     title: 'Bhutan Tour Packages 2026–27: Thimphu, Punakha, Paro & More',
     description: 'Plan a Bhutan trip from India: Thimphu’s Tashichho Dzong, Punakha Dzong where two rivers meet and the Tiger’s Nest hike in Paro, in packages we customise.',
