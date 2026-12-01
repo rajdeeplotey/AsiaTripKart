@@ -193,6 +193,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       vars['--cover-col-w'] = `${low.width}px`;
       vars['--cover-col-bottom'] = `${Math.round(low.bottom * 1000) / 10}%`;
       vars['--cover-title-size'] = low.titleSize;
+      if (low.maxBottom) vars['--cover-col-max-bottom'] = low.maxBottom;
       if (low.searchH) vars['--cover-search-h'] = `${low.searchH}px`;
       if (low.hSm) vars['--cover-h-sm'] = low.hSm;
       if (low.posSm) vars['--cover-pos-sm'] = low.posSm;
@@ -200,7 +201,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
     // poster.word (Kerala): the big word in the sky and the masked foreground copy of the photo (coverWord, coverFg).
     const word = pv?.word;
     if (word) {
-      vars['--word-top'] = `${Math.round(word.top * 1000) / 10}%`;
+      vars['--word-top'] = word.top;
       vars['--word-size'] = word.size;
       vars['--word-top-sm'] = word.topSm;
       vars['--word-size-sm'] = word.sizeSm;

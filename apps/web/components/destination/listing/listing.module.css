@@ -1407,7 +1407,7 @@
 .heroPosterLow .posterTag::before { display: none; }
 .heroPosterLow .posterTag em { font-style: normal; color: var(--dest-theme-accent, var(--brand-gold)); }
 @media (min-width: 760px) {
-  .heroPosterLow .posterBox { bottom: max(var(--cover-col-bottom, 12%), calc(32px + 18px)); width: min(var(--cover-col-w, 600px), calc(100% - 32px)); gap: 12px; }
+  .heroPosterLow .posterBox { bottom: max(min(var(--cover-col-bottom, 12%), var(--cover-col-max-bottom, 100%)), calc(32px + 18px)); width: min(var(--cover-col-w, 600px), calc(100% - 32px)); gap: 12px; }
   .heroPosterLow .posterKicker, .heroPosterLow .posterIntro { display: none; }
   .heroPosterLow .posterTag { margin: 0; padding: 0; font-size: var(--cover-title-size, clamp(26px, 3vw, 42px)); line-height: 1.15; white-space: nowrap; color: #fff; }
   .heroPosterLow .searchGo { background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; }
@@ -1428,7 +1428,9 @@
   .heroPosterLow :is(.heroBtnPrimary, .heroBtnGhost):hover { background: rgb(255 255 255 / .88); }
   .heroPosterLow .heroBtn:focus-visible { outline-color: #fff; }
 }
-/* poster.low options (Kerala): --cover-search-h, the search bar's height on desktop; tagline (.lowName / .lowLead), the
+/* poster.low options (Kerala): --cover-col-max-bottom, the highest the column's bottom may sit (low.maxBottom; on a
+   short window the column moves down, never closer than 18px to the facts strip, to keep 24px clear of the cover word);
+   --cover-search-h, the search bar's height on desktop; tagline (.lowName / .lowLead), the
    name visually hidden on desktop and "Tours & trips" capitalised, phones the whole title with "tours & trips" in the
    accent; heroPosterLowCrop, phones: the photo --cover-h-sm high at --cover-pos-sm. */
 @media (min-width: 760px) {
