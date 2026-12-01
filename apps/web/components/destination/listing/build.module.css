@@ -138,6 +138,14 @@
 [data-dest-layout='standard'][data-dest-heading='philosopher'] .title em { font-style: italic; }
 /* The Maldives' heading face (Tenor Sans): its one weight, 400, upright, never synthesised. */
 [data-dest-layout='standard'][data-dest-heading='tenor-sans'] .title { font-weight: 400; font-synthesis: none; }
+/* Bhutan (Tenor Sans, wider than the serif): 2px smaller where the title would take one more line than before (keyed
+   on the page, as the Maldives share the face). */
+@media (max-width: 366.98px), (min-width: 568px) and (max-width: 601.98px) {
+  [data-dest-page='bhutan'] .title { font-size: calc(1.7rem - 2px); }
+}
+@media (min-width: 641px) and (max-width: 671.98px), (min-width: 1162px) and (max-width: 1213.98px) {
+  [data-dest-page='bhutan'] .title { font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px); }
+}
 /* Sri Lanka's heading face (Outfit): 500, upright, -0.01em, at the serif's size. */
 [data-dest-layout='standard'][data-dest-heading='outfit'] .title { font-weight: 500; letter-spacing: -.01em; }
 /* Cambodia's heading face (Marcellus): its one weight, 400, upright, letter-spacing 0, never synthesised. */

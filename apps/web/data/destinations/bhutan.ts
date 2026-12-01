@@ -150,6 +150,9 @@ export const bhutan: DestinationConfig = {
     factsInPrimary: true,
     emptyInTintLine: true,
     kickerLinePrimary: true,
+    // Headings (the cover title, section and block headings) in Tenor Sans (the Maldives' instance), 400, upright,
+    // letter-spacing 0.
+    headingFont: 'tenor-sans',
   },
   seo: {
     title: 'Bhutan Tour Packages 2026–27: Thimphu, Punakha, Paro & More',

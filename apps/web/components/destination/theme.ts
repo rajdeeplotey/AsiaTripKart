@@ -117,6 +117,8 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   if (standard && t.line) style['--line'] = t.line;
   const attrs: Record<string, string> = {};
   if (standard) attrs['data-dest-layout'] = 'standard';
+  // The page's slug, for the few size tunings that belong to one page only (two pages may share a heading face).
+  if (standard) attrs['data-dest-page'] = config.slug;
   if (standard && t.factsInPrimary) attrs['data-dest-facts'] = 'primary';
   if (standard && t.emptyInTintLine) attrs['data-dest-empty'] = 'tint-line';
   if (t.whiteAccent) attrs['data-dest-accent'] = 'white';

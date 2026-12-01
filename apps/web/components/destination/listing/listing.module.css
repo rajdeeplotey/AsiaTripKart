@@ -529,7 +529,28 @@
 .recolour[data-dest-heading='philosopher'] :is(.whereTitle, .leadTitle, .tip h3, .why h3) { font-weight: 700; }
 .recolour[data-dest-heading='philosopher'] .leadTitle em { font-style: italic; }
 /* The Maldives' heading face (Tenor Sans): its one weight, 400, upright, never synthesised (the cover title too). */
-.recolour[data-dest-heading='tenor-sans'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .posterTitle) { font-weight: 400; font-synthesis: none; }
+.recolour[data-dest-heading='tenor-sans'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .posterTitle, .heroPosterLow .posterTag) { font-weight: 400; font-synthesis: none; }
+/* Bhutan (Tenor Sans, wider than the serif): in the width ranges where a heading would take one more line than before it
+   is 2px smaller (the owner's limit) and keeps its line count (measured at 360–1920px against the serif). Keyed on the
+   page, as the Maldives share the face. */
+@media (min-width: 1279px), (min-width: 768px) and (max-width: 818.98px) {
+  .recolour[data-dest-page='bhutan'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
+}
+@media (max-width: 364.98px) {
+  .recolour[data-dest-page='bhutan'] :global(#best-time-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+}
+@media (min-width: 371px) and (max-width: 398.98px) {
+  .recolour[data-dest-page='bhutan'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+}
+@media (min-width: 488px) and (max-width: 532.98px) {
+  .recolour[data-dest-page='bhutan'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+}
+@media (min-width: 397px) and (max-width: 408.98px) {
+  .recolour[data-dest-page='bhutan'] .whereTitle { font-size: calc(1.35rem - 2px); }
+}
+@media (min-width: 768px) and (max-width: 806.98px) {
+  .recolour[data-dest-page='bhutan'] .tip h3 { font-size: 13px; }
+}
 .recolour .heroPosterFull .posterTag { letter-spacing: 0; }
 /* Singapore's heading face (Plus Jakarta Sans): 600, upright, letter-spacing -0.01em, the "new trips" box's title too. */
 .recolour[data-dest-heading='plus-jakarta-sans'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 600; letter-spacing: -.01em; }
