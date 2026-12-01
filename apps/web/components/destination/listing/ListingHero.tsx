@@ -208,6 +208,10 @@ export function ListingHero({ d }: { d: DestinationData }) {
       vars['--cover-mask'] = `url("${word.mask}")`;
       if (word.fill) vars['--word-fill'] = word.fill;
       if (word.spacing) vars['--word-spacing'] = word.spacing;
+      if (word.lineHeight) vars['--word-lh'] = String(word.lineHeight);
+      if (word.headingWeight) vars['--word-weight'] = String(word.headingWeight);
+      if (word.lineTop) vars['--line-top'] = word.lineTop;
+      if (word.lineAmp) vars['--line-amp'] = word.lineAmp;
     }
     // poster.captionInk (Kashmir): the caption in dark ink (it sits on snow).
     if (pv?.captionInk) vars['--caption-ink'] = pv.captionInk;
@@ -259,7 +263,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
             <>
               {/* poster.word (Kerala): the word in the sky (decoration), then the same photo again, masked to its
                   foreground (same file, size and position), so the ridges pass in front of the letters. */}
-              <p className={`${s.coverWord} ${anton.className}`} aria-hidden="true">{word.text}</p>
+              {/* word.headingWeight (Turkey): the page's heading face (--dest-heading-font) instead of Anton. */}
+              <p className={word.headingWeight ? `${s.coverWord} ${s.coverWordHeading}` : `${s.coverWord} ${anton.className}`} aria-hidden="true">{word.text}</p>
               <Image src={hero.src} alt="" fill quality={pv?.quality ?? 90} sizes="100vw" className={`${s.posterWholeImg} ${s.coverFg}`} aria-hidden="true" />
             </>
           )}
@@ -269,7 +274,11 @@ export function ListingHero({ d }: { d: DestinationData }) {
         </div>
         {/* poster.word.line (Kashmir): the small line above everything at the top of the cover (decoration; the H1 carries
             the same words). */}
-        {word?.line && <p className={s.coverLine} aria-hidden="true">{`${config.heading.accentWords} ${config.heading.year}`}</p>}
+        {word?.line && (
+          <p className={s.coverLine} aria-hidden="true">
+            {`${config.heading.accentWords} ${config.heading.year}`.split('&').flatMap((part, i) => (i ? [<span key={i} className={s.coverLineAmp}>&amp;</span>, part] : [part]))}
+          </p>
+        )}
         {!pv?.title && !col && !band && !card && !frost && !low && (
           <h1 id="th-title" className={s.vh}>
             {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}

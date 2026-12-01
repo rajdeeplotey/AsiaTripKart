@@ -1468,7 +1468,7 @@
 .coverWord {
   position: absolute; left: 50%; top: var(--word-top, 4%); width: max-content; margin: 0; padding-left: var(--word-spacing, .05em);
   transform: translateX(-50%);
-  font-size: var(--word-size, 19vw); font-weight: 400; line-height: 1; letter-spacing: var(--word-spacing, .05em); text-align: center;
+  font-size: var(--word-size, 19vw); font-weight: 400; line-height: var(--word-lh, 1); letter-spacing: var(--word-spacing, .05em); text-align: center;
   text-transform: uppercase; white-space: nowrap; color: transparent;
   background-image: var(--word-fill, linear-gradient(180deg, #06245A 0%, #0C3F86 40%, transparent 96%));
   -webkit-background-clip: text; background-clip: text;
@@ -1495,7 +1495,7 @@
    low.hideTitle (.heroPosterLowTitleOnly): on desktop the H1 is screen-reader-only (nothing of the column shows on the
    photo); on phones the block holds the title and the intro only (no region label). */
 .coverLine {
-  position: absolute; left: 50%; top: 3%; z-index: 1; margin: 0; padding-left: .42em; transform: translateX(-50%);
+  position: absolute; left: 50%; top: var(--line-top, 3%); z-index: 1; margin: 0; padding-left: .42em; transform: translateX(-50%);
   font-family: var(--aj-sans), var(--font-body); font-size: clamp(12px, 1vw, 16px); font-weight: 600; line-height: 1.2;
   letter-spacing: .42em; text-transform: uppercase; white-space: nowrap; color: #fff; text-shadow: none; pointer-events: none;
 }
@@ -1512,3 +1512,7 @@
 @media (max-width: 459.98px) {
   .heroPosterLowTitleOnly .lowYear { display: block; }
 }
+/* word.headingWeight (Turkey): the cover word in the page's heading face (El Messiri) at that weight, not Anton;
+ word.lineAmp: the small line's "&" in the accent gold. */
+.coverWordHeading { font-family: var(--dest-heading-font), var(--font-display); font-weight: var(--word-weight, 700); font-synthesis: none; }
+.coverLineAmp { color: var(--line-amp, inherit); }

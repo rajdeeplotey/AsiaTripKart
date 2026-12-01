@@ -1,4 +1,4 @@
-import { Be_Vietnam_Pro, Jost, Lexend, Marcellus, Mukta, Outfit, Philosopher, Plus_Jakarta_Sans, Reem_Kufi, Sarabun, Tenor_Sans, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Be_Vietnam_Pro, El_Messiri, Jost, Lexend, Marcellus, Mukta, Outfit, Philosopher, Plus_Jakarta_Sans, Reem_Kufi, Sarabun, Tenor_Sans, Zen_Kaku_Gothic_New } from 'next/font/google';
 import type { DestinationConfig, DestinationTheme } from '@/data/destinations/types';
 import { TRIP_PAGE_COLOURS, TRIP_PAGE_HEADING_FONT } from '@/data/destinations/trip-page-theme';
 import s from './listing/listing.module.css';
@@ -34,7 +34,9 @@ const marcellus = Marcellus({ weight: '400', subsets: ['latin'], display: 'swap'
 const mukta = Mukta({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
 // Jost: Kashmir's headings, 500, upright, letter-spacing 0 (latin subset).
 const jost = Jost({ weight: ['500', '600'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
-const HEADING_FONTS = { jost, 'reem-kufi': reemKufi, sarabun, 'be-vietnam-pro': beVietnamPro, philosopher, 'tenor-sans': tenorSans, 'plus-jakarta-sans': plusJakartaSans, lexend, outfit, marcellus, mukta } as const;
+// El Messiri: Turkey's headings (600, about 6% larger) and its cover word (700), upright (latin subset).
+const elMessiri = El_Messiri({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
+const HEADING_FONTS = { 'el-messiri': elMessiri, jost, 'reem-kufi': reemKufi, sarabun, 'be-vietnam-pro': beVietnamPro, philosopher, 'tenor-sans': tenorSans, 'plus-jakarta-sans': plusJakartaSans, lexend, outfit, marcellus, mukta } as const;
 
 /** What the themed wrapper (and dialogs opened from it, which render in a portal) carry: a class, CSS variables and
  *  data attributes (data-dest-ornament for the star ornaments and pointed arches, data-dest-heading for a heading face). */

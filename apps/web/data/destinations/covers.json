@@ -880,5 +880,79 @@
         "licence": "Pexels License"
       }
     }
+  },
+  "turkey": {
+    "cover": {
+      "src": "/turkey.jpg",
+      "width": 5616,
+      "height": 3744,
+      "alt": "Hagia Sophia in Istanbul in sunlight: the large grey-blue dome with a gold finial, salmon and orange walls with a great arched window wall, two pale stone minarets on the left, a thin grey and a red-brick minaret on the right, autumn trees below and a deep blue-green sky, Turkey",
+      "caption": "Hagia Sophia, Istanbul",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.42
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0.42
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#12506B",
+        "quality": 90,
+        "pos": "50% 42%",
+        "firstScreen": true,
+        "caption": true,
+        "low": {
+          "width": 640,
+          "bottom": 0.12,
+          "titleSize": "clamp(22px, 2.3vw, 34px)",
+          "actions": false,
+          "hideTitle": true,
+          "hSm": "67vw",
+          "posSm": "50% 42%"
+        },
+        "word": {
+          "text": "TURKEY",
+          "mask": "/turkey-hagia-sophia-foreground-mask.png",
+          "top": "8%",
+          "size": "14.5vw",
+          "topSm": "4vw",
+          "sizeSm": "20vw",
+          "fill": "linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,.82) 42%, transparent 94%)",
+          "spacing": ".04em",
+          "line": true,
+          "headingWeight": 700,
+          "lineHeight": 1.1,
+          "lineTop": "4.2%",
+          "lineAmp": "#FFD98A"
+        }
+      },
+      "credit": {
+        "photographer": "to be confirmed by owner",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/turkey.jpg)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner’s request; not used (the Cappadocia balloons hero)",
+      "src": "/images/destinations/turkey/hero.webp",
+      "width": 3840,
+      "height": 1372,
+      "alt": "Dozens of hot-air balloons rising at sunrise over the eroded rock valleys and fairy chimneys around Göreme, Cappadocia, with a flat-topped ridge and distant mountains under a clear blue-to-peach sky",
+      "caption": "Cappadocia",
+      "focal": {
+        "fx": 0.62,
+        "fy": 0.49977283053157656
+      },
+      "credit": {
+        "photographer": "Sena",
+        "profile": "https://www.pexels.com/@sena-1959966536",
+        "source": "https://www.pexels.com/photo/vibrant-hot-air-balloons-over-cappadocia-landscape-30370450/",
+        "licence": "Pexels License"
+      }
+    }
   }
 }

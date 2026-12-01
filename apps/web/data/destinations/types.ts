@@ -136,6 +136,13 @@ export type ImageMeta = {
       /** Kashmir: a small line above everything, centred at the cover's top (3% of its height): "<accent words> <year>"
        *  in capitals, the site's sans, white (desktop and tablet only). */
       line?: boolean;
+      /** Turkey: the word in the page's heading face (theme.headingFont) at this weight instead of Anton. */
+      headingWeight?: number;
+      /** The word's line-height (1 when left out). */
+      lineHeight?: number;
+      /** The small line's top (a share of the cover's height; 3% when left out) and the colour of its "&" (Turkey: the
+       *  accent gold; white when left out). */
+      lineTop?: string; lineAmp?: string;
     };
     /** The caption's colour (white when left out; Kashmir: dark ink, as it sits on snow). */
     captionInk?: string;
@@ -284,7 +291,7 @@ export type DestinationTheme = {
   /** Typeface for headings only (section and block headings, the cover tagline); body, buttons and forms keep the
    *  site's sans. Weight 600, upright; 'philosopher' (Bali): weight 700, the accent words in its italic; 'tenor-sans'
    *  (Maldives): its one weight, 400, upright, never synthesised bold or italic. */
-  headingFont?: 'reem-kufi' | 'sarabun' | 'be-vietnam-pro' | 'philosopher' | 'tenor-sans' | 'plus-jakarta-sans' | 'lexend' | 'outfit' | 'marcellus' | 'mukta' | 'jost';
+  headingFont?: 'reem-kufi' | 'sarabun' | 'be-vietnam-pro' | 'philosopher' | 'tenor-sans' | 'plus-jakarta-sans' | 'lexend' | 'outfit' | 'marcellus' | 'mukta' | 'jost' | 'el-messiri';
   /** Borders on tint panels and the heading ornament row (a shade between tint and accent). */
   tintLine?: string;
   /** The page background (cards stay white); the site's cream when left out. */
