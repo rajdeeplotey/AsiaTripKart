@@ -809,5 +809,76 @@
         "licence": "Pexels License"
       }
     }
+  },
+  "kashmir": {
+    "cover": {
+      "src": "/kashmir.jpg",
+      "width": 3840,
+      "height": 1371,
+      "alt": "A red gondola cabin of the Gulmarg gondola hanging from its cables against a deep blue sky with white clouds, above snow-covered mountains with dark pine trees, a second small red cabin and a chairlift, Kashmir",
+      "caption": "Gulmarg gondola, Kashmir",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalSm": {
+        "fx": 0.52,
+        "fy": 0
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#1552A6",
+        "quality": 90,
+        "pos": "50% 50%",
+        "whole": true,
+        "caption": true,
+        "captionInk": "#14203A",
+        "low": {
+          "width": 640,
+          "bottom": 0.12,
+          "titleSize": "clamp(22px, 2.3vw, 34px)",
+          "actions": false,
+          "hideTitle": true,
+          "hSm": "67vw",
+          "posSm": "52% 0%"
+        },
+        "word": {
+          "text": "KASHMIR",
+          "mask": "/kashmir-gondola-foreground-mask.png",
+          "top": "7%",
+          "size": "11vw",
+          "topSm": "4vw",
+          "sizeSm": "19vw",
+          "fill": "linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,.82) 42%, transparent 94%)",
+          "spacing": ".06em",
+          "line": true
+        }
+      },
+      "credit": {
+        "photographer": "to be confirmed by owner",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/kashmir.jpg); source and licence unknown",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner’s request; not used",
+      "src": "/images/destinations/kashmir/hero.webp",
+      "width": 3840,
+      "height": 1372,
+      "alt": "Snow-covered slopes of the Apharwat range above dark, snow-dusted fir forest in Gulmarg, with a smooth snowfield and a few small trees in the foreground under a pale, partly cloudy sky",
+      "caption": "Gulmarg in winter",
+      "focal": {
+        "fx": 0.68,
+        "fy": 0.5
+      },
+      "credit": {
+        "photographer": "Iqbal farooz",
+        "profile": "https://www.pexels.com/@wanderinglenses",
+        "source": "https://www.pexels.com/photo/snowy-mountain-view-in-gulmarg-kashmir-30750204/",
+        "licence": "Pexels License"
+      }
+    }
   }
 }

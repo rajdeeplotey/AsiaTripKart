@@ -115,6 +115,11 @@ export type ImageMeta = {
       maxBottom?: string;
       /** The search bar's height on desktop, px (50 when left out). */
       searchH?: number;
+      /** false (Kashmir): no search bar and no buttons in the hero, on desktop or phones. */
+      actions?: false;
+      /** Kashmir: the H1 is screen-reader-only on desktop (the cover word names the page) and the visible title of the
+       *  phones' block, which then holds only the title and the intro (no region label). */
+      hideTitle?: boolean;
       /** Phones: the photo's height (a CSS length; its own shape when left out) and object-position. */
       hSm?: string; posSm?: string;
     };
@@ -123,7 +128,17 @@ export type ImageMeta = {
      *  tall the cover is), `size` high (a CSS length), filled with a deep blue that fades out
      *  towards its bottom; over it a second copy of the photo masked with `mask` (a PNG of the photo's shape, transparent
      *  where the photo shows sky), so the ridges pass in front of the letters. Phones: `topSm` / `sizeSm`. */
-    word?: { text: string; mask: string; top: string; size: string; topSm: string; sizeSm: string };
+    word?: {
+      text: string; mask: string; top: string; size: string; topSm: string; sizeSm: string;
+      /** The fill inside the letters (a CSS gradient; Kerala's deep blue fade when left out) and the letter-spacing
+       *  (also the left padding that keeps the word optically centred; .05em when left out). */
+      fill?: string; spacing?: string;
+      /** Kashmir: a small line above everything, centred at the cover's top (3% of its height): "<accent words> <year>"
+       *  in capitals, the site's sans, white (desktop and tablet only). */
+      line?: boolean;
+    };
+    /** The caption's colour (white when left out; Kashmir: dark ink, as it sits on snow). */
+    captionInk?: string;
     centreCol?: { top: number; width: number }; layer?: string; caption?: boolean; bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; fillScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;

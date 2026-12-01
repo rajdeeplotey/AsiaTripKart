@@ -206,7 +206,11 @@ export function ListingHero({ d }: { d: DestinationData }) {
       vars['--word-top-sm'] = word.topSm;
       vars['--word-size-sm'] = word.sizeSm;
       vars['--cover-mask'] = `url("${word.mask}")`;
+      if (word.fill) vars['--word-fill'] = word.fill;
+      if (word.spacing) vars['--word-spacing'] = word.spacing;
     }
+    // poster.captionInk (Kashmir): the caption in dark ink (it sits on snow).
+    if (pv?.captionInk) vars['--caption-ink'] = pv.captionInk;
     // poster.screen (Maldives): the cover about one screen tall, the photo at a fixed object-position (heroPosterScreen).
     if (pv?.screen) { vars['--cover-h'] = pv.screen.height; vars['--cover-pos'] = pv.screen.pos; }
     // poster.layer (Vietnam): one flat colour over the whole photo (heroPosterLayer, desktop and tablet).
@@ -224,6 +228,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       frost && s.heroPosterFrost,
       low && s.heroPosterLow,
       low?.hSm && s.heroPosterLowCrop,
+      low?.hideTitle && s.heroPosterLowTitleOnly,
       word && s.heroPosterWord,
       mid && s.heroPosterMid,
       pv?.layer && s.heroPosterLayer,
@@ -262,6 +267,9 @@ export function ListingHero({ d }: { d: DestinationData }) {
               (the band follows it; the card overlaps the photo, so the caption sits above it, listing.module.css). */}
           {(band || card) && pv?.caption && <p className={s.heroCredit}>{hero.caption}</p>}
         </div>
+        {/* poster.word.line (Kashmir): the small line above everything at the top of the cover (decoration; the H1 carries
+            the same words). */}
+        {word?.line && <p className={s.coverLine} aria-hidden="true">{`${config.heading.accentWords} ${config.heading.year}`}</p>}
         {!pv?.title && !col && !band && !card && !frost && !low && (
           <h1 id="th-title" className={s.vh}>
             {`${config.name} ${config.heading.accentWords} ${config.heading.year}`}
@@ -317,8 +325,13 @@ export function ListingHero({ d }: { d: DestinationData }) {
               {` ${config.heading.year}`}
             </h1>
             <p className={s.posterIntro}>{config.heroIntro}</p>
-            <HeroSearch />
-            <HeroActions />
+            {/* low.actions false (Kashmir): no search bar and no buttons in the hero. */}
+            {low.actions !== false && (
+              <>
+                <HeroSearch />
+                <HeroActions />
+              </>
+            )}
           </div>
         ) : card ? (
           // poster.card (Malaysia): the region label, the H1 on one line ("<Name> <em>tours & trips</em> <year>") and the

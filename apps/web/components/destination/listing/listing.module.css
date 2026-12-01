@@ -941,7 +941,7 @@
 @media (min-width: 760px) {
   .heroPosterLayer .posterWhole::after { display: block; inset: 0; background: var(--cover-layer); }
   .heroPosterLayer .posterCrumbs .crumbs ol { text-shadow: none; }
-  .heroPosterCaptioned .heroCredit { bottom: 46px; font-size: 11.5px; font-weight: 500; color: #fff; text-shadow: none; }
+  .heroPosterCaptioned .heroCredit { bottom: 46px; font-size: 11.5px; font-weight: 500; color: var(--caption-ink, #fff); text-shadow: none; }
 }
 
 /* hero.poster.centreCol (Vietnam; ListingHero adds .heroPosterMid), desktop and tablet: one centred column, its top at
@@ -1458,11 +1458,11 @@
    fallback only the word's width changes, not where its text starts: no layout shift with display swap.
    Phones: the word at --word-size-sm, its top --word-top-sm below the photo's top, both copies on the phone crop. */
 .coverWord {
-  position: absolute; left: 50%; top: var(--word-top, 4%); width: max-content; margin: 0; padding-left: .05em;
+  position: absolute; left: 50%; top: var(--word-top, 4%); width: max-content; margin: 0; padding-left: var(--word-spacing, .05em);
   transform: translateX(-50%);
-  font-size: var(--word-size, 19vw); font-weight: 400; line-height: 1; letter-spacing: .05em; text-align: center;
+  font-size: var(--word-size, 19vw); font-weight: 400; line-height: 1; letter-spacing: var(--word-spacing, .05em); text-align: center;
   text-transform: uppercase; white-space: nowrap; color: transparent;
-  background-image: linear-gradient(180deg, #06245A 0%, #0C3F86 40%, transparent 96%);
+  background-image: var(--word-fill, linear-gradient(180deg, #06245A 0%, #0C3F86 40%, transparent 96%));
   -webkit-background-clip: text; background-clip: text;
   -webkit-user-select: none; user-select: none; pointer-events: none;
 }
@@ -1479,4 +1479,22 @@
 @media (max-width: 759.98px) {
   .coverWord { top: var(--word-top-sm, 3vw); font-size: var(--word-size-sm, 24vw); }
   .heroPosterLowCrop .coverFg { -webkit-mask-position: var(--cover-pos-sm, 50% 0%); mask-position: var(--cover-pos-sm, 50% 0%); }
+}
+/* poster.word options (Kashmir): --word-fill, the gradient inside the letters, and --word-spacing, the letter-spacing
+   (and the matching left padding); .coverLine, the small line above everything at the cover's top (3% of its height),
+   centred, the site's sans, 600, clamp(12px, 1vw, 16px), letter-spacing .42em (and the same padding on the left),
+   capitals, white, no shadow; desktop and tablet only.
+   low.hideTitle (.heroPosterLowTitleOnly): on desktop the H1 is screen-reader-only (nothing of the column shows on the
+   photo); on phones the block holds the title and the intro only (no region label). */
+.coverLine {
+  position: absolute; left: 50%; top: 3%; z-index: 1; margin: 0; padding-left: .42em; transform: translateX(-50%);
+  font-family: var(--aj-sans), var(--font-body); font-size: clamp(12px, 1vw, 16px); font-weight: 600; line-height: 1.2;
+  letter-spacing: .42em; text-transform: uppercase; white-space: nowrap; color: #fff; text-shadow: none; pointer-events: none;
+}
+@media (min-width: 760px) {
+  .heroPosterLowTitleOnly .posterTag { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 759.98px) {
+  .coverLine { display: none; }
+  .heroPosterLowTitleOnly .posterKicker { display: none; }
 }
