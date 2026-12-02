@@ -554,7 +554,8 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
             sizes={
               'sizes' in s && s.sizes && !('original' in s && s.original === true)
                 ? s.sizes
-                : `(max-aspect-ratio: ${p.width}/${p.height}) calc(100vh * ${(p.width / p.height).toFixed(3)}), 100vw`
+                : // Phones: the hero is one screen less the bottom tab bar (4rem) tall.
+                  `(max-width: 767px) and (max-aspect-ratio: ${p.width}/${p.height}) calc((100vh - 4rem) * ${(p.width / p.height).toFixed(3)}), (max-aspect-ratio: ${p.width}/${p.height}) calc(100vh * ${(p.width / p.height).toFixed(3)}), 100vw`
             }
             // 92 (allowed in next.config images.qualities); served as WebP, see next.config images.formats.
             quality={92}
