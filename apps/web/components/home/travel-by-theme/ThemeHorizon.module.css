@@ -1,24 +1,13 @@
 /* 5 · Travel by theme, "Horizon" layout (ThemeHorizon.tsx): a stage of trip photos from the section's top edge, the
    heading as a glass pill at their top centre, and a low, flat cream curve the arch ring rises out of. */
 
-/* The theme tint (--theme-tint, set per active theme by ThemeHorizon.tsx) is the curve's colour; the 40px under the
-   curve fades from it back to the page's cream. */
+/* The theme tint (--theme-tint, set per active theme by ThemeHorizon.tsx) is the curve's colour, flat down to the
+   section's bottom edge, the 40px under the curve included (no fade to the page's cream). */
 .section {
   position: relative;
   padding-bottom: 40px;
   background-color: var(--theme-tint);
   transition: background-color 0.9s ease;
-}
-
-.section::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 40px;
-  background: linear-gradient(rgba(251, 248, 243, 0), var(--surface-warm));
-  pointer-events: none;
 }
 
 /* The heading row: the photo's top 60px, holding only the heading pill, centred on the section 16px from the top. It
@@ -146,7 +135,7 @@
   margin-inline: auto;
 }
 
-/* Desktop and tablet (wider than the 900px phone layout): the whole section (the stage, and the 40px fade under the
+/* Desktop and tablet (wider than the 900px phone layout): the whole section (the stage, and the 40px under the
    curve) is exactly the screen's height under the stuck header, so it fits in one view. The stage takes all of it from
    the top edge (at least 360px); the heading pill lies over its top. useFrameAssist.ts keeps --hdr-h (the
    header's bottom edge) measured; 94px is the server render's. The stage is a size container, so the ring and curve
@@ -499,10 +488,6 @@
   .section {
     padding-bottom: 0;
     transition: background-color 0.7s ease;
-  }
-
-  .section::after {
-    display: none;
   }
 
   /* 1. Heading pill, on the photo: 17px. When the whole pill would be wider than the screen less 32px, the chip goes
