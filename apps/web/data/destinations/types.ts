@@ -124,6 +124,9 @@ export type ImageMeta = {
       hSm?: string; posSm?: string;
       /** South Korea: the phones' visible title all in white ("tours & trips" not in the accent). */
       plainTitleSm?: boolean;
+      /** Uzbekistan: the accent words of the phones' visible title in this colour (the accent when left out), where the
+       *  accent is too dark on the block. */
+      accentSm?: string;
       /** Vietnam: on desktop and tablet the H1 is one centred group in the photo's sky, `top` (a share of the cover's
        *  height) below the cover's top, all in `ink`: the name in capitals (Cormorant Garamond 700), "tours & trips
        *  <year>" in the site's sans under it, then a short rule. Phones: the H1 in the block under the photo, Cormorant

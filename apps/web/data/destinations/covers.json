@@ -1151,6 +1151,7 @@
           "titleSize": "clamp(22px, 2.3vw, 34px)",
           "actions": false,
           "hideTitle": true,
+          "accentSm": "#FFE6A3",
           "hSm": "67vw",
           "posSm": "50% 30%"
         },

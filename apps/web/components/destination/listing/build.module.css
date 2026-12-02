@@ -214,6 +214,9 @@
 [data-dest-highlight] .title em { color: var(--dest-theme-highlight); text-decoration: none; }
 /* theme.accentFill (South Korea): the numbered step circles in the deeper accent with accentInk (white) numbers. */
 [data-dest-fill] .steps li span { background: var(--dest-theme-accent-fill); color: var(--dest-theme-accent-ink); }
+/* Uzbekistan: on the light sandstone, the step pills' 10% white wash took their white labels under 4.5:1; a 14% dark
+   wash instead (same shape and border) keeps them over 4.5:1 across the block. */
+[data-dest-page='uzbekistan'] .steps li { background: rgb(0 0 0 / .14); }
 /* theme.highlight with a coloured (not white) accent (South Korea): the ticks in the highlight too (the accent is under 3:1
    on the charcoal). */
 [data-dest-highlight]:not([data-dest-accent='white']) .ticks svg { color: var(--dest-theme-highlight); }

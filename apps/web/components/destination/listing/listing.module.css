@@ -678,6 +678,8 @@
 /* Sri Lanka (textPrimary, a gold accent): "Not sure which trip?" in the lighter gold of the build block's label
    (at least 4.8:1 where it sits on the gradient). Malaysia keeps its white label (ui.module.css). */
 .recolour[data-dest-text='dark']:not([data-dest-accent='white']) .leadText p:first-child { color: color-mix(in srgb, var(--dest-theme-accent) 60%, #fff); }
+/* … with theme.highlight too (Uzbekistan): the label in the highlight, as the build block's, so it reads at 4.5:1 or more. */
+.recolour[data-dest-text='dark'][data-dest-highlight] .leadText p:first-child { color: var(--dest-theme-highlight); }
 .recolour[data-dest-accent='white'] .leadBtn { background: #fff; color: var(--dest-theme-accent-ink); }
 .recolour[data-dest-accent='white'] .leadBtn:hover { background: var(--dest-theme-tint); }
 /* theme.highlight (Kashmir): "decide" and "Not sure which trip?" in the pale highlight colour, no underline. */
@@ -1475,7 +1477,7 @@
 .heroPosterLow .posterCrumbs .crumbs ol { text-shadow: none; }
 .heroPosterLow .posterTag { text-shadow: none; }
 .heroPosterLow .posterTag::before { display: none; }
-.heroPosterLow .posterTag em { font-style: normal; color: var(--dest-theme-accent, var(--brand-gold)); }
+.heroPosterLow .posterTag em { font-style: normal; color: var(--cover-accent-sm, var(--dest-theme-accent, var(--brand-gold))); }
 @media (min-width: 760px) {
   .heroPosterLow .posterBox { bottom: max(min(var(--cover-col-bottom, 12%), var(--cover-col-max-bottom, 100%)), calc(32px + 18px)); width: min(var(--cover-col-w, 600px), calc(100% - 32px)); gap: 12px; }
   .heroPosterLow .posterKicker, .heroPosterLow .posterIntro { display: none; }

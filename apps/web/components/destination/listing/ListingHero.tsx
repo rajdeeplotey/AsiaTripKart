@@ -198,6 +198,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       if (low.searchH) vars['--cover-search-h'] = `${low.searchH}px`;
       if (low.hSm) vars['--cover-h-sm'] = low.hSm;
       if (low.posSm) vars['--cover-pos-sm'] = low.posSm;
+      if (low.accentSm) vars['--cover-accent-sm'] = low.accentSm;
       // low.sky (Vietnam): the H1 as one centred group in the sky (heroPosterLowSky).
       if (low.sky) {
         const sky = low.sky;

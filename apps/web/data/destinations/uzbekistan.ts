@@ -142,6 +142,30 @@ export const uzbekistan: DestinationConfig = {
     onDark: '#5FD0D3',
     motif: { name: 'eight-point tile star (girih line)', svg: MOTIF, size: 28 },
   },
+  // "Lighter sandstone + yellow": the warm brick of the Registan walls in the cover photo (public/uzbekistand.jpg) with
+  // the AsiaTripKart logo yellow (#FEB112, read from public/brand/asiatripkart-horizontal.png): the standard page
+  // recoloured (theme.layout 'standard': same sections, same order, same sizes), the cover's block and the facts strip
+  // included. A theme also turns the heading motif off (theme.ts), so the girih line above no longer shows. Contrast
+  // (WCAG 2.1): white on #A0692F 4.61:1, on #7C4F20 7.01:1; #A0692F on white 4.61:1, on the page #FFFDFA 4.54:1;
+  // #2A1D06 on the yellow 9.02:1. The yellow is 2.53:1 as text on #A0692F and 3.84:1 on #7C4F20, so text on the
+  // coloured blocks (highlight words, small labels, ticks) uses the pale yellow #FFE6A3 (5.71:1 on #7C4F20,
+  // theme.highlight), as does the phones' title (low.accentSm); the yellow itself is never text. Text #2A2014 15.73:1,
+  // muted #6A5E4E 6.22:1.
+  theme: {
+    primary: '#A0692F', primaryDark: '#7C4F20', accent: '#FEB112', accentInk: '#2A1D06', tint: '#F8F2EA', tintLine: '#EADBC6', onPrimary: '#FFFFFF',
+    pageBg: '#FFFDFA', ink: '#2A2014', muted: '#6A5E4E', line: '#F0E7DA', layout: 'standard', cover: true,
+    // The facts strip's labels and icons in the primary and its border in the tint line; the short line before eyebrows
+    // in the primary; the no-results box in the tint line.
+    factsInPrimary: true,
+    kickerLinePrimary: true,
+    emptyInTintLine: true,
+    // Highlight words, small labels and ticks on the coloured blocks in the pale yellow.
+    highlight: '#FFE6A3',
+    // Small text in the primary (labels, the duration pill, links, the section bar, the quote form's step tab) in the
+    // darker sandstone, and the body text and ticks on the coloured blocks in solid white, so they reach 4.5:1 (the
+    // primary is 4.14:1 on the tint; 75-80% white on the blocks' lighter end is under 4.5:1).
+    textPrimary: '#7C4F20',
+  },
   seo: {
     title: 'Uzbekistan Tour Packages 2026–27: Samarkand, Bukhara, Tashkent & More',
     description: 'Plan an Uzbekistan trip from India: Samarkand’s Registan, Bukhara’s Kalyan Minaret and Tashkent’s old city, in Silk Road packages our specialists customise.',
