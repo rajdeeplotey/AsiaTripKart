@@ -128,7 +128,15 @@ export type ImageMeta = {
        *  height) below the cover's top, all in `ink`: the name in capitals (Cormorant Garamond 700), "tours & trips
        *  <year>" in the site's sans under it, then a short rule. Phones: the H1 in the block under the photo, Cormorant
        *  Garamond 700, 34px, "tours & trips" in the accent. */
-      sky?: { ink: string; top: string };
+      sky?: {
+        ink: string; top: string;
+        /** Bali: a vertical shift of the group by a share of its own height (translateY), so `top: 50%` with `shift:
+         *  -58%` centres it a little above the middle; the name's face ('philosopher': Philosopher 700, the page's former
+         *  heading face; Cormorant Garamond when left out) and size (a CSS length; Vietnam's clamp when left out); a fill
+         *  inside the name's letters (a CSS gradient, with background-clip: text) and a mask over them (a CSS gradient:
+         *  the letters' lower part melts into the photo); the short rule's colour (the ink when left out). */
+        shift?: string; font?: 'philosopher'; size?: string; fill?: string; mask?: string; rule?: string;
+      };
     };
     /** Kerala: a big word set in the photo's sky (real text, decoration only): `text` in Anton, centred, one line, its
      *  top `top` below the cover's top (a CSS length in vw, so it keeps its place on the top-anchored photo however

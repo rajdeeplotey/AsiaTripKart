@@ -6,6 +6,7 @@ import type { DestinationData } from '@/lib/destinations';
 import { HeroEffect } from '../HeroEffect';
 import { CoverBirds } from './CoverBirds';
 import { anton } from './cover-word-font';
+import { philosopher } from '../theme';
 import { HeroActions, HeroSearch } from './HeroSearch';
 import s from './listing.module.css';
 
@@ -198,7 +199,18 @@ export function ListingHero({ d }: { d: DestinationData }) {
       if (low.hSm) vars['--cover-h-sm'] = low.hSm;
       if (low.posSm) vars['--cover-pos-sm'] = low.posSm;
       // low.sky (Vietnam): the H1 as one centred group in the sky (heroPosterLowSky).
-      if (low.sky) { vars['--sky-ink'] = low.sky.ink; vars['--sky-top'] = low.sky.top; }
+      if (low.sky) {
+        const sky = low.sky;
+        vars['--sky-ink'] = sky.ink;
+        vars['--sky-top'] = sky.top;
+        // Bali: the group's vertical shift, the name's size, fill, mask and face, and the rule's colour.
+        if (sky.shift) vars['--sky-shift'] = sky.shift;
+        if (sky.size) vars['--sky-size'] = sky.size;
+        if (sky.fill) vars['--sky-fill'] = sky.fill;
+        if (sky.mask) vars['--sky-mask'] = sky.mask;
+        if (sky.rule) vars['--sky-rule'] = sky.rule;
+        if (sky.font === 'philosopher') vars['--sky-font'] = 'var(--dest-heading-font)';
+      }
     }
     // poster.word (Kerala): the big word in the sky and the masked foreground copy of the photo (coverWord, coverFg).
     const word = pv?.word;
@@ -242,6 +254,9 @@ export function ListingHero({ d }: { d: DestinationData }) {
       low?.hideTitle && s.heroPosterLowTitleOnly,
       low?.plainTitleSm && s.heroPosterLowPlainSm,
       low?.sky && s.heroPosterLowSky,
+      low?.sky?.fill && s.heroPosterLowSkyFill,
+      // The cover name's face on the cover only (its --dest-heading-font is scoped to this section).
+      low?.sky?.font === 'philosopher' && philosopher.variable,
       pv?.crumbInk && s.heroPosterCrumbInk,
       word && s.heroPosterWord,
       mid && s.heroPosterMid,

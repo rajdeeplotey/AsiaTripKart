@@ -266,6 +266,55 @@
   },
   "bali": {
     "cover": {
+      "src": "/balii.jpg",
+      "width": 5879,
+      "height": 3919,
+      "alt": "Pura Ulun Danu Beratan at sunrise: a tall dark many-tiered thatched meru beside a thatched pavilion and a smaller three-tier shrine on the water, a hazy mountain behind with a soft orange sun flare, mist over the lake and a pale pink and lavender sky, Bali",
+      "caption": "Pura Ulun Danu Beratan, Bali",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.12
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0.12
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#5E5560",
+        "quality": 90,
+        "pos": "50% 12%",
+        "firstScreen": true,
+        "caption": true,
+        "low": {
+          "width": 640,
+          "bottom": 0.12,
+          "titleSize": "clamp(22px, 2.3vw, 34px)",
+          "actions": false,
+          "hSm": "67vw",
+          "posSm": "50% 12%",
+          "sky": {
+            "ink": "#FFEAD2",
+            "top": "50%",
+            "shift": "-58%",
+            "font": "philosopher",
+            "size": "clamp(48px, 5.9vw, 96px)",
+            "fill": "linear-gradient(180deg, #FFF8EC 0%, #FBDDB8 48%, #F1AE8C 100%)",
+            "mask": "linear-gradient(180deg, #000 50%, rgba(0,0,0,.28) 100%)",
+            "rule": "#F6C9A0"
+          }
+        }
+      },
+      "credit": {
+        "photographer": "Katarzyna Zygnerska (Unsplash file name katarzyna-zygnerska-Y0UUhY1V7Po; to be confirmed by owner)",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/balii.jpg)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCoverMist": {
+      "note": "kept on purpose, owner’s request; not used (the misty lake cover, public/BALI.png, with its poster settings, until 2 Dec 2026)",
       "src": "/BALI.png",
       "width": 3840,
       "height": 2160,

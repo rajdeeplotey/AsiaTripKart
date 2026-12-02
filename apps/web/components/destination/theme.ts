@@ -18,7 +18,8 @@ const sarabun = Sarabun({ weight: ['500', '600', '700'], subsets: ['latin'], dis
 // Be Vietnam Pro: Vietnam's headings (latin subset).
 const beVietnamPro = Be_Vietnam_Pro({ weight: ['500', '600', '700'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
 // Philosopher: Bali's headings, 700, with its true italic for the accent words (latin subset).
-const philosopher = Philosopher({ weight: ['400', '700'], style: ['normal', 'italic'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
+// Also the face of Bali's cover name (hero.poster.low.sky.font, ListingHero.tsx), on the cover only.
+export const philosopher = Philosopher({ weight: ['400', '700'], style: ['normal', 'italic'], subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
 // Tenor Sans: the Maldives' headings; one weight (400), no italic (latin subset).
 const tenorSans = Tenor_Sans({ weight: '400', subsets: ['latin'], display: 'swap', preload: false, variable: '--dest-heading-font' });
 // Plus Jakarta Sans: Singapore's headings, 600, upright (latin subset).
