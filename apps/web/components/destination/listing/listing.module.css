@@ -663,6 +663,8 @@
    accentInk (white) text, the button darker on hover; theme.headingWords: the callback dialog's "Planning <name>?" word. */
 .recolour[data-dest-fill] .leadBtn { background: var(--dest-theme-accent-fill); color: var(--dest-theme-accent-ink); }
 .recolour[data-dest-fill] .leadBtn:hover { background: color-mix(in srgb, var(--dest-theme-accent-fill) 88%, #000); }
+/* … and its keyboard focus ring in white, as the button sits on the dark block (the primary ring would not show). */
+.recolour[data-dest-fill] .leadBtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .recolour[data-dest-fill] .placeCount { background: var(--dest-theme-accent-fill); color: var(--dest-theme-accent-ink); }
 [data-dest-words] .cbTitle em { color: var(--dest-heading-words); }
 .recolour[data-dest-accent='white'] .search:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--dest-theme-primary) 45%, transparent); }

@@ -128,27 +128,28 @@ export const southKorea: DestinationConfig = {
     onDark: '#8ED8C3',
     motif: { name: 'changsal lattice line', svg: MOTIF, size: 16 },
   },
-  // "Roof-tile charcoal + palace red": the dark grey of Geunjeongjeon's roof tiles in the cover photo (public/
-  // southkoera.jpg) with the red of its pillars: the standard page recoloured (theme.layout 'standard': same sections,
-  // same order, same sizes), the cover and facts strip included. It takes over from the dancheong accent above (the
-  // theme redefines --dest-accent and turns the heading motif off, theme.ts). Contrast (WCAG 2.1): white on #343E4C
-  // 10.83:1, on #222A35 14.48:1; #343E4C on the page #FCFCFD 10.56:1, on the tint 9.65:1; heading words #B3261E on the
-  // page 6.38:1; highlight #FF8A75 on #343E4C 4.71:1, on #222A35 6.30:1. White on the palace red #E4573F is only
-  // 3.66:1, so the fills that carry white text use #CB4D38 (4.51:1, accentFill); #E4573F stays for borders and lines.
-  // Text #1B212B 15.77:1, muted #5C6470 5.83:1.
+  // "Roof-tile charcoal + logo yellow": the dark grey of Geunjeongjeon's roof tiles in the cover photo (public/
+  // southkoera.jpg) with the yellow of the AsiaTripKart logo (#FEB112, read from public/brand/asiatripkart-horizontal.png:
+  // "Trip" and the arrow mark): the standard page recoloured (theme.layout 'standard': same sections, same order, same
+  // sizes), the cover's block and the facts strip included. It takes over from the dancheong accent above (the theme
+  // redefines --dest-accent and turns the heading motif off, theme.ts). Contrast (WCAG 2.1): white on #343E4C 10.83:1,
+  // on #222A35 14.48:1; #343E4C on the page #FCFCFD 10.56:1, on the tint 9.65:1; the yellow on #343E4C 5.94:1, on
+  // #222A35 7.93:1; #2A1D06 on the yellow 9.02:1; heading words in the deeper amber #9A6500 on the page 4.82:1 (the
+  // yellow is too pale as text on white). Text #1B212B 15.77:1, muted #5C6470 5.83:1.
+  // Was "palace red" (kept on purpose, owner's request): accent #E4573F / white, highlight #FF8A75, headingWords
+  // #B3261E, accentFill #CB4D38, the eyebrow line in the primary (kickerLinePrimary).
   theme: {
-    primary: '#343E4C', primaryDark: '#222A35', accent: '#E4573F', accentInk: '#FFFFFF', tint: '#F0F2F5', tintLine: '#D6DBE2', onPrimary: '#FFFFFF',
+    primary: '#343E4C', primaryDark: '#222A35', accent: '#FEB112', accentInk: '#2A1D06', tint: '#F0F2F5', tintLine: '#D6DBE2', onPrimary: '#FFFFFF',
     pageBg: '#FCFCFD', ink: '#1B212B', muted: '#5C6470', line: '#E4E7EC', layout: 'standard', cover: true,
-    // The facts strip's labels in the primary and its border in the tint line; the "new trips" box's dashed border in
-    // the tint line; the short line before eyebrows in the primary.
+    // The facts strip's labels and icons in the primary and its border in the tint line; the "new trips" box's dashed
+    // border in the tint line. The short line before eyebrows takes the accent (the yellow).
     factsInPrimary: true,
     emptyInTintLine: true,
-    kickerLinePrimary: true,
-    // Highlight words and small labels on the charcoal blocks in the lighter red; heading accent words on the page in
-    // the deeper red; white-text fills in the passing shade of the palace red.
-    highlight: '#FF8A75',
-    headingWords: '#B3261E',
-    accentFill: '#CB4D38',
+    // On the charcoal blocks: highlight words, small labels and ticks in the yellow; the buttons and step circles
+    // yellow with dark text, a little darker on hover (accentFill). Heading accent words on the page in the amber.
+    highlight: '#FEB112',
+    headingWords: '#9A6500',
+    accentFill: '#FEB112',
     // Headings (section and block headings, the phone title) in Jost, 500, upright, letter-spacing 0 (Kashmir's
     // instance and rules); the cover word stays Anton.
     headingFont: 'jost',
