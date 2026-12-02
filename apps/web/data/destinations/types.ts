@@ -144,7 +144,8 @@ export type ImageMeta = {
      *  towards its bottom; over it a second copy of the photo masked with `mask` (a PNG of the photo's shape, transparent
      *  where the photo shows sky), so the ridges pass in front of the letters. Phones: `topSm` / `sizeSm`. */
     word?: {
-      text: string; mask: string; top: string; size: string; topSm: string; sizeSm: string;
+      /** mask: left out (Uzbekistan) when the word sits fully in the sky, so no masked copy of the photo is drawn. */
+      text: string; mask?: string; top: string; size: string; topSm: string; sizeSm: string;
       /** The fill inside the letters (a CSS gradient; Kerala's deep blue fade when left out) and the letter-spacing
        *  (also the left padding that keeps the word optically centred; .05em when left out). */
       fill?: string; spacing?: string;

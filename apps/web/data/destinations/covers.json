@@ -1121,5 +1121,75 @@
         "licence": "Pexels License"
       }
     }
+  },
+  "uzbekistan": {
+    "cover": {
+      "src": "/uzbekistand.jpg",
+      "width": 6922,
+      "height": 4615,
+      "alt": "Registan Square in Samarkand on a clear day: three tiled madrasas around the square, a tall tiled minaret and a big arched portal on the left, a portal with a turquoise dome in the centre and a big portal with a ribbed turquoise dome and two minarets on the right, under a deep blue sky, Uzbekistan",
+      "caption": "Registan Square, Samarkand",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.3
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0.3
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#1E7FD0",
+        "quality": 90,
+        "pos": "50% 30%",
+        "firstScreen": true,
+        "caption": true,
+        "low": {
+          "width": 640,
+          "bottom": 0.12,
+          "titleSize": "clamp(22px, 2.3vw, 34px)",
+          "actions": false,
+          "hideTitle": true,
+          "hSm": "67vw",
+          "posSm": "50% 30%"
+        },
+        "word": {
+          "text": "UZBEKISTAN",
+          "top": "8%",
+          "size": "9.4vw",
+          "topSm": "4vw",
+          "sizeSm": "12.5vw",
+          "fill": "linear-gradient(#FFFFFF, #FFFFFF)",
+          "spacing": ".08em",
+          "line": true,
+          "lineTop": "4.2%"
+        }
+      },
+      "credit": {
+        "photographer": "Khusen Rustamov (Unsplash file name khusen-rustamov-6bGa2XOgPnM; to be confirmed by owner)",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/uzbekistand.jpg)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner’s request; not used (the Shah-i-Zinda hero; the page still uses that photo as images.json \"hero\" for the callback form)",
+      "src": "/images/destinations/uzbekistan/hero.webp",
+      "width": 3840,
+      "height": 1372,
+      "alt": "The Shah-i-Zinda necropolis in Samarkand in bright sun: a tall portal covered in turquoise, cobalt and white glazed tiles on the right, a turquoise-domed mausoleum beside it, and a row of smaller ribbed and patterned domes to the left under a clear blue sky",
+      "caption": "Shah-i-Zinda, Samarkand",
+      "focal": {
+        "fx": 0.72,
+        "fy": 0.5
+      },
+      "credit": {
+        "photographer": "AXP Photography",
+        "profile": "https://www.pexels.com/@axp-photography-500641970",
+        "source": "https://www.pexels.com/photo/domes-and-mosaic-buildings-in-mausoleum-in-uzbekistan-16796308/",
+        "licence": "Pexels License"
+      }
+    }
   }
 }

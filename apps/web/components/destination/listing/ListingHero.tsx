@@ -219,7 +219,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       vars['--word-size'] = word.size;
       vars['--word-top-sm'] = word.topSm;
       vars['--word-size-sm'] = word.sizeSm;
-      vars['--cover-mask'] = `url("${word.mask}")`;
+      if (word.mask) vars['--cover-mask'] = `url("${word.mask}")`;
       if (word.fill) vars['--word-fill'] = word.fill;
       if (word.spacing) vars['--word-spacing'] = word.spacing;
       if (word.lineHeight) vars['--word-lh'] = String(word.lineHeight);
@@ -291,7 +291,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
                   foreground (same file, size and position), so the ridges pass in front of the letters. */}
               {/* word.headingWeight (Turkey): the page's heading face (--dest-heading-font) instead of Anton. */}
               <p className={word.headingWeight ? `${s.coverWord} ${s.coverWordHeading}` : `${s.coverWord} ${anton.className}`} aria-hidden="true">{word.text}</p>
-              <Image src={hero.src} alt="" fill quality={pv?.quality ?? 90} sizes="100vw" className={`${s.posterWholeImg} ${s.coverFg}`} aria-hidden="true" />
+              {/* No mask (Uzbekistan): the word sits fully in the sky, nothing passes in front of it. */}
+              {word.mask && <Image src={hero.src} alt="" fill quality={pv?.quality ?? 90} sizes="100vw" className={`${s.posterWholeImg} ${s.coverFg}`} aria-hidden="true" />}
             </>
           )}
           {/* poster.band / poster.card with poster.caption (Singapore, Malaysia): the caption at the photo's own bottom right
