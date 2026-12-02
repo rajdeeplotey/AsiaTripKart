@@ -149,7 +149,9 @@ export const southKorea: DestinationConfig = {
     highlight: '#FF8A75',
     headingWords: '#B3261E',
     accentFill: '#CB4D38',
-    // Headings (section and block headings, the phone title) in Jost, 500, upright, letter-spacing 0 (part 3).
+    // Headings (section and block headings, the phone title) in Jost, 500, upright, letter-spacing 0 (Kashmir's
+    // instance and rules); the cover word stays Anton.
+    headingFont: 'jost',
   },
   seo: {
     title: 'South Korea Tour Packages 2026–27: Seoul, Busan, Jeju & More',
