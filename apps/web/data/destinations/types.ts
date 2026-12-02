@@ -337,6 +337,13 @@ export type DestinationTheme = {
   highlight?: string;
   /** Badges on trip cards in this colour with onPrimary text (whiteAccent alone uses primaryDark). */
   badgeBg?: string;
+  /** South Korea: the heading accent words on the pale page ("South Korea", "journey", "quote", …) in this colour; the
+   *  eyebrows, icons and other primary-coloured details keep the primary (headingAccent changes those too). */
+  headingWords?: string;
+  /** South Korea: a deeper shade of the accent for the fills that carry accentInk text (buttons on the coloured blocks,
+   *  numbered step circles, trip card badges, place counts), where the accent itself is under 4.5:1 with that text.
+   *  The accent stays for borders and lines. */
+  accentFill?: string;
   /** 'star': eyebrows open with a small four-point star, section headings end in a row of eight-point stars, coloured
    *  blocks carry a faint eight-point-star lattice, and arch shapes are pointed (Dubai). */
   ornament?: 'star';

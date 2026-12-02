@@ -202,6 +202,11 @@
 [data-dest-highlight] .kicker { color: var(--dest-theme-highlight); }
 [data-dest-highlight] .kicker::before { background: var(--dest-theme-highlight); }
 [data-dest-highlight] .title em { color: var(--dest-theme-highlight); text-decoration: none; }
+/* theme.accentFill (South Korea): the numbered step circles in the deeper accent with accentInk (white) numbers. */
+[data-dest-fill] .steps li span { background: var(--dest-theme-accent-fill); color: var(--dest-theme-accent-ink); }
+/* theme.highlight with a coloured (not white) accent (South Korea): the ticks in the highlight too (the accent is under 3:1
+   on the charcoal). */
+[data-dest-highlight]:not([data-dest-accent='white']) .ticks svg { color: var(--dest-theme-highlight); }
 /* Singapore's heading face (Plus Jakarta Sans): 600, upright, letter-spacing -0.01em. */
 [data-dest-layout='standard'][data-dest-heading='plus-jakarta-sans'] .title { letter-spacing: -.01em; }
 /* A little wider than the serif: on a narrow phone (below 414px) the title would take one more line; 2px smaller keeps

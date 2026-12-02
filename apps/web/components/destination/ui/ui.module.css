@@ -191,6 +191,8 @@
 /* theme.highlight (Kashmir): that block label in the pale highlight colour. */
 [data-dest-highlight] .kickerGold { color: var(--dest-theme-highlight); }
 [data-dest-highlight] .kickerGold::before { background: var(--dest-theme-highlight); }
+/* theme.headingWords (South Korea): the heading accent words on the pale page in their own colour (palace red). */
+[data-dest-words] .h2 em { color: var(--dest-heading-words); }
 [data-dest-layout='standard'] .pill:not(.pillGreen, .pillAccent) { color: #4B5563; }
 
 /* The ornament row after a section heading (an empty element inside the heading): only a themed page with the star
