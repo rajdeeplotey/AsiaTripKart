@@ -51,6 +51,16 @@ export const TRIP_IMAGES: Record<string, Img> = {
  */
 const HONEYMOON_SIZES = '(max-width: 900px) 100vw, max(60vw, 1440px)';
 
+/**
+ * The same for the per-category photos, by the photo's own shape: drawn as wide as the stage is tall (about 800px; 400px
+ * on phones) x its aspect ratio, so a panorama (the festival photo, about 2.5:1, drawn about 2000px wide) gets a file
+ * that wide instead of the 1440px floor, and phones get the width the photo is drawn at, not just the screen's.
+ */
+function themeSizes(focal?: { w: number; h: number }) {
+  const a = focal ? focal.w / focal.h : 1.5;
+  return `(max-width: 900px) max(100vw, ${Math.ceil(400 * a)}px), max(60vw, ${Math.max(1440, Math.ceil(800 * a))}px)`;
+}
+
 export const HONEYMOON_IMAGES: Record<string, Img> = {
   // Longtail boats on the wet sand, the limestone islands and the setting sun.
   'phuket-krabi-island-hopper': {
@@ -90,6 +100,6 @@ type PhotoEntry = { src: string; alt: string; focal?: { fx: number; fy: number; 
 export const THEME_TRIP_IMAGES: Record<string, Record<string, Img>> = Object.fromEntries(
   Object.entries(THEME_PHOTOS as Record<string, Record<string, PhotoEntry>>).map(([theme, slots]) => [
     theme,
-    Object.fromEntries(Object.entries(slots).map(([trip, e]) => [trip, { ...e, quality: 90, sizes: HONEYMOON_SIZES, clear: true }])),
+    Object.fromEntries(Object.entries(slots).map(([trip, e]) => [trip, { ...e, quality: 90, sizes: themeSizes(e.focal), clear: true }])),
   ]),
 );

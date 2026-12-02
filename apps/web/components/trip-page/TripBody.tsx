@@ -338,7 +338,7 @@ export function TripHotels() {
                 const im = key ? img(key) : null;
                 return (
                   <li key={h.city + h.name}>
-                    <span className={t.thumb}>{im && <Image src={im.src} alt="" fill sizes="64px" />}</span>
+                    <span className={t.thumb}>{im && <Image src={im.src} alt="" fill sizes="114px" />}</span>
                     <span>
                       <strong>{h.name}<span className={t.stars} aria-label={`${h.stars} star`}>{'★'.repeat(h.stars)}</span></strong>
                       <small>{plural(h.nights, 'night')} · {h.city}</small>

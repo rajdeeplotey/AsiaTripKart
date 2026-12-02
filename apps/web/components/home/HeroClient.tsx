@@ -538,14 +538,18 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
               failed.current.add(i);
               markLoaded(i);
             }}
-            // A panorama (wider than 2:1, e.g. the Maldives cover) fills a portrait phone's height, so it shows far wider
-            // than the screen: ask for that width there, or phones get a blurry small copy. Others: the screen width,
-            // unless the slide gives its own (s.sizes).
-            sizes={'sizes' in s && s.sizes ? s.sizes : p.width / p.height > 2 ? `(max-width: 767px) ${Math.round((p.width / p.height) * 200)}vw, 100vw` : '100vw'}
-            // 92 (allowed in next.config images.qualities); served as WebP, see next.config images.formats. A slide with
-            // `original` (lib/content.ts) is served as its file on disk instead, untouched: no resize, no re-encode.
+            // The photo covers a box one screen tall (object-fit: cover), so on a window narrower than the photo's own
+            // shape its full height shows and it is drawn wider than the window: then it needs (window height × photo
+            // ratio) pixels across, or phones and tall windows get a blurry small copy. Otherwise the window's width.
+            // A slide may give its own (s.sizes), except one marked `original` (lib/content.ts: formerly sent as the
+            // untouched file on disk; now resized here from its 2560px copy, as sharp at one file pixel per screen pixel).
+            sizes={
+              'sizes' in s && s.sizes && !('original' in s && s.original === true)
+                ? s.sizes
+                : `(max-aspect-ratio: ${p.width}/${p.height}) calc(100vh * ${(p.width / p.height).toFixed(3)}), 100vw`
+            }
+            // 92 (allowed in next.config images.qualities); served as WebP, see next.config images.formats.
             quality={92}
-            unoptimized={'original' in s && s.original === true}
             style={focus}
             className={`${css.photo} object-cover`}
           />
