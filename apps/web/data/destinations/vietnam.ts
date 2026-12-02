@@ -99,18 +99,30 @@ export const vietnam: DestinationConfig = {
     motif: { name: 'lotus line', svg: LOTUS, size: 30 },
     effect: 'lanterns',
   },
-  // "Karst green", from the limestone forest of the Cao Bang cover photo (public/VEITNAM.jpg), with a harvest orange
-  // from its rice fields: the standard page recoloured (theme.layout 'standard': same sections, same order, same sizes),
-  // the cover and facts strip included. Contrast (WCAG 2.1): white on #2F5E3B 7.54:1 and on #1F4429 10.95:1; #2F5E3B on
-  // white 7.54:1, on the page #FBFDFA 7.37:1, on the tint #EFF6EE 6.85:1; #1D2A1F on the orange #F4A261 7.26:1; orange
-  // on #1F4429 5.31:1 (on #2F5E3B 3.66:1: large text only). Orange is never text on white or the pale page. Text #1B2A20
-  // (14.68:1 on the page), muted #5A685E (5.74:1).
-  // Was "Temple vermilion" (kept on purpose, owner's request): primary #A8401F, primaryDark #7C2C13, accent #F7CF7A,
-  // accentInk #2B1A12, tint #FCF2EB, tintLine #F1D6C6, pageBg #FFFCF9, ink #261C17, muted #6B5F58.
+  // "Ha Long teal + sand": the green-blue water of Ha Long Bay with warm sand: the standard page recoloured (theme.layout
+  // 'standard': same sections, same order, same sizes), the cover's block and the facts strip included (the cover's own
+  // name and breadcrumb are forest green #1F4429, covers.json). Contrast (WCAG 2.1): white on #17707A 5.78:1, on #0F4F57
+  // 9.23:1; #17707A on white 5.78:1, on the page #FAFDFD 5.65:1, on the tint 5.21:1; #2A1E08 on the sand #F3D9A4
+  // 11.86:1. The sand is under 4.5:1 as text on #17707A (4.20:1), so text on the coloured blocks (highlight words, small
+  // labels) uses the lighter sand #F7E6C2 (4.69:1 on #17707A, 7.37:1 on #0F4F57, theme.highlight); the phones' title
+  // keeps the sand (34px: large text, 3:1). Sand is never text on white or the pale page. Text #12282B 15.05:1, muted
+  // #55696C 5.67:1.
+  // Was "Karst green" (kept on purpose, owner's request): primary #2F5E3B, primaryDark #1F4429, accent #F4A261,
+  // accentInk #1D2A1F, tint #EFF6EE, tintLine #CFE3D0, pageBg #FBFDFA, ink #1B2A20, muted #5A685E, line #E2EAE3,
+  // headings Be Vietnam Pro 600.
+  // Before that "Temple vermilion" (kept on purpose, owner's request): primary #A8401F, primaryDark #7C2C13, accent
+  // #F7CF7A, accentInk #2B1A12, tint #FCF2EB, tintLine #F1D6C6, pageBg #FFFCF9, ink #261C17, muted #6B5F58.
   // A theme also turns the heading motif off (theme.ts), so the lotus row above no longer shows.
   theme: {
-    primary: '#2F5E3B', primaryDark: '#1F4429', accent: '#F4A261', accentInk: '#1D2A1F', tint: '#EFF6EE', tintLine: '#CFE3D0', onPrimary: '#FFFFFF',
-    pageBg: '#FBFDFA', ink: '#1B2A20', muted: '#5A685E', line: '#E2EAE3', layout: 'standard', cover: true,
+    primary: '#17707A', primaryDark: '#0F4F57', accent: '#F3D9A4', accentInk: '#2A1E08', tint: '#EBF5F6', tintLine: '#C8E3E6', onPrimary: '#FFFFFF',
+    pageBg: '#FAFDFD', ink: '#12282B', muted: '#55696C', line: '#DDEBED', layout: 'standard', cover: true,
+    // The facts strip's labels and icons in the primary and its border in the tint line; the short line before eyebrows
+    // in the primary; the "no matching trips" box in the tint line.
+    factsInPrimary: true,
+    kickerLinePrimary: true,
+    emptyInTintLine: true,
+    // Highlight words, small labels and ticks on the coloured blocks in the lighter sand.
+    highlight: '#F7E6C2',
     // Headings (section and block headings, the cover title) in Be Vietnam Pro, 600, upright.
     headingFont: 'be-vietnam-pro',
   },
