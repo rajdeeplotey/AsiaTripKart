@@ -61,7 +61,7 @@ export function TripHero() {
         </ol>
       </nav>
       <div className={t.cover}>
-        <Image src={hero.src} alt={hero.alt} fill priority quality={88} sizes="100vw" placeholder={hero.blurDataURL ? 'blur' : 'empty'} blurDataURL={hero.blurDataURL} className={t.coverImg} style={hero.style} />
+        <Image src={hero.src} alt={hero.alt} fill priority fetchPriority="high" quality={88} sizes="100vw" placeholder={hero.blurDataURL ? 'blur' : 'empty'} blurDataURL={hero.blurDataURL} className={t.coverImg} style={hero.style} />
         {photoCount > 0 && (
           <button type="button" className={t.photosPill} onClick={() => openPhotos(0)} data-noprint>
             <Camera aria-hidden size={16} /> See all {photoCount} {photoCount === 1 ? 'photo' : 'photos'}

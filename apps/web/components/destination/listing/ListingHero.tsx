@@ -27,7 +27,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
   const full = config.heroLayout === 'full';
   // Two crops of one photo as a single art-directed <picture>: each device downloads only its own crop.
   const art = mobile ? (() => {
-    const common = { alt: hero.alt, fill: true, sizes: '100vw', priority: true, quality: 90 } as const;
+    const common = { alt: hero.alt, fill: true, sizes: '100vw', priority: true, fetchPriority: 'high', quality: 90 } as const;
     const wide = getImageProps({ ...common, src: hero.src }).props;
     const { srcSet: tallSet, style, ...img } = getImageProps({ ...common, src: mobile.src }).props;
     const focal = hero.focal ? `${Math.round(hero.focal.fx * 100)}% ${Math.round(hero.focal.fy * 100)}%` : undefined;
@@ -37,7 +37,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
   // the original file untouched, since any re-encode (Next serves AVIF) smooths fine detail such as roof tiles. Phones
   // crop it to a narrow slice, so they keep the optimised copy, at the photo's full width so the slice stays sharp.
   const original = (im: typeof hero, first: boolean) => {
-    const { style, ...img } = getImageProps({ src: im.src, alt: first ? im.alt : '', fill: true, priority: first, quality: 90, sizes: `max(100vw, ${im.width}px)` }).props;
+    const { style, ...img } = getImageProps({ src: im.src, alt: first ? im.alt : '', fill: true, priority: first, fetchPriority: first ? 'high' : undefined, quality: 90, sizes: `max(100vw, ${im.width}px)` }).props;
     return (
       <picture>
         <source media="(min-width: 768px)" srcSet={im.src} />
@@ -51,7 +51,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
   // the browser gets the original file there. Phones: full width at the bottom of the hero, bg above it.
   const whole = (im: typeof hero, first: boolean) => {
     const { style, ...img } = getImageProps({
-      src: im.src, alt: first ? im.alt : '', width: im.width, height: im.height, priority: first, quality: 90,
+      src: im.src, alt: first ? im.alt : '', width: im.width, height: im.height, priority: first, fetchPriority: first ? 'high' : undefined, quality: 90,
       sizes: `(min-width: 900px) ${Math.round((780 * im.width) / im.height)}px, 100vw`,
     }).props;
     return (
@@ -73,7 +73,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       {/* --poster-ar: the picture's own shape, shared by the picture and the birds box so their edges coincide exactly
           (the resized files' rounded sizes would otherwise differ by a fraction of a pixel). */}
       <div className={s.posterFrame} style={{ '--poster-ar': `${im.width} / ${im.height}` } as CSSProperties}>
-        <Image src={im.src} alt={im.alt} width={im.width} height={im.height} priority quality={95} sizes="100vw" className={s.posterImg} />
+        <Image src={im.src} alt={im.alt} width={im.width} height={im.height} priority fetchPriority="high" quality={95} sizes="100vw" className={s.posterImg} />
         {/* Japan: the six birds painted in the sky glide and beat their wings (laid over the picture, same box). */}
         {config.coverBirds && <CoverBirds />}
       </div>
@@ -95,7 +95,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
     original(hero, true)
   ) : (
     // A large photo (wider than 2600px): next/image, encoded once at quality 90 for every width.
-    <Image src={hero.src} alt={hero.alt} fill priority quality={90} sizes="100vw" className={s.heroImg} style={pos(hero) as CSSProperties} />
+    <Image src={hero.src} alt={hero.alt} fill priority fetchPriority="high" quality={90} sizes="100vw" className={s.heroImg} style={pos(hero) as CSSProperties} />
   );
   // More hero photos (config.hero.slides, the owner's pictures of at most 2600px): shown in turn after the first as a
   // CSS crossfade (timed for two slides).
@@ -285,7 +285,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
         aria-labelledby="th-title"
       >
         <div className={s.posterWhole}>
-          <Image src={hero.src} alt={hero.alt} fill priority quality={pv?.quality ?? 90} sizes="100vw" className={s.posterWholeImg} />
+          <Image src={hero.src} alt={hero.alt} fill priority fetchPriority="high" quality={pv?.quality ?? 90} sizes="100vw" className={s.posterWholeImg} />
           {word && (
             <>
               {/* poster.word (Kerala): the word in the sky (decoration), then the same photo again, masked to its

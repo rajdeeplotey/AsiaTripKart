@@ -31,7 +31,7 @@ export function DetailHero({ pkg, d }: { pkg: Package; d: DestinationData }) {
   const kicker = pkg.category.split(' · ')[0];
   return (
     <section id="top" className={s.hero} aria-labelledby="pkg-title">
-      <Image src={hero.src} alt={hero.alt} fill priority sizes="100vw" placeholder={hero.blurDataURL ? 'blur' : 'empty'} blurDataURL={hero.blurDataURL} className={s.heroImg} style={focalStyle(hero)} />
+      <Image src={hero.src} alt={hero.alt} fill priority fetchPriority="high" sizes="100vw" placeholder={hero.blurDataURL ? 'blur' : 'empty'} blurDataURL={hero.blurDataURL} className={s.heroImg} style={focalStyle(hero)} />
       <div className={s.heroShade} aria-hidden />
       {(pkg.badge || (pkg.rating && pkg.reviewCount)) && (
         <div className={s.heroBadges}>

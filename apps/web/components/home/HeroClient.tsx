@@ -540,6 +540,7 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
             fill
             // The first slide's photo is preloaded; the others load lazily, when put in the page one slide ahead (above).
             priority={i === 0}
+            fetchPriority={i === 0 ? 'high' : undefined}
             onLoad={() => markLoaded(i)}
             onError={() => {
               failed.current.add(i);

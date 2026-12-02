@@ -1,6 +1,7 @@
 'use client';
 
 import Image from '@/components/ui/Image';
+import { useNearScreen } from '@/hooks/useNearScreen';
 import Link from 'next/link';
 import { CheckCircle2, LayoutGrid, List, X } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
@@ -146,6 +147,8 @@ function CompareTray() {
 export function Results() {
   const { filters, update, clearAll, compare, setCompare, openQuote } = useListing();
   const { config, packages } = useDest();
+  // The grid sits below the one-screen cover: the first three cards' photos turn eager once it is near (page idle).
+  const [resultsRef, near] = useNearScreen<HTMLDivElement>();
   // A themed page (config.theme) shows the lead card as its own panel further down, not inside the grid; a
   // standard-layout theme (Thailand) keeps it in the grid like any other page.
   const themed = !!config.theme && config.theme.layout !== 'standard';
@@ -190,7 +193,7 @@ export function Results() {
     items.push(
       <div key={p.slug} data-card className={i >= FIRST_PAGE ? s.fadeIn : undefined}>
         <PackageCard
-          pkg={p} view={filters.view} eager={i < 3} position={i + 1}
+          pkg={p} view={filters.view} eager={near && i < 3} position={i + 1}
           compare={compareMode ? { checked: compare.includes(p.slug), disabled: compare.length >= 3, onChange: (on) => setCompare(on ? [...compare, p.slug] : compare.filter((x) => x !== p.slug)) } : undefined}
         />
       </div>,
@@ -240,7 +243,7 @@ export function Results() {
   }
 
   return (
-    <div className={s.results}>
+    <div ref={resultsRef} className={s.results}>
       <header className={s.resultsHead}>
         <p className={u.kicker}>{`${config.name} tours`}</p>
         <h2 id="results-title" className={u.h2}>
