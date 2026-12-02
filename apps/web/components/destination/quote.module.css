@@ -22,6 +22,8 @@
 [data-dest-layout='standard'][data-dest-heading='marcellus'] .cardTitle { font-weight: 400; font-synthesis: none; letter-spacing: 0; }
 /* Kashmir's heading face (Jost): 500, upright, letter-spacing 0. */
 [data-dest-layout='standard'][data-dest-heading='jost'] .cardTitle { font-weight: 500; letter-spacing: 0; }
+/* Turkey's heading face (El Messiri): 600, upright, letter-spacing 0, about 6% larger. */
+[data-dest-layout='standard'][data-dest-heading='el-messiri'] .cardTitle { font-weight: 600; letter-spacing: 0; font-synthesis: none; font-size: calc(1.5rem * 1.06); }
 /* Nepal's heading face (Mukta): 600, upright, -0.005em. */
 [data-dest-layout='standard'][data-dest-heading='mukta'] .cardTitle { font-weight: 600; letter-spacing: -.005em; }
 /* Malaysia's heading face (Lexend): 500, upright, -0.01em, 6% smaller (Lexend is wide). */

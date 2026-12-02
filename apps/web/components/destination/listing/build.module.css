@@ -160,6 +160,18 @@
 }
 /* Kashmir's heading face (Jost): 500, upright, letter-spacing 0. */
 [data-dest-layout='standard'][data-dest-heading='jost'] .title { font-weight: 500; letter-spacing: 0; }
+/* Turkey's heading face (El Messiri): 600, upright, letter-spacing 0, about 6% larger. */
+[data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-weight: 600; letter-spacing: 0; font-synthesis: none; font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * 1.06); }
+@media (max-width: 640px) {
+  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: calc(1.7rem * 1.06); }
+}
+/* … back to the serif's size where the larger size would take one more line (563–579, 641 and 1146–1181px). */
+@media (min-width: 563px) and (max-width: 579.98px) {
+  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: 1.7rem; }
+}
+@media (min-width: 641px) and (max-width: 641.98px), (min-width: 1146px) and (max-width: 1181.98px) {
+  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem); }
+}
 /* Nepal's heading face (Mukta): 600, upright, -0.005em. */
 [data-dest-layout='standard'][data-dest-heading='mukta'] .title { font-weight: 600; letter-spacing: -.005em; }
 /* Malaysia's heading face (Lexend): 500, upright, -0.01em, 6% smaller (Lexend is wide). */
