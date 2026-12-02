@@ -122,6 +122,8 @@ export type ImageMeta = {
       hideTitle?: boolean;
       /** Phones: the photo's height (a CSS length; its own shape when left out) and object-position. */
       hSm?: string; posSm?: string;
+      /** South Korea: the phones' visible title all in white ("tours & trips" not in the accent). */
+      plainTitleSm?: boolean;
     };
     /** Kerala: a big word set in the photo's sky (real text, decoration only): `text` in Anton, centred, one line, its
      *  top `top` below the cover's top (a CSS length in vw, so it keeps its place on the top-anchored photo however
@@ -143,9 +145,14 @@ export type ImageMeta = {
       /** The small line's top (a share of the cover's height; 3% when left out) and the colour of its "&" (Turkey: the
        *  accent gold; white when left out). */
       lineTop?: string; lineAmp?: string;
+      /** South Korea: the small line's colour (white when left out) and the word's word-spacing (normal when left out). */
+      lineInk?: string; gap?: string;
     };
     /** The caption's colour (white when left out; Kashmir: dark ink, as it sits on snow). */
     captionInk?: string;
+    /** South Korea: the breadcrumb on the photo in this colour, no shadow (white with a shadow when left out), as it
+     *  sits on a pale sky. Desktop and tablet (phones show no breadcrumb on the photo). */
+    crumbInk?: string;
     centreCol?: { top: number; width: number }; layer?: string; caption?: boolean; bg?: string; cut?: number; tip?: { y: number; gap: number }; pos?: string; quality?: number; tagShadow?: string; colCenter?: number; firstScreen?: boolean; fillScreen?: boolean; whole?: boolean; colBottomShare?: number; colWidth?: number; colGap?: number; glow?: { color: string; inset: string }; title?: boolean; alignLeftSm?: boolean; colBottom?: number; shade?: string; shadeFrom?: string; shadeHeight?: number; block?: string; accent?: string; lightButtons?: boolean; tagShade?: number; tagPad?: number; tagRgb?: string };
   /** Fill colour beside a 'whole' picture (sampled from the picture's own background). */
   bg?: string;

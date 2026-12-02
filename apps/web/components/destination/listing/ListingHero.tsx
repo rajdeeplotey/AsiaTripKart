@@ -212,9 +212,14 @@ export function ListingHero({ d }: { d: DestinationData }) {
       if (word.headingWeight) vars['--word-weight'] = String(word.headingWeight);
       if (word.lineTop) vars['--line-top'] = word.lineTop;
       if (word.lineAmp) vars['--line-amp'] = word.lineAmp;
+      // South Korea: the small line's colour and the word's word-spacing.
+      if (word.lineInk) vars['--line-ink'] = word.lineInk;
+      if (word.gap) vars['--word-gap'] = word.gap;
     }
     // poster.captionInk (Kashmir): the caption in dark ink (it sits on snow).
     if (pv?.captionInk) vars['--caption-ink'] = pv.captionInk;
+    // poster.crumbInk (South Korea): the breadcrumb in dark ink, no shadow (it sits on a pale sky).
+    if (pv?.crumbInk) vars['--crumb-ink'] = pv.crumbInk;
     // poster.screen (Maldives): the cover about one screen tall, the photo at a fixed object-position (heroPosterScreen).
     if (pv?.screen) { vars['--cover-h'] = pv.screen.height; vars['--cover-pos'] = pv.screen.pos; }
     // poster.layer (Vietnam): one flat colour over the whole photo (heroPosterLayer, desktop and tablet).
@@ -233,6 +238,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
       low && s.heroPosterLow,
       low?.hSm && s.heroPosterLowCrop,
       low?.hideTitle && s.heroPosterLowTitleOnly,
+      low?.plainTitleSm && s.heroPosterLowPlainSm,
+      pv?.crumbInk && s.heroPosterCrumbInk,
       word && s.heroPosterWord,
       mid && s.heroPosterMid,
       pv?.layer && s.heroPosterLayer,

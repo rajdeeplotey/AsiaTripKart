@@ -954,5 +954,81 @@
         "licence": "Pexels License"
       }
     }
+  },
+  "south-korea": {
+    "cover": {
+      "src": "/southkoera.jpg",
+      "width": 2919,
+      "height": 1935,
+      "alt": "Geunjeongjeon, the two-tiered throne hall of Gyeongbokgung Palace in Seoul, seen straight on from the stone courtyard: dark tiled roofs with upturned corners, red pillars and green painted beams, a name board with three gold characters, white stone terraces with balustrades and a stairway and a few visitors at the doors, under a pale blue sky with soft white cloud, South Korea",
+      "caption": "Geunjeongjeon Hall, Gyeongbokgung Palace, Seoul",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#343E4C",
+        "quality": 90,
+        "pos": "50% 0%",
+        "whole": true,
+        "caption": true,
+        "captionInk": "#1B212B",
+        "crumbInk": "#1B212B",
+        "low": {
+          "width": 640,
+          "bottom": 0.12,
+          "titleSize": "clamp(22px, 2.3vw, 34px)",
+          "actions": false,
+          "hideTitle": true,
+          "plainTitleSm": true,
+          "hSm": "67vw",
+          "posSm": "50% 0%"
+        },
+        "word": {
+          "text": "SOUTH KOREA",
+          "mask": "/south-korea-palace-foreground-mask.png",
+          "top": "6vw",
+          "size": "10.5vw",
+          "topSm": "4vw",
+          "sizeSm": "13.5vw",
+          "fill": "linear-gradient(180deg, #1F2A3A 0%, rgba(31,42,58,.86) 22%, transparent 80%)",
+          "spacing": ".06em",
+          "gap": ".12em",
+          "line": true,
+          "lineTop": "2.8vw",
+          "lineInk": "#B3261E"
+        }
+      },
+      "credit": {
+        "photographer": "Daniel Bernard (Unsplash file name daniel-bernard-RbaGeW_LbGs; to be confirmed by owner)",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/southkoera.jpg)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCover": {
+      "note": "kept on purpose, owner’s request; not used (the Seongsan Ilchulbong hero; the Jeju place tile still uses this photo as images.json \"hero\")",
+      "src": "/images/destinations/south-korea/hero.webp",
+      "width": 3840,
+      "height": 1372,
+      "alt": "The steep brown tuff cliffs of Seongsan Ilchulbong on Jeju, covered in bright green shrubs, rising above a grassy meadow under a clear blue sky",
+      "caption": "Seongsan Ilchulbong, Jeju",
+      "focal": {
+        "fx": 0.7,
+        "fy": 0.49976733364355524
+      },
+      "credit": {
+        "photographer": "Saksham Vikram",
+        "profile": "https://www.pexels.com/@saksham-vikram-2148641748",
+        "source": "https://www.pexels.com/photo/majestic-view-of-seongsan-ilchulbong-volcanic-cone-33097914/",
+        "licence": "Pexels License"
+      }
+    }
   }
 }

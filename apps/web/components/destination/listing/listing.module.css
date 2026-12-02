@@ -1497,7 +1497,7 @@
 .coverWord {
   position: absolute; left: 50%; top: var(--word-top, 4%); width: max-content; margin: 0; padding-left: var(--word-spacing, .05em);
   transform: translateX(-50%);
-  font-size: var(--word-size, 19vw); font-weight: 400; line-height: var(--word-lh, 1); letter-spacing: var(--word-spacing, .05em); text-align: center;
+  font-size: var(--word-size, 19vw); font-weight: 400; line-height: var(--word-lh, 1); letter-spacing: var(--word-spacing, .05em); word-spacing: var(--word-gap, normal); text-align: center;
   text-transform: uppercase; white-space: nowrap; color: transparent;
   background-image: var(--word-fill, linear-gradient(180deg, #06245A 0%, #0C3F86 40%, transparent 96%));
   -webkit-background-clip: text; background-clip: text;
@@ -1526,7 +1526,7 @@
 .coverLine {
   position: absolute; left: 50%; top: var(--line-top, 3%); z-index: 1; margin: 0; padding-left: .42em; transform: translateX(-50%);
   font-family: var(--aj-sans), var(--font-body); font-size: clamp(12px, 1vw, 16px); font-weight: 600; line-height: 1.2;
-  letter-spacing: .42em; text-transform: uppercase; white-space: nowrap; color: #fff; text-shadow: none; pointer-events: none;
+  letter-spacing: .42em; text-transform: uppercase; white-space: nowrap; color: var(--line-ink, #fff); text-shadow: none; pointer-events: none;
 }
 @media (min-width: 760px) {
   .heroPosterLowTitleOnly .posterTag { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
@@ -1545,3 +1545,11 @@
  word.lineAmp: the small line's "&" in the accent gold. */
 .coverWordHeading { font-family: var(--dest-heading-font), var(--font-display); font-weight: var(--word-weight, 700); font-synthesis: none; }
 .coverLineAmp { color: var(--line-amp, inherit); }
+/* South Korea: word.lineInk (--line-ink, the small line's colour: palace red) and word.gap (--word-gap, the word's
+   word-spacing) above; poster.crumbInk (.heroPosterCrumbInk): the breadcrumb in dark ink, no shadow, as it sits on a pale
+   sky; low.plainTitleSm (.heroPosterLowPlainSm): the phones' visible title all white. */
+.heroPosterCrumbInk .posterCrumbs .crumbs ol { color: var(--crumb-ink); text-shadow: none; }
+.heroPosterCrumbInk .posterCrumbs .crumbs a { color: var(--crumb-ink); }
+@media (max-width: 759.98px) {
+  .heroPosterLowPlainSm .posterTag em { color: inherit; }
+}
