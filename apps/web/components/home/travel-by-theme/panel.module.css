@@ -282,3 +282,205 @@
     transition: none;
   }
 }
+
+/* The photo's zoom wrapper (all panels): it only scales in a row of two or three photos (below). */
+.zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+/* ── A row of two or three photos (PhotoRow sets data-n and, while one is pointed at or focused, data-hot) ──
+   - Widths: fixed shares of the row (less its 3px gaps), one flex-basis transition of 700ms,
+     cubic-bezier(.22, .61, .36, 1): at rest equal; pointed at, three photos 36 / 32 / 32 (the centre one grows evenly
+     both ways), two photos 53.5 / 46.5. Moving to the next photo retargets from the current widths (the row keeps the
+     state until the pointer leaves it). The old flex-grow widening and the dimming of the others are off here.
+   - Each photo is drawn in a box of fixed width (the widest frame's, plus 4px), centred in its frame (no transform: the
+     theme-change animations use transform), so the frame only reveals more or less of it; the photo pointed at zooms
+     1 to 1.045 over 1400ms (.zoom).
+   - The corner block keeps its place (so the photo's fit is unchanged) but shows only the label; pointed at, the label
+     fades out (300ms) and the centred block rises (.rise): 30px lower and transparent to its place, transform 520ms
+     and opacity 320ms, both after 120ms; it sinks and fades back at once. Its bottom edge is 55px above the curve at
+     the frame's resting centre (--rise-b, focalFit.ts); it is at most 80% of the frame's resting width (--rest-w). No
+     shadow and no layer behind it. */
+.fp[data-n] .fpan {
+  flex: 0 0 var(--fb);
+  transition: flex-basis 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.fp[data-n='3'] .fpan { --fb: calc((100% - 6px) / 3); }
+.fp[data-n='3'][data-hot] .fpan { --fb: calc((100% - 6px) * 0.32); }
+.fp[data-n='3'][data-hot] .fpan.hot { --fb: calc((100% - 6px) * 0.36); }
+.fp[data-n='2'] .fpan { --fb: calc((100% - 3px) / 2); }
+.fp[data-n='2'][data-hot] .fpan { --fb: calc((100% - 3px) * 0.465); }
+.fp[data-n='2'][data-hot] .fpan.hot { --fb: calc((100% - 3px) * 0.535); }
+
+.fp[data-n] .fpan .media {
+  filter: none !important;
+}
+
+.fp[data-n='3'] .media {
+  right: auto;
+  left: 50%;
+  width: calc((100cqw - 6px) * 0.36 + 4px);
+  margin-left: calc((100cqw - 6px) * -0.18 - 2px);
+}
+
+.fp[data-n='2'] .media {
+  right: auto;
+  left: 50%;
+  width: calc((100cqw - 3px) * 0.535 + 4px);
+  margin-left: calc((100cqw - 3px) * -0.2675 - 2px);
+}
+
+.fp[data-n] .zoom {
+  transition: transform 1400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.fp[data-n] .hot .zoom {
+  transform: scale(1.045);
+}
+
+.fp[data-n] .text .title,
+.fp[data-n] .text .row {
+  visibility: hidden;
+}
+
+/* The dark patch some photos have behind the corner block (--spot) was for its name and price, which these rows no
+   longer show there: off, so no empty dark patch stays on the photo. */
+.fp[data-n] .text::before {
+  display: none;
+}
+
+.fp[data-n] .text .label {
+  transition: opacity 300ms ease;
+}
+
+.fp[data-n] .hot .text .label {
+  opacity: 0;
+}
+
+.rise {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: var(--rise-b, 120px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: calc(var(--rest-w, 100%) * 0.8);
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 30px);
+  transition: transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 320ms ease;
+  pointer-events: none;
+}
+
+.hot .rise {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 120ms;
+}
+
+.riseLabel {
+  padding-left: 0.26em;
+  font-family: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.3;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #ffd27a;
+}
+
+.riseName {
+  margin-top: 11px;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.2;
+  color: #fff;
+}
+
+/* The pill in the AsiaTripKart logo yellow (#FEB112, public/brand/asiatripkart-horizontal.png): the price, then the
+   button; its arrow moves 3px when the pill is pointed at (the pill takes the pointer only while shown). */
+.risePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 17px;
+  padding: 11px 13px 11px 22px;
+  border-radius: 999px;
+  background: #feb112;
+  white-space: nowrap;
+}
+
+.hot .risePill {
+  pointer-events: auto;
+}
+
+.risePrice {
+  font-family: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2a1d06;
+}
+
+.risePrice strong {
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.riseBtn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: #2a1d06;
+  font-family: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.riseArrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.risePill:hover .riseArrow,
+.fpan:focus-visible .riseArrow {
+  transform: translateX(3px);
+}
+
+/* Screens without a mouse (touch tablets, desktop layout): no hover, so the block shows in every photo, in its place,
+   with no corner label and no width change. */
+@media (hover: none) {
+  .fp[data-n] .rise {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition: none;
+  }
+
+  .fp[data-n] .text .label {
+    visibility: hidden;
+  }
+}
+
+/* Reduced motion: no width change and no zoom; the block only fades in, in its place. */
+@media (prefers-reduced-motion: reduce) {
+  .fp[data-n='3'][data-hot] .fpan,
+  .fp[data-n='3'][data-hot] .fpan.hot { --fb: calc((100% - 6px) / 3); }
+  .fp[data-n='2'][data-hot] .fpan,
+  .fp[data-n='2'][data-hot] .fpan.hot { --fb: calc((100% - 3px) / 2); }
+
+  .fp[data-n] .fpan { transition: none; }
+  .fp[data-n] .hot .zoom { transform: none; }
+
+  .rise,
+  .hot .rise {
+    transform: translate(-50%, 0);
+    transition: opacity 320ms ease;
+  }
+}

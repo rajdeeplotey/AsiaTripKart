@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type PointerEvent } from 'react';
-import { restBox, useFocalFit } from './focalFit';
+import { restBox, useFocalFit, useKeepCrop, useRiseBottom } from './focalFit';
 import type { PanelItem } from './useThemeStage';
 import p from './panel.module.css';
 
@@ -33,17 +33,31 @@ export const TEXT_SHADE: Record<string, number> = {
  * trip's name without that destination's "<place>:" prefix, and one row with the price and "View trip →" as an
  * underlined text link (the whole panel is the link). A theme with no trips: its name and "See all trips →".
  * linkProps: extra handlers for its link.
+ *
+ * In a row of two or three photos (multi; PhotoRow keeps which one is pointed at or focused, hot): at rest only the
+ * label shows in the corner (the rest of the corner block keeps its place, unseen, so the photo's fit is unchanged);
+ * pointed at or focused, the label fades out and a centred block rises low in the photo (.rise: the destination, the
+ * name and one yellow pill with the price and "View trip →"), and the frame widens (panel.module.css). The whole
+ * photo stays the one link, named "<trip>, from <price> per person".
  */
 export function FPanel({
   item,
   index,
   sizes = '(max-width: 900px) 100vw, 34vw',
   linkProps,
+  multi = false,
+  hot = false,
+  onPoint,
+  onFocusChange,
 }: {
   item: PanelItem;
   index: number;
   sizes?: string;
   linkProps?: Omit<ComponentProps<'a'>, 'href'>;
+  multi?: boolean;
+  hot?: boolean;
+  onPoint?: () => void;
+  onFocusChange?: (on: boolean) => void;
 }) {
   const { src, focus, focal, quality, blur } = item.img;
   const imgSizes = item.img.sizes ?? sizes;
@@ -51,6 +65,8 @@ export function FPanel({
   const imgRef = useRef<HTMLImageElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
   useFocalFit(panelRef, imgRef, textRef, focal);
+  useRiseBottom(panelRef, multi);
+  useKeepCrop(panelRef, imgRef, multi && !focal ? focus : undefined);
 
   // Hover: the panel widens slightly (panel.module.css .on) once a mouse has rested on it for 120ms, so a cursor
   // passing across the row does not set off every panel in turn. Touch and pen never widen it.
@@ -59,6 +75,11 @@ export function FPanel({
   const enter = (e: PointerEvent<HTMLAnchorElement>) => {
     linkProps?.onPointerEnter?.(e);
     if (e.pointerType !== 'mouse') return;
+    // Two or three photos: at once, no rest delay (the row glides from its current widths).
+    if (multi) {
+      onPoint?.();
+      return;
+    }
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setOn(true), 120);
   };
@@ -86,13 +107,19 @@ export function FPanel({
       ref={panelRef}
       href={item.href}
       prefetch={false}
-      className={`${p.fpan} ${on ? p.on : ''}`}
+      className={`${p.fpan} ${on && !multi ? p.on : ''} ${hot ? p.hot : ''}`}
       style={{ animationDelay: `${index * 110}ms` }}
+      data-multi={multi ? '1' : undefined}
+      aria-label={multi ? `${item.name}${item.price ? `, from ${item.price} per person` : ''}` : undefined}
       {...linkProps}
       onPointerEnter={enter}
       onPointerLeave={leave}
+      onFocus={multi ? () => onFocusChange?.(true) : undefined}
+      onBlur={multi ? () => onFocusChange?.(false) : undefined}
     >
       <span className={p.media}>
+        {/* The zoom (two or three photos, pointed at): scale on this wrapper, so the fit's own transform stays put. */}
+        <span className={p.zoom}>
         <Image
           ref={imgRef}
           src={src}
@@ -107,6 +134,7 @@ export function FPanel({
           // With a focal point, useFocalFit takes over once mounted; until then, the focal point as object-position.
           style={focal ? { objectPosition: `${focal.fx * 100}% ${focal.fy * 100}%` } : focus ? { objectPosition: focus } : undefined}
         />
+        </span>
       </span>
       <span ref={textRef} className={p.text} style={TEXT_SHADE[src] ? ({ '--spot': TEXT_SHADE[src] } as CSSProperties) : undefined}>
         {item.label && <span className={p.label}>{item.label}</span>}
@@ -122,6 +150,22 @@ export function FPanel({
           <Cta text={item.cta} />
         </span>
       </span>
+      {multi && (
+        <span className={p.rise} aria-hidden>
+          {item.label && <span className={p.riseLabel}>{item.label}</span>}
+          <b className={p.riseName}>{item.name}</b>
+          <span className={p.risePill}>
+            {item.price && (
+              <span className={p.risePrice}>
+                from <strong>{item.price}</strong> / person
+              </span>
+            )}
+            <span className={p.riseBtn}>
+              {item.cta.replace(/\s*→$/, '')} <span className={p.riseArrow}>→</span>
+            </span>
+          </span>
+        </span>
+      )}
     </Link>
   );
 }

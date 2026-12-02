@@ -52,24 +52,35 @@ export function restBox(panel: HTMLElement) {
  * Applied as object-position plus transform (translate, scale), so it never shifts layout.
  */
 function fit(panel: HTMLElement, img: HTMLImageElement, text: HTMLElement, f: Focal) {
-  const { W, x0, grow } = restBox(panel);
+  const rest = restBox(panel);
   const H = panel.offsetHeight;
-  if (!W || !H) return;
+  if (!rest.W || !H) return;
+  // A row of two or three photos (data-multi): the photo is drawn in a box of fixed width (the widest frame's), centred
+  // in its frame (panel.module.css), so the frame only reveals more or less of it as it widens; the fit is made in that
+  // box, centred where the frame's centre is at rest. Other panels: the frame's own resting width, from its left edge.
+  const multi = panel.dataset.multi === '1';
+  const box = multi ? (img.parentElement?.parentElement as HTMLElement | null) : null;
+  const W = multi && box?.offsetWidth ? box.offsetWidth : rest.W;
+  const x0 = multi ? rest.x0 + (rest.W - W) / 2 : rest.x0;
+  const grow = multi ? 1 : rest.grow;
   let top = 0;
   let bottom = H;
   let hidden = 0; // the band along the panel's bottom that the curve hides everywhere across the panel
 
   const found = panel.closest('section')?.querySelector<HTMLElement>('[data-curve]');
   const curve = !window.matchMedia(PHONE).matches && found?.offsetWidth ? found : null;
-  const x1 = x0 + W;
+  // The curve and the ring are measured across the frame's resting box (fx0 … fx1), as before.
+  const fx0 = rest.x0;
+  const fW = rest.W;
+  const fx1 = fx0 + fW;
   const cx = curve ? curve.offsetLeft + curve.offsetWidth / 2 : 0;
   if (curve) {
     // The curve may reach below the stage's bottom edge (it is lowered on desktop): measured against the panel's height.
-    hidden = Math.max(0, H - curveTop(curve, Math.abs(x0 - cx) > Math.abs(x1 - cx) ? x0 : x1) - 2);
+    hidden = Math.max(0, H - curveTop(curve, Math.abs(fx0 - cx) > Math.abs(fx1 - cx) ? fx0 : fx1) - 2);
     top = text.offsetTop + text.offsetHeight + GAP;
     // The curve's highest point across the panel's middle half (where a centred subject sits): it rises towards the
     // stage's centre, so at the panel's centre alone it would be too low for the subject's inner side.
-    bottom = curveTop(curve, clamp(cx, x0 + W / 4, x1 - W / 4));
+    bottom = curveTop(curve, clamp(cx, fx0 + fW / 4, fx1 - fW / 4));
     const stage = curve.offsetParent as HTMLElement | null;
     if (stage) {
       const st = stage.getBoundingClientRect();
@@ -79,7 +90,7 @@ function fit(panel: HTMLElement, img: HTMLImageElement, text: HTMLElement, f: Fo
         .forEach((card) => {
           if (Number(card.style.opacity || 1) < 0.05) return;
           const r = card.getBoundingClientRect();
-          if (r.right - st.left > x0 + W / 4 && r.left - st.left < x1 - W / 4) bottom = Math.min(bottom, r.top - st.top);
+          if (r.right - st.left > fx0 + fW / 4 && r.left - st.left < fx1 - fW / 4) bottom = Math.min(bottom, r.top - st.top);
         });
     }
     bottom -= GAP;
@@ -125,6 +136,71 @@ function fit(panel: HTMLElement, img: HTMLImageElement, text: HTMLElement, f: Fo
   img.style.transform = `translate(${(offX - z * ox).toFixed(2)}px, ${(offY - z * oy).toFixed(2)}px) scale(${z.toFixed(4)})`;
   img.dataset.zoom = z.toFixed(3);
   img.dataset.miss = Math.round(Math.hypot(offX + f.fx * f.w * sc - tx, offY + f.fy * f.h * sc - ty)).toString();
+}
+
+/** Two or three photos: the rising trip block's bottom edge 55px above the curve at the frame's resting centre
+ *  (--rise-b, panel.module.css .rise), for every such frame, with or without a focal point. */
+function setRiseBottom(panel: HTMLElement) {
+  const curve = panel.closest('section')?.querySelector<HTMLElement>('[data-curve]');
+  if (!curve?.offsetWidth || window.matchMedia(PHONE).matches) return;
+  const { W, x0 } = restBox(panel);
+  const H = panel.offsetHeight;
+  if (!W || !H) return;
+  panel.style.setProperty('--rise-b', `${Math.max(0, H - (curveTop(curve, x0 + W / 2) - 55)).toFixed(1)}px`);
+}
+
+export function useRiseBottom(panelRef: RefObject<HTMLElement | null>, multi: boolean) {
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!multi || !panel) return;
+    const run = () => setRiseBottom(panel);
+    const ro = new ResizeObserver(run);
+    ro.observe(panel);
+    window.addEventListener('resize', run);
+    // The curve's height follows the stage, which settles after mount.
+    const timers = [400, 1200].map((ms) => window.setTimeout(run, ms));
+    run();
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', run);
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, [panelRef, multi]);
+}
+
+/**
+ * Two or three photos, a photo with no focal point (only an object-position, focus): drawn in the wider, centred box
+ * (panel.module.css), the same percentage would crop it differently. This places it in px so the frame at rest shows the
+ * same part of it as before (exactly when the photo fills by height, as these do), kept inside the box so the frame at
+ * its widest stays covered.
+ */
+export function useKeepCrop(panelRef: RefObject<HTMLElement | null>, imgRef: RefObject<HTMLImageElement | null>, focus: string | undefined) {
+  useEffect(() => {
+    const panel = panelRef.current;
+    const img = imgRef.current;
+    if (focus === undefined || !panel || !img) return;
+    const [fxs = '50%', fys = '50%'] = (focus || '50% 50%').split(' ');
+    const fx = parseFloat(fxs) / 100;
+    const run = () => {
+      const box = img.parentElement?.parentElement as HTMLElement | null;
+      if (!box || !img.naturalWidth) return;
+      const Wb = box.offsetWidth;
+      const H = box.offsetHeight;
+      const { W } = restBox(panel);
+      const s = Math.max(Wb / img.naturalWidth, H / img.naturalHeight);
+      const D = img.naturalWidth * s;
+      const left = clamp((Wb - W) / 2 - fx * (D - W), Wb - D, 0);
+      img.style.objectPosition = `${left.toFixed(2)}px ${fys}`;
+    };
+    const ro = new ResizeObserver(run);
+    ro.observe(panel.parentElement ?? panel);
+    img.addEventListener('load', run);
+    run();
+    return () => {
+      ro.disconnect();
+      img.removeEventListener('load', run);
+    };
+  }, [panelRef, imgRef, focus]);
 }
 
 /** Keeps a panel photo fitted to its focal point while the panel resizes (hover widening, window resize, fonts). */

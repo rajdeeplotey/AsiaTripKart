@@ -130,6 +130,13 @@ export function PhotoRow({
   const items = panelItems(theme, 3);
   const sizes = panelSizes(items.length);
   const ref = useRef<HTMLDivElement>(null);
+  // Two or three photos: the one pointed at or focused (null: none, all equal). Kept until the pointer leaves the whole
+  // row, so moving from one photo to the next glides from the current widths (panel.module.css .fp[data-n]).
+  const multi = items.length > 1;
+  // The photo pointed at wins; else the one with keyboard focus.
+  const [pointed, setPointed] = useState<number | null>(null);
+  const [focused, setFocused] = useState<number | null>(null);
+  const hot = pointed ?? focused;
   const [wiping, setWiping] = useState(enter && !still);
   const doneRef = useRef(onDone);
   doneRef.current = onDone;
@@ -163,9 +170,25 @@ export function PhotoRow({
   }, []);
 
   return (
-    <div ref={ref} className={`${p.fp} ${s.row} ${noRise ? p.noRise : ''} ${wiping ? p.wiping : ''} ${textOn ? '' : p.txtOff}`}>
+    <div
+      ref={ref}
+      className={`${p.fp} ${s.row} ${noRise ? p.noRise : ''} ${wiping ? p.wiping : ''} ${textOn ? '' : p.txtOff}`}
+      data-n={multi ? items.length : undefined}
+      data-hot={multi && hot !== null ? hot : undefined}
+      onPointerLeave={multi ? () => setPointed(null) : undefined}
+    >
       {items.map((it, j) => (
-        <FPanel key={it.key} item={it} index={j} sizes={sizes} linkProps={fade.link(it.href)} />
+        <FPanel
+          key={it.key}
+          item={it}
+          index={j}
+          sizes={sizes}
+          linkProps={fade.link(it.href)}
+          multi={multi}
+          hot={multi && hot === j}
+          onPoint={multi ? () => setPointed(j) : undefined}
+          onFocusChange={multi ? (on) => setFocused((f) => (on ? j : f === j ? null : f)) : undefined}
+        />
       ))}
     </div>
   );
