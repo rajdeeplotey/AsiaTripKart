@@ -550,7 +550,7 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
             // shape its full height shows and it is drawn wider than the window: then it needs (window height × photo
             // ratio) pixels across, or phones and tall windows get a blurry small copy. Otherwise the window's width.
             // A slide may give its own (s.sizes), except one marked `original` (lib/content.ts: formerly sent as the
-            // untouched file on disk; now resized here from its 2560px copy, as sharp at one file pixel per screen pixel).
+            // untouched file on disk; now resized here from that full-size original, one file pixel per screen pixel).
             sizes={
               'sizes' in s && s.sizes && !('original' in s && s.original === true)
                 ? s.sizes

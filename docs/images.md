@@ -29,7 +29,14 @@ The list of copies (`original -> copy`, with the copy's size) is in `apps/web/sc
 and data files (`data/images.json`, `data/destinations/covers.json`, `data/destinations/*/images.json`,
 `data/trending.ts`, `data/deals.ts` and a few components) point at `/optimized/...`.
 
-**One exception: the South Korea cover** (`southkoera.jpg`, 2919 px wide) and its mask still use the originals. The
+**Exception: the homepage hero photos** (THAILAND1.jpg, JAPAN1 ENHANCED.jpg, DUBAI ENHANCED.jpg, MALDIVES.jpg,
+SINGAPORE ENHANCED.jpg) are still read from the full-size originals.
+- On a 1440 px laptop with a high-density (retina) screen, the hero is drawn 2880 pixels wide, so a 2560 px copy
+  looked visibly softer there.
+- Visitors still never download the originals: the site resizes them to each screen and sends WebP, as for every
+  other photo.
+
+**Exception: the South Korea cover** (`southkoera.jpg`, 2919 px wide) and its mask still use the originals. The
 photo has fine film grain, and shrinking it to 2560 px visibly smoothed that grain on high-density (retina) screens.
 Being only slightly over the limit, a copy would have saved visitors nothing: the site resizes it for each screen
 anyway.

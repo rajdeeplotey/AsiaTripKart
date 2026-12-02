@@ -320,9 +320,9 @@
   "remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg/3840px-Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg"
  },
  "hero_japan_fuji_enhanced": {
-  "src": "/optimized/JAPAN1%20ENHANCED.jpg",
-  "width": 2560,
-  "height": 1440,
+  "src": "/JAPAN1%20ENHANCED.jpg",
+  "width": 3840,
+  "height": 2160,
   "title": "Mount Fuji under a blue sky with white clouds, orange autumn trees in front and a town and lake on the right, Japan (owner's enhanced photo public/JAPAN1 ENHANCED.jpg, 3840 × 2160)",
   "author": "to be confirmed by owner",
   "license": "to be confirmed by owner",
@@ -358,13 +358,13 @@
   "page": "/optimized/cover%20images/thailandcover.jpg"
  },
  "hero_el_nido": {
-  "src": "/optimized/THAILAND1.jpg",
-  "width": 2560,
-  "height": 1917,
+  "src": "/THAILAND1.jpg",
+  "width": 4011,
+  "height": 3004,
   "title": "Aerial view of a dark-blue lagoon among limestone cliffs, El Nido, Philippines (owner's photo public/THAILAND1.jpg, 4011 × 3004)",
   "author": "AsiaTripKart",
   "license": "Owned by AsiaTripKart",
-  "page": "/optimized/THAILAND1.jpg"
+  "page": "/THAILAND1.jpg"
  },
  "hero_el_nido_enhanced": {
   "src": "/optimized/THAILAND1-enhanced.jpg",
@@ -432,9 +432,9 @@
   "page": "to be confirmed by owner"
  },
  "hero_maldives_boat": {
-  "src": "/optimized/MALDIVES.jpg",
-  "width": 2560,
-  "height": 1821,
+  "src": "/MALDIVES.jpg",
+  "width": 5078,
+  "height": 3613,
   "title": "A small boat seen from directly above, crossing turquoise reef water with a white trail behind it, Maldives (owner's photo public/MALDIVES.jpg, 5078 × 3613)",
   "author": "to be confirmed by owner",
   "license": "to be confirmed by owner",
@@ -450,9 +450,9 @@
   "page": "to be confirmed by owner"
  },
  "hero_dubai_burj_enhanced": {
-  "src": "/optimized/DUBAI%20ENHANCED.jpg",
-  "width": 2560,
-  "height": 1440,
+  "src": "/DUBAI%20ENHANCED.jpg",
+  "width": 3840,
+  "height": 2160,
   "title": "The Burj Al Arab at dusk under a deep blue sky, Dubai (owner's enhanced photo public/DUBAI ENHANCED.jpg, 3840 × 2160)",
   "author": "to be confirmed by owner",
   "license": "to be confirmed by owner",
@@ -486,9 +486,9 @@
   "page": "to be confirmed by owner"
  },
  "hero_singapore_jewel_enhanced": {
-  "src": "/optimized/SINGAPORE%20ENHANCED.jpg",
-  "width": 2560,
-  "height": 1440,
+  "src": "/SINGAPORE%20ENHANCED.jpg",
+  "width": 3840,
+  "height": 2160,
   "title": "The indoor waterfall at Jewel Changi Airport under its glass lattice roof, lit pink and orange, with forest all around, Singapore (owner's enhanced photo public/SINGAPORE ENHANCED.jpg, 3840 × 2160)",
   "author": "to be confirmed by owner",
   "license": "to be confirmed by owner",

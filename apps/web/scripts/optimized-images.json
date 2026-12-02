@@ -42,12 +42,6 @@
   "height": 1702
  },
  {
-  "from": "SINGAPORE ENHANCED.jpg",
-  "to": "optimized/SINGAPORE ENHANCED.jpg",
-  "width": 2560,
-  "height": 1440
- },
- {
   "from": "THAILAND.jpg",
   "to": "optimized/THAILAND.jpg",
   "width": 2560,
@@ -85,22 +79,10 @@
   "height": 1917
  },
  {
-  "from": "THAILAND1.jpg",
-  "to": "optimized/THAILAND1.jpg",
-  "width": 2560,
-  "height": 1917
- },
- {
   "from": "cover images/shrilanka.png",
   "to": "optimized/cover images/shrilanka.jpg",
   "width": 2098,
   "height": 749
- },
- {
-  "from": "JAPAN1 ENHANCED.jpg",
-  "to": "optimized/JAPAN1 ENHANCED.jpg",
-  "width": 2560,
-  "height": 1440
  },
  {
   "from": "images/taj-mahal-agra-india.jpg",
@@ -246,12 +228,6 @@
   "to": "optimized/cover images/japan1.0.jpg",
   "width": 1671,
   "height": 941
- },
- {
-  "from": "DUBAI ENHANCED.jpg",
-  "to": "optimized/DUBAI ENHANCED.jpg",
-  "width": 2560,
-  "height": 1440
  },
  {
   "from": "images/marina-bay-sands-helix-bridge-singapore.jpg",

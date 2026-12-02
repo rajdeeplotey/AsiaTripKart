@@ -364,9 +364,10 @@ export function heroCopy(s: { name: string; country: string; destination: string
   };
 }
 export const heroSlides = [
-  // Image speed (Dec 2026): `original: true` below no longer means "the untouched file on disk". Those photos now come
-  // from their 2560px copies in public/optimized/ (data/images.json; originals kept, docs/images.md), resized by Next
-  // to the screen as WebP q92, with sizes worked out from the photo's shape (HeroClient). Older notes below that say
+  // Image speed (Dec 2026): `original: true` below no longer means "sent as the untouched file". Those photos are still
+  // read from the owner's full-size originals (not the 2560px copies in public/optimized/: a 1440px retina screen
+  // draws the hero 2880 pixels wide, and a 2560 copy looked softer there), but Next now resizes them to the screen
+  // and sends WebP q92, with sizes worked out from the photo's shape (HeroClient). Older notes below that say
   // "served as the file on disk" describe how it was before.
   // The hero's search placeholder types each slide's country (copy.link.name) while that slide shows (HeroClient).
   // The owner's Thailand cover (cover images/thailandcover.png, 1672 × 941): focus 50% 42% keeps the sun and the beach
