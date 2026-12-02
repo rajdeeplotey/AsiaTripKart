@@ -303,8 +303,10 @@
      and opacity 320ms, both after 120ms; it sinks and fades back at once. Its bottom edge is 55px above the curve at
      the frame's resting centre (--rise-b, focalFit.ts); it is at most 80% of the frame's resting width (--rest-w). No
      shadow and no layer behind it. */
+/* Grow 1 / shrink 1 around the share: while the frames glide from different starting widths, any difference is shared
+   out, so the three (or two) frames always fill the row exactly (no gap at its end); at rest the shares add up anyway. */
 .fp[data-n] .fpan {
-  flex: 0 0 var(--fb);
+  flex: 1 1 var(--fb);
   transition: flex-basis 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
