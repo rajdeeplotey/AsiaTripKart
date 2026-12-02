@@ -165,6 +165,9 @@ export const uzbekistan: DestinationConfig = {
     // darker sandstone, and the body text and ticks on the coloured blocks in solid white, so they reach 4.5:1 (the
     // primary is 4.14:1 on the tint; 75-80% white on the blocks' lighter end is under 4.5:1).
     textPrimary: '#7C4F20',
+    // Headings (section and block headings, the phones' title) in the site's Poppins, 600, upright, letter-spacing 0,
+    // about 8% smaller (Bali's rules); the cover word stays Anton.
+    headingFont: 'poppins',
   },
   seo: {
     title: 'Uzbekistan Tour Packages 2026–27: Samarkand, Bukhara, Tashkent & More',

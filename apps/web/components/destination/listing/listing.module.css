@@ -598,20 +598,45 @@
 .recolour[data-dest-heading='poppins'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92); }
 .recolour[data-dest-heading='poppins'] .tip h3 { font-size: calc(15px * .92); }
 .recolour[data-dest-heading='poppins'] .why h3 { font-size: calc(16px * .92); }
-/* … and 2px smaller still (the brief's limit) only where a heading would take one more line than before (measured 1px at
+/* … and on Bali's page 2px smaller still (the brief's limit) only where a heading would take one more line than before (measured 1px at
    a time, 360-1920px): "Frequently asked questions" 383-393px, "Why book Bali…" 435-447px, the best-time titles at
    768px, "Let us help you decide" 1262-1439px (the build block's title is in build.module.css). */
 @media (min-width: 383px) and (max-width: 393.98px) {
-  .recolour[data-dest-heading='poppins'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+  .recolour[data-dest-page='bali'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
 }
 @media (min-width: 435px) and (max-width: 447.98px) {
-  .recolour[data-dest-heading='poppins'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+  .recolour[data-dest-page='bali'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
 }
 @media (min-width: 768px) and (max-width: 768.98px) {
-  .recolour[data-dest-heading='poppins'] .tip h3 { font-size: calc(15px * .92 - 2px); }
+  .recolour[data-dest-page='bali'] .tip h3 { font-size: calc(15px * .92 - 2px); }
 }
 @media (min-width: 1262px) and (max-width: 1439.98px) {
-  .recolour[data-dest-heading='poppins'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92 - 2px); }
+  .recolour[data-dest-page='bali'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92 - 2px); }
+}
+/* Uzbekistan (Poppins too): 2px smaller still only where a heading would take one more line than before (measured 1px
+   at a time and on fresh pages): FAQs 371-393px, "Best time to visit…" 380-397px, "Where you'll go" 397-401px, "Why
+   book…" 555-581px, the third best-time title at 833-835px and the first at 902-921px, "Let us help you decide" 1279-1439px (the build
+   block's title is in build.module.css). */
+@media (min-width: 371px) and (max-width: 393.98px) {
+  .recolour[data-dest-page='uzbekistan'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+}
+@media (min-width: 380px) and (max-width: 397.98px) {
+  .recolour[data-dest-page='uzbekistan'] :global(#best-time-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+}
+@media (min-width: 397px) and (max-width: 401.98px) {
+  .recolour[data-dest-page='uzbekistan'] .whereTitle { font-size: calc(1.35rem * .92 - 2px); }
+}
+@media (min-width: 555px) and (max-width: 581.98px) {
+  .recolour[data-dest-page='uzbekistan'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+}
+@media (min-width: 833px) and (max-width: 835.98px) {
+  .recolour[data-dest-page='uzbekistan'] .tip:nth-child(3) h3 { font-size: calc(15px * .92 - 2px); }
+}
+@media (min-width: 902px) and (max-width: 921.98px) {
+  .recolour[data-dest-page='uzbekistan'] .tip:nth-child(1) h3 { font-size: calc(15px * .92 - 2px); }
+}
+@media (min-width: 1279px) and (max-width: 1439.98px) {
+  .recolour[data-dest-page='uzbekistan'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92 - 2px); }
 }
 /* … where "Where you'll go" would take one more line than with the serif (397–398px), 2px smaller (the owner's limit). */
 @media (min-width: 397px) and (max-width: 398.98px) {
