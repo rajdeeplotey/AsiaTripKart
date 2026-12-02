@@ -1,4 +1,4 @@
-import Image, { getImageProps } from 'next/image';
+import Image, { getImageProps } from '@/components/ui/Image';
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';

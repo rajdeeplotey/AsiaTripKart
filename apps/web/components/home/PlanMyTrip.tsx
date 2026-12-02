@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import { CircleCheck } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import s from './why-plan.module.css';

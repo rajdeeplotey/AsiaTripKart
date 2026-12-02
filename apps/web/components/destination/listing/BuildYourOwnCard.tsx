@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import { ArrowRight, Check, IndianRupee } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useDest } from '../DestinationContext';

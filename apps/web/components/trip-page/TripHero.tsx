@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { Award, CalendarDays, Camera, Clock, Route, Star, Users } from 'lucide-react';

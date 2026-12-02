@@ -3,7 +3,7 @@
 // Kept on purpose, owner's request: part of the previous trip page, no longer rendered (the trip page is now
 // components/trip-page). Its exported helpers may still be used there.
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import { Bus, Hotel, MapPin, StickyNote, Utensils } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ItineraryDay, Meal } from '@/data/destinations/types';

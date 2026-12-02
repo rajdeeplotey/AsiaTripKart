@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { Barlow_Condensed } from 'next/font/google';
 import { useCallback, useEffect, useRef, useState, type FocusEvent } from 'react';

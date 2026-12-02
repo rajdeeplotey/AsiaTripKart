@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -623,14 +623,15 @@ function Card({ d, rank, keyOn, onPoint, onOpen }: { d: TrendingDestination; ran
       >
         <div className="td-photo">
           {/* Card widths: a fifth of the container from 1200px (249px at most), a third of the row from 760px, ~70% of
-              the screen on phones. The first five load eagerly, the rest lazily. Hover zoom: .td-img in the CSS (mouse only). */}
+              the screen on phones. All lazy: the row is below the first screen, so its photos load once the page is idle and the
+              row is near (components/NearScreenImages: the cards in view and one row-width either side). Hover zoom: .td-img in the CSS (mouse only). */}
           <Image
             src={d.image}
             alt={d.alt}
             fill
             quality={90}
             sizes="(min-width:1400px) 249px, (min-width:1200px) calc((100vw - 160px) / 5), (min-width:760px) 31vw, 72vw"
-            loading={rank <= 5 ? 'eager' : 'lazy'}
+            loading="lazy"
             decoding="async"
             className="td-img object-cover"
             style={fitStyle}

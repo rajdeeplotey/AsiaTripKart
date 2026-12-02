@@ -3,7 +3,7 @@
 // Kept on purpose, owner's request: the previous trip page's hotels, prices and price card. No longer rendered by the
 // trip page (components/trip-page); its calculator now calls the shared lib/trip-price.ts.
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import { CalendarDays, CheckCircle2, ChevronDown, MessageCircle } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import type { RoomType, Tier } from '@/data/destinations/types';

@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import s from './listing.module.css';
 

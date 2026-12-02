@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { BadgeCheck, ChevronLeft, ChevronRight, Clock, X, Zap } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';

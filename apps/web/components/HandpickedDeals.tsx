@@ -1,12 +1,13 @@
 'use client';
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { deals, type Deal, type DealLayout } from '@/data/deals';
 import { poppinsLightBold } from './handpicked-fonts';
+import { useNearScreen } from '@/hooks/useNearScreen';
 import './handpicked-deals.css';
 
 const COUNT = deals.length;
@@ -172,6 +173,8 @@ function DealContent({ deal }: AdProps) {
 /** Full-bleed deals slider. `autoplay` is the delay in ms; pass false to turn it off. */
 export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false }) {
   const viewportRef = useRef<HTMLDivElement>(null);
+  // The section sits far below the first screen: its photos load once it is about 1.5 screens away (after the page is idle).
+  const [sectionRef, near] = useNearScreen<HTMLElement>();
   const trackRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<Drag | null>(null);
   const suppressClickRef = useRef(false);
@@ -376,7 +379,7 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
     : { '--hd-pos': pos };
 
   return (
-    <section className="section hd-section" aria-labelledby="hd-title">
+    <section ref={sectionRef} className="section hd-section" aria-labelledby="hd-title">
       <div className="container-av">
         <div className={`hd-head ${poppinsLightBold.variable}`}>
           <p className="hd-eyebrow">
@@ -451,8 +454,8 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
                   sizes="(min-width: 768px) 75vw, 88vw"
                   className="hd-image"
                   draggable={false}
-                  priority={isFirst}
-                  loading={isFirst ? undefined : isNear ? 'eager' : 'lazy'}
+                  // The centre slide and its neighbours (one slide each side) once the section is near; the rest lazily.
+                  loading={near && (isFirst || isNear) ? 'eager' : 'lazy'}
                 />
                 <DealContent deal={deal} />
                 <span className="hd-overlay" />

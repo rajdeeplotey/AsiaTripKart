@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import { CheckCircle2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { track } from '@/lib/analytics';

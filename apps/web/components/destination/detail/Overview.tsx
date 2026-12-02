@@ -3,7 +3,7 @@
 // Kept on purpose, owner's request: the previous trip page's overview (photo mosaic, highlights, inclusion row) is no
 // longer rendered (components/trip-page); its Lightbox, Place pop-overs and galleryOf are used by the new trip page.
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import { Building2, Camera, ChevronLeft, ChevronRight, Landmark, PartyPopper, PawPrint, Plane, ShoppingBag, Sunset, TreePalm, Utensils, Waves } from 'lucide-react';
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import type { ImageKey, InclusionKey, Package } from '@/data/destinations/types';

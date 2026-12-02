@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { ArrowRight, Bed, Bus, Camera, ChevronLeft, ChevronRight, Plane, Stamp, UserRound, Utensils } from 'lucide-react';
 import { useEffect, useRef, useState, type ComponentType } from 'react';

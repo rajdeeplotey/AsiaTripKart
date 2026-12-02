@@ -1,6 +1,6 @@
 'use client';
 
-import Image, { getImageProps } from 'next/image';
+import Image, { getImageProps } from '@/components/ui/Image';
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import { ArchRing } from './ArchRing';
@@ -171,7 +171,7 @@ function phoneSizes(img: Img) {
 
 /**
  * Loads the trip photos of the themes either side of the active one in the background, so a theme is ready when the
- * ring turns to it. Starts once the page has loaded and the section is within a screen of the viewport; each photo is
+ * ring turns to it. Starts once the page has loaded and the section is within 1.5 screens of the viewport; each photo is
  * requested at the exact size its panel (or phone strip) will ask for, so the browser reuses it from its cache.
  */
 function usePreloadNeighbours(themes: ThemeView[], active: number, rootRef: RefObject<HTMLElement | null>) {
@@ -183,7 +183,7 @@ function usePreloadNeighbours(themes: ThemeView[], active: number, rootRef: RefO
     if (!el || near) return;
     let io: IntersectionObserver | undefined;
     const watch = () => {
-      io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setNear(true); io?.disconnect(); } }, { rootMargin: '100% 0px' });
+      io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { setNear(true); io?.disconnect(); } }, { rootMargin: '150% 0px' });
       io.observe(el);
     };
     if (document.readyState === 'complete') watch();

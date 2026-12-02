@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import { useMemo } from 'react';
 import { cityCounts } from '@/lib/trips';
 import { useDest } from '../DestinationContext';

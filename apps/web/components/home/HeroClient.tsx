@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
@@ -10,6 +10,7 @@ import { inr } from '@/lib/trips';
 import { HeroSearch } from '@/components/search/HeroSearch';
 import { HeroTrustBar } from './HeroTrustBar';
 import { HERO_FONTS } from './hero-fonts';
+import { whenPageIdle } from '@/hooks/useNearScreen';
 import css from './hero.module.css';
 
 /** Every slide's display time (the search placeholder types each slide's country within it). */
@@ -183,7 +184,12 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
   // Photos: only the first is loaded up front (priority). Every other one is put in the page one slide ahead, so it has
   // arrived before the slider moves on, and stays once shown (no re-fetch when the slider comes round again); a dot
   // puts its own photo in the page when picked, and the move waits for it.
-  const [mounted, setMounted] = useState<ReadonlySet<number>>(() => new Set([0, 1 % heroSlides.length]));
+  // At first only the first photo is in the page: the next one (one slide ahead) joins once the page has loaded and the
+  // browser is idle, so it never shares the connection with the first screen. A move asked for sooner (a dot, a swipe)
+  // still puts its own photo in the page at once (request, above).
+  const [mounted, setMounted] = useState<ReadonlySet<number>>(() => new Set([0]));
+  const [pageIdle, setPageIdle] = useState(false);
+  useEffect(() => whenPageIdle(() => setPageIdle(true)), []);
   const [loaded, setLoaded] = useState<ReadonlySet<number>>(() => new Set());
   const markLoaded = (i: number) => setLoaded((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
   // A slide's headline font, asked for and waited on (at most 2.5s; next/font's size-adjusted fallback stands in after).
@@ -195,10 +201,11 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
     return Promise.race([document.fonts.load(`${f.weight} 48px ${family}`).catch(() => {}), new Promise((r) => window.setTimeout(r, 2500))]);
   }, []);
   useEffect(() => {
+    if (!pageIdle) return;
     const next = (shown + 1) % heroSlides.length;
     setMounted((prev) => (prev.has(next) ? prev : new Set(prev).add(next)));
     void fontReady(next); // the next slide's font arrives with its photo, one slide ahead
-  }, [shown, fontReady]);
+  }, [shown, fontReady, pageIdle]);
 
   // A requested photo that has arrived is decoded (and its slide's headline font loaded) first, then the move starts.
   // Until then the current photo and its text stay. A photo that failed to load is never moved in: the request ends.

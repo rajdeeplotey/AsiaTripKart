@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { Bus, Check, Hotel, MapPin, StickyNote, Utensils, X } from 'lucide-react';
 import { Fragment, useId, useMemo, useState } from 'react';

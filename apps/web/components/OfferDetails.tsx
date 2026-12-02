@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Offer } from '@/data/offers';
 import { formatOfferDate } from '@/lib/offer-terms';

@@ -3,6 +3,7 @@ import { Barlow_Condensed, Cinzel_Decorative, Cormorant_Garamond, DM_Serif_Displ
 import { Header } from '@/components/header/Header';
 import { MobileTabBar } from '@/components/header/MobileTabBar';
 import { Footer } from '@/components/Footer';
+import { NearScreenImages } from '@/components/NearScreenImages';
 import './globals.css';
 
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' });
@@ -38,6 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <MobileTabBar />
+        {/* Lazy photos start loading about 1.5 screens ahead, once the page is idle (components/NearScreenImages). */}
+        <NearScreenImages />
       </body>      
     </html>
   );

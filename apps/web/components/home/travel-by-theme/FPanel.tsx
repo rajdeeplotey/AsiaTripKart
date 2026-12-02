@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type PointerEvent } from 'react';
 import { restBox, useFocalFit, useKeepCrop, useRiseBottom } from './focalFit';

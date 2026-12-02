@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import { Poppins } from 'next/font/google';
 import { Bell, FileText, Gift, Headphones, Play, Tag } from 'lucide-react';
 import { SITE } from '@/config/site';

@@ -1,5 +1,5 @@
 import { CloudRain, Headset, MapPinned, ReceiptText, Sun, SunMedium, Thermometer, WalletCards } from 'lucide-react';
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import type { DestinationData } from '@/lib/destinations';
 import { focalStyle } from '../focal';
 import { ReadMore } from './DiscoverClient';
