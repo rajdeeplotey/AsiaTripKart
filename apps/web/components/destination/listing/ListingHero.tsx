@@ -257,6 +257,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       low?.sky?.fill && s.heroPosterLowSkyFill,
       // The cover name's face on the cover only (its --dest-heading-font is scoped to this section).
       low?.sky?.font === 'philosopher' && philosopher.variable,
+      low?.sky?.font === 'philosopher' && s.heroPosterLowSkyPhil,
       pv?.crumbInk && s.heroPosterCrumbInk,
       word && s.heroPosterWord,
       mid && s.heroPosterMid,
@@ -351,7 +352,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
                 // title in one run in the block, "tours & trips" in the accent.
                 <>
                   <span className={s.skyName}>{config.name}</span>{' '}
-                  <span className={s.skySub}><em>{config.heading.accentWords}</em>{` ${config.heading.year}`}</span>
+                  <span className={s.skySub}><em>{config.heading.accentWords}</em>{' '}<span className={s.skyYear}>{config.heading.year}</span></span>
                 </>
               ) : low.tagline ? (
                 // Kerala: desktop shows "Tours <em>& trips</em> <year>" (the name visually hidden, as the word in the

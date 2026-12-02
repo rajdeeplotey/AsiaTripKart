@@ -1620,3 +1620,9 @@
 @media (max-width: 759.98px) {
   .heroPosterLow.heroPosterLowSky .posterTag { font-size: 34px; line-height: 1.1; }
 }
+/* Bali (the name in Philosopher, which arrives after the first paint): below 427px Philosopher breaks the phones' title
+   before the year, so the year is on its own line from the first paint there; the fallback face, which fits it on the
+   first line, then does not move it when Philosopher arrives (no layout shift). */
+@media (max-width: 426.98px) {
+  .heroPosterLowSkyPhil .skyYear { display: block; }
+}
