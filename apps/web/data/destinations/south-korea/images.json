@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/south-korea/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/south-korea/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "The steep brown tuff cliffs of Seongsan Ilchulbong on Jeju, covered in bright green shrubs, rising above a grassy meadow under a clear blue sky",
     "caption": "Seongsan Ilchulbong, Jeju",
     "focal": {

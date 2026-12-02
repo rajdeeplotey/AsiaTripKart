@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/vietnam/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/vietnam/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "Green limestone islands with sheer grey cliffs rising from calm blue-green water in Ha Long Bay, with more karst islands and a small speedboat in the distance under a clear sky",
     "caption": "Ha Long Bay",
     "focal": {

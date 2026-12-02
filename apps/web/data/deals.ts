@@ -27,7 +27,7 @@ export type Deal = {
 export const deals: Deal[] = [
   {
     id: 'maldives',
-    image: '/images/deals/maldives-water-villas-aerial.jpg',
+    image: '/optimized/images/deals/maldives-water-villas-aerial.jpg',
     alt: 'Maldives overwater villas — holidays from ₹89,900 per person',
     href: '/tour-packages?q=Maldives',
     layout: 'split',
@@ -44,7 +44,7 @@ export const deals: Deal[] = [
   },
   {
     id: 'japan',
-    image: '/images/deals/japan-mount-fuji-cherry-blossom.jpg',
+    image: '/optimized/images/deals/japan-mount-fuji-cherry-blossom.jpg',
     alt: 'Mt Fuji with cherry blossoms — Japan packages from ₹1,89,500 per person',
     href: '/tour-packages?q=Japan',
     layout: 'editorial',
@@ -60,7 +60,7 @@ export const deals: Deal[] = [
   },
   {
     id: 'bali',
-    image: '/images/deals/bali-ubud-rice-terraces.jpg',
+    image: '/optimized/images/deals/bali-ubud-rice-terraces.jpg',
     alt: 'Bali rice terraces — holidays from ₹38,900 per person',
     href: '/tour-packages?q=Bali',
     layout: 'poster',
@@ -75,7 +75,7 @@ export const deals: Deal[] = [
   },
   {
     id: 'vietnam',
-    image: '/images/deals/vietnam-ha-long-bay-panorama.jpg',
+    image: '/optimized/images/deals/vietnam-ha-long-bay-panorama.jpg',
     alt: 'Ha Long Bay limestone islands — Vietnam holidays from ₹46,700 per person',
     href: '/tour-packages?q=Vietnam',
     layout: 'stacked',
@@ -92,7 +92,7 @@ export const deals: Deal[] = [
   },
   {
     id: 'dubai',
-    image: '/images/deals/dubai-marina-skyline.jpg',
+    image: '/optimized/images/deals/dubai-marina-skyline.jpg',
     alt: 'Dubai Marina skyline — Dubai holidays from ₹42,600 per person',
     href: '/tour-packages?q=Dubai',
     layout: 'split',
@@ -108,7 +108,7 @@ export const deals: Deal[] = [
   },
   {
     id: 'thailand',
-    image: '/images/deals/thailand-phang-nga-bay-lagoon.jpg',
+    image: '/optimized/images/deals/thailand-phang-nga-bay-lagoon.jpg',
     alt: 'Limestone cliffs and an emerald lagoon in southern Thailand — Krabi holidays from ₹32,400 per person',
     href: '/destinations/thailand',
     layout: 'stacked',

@@ -11,7 +11,7 @@ export const TRIP_COVERS: Record<string, Pick<Package, 'coverImage' | 'coverPosi
   // Thailand
   'bangkok-pattaya-classic': { coverImage: 'pattaya-aerial', coverPosition: { desktop: '50% 62%', phone: '50% 65%' } },
   // The owner's approved cover (public/thailand phiphi.jpg, 5760 × 3840; credits: data/images.json trip_phuket_krabi_phiphi).
-  'phuket-krabi-escape': { coverImage: { src: '/thailand phiphi.jpg', alt: 'Phi Phi Don viewpoint, Thailand' }, coverPosition: { desktop: '50% 62%', phone: '50% 75%' } },
+  'phuket-krabi-escape': { coverImage: { src: '/optimized/thailand phiphi.jpg', alt: 'Phi Phi Don viewpoint, Thailand' }, coverPosition: { desktop: '50% 62%', phone: '50% 75%' } },
   'phuket-phi-phi-honeymoon': { coverImage: 'maya-bay-beach', coverPosition: { desktop: '50% 60%', phone: '50% 60%' } },
   // Main photo (doi-suthep) shows seated Buddha statues and the next one (white-temple) naga figures: the third photo.
   'bangkok-chiang-mai-culture': { coverImage: 'elephants-chiang-mai', coverPosition: { desktop: '50% 58%', phone: '50% 70%' } },

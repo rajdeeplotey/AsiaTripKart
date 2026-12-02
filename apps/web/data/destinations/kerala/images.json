@@ -54,9 +54,9 @@
     }
   },
   "hero": {
-    "src": "/images/destinations/kerala/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/kerala/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "A Chinese fishing net, a large cantilevered frame of wooden poles with its fine mesh net raised, on a wooden platform in calm blue water at Kochi, with a low green shoreline behind",
     "caption": "Chinese fishing net, Kochi",
     "focal": {

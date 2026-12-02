@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/dubai/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/dubai/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "The sail-shaped Burj Al Arab on its island off Jumeirah Beach, with turquoise waves breaking on the sand under a blue sky with white clouds",
     "caption": "Burj Al Arab, Jumeirah",
     "focal": {
@@ -230,9 +230,9 @@
     }
   },
   "help-bg": {
-    "src": "/images/destinations/dubai/help-bg.webp",
-    "width": 2676,
-    "height": 1152,
+    "src": "/optimized/images/destinations/dubai/help-bg.webp",
+    "width": 2560,
+    "height": 1102,
     "alt": "The Dubai skyline with the Burj Khalifa across the sea at dusk, under a deep blue and orange sky",
     "caption": "Dubai skyline at dusk",
     "focal": {

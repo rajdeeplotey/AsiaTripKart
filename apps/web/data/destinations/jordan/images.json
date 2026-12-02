@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/jordan/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/jordan/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "Layered red-brown sandstone cliffs rising from flat pink sand in Wadi Rum, with lower rock outcrops and their long shadows to the left under a clear blue sky",
     "caption": "Wadi Rum",
     "focal": {

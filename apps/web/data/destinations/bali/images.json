@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/bali/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/bali/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "Tanah Lot temple’s thatched shrines and trees on a dark offshore rock, with waves breaking around it, the blue sea behind and white clouds in a blue sky; part of the mainland temple terrace with visitors at the far left",
     "caption": "Tanah Lot",
     "focal": {

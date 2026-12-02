@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/japan/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/japan/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "The main hall of Kiyomizu-dera in Kyoto, with its wide wooden veranda on tall pillars projecting over green trees, and the Kyoto skyline, Kyoto Tower and distant hills under a pale blue sky on the left",
     "caption": "Kiyomizu-dera, Kyoto",
     "focal": {
@@ -32,9 +32,9 @@
     }
   },
   "fuji-wide": {
-    "src": "/images/destinations/japan/fuji-wide.webp",
-    "width": 3840,
-    "height": 1420,
+    "src": "/optimized/images/destinations/japan/fuji-wide.webp",
+    "width": 2560,
+    "height": 947,
     "alt": "The red five-storey Chureito Pagoda above the trees of Arakurayama Sengen Park in Fujiyoshida, with snow-capped Mount Fuji and the town below it under a clear blue sky",
     "caption": "Chureito Pagoda and Mount Fuji, Fujiyoshida",
     "focal": {

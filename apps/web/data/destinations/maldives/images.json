@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/maldives/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/maldives/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "Aerial view of a small palm-covered island with a long curving white sandbank, surrounded by shallow turquoise lagoon and reef, with the deep blue ocean and a cloud-dotted sky beyond, Maldives",
     "caption": "Maldives",
     "focal": {

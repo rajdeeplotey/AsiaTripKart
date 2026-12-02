@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/malaysia/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/malaysia/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "The curved Langkawi Sky Bridge hanging from a single tilted pylon above forested peaks, with its white-canopied station below and the sea and distant islands under a golden evening sky",
     "caption": "Langkawi Sky Bridge",
     "focal": {

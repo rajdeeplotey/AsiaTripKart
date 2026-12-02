@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/kashmir/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/kashmir/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "Snow-covered slopes of the Apharwat range above dark, snow-dusted fir forest in Gulmarg, with a smooth snowfield and a few small trees in the foreground under a pale, partly cloudy sky",
     "caption": "Gulmarg in winter",
     "focal": {

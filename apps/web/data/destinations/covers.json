@@ -1,9 +1,9 @@
 {
   "thailand": {
     "cover": {
-      "src": "/THAILAND.jpg",
-      "width": 4889,
-      "height": 3257,
+      "src": "/optimized/THAILAND.jpg",
+      "width": 2560,
+      "height": 1705,
       "alt": "A wooden longtail boat and a speedboat on turquoise water between two steep, jungle-covered limestone cliffs, Thailand",
       "caption": "Longtail boat between limestone cliffs",
       "focal": {
@@ -85,9 +85,9 @@
   },
   "vietnam": {
     "cover": {
-      "src": "/veitnamm.jpg",
-      "width": 6000,
-      "height": 3376,
+      "src": "/optimized/veitnamm.jpg",
+      "width": 2560,
+      "height": 1440,
       "alt": "The Golden Bridge at Ba Na Hills near Da Nang in soft evening light: a curved golden footbridge held up by two giant weathered stone hands, a few people on the bridge, green hills and a path below and a wide, pale, softly clouded sky, Vietnam",
       "caption": "Golden Bridge, Ba Na Hills, Da Nang",
       "focal": {
@@ -172,7 +172,7 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner's request; not used",
-      "src": "/cover%20images/veitnam.png",
+      "src": "/optimized/cover%20images/veitnam.jpg",
       "width": 2098,
       "height": 749,
       "alt": "The Golden Bridge held up by two giant stone hands in the Ba Na Hills near Da Nang, Vietnam",
@@ -194,9 +194,9 @@
     },
     "previousCoverTemple": {
       "note": "kept on purpose, owner's request; not used (the red-roofed temple, the cover until 28 Nov 2026; its original file restored byte-for-byte as public/VEITNAM-temple.jpg after the new photo was saved over public/VEITNAM.jpg)",
-      "src": "/VEITNAM-temple.jpg",
-      "width": 5180,
-      "height": 3700,
+      "src": "/optimized/VEITNAM-temple.jpg",
+      "width": 2560,
+      "height": 1829,
       "alt": "A red-roofed temple below steep limestone cliffs, framed by large green leaves",
       "caption": "",
       "focal": {
@@ -241,7 +241,7 @@
   },
   "dubai": {
     "cover": {
-      "src": "/cover%20images/dubaifinal1.png",
+      "src": "/optimized/cover%20images/dubaifinal1.jpg",
       "width": 1855,
       "height": 848,
       "alt": "A poster of Dubai: the word DUBAI in large blue letters across the sky, the Burj Khalifa rising through it above the Downtown skyline, a palm on the left, the Burj Al Arab on the right and a yacht on turquoise water",
@@ -266,9 +266,9 @@
   },
   "bali": {
     "cover": {
-      "src": "/balii.jpg",
-      "width": 5879,
-      "height": 3919,
+      "src": "/optimized/balii.jpg",
+      "width": 2560,
+      "height": 1707,
       "alt": "Pura Ulun Danu Beratan at sunrise: a tall dark many-tiered thatched meru beside a thatched pavilion and a smaller three-tier shrine on the water, a hazy mountain behind with a soft orange sun flare, mist over the lake and a pale pink and lavender sky, Bali",
       "caption": "Pura Ulun Danu Beratan, Bali",
       "focal": {
@@ -315,9 +315,9 @@
     },
     "previousCoverMist": {
       "note": "kept on purpose, owner’s request; not used (the misty lake cover, public/BALI.png, with its poster settings, until 2 Dec 2026)",
-      "src": "/BALI.png",
-      "width": 3840,
-      "height": 2160,
+      "src": "/optimized/BALI.jpg",
+      "width": 2560,
+      "height": 1440,
       "alt": "The eleven-tier thatched shrine of Pura Ulun Danu Beratan standing in Lake Beratan, Bali, with morning mist over the water on the left and its reflection below",
       "caption": "Ulun Danu Beratan, Bali",
       "focal": {
@@ -353,7 +353,7 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner's request; not used",
-      "src": "/cover%20images/balii.png",
+      "src": "/optimized/cover%20images/balii.jpg",
       "width": 2098,
       "height": 749,
       "alt": "The tiered shrines of Ulun Danu Beratan temple on Lake Beratan, Bali, behind red flowers",
@@ -376,9 +376,9 @@
   },
   "maldives": {
     "cover": {
-      "src": "/MALDIVES%20WEB%20PAGE.jpg",
-      "width": 5120,
-      "height": 2880,
+      "src": "/optimized/MALDIVES%20WEB%20PAGE.jpg",
+      "width": 2560,
+      "height": 1440,
       "alt": "A tropical island with palms and grey thatched villas on a white beach at the right, a large white cloud over the sea at the upper left, deep blue sky and a bright turquoise lagoon with a stone breakwater, Maldives",
       "caption": "",
       "focal": {
@@ -427,7 +427,7 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner's request; not used",
-      "src": "/cover%20images/maldives.png",
+      "src": "/optimized/cover%20images/maldives.jpg",
       "width": 2098,
       "height": 749,
       "alt": "A palm-fringed Maldives island with a white beach, a jetty and boats on a turquoise lagoon",
@@ -450,9 +450,9 @@
   },
   "sri-lanka": {
     "cover": {
-      "src": "/Srilanka.jpg",
-      "width": 6000,
-      "height": 4000,
+      "src": "/optimized/Srilanka.jpg",
+      "width": 2560,
+      "height": 1707,
       "alt": "A sky-blue train curving across the stone arches of the Nine Arch Bridge near Ella through green jungle, with sun rays from the top left, a tunnel behind and tall grass with white flowers in front, Sri Lanka",
       "caption": "Nine Arch Bridge, Ella",
       "focal": {
@@ -484,7 +484,7 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner’s request; not used",
-      "src": "/cover%20images/shrilanka.png",
+      "src": "/optimized/cover%20images/shrilanka.jpg",
       "width": 2098,
       "height": 749,
       "alt": "The Sigiriya rock fortress rising above green forest in Sri Lanka",
@@ -507,9 +507,9 @@
   },
   "singapore": {
     "cover": {
-      "src": "/SINGAPORE_2_ENHANCED.jpg",
-      "width": 3840,
-      "height": 1600,
+      "src": "/optimized/SINGAPORE_2_ENHANCED.jpg",
+      "width": 2560,
+      "height": 1067,
       "alt": "Wide aerial view of Singapore at dusk: the sun setting behind Marina Bay Sands at the left, the two Esplanade domes at the bottom left, Marina Bay, and the lit skyscrapers of the business district at the right",
       "caption": "Marina Bay, Singapore",
       "focal": {
@@ -539,7 +539,7 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner’s request; not used",
-      "src": "/cover%20images/singapore.png",
+      "src": "/optimized/cover%20images/singapore.jpg",
       "width": 2098,
       "height": 750,
       "alt": "The Merlion fountain in front of the Marina Bay skyline, Singapore",
@@ -562,7 +562,7 @@
   },
   "japan": {
     "cover": {
-      "src": "/cover%20images/japan1.0.png",
+      "src": "/optimized/cover%20images/japan1.0.jpg",
       "width": 1671,
       "height": 941,
       "alt": "Snow-capped Mount Fuji rising above a band of clouds under a blue sky, with cherry blossom in the foreground and the word JAPAN in large letters behind it",
@@ -588,9 +588,9 @@
   },
   "malaysia": {
     "cover": {
-      "src": "/MALAYSIA_ENHANCED.jpg",
-      "width": 3840,
-      "height": 1600,
+      "src": "/optimized/MALAYSIA_ENHANCED.jpg",
+      "width": 2560,
+      "height": 1067,
       "alt": "A wide view of Kuala Lumpur at sunset under an orange and pink sky: the city skyline with the Petronas Twin Towers small at the left of centre, and curving elevated highways with light trails across the lower half, Malaysia",
       "caption": "Kuala Lumpur, Malaysia",
       "focal": {
@@ -652,7 +652,7 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner’s request; not used",
-      "src": "/cover%20images/malasiya.png",
+      "src": "/optimized/cover%20images/malasiya.jpg",
       "width": 2098,
       "height": 750,
       "alt": "The Petronas Twin Towers above the Kuala Lumpur skyline at dusk, Malaysia",
@@ -675,7 +675,7 @@
   },
   "cambodia": {
     "cover": {
-      "src": "/cambodia.png",
+      "src": "/optimized/cambodia.jpg",
       "width": 2098,
       "height": 749,
       "alt": "Three carved stone towers of the Bayon temple in Angkor Thom, each with a serene stone face, under a deep blue sky with thin white clouds, with green trees at both sides, Cambodia",
@@ -709,9 +709,9 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner’s request; not used (the Angkor Wat sunrise hero; the same file still shows as the Siem Reap place photo)",
-      "src": "/images/destinations/cambodia/hero.webp",
-      "width": 3840,
-      "height": 1372,
+      "src": "/optimized/images/destinations/cambodia/hero.webp",
+      "width": 2560,
+      "height": 915,
       "alt": "The five lotus-bud towers of Angkor Wat in silhouette against a peach sunrise sky, framed by tall sugar palms, with the temple reflected in the still pond in front",
       "caption": "Angkor Wat",
       "focal": {
@@ -728,9 +728,9 @@
   },
   "nepal": {
     "cover": {
-      "src": "/nepal.jpg",
-      "width": 4608,
-      "height": 2128,
+      "src": "/optimized/nepal.jpg",
+      "width": 2560,
+      "height": 1182,
       "alt": "A green valley of rice terraces with a small village below forested hills, and the snow peaks of the Annapurna range with Machapuchare in the centre under a clear blue sky, near Pokhara, Nepal",
       "caption": "Annapurna range, near Pokhara",
       "focal": {
@@ -762,9 +762,9 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner’s request; not used (the Machapuchare close-up hero)",
-      "src": "/images/destinations/nepal/hero.webp",
-      "width": 3840,
-      "height": 1372,
+      "src": "/optimized/images/destinations/nepal/hero.webp",
+      "width": 2560,
+      "height": 915,
       "alt": "The snow-covered, sharply pointed summit of Machapuchare (Fishtail) and its rocky ridges against a deep blue, cloudless sky, seen from Pokhara",
       "caption": "Machapuchare, Pokhara",
       "focal": {
@@ -781,9 +781,9 @@
   },
   "bhutan": {
     "cover": {
-      "src": "/bhutan.jpg",
-      "width": 6240,
-      "height": 4160,
+      "src": "/optimized/bhutan.jpg",
+      "width": 2560,
+      "height": 1707,
       "alt": "The Tiger's Nest monastery, with white walls and red and gold roofs, built on a ledge of a sheer dark cliff above a forested valley under a blue sky, with pine branches hanging in at the top right, Paro, Bhutan",
       "caption": "Tiger's Nest, Paro",
       "focal": {
@@ -817,9 +817,9 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner’s request; not used (the Punakha Dzong hero)",
-      "src": "/images/destinations/bhutan/hero.webp",
-      "width": 3840,
-      "height": 1372,
+      "src": "/optimized/images/destinations/bhutan/hero.webp",
+      "width": 2560,
+      "height": 915,
       "alt": "Punakha Dzong, a large whitewashed fortress-monastery with tiered red and gold roofs, beside the Mo Chhu river among trees, with forested hills, blue sky and white clouds behind and a covered wooden bridge in the distance",
       "caption": "Punakha Dzong",
       "focal": {
@@ -836,9 +836,9 @@
   },
   "kerala": {
     "cover": {
-      "src": "/kerala.jpg",
-      "width": 6048,
-      "height": 4024,
+      "src": "/optimized/kerala.jpg",
+      "width": 2560,
+      "height": 1703,
       "alt": "The view from a hilltop in the Western Ghats over forested green hills, with a white sea of cloud filling the valleys, blue ridges beyond and a clear blue sky with thin cloud, a tuft of grass in the corner, Kerala",
       "caption": "Western Ghats, Kerala",
       "focal": {
@@ -868,7 +868,7 @@
         },
         "word": {
           "text": "KERALA",
-          "mask": "/kerala-hills-foreground-mask.png",
+          "mask": "/optimized/kerala-hills-foreground-mask.png",
           "top": "2.661vw",
           "size": "19vw",
           "topSm": "2.68vw",
@@ -884,9 +884,9 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner’s request; not used (the Chinese fishing nets hero)",
-      "src": "/images/destinations/kerala/hero.webp",
-      "width": 3840,
-      "height": 1372,
+      "src": "/optimized/images/destinations/kerala/hero.webp",
+      "width": 2560,
+      "height": 915,
       "alt": "A Chinese fishing net, a large cantilevered frame of wooden poles with its fine mesh net raised, on a wooden platform in calm blue water at Kochi, with a low green shoreline behind",
       "caption": "Chinese fishing net, Kochi",
       "focal": {
@@ -903,9 +903,9 @@
   },
   "kashmir": {
     "cover": {
-      "src": "/kashmir.jpg",
-      "width": 3840,
-      "height": 1371,
+      "src": "/optimized/kashmir.jpg",
+      "width": 2560,
+      "height": 914,
       "alt": "A red gondola cabin of the Gulmarg gondola hanging from its cables against a deep blue sky with white clouds, above snow-covered mountains with dark pine trees, a second small red cabin and a chairlift, Kashmir",
       "caption": "Gulmarg gondola, Kashmir",
       "focal": {
@@ -936,7 +936,7 @@
         },
         "word": {
           "text": "KASHMIR",
-          "mask": "/kashmir-gondola-foreground-mask.png",
+          "mask": "/optimized/kashmir-gondola-foreground-mask.png",
           "top": "7%",
           "size": "11vw",
           "topSm": "4vw",
@@ -955,9 +955,9 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner’s request; not used",
-      "src": "/images/destinations/kashmir/hero.webp",
-      "width": 3840,
-      "height": 1372,
+      "src": "/optimized/images/destinations/kashmir/hero.webp",
+      "width": 2560,
+      "height": 915,
       "alt": "Snow-covered slopes of the Apharwat range above dark, snow-dusted fir forest in Gulmarg, with a smooth snowfield and a few small trees in the foreground under a pale, partly cloudy sky",
       "caption": "Gulmarg in winter",
       "focal": {
@@ -974,9 +974,9 @@
   },
   "turkey": {
     "cover": {
-      "src": "/turkey.jpg",
-      "width": 5616,
-      "height": 3744,
+      "src": "/optimized/turkey.jpg",
+      "width": 2560,
+      "height": 1707,
       "alt": "Hagia Sophia in Istanbul in sunlight: the large grey-blue dome with a gold finial, salmon and orange walls with a great arched window wall, two pale stone minarets on the left, a thin grey and a red-brick minaret on the right, autumn trees below and a deep blue-green sky, Turkey",
       "caption": "Hagia Sophia, Istanbul",
       "focal": {
@@ -1006,7 +1006,7 @@
         },
         "word": {
           "text": "TURKEY",
-          "mask": "/turkey-hagia-sophia-foreground-mask.png",
+          "mask": "/optimized/turkey-hagia-sophia-foreground-mask.png",
           "top": "8%",
           "size": "14.5vw",
           "topSm": "4vw",
@@ -1029,9 +1029,9 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner’s request; not used (the Cappadocia balloons hero)",
-      "src": "/images/destinations/turkey/hero.webp",
-      "width": 3840,
-      "height": 1372,
+      "src": "/optimized/images/destinations/turkey/hero.webp",
+      "width": 2560,
+      "height": 915,
       "alt": "Dozens of hot-air balloons rising at sunrise over the eroded rock valleys and fairy chimneys around Göreme, Cappadocia, with a flat-topped ridge and distant mountains under a clear blue-to-peach sky",
       "caption": "Cappadocia",
       "focal": {
@@ -1048,9 +1048,9 @@
   },
   "south-korea": {
     "cover": {
-      "src": "/southkoera.jpg",
-      "width": 2919,
-      "height": 1935,
+      "src": "/optimized/southkoera.jpg",
+      "width": 2560,
+      "height": 1697,
       "alt": "Geunjeongjeon, the two-tiered throne hall of Gyeongbokgung Palace in Seoul, seen straight on from the stone courtyard: dark tiled roofs with upturned corners, red pillars and green painted beams, a name board with three gold characters, white stone terraces with balustrades and a stairway and a few visitors at the doors, under a pale blue sky with soft white cloud, South Korea",
       "caption": "Geunjeongjeon Hall, Gyeongbokgung Palace, Seoul",
       "focal": {
@@ -1083,7 +1083,7 @@
         },
         "word": {
           "text": "SOUTH KOREA",
-          "mask": "/south-korea-palace-foreground-mask.png",
+          "mask": "/optimized/south-korea-palace-foreground-mask.png",
           "top": "6vw",
           "size": "10.5vw",
           "topSm": "4vw",
@@ -1105,9 +1105,9 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner’s request; not used (the Seongsan Ilchulbong hero; the Jeju place tile still uses this photo as images.json \"hero\")",
-      "src": "/images/destinations/south-korea/hero.webp",
-      "width": 3840,
-      "height": 1372,
+      "src": "/optimized/images/destinations/south-korea/hero.webp",
+      "width": 2560,
+      "height": 915,
       "alt": "The steep brown tuff cliffs of Seongsan Ilchulbong on Jeju, covered in bright green shrubs, rising above a grassy meadow under a clear blue sky",
       "caption": "Seongsan Ilchulbong, Jeju",
       "focal": {
@@ -1124,9 +1124,9 @@
   },
   "uzbekistan": {
     "cover": {
-      "src": "/uzbekistand.jpg",
-      "width": 6922,
-      "height": 4615,
+      "src": "/optimized/uzbekistand.jpg",
+      "width": 2560,
+      "height": 1707,
       "alt": "Registan Square in Samarkand on a clear day: three tiled madrasas around the square, a tall tiled minaret and a big arched portal on the left, a portal with a turquoise dome in the centre and a big portal with a ribbed turquoise dome and two minarets on the right, under a deep blue sky, Uzbekistan",
       "caption": "Registan Square, Samarkand",
       "focal": {
@@ -1176,9 +1176,9 @@
     },
     "previousCover": {
       "note": "kept on purpose, owner’s request; not used (the Shah-i-Zinda hero; the page still uses that photo as images.json \"hero\" for the callback form)",
-      "src": "/images/destinations/uzbekistan/hero.webp",
-      "width": 3840,
-      "height": 1372,
+      "src": "/optimized/images/destinations/uzbekistan/hero.webp",
+      "width": 2560,
+      "height": 915,
       "alt": "The Shah-i-Zinda necropolis in Samarkand in bright sun: a tall portal covered in turquoise, cobalt and white glazed tiles on the right, a turquoise-domed mausoleum beside it, and a row of smaller ribbed and patterned domes to the left under a clear blue sky",
       "caption": "Shah-i-Zinda, Samarkand",
       "focal": {

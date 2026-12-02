@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/bhutan/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/bhutan/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "Punakha Dzong, a large whitewashed fortress-monastery with tiered red and gold roofs, beside the Mo Chhu river among trees, with forested hills, blue sky and white clouds behind and a covered wooden bridge in the distance",
     "caption": "Punakha Dzong",
     "focal": {

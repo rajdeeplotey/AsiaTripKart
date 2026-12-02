@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/cambodia/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/cambodia/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "The five lotus-bud towers of Angkor Wat in silhouette against a peach sunrise sky, framed by tall sugar palms, with the temple reflected in the still pond in front",
     "caption": "Angkor Wat",
     "focal": {

@@ -10,7 +10,7 @@ const STEPS = ['Destination', 'Dates & Budget', 'Contact'] as const;
 /* The owner's finished picture (1881 × 836): Ha Long Bay with the card's text already lettered on its left half
    (x 3.9–51.3%, y 31.7–83.7%). Shown untouched; the same words are on the page as visually hidden text, so the image
    has an empty alt. The CSS keeps that text clear of the form panel at every width. */
-const PICTURE_SRC = '/free.png';
+const PICTURE_SRC = '/optimized/free.jpg';
 
 const svg = (d: ReactNode) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{d}</svg>

@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/georgia/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/georgia/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "The stone Gergeti Trinity Church and its bell tower on a grassy hilltop above Stepantsminda, with a road winding below and a wall of hazy blue Caucasus mountains behind under a clear sky",
     "caption": "Gergeti Trinity Church, Kazbegi",
     "focal": {

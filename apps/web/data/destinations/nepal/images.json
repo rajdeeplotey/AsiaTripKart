@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/nepal/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/nepal/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "The snow-covered, sharply pointed summit of Machapuchare (Fishtail) and its rocky ridges against a deep blue, cloudless sky, seen from Pokhara",
     "caption": "Machapuchare, Pokhara",
     "focal": {

@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/kazakhstan/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/kazakhstan/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "Tall, layered red-sandstone rock towers of Charyn Canyon lit by low sun, with a grassy slope at their foot and a deep blue sky with a few small clouds",
     "caption": "Charyn Canyon",
     "focal": {

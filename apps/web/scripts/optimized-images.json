@@ -1,0 +1,558 @@
+[
+ {
+  "from": "cover images/thailandcover.png",
+  "to": "optimized/cover images/thailandcover.jpg",
+  "width": 2560,
+  "height": 1440
+ },
+ {
+  "from": "BALI.png",
+  "to": "optimized/BALI.jpg",
+  "width": 2560,
+  "height": 1440
+ },
+ {
+  "from": "JAPAN ENHANCED.jpg",
+  "to": "optimized/JAPAN ENHANCED.jpg",
+  "width": 2560,
+  "height": 1440
+ },
+ {
+  "from": "uzbekistand.jpg",
+  "to": "optimized/uzbekistand.jpg",
+  "width": 2560,
+  "height": 1707
+ },
+ {
+  "from": "bhutan.jpg",
+  "to": "optimized/bhutan.jpg",
+  "width": 2560,
+  "height": 1707
+ },
+ {
+  "from": "Srilanka.jpg",
+  "to": "optimized/Srilanka.jpg",
+  "width": 2560,
+  "height": 1707
+ },
+ {
+  "from": "MALAYSIA.jpg",
+  "to": "optimized/MALAYSIA.jpg",
+  "width": 2560,
+  "height": 1702
+ },
+ {
+  "from": "SINGAPORE ENHANCED.jpg",
+  "to": "optimized/SINGAPORE ENHANCED.jpg",
+  "width": 2560,
+  "height": 1440
+ },
+ {
+  "from": "THAILAND.jpg",
+  "to": "optimized/THAILAND.jpg",
+  "width": 2560,
+  "height": 1705
+ },
+ {
+  "from": "kerala.jpg",
+  "to": "optimized/kerala.jpg",
+  "width": 2560,
+  "height": 1703
+ },
+ {
+  "from": "kerala-hills-foreground-mask.png",
+  "to": "optimized/kerala-hills-foreground-mask.png",
+  "width": 2560,
+  "height": 1703,
+  "maskOf": "kerala.jpg"
+ },
+ {
+  "from": "VEITNAM-temple.jpg",
+  "to": "optimized/VEITNAM-temple.jpg",
+  "width": 2560,
+  "height": 1829
+ },
+ {
+  "from": "thailand phiphi.jpg",
+  "to": "optimized/thailand phiphi.jpg",
+  "width": 2560,
+  "height": 1707
+ },
+ {
+  "from": "THAILAND1-enhanced.jpg",
+  "to": "optimized/THAILAND1-enhanced.jpg",
+  "width": 2560,
+  "height": 1917
+ },
+ {
+  "from": "THAILAND1.jpg",
+  "to": "optimized/THAILAND1.jpg",
+  "width": 2560,
+  "height": 1917
+ },
+ {
+  "from": "cover images/shrilanka.png",
+  "to": "optimized/cover images/shrilanka.jpg",
+  "width": 2098,
+  "height": 749
+ },
+ {
+  "from": "JAPAN1 ENHANCED.jpg",
+  "to": "optimized/JAPAN1 ENHANCED.jpg",
+  "width": 2560,
+  "height": 1440
+ },
+ {
+  "from": "images/taj-mahal-agra-india.jpg",
+  "to": "optimized/images/taj-mahal-agra-india.jpg",
+  "width": 2560,
+  "height": 1683
+ },
+ {
+  "from": "turkey.jpg",
+  "to": "optimized/turkey.jpg",
+  "width": 2560,
+  "height": 1707
+ },
+ {
+  "from": "turkey-hagia-sophia-foreground-mask.png",
+  "to": "optimized/turkey-hagia-sophia-foreground-mask.png",
+  "width": 2560,
+  "height": 1707,
+  "maskOf": "turkey.jpg"
+ },
+ {
+  "from": "cambodia.png",
+  "to": "optimized/cambodia.jpg",
+  "width": 2098,
+  "height": 749
+ },
+ {
+  "from": "images/hero/marina-bay-sands-singapore-skyline-3200.jpg",
+  "to": "optimized/images/hero/marina-bay-sands-singapore-skyline-3200.jpg",
+  "width": 2560,
+  "height": 1918
+ },
+ {
+  "from": "cover images/veitnam.png",
+  "to": "optimized/cover images/veitnam.jpg",
+  "width": 2098,
+  "height": 749
+ },
+ {
+  "from": "cover images/singapore.png",
+  "to": "optimized/cover images/singapore.jpg",
+  "width": 2098,
+  "height": 750
+ },
+ {
+  "from": "images/lan-ha-bay-karst-cliffs-vietnam.jpg",
+  "to": "optimized/images/lan-ha-bay-karst-cliffs-vietnam.jpg",
+  "width": 2560,
+  "height": 1920
+ },
+ {
+  "from": "cover images/malasiya.png",
+  "to": "optimized/cover images/malasiya.jpg",
+  "width": 2098,
+  "height": 750
+ },
+ {
+  "from": "cover images/maldives.png",
+  "to": "optimized/cover images/maldives.jpg",
+  "width": 2098,
+  "height": 749
+ },
+ {
+  "from": "images/themes/festival/japan-cherry-blossom-trail-35592121.webp",
+  "to": "optimized/images/themes/festival/japan-cherry-blossom-trail-35592121.webp",
+  "width": 2560,
+  "height": 1013
+ },
+ {
+  "from": "cover images/balii.png",
+  "to": "optimized/cover images/balii.jpg",
+  "width": 2098,
+  "height": 749
+ },
+ {
+  "from": "images/mount-fuji-autumn-maple-lake-kawaguchi-japan.jpg",
+  "to": "optimized/images/mount-fuji-autumn-maple-lake-kawaguchi-japan.jpg",
+  "width": 2560,
+  "height": 1707
+ },
+ {
+  "from": "nepal.jpg",
+  "to": "optimized/nepal.jpg",
+  "width": 2560,
+  "height": 1182
+ },
+ {
+  "from": "MALDIVES.jpg",
+  "to": "optimized/MALDIVES.jpg",
+  "width": 2560,
+  "height": 1821
+ },
+ {
+  "from": "MALDIVES WEB PAGE.jpg",
+  "to": "optimized/MALDIVES WEB PAGE.jpg",
+  "width": 2560,
+  "height": 1440
+ },
+ {
+  "from": "SINGAPORE1.jpg",
+  "to": "optimized/SINGAPORE1.jpg",
+  "width": 2560,
+  "height": 1975
+ },
+ {
+  "from": "free.png",
+  "to": "optimized/free.jpg",
+  "width": 1881,
+  "height": 836
+ },
+ {
+  "from": "SINGAPORE_2_ENHANCED.jpg",
+  "to": "optimized/SINGAPORE_2_ENHANCED.jpg",
+  "width": 2560,
+  "height": 1067
+ },
+ {
+  "from": "balii.jpg",
+  "to": "optimized/balii.jpg",
+  "width": 2560,
+  "height": 1707
+ },
+ {
+  "from": "cover images/dubaifinal1.png",
+  "to": "optimized/cover images/dubaifinal1.jpg",
+  "width": 1855,
+  "height": 848
+ },
+ {
+  "from": "veitnamm.jpg",
+  "to": "optimized/veitnamm.jpg",
+  "width": 2560,
+  "height": 1440
+ },
+ {
+  "from": "MALAYSIA_ENHANCED.jpg",
+  "to": "optimized/MALAYSIA_ENHANCED.jpg",
+  "width": 2560,
+  "height": 1067
+ },
+ {
+  "from": "cover images/japan1.0.png",
+  "to": "optimized/cover images/japan1.0.jpg",
+  "width": 1671,
+  "height": 941
+ },
+ {
+  "from": "DUBAI ENHANCED.jpg",
+  "to": "optimized/DUBAI ENHANCED.jpg",
+  "width": 2560,
+  "height": 1440
+ },
+ {
+  "from": "southkoera.jpg",
+  "to": "optimized/southkoera.jpg",
+  "width": 2560,
+  "height": 1697
+ },
+ {
+  "from": "south-korea-palace-foreground-mask.png",
+  "to": "optimized/south-korea-palace-foreground-mask.png",
+  "width": 2560,
+  "height": 1697,
+  "maskOf": "southkoera.jpg"
+ },
+ {
+  "from": "images/marina-bay-sands-helix-bridge-singapore.jpg",
+  "to": "optimized/images/marina-bay-sands-helix-bridge-singapore.jpg",
+  "width": 2560,
+  "height": 1454
+ },
+ {
+  "from": "Uzbekistan.jpg.jpeg",
+  "to": "optimized/Uzbekistan.jpg.jpeg",
+  "width": 1080,
+  "height": 1440
+ },
+ {
+  "from": "images/nine-arch-bridge-in-sri-lanka.jpg",
+  "to": "optimized/images/nine-arch-bridge-in-sri-lanka.jpg",
+  "width": 1920,
+  "height": 1440
+ },
+ {
+  "from": "images/dubai-skyline-burj-khalifa-blue-hour.jpg",
+  "to": "optimized/images/dubai-skyline-burj-khalifa-blue-hour.jpg",
+  "width": 2560,
+  "height": 1707
+ },
+ {
+  "from": "images/bali-rice-terraces-indonesia.jpg",
+  "to": "optimized/images/bali-rice-terraces-indonesia.jpg",
+  "width": 1920,
+  "height": 1280
+ },
+ {
+  "from": "images/destinations/uzbekistan/hero.webp",
+  "to": "optimized/images/destinations/uzbekistan/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "SOUTH KOREA.jpg.jpeg",
+  "to": "optimized/SOUTH KOREA.jpg.jpeg",
+  "width": 1080,
+  "height": 1440
+ },
+ {
+  "from": "kashmir.jpg",
+  "to": "optimized/kashmir.jpg",
+  "width": 2560,
+  "height": 914
+ },
+ {
+  "from": "kashmir-gondola-foreground-mask.png",
+  "to": "optimized/kashmir-gondola-foreground-mask.png",
+  "width": 2560,
+  "height": 914,
+  "maskOf": "kashmir.jpg"
+ },
+ {
+  "from": "images/paro-taktsang-bhutan-edited.jpg",
+  "to": "optimized/images/paro-taktsang-bhutan-edited.jpg",
+  "width": 1920,
+  "height": 1257
+ },
+ {
+  "from": "CAMBODIA.jpg.jpeg",
+  "to": "optimized/CAMBODIA.jpg.jpeg",
+  "width": 1080,
+  "height": 1440
+ },
+ {
+  "from": "images/destinations/south-korea/hero.webp",
+  "to": "optimized/images/destinations/south-korea/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/ice-cave-on-olkhon-island.jpg",
+  "to": "optimized/images/ice-cave-on-olkhon-island.jpg",
+  "width": 1920,
+  "height": 1281
+ },
+ {
+  "from": "images/destinations/bhutan/hero.webp",
+  "to": "optimized/images/destinations/bhutan/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "kerala.jpg.jpeg",
+  "to": "optimized/kerala.jpg.jpeg",
+  "width": 1080,
+  "height": 1440
+ },
+ {
+  "from": "images/ha-long-bay-junk-boat-vietnam.jpg",
+  "to": "optimized/images/ha-long-bay-junk-boat-vietnam.jpg",
+  "width": 1920,
+  "height": 1440
+ },
+ {
+  "from": "images/destinations/georgia/hero.webp",
+  "to": "optimized/images/destinations/georgia/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "Artboard 1.jpg.jpeg",
+  "to": "optimized/Artboard 1.jpg.jpeg",
+  "width": 1080,
+  "height": 1440
+ },
+ {
+  "from": "images/deals/bali-ubud-rice-terraces.jpg",
+  "to": "optimized/images/deals/bali-ubud-rice-terraces.jpg",
+  "width": 2560,
+  "height": 1045
+ },
+ {
+  "from": "images/seoul-175734251.jpg",
+  "to": "optimized/images/seoul-175734251.jpg",
+  "width": 1920,
+  "height": 1440
+ },
+ {
+  "from": "images/destinations/bali/hero.webp",
+  "to": "optimized/images/destinations/bali/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/desert-safari-dubai.jpg",
+  "to": "optimized/images/desert-safari-dubai.jpg",
+  "width": 1920,
+  "height": 1440
+ },
+ {
+  "from": "images/destinations/kazakhstan/hero.webp",
+  "to": "optimized/images/destinations/kazakhstan/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/kelingking-beach-t-rex-bay-of-nusa-penida-bali-2025-img-08.jpg",
+  "to": "optimized/images/kelingking-beach-t-rex-bay-of-nusa-penida-bali-2025-img-08.jpg",
+  "width": 1920,
+  "height": 1440
+ },
+ {
+  "from": "images/torii-path-with-lantern-at-fushimi-inari-taisha-shrine-kyoto-japan.jpg",
+  "to": "optimized/images/torii-path-with-lantern-at-fushimi-inari-taisha-shrine-kyoto-japan.jpg",
+  "width": 1920,
+  "height": 1280
+ },
+ {
+  "from": "images/lanterns-in-hoi-an-3.jpg",
+  "to": "optimized/images/lanterns-in-hoi-an-3.jpg",
+  "width": 1920,
+  "height": 1440
+ },
+ {
+  "from": "images/destinations/japan/hero.webp",
+  "to": "optimized/images/destinations/japan/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/deals/dubai-marina-skyline.jpg",
+  "to": "optimized/images/deals/dubai-marina-skyline.jpg",
+  "width": 2560,
+  "height": 1045
+ },
+ {
+  "from": "images/al-khazneh-the-treasury-2-petra-jordan.jpg",
+  "to": "optimized/images/al-khazneh-the-treasury-2-petra-jordan.jpg",
+  "width": 1920,
+  "height": 1280
+ },
+ {
+  "from": "images/skylines-of-the-central-business-district-singapore-at-dusk.jpg",
+  "to": "optimized/images/skylines-of-the-central-business-district-singapore-at-dusk.jpg",
+  "width": 1920,
+  "height": 1280
+ },
+ {
+  "from": "images/deals/thailand-phang-nga-bay-lagoon.jpg",
+  "to": "optimized/images/deals/thailand-phang-nga-bay-lagoon.jpg",
+  "width": 2560,
+  "height": 1045
+ },
+ {
+  "from": "images/destinations/singapore/hero.webp",
+  "to": "optimized/images/destinations/singapore/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/destinations/kashmir/hero.webp",
+  "to": "optimized/images/destinations/kashmir/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/destinations/cambodia/hero.webp",
+  "to": "optimized/images/destinations/cambodia/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/destinations/vietnam/hero.webp",
+  "to": "optimized/images/destinations/vietnam/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/deals/maldives-water-villas-aerial.jpg",
+  "to": "optimized/images/deals/maldives-water-villas-aerial.jpg",
+  "width": 2560,
+  "height": 1045
+ },
+ {
+  "from": "images/deals/japan-mount-fuji-cherry-blossom.jpg",
+  "to": "optimized/images/deals/japan-mount-fuji-cherry-blossom.jpg",
+  "width": 2560,
+  "height": 1045
+ },
+ {
+  "from": "images/destinations/jordan/hero.webp",
+  "to": "optimized/images/destinations/jordan/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/destinations/nepal/hero.webp",
+  "to": "optimized/images/destinations/nepal/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/destinations/malaysia/hero.webp",
+  "to": "optimized/images/destinations/malaysia/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/deals/vietnam-ha-long-bay-panorama.jpg",
+  "to": "optimized/images/deals/vietnam-ha-long-bay-panorama.jpg",
+  "width": 2560,
+  "height": 1045
+ },
+ {
+  "from": "images/destinations/maldives/hero.webp",
+  "to": "optimized/images/destinations/maldives/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/destinations/japan/fuji-wide.webp",
+  "to": "optimized/images/destinations/japan/fuji-wide.webp",
+  "width": 2560,
+  "height": 947
+ },
+ {
+  "from": "images/destinations/turkey/hero.webp",
+  "to": "optimized/images/destinations/turkey/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/destinations/kerala/hero.webp",
+  "to": "optimized/images/destinations/kerala/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/destinations/dubai/help-bg.webp",
+  "to": "optimized/images/destinations/dubai/help-bg.webp",
+  "width": 2560,
+  "height": 1102
+ },
+ {
+  "from": "images/destinations/sri-lanka/hero.webp",
+  "to": "optimized/images/destinations/sri-lanka/hero.webp",
+  "width": 2560,
+  "height": 915
+ },
+ {
+  "from": "images/destinations/dubai/hero.webp",
+  "to": "optimized/images/destinations/dubai/hero.webp",
+  "width": 2560,
+  "height": 915
+ }
+]

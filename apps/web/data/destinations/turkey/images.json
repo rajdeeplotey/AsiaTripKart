@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/turkey/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/turkey/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "Dozens of hot-air balloons rising at sunrise over the eroded rock valleys and fairy chimneys around Göreme, Cappadocia, with a flat-topped ridge and distant mountains under a clear blue-to-peach sky",
     "caption": "Cappadocia",
     "focal": {

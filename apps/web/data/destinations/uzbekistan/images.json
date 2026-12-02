@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/uzbekistan/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/uzbekistan/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "The Shah-i-Zinda necropolis in Samarkand in bright sun: a tall portal covered in turquoise, cobalt and white glazed tiles on the right, a turquoise-domed mausoleum beside it, and a row of smaller ribbed and patterned domes to the left under a clear blue sky",
     "caption": "Shah-i-Zinda, Samarkand",
     "focal": {

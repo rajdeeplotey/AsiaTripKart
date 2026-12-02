@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/singapore/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/singapore/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "Aerial view at golden hour of Marina Bay Sands’ three towers and rooftop SkyPark rising above the Supertree Grove and the green Gardens by the Bay, with the hazy Central Business District skyline and the setting sun on the left",
     "caption": "Marina Bay",
     "focal": {

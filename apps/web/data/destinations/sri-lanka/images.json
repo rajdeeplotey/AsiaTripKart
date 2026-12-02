@@ -1,8 +1,8 @@
 {
   "hero": {
-    "src": "/images/destinations/sri-lanka/hero.webp",
-    "width": 3840,
-    "height": 1372,
+    "src": "/optimized/images/destinations/sri-lanka/hero.webp",
+    "width": 2560,
+    "height": 915,
     "alt": "Sigiriya’s flat-topped granite rock rising above a forested hill in warm late-day light, seen across a lake with grassy banks under a pale blue sky",
     "caption": "Sigiriya",
     "focal": {
