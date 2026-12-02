@@ -103,8 +103,8 @@
       "poster": {
         "bg": "#DDE3E0",
         "quality": 90,
-        "pos": "50% 50%",
-        "whole": true,
+        "pos": "50% 25%",
+        "firstScreen": true,
         "caption": true,
         "crumbInk": "#1F4429",
         "low": {
@@ -114,7 +114,7 @@
           "actions": false,
           "sky": {
             "ink": "#1F4429",
-            "top": "7%"
+            "top": "max(44px, 6%)"
           }
         }
       },
