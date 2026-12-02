@@ -13,7 +13,9 @@ const nextConfig: NextConfig = {
     // 1920 one, still one file pixel per screen pixel) and 2560, so a 1920px-wide screen at 125% scaling (2400 device
     // px) gets a 2560 file, not 3840. imageSizes stay at Next's defaults (16–384: logos, avatars, small cards); the
     // deviceSizes include 640, 828 and 1080 (2x files for retina cards and phone screens).
-    deviceSizes: [640, 750, 828, 1080, 1200, 1280, 1440, 1680, 1920, 2048, 2560, 3840],
+    // 2160 and 2880: the homepage hero on phones (drawn about 2100–2800 device px wide, its full height in a tall screen)
+    // and on 1440px retina laptops (2880), which would otherwise jump to a 3840 file, about twice the bytes.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1280, 1440, 1680, 1920, 2048, 2160, 2560, 2880, 3840],
     // Resized copies are kept (in .next/cache/images) and sent with "Cache-Control: public, max-age=31536000": a year.
     // So a photo replaced under the same name can stay old in browsers for up to a year: give a new photo a new name.
     minimumCacheTTL: 31536000,
