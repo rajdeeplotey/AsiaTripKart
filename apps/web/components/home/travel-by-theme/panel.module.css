@@ -131,49 +131,105 @@
   pointer-events: none;
 }
 
-/* The name wraps inside its own panel (the block keeps the panel's resting width, less its padding). */
+/* The trip block, top to bottom (desktop), in the panel's top-left corner as before (28px in, 68px down):
+   - the label: the destination in capitals ("THAILAND"), Be Vietnam Pro (--td-heading-font, the section's next/font
+     instance) 11.5px, 600, letter-spacing .24em, in the hero's amber #feb112; no line before it, no shadow;
+   - the name, 10px below it (a theme with no trips: the theme's name, first): Marcellus 17px (400, as before),
+     line-height 1.25, white, with its readability shadow as before; one line where it fits, else it wraps inside the
+     block (the panel's resting width less 56px), never cut;
+   - one row 8px below: the price ("from ₹32,999 / person", 14px, the amount 16.5px, its shadow as before), then 17px
+     to its right on the same baseline "View trip →" (or "See all trips →") as an underlined text link in the same
+     amber, 14px, the underline 1px and 3px below the words. Hover and keyboard focus (the whole panel is the link):
+     the arrow moves 3px right and the underline becomes 2px. 12px of padding above and below (taken back by margins)
+     make its hit area over 40px high without moving anything. */
+.label {
+  display: block;
+  font-family: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.3;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #feb112;
+}
+
 .title {
   display: block;
-  font-size: 30px;
+  font-size: 17px;
   font-weight: 400;
   font-style: normal;
   letter-spacing: normal;
-  line-height: 1.1;
-  max-width: 20ch;
+  line-height: 1.25;
   color: #fff;
   text-shadow: 0 1px 12px rgba(14, 24, 48, 0.55);
 }
 
-/* "Vietnam:" — the part of the name before a colon, in the hero's amber (like "Asia,"). */
+.label + .title {
+  margin-top: 10px;
+}
+
+/* "Vietnam:" — the part of a name before a colon, in the hero's amber (the phones' trip text, ThemeHorizon.tsx). */
 .lead {
   color: #feb112;
 }
 
-.price {
-  display: block;
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 17px;
   margin-top: 8px;
-  font-size: 14.5px;
+}
+
+.price {
+  font-size: 14px;
   font-weight: 400;
   text-shadow: 0 1px 12px rgba(14, 24, 48, 0.55);
 }
 
 .price strong {
-  font-size: 19px;
+  font-size: 16.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-/* "View trip": a white pill, its text in the theme's dark colour. */
-.pill {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 8px 15px;
-  border-radius: 99px;
-  background: #fff;
-  color: var(--theme-dark, #052943);
+.cta {
+  padding: 12px 0;
+  margin: -12px 0;
+  font-size: 14px;
   font-style: normal;
-  font-weight: 500;
-  font-size: 13px;
+  font-weight: 400;
+  color: #feb112;
+  white-space: nowrap;
+}
+
+.ctaText {
+  text-decoration: underline 1px #feb112;
+  text-underline-offset: 3px;
+}
+
+.ctaArrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.fpan:focus-visible .ctaText {
+  text-decoration-thickness: 2px;
+}
+
+.fpan:focus-visible .ctaArrow {
+  transform: translateX(3px);
+}
+
+@media (hover: hover) {
+  .fpan:hover .ctaText {
+    text-decoration-thickness: 2px;
+  }
+
+  .fpan:hover .ctaArrow {
+    transform: translateX(3px);
+  }
 }
 
 /* Inside the panel: an outside ring would be clipped by the stage and the next panel. */
@@ -217,10 +273,6 @@
     width: auto;
   }
 
-  .pill {
-    margin-top: 8px;
-    padding: 5px 12px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

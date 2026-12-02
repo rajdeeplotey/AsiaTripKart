@@ -1,5 +1,6 @@
 import { formatINR, packages, themes } from '@/lib/content';
 import { photo } from '@/lib/images';
+import { DESTINATIONS } from '@/data/destinations';
 import type { Focal } from './focalFit';
 import { HONEYMOON_IMAGES, RING_IMAGES, THEME_TRIP_IMAGES, TRIP_IMAGES, WIDE_IMAGES } from './theme-images';
 import BLUR from './blur.json';
@@ -16,7 +17,22 @@ const withBlur = (img: Img): Img => ({ ...img, blur: (BLUR as Record<string, str
  * colours, so the panel darkens only behind the trip text (fading out by 45% of its height), not the whole photo.
  */
 export type Img = { src: string; alt: string; focus?: string; focal?: Focal; quality?: number; sizes?: string; clear?: boolean; blur?: string };
-export type TripView = { slug: string; title: string; price: string; href: string; img: Img };
+/** place: the trip's destination ("Thailand", "Bali"), the label above its name on the panel. name: the name as shown
+ *  there, without a leading "<place>:" (the label carries it); title stays the package's own name. */
+export type TripView = { slug: string; title: string; name: string; place: string; price: string; href: string; img: Img };
+
+/** A package's destination by name: the destination page whose catalogue country it is ("Bali Indonesia" → "Bali"),
+ *  else the package's own country ("Thailand"). */
+function placeOf(country: string) {
+  return DESTINATIONS.find((d) => d.catalogCountry === country)?.name ?? country;
+}
+
+/** "Thailand: Phuket & Krabi Island Hopper" under the label "Thailand" → "Phuket & Krabi Island Hopper". A name whose
+ *  part before the colon is not the destination ("Silk Road: …" in Uzbekistan), or with no colon, stays whole. */
+function withoutPlace(title: string, place: string) {
+  const i = title.indexOf(':');
+  return i > 0 && title.slice(0, i).trim().toLowerCase() === place.toLowerCase() ? title.slice(i + 1).trim() : title;
+}
 /**
  * img: the ring card photo (portrait). wide: a landscape photo for the theme's single panel when it has no packages.
  * who: the heading's phrase ("Trips for {who}"). count / from: the number of packages in the theme and the lowest
@@ -84,9 +100,12 @@ export function themeViews(): ThemeView[] {
       .slice(0, MAX_TRIPS)
       .map((p): TripView => {
         const ph = photo(p.photos[0]!);
+        const place = placeOf(p.country);
         return {
           slug: p.slug,
           title: p.title,
+          name: withoutPlace(p.title, place),
+          place,
           price: formatINR(p.price),
           // No package pages exist yet: the listing filtered to this one trip.
           href: `/tour-packages?q=${encodeURIComponent(p.title)}`,

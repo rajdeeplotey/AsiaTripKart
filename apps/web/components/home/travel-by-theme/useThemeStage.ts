@@ -130,10 +130,12 @@ export function useSwap(active: number, reduce: boolean | null) {
   return { shown, out };
 }
 
-export type PanelItem = { key: string; title: string; price?: string; href: string; img: Img; cta: string };
+/** title: the full name (the panel's title, phones); name and label: the desktop panel's name (without its "<place>:")
+ *  and the destination above it (none for a theme with no trips). */
+export type PanelItem = { key: string; title: string; name: string; label?: string; price?: string; href: string; img: Img; cta: string };
 
 /** The trip panels for a theme: up to n real packages; none → the theme photo as one panel, with no price. */
 export function panelItems(t: ThemeView, n: number): PanelItem[] {
-  if (!t.trips.length) return [{ key: `theme-${t.slug}`, title: t.name, href: t.href, img: t.wide ?? t.img, cta: 'See all trips →' }];
-  return t.trips.slice(0, n).map((p) => ({ key: p.slug, title: p.title, price: p.price, href: p.href, img: p.img, cta: 'View trip →' }));
+  if (!t.trips.length) return [{ key: `theme-${t.slug}`, title: t.name, name: t.name, href: t.href, img: t.wide ?? t.img, cta: 'See all trips →' }];
+  return t.trips.slice(0, n).map((p) => ({ key: p.slug, title: p.title, name: p.name, label: p.place, price: p.price, href: p.href, img: p.img, cta: 'View trip →' }));
 }

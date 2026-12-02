@@ -28,19 +28,12 @@ export const TEXT_SHADE: Record<string, number> = {
   '/images/themes/trips/sri-lanka-hill-country-coast.webp': 0.3,
 };
 
-/** Like the hero's "Discover Asia,": the part before a colon ("Vietnam:") in amber, the rest in white. */
-function TwoTone({ title }: { title: string }) {
-  const i = title.indexOf(':');
-  if (i < 0) return <>{title}</>;
-  return (
-    <>
-      <span className={p.lead}>{title.slice(0, i + 1)}</span>
-      {title.slice(i + 1)}
-    </>
-  );
-}
-
-/** One tall trip panel: photo, number, package name, price and a "View trip →" pill. linkProps: extra handlers for its link. */
+/**
+ * One tall trip panel (desktop): the photo, then in its top-left corner the destination in capitals (the label), the
+ * trip's name without that destination's "<place>:" prefix, and one row with the price and "View trip →" as an
+ * underlined text link (the whole panel is the link). A theme with no trips: its name and "See all trips →".
+ * linkProps: extra handlers for its link.
+ */
 export function FPanel({
   item,
   index,
@@ -116,16 +109,37 @@ export function FPanel({
         />
       </span>
       <span ref={textRef} className={p.text} style={TEXT_SHADE[src] ? ({ '--spot': TEXT_SHADE[src] } as CSSProperties) : undefined}>
+        {item.label && <span className={p.label}>{item.label}</span>}
         <b className={p.title} title={item.title}>
-          <TwoTone title={item.title} />
+          {item.name}
         </b>
-        {item.price && (
-          <small className={p.price}>
-            from <strong>{item.price}</strong> / person
-          </small>
-        )}
-        <em className={p.pill}>{item.cta}</em>
+        <span className={p.row}>
+          {item.price && (
+            <small className={p.price}>
+              from <strong>{item.price}</strong> / person
+            </small>
+          )}
+          <Cta text={item.cta} />
+        </span>
       </span>
     </Link>
+  );
+}
+
+/** "View trip →" / "See all trips →": the words (underlined) and the arrow apart, so the arrow can move on its own. */
+function Cta({ text }: { text: string }) {
+  const m = /^(.*?)\s*→$/.exec(text);
+  return (
+    <em className={p.cta}>
+      <span className={p.ctaText}>{m ? m[1] : text}</span>
+      {m && (
+        <>
+          {' '}
+          <span className={p.ctaArrow} aria-hidden>
+            →
+          </span>
+        </>
+      )}
+    </em>
   );
 }
