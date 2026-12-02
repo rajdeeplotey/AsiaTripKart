@@ -49,3 +49,64 @@ If a new cover has a foreground mask, it is made and resized together with its p
 
 **To replace a photo,** save the new original in `public/` and run the command again for it. Do not edit files inside
 `public/optimized/` by hand; they are regenerated.
+
+## How the site sends photos to visitors
+
+- **Right size for each screen.** Every photo goes through Next.js's image service (`/_next/image?...`). It shrinks
+  the photo to the width the screen needs (for example 1440 px for a 1440 px laptop, 828 px for a phone) and sends it
+  as WebP.
+  - **Why not AVIF:** it would be about a third of the bytes, but it visibly loses fine detail (we measured about 20%
+    less), so it stays off.
+- **First screen first.** The cover or hero photo is requested first, at high priority. Only the first hero slide
+  loads at once; the next one loads after the page has finished loading.
+- **Photos further down the page** start loading about 1.5 screens before the visitor reaches them, once the page is
+  idle. Inside card rows and carousels they load one row-width to each side.
+- **Placeholders.** While a photo loads, its box shows the photo's own average colour, or a blurred preview where one
+  exists, so there are no empty boxes.
+  - After adding photos, run `node scripts/photo-tones.cjs` so new photos get their colour too.
+
+## What the server and hosting must provide
+
+Plain-language checklist for whoever runs the live site.
+
+1. **Run the production build**, not the development server: `pnpm build`, then `pnpm start` (or your host's Next.js
+   preset).
+2. **Image library: sharp.** Next.js resizes photos with a library called *sharp*. It comes with Next.js and is
+   already installed for this project, so nothing extra is needed. Check the server log on first start: there should
+   be no "sharp is missing" warning.
+3. **Memory.** Resizing a large photo for the first time takes about 100–300 MB of memory for a moment.
+   - Give the server at least **1 GB RAM**; 2 GB is comfortable.
+   - On very small servers, resizes can fail or be slow the first time a photo is asked for.
+4. **A folder that survives restarts.** Every resized photo is saved in `apps/web/.next/cache/images` and reused for a
+   year.
+   - On hosts that wipe the disk on every deploy or restart (some container and "serverless" hosts), every photo is
+     resized again on the first visit after a restart, which is slow for that visitor.
+   - Keep this folder on a **persistent disk or volume**, or put a CDN in front (point 6).
+   - Vercel handles this for you.
+5. **Cache headers.** Browsers and CDNs can only keep files if the server says they may.
+
+   | Files | Header to send | Who sets it |
+   |---|---|---|
+   | `/_next/static/...` | `Cache-Control: public, max-age=31536000, immutable` | Already sent by Next.js. These file names change on every build, so they never need clearing. |
+   | `/_next/image?...` (resized photos) | `Cache-Control: public, max-age=31536000, must-revalidate` | Sent by Next.js (set in `next.config.ts`, `minimumCacheTTL`). |
+   | Everything else in `public/` (`/optimized/...`, `/images/...`, logos, videos) | `Cache-Control: public, max-age=31536000` | **Must be set by the hosting.** Next.js sends `max-age=0` for these, and our rules don't allow changing it in code (`next.config` may only hold image settings). |
+
+   For the last row, set it on the host, the web server (nginx: `location ~* \.(jpg|jpeg|png|webp|avif|svg|mp4|woff2)$ { add_header Cache-Control "public, max-age=31536000"; }`) or the CDN (point 6).
+
+   Because files are kept for a year, **give a replaced photo a new file name** (or a new folder) rather than saving
+   over the old one. Otherwise returning visitors may keep seeing the old photo.
+6. **A CDN in front (recommended), for example Cloudflare.** A CDN keeps copies of the photos in data centres close to
+   visitors, so they download much faster in India and abroad, and the server resizes each photo only once.
+   1. Add the domain to Cloudflare (free plan is fine). Change the domain's name servers to the two Cloudflare gives
+      you, at the company where the domain is registered.
+   2. SSL/TLS: set to **Full (strict)**.
+   3. Caching → Cache Rules: create a rule for URI path starting with `/_next/image`, `/_next/static`, `/optimized/`,
+      `/images/` or `/videos/`. Set it to "Eligible for cache", Edge TTL "Use cache-control header if present"
+      (fallback 1 year), Browser TTL "Respect origin" (or 1 year).
+   4. Do **not** cache HTML pages at first. Leave everything else on default.
+   5. Do not turn on Cloudflare "Polish" or "Mirage". Next.js already makes the photos, and a second recompression
+      can soften them.
+   6. After a deploy that replaces photos under the same names, use Caching → Purge Cache → Custom purge for those
+      URLs (or simply rename the photos).
+
+   No account was set up as part of this work.
