@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TRENDING, TRENDING_INCLUDED, TRENDING_TABS, trendingHref, type TrendingDestination } from '@/data/trending';
@@ -33,6 +33,32 @@ function listFor(tab: TabId): TrendingDestination[] {
   return TRENDING.filter((d) => d.region === tab);
 }
 
+/*
+ * The chosen region tab and how far its row is scrolled live in this page's history entry (history.state), so Back
+ * from a destination page shows the same tab and cards again. A new visit to the homepage (a new entry) starts on
+ * "Trending". Next.js keeps custom history state on Back/Forward (restore-reducer: preserveCustomHistoryState).
+ */
+const TAB_KEY = 'tdTab';
+const LEFT_KEY = 'tdLeft';
+const TAB_EVENT = 'td-tab-change';
+const isTabId = (v: unknown): v is TabId => TRENDING_TABS.some((t) => t.id === v);
+function readTab(): TabId {
+  const v = (window.history.state as Record<string, unknown> | null)?.[TAB_KEY];
+  return isTabId(v) ? v : 'trending';
+}
+function subscribeTab(onChange: () => void) {
+  window.addEventListener(TAB_EVENT, onChange);
+  window.addEventListener('popstate', onChange);
+  return () => {
+    window.removeEventListener(TAB_EVENT, onChange);
+    window.removeEventListener('popstate', onChange);
+  };
+}
+/** Adds keys to the current history entry, keeping Next.js's own state in it. */
+function saveToHistory(patch: Record<string, unknown>) {
+  window.history.replaceState({ ...(window.history.state as object | null), ...patch }, '');
+}
+
 /** What every package includes, as words for the line under the tabs: "hotels, sightseeing & transfers". */
 const included = ((l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} & ${l.at(-1)}` : (l[0] ?? '')))(
   TRENDING_INCLUDED.map((s) => s.toLowerCase()),
@@ -40,10 +66,27 @@ const included = ((l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')}
 
 /* 3 · Trending destinations */
 export function TrendingDestinations() {
-  const [tab, setTab] = useState<TabId>('trending');
+  // The server (and hydration) render "Trending"; on the client the tab comes from this history entry.
+  const tab = useSyncExternalStore(subscribeTab, readTab, () => 'trending' as TabId);
+  const setTab = (id: TabId) => {
+    saveToHistory({ [TAB_KEY]: id, [LEFT_KEY]: 0 });
+    window.dispatchEvent(new Event(TAB_EVENT));
+  };
   const [row, setRow] = useState<HTMLUListElement | null>(null);
   const reduce = useReducedMotion();
   const list = listFor(tab);
+
+  // Back to this page: put the row back where it was scrolled when a card was opened (once, on the saved tab's row).
+  const scrollRestored = useRef(false);
+  useEffect(() => {
+    if (!row || scrollRestored.current || tab !== readTab()) return;
+    scrollRestored.current = true;
+    const left = (window.history.state as Record<string, unknown> | null)?.[LEFT_KEY];
+    if (typeof left === 'number' && left > 0) row.scrollTo({ left, behavior: 'instant' as ScrollBehavior });
+  }, [row, tab]);
+  const rememberScroll = () => {
+    if (row) saveToHistory({ [LEFT_KEY]: Math.round(row.scrollLeft) });
+  };
 
   // Phones: the tabs are one sideways-scrolling row; keep the active tab fully in view (16px from the row's edges).
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -319,7 +362,7 @@ export function TrendingDestinations() {
                 onMouseLeave={() => setKeyOn(null)}
               >
                 {list.map((d, i) => (
-                  <Card key={d.slug} d={d} rank={i + 1} keyOn={i === keyOn} onPoint={() => { byKeys.current = false; setKeyOn(i); }} />
+                  <Card key={d.slug} d={d} rank={i + 1} keyOn={i === keyOn} onPoint={() => { byKeys.current = false; setKeyOn(i); }} onOpen={rememberScroll} />
                 ))}
               </ul>
             </motion.div>
@@ -564,7 +607,7 @@ function CardName({ d }: { d: TrendingDestination }) {
   );
 }
 
-function Card({ d, rank, keyOn, onPoint }: { d: TrendingDestination; rank: number; keyOn: boolean; onPoint: () => void }) {
+function Card({ d, rank, keyOn, onPoint, onOpen }: { d: TrendingDestination; rank: number; keyOn: boolean; onPoint: () => void; onOpen: () => void }) {
   const price = formatINR(d.priceFrom);
   // The lettered name on the shared line (NAME_LINE): the photo's zoom and shift as CSS variables for .td-img.
   const fit = nameFit(d.nameCentre);
@@ -574,6 +617,7 @@ function Card({ d, rank, keyOn, onPoint }: { d: TrendingDestination; rank: numbe
     <li className="td-item" onPointerEnter={(e) => { if (e.pointerType === 'mouse') onPoint(); }}>
       <Link
         href={trendingHref(d)}
+        onClick={onOpen}
         aria-label={`${d.name} trips from ${price} per person`}
         className={`td-card group ${d.titleInImage ? 'is-poster' : ''} ${keyOn ? 'is-key-on' : ''}`}
       >
