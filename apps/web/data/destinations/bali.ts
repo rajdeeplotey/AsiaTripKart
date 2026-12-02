@@ -141,18 +141,28 @@ export const bali: DestinationConfig = {
     motif: { name: 'batik kawung circles', svg: MOTIF, size: 32 },
     effect: 'petals',
   },
-  // "Lake Beratan", from the water and sky of the cover photo (public/BALI.png), with marigold from Balinese temple
-  // offerings: the standard page recoloured (theme.layout 'standard': same sections, same order, same sizes), the cover
-  // and facts strip included. Contrast (WCAG 2.1): #14596B on white 7.86:1, on the page #FBFDFD 7.70:1, on the tint
-  // #EEF6F7 7.17:1; white on #14596B 7.86:1 and on #0D3F4D 11.44:1; #1C2A2E on the marigold #F4B63F 8.18:1; marigold on
-  // #0D3F4D 6.33:1 (on #14596B 4.35:1: large text only). Marigold is never text on white or the pale page. Text #17282D
-  // (14.93:1 on the page), muted #586A70 (5.54:1). A theme also turns the heading motif off (theme.ts), so the kawung
-  // circles above no longer show.
+  // "Misty mountain green + peach": the grey-green of the hill behind Pura Ulun Danu Beratan in the sunrise cover photo
+  // (public/balii.jpg) with the peach of the sunrise: the standard page recoloured (theme.layout 'standard': same
+  // sections, same order, same sizes), the cover's block and the facts strip included (the cover's own name, small line
+  // and rule keep their cream and sunrise colours, covers.json). Contrast (WCAG 2.1): white on #4E6154 6.64:1, on
+  // #37463B 9.99:1; #4E6154 on white 6.64:1, on the page #FCFDFC 6.51:1, on the tint 5.98:1; #33221A on the peach
+  // #F6C9A0 9.95:1. The peach is under 4.5:1 as text on #4E6154 (4.36:1), so text on the coloured blocks (highlight
+  // words, small labels, ticks) uses the lighter peach #F9D9BC (4.96:1, theme.highlight); the phones' title keeps the
+  // peach (34px: large text). Peach is never text on white or the pale page. Text #1D2620 15.25:1, muted #5E6861 5.68:1.
+  // Was "Lake Beratan" (kept on purpose, owner's request): primary #14596B, primaryDark #0D3F4D, accent marigold
+  // #F4B63F, accentInk #1C2A2E, tint #EEF6F7, tintLine #CDE2E6, pageBg #FBFDFD, ink #17282D, muted #586A70, line #E1EAEC,
+  // headings in Philosopher 700 with italic accent words. A theme also turns the heading motif off (theme.ts), so the
+  // kawung circles above no longer show.
   theme: {
-    primary: '#14596B', primaryDark: '#0D3F4D', accent: '#F4B63F', accentInk: '#1C2A2E', tint: '#EEF6F7', tintLine: '#CDE2E6', onPrimary: '#FFFFFF',
-    pageBg: '#FBFDFD', ink: '#17282D', muted: '#586A70', line: '#E1EAEC', layout: 'standard', cover: true,
-    // The facts strip's labels in the primary and its border in the tint line (Thailand and Vietnam keep theirs).
+    primary: '#4E6154', primaryDark: '#37463B', accent: '#F6C9A0', accentInk: '#33221A', tint: '#F0F4F1', tintLine: '#D5DFD8', onPrimary: '#FFFFFF',
+    pageBg: '#FCFDFC', ink: '#1D2620', muted: '#5E6861', line: '#E4EAE6', layout: 'standard', cover: true,
+    // The facts strip's labels and icons in the primary and its border in the tint line; the short line before eyebrows
+    // in the primary; the no-results box in the tint line.
     factsInPrimary: true,
+    kickerLinePrimary: true,
+    emptyInTintLine: true,
+    // Highlight words, small labels and ticks on the coloured blocks in the lighter peach.
+    highlight: '#F9D9BC',
     // Headings (the cover title, section and block headings) in Philosopher, 700; their accent words in its italic.
     headingFont: 'philosopher',
   },
