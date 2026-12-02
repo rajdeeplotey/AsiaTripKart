@@ -1048,9 +1048,9 @@
   },
   "south-korea": {
     "cover": {
-      "src": "/optimized/southkoera.jpg",
-      "width": 2560,
-      "height": 1697,
+      "src": "/southkoera.jpg",
+      "width": 2919,
+      "height": 1935,
       "alt": "Geunjeongjeon, the two-tiered throne hall of Gyeongbokgung Palace in Seoul, seen straight on from the stone courtyard: dark tiled roofs with upturned corners, red pillars and green painted beams, a name board with three gold characters, white stone terraces with balustrades and a stairway and a few visitors at the doors, under a pale blue sky with soft white cloud, South Korea",
       "caption": "Geunjeongjeon Hall, Gyeongbokgung Palace, Seoul",
       "focal": {
@@ -1083,7 +1083,7 @@
         },
         "word": {
           "text": "SOUTH KOREA",
-          "mask": "/optimized/south-korea-palace-foreground-mask.png",
+          "mask": "/south-korea-palace-foreground-mask.png",
           "top": "6vw",
           "size": "10.5vw",
           "topSm": "4vw",
