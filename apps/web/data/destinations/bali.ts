@@ -163,8 +163,9 @@ export const bali: DestinationConfig = {
     emptyInTintLine: true,
     // Highlight words, small labels and ticks on the coloured blocks in the lighter peach.
     highlight: '#F9D9BC',
-    // Headings (the cover title, section and block headings) in Philosopher, 700; their accent words in its italic.
-    headingFont: 'philosopher',
+    // Headings (section and block headings) in the site's Poppins, 600, upright, letter-spacing 0, about 8% smaller;
+    // the cover's name keeps Philosopher 700 (covers.json low.sky). Was Philosopher 700 with italic accent words.
+    headingFont: 'poppins',
   },
   seo: {
     title: 'Bali Tour Packages 2026–27: Ubud, Seminyak, Uluwatu & More',

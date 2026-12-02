@@ -590,6 +590,29 @@
 }
 /* Kashmir's heading face (Jost): 500, upright, letter-spacing 0 (the phone title too). */
 .recolour[data-dest-heading='jost'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .heroPosterLow .posterTag) { font-weight: 500; letter-spacing: 0; }
+/* Bali's heading face (Poppins, the site's instance): 600, upright, letter-spacing 0, each about 8% smaller than before
+   (Poppins is wider than the Philosopher it replaces). The cover's name keeps Philosopher (low.sky). */
+.recolour[data-dest-heading='poppins'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 600; letter-spacing: 0; }
+.recolour[data-dest-heading='poppins'] .whereTitle { font-size: calc(1.35rem * .92); }
+.recolour[data-dest-heading='poppins'] .empty h3 { font-size: calc(1.5rem * .92); }
+.recolour[data-dest-heading='poppins'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92); }
+.recolour[data-dest-heading='poppins'] .tip h3 { font-size: calc(15px * .92); }
+.recolour[data-dest-heading='poppins'] .why h3 { font-size: calc(16px * .92); }
+/* … and 2px smaller still (the brief's limit) only where a heading would take one more line than before (measured 1px at
+   a time, 360-1920px): "Frequently asked questions" 383-393px, "Why book Bali…" 435-447px, the best-time titles at
+   768px, "Let us help you decide" 1262-1439px (the build block's title is in build.module.css). */
+@media (min-width: 383px) and (max-width: 393.98px) {
+  .recolour[data-dest-heading='poppins'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+}
+@media (min-width: 435px) and (max-width: 447.98px) {
+  .recolour[data-dest-heading='poppins'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+}
+@media (min-width: 768px) and (max-width: 768.98px) {
+  .recolour[data-dest-heading='poppins'] .tip h3 { font-size: calc(15px * .92 - 2px); }
+}
+@media (min-width: 1262px) and (max-width: 1439.98px) {
+  .recolour[data-dest-heading='poppins'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92 - 2px); }
+}
 /* … where "Where you'll go" would take one more line than with the serif (397–398px), 2px smaller (the owner's limit). */
 @media (min-width: 397px) and (max-width: 398.98px) {
   .recolour[data-dest-heading='jost'] .whereTitle { font-size: calc(1.35rem - 2px); }

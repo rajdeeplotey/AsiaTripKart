@@ -56,7 +56,9 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   const t = config.theme;
   if (!t) return null;
   const font = t.font ? FONTS[t.font] : null;
-  const heading = t.headingFont ? HEADING_FONTS[t.headingFont] : null;
+  // 'poppins' (Bali): the site's own Poppins (app/layout.tsx, --aj-sans, 400-700), no instance of its own.
+  const sitePoppins = t.headingFont === 'poppins';
+  const heading = t.headingFont && t.headingFont !== 'poppins' ? HEADING_FONTS[t.headingFont] : null;
   const style: Record<string, string> = {
     '--dest-theme-primary': t.primary,
     '--dest-theme-primary-dark': t.primaryDark,
@@ -126,6 +128,10 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
     style['--font-playfair'] = 'var(--dest-heading-font)';
     style['--font-display'] = 'var(--dest-heading-font)';
   }
+  if (sitePoppins) {
+    style['--font-playfair'] = 'var(--aj-sans)';
+    style['--font-display'] = 'var(--aj-sans)';
+  }
   // A standard-layout theme (Thailand) recolours the page and changes the heading face only: its own wrapper class
   // (no themed-page shapes or type), main and muted text colours, and a data attribute for its few own rules.
   const standard = t.layout === 'standard';
@@ -148,7 +154,7 @@ export function themeScope(config: DestinationConfig): ThemeScope | null {
   if (standard && t.kickerLinePrimary) attrs['data-dest-kicker'] = 'primary';
   if (t.ornament) attrs['data-dest-ornament'] = t.ornament;
   // Its value names the face (CSS that only checks for the attribute is unaffected; a page may tune one heading by it).
-  if (heading && t.headingFont) attrs['data-dest-heading'] = t.headingFont;
+  if ((heading || sitePoppins) && t.headingFont) attrs['data-dest-heading'] = t.headingFont;
   const fonts = [font?.variable, heading?.variable].filter(Boolean).join(' ');
   return { className: `${standard ? s.recolour : s.themed}${fonts ? ` ${fonts}` : ''}`, style, attrs };
 }
@@ -177,7 +183,7 @@ export function themePageStyle(config: DestinationConfig): Record<string, string
 export function tripTheme(config: DestinationConfig): ThemeScope {
   const own = config.tripColours ?? TRIP_PAGE_COLOURS;
   const t: DestinationTheme = { ...own, onPrimary: own.onPrimary ?? '#FFFFFF', headingFont: TRIP_PAGE_HEADING_FONT };
-  const heading = HEADING_FONTS[TRIP_PAGE_HEADING_FONT];
+  const heading = HEADING_FONTS[TRIP_PAGE_HEADING_FONT as keyof typeof HEADING_FONTS];
   const style: Record<string, string> = {
     '--dest-theme-primary': t.primary,
     '--dest-theme-primary-dark': t.primaryDark,

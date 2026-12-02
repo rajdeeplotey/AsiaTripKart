@@ -160,6 +160,16 @@
 }
 /* Kashmir's heading face (Jost): 500, upright, letter-spacing 0. */
 [data-dest-layout='standard'][data-dest-heading='jost'] .title { font-weight: 500; letter-spacing: 0; }
+/* Bali's heading face (Poppins): 600, upright, letter-spacing 0, about 8% smaller. */
+[data-dest-layout='standard'][data-dest-heading='poppins'] .title { font-weight: 600; letter-spacing: 0; font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * .92); }
+@media (max-width: 640px) {
+  [data-dest-layout='standard'][data-dest-heading='poppins'] .title { font-size: calc(1.7rem * .92); }
+/* … and 2px smaller still where it would take one more line than before (524-532px; at 1039-1051px it still takes
+   one more line even 2px smaller, the brief's limit, so it keeps its size there). */
+@media (min-width: 524px) and (max-width: 532.98px) {
+  [data-dest-layout='standard'][data-dest-heading='poppins'] .title { font-size: calc(1.7rem * .92 - 2px); }
+}
+}
 /* Turkey's heading face (El Messiri): 600, upright, letter-spacing 0, about 6% larger. */
 [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-weight: 600; letter-spacing: 0; font-synthesis: none; font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * 1.06); }
 @media (max-width: 640px) {
