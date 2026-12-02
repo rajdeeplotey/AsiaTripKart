@@ -197,6 +197,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
       if (low.searchH) vars['--cover-search-h'] = `${low.searchH}px`;
       if (low.hSm) vars['--cover-h-sm'] = low.hSm;
       if (low.posSm) vars['--cover-pos-sm'] = low.posSm;
+      // low.sky (Vietnam): the H1 as one centred group in the sky (heroPosterLowSky).
+      if (low.sky) { vars['--sky-ink'] = low.sky.ink; vars['--sky-top'] = low.sky.top; }
     }
     // poster.word (Kerala): the big word in the sky and the masked foreground copy of the photo (coverWord, coverFg).
     const word = pv?.word;
@@ -239,6 +241,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
       low?.hSm && s.heroPosterLowCrop,
       low?.hideTitle && s.heroPosterLowTitleOnly,
       low?.plainTitleSm && s.heroPosterLowPlainSm,
+      low?.sky && s.heroPosterLowSky,
       pv?.crumbInk && s.heroPosterCrumbInk,
       word && s.heroPosterWord,
       mid && s.heroPosterMid,
@@ -328,7 +331,14 @@ export function ListingHero({ d }: { d: DestinationData }) {
           <div className={s.posterBox}>
             <p className={s.posterKicker}>{config.region}</p>
             <h1 id="th-title" className={s.posterTag}>
-              {low.tagline ? (
+              {low.sky ? (
+                // Vietnam: desktop shows the name, then "tours & trips <year>", as one group in the sky; phones show the
+                // title in one run in the block, "tours & trips" in the accent.
+                <>
+                  <span className={s.skyName}>{config.name}</span>{' '}
+                  <span className={s.skySub}><em>{config.heading.accentWords}</em>{` ${config.heading.year}`}</span>
+                </>
+              ) : low.tagline ? (
                 // Kerala: desktop shows "Tours <em>& trips</em> <year>" (the name visually hidden, as the word in the
                 // sky names the page); phones show the whole title with "tours & trips" in the accent.
                 <>

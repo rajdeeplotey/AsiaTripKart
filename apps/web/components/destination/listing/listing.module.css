@@ -1559,3 +1559,29 @@
 @media (max-width: 759.98px) {
   .heroPosterLowPlainSm .posterTag em { color: inherit; }
 }
+/* low.sky (Vietnam; .heroPosterLowSky): the H1 in Cormorant Garamond 700 (the site's instance, --font-cormorant).
+   - From 760px: one centred group in the photo's sky, its top --sky-top (a share of the cover's height) below the
+     cover's top, all in --sky-ink, no shadow, no fade: the name in capitals (clamp(60px, 7.3vw, 118px), line-height 1,
+     letter-spacing .16em with the same left padding); 12px under it "tours & trips <year>" in the site's sans (500,
+     clamp(14px, 1.25vw, 20px), letter-spacing .3em with the same left padding, capitals); 16px under that a 64 x 2px
+     rule with rounded ends. The column box gives up its position so the H1 is placed on the cover itself (the label
+     and intro are phones-only and there are no actions, so the box holds nothing else on desktop).
+   - Phones: the H1 in the block under the photo, 34px, white, "tours & trips" in the accent. */
+.heroPosterLow.heroPosterLowSky .posterTag { font-family: var(--font-cormorant), Georgia, serif; font-weight: 700; font-synthesis: none; letter-spacing: 0; }
+@media (min-width: 760px) {
+  .heroPosterLow.heroPosterLowSky .posterBox { position: static; transform: none; }
+  .heroPosterLow.heroPosterLowSky .posterTag {
+    position: absolute; left: 50%; top: var(--sky-top, 7%); z-index: 1; width: max-content; margin: 0; padding: 0;
+    transform: translateX(-50%); text-align: center; white-space: nowrap; color: var(--sky-ink); text-shadow: none;
+  }
+  .heroPosterLow.heroPosterLowSky .posterTag::after { content: ''; display: block; width: 64px; height: 2px; margin: 16px auto 0; border-radius: 2px; background: currentColor; }
+  .heroPosterLowSky .skyName { display: block; font-size: clamp(60px, 7.3vw, 118px); line-height: 1; letter-spacing: .16em; padding-left: .16em; text-transform: uppercase; }
+  .heroPosterLowSky .skySub {
+    display: block; margin-top: 12px; font-family: var(--aj-sans), var(--font-body); font-weight: 500;
+    font-size: clamp(14px, 1.25vw, 20px); line-height: 1.2; letter-spacing: .3em; padding-left: .3em; text-transform: uppercase;
+  }
+  .heroPosterLow.heroPosterLowSky .skySub em { font-style: normal; color: inherit; }
+}
+@media (max-width: 759.98px) {
+  .heroPosterLow.heroPosterLowSky .posterTag { font-size: 34px; line-height: 1.1; }
+}

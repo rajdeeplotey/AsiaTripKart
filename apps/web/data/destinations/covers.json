@@ -85,6 +85,48 @@
   },
   "vietnam": {
     "cover": {
+      "src": "/veitnamm.jpg",
+      "width": 6000,
+      "height": 3376,
+      "alt": "The Golden Bridge at Ba Na Hills near Da Nang in soft evening light: a curved golden footbridge held up by two giant weathered stone hands, a few people on the bridge, green hills and a path below and a wide, pale, softly clouded sky, Vietnam",
+      "caption": "Golden Bridge, Ba Na Hills, Da Nang",
+      "focal": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "focalSm": {
+        "fx": 0.5,
+        "fy": 0.5
+      },
+      "fit": "poster",
+      "full": true,
+      "poster": {
+        "bg": "#DDE3E0",
+        "quality": 90,
+        "pos": "50% 50%",
+        "whole": true,
+        "caption": true,
+        "crumbInk": "#1F4429",
+        "low": {
+          "width": 640,
+          "bottom": 0.12,
+          "titleSize": "clamp(22px, 2.3vw, 34px)",
+          "actions": false,
+          "sky": {
+            "ink": "#1F4429",
+            "top": "7%"
+          }
+        }
+      },
+      "credit": {
+        "photographer": "Christian (Unsplash file name christian--3_IqapmAuk; to be confirmed by owner)",
+        "profile": null,
+        "source": "Owner-supplied cover image (public/veitnamm.jpg)",
+        "licence": "to be confirmed by owner"
+      }
+    },
+    "previousCoverCaoBang": {
+      "note": "kept on purpose, owner’s request; not used (the Cao Bang cover, with its poster settings, until 2 Dec 2026)",
       "src": "/VEITNAM.jpg",
       "width": 5046,
       "height": 3029,

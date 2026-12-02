@@ -124,6 +124,11 @@ export type ImageMeta = {
       hSm?: string; posSm?: string;
       /** South Korea: the phones' visible title all in white ("tours & trips" not in the accent). */
       plainTitleSm?: boolean;
+      /** Vietnam: on desktop and tablet the H1 is one centred group in the photo's sky, `top` (a share of the cover's
+       *  height) below the cover's top, all in `ink`: the name in capitals (Cormorant Garamond 700), "tours & trips
+       *  <year>" in the site's sans under it, then a short rule. Phones: the H1 in the block under the photo, Cormorant
+       *  Garamond 700, 34px, "tours & trips" in the accent. */
+      sky?: { ink: string; top: string };
     };
     /** Kerala: a big word set in the photo's sky (real text, decoration only): `text` in Anton, centred, one line, its
      *  top `top` below the cover's top (a CSS length in vw, so it keeps its place on the top-anchored photo however
