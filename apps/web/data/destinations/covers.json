@@ -1018,7 +1018,7 @@
         "bg": "#343E4C",
         "quality": 90,
         "pos": "50% 0%",
-        "whole": true,
+        "firstScreen": true,
         "caption": true,
         "captionInk": "#1B212B",
         "crumbInk": "#1B212B",
@@ -1044,7 +1044,7 @@
           "gap": ".12em",
           "line": true,
           "lineTop": "2.8vw",
-          "lineInk": "#9D211A"
+          "lineInk": "#1F2A3A"
         }
       },
       "credit": {
