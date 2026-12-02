@@ -593,6 +593,8 @@
 /* … where "Where you'll go" would take one more line than with the serif (397–398px), 2px smaller (the owner's limit). */
 @media (min-width: 397px) and (max-width: 398.98px) {
   .recolour[data-dest-heading='jost'] .whereTitle { font-size: calc(1.35rem - 2px); }
+  /* Vietnam (Jost too) keeps its size here: at its full size it wraps as it did before. */
+  .recolour[data-dest-page='vietnam'] .whereTitle { font-size: 1.35rem; }
 }
 /* Turkey's heading face (El Messiri): 600, upright, letter-spacing 0, about 6% larger than the serif (it looks small);
    the phone title keeps its 30px. */
@@ -1567,7 +1569,7 @@
      rule with rounded ends. The column box gives up its position so the H1 is placed on the cover itself (the label
      and intro are phones-only and there are no actions, so the box holds nothing else on desktop).
    - Phones: the H1 in the block under the photo, 34px, white, "tours & trips" in the accent. */
-.heroPosterLow.heroPosterLowSky .posterTag { font-family: var(--font-cormorant), Georgia, serif; font-weight: 700; font-synthesis: none; letter-spacing: 0; }
+.heroPosterFull.heroPosterLow.heroPosterLowSky .posterTag { font-family: var(--font-cormorant), Georgia, serif; font-weight: 700; font-synthesis: none; letter-spacing: 0; }
 @media (min-width: 760px) {
   .heroPosterLow.heroPosterLowSky .posterBox { position: static; transform: none; }
   .heroPosterLow.heroPosterLowSky .posterTag {

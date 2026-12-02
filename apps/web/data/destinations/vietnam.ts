@@ -123,8 +123,9 @@ export const vietnam: DestinationConfig = {
     emptyInTintLine: true,
     // Highlight words, small labels and ticks on the coloured blocks in the lighter sand.
     highlight: '#F7E6C2',
-    // Headings (section and block headings, the cover title) in Be Vietnam Pro, 600, upright.
-    headingFont: 'be-vietnam-pro',
+    // Headings (section and block headings) in Jost, 500, upright, letter-spacing 0 (Kashmir's instance and rules); the
+    // cover's name is Cormorant Garamond (covers.json low.sky). Was Be Vietnam Pro 600.
+    headingFont: 'jost',
   },
   seo: {
     title: 'Vietnam Tour Packages 2026–27: Hanoi, Ha Long Bay, Hoi An & More',
