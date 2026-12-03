@@ -1,0 +1,20 @@
+# japan destination page photo credits
+
+Every photo is from Pexels or Unsplash, free for commercial use under the licence shown (no attribution required;
+credited here anyway). Each was opened and checked by eye before use: it shows the place in its caption, carries no
+watermark, logo or text, shows no deity figure as decoration, and is not used anywhere else on the site. Files are made
+by `scripts/destination-images.mjs japan` from `scripts/destination-photos/japan.json` (WebP q80; hero 3840 × 1372
+plus a 1200 × 1500 phone crop; a wide cover 3840 × 1420 plus a 1200 × 1500 phone crop at q88; other photos 1200 px
+on the long side).
+
+| File | Shows | Photographer | Source | Licence |
+| --- | --- | --- | --- | --- |
+| hero.webp, hero-mobile.webp | Kiyomizu-dera, Kyoto: The main hall of Kiyomizu-dera in Kyoto, with its wide wooden veranda on tall pillars projecting over green trees, and the Kyoto skyline, Kyoto Tower and distant hills under a pale blue sky on the left | jp pasku (https://www.pexels.com/@jp-pasku-2150100309) | https://www.pexels.com/photo/kiyomizu-dera-temple-view-in-kyoto-japan-30947495/ | Pexels License |
+| fuji-wide.webp, fuji-wide-mobile.webp | Chureito Pagoda and Mount Fuji, Fujiyoshida: The red five-storey Chureito Pagoda above the trees of Arakurayama Sengen Park in Fujiyoshida, with snow-capped Mount Fuji and the town below it under a clear blue sky | Guohua Song | https://www.pexels.com/photo/scenic-view-of-chureito-pagoda-and-mount-fuji-37438033/ | Pexels License |
+| mosaic-1.webp | Lake Ashi, Hakone: Snow-capped Mount Fuji rising behind forested hills above Lake Ashi in Hakone, with the red lakeside torii of Hakone Shrine standing in the water at the foot of the wooded shore, under a clear blue sky | Jochen Meyer (https://www.pexels.com/@jochen-meyer-2148428490) | https://www.pexels.com/photo/iconic-view-of-mount-fuji-from-hakone-japan-30091614/ | Pexels License |
+| mosaic-2.webp | Chidorigafuchi, Tokyo: Cherry trees in full bloom leaning over the Chidorigafuchi moat of the Imperial Palace in Tokyo, with people in small rowing boats on the water, office towers behind and white clouds in a blue sky | Maheshwaran Shanmugam (https://www.pexels.com/@auspiciousajay) | https://www.pexels.com/photo/people-canoeing-by-the-chidorigafuchi-waterways-in-tokyo-japan-18939723/ | Pexels License |
+| mosaic-3.webp | Osaka Castle: The main keep of Osaka Castle, with green-tiled roofs, white walls and gold ornaments, rising above spring trees and pink cherry blossom under a soft blue sky | Bjorn Pierre (https://www.pexels.com/@bjorn-pierre-2147988187) | https://www.pexels.com/photo/osaka-castle-amid-spring-blossoms-31226097/ | Pexels License |
+| place-tokyo.webp | Senso-ji, Asakusa, Tokyo: The red five-storey pagoda of Senso-ji temple in Asakusa, Tokyo, its gold spire against a clear blue sky, with the curved eaves of the temple hall on the left and visitors below | Ariyan (https://www.pexels.com/@ariyan) | https://www.pexels.com/photo/traditional-five-story-pagoda-in-tokyo-japan-34974345/ | Pexels License |
+| place-hakone.webp | Lake Ashi, Hakone: A red torii gate standing in the still water of Lake Ashi in Hakone, reflected in the lake, in front of the dark forested shore | Iban Lopez Luna (https://www.pexels.com/@iban-lopez-luna-2159602676) | https://www.pexels.com/photo/iconic-torii-gate-at-lake-ashi-in-hakone-japan-37194559/ | Pexels License |
+| place-osaka.webp | Osaka Castle: The main keep of Osaka Castle, with green-tiled roofs, white walls and gold ornaments, rising above green summer trees under a clear blue sky | Liuuu _61 (https://www.pexels.com/@liuuu-_61-2383408) | https://www.pexels.com/photo/stunning-view-of-osaka-castle-in-full-summer-glory-30813051/ | Pexels License |
+| place-nara.webp | Nara Park: A young sika deer standing on the grass of Nara Park beside a bare tree, with a five-storey pagoda and leafless trees behind it under a pale sky | Wenny Cheng (https://www.pexels.com/@wenny-cheng-3215142) | https://www.pexels.com/photo/deer-grazing-in-nara-park-with-pagoda-in-background-31257447/ | Pexels License |

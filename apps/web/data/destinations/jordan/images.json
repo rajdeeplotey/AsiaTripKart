@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/optimized/images/destinations/jordan/hero.webp",
+    "width": 2560,
+    "height": 915,
+    "alt": "Layered red-brown sandstone cliffs rising from flat pink sand in Wadi Rum, with lower rock outcrops and their long shadows to the left under a clear blue sky",
+    "caption": "Wadi Rum",
+    "focal": {
+      "fx": 0.75,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAYAA4BaJZACdAEKyv8qdGgA/pAmjW3TldW/OB/X11VEtMlAHoz5P76xt37lAnforzzoda5Vn0SoCyi66pBBgAA=",
+    "credit": {
+      "photographer": "Jennifer",
+      "profile": "https://www.pexels.com/@jennifer-241206903",
+      "source": "https://www.pexels.com/photo/vast-desert-landscape-in-wadi-rum-jordan-36721965/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/jordan/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Layered red-brown sandstone cliffs rising from flat pink sand in Wadi Rum, with lower rock outcrops and their long shadows to the left under a clear blue sky",
+    "caption": "Wadi Rum",
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZgCdMoACEKTE0T/AAPb05mFgJc23EVwRYNKC/4TR1IT2/sK67XLa8860Uw4fi9SeIP9xmeDV4npaih7+HbogAAA=",
+    "credit": {
+      "photographer": "Jennifer",
+      "profile": "https://www.pexels.com/@jennifer-241206903",
+      "source": "https://www.pexels.com/photo/vast-desert-landscape-in-wadi-rum-jordan-36721965/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/jordan/mosaic-1.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "The rock-cut facade of the Monastery (Ad Deir) at Petra glowing orange in late-afternoon sun, set into a sandstone mountain, with hills and the town of Wadi Musa in the distance at right",
+    "caption": "The Monastery (Ad Deir), Petra",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABwAgCdASoQAAwAA4BaJbACdIExgnifyiooOXskAOA2SEc9Szd8tHFc2YWcVwFXOwZD2Yhqt1zBGp0ZDfN3sOfFWy69mXPuZpec2hNfbtoY2K6m/1sQVemV/R+gAA==",
+    "credit": {
+      "photographer": "Ilze Reira",
+      "profile": "https://www.pexels.com/@ilze-reira-2125280854",
+      "source": "https://www.pexels.com/photo/sunlit-al-deir-monastery-in-petra-jordan-29887260/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/jordan/mosaic-2.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The curving Ionic colonnade around the stone-paved Oval Plaza in Jerash, with the columns receding into the distance under a clear blue sky",
+    "caption": "Oval Plaza, Jerash",
+    "focal": {
+      "fx": 0.4,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAsAA4BaJYgCdAEW09dafZQAAOIQqJ0QpK8jaTLv134NhifPL8DZtJ6bL6jXIaW01jydwW8FeKTtau8N00LRzTFPgAAA",
+    "credit": {
+      "photographer": "AXP Photography",
+      "profile": "https://www.pexels.com/@axp-photography-500641970",
+      "source": "https://www.pexels.com/photo/ancient-columns-oval-forum-plaza-in-jerash-jordan-18717581/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/jordan/mosaic-3.webp",
+    "width": 1200,
+    "height": 700,
+    "alt": "Standing Roman columns of the Great Temple, often called the Temple of Hercules, on the Amman Citadel, with fallen stone blocks, green grass and the city’s hillside houses under a blue sky with white clouds",
+    "caption": "Amman Citadel",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQAAkAA4BaJbACdADdkJYNv0AA/ud6Jsq4rpKjG88byC3yO3NAaQYmMz3BdeNET4IodJ1ksezZS/ZMomKU+TgCt2Igt8a2W8gaFNTcJBwdfawB9lqgAA==",
+    "credit": {
+      "photographer": "sebas Nut",
+      "profile": "https://www.pexels.com/@wanderthisplanet",
+      "source": "https://www.pexels.com/photo/amman-citadel-in-jordan-11618768/",
+      "licence": "Pexels License"
+    }
+  }
+}

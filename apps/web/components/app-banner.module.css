@@ -1,0 +1,845 @@
+/* Homepage app download banner (components/AppBanner.tsx). Room above the card for the phone, which breaks out of
+   the card's top edge by ~85px. */
+
+.section {
+  --pad: clamp(28px, 4vw, 52px);
+  --rise: 85px;
+  --amber: #fcb213;
+  --mist: #c3d5e0;
+  padding: calc(var(--rise) + clamp(24px, 3vw, 40px)) 0 clamp(48px, 6vw, 80px);
+  font-family: var(--aj-sans), var(--font-body);
+}
+
+/* ---------- Card: deep navy with a teal glow, faint rays and a dot texture ---------- */
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(24px, 3vw, 48px);
+  padding: var(--pad) var(--pad) var(--pad) clamp(28px, 4vw, 46px);
+  border-radius: 26px;
+  color: #fff;
+  background:
+    radial-gradient(45% 80% at 50% 55%, rgba(31, 167, 163, 0.5), transparent 70%),
+    repeating-conic-gradient(from 0deg at 50% 55%, rgba(255, 255, 255, 0.035) 0deg 6deg, transparent 6deg 18deg),
+    linear-gradient(135deg, #062c47, #052943 50%, #031b2e);
+  box-shadow: 0 28px 60px -32px rgba(3, 27, 46, 0.7);
+}
+/* 1px dots on a 16px grid, fading out towards the left and right edges. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1.4px);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+}
+
+/* ---------- Text ---------- */
+
+/* Desktop: the text sits on the phone side of its column (a little gap before the phone), not at the card's left edge. */
+.text { justify-self: end; }
+@media (min-width: 1200px) {
+  .text { margin-right: clamp(16px, 3vw, 44px); }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--aj-sans), var(--font-body); /* the site's heading style would otherwise use the display serif */
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+.line1,
+.line2 { display: block; }
+.line1 { color: #fff; }
+.line2 { color: var(--amber); }
+.line2 > span { color: #fff; }
+.line2 > i { font-style: italic; font-weight: 600; color: var(--amber); }
+
+.sub {
+  margin: 12px 0 0;
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--mist);
+}
+
+.offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 18px 0 0;
+  padding: 8px 14px;
+  border: 1.5px dashed rgba(252, 178, 19, 0.75);
+  border-radius: 8px;
+  background: rgba(252, 178, 19, 0.08);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--amber);
+}
+.offer svg { width: 15px; height: 15px; flex: none; }
+
+/* ---------- Phone mockup ---------- */
+
+.phoneWrap {
+  align-self: start;
+  justify-self: center;
+  margin-top: calc(-1 * (var(--pad) + var(--rise)));
+  margin-bottom: calc(var(--pad) * -0.15);
+}
+/* Built at its real displayed size: --k is the phone's width ÷ 214px (1 on desktop, smaller on tablets and phones)
+   and every size below is set directly from it, so nothing is scaled with zoom or transform: scale() and the text and
+   photos render crisply. Text inside the screen never goes below 9px. Only a small tilt is applied, as a plain 2D
+   rotate. No translateZ / translate3d and no backface-visibility: hidden: in Chrome each of those puts the phone on its
+   own GPU layer, drawn flat and then rotated as a bitmap, which blurs everything on the screen (measured). */
+.phone {
+  --k: 1;
+  width: calc(var(--k) * 214px);
+  padding: calc(var(--k) * 8px);
+  border-radius: calc(var(--k) * 36px);
+  background: #0b0f17;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.12),
+    0 36px 56px -24px rgba(0, 0, 0, 0.6),
+    0 14px 26px -14px rgba(0, 0, 0, 0.45);
+  transform: rotate(-3deg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* Navy behind the whole screen, so its rounded, anti-aliased top edge blends into the navy top bar instead of showing
+   light dots; the light background is only on the content area below the bar. */
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--k) * 424px);
+  overflow: hidden;
+  border-radius: calc(var(--k) * 29px);
+  background: #052943;
+  text-align: left; /* same layout as desktop even inside the centred mobile card */
+}
+/* One smooth, unbroken white line around the screen edge. */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+/* Camera pill */
+.island {
+  position: absolute;
+  top: calc(var(--k) * 9px);
+  left: 50%;
+  z-index: 2;
+  width: calc(var(--k) * 66px);
+  height: calc(var(--k) * 19px);
+  border-radius: 999px;
+  background: #0b0f17;
+  transform: translateX(-50%);
+}
+/* Fixed app header (logo + bell); the column below it scrolls in the animation. Its bottom padding plus the hero's top
+   padding keep the same 10px gap above "Where to next?" as before. */
+.appBar {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: calc(var(--k) * 40px) calc(var(--k) * 12px) calc(var(--k) * 8px);
+  background: #062c47;
+}
+.appLogo { display: block; width: calc(var(--k) * 92px); height: auto; }
+.appHello {
+  margin: 0 0 calc(var(--k) * 7px);
+  font-size: max(9px, calc(var(--k) * 10.5px));
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+}
+.appSearch {
+  overflow: hidden;
+  padding: calc(var(--k) * 8px) calc(var(--k) * 9px);
+  border-radius: calc(var(--k) * 8px);
+  background: #fff;
+  font-size: max(9px, calc(var(--k) * 9.5px));
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #6b7a90;
+}
+.appBody { flex: 1; padding: calc(var(--k) * 13px) calc(var(--k) * 10px); background: #f6f8fb; }
+.appRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: calc(var(--k) * 8px);
+  font-size: max(9px, calc(var(--k) * 10.5px));
+  font-weight: 700;
+  color: #0e2233;
+}
+.appSeeAll { font-size: 9px; font-weight: 600; color: #f26a1b; }
+.appGrid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--k) * 7px); }
+.appTile {
+  position: relative;
+  aspect-ratio: 9 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--k) * 10px);
+  background: #d9e3ea;
+}
+.appTile::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5));
+}
+.appTileImg { object-fit: cover; }
+.appTile > span {
+  position: absolute;
+  left: calc(var(--k) * 7px);
+  bottom: calc(var(--k) * 6px);
+  z-index: 1;
+  font-size: max(9px, calc(var(--k) * 9.5px));
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Features and stores ---------- */
+
+.features {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #fff;
+}
+.featureIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(252, 178, 19, 0.15);
+  color: var(--amber);
+}
+.featureIcon svg { width: 16px; height: 16px; }
+.featureShort { display: none; }
+
+.stores {
+  --badge-h: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+/* Before launch: white "Coming soon on …" buttons (not links). */
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  height: var(--badge-h);
+  padding: 0 18px 0 16px;
+  border-radius: 12px;
+  background: #fff;
+  color: #0b1320;
+}
+.soonPhone {
+  flex: none;
+  width: 12px;
+  height: 19px;
+  border-radius: 3px;
+  background: #0b1320;
+}
+.soonPlay { flex: none; width: 17px; height: 17px; }
+.soonText {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.soonText small {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5b6670;
+}
+
+/* After launch: the official badges, unmodified. */
+.badge { display: block; height: var(--badge-h); line-height: 0; border-radius: 8px; }
+.badge:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.badgeImg { display: block; width: auto; height: 100%; }
+/* Google's file includes its clear space as transparent padding (41px around a 564 × 168 badge in 646 × 250): scale the
+   file so the visible badge is --badge-h tall, then cancel the padding so the gap is the real gap. */
+.badgeGoogle .badgeImg {
+  height: calc(var(--badge-h) * 250 / 168);
+  margin: calc(var(--badge-h) * -41 / 168);
+  max-width: none;
+}
+
+/* Narrow desktops: slightly smaller store buttons so both stay on one line beside the phone. */
+@media (max-width: 1100px) {
+  .stores { --badge-h: 44px; }
+  .soon { padding: 0 14px 0 12px; }
+  .soonText { font-size: 15px; }
+}
+
+/* ---------- Tablets and phones: stacked, phone first ---------- */
+
+@media (max-width: 900px) {
+  .section { --rise: 70px; }
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 24px;
+    padding: var(--pad);
+    text-align: center;
+  }
+  .text { justify-self: center; }
+  .phoneWrap { order: -1; margin-bottom: 0; }
+  .phone { --k: 0.9346; } /* 200px wide */
+  .side { display: flex; flex-direction: column; align-items: center; }
+  .features { text-align: left; }
+  .stores { --badge-h: 44px; justify-content: center; }
+}
+
+/* Phones: offer text and both store buttons each stay on one line. */
+@media (max-width: 480px) {
+  .offer { gap: 6px; padding: 8px 11px; font-size: 12.5px; }
+  .offer svg { width: 14px; height: 14px; }
+  .stores { gap: 8px; }
+  .soon { gap: 9px; padding: 0 12px 0 11px; border-radius: 11px; }
+  .soonText { font-size: 14px; }
+  .soonText small { font-size: 8.5px; }
+  .soonPlay { width: 15px; height: 15px; }
+}
+
+/* Phone-only pieces, hidden on desktop and tablet: the official badges while the apps aren't live yet, and the
+   rating / "Coming soon" line under them. */
+.badgeMobile { display: none; }
+.rating { display: none; }
+
+/* ---------- Phones (≤640px): "A4 – With rating line" ----------
+   Centred stack: the phone rises 76px out of the card's top with the glow and rays behind it, then the heading, the
+   sub line, three equal feature tiles, the two official badges side by side and the rating line. */
+@media (max-width: 640px) {
+  .section { padding-top: 16px; }
+  .card {
+    /* A flex column is its own formatting context (like flow-root), so the phone's negative top margin pulls it out
+       of the card instead of collapsing; it also lets the phone come first. */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 76px;
+    padding: 0 18px 22px;
+    border-radius: 26px;
+    text-align: center;
+    box-shadow: 0 24px 40px -26px rgba(5, 41, 67, 0.7);
+    background:
+      radial-gradient(55% 45% at 50% 24%, rgba(31, 167, 163, 0.55), transparent 72%),
+      repeating-conic-gradient(from 0deg at 50% 24%, rgba(255, 255, 255, 0.04) 0deg 6deg, transparent 6deg 18deg),
+      linear-gradient(160deg, #062c47, #052943 55%, #031b2e);
+  }
+
+  /* Phone: the same mockup (2×2 tiles) built at 150px wide (--k = 150 ÷ 214), with a soft teal glow. */
+  .phoneWrap { order: -1; align-self: center; margin: -76px auto 0; }
+  .phone {
+    --k: 0.7009;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 30px 50px -18px rgba(0, 0, 0, 0.7),
+      0 0 60px -10px rgba(31, 167, 163, 0.6);
+  }
+  .screen { height: calc(var(--k) * 380.63px); } /* 266.8px: the same height the screen had when it was sized by its content */
+  .appBody { padding-bottom: 10px; }
+
+  .text { order: 0; margin: 18px 0 0; }
+  .title { font-size: 26px; line-height: 1.2; }
+  .sub { margin-top: 8px; font-size: 13.5px; line-height: 1.45; }
+  .offer { margin-top: 12px; font-size: 12px; }
+
+  .side { order: 1; display: block; margin-top: 16px; }
+
+  /* Three equal feature tiles: amber line icon on top, label below. */
+  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .features li {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 10px 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #e7edf3;
+    text-align: center;
+  }
+  .featureIcon { width: auto; height: auto; border-radius: 0; background: none; }
+  .featureIcon svg { width: 20px; height: 20px; }
+  .featureLong { display: none; }
+  .featureShort { display: inline; }
+
+  /* Official badges side by side, ~44px tall, each centred in half the row. */
+  .stores {
+    --badge-h: 44px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .soon { display: none; }
+  .badgeMobile { display: block; }
+
+  .rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 12px 0 0;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--mist);
+  }
+  .stars { letter-spacing: 0.08em; color: var(--amber); }
+  .starsOff { color: rgba(255, 255, 255, 0.25); }
+}
+/* The narrowest phones: the Google badge needs a hair less height to fit its half of the row. */
+@media (max-width: 370px) {
+  .stores { --badge-h: 42px; }
+}
+
+/* =====================================================================================================================
+   Animation add-on: the screen scrolls, the Bali tile is tapped and its offer label peels out, the bell rings and the
+   Maldives label grows out of it. Plays once (components/AppBannerCard.tsx adds .isPlaying to the card when 45% of it
+   is in view). Only transform, opacity, clip-path and filter animate. Sizes inside the screen use the phone's own unit
+   (--k), so everything stays crisp at every size.
+   ===================================================================================================================== */
+
+.phoneWrap {
+  position: relative;
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.3, 1.35, 0.45, 1);
+  /* Offer labels: --ls scales them, --out-left / --out-right is how far each one sticks out past the phone. */
+  --ls: 1;
+  --out-left: 96px;
+  --out-right: calc(clamp(24px, 3vw, 48px) - 8px); /* desktop: stays inside the gap before the feature list */
+  --top-left: 148px;
+  --top-right: 262px;
+}
+
+/* ---------- Screen: fixed header, then one scrolling column ---------- */
+
+.bell {
+  position: absolute;
+  top: calc(var(--k) * 37.64px); /* centred on the logo: 40px + half the logo's height − 8px */
+  right: calc(var(--k) * 12px);
+  display: grid;
+  place-items: center;
+  width: calc(var(--k) * 16px);
+  height: calc(var(--k) * 16px);
+}
+.bellIcon { width: calc(var(--k) * 13px); height: calc(var(--k) * 13px); color: #fff; transform-origin: 50% 10%; }
+.bellDot {
+  position: absolute;
+  top: calc(var(--k) * -1px);
+  right: 0;
+  width: calc(var(--k) * 6px);
+  height: calc(var(--k) * 6px);
+  border-radius: 50%;
+  background: #e0352b;
+  box-shadow: 0 0 0 calc(var(--k) * 1.5px) #062c47;
+}
+.bellWave {
+  position: absolute;
+  inset: calc(var(--k) * -2px);
+  border: max(1px, calc(var(--k) * 1.5px)) solid #ffd23f;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* Navy at the very top so the header's tilted, anti-aliased bottom edge doesn't show a light hairline. */
+.view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: linear-gradient(#062c47 calc(var(--k) * 20px), #f6f8fb 0);
+}
+.scrollbar {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--k) * 6px);
+  right: calc(var(--k) * 2.5px);
+  width: max(2px, calc(var(--k) * 2.5px));
+  height: calc(var(--k) * 40px);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+}
+
+/* The blocks above "Trending now" have set heights, so --scroll (how far the column moves to bring "Trending now" up
+   under the header) is exact at every size, with or without JavaScript. */
+.feed {
+  --fs-hello: max(9px, calc(var(--k) * 10.5px));
+  --fs-search: max(9px, calc(var(--k) * 9.5px));
+  --fs-chip: max(9px, calc(var(--k) * 8.5px));
+  --hero-h: calc(var(--k) * 38px + 1.2 * var(--fs-hello) + 1.2 * var(--fs-search));
+  --promo-h: calc(var(--k) * 60px);
+  --chips-h: calc(var(--k) * 18px + 1.2 * var(--fs-chip));
+  --scroll: calc(var(--hero-h) + var(--promo-h) + var(--chips-h) + var(--k) * 4px);
+  --scroll-end: var(--scroll);
+  background: #f6f8fb;
+}
+.feedNoPromo { --promo-h: 0px; }
+/* The column rests on a whole pixel (e.g. 154.8px → 155px), so the text and photos aren't resampled at rest. */
+@supports (width: round(1.5px, 1px)) {
+  .feed { --scroll-end: round(var(--scroll), 1px); }
+}
+
+.appHero {
+  box-sizing: border-box;
+  height: var(--hero-h);
+  padding: calc(var(--k) * 2px) calc(var(--k) * 12px) calc(var(--k) * 13px);
+  background: #062c47;
+}
+
+.promoWrap { box-sizing: border-box; height: var(--promo-h); padding: calc(var(--k) * 8px) calc(var(--k) * 10px) 0; }
+.promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--k) * 2px);
+  height: 100%;
+  overflow: hidden;
+  padding: 0 calc(var(--k) * 10px);
+  border-radius: calc(var(--k) * 10px);
+  background: #0b2e4a;
+  color: #fff;
+}
+.promo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(5, 41, 67, 0.9), rgba(5, 41, 67, 0.15));
+}
+.promoImg { object-fit: cover; }
+.promoLine,
+.promoHeadline {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.promoLine { font-size: max(9px, calc(var(--k) * 8.5px)); font-weight: 500; opacity: 0.9; }
+.promoHeadline { font-size: max(10px, calc(var(--k) * 12.5px)); font-weight: 700; color: #ffd23f; }
+
+.chips {
+  box-sizing: border-box;
+  display: flex;
+  gap: calc(var(--k) * 5px);
+  height: var(--chips-h);
+  overflow: hidden;
+  padding: calc(var(--k) * 8px) calc(var(--k) * 10px) calc(var(--k) * 3px);
+}
+.chips span {
+  flex: none;
+  padding: calc(var(--k) * 3.5px) calc(var(--k) * 8px);
+  border-radius: 999px;
+  background: #fff;
+  font-size: var(--fs-chip);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #0e2233;
+  box-shadow: 0 calc(var(--k) * 1.5px) calc(var(--k) * 4px) calc(var(--k) * -2.5px) rgba(5, 41, 67, 0.45);
+}
+
+.feedSection { padding: calc(var(--k) * 14px) calc(var(--k) * 10px) 0; }
+.appBody + .feedSection { padding-top: calc(var(--k) * 1px); }
+.feedLast { padding-bottom: calc(var(--k) * 16px); }
+
+.dealRows { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--k) * 6px); }
+.dealRow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--k) * 7px);
+  padding: calc(var(--k) * 5px);
+  border-radius: calc(var(--k) * 9px);
+  background: #fff;
+  box-shadow: 0 calc(var(--k) * 3px) calc(var(--k) * 8px) calc(var(--k) * -5px) rgba(5, 41, 67, 0.4);
+}
+.dealThumb {
+  position: relative;
+  flex: none;
+  width: calc(var(--k) * 40px);
+  height: calc(var(--k) * 30px);
+  overflow: hidden;
+  border-radius: calc(var(--k) * 6px);
+  background: #d9e3ea;
+}
+.dealText {
+  min-width: 0;
+  overflow: hidden;
+  font-size: max(9px, calc(var(--k) * 8.5px));
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #56677a;
+}
+.dealText b {
+  display: block;
+  overflow: hidden;
+  font-size: max(9px, calc(var(--k) * 10px));
+  font-weight: 700;
+  text-overflow: ellipsis;
+  color: #0e2233;
+}
+.appTile > .expName { right: calc(var(--k) * 6px); line-height: 1.15; }
+
+/* The Bali tile's tap: a soft shadow under it and a yellow inner outline. */
+.liftCell { position: relative; }
+.liftShadow {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--k) * 10px);
+  box-shadow: 0 calc(var(--k) * 10px) calc(var(--k) * 20px) calc(var(--k) * -8px) rgba(0, 0, 0, 0.45);
+  opacity: 0;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px #ffd23f;
+  opacity: 0;
+}
+
+/* ---------- Offer labels: outside the phone, overlapping its edges ---------- */
+
+.label {
+  position: absolute;
+  z-index: 3;
+  padding: calc(var(--ls) * 5px) calc(var(--ls) * 10px) calc(var(--ls) * 5px) calc(var(--ls) * 12px);
+  font-family: var(--hd-condensed), 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: calc(var(--ls) * 13px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: nowrap;
+  color: #0b2e6b;
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.6);
+}
+.label::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--ls) * 3px);
+  background: #d33a2c;
+  transform-origin: top;
+}
+.labelText { display: inline-block; }
+.labelLeft { top: var(--top-left); left: calc(-1 * var(--out-left)); background: #ffd23f; }
+.labelRight { top: var(--top-right); right: calc(-1 * var(--out-right)); background: #fff; }
+.shine { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: translateX(-134%) skewX(-18deg);
+}
+
+/* Tablets: the stacked layout has room beside the phone. */
+@media (max-width: 900px) {
+  .phoneWrap { --out-right: 98px; --top-left: 139px; --top-right: 245px; }
+}
+/* Phones: labels scaled with the 150px phone (150 / 172) and kept on the card (16px page gutter + 4px). */
+@media (max-width: 640px) {
+  .phoneWrap {
+    --ls: 0.872;
+    --out-left: min(84px, calc((100vw - 150px) / 2 - 20px));
+    --out-right: min(85px, calc((100vw - 150px) / 2 - 20px));
+    --top-left: 104px;
+    --top-right: 184px;
+  }
+}
+
+/* ---------- Resting states before the animation (with JavaScript only) ---------- */
+
+:global(.js) .label { opacity: 0; }
+:global(.js) .bellDot { transform: scale(0); }
+
+/* ---------- Timeline ---------- */
+
+/* 0.3s to 1.7s: one quick scroll down with a small bounce, resting with "Trending now" under the header.
+   will-change only while it plays: components/AppBannerCard.tsx sets it back to auto on the feed's animationend, so
+   the screen is re-drawn crisply at rest instead of staying a separately rasterised layer. */
+.isPlaying .feed { animation: abFeed 1.4s cubic-bezier(0.3, 0.6, 0.15, 1) 0.3s both; will-change: transform; }
+@keyframes abFeed {
+  0% { transform: translateY(0); }
+  72% { transform: translateY(calc(var(--scroll) * -1.035)); }
+  86% { transform: translateY(calc(var(--scroll) * -0.979)); }
+  100% { transform: translateY(calc(var(--scroll-end) * -1)); }
+}
+.isPlaying .scrollbar { animation: abScrollbar 1.9s ease 0.3s both; }
+@keyframes abScrollbar {
+  0% { opacity: 0; transform: translateY(0); }
+  12% { opacity: 1; }
+  72% { opacity: 1; transform: translateY(calc(var(--k) * 57px)); }
+  100% { opacity: 0; transform: translateY(calc(var(--k) * 55px)); }
+}
+
+/* 1.9s: the Bali tile is tapped. */
+.isPlaying .liftCell { animation: abLift 1.2s var(--ease) 1.9s both; }
+@keyframes abLift {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.94); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.isPlaying .liftShadow { animation: abLiftShadow 1.2s var(--ease) 1.9s both; }
+@keyframes abLiftShadow {
+  0%, 30% { opacity: 0; }
+  60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.isPlaying .ring { animation: abRing 1.4s ease 2s both; }
+@keyframes abRing {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 2.35s: the Bali label peels out of the tile (moves out, wipes open from the phone side, red line, text, shine). */
+.isPlaying .labelLeft {
+  animation:
+    abShow 0.01s linear 2.35s both,
+    abPeel 0.7s var(--spring) 2.35s both,
+    abWipe 0.55s var(--ease) 2.4s both;
+}
+@keyframes abShow { to { opacity: 1; } }
+@keyframes abPeel {
+  from { transform: translate(calc(var(--ls) * 70px), calc(var(--ls) * 18px)) scale(0.9); }
+  to { transform: none; }
+}
+@keyframes abWipe {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0); }
+}
+.isPlaying .labelLeft::before { animation: abLine 0.3s var(--ease) 2.35s both; }
+@keyframes abLine {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.isPlaying .labelLeft .labelText { animation: abRise 0.45s var(--ease) 2.65s both; }
+@keyframes abRise {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+.isPlaying .shine::after { animation: abShine 0.9s ease 3.3s both; }
+@keyframes abShine {
+  from { transform: translateX(-134%) skewX(-18deg); }
+  to { transform: translateX(400%) skewX(-18deg); }
+}
+
+/* 3.2s: the bell rings, its red dot pops on and two amber rings pulse out. */
+.isPlaying .bellIcon { animation: abRingBell 1.1s ease-in-out 3.2s both; }
+@keyframes abRingBell {
+  0%, 100% { transform: rotate(0); }
+  10% { transform: rotate(18deg); }
+  20% { transform: rotate(-16deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-12deg); }
+  50% { transform: rotate(9deg); }
+  60% { transform: rotate(-6deg); }
+  70% { transform: rotate(3deg); }
+  80% { transform: rotate(0); }
+}
+.isPlaying .bellDot { animation: abPop 0.35s var(--spring) 3.3s both; }
+@keyframes abPop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+/* `forwards`, not `both`: with `both` the first keyframe (opacity .9) would sit around the bell during the delay. */
+.isPlaying .bellWave { animation: abWave 0.9s ease-out 3.7s forwards; }
+.isPlaying .bellWave2 { animation-delay: 3.9s; }
+@keyframes abWave {
+  0% { opacity: 0.9; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+/* 3.95s: the Maldives label grows out of the bell (--from-x / --from-y: bell centre minus label centre, set by the
+   script before the animation starts). */
+.isPlaying .labelRight {
+  animation:
+    abShow 0.01s linear 3.95s both,
+    abFly 0.85s var(--spring) 3.95s both;
+}
+@keyframes abFly {
+  0% { transform: translate(var(--from-x, -40px), var(--from-y, -220px)) scale(0.12); filter: blur(1.5px); }
+  55% { filter: blur(0); }
+  100% { transform: none; filter: none; }
+}
+.isPlaying .labelRight .labelText { animation: abRise 0.45s var(--ease) 4.25s both; }
+.isPlaying .labelRight::before { animation: abLine 0.3s var(--ease) 4.5s both; }
+
+/* At rest: when every animation has finished, the script swaps .isPlaying for .isDone, which holds the same final state
+   as plain styles. Finished animations that keep their end value (fill-mode both / forwards) stay on their own GPU
+   layers in Chrome, so the screen would stay a resampled bitmap; without them it is drawn crisply with the page. */
+.isDone .feed { transform: translateY(calc(var(--scroll-end) * -1)); }
+:global(.js) .isDone .label { opacity: 1; }
+:global(.js) .isDone .bellDot { transform: none; }
+.isDone .labelLeft { clip-path: inset(0); } /* abWipe's end value (it also clips the label's shadow, as before) */
+
+/* Reduced motion: nothing moves. The screen rests at its final scroll position and the labels and dot show in place. */
+@media (prefers-reduced-motion: reduce) {
+  .feed { transform: translateY(calc(var(--scroll-end) * -1)); }
+  :global(.js) .label { opacity: 1; }
+  :global(.js) .bellDot { transform: none; }
+  .isPlaying *,
+  .isPlaying *::before,
+  .isPlaying *::after { animation: none !important; }
+}

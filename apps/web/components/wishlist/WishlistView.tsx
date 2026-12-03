@@ -1,17 +1,18 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { ArrowRight, Check, Share2, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
+import { listingHref } from '@/lib/destination-links';
 import { useWishlist, wishlist, type WishItem } from '@/lib/wishlist';
-import { QuoteDialog } from '@/components/thailand/QuoteCard';
-import { Dialog } from '@/components/thailand/ui/Dialog';
+import { QuoteDialog } from '@/components/destination/QuoteCard';
+import { Dialog } from '@/components/destination/ui/Dialog';
 import { HeartButton } from './HeartButton';
-import u from '@/components/thailand/ui/ui.module.css';
-import card from '@/components/thailand/card.module.css';
-import list from '@/components/thailand/listing/listing.module.css';
+import u from '@/components/destination/ui/ui.module.css';
+import card from '@/components/destination/card.module.css';
+import list from '@/components/destination/listing/listing.module.css';
 import s from './wishlist-page.module.css';
 
 type Snap = Omit<WishItem, 'savedAt'>;
@@ -109,7 +110,7 @@ function EmptyState() {
       <Link href="/destinations/thailand" className={`${u.btn} ${u.btnPrimary} ${u.btnArrow}`}>Explore Thailand trips <ArrowRight aria-hidden size={17} /></Link>
       <p className={s.popularLabel}>Popular destinations</p>
       <ul className={s.popular}>
-        {POPULAR.map((d) => <li key={d}><Link href={`/tour-packages?q=${encodeURIComponent(d)}`}>{d}</Link></li>)}
+        {POPULAR.map((d) => <li key={d}><Link href={listingHref(d)}>{d}</Link></li>)}
       </ul>
     </div>
   );

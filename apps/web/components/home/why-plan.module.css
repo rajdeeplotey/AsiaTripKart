@@ -1,0 +1,289 @@
+/* "Why AsiaTripKart" + "Plan my trip" (homepage, WhyUs.tsx and PlanMyTrip.tsx), after the owner's reference.
+   Plain cream page background: no decoration. */
+.scope {
+  --wp-navy: #052943;
+  --wp-amber: #fcb213;
+  --wp-red: #b8121b;
+  --wp-blue: #e4eef8;
+  --wp-grey: #5b6470;
+  --wp-line: #d9dde3;
+  position: relative;
+  padding-block: 48px 36px;
+}
+@media (min-width: 1024px) {
+  .scope { padding-block: 80px 48px; }
+}
+
+/* ---------- Heading (centred) ---------- */
+.head { text-align: center; }
+/* "WHY ASIATRIPKART" between two thin grey lines, with a small grey plane after the text */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--aj-sans), 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--wp-navy);
+}
+.eyebrow::before,
+.eyebrow::after { content: ''; flex: none; width: 40px; height: 1px; background: #c3c8cf; }
+.eyebrow::before { margin-right: 6px; }
+.eyebrow::after { margin-left: -2px; }
+@media (min-width: 900px) {
+  .eyebrow::before,
+  .eyebrow::after { width: 150px; }
+}
+.eyebrowPlane { width: 15px; height: 15px; flex: none; margin-left: -0.26em; color: #9aa3ad; transform: rotate(-12deg); }
+
+/* The site's sans (Plus Jakarta Sans, as on the card titles), semi-bold, so the words match the heavy logo lettering. */
+.title {
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.625rem);
+  line-height: 1.2;
+  color: var(--wp-navy);
+  text-wrap: balance;
+}
+/* "Asia" as in the logo: the word's own lettering, shown from the official logo image
+   (public/brand/asiatripkart-horizontal.png, 1600 × 196; "Asia" is x 0–500, y 16–164, letters 148px tall, baseline at
+   164). Scaled to 0.7em (the logo's capital A; set from the heading's font size, so it stays the same whatever the
+   heading's font); the box's bottom is
+   the word's baseline, so it sits on the heading's baseline and scales with it. One unit, so it never breaks. */
+.accent { position: relative; display: inline-block; white-space: nowrap; }
+.logoWord {
+  --k: calc(0.7em / 148); /* one logo pixel */
+  display: inline-block;
+  width: calc(500 * var(--k));
+  height: calc(148 * var(--k));
+  vertical-align: baseline;
+  background: url('/brand/asiatripkart-horizontal.png') no-repeat;
+  background-size: calc(1600 * var(--k)) calc(196 * var(--k));
+  background-position: 0 calc(-16 * var(--k));
+}
+.swoosh { position: absolute; left: -4%; bottom: -0.16em; width: 108%; height: 0.3em; color: var(--wp-amber); pointer-events: none; }
+
+/* ---------- Reason cards: 3 × 2 ---------- */
+.grid { display: grid; gap: 14px; margin-top: 30px; list-style: none; padding: 0; }
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
+}
+@media (min-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 15px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 28px -18px rgba(5, 41, 67, 0.4);
+}
+.badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, #f3f8fd 0%, var(--wp-blue) 60%);
+  color: var(--wp-navy);
+}
+.badge svg { width: 24px; height: 24px; }
+.cardText { flex: 1; min-width: 0; }
+.cardTitle { font-family: var(--font-body); font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--wp-navy); }
+.cardBody { margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: var(--wp-grey); }
+
+/* ---------- Plan my trip: one card ---------- */
+.planSection { padding-block: 8px 48px; }
+@media (min-width: 1024px) { .planSection { padding-block: 16px 80px; } }
+/* The owner's picture (public/free.png, 1881 × 836 = 2.25 : 1) carries the card's text in its left half: x 3.9–51.3%,
+   y 31.7–83.7%. It is always shown at the picture area's full height (object-fit cover, anchored left), so any crop is
+   from the right only, never the text side, and nothing is stretched. The text's right edge then sits at
+   picture height × 1.154; the layout keeps that at least 24px clear of the form panel. No overlay on the picture. */
+.plan {
+  --panel: 42%; /* form panel width (desktop) */
+  --overlap: 64px; /* how far the panel's curve reaches into the picture */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 34px 70px -34px rgba(5, 41, 67, 0.5), 0 10px 24px -14px rgba(5, 41, 67, 0.25);
+  isolation: isolate;
+}
+/* Stacked (below 1100px): the picture across the top. Tall enough that its smallest lettering ("PLAN MY TRIP", about
+   36px in the image) shows at 11.6px+, low enough that the text (height × 1.154) fits the card width at 360px. */
+.photo { position: relative; flex: none; height: clamp(270px, calc((100vw - 32px) * 0.62), 480px); }
+.photo img { object-fit: cover; object-position: left center; }
+
+/* The form panel. Stacked: below the picture, its curved top (and the 6px amber rim above it) overlapping only the
+   picture's empty bottom strip: the text ends at 83.7% of the height, which leaves 44px at the smallest (270px) height,
+   so 30px + the 6px rim stays clear of it. */
+.form {
+  position: relative;
+  margin-top: -30px;
+  padding: 40px 18px 22px;
+  border-radius: 50% 50% 0 0 / 44px 44px 0 0;
+  background: #fff;
+  box-shadow: 0 -6px 0 0 var(--wp-amber);
+  color: var(--wp-navy);
+}
+
+/* Side by side from 1100px (below that the panel would be too narrow for the form beside the picture's text). */
+@media (min-width: 1100px) {
+  .plan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--panel);
+    min-height: 400px;
+    /* ~44px wider than the card grid on each side, as far as the page gutter allows */
+    margin-inline: calc(-1 * clamp(0px, (100vw - var(--container-max)) / 2 + 2rem - 24px, 44px));
+  }
+  /* The picture area: everything left of the panel, running under its curve (the curve's top and bottom ends reach
+     130px into the panel box). */
+  .photo { position: absolute; inset: 0 auto 0 0; height: auto; width: calc(100% - var(--panel) - var(--overlap) + 130px); }
+  /* Left edge: an outward curve bulging into the picture, with a 6px amber rim along it. */
+  .form {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 0 calc(-1 * var(--overlap));
+    padding: 24px 24px 24px 70px;
+    border-radius: 130px 0 0 130px / 50% 0 0 50%;
+    box-shadow: -6px 0 0 0 var(--wp-amber);
+  }
+}
+
+.formBody { display: flex; flex: 1; flex-direction: column; }
+.done { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px 0; text-align: center; }
+.doneTitle { margin-top: 16px; font-family: var(--font-marcellus), Georgia, serif; font-size: 1.5rem; color: var(--wp-navy); }
+
+/* Stepper: three 30px circles on a thin line, labels centred under them */
+.stepper { position: relative; }
+.steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.track { position: absolute; top: 14px; left: calc(100% / 6); right: calc(100% / 6); height: 2px; border-radius: 2px; background: #e3e6ea; }
+.trackFill { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--wp-navy); transition: width 0.3s ease; }
+.step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-size: 0.8125rem; color: #8a929c; }
+.dot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #e9ecef;
+  color: #7a838d;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 4px #fff;
+}
+.dot svg { width: 15px; height: 15px; }
+.current .dot,
+.finished .dot { background: var(--wp-navy); color: #fff; }
+.current { color: var(--wp-navy); font-weight: 600; }
+.finished { color: var(--wp-navy); }
+.stepLabel { line-height: 1.25; }
+
+/* Fields */
+.fields { margin-top: 22px; display: grid; gap: 14px; }
+.searchField { position: relative; display: block; }
+.searchField svg { position: absolute; left: 17px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--wp-navy); pointer-events: none; }
+.pill {
+  width: 100%;
+  height: 44px;
+  padding: 0 18px 0 44px;
+  border: 1px solid var(--wp-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--wp-navy);
+  font-size: 0.9375rem;
+}
+.pill::placeholder { color: #6b7280; }
+.pill:focus-visible,
+.input:focus-visible { outline: none; border-color: var(--wp-navy); box-shadow: 0 0 0 3px rgba(5, 41, 67, 0.22); }
+.label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--wp-navy); }
+.input {
+  margin-top: 6px;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--wp-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--wp-navy);
+}
+.twoCol { display: grid; gap: 14px; }
+@media (min-width: 560px) { .twoCol { grid-template-columns: 1fr 1fr; } }
+.consent { display: flex; align-items: flex-start; gap: 12px; font-size: 0.8125rem; color: var(--wp-grey); }
+.consent input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: var(--wp-navy); }
+
+/* Trip-style chips: pills with a small solid navy icon */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--wp-line);
+  border-radius: 999px;
+  background: #fff;
+  color: #2d3640;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+@media (min-width: 900px) { .chip span { min-height: 38px; } }
+.chip svg { width: 15px; height: 15px; flex: none; color: var(--wp-navy); }
+.chip:hover span { border-color: #a9b1ba; }
+.chip input:checked + span { background: var(--wp-blue); border-color: var(--wp-navy); color: var(--wp-navy); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--wp-navy); outline-offset: 2px; }
+
+/* Actions: "Continue →" bottom right, deep red pill */
+.actions { display: flex; flex-direction: column-reverse; gap: 10px; margin-top: 22px; }
+@media (min-width: 900px) { .actions { margin-top: auto; padding-top: 22px; flex-direction: row; align-items: center; justify-content: space-between; } }
+.back { min-height: 44px; font-size: 0.875rem; font-weight: 600; color: var(--wp-grey); }
+.back:hover { color: var(--wp-navy); }
+.back:focus-visible { outline: 3px solid var(--wp-navy); outline-offset: 2px; border-radius: 6px; }
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding-inline: 26px;
+  border-radius: 999px;
+  background: var(--wp-red);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  box-shadow: 0 10px 22px -10px rgba(184, 18, 27, 0.7);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.submit:hover { background: #9c0f17; }
+.submit:active { transform: scale(0.98); }
+.submit:focus-visible { outline: 3px solid var(--wp-navy); outline-offset: 3px; }
+.submit svg { width: 16px; height: 16px; }
+@media (min-width: 900px) { .submit { width: auto; margin-left: auto; } }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

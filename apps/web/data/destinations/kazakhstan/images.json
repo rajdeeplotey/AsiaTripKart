@@ -1,0 +1,106 @@
+{
+  "hero": {
+    "src": "/optimized/images/destinations/kazakhstan/hero.webp",
+    "width": 2560,
+    "height": 915,
+    "alt": "Tall, layered red-sandstone rock towers of Charyn Canyon lit by low sun, with a grassy slope at their foot and a deep blue sky with a few small clouds",
+    "caption": "Charyn Canyon",
+    "focal": {
+      "fx": 0.62,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAQCdASoQAAYAA4BaJagCdAC3s1jOo0AA/njCA7mQmivc9/g9FvVBa1CBgi6njdOassSoAhYO8E6SiHniczU7I9pOLfeYMsNP/d5msuNWOqZylAc7JbAHLEzqM1hPXkC4AAAA",
+    "credit": {
+      "photographer": "Necip Duman",
+      "profile": "https://www.pexels.com/@necip-duman-3299706",
+      "source": "https://www.pexels.com/photo/stunning-rock-formations-in-charyn-canyon-39859360/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/kazakhstan/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Tall, layered red-sandstone rock towers of Charyn Canyon lit by low sun, with a grassy slope at their foot and a deep blue sky with a few small clouds",
+    "caption": "Charyn Canyon",
+    "blurDataURL": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdLwABotqXTsonuN03IAD+zX4wHqYx6lVE6He99yTnRUgAVjPSySvwZv5HHEd5LwqgLFVeK2kByQm1SPAX0TIzF863+0ywVigNANHrZaQ6TMWuj0cqVnKThDQ/eH65Q/5IcTg8lQqXMuRqgYs9AAA=",
+    "credit": {
+      "photographer": "Necip Duman",
+      "profile": "https://www.pexels.com/@necip-duman-3299706",
+      "source": "https://www.pexels.com/photo/stunning-rock-formations-in-charyn-canyon-39859360/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/kazakhstan/mosaic-1.webp",
+    "width": 800,
+    "height": 1200,
+    "alt": "Turquoise Big Almaty Lake below a valley of dark spruce forest and snow-dusted peaks, with dry autumn grass on the shore in the foreground and white clouds in a blue sky",
+    "caption": "Big Almaty Lake",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JaACdMoACrBdbttR+XOybG2AA/Iya2ZvVGg+oO7bdv1GyBID1xmGBkpSwNTuZTcqEMmNMnIIskpZE+JPmmhM5Nx9rb7jqXlYL1ItXc1AZoYWDoLK8/PjEa3Dvi5eXb3ssenHtagAAAA==",
+    "credit": {
+      "photographer": "Ethan Brooke",
+      "profile": "https://www.pexels.com/@ethan-brooke-1123775",
+      "source": "https://www.pexels.com/photo/stunning-view-of-big-almaty-lake-in-kazakhstan-34293565/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/kazakhstan/mosaic-2.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Lower Kolsai Lake winding between steep spruce-forested slopes in warm late-afternoon light, with small boats on the water and a wooden boardwalk and viewpoint above the shore",
+    "caption": "Kolsai Lakes",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAQCdASoQAAsAA4BaJYgCdADwTWbngAD+4jpWXvlrtrhjzaeXSUQva/aRW/MLlGHLrYRmq3gYwCsxcwD57ttzWWKDwuHjYDbSJhnGp3YXB5noVFtZtzacwAAAAA==",
+    "credit": {
+      "photographer": "Naimish Verma",
+      "profile": "https://www.pexels.com/@naimish17",
+      "source": "https://www.pexels.com/photo/scenic-view-of-kolsai-lake-in-kazakhstan-33452166/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/kazakhstan/mosaic-3.webp",
+    "width": 1200,
+    "height": 795,
+    "alt": "Almaty’s southern districts of apartment blocks and red-roofed houses among trees, with the green foothills and ridges of the Trans-Ili Alatau rising behind under a pale sky",
+    "caption": "Almaty",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAsAA4BaJQBOgCHYLMcpPwAA/tc/gDJciZP32AgMX3ZO4fIQ6crzOCPaO3wbffJLNxtFhAM/pVn9HDx0zUimgxsDsAAA",
+    "credit": {
+      "photographer": "Radis B",
+      "profile": "https://www.pexels.com/@radis",
+      "source": "https://www.pexels.com/photo/a-city-with-mountains-in-the-background-and-a-city-27706773/",
+      "licence": "Pexels License"
+    }
+  },
+  "place-astana": {
+    "src": "/images/destinations/kazakhstan/place-astana.webp",
+    "width": 800,
+    "height": 1200,
+    "alt": "The top of Astana’s Bayterek tower: a golden glass sphere held in a white lattice of steel branches against a soft blue sky",
+    "caption": "Bayterek, Astana",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoQABgAPu1iqk4ppaQiMAgBMB2JQBOmUGMACT5TZJi52ktcgAD9zp1xXTYKcgKlATI6a420Cr64ZuDdUYWspqn0Dh8HBAIHl2+G2pXKoCeXbKyJN06D3TAA",
+    "credit": {
+      "photographer": "Aibek Skakov",
+      "profile": "https://www.pexels.com/@aibek-skakov-418917601",
+      "source": "https://www.pexels.com/photo/baiterek-in-astana-18554945/",
+      "licence": "Pexels License"
+    }
+  }
+}

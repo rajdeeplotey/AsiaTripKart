@@ -1,0 +1,72 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://images.pexels.com/photos/9407207/pexels-photo-9407207.jpeg",
+    "source": "https://www.pexels.com/photo/green-grass-covered-mountain-9407207/",
+    "licence": "Pexels License",
+    "photographer": "Atlantic Ambience",
+    "profile": "https://www.pexels.com/@freestockpro",
+    "caption": "Gergeti Trinity Church, Kazbegi",
+    "alt": "The stone Gergeti Trinity Church and its bell tower on a grassy hilltop above Stepantsminda, with a road winding below and a wall of hazy blue Caucasus mountains behind under a clear sky",
+    "focal": {
+      "fx": 0.66,
+      "fy": 0.56
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/33709886/pexels-photo-33709886.jpeg",
+    "source": "https://www.pexels.com/photo/aerial-view-of-tbilisi-with-historic-narikala-fortress-33709886/",
+    "licence": "Pexels License",
+    "photographer": "Lloyd Alozie",
+    "profile": "https://www.pexels.com/@iamllwyd",
+    "caption": "Narikala and Old Tbilisi",
+    "alt": "Golden evening light on Narikala Fortress’s walls and towers on a dry hillside above Old Tbilisi, with St Nicholas Church inside the walls, a cable car line, and rows of houses with wooden balconies and red and grey roofs below",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.45
+    },
+    "crop": {
+      "left": 420,
+      "top": 0,
+      "width": 2362,
+      "height": 3150
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/36043181/pexels-photo-36043181.jpeg",
+    "source": "https://www.pexels.com/photo/beautiful-view-of-sighnaghi-georgia-with-scenic-landscape-36043181/",
+    "licence": "Pexels License",
+    "photographer": "Konstantin Artushkevich",
+    "profile": "https://www.pexels.com/@konstantin-artushkevich-2159355264",
+    "caption": "Sighnaghi, Kakheti",
+    "alt": "Tiled roofs and the tall brick bell tower of Sighnaghi in warm late-afternoon light, with a cypress, a round town-wall tower and the wide green Alazani Valley stretching to a cloud-covered Caucasus range",
+    "focal": {
+      "fx": 0.52,
+      "fy": 0.52
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/40582588/pexels-photo-40582588.jpeg",
+    "source": "https://www.pexels.com/photo/ananuri-fortress-complex-in-autumn-landscape-40582588/",
+    "licence": "Pexels License",
+    "photographer": "Renata Rafa",
+    "profile": "https://www.pexels.com/@renata-rafa-733234581",
+    "caption": "Ananuri Fortress",
+    "alt": "The stone walls and round tower of Ananuri Fortress with the domed Church of the Mother of God behind, framed by green trees and a forested mountain under a partly cloudy sky",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.48
+    },
+    "role": "photo"
+  }
+]

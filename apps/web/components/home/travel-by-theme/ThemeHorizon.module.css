@@ -1,0 +1,826 @@
+/* 5 · Travel by theme, "Horizon" layout (ThemeHorizon.tsx): a stage of trip photos from the section's top edge, the
+   heading as a glass pill at their top centre, and a low, flat cream curve the arch ring rises out of. */
+
+/* The theme tint (--theme-tint, set per active theme by ThemeHorizon.tsx) is the curve's colour, flat down to the
+   section's bottom edge, the 40px under the curve included (no fade to the page's cream). */
+.section {
+  position: relative;
+  padding-bottom: 40px;
+  background-color: var(--theme-tint);
+  transition: background-color 0.9s ease;
+}
+
+/* The heading row: the photo's top 60px, holding only the heading pill, centred on the section 16px from the top. It
+   takes no clicks, so the panels under it stay links. */
+.band {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* The pill: dark glass, one row (chip, then the heading), never wrapping; about 44px tall. --pill-bg: rgba(20,30,55,.38),
+   or .55 for a theme whose photo is too bright behind it (ThemeHorizon.tsx). */
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 24px 6px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: var(--pill-bg, rgba(20, 30, 55, 0.38));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  transition: background-color 0.9s ease;
+}
+
+@supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  .pill {
+    background: rgba(20, 30, 55, 0.62);
+  }
+}
+
+/* "TRAVEL BY THEME": the eyebrow, a small white chip with its text in the theme's dark colour. */
+.chip {
+  margin: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--theme-dark);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.9s ease;
+}
+
+/* "Trips for {phrase}": Marcellus 22px (17px on phones), white, the phrase in the light tint. */
+.pill .h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  text-shadow: none;
+}
+
+/* Desktop (wider than the 900px phone layout): the pill about 30% smaller (scale .69), same style, colours, fonts and
+   centre, its top edge where it was (the band's 16px): about 30px tall; the phrase 16.5px; the chip's text 9.5px (never
+   smaller), same weight and letter-spacing, padding 4px 11px (a tighter line, so the pill keeps its 30px); 10px between
+   chip and phrase, 13px on the right, 4px on the left. Phones keep the pill above. */
+@media (min-width: 901px) {
+  .pill {
+    gap: 10px;
+    padding: 4px 13px 4px 4px;
+  }
+
+  .chip {
+    padding: 4px 11px;
+    font-size: 9.5px;
+    line-height: 1.3;
+  }
+
+  .pill .h2 {
+    font-size: 16.5px;
+  }
+}
+
+.stage {
+  position: relative;
+  height: 620px;
+  overflow: hidden;
+  color: #fff;
+  background: #052943;
+}
+
+/* The curve: the top of a wide, flat ellipse (150% of the stage's width), so it rises only gently towards the centre.
+   Its height is set below (desktop). */
+.hz {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: 0;
+  z-index: 4;
+  height: 145px;
+  background-color: var(--theme-tint);
+  transition: background-color 0.9s ease;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 -24px 50px -26px rgba(5, 41, 67, 0.8);
+}
+
+.hzg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  color: #052943;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 24px;
+  align-items: end;
+  padding-bottom: 16px;
+}
+
+.ring {
+  width: 440px;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Desktop and tablet (wider than the 900px phone layout): the whole section (the stage, and the 40px under the
+   curve) is exactly the screen's height under the stuck header, so it fits in one view. The stage takes all of it from
+   the top edge (at least 360px); the heading pill lies over its top. useFrameAssist.ts keeps --hdr-h (the
+   header's bottom edge) measured; 94px is the server render's. The stage is a size container, so the ring and curve
+   shrink on short stages (below). Links that jump to the section land under the header (scroll-margin-top). */
+@media (min-width: 901px) {
+  .section {
+    --hdr-h: 94px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--hdr-h));
+    height: calc(100svh - var(--hdr-h));
+    min-height: calc(360px + 180px);
+    scroll-margin-top: var(--hdr-h);
+  }
+
+  .stage {
+    container-type: size;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 360px;
+  }
+
+  /* The same arc as before (the top of an ellipse about 20% of the stage's height, at least 145px), lowered by 36% of
+     its own height (56px on a 1905 x 914 screen, where the arc is 156px), so the photo fills the extra space: the cream
+     panel is then about 140px tall at the centre and 120px at the content column's left edge there, and scales with
+     the stage's height like the arc. The stage hides the part below its bottom edge. */
+  .hz {
+    --hz-h: max(20cqh, 145px);
+    height: var(--hz-h);
+    bottom: calc(var(--hz-h) * -0.36);
+  }
+}
+
+/* A ring about 20% larger (cards 150 x 222, radius 246, labels 14.5px) once the side columns have room for it: below
+   1100px a 520px ring squeezes them under the 214px the "See all … trips" button needs, and it wraps. */
+@media (min-width: 1100px) {
+  .ring {
+    --arch-cw: 150px;
+    --arch-ch: 222px;
+    --arch-r: 246px;
+    --arch-label: 14.5px;
+    --arch-label-pb: 13px;
+    width: 520px;
+  }
+}
+
+/* A stage under 739px tall (the photo now runs under the heading, so this is the old 600px stage plus the heading
+   band) keeps the smaller ring, so each window size shows the same ring as before and it stays clear of the trip text. */
+@container (max-height: 738px) {
+  .ring {
+    --arch-cw: 126px;
+    --arch-ch: 186px;
+    --arch-r: 204px;
+    --arch-label: 13px;
+    --arch-label-pb: 11px;
+    width: 440px;
+  }
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 46px);
+}
+
+.price {
+  margin: 8px 0 0;
+}
+
+.l {
+  padding-bottom: 6px;
+}
+
+.r {
+  text-align: right;
+  padding-bottom: 6px;
+}
+
+.btn {
+  margin-top: 12px;
+  padding: 11px 20px;
+}
+
+/* ── Desktop row (ThemeRow.tsx, wider than 900px): one slim row under the curve, in place of the arch ring, theme name,
+   price line and button block (.hzg, kept for phones). Its line is 60px above the section's bottom edge; every text in
+   it is set in Be Vietnam Pro (--td-heading-font, the "Where travellers are heading" heading's next/font instance,
+   500 and 600). ── */
+.drow {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .hzg {
+    display: none;
+  }
+
+  /* A line of no height: each part is centred on it. */
+  .drow {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 60px;
+    z-index: 6;
+    height: 0;
+    font-family: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
+    color: #5a6672;
+    white-space: nowrap;
+  }
+
+  .dgrid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 0;
+  }
+
+  /* Left, at the content column's left edge: the label with its 30px line, and 5px under it the trips line. */
+  .dl {
+    display: grid;
+    gap: 5px;
+  }
+
+  .dl p {
+    margin: 0;
+  }
+
+  /* The label: the theme name in capitals, 11.5px 600, .24em apart. Its colour is --theme-btn: the theme colour, a
+     shade deeper for Family and Luxury, whose own colour gives this small text under 4.5:1 on the cream. */
+  .dLabel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--theme-btn);
+    transition: color 0.6s ease;
+  }
+
+  .dLabel::before {
+    content: '';
+    flex: none;
+    width: 30px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .dLine {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .dLine strong {
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--theme-accent);
+    transition: color 0.6s ease;
+  }
+
+  /* Right: the "See all … trips" button, as before (a pill in --theme-btn, white text, darker on hover), its text in
+     Be Vietnam Pro 600 14px. */
+  .dBtn {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 20px;
+    border-radius: 99px;
+    background: var(--theme-btn);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: background-color 0.6s ease;
+  }
+
+  .dBtn:hover {
+    background: var(--theme-dark);
+    transition-duration: 0.2s;
+  }
+
+  .dBtn:focus-visible,
+  .dArrow:focus-visible,
+  .dWord:focus-visible {
+    outline: 2px solid #fcb213;
+    outline-offset: 3px;
+  }
+
+  /* Centre, on the page's centre: arrow, five names, arrow (24px apart), the names 28px apart on one baseline. */
+  .dMid {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    transform: translate(-50%, -50%);
+  }
+
+  .dWords {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+    transition: opacity 0.22s ease, translate 0.22s ease;
+  }
+
+  .dWord {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #5a6672;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .dWord:hover {
+    color: #14263b;
+  }
+
+  .dFar {
+    font-size: 13.5px;
+    opacity: 0.5;
+  }
+
+  .drow[data-names='3'] .dFar,
+  .drow[data-names='1'] .dWord {
+    display: none;
+  }
+
+  /* The current theme: 23px 600 in the theme colour, with a 2px underline 4px below. */
+  .dOn {
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--theme-accent);
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--theme-accent);
+    transition: color 0.6s ease, border-color 0.6s ease;
+  }
+
+  /* The thin arrows: a 26px chevron (stroke 1.3px) in a 34 x 44 button; on hover it moves 3px outward in the theme
+     colour. */
+  .dArrow {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #14263b;
+    cursor: pointer;
+    transition: translate 0.2s ease, color 0.2s ease;
+  }
+
+  .dArrow svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .dPrev svg {
+    rotate: 180deg;
+  }
+
+  .dNext:hover {
+    translate: 3px 0;
+    color: var(--theme-accent);
+  }
+
+  .dPrev:hover {
+    translate: -3px 0;
+    color: var(--theme-accent);
+  }
+
+  /* "01 / 09", its top 31px under the row's line: the current number in dark ink, the rest muted. */
+  .dCount {
+    position: absolute;
+    left: 50%;
+    top: 31px;
+    margin: 0;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+  }
+
+  .dCount b {
+    font-weight: 600;
+    color: #14263b;
+  }
+
+  /* The text change (ThemeHorizon.tsx): texts fade out in 220ms, change, and fade back in 220ms; the names also move
+     14px in the direction of travel (--dir: 1 next, -1 previous), out one way and in from the other. */
+  .dSw {
+    transition: opacity 0.22s ease;
+  }
+
+  .dOut {
+    opacity: 0;
+  }
+
+  .dWords.dOut {
+    translate: calc(var(--dir, 1) * -14px) 0;
+  }
+
+  .drow[data-phase='pre'] .dWords {
+    translate: calc(var(--dir, 1) * 14px) 0;
+    transition: none;
+  }
+
+  /* Each photo row is its own layer, so a row wiped in covers the trip texts of the row below it. */
+  .row {
+    isolation: isolate;
+  }
+
+  /* The heading's phrase fades out and back in with the trip texts (ThemeHorizon.tsx), in place of the roll. */
+  .pill .phrase {
+    animation: none;
+    transition: opacity 0.22s ease;
+  }
+
+  .pill .phraseOut {
+    opacity: 0;
+  }
+
+  /* The panel colour and the theme colour cross-fade in 600ms. */
+  .section,
+  .hz {
+    transition-duration: 0.6s;
+  }
+}
+
+/* ── Phones (≤ 900px): one trip at a time on a 300px photo stage with 01 / 02 / 03 tabs, the small curve, then the
+   same ring, arrows, counter, theme name, price line and button, centred. About 670px tall at 390px wide, the same
+   for every theme. The phone stage (PhoneTrips in ThemeHorizon.tsx) is hidden on desktop by CSS only. ── */
+.mStage {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-bottom: 0;
+    transition: background-color 0.7s ease;
+  }
+
+  /* 1. Heading pill, on the photo: 17px. When the whole pill would be wider than the screen less 32px, the chip goes
+     and the pill is just the heading (data-fit, measured in ThemeHorizon.tsx; before that, below 480px wide, where it
+     never fits). */
+  .section .pill .h2 {
+    font-size: 17px;
+  }
+
+  .pill[data-fit='compact'] {
+    padding: 8px 18px;
+  }
+
+  .pill[data-fit='compact'] .chip {
+    display: none;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .pill:not([data-fit]) {
+    padding: 8px 18px;
+  }
+
+  .pill:not([data-fit]) .chip {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+
+  /* 2. Photo stage */
+  .stage {
+    height: auto;
+  }
+
+  .row {
+    display: none;
+  }
+
+  /* The photo from the section's top: the pill's 60px row, then the tabs and the trip text. */
+  .mStage {
+    display: block;
+    position: relative;
+    height: 396px;
+    overflow: hidden;
+    background: #052943;
+    touch-action: pan-y;
+  }
+
+  .mPanel {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .mOn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mLink {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    -webkit-user-drag: none;
+  }
+
+  /* Shade behind the heading and the trip text only (they run the full width here), gone by 75% of the height. */
+  .mLink::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(14, 24, 48, 0.62) 0, rgba(14, 24, 48, 0.5) 50%, rgba(14, 24, 48, 0) 75%),
+      linear-gradient(100deg, rgba(14, 24, 48, 0.45) 0, rgba(14, 24, 48, 0.2) 30%, rgba(14, 24, 48, 0) 58%);
+  }
+
+  .mImg {
+    z-index: 0;
+    object-fit: cover;
+    -webkit-user-drag: none;
+  }
+
+  /* Under the tabs (60px pill row + 44px tabs + 8px); with one trip (no tabs), 4px under the pill's row. */
+  .mText {
+    position: relative;
+    z-index: 2;
+    display: block;
+    padding: 112px 16px 0;
+  }
+
+  .mSingle .mText {
+    padding-top: 64px;
+  }
+
+  /* A stronger shade for a photo too bright behind the trip text (--spot per photo, as on desktop). */
+  .mText::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--mt-top, 112px) - 14px) 0 -14px;
+    z-index: -1;
+    background: rgba(14, 24, 48, var(--spot, 0));
+    -webkit-mask: linear-gradient(180deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+    mask: linear-gradient(180deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+    pointer-events: none;
+  }
+
+  .mSingle .mText::before {
+    --mt-top: 64px;
+  }
+
+  .mTitle {
+    display: block;
+    font-family: var(--font-marcellus), Georgia, serif;
+    font-weight: 400;
+    font-synthesis-weight: none;
+    font-size: 22px;
+    line-height: 1.22;
+    color: #fff;
+    text-shadow: 0 1px 12px rgba(14, 24, 48, 0.55);
+  }
+
+  .mPrice {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #fff;
+  }
+
+  .mPrice strong {
+    font-size: 16.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mPill {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--theme-dark);
+    font-style: normal;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .mTabs {
+    position: absolute;
+    top: 60px;
+    left: 16px;
+    right: 16px;
+    z-index: 4;
+    display: flex;
+    gap: 6px;
+  }
+
+  .mTab {
+    flex: 1 1 0%;
+    padding: 10px 0 8px;
+    border: 0;
+    background: none;
+    color: rgba(255, 255, 255, 0.75);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .mTab::before {
+    content: '';
+    display: block;
+    height: 3px;
+    margin-bottom: 7px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.42);
+    transition: background-color 0.3s;
+  }
+
+  .mTab[aria-selected='true'] {
+    color: var(--theme-light);
+  }
+
+  .mTab[aria-selected='true']::before {
+    background: var(--theme-light);
+  }
+
+  .mTab:focus-visible {
+    outline: 2px solid var(--theme-light);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .mCurve {
+    position: absolute;
+    left: -22%;
+    right: -22%;
+    bottom: -1px;
+    z-index: 3;
+    height: 56px;
+    background-color: var(--theme-tint);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    box-shadow: 0 -18px 34px -20px rgba(5, 41, 67, 0.85);
+    pointer-events: none;
+    transition: background-color 0.7s ease;
+  }
+
+  /* 3. Ring block */
+  .hz {
+    display: none;
+  }
+
+  .hzg {
+    position: relative;
+    background-color: var(--theme-tint);
+    transition: background-color 0.7s ease;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 16px 22px;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .section .ring {
+    order: -1;
+    width: 100%;
+    max-width: 420px;
+    margin-top: -100px;
+    --arch-cw: 104px;
+    --arch-ch: 154px;
+    --arch-r: 150px;
+    --arch-label: 11.5px;
+    --arch-label-pb: 10px;
+    --arch-cut: 2;
+  }
+
+  .ring > div:first-child {
+    perspective: 900px;
+    height: calc(154px + 26px);
+  }
+
+  .ring > div:first-child::before {
+    display: none;
+  }
+
+  .ring > div:last-child {
+    margin-top: 2px;
+    gap: 14px;
+  }
+
+  .ring button {
+    width: 42px;
+    height: 42px;
+    border-color: #052943;
+    color: #052943;
+  }
+
+  .ring > div:last-child > div {
+    min-width: 96px;
+    font-size: 12.5px;
+  }
+
+  .ring > div:last-child > div b {
+    font-size: 18px;
+  }
+
+  .l {
+    padding-bottom: 0;
+  }
+
+  .section .name {
+    margin-top: 12px;
+    font-size: 30px;
+    line-height: 1.05;
+  }
+
+  .section .price {
+    margin-top: 6px;
+    height: 27px; /* one line, the same with or without a price (a theme with no packages) */
+    min-height: 0;
+    font-size: 13.5px;
+    line-height: 27px;
+    white-space: nowrap;
+  }
+
+  .section .price strong {
+    margin-inline: 3px;
+    font-size: 20px;
+  }
+
+  .r {
+    text-align: center;
+    padding-bottom: 0;
+  }
+
+  .section .btn {
+    justify-content: center;
+    min-height: 46px;
+    margin-top: 14px;
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section,
+  .pill,
+  .chip,
+  .hz,
+  .hzg,
+  .mPanel,
+  .mCurve,
+  .mTab::before,
+  .dLabel,
+  .dLine strong,
+  .dBtn,
+  .dWords,
+  .dWord,
+  .dOn,
+  .dArrow,
+  .dSw,
+  .pill .phrase {
+    transition: none;
+  }
+}

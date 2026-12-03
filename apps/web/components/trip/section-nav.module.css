@@ -1,0 +1,162 @@
+/* Trip section navigation (components/trip/SectionNav.tsx). Fixed directly under the site header, so it takes no space
+   in the page; above page content (30), below the header and its dropdowns (40+), drawers and modals. */
+
+.bar {
+  --nav-h: 48px;
+  --navy: var(--dest-nav-ink, #052943);
+  --muted: var(--dest-nav-muted, #56677a);
+  --amber: var(--dest-nav-marker, #fcb213);
+  position: fixed;
+  top: var(--header-sticky-h);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: var(--nav-h);
+  border-bottom: 1px solid var(--dest-nav-line, #e6decf);
+  background: var(--surface, #fff);
+  box-shadow: 0 6px 18px -12px rgba(5, 41, 67, 0.35);
+  font-family: var(--aj-sans), var(--font-body), system-ui, sans-serif;
+  /* Hidden until the hero has scrolled away: tucked up under the header. */
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 0.8, 0.2, 1),
+    opacity 0.28s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+.bar[data-shown] {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+}
+.nav { flex: 1; min-width: 0; height: 100%; }
+
+/* The tab row scrolls sideways when the tabs don't fit (phones, tablets), snapping to tabs, with no scrollbar and a soft
+   fade on a side only while there are more tabs that way. The 4px padding (cancelled by the margin) keeps focus rings
+   inside the row's clipping. */
+.row {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  position: relative;
+  height: 100%;
+  margin-inline: -4px;
+  padding-inline: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+.row::-webkit-scrollbar { display: none; }
+.row[data-fade-start] { --fade-start: 28px; }
+.row[data-fade-end] { --fade-end: 28px; }
+
+.list {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list li { height: 100%; scroll-snap-align: center; }
+
+/* Each tab is as wide as its label in semibold, so the active tab's heavier weight never nudges its neighbours. */
+.tab {
+  display: inline-grid;
+  align-items: center;
+  height: 100%;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.tab::after {
+  content: attr(data-text);
+  grid-area: 1 / 1;
+  height: 0;
+  overflow: hidden;
+  font-weight: 600;
+  visibility: hidden;
+}
+.label { grid-area: 1 / 1; border-radius: 4px; }
+.count { font-weight: 400; }
+.tab:hover { color: var(--navy); }
+.tab[aria-current='true'] { color: var(--navy); font-weight: 600; }
+.tab:focus-visible { outline: none; }
+.tab:focus-visible .label { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* One indicator for all tabs; the script sets its translateX and width. */
+.indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--amber);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 0.8, 0.2, 1),
+    width 0.3s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+
+/* Desktop summary (price, actions, save): hidden on phones and tablets, whose bottom bar already has price and quote. */
+.aside { display: none; }
+
+.price {
+  margin: 0 6px 0 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.price strong { font-size: 15px; font-weight: 700; color: var(--navy); }
+.iconBtn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.iconBtn:hover { background: #f6f3ef; color: var(--navy); }
+.iconBtn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+@media (min-width: 1024px) {
+  .bar { --nav-h: 52px; top: var(--header-h); }
+  .aside {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .indicator,
+  .tab { transition: none; }
+}
+
+@media print {
+  .bar { display: none; }
+}

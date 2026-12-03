@@ -1,0 +1,285 @@
+/* "Build your own Thailand trip" card: the one dark card in the results (site tokens only). */
+
+.card {
+  --gold-line: color-mix(in srgb, var(--brand-gold) 70%, transparent);
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); grid-template-areas: 'text arch' 'steps steps' 'actions actions'; grid-template-rows: auto 1fr auto; align-items: center; gap: 12px 12px;
+  /* stretches to the grid row (the margin keeps the arch's 24px overflow inside the row, beside a package card);
+     the top band stays at the top so the arch always rises 24px above the card, extra height goes above the steps */
+  margin-top: 24px; padding: 34px 28px 30px 36px; border-radius: 22px; cursor: pointer;
+  /* deep brand green, darker towards the bottom right; the text side stays on the darkest-but-richest green */
+  background:
+    radial-gradient(70% 90% at 92% 0%, color-mix(in srgb, var(--brand-primary) 70%, transparent), transparent 70%),
+    linear-gradient(135deg, var(--brand-primary-800) 0%, color-mix(in srgb, var(--brand-primary-800) 72%, #000) 100%);
+  color: #fff; font-family: var(--aj-sans), var(--font-body);
+  box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--brand-gold) 70%, transparent), 0 10px 24px -14px rgb(11 82 71 / .55);
+  transition: opacity .6s var(--ease-standard), transform .6s var(--ease-standard);
+}
+/* fade + rise once when it scrolls into view (only hidden after JS knows it is below the fold) */
+.wait { opacity: 0; transform: translateY(18px); }
+.in { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:not(.wait):hover { transform: translateY(-4px); }
+  .card:hover .archPhoto img { transform: scale(1.04); }
+}
+/* thin gold hairline, inset 8px */
+.frame { position: absolute; inset: 8px; z-index: -1; border: 1px solid var(--gold-line); border-radius: 16px; pointer-events: none; }
+
+/* ── Decorative layer ─────────────────────────────────────────────── */
+.deco { position: absolute; inset: 0; z-index: -2; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.map { position: absolute; right: 30%; top: -6%; height: 120%; opacity: .2; fill: var(--brand-gold); }
+.mapLine { fill: none; stroke: var(--brand-gold); stroke-width: 1.2; opacity: .8; }
+.flight { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+.route { fill: none; stroke: var(--brand-gold); stroke-width: 2; stroke-dasharray: 7 9; stroke-linecap: round; }
+/* The aeroplane on the line: the standard solid symbol, in the page theme's accent (the site's gold on a page with no
+   theme), 44px (34px on phones), positioned and turned by BuildYourOwnCard to fly along the line. Opacity 1. */
+.plane { position: absolute; width: 44px; height: 44px; color: var(--dest-theme-accent, var(--brand-gold)); pointer-events: none; }
+
+/* ── Text ─────────────────────────────────────────────────────────── */
+.text { grid-area: text; min-width: 0; }
+.actions { grid-area: actions; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--brand-gold); }
+.kicker::before { content: ''; width: 24px; height: 1px; background: var(--brand-gold); }
+.title { margin: 10px 0 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem); font-weight: 500; line-height: 1.1; letter-spacing: -.01em; }
+.title em { font-style: italic; color: var(--brand-gold); }
+.sub { max-width: 46ch; margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: rgb(255 255 255 / .8); }
+.steps { grid-area: steps; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 10px 0 0; padding: 0; list-style: none; }
+.steps li { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid rgb(255 255 255 / .16); border-radius: var(--radius-pill); background: rgb(255 255 255 / .12); font-size: 13px; font-weight: 600; color: #fff; }
+.steps li span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-gold); color: rgb(var(--ink-900-rgb)); font-size: 12px; font-weight: 700; }
+/* gold arrow between steps */
+.steps li + li::before { content: '→'; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); color: var(--brand-gold); font-weight: 700; }
+
+.cta {
+  position: relative; display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 16px 30px; border-radius: var(--radius-pill);
+  background: var(--dest-cta-bg, var(--brand-accent-700)); color: var(--dest-cta-ink, var(--cta-label)); font-size: 16px; font-weight: 700; line-height: 1;
+  box-shadow: 0 10px 24px -10px rgb(196 71 27 / .7); transition: transform .2s var(--ease-standard), background-color .2s;
+}
+.cta:hover { background: var(--dest-cta-hover, var(--brand-accent-800)); }
+.cta svg { transition: transform .25s var(--ease-standard); }
+.cta:focus-visible { outline: 3px solid var(--brand-gold); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cta:hover { transform: translateY(-2px); }
+  .cta:hover svg { transform: translateX(5px); }
+}
+/* gentle pulse ring every 4s */
+.pulse { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-accent) 60%, transparent); animation: pulse 4s ease-out infinite; pointer-events: none; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-accent) 60%, transparent); } 30%, 100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--brand-accent) 0%, transparent); } }
+.ticks { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: rgb(255 255 255 / .75); }
+.ticks li { display: inline-flex; align-items: center; gap: 5px; }
+.ticks svg { color: var(--brand-gold); }
+
+/* ── Arch photo (same shape as the homepage "Where travellers are heading" arches) ── */
+.archWrap { grid-area: arch; position: relative; align-self: start; justify-self: center; width: min(100%, 270px); margin-top: -58px; }
+.arch { padding: 6px; border: 1px solid var(--brand-gold); border-radius: 999px 999px 20px 20px; background: var(--surface); box-shadow: 0 18px 36px -16px rgb(0 0 0 / .45); }
+.archPhoto { position: relative; aspect-ratio: .74; overflow: hidden; border-radius: 999px 999px 15px 15px; background: color-mix(in srgb, var(--brand-gold) 15%, var(--surface)); contain: paint; }
+.archPhoto img { object-fit: cover; transition: transform .7s var(--ease-standard); }
+.chip {
+  position: absolute; left: 50%; bottom: 18px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; transform: translateX(-50%);
+  border-radius: var(--radius-pill); background: var(--surface); box-shadow: 0 8px 20px -8px rgb(0 0 0 / .4);
+  font-size: 12.5px; font-weight: 700; white-space: nowrap; color: rgb(var(--ink-900-rgb));
+}
+.chip svg { color: var(--brand-primary-800); }
+
+/* ── Phones: photo on top (overlapping the top edge), then text, stacked steps, full-width button ── */
+@media (max-width: 640px) {
+  .card { grid-template-columns: 1fr; grid-template-areas: 'arch' 'text' 'steps' 'actions'; grid-template-rows: none; gap: 14px; margin-top: 40px; padding: 0 20px 24px; }
+  .archWrap { width: 70%; margin-top: -40px; }
+  .archPhoto { aspect-ratio: 1.05; }
+  .map { right: -10%; height: 90%; top: 10%; }
+  .plane { width: 34px; height: 34px; }
+  .title { font-size: 1.7rem; }
+  .sub { font-size: 14.5px; }
+  .steps { flex-direction: column; align-items: stretch; gap: 6px; }
+  .steps li + li::before { content: none; }
+  .cta { justify-content: center; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { opacity: 1; transform: none; transition: none; }
+  .pulse { animation: none; }
+  .cta, .cta svg, .archPhoto img { transition: none; }
+}
+
+/* ── Themed destination (config.theme, Japan): flat primary with the faint seigaiha wave pattern, no map or flight
+   path, accent step numbers and button with dark text, white arch ring with an accent outline. ── */
+[data-dest-theme] .card {
+  background-color: var(--dest-theme-primary);
+  background-image: radial-gradient(circle at 50% 100%, transparent 9px, rgb(255 255 255 / .07) 9px 10px, transparent 10px 15px, rgb(255 255 255 / .07) 15px 16px, transparent 16px 21px, rgb(255 255 255 / .07) 21px 22px, transparent 22px);
+  background-size: 44px 22px;
+  box-shadow: 0 20px 34px -24px rgb(5 25 50 / .6);
+}
+/* No map or frame; the dashed flight path and the aeroplane do show (behind everything, so the card keeps its size). */
+[data-dest-theme] .frame, [data-dest-theme] .map { display: none; }
+[data-dest-theme] .steps li { border-color: color-mix(in srgb, var(--dest-theme-accent) 45%, transparent); background: rgb(255 255 255 / .1); }
+[data-dest-theme] .steps li span { color: var(--dest-theme-accent-ink); }
+[data-dest-theme] .cta { box-shadow: 0 10px 24px -12px rgb(5 25 50 / .7); }
+[data-dest-theme] .cta:focus-visible { outline-color: #fff; }
+[data-dest-theme] .pulse { animation: none; }
+[data-dest-theme] .arch { border-color: var(--dest-theme-accent); }
+
+/* Standard-layout theme (Thailand): the primaryDark → primary gradient; its map watermark, dashed flight path and plane
+   in white at low opacity, the hairline frame and the button's pulse as on the standard page (in the accent). The title
+   in the heading face at 600, upright. Sizes, shapes (the round arch) and layout are the standard card's. */
+[data-dest-layout='standard'] .card {
+  background: linear-gradient(135deg, var(--dest-theme-primary-dark), var(--dest-theme-primary));
+  /* Its shadow tinted with the theme's primaryDark (it was a fixed rose, rgb(127 38 54), from the Temple sunset theme). */
+  box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--dest-theme-primary-dark) 50%, transparent), 0 10px 24px -14px color-mix(in srgb, var(--dest-theme-primary-dark) 45%, transparent);
+}
+[data-dest-layout='standard'] :is(.deco, .frame, .map) { display: block; }
+[data-dest-layout='standard'] .map { fill: #fff; opacity: .12; }
+[data-dest-layout='standard'] .mapLine { stroke: #fff; opacity: .5; }
+[data-dest-layout='standard'] .flight { opacity: .4; }
+[data-dest-layout='standard'] .route { stroke: #fff; }
+[data-dest-layout='standard'] .pulse { --brand-accent: var(--dest-theme-accent); }
+@media (prefers-reduced-motion: no-preference) { [data-dest-layout='standard'] .pulse { animation: pulse 4s ease-out infinite; } }
+[data-dest-layout='standard'] .title { font-weight: 600; letter-spacing: 0; }
+[data-dest-layout='standard'] .title em { font-style: normal; }
+/* Bali's heading face (Philosopher): weight 700, the accent words in its italic. */
+[data-dest-layout='standard'][data-dest-heading='philosopher'] .title { font-weight: 700; }
+[data-dest-layout='standard'][data-dest-heading='philosopher'] .title em { font-style: italic; }
+/* The Maldives' heading face (Tenor Sans): its one weight, 400, upright, never synthesised. */
+[data-dest-layout='standard'][data-dest-heading='tenor-sans'] .title { font-weight: 400; font-synthesis: none; }
+/* Bhutan (Tenor Sans, wider than the serif): 2px smaller where the title would take one more line than before (keyed
+   on the page, as the Maldives share the face). */
+@media (max-width: 366.98px), (min-width: 568px) and (max-width: 601.98px) {
+  [data-dest-page='bhutan'] .title { font-size: calc(1.7rem - 2px); }
+}
+@media (min-width: 641px) and (max-width: 671.98px), (min-width: 1162px) and (max-width: 1213.98px) {
+  [data-dest-page='bhutan'] .title { font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px); }
+}
+/* Sri Lanka's heading face (Outfit): 500, upright, -0.01em, at the serif's size. */
+[data-dest-layout='standard'][data-dest-heading='outfit'] .title { font-weight: 500; letter-spacing: -.01em; }
+/* Cambodia's heading face (Marcellus): its one weight, 400, upright, letter-spacing 0, never synthesised. */
+[data-dest-layout='standard'][data-dest-heading='marcellus'] .title { font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+/* … a little wider than the serif: in three narrow width ranges the title would take one more line than before; there
+   it is 2px smaller (the owner's limit) and keeps its line count (measured at 360–1920px against the serif). */
+@media (min-width: 384px) and (max-width: 394.98px), (min-width: 604px) and (max-width: 619.98px) {
+  [data-dest-layout='standard'][data-dest-heading='marcellus'] .title { font-size: calc(1.7rem - 2px); }
+}
+@media (min-width: 719px) and (max-width: 739.98px), (min-width: 1256px) and (max-width: 1274.98px) {
+  [data-dest-layout='standard'][data-dest-heading='marcellus'] .title { font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px); }
+}
+/* Kashmir's heading face (Jost): 500, upright, letter-spacing 0. */
+[data-dest-layout='standard'][data-dest-heading='jost'] .title { font-weight: 500; letter-spacing: 0; }
+/* Bali's heading face (Poppins): 600, upright, letter-spacing 0, about 8% smaller. */
+[data-dest-layout='standard'][data-dest-heading='poppins'] .title { font-weight: 600; letter-spacing: 0; font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * .92); }
+@media (max-width: 640px) {
+  [data-dest-layout='standard'][data-dest-heading='poppins'] .title { font-size: calc(1.7rem * .92); }
+/* … and on Bali's page 2px smaller still where it would take one more line than before (524-532px; at 1039-1051px it still takes
+   one more line even 2px smaller, the brief's limit, so it keeps its size there). */
+@media (min-width: 524px) and (max-width: 532.98px) {
+  [data-dest-layout='standard'][data-dest-page='bali'] .title { font-size: calc(1.7rem * .92 - 2px); }
+}
+/* Uzbekistan: 2px smaller still where the build block's title would take one more line than before (395-405px,
+   614-626px; at 746-776px it still takes one more line even 2px smaller, the brief's limit, so it keeps its size). */
+@media (min-width: 395px) and (max-width: 405.98px), (min-width: 614px) and (max-width: 626.98px) {
+  [data-dest-layout='standard'][data-dest-page='uzbekistan'] .title { font-size: calc(1.7rem * .92 - 2px); }
+}
+}
+/* Turkey's heading face (El Messiri): 600, upright, letter-spacing 0, about 6% larger. */
+[data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-weight: 600; letter-spacing: 0; font-synthesis: none; font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * 1.06); }
+@media (max-width: 640px) {
+  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: calc(1.7rem * 1.06); }
+}
+/* … back to the serif's size where the larger size would take one more line (563–579, 641 and 1146–1181px). */
+@media (min-width: 563px) and (max-width: 579.98px) {
+  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: 1.7rem; }
+}
+@media (min-width: 641px) and (max-width: 641.98px), (min-width: 1146px) and (max-width: 1181.98px) {
+  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem); }
+}
+/* Nepal's heading face (Mukta): 600, upright, -0.005em. */
+[data-dest-layout='standard'][data-dest-heading='mukta'] .title { font-weight: 600; letter-spacing: -.005em; }
+/* Malaysia's heading face (Lexend): 500, upright, -0.01em, 6% smaller (Lexend is wide). */
+/* … and 1px more, so it keeps its line count at every width (around 680px it would take one more line). */
+[data-dest-layout='standard'][data-dest-heading='lexend'] .title { font-weight: 500; letter-spacing: -.01em; font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * .94 - 1px); }
+@media (max-width: 640px) {
+  [data-dest-layout='standard'][data-dest-heading='lexend'] .title { font-size: calc(1.7rem * .94 - 1px); }
+}
+/* theme.whiteAccent (Malaysia): on the orange block the highlights are white: the label at 85%, "10 minutes" white
+   with a 2px underline (5px below, as the title is white too), the step circles white with accentInk numbers, the
+   arrows and ticks white; the intro and the tick line in solid white (at 75–80% they fell below 4.5:1 on the orange). */
+/* theme.textPrimary (Malaysia, Sri Lanka): the intro and the tick line in solid white (at 75–80% they fall below
+   4.5:1 on the block's lighter end); the 12px label in a lighter gold (60% gold, 40% white: at least 4.8:1 on the
+   blue gradient where it sits, where the plain gold reached only 4.2–4.6:1). Malaysia's white label follows. */
+[data-dest-text='dark'] .sub { color: #fff; }
+[data-dest-text='dark'] .ticks { color: #fff; }
+[data-dest-text='dark'] .kicker { color: color-mix(in srgb, var(--dest-theme-accent) 60%, #fff); }
+[data-dest-text='dark'] .kicker::before { background: color-mix(in srgb, var(--dest-theme-accent) 60%, #fff); }
+[data-dest-accent='white'] .kicker { color: rgb(255 255 255 / .85); }
+[data-dest-accent='white'] .kicker::before { background: rgb(255 255 255 / .85); }
+[data-dest-accent='white'] .title em { color: #fff; text-decoration: underline 2px; text-underline-offset: 5px; }
+[data-dest-accent='white'] .steps li { border-color: rgb(255 255 255 / .45); }
+[data-dest-accent='white'] .steps li span { background: #fff; color: var(--dest-theme-accent-ink); }
+[data-dest-accent='white'] .steps li + li::before { color: #fff; }
+[data-dest-accent='white'] .ticks svg { color: #fff; }
+[data-dest-accent='white'] .arch { border-color: #fff; }
+/* theme.highlight (Kashmir): the label and "10 minutes" in the pale highlight colour, no underline. */
+[data-dest-highlight] .kicker { color: var(--dest-theme-highlight); }
+[data-dest-highlight] .kicker::before { background: var(--dest-theme-highlight); }
+[data-dest-highlight] .title em { color: var(--dest-theme-highlight); text-decoration: none; }
+/* theme.accentFill (South Korea): the numbered step circles in the deeper accent with accentInk (white) numbers. */
+[data-dest-fill] .steps li span { background: var(--dest-theme-accent-fill); color: var(--dest-theme-accent-ink); }
+/* Uzbekistan: on the light sandstone, the step pills' 10% white wash took their white labels under 4.5:1; a 14% dark
+   wash instead (same shape and border) keeps them over 4.5:1 across the block. */
+[data-dest-page='uzbekistan'] .steps li { background: rgb(0 0 0 / .14); }
+/* theme.highlight with a coloured (not white) accent (South Korea): the ticks in the highlight too (the accent is under 3:1
+   on the charcoal). */
+[data-dest-highlight]:not([data-dest-accent='white']) .ticks svg { color: var(--dest-theme-highlight); }
+/* Singapore's heading face (Plus Jakarta Sans): 600, upright, letter-spacing -0.01em. */
+[data-dest-layout='standard'][data-dest-heading='plus-jakarta-sans'] .title { letter-spacing: -.01em; }
+/* A little wider than the serif: on a narrow phone (below 414px) the title would take one more line; 2px smaller keeps
+   its line count (the owner's limit). */
+@media (max-width: 413.98px) {
+  [data-dest-layout='standard'][data-dest-heading='plus-jakarta-sans'] .title { font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px); }
+}
+
+/* ── Dubai look (theme.ornament 'star'): a small, calm card on the pale sky tint. No pattern, gradient, glow or map;
+   the label, the "10 minutes" and the step numbers in the primary blue; the heading in dark ink; a solid primary-blue
+   "Start building"; the desert photo in a pointed arch on the right (at most 150px wide, as tall as the text beside it,
+   so it never makes the card taller). In grid view the card stretches to its row, so it is exactly as tall as the trip
+   card beside it; in list view it stays under 220px. Phones: no arch. ── */
+[data-dest-ornament] .card {
+  margin-top: 0; padding: 20px 22px; border: 1px solid var(--dest-theme-tint-line); border-radius: 18px;
+  background: var(--dest-theme-tint); box-shadow: none; color: rgb(var(--ink-900-rgb));
+  grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'text arch' 'steps arch' 'actions arch'; grid-template-rows: auto auto auto;
+  align-content: center; align-items: start; gap: 12px 22px; container: byo / inline-size;
+}
+/* On this pale card the accent gold would be too weak: the dashed line and the aeroplane in the theme's primary. */
+[data-dest-ornament] .route { stroke: var(--dest-theme-primary); }
+[data-dest-ornament] .plane { color: var(--dest-theme-primary); }
+[data-dest-ornament] .kicker { gap: 0; font-size: 12px; color: var(--dest-theme-primary); }
+[data-dest-ornament] .kicker::before { content: none; }
+[data-dest-ornament] .title { margin: 6px 0 0; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: rgb(var(--ink-900-rgb)); }
+[data-dest-ornament] .title em { font-style: normal; color: var(--dest-theme-primary); }
+[data-dest-ornament] .sub { max-width: 60ch; margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-600); }
+[data-dest-ornament] .steps { align-self: start; gap: 6px; margin: 0; }
+[data-dest-ornament] .steps li { gap: 6px; padding: 3px 10px 3px 3px; white-space: nowrap; border: 1px solid var(--dest-theme-tint-line); background: #fff; font-size: 12px; color: rgb(var(--ink-900-rgb)); }
+[data-dest-ornament] .steps li span { width: 19px; height: 19px; background: var(--dest-theme-primary); color: #fff; font-size: 11px; }
+[data-dest-ornament] .steps li + li::before { content: none; }
+[data-dest-ornament] .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+[data-dest-ornament] .cta { margin: 0; padding: 11px 20px; background: var(--dest-theme-primary); color: #fff; font-size: 14px; font-weight: 600; box-shadow: none; }
+[data-dest-ornament] .cta:hover { background: var(--dest-theme-primary-dark); }
+[data-dest-ornament] .cta:focus-visible { outline: 2px solid var(--dest-theme-primary); outline-offset: 3px; }
+[data-dest-ornament] .pulse { display: none; }
+[data-dest-ornament] .ticks { gap: 4px 14px; margin: 0; font-size: 12px; color: var(--ink-600); }
+[data-dest-ornament] .ticks svg { color: var(--dest-theme-primary); }
+/* The arch fills its column's height (the text rows decide it) and is at most 150px wide; in a narrower card it gives up
+   a little width (not below 110px) so the three step chips keep to one row. */
+[data-dest-ornament] .archWrap { align-self: stretch; justify-self: end; width: clamp(110px, 100cqw - 44px - 22px - 430px, 150px); margin: 0; }
+/* List view (data-view on the results grid): the paragraph may run on one line, and the spacing is a little tighter,
+   so the card stays at most 220px tall. */
+[data-dest-ornament] [data-view='list'] .card { padding-block: 16px; row-gap: 8px; }
+[data-dest-ornament] [data-view='list'] .kicker { line-height: 1.2; }
+[data-dest-ornament] [data-view='list'] .sub { line-height: 1.4; }
+@container byo (min-width: 760px) { [data-dest-ornament] .sub { max-width: none; } }
+[data-dest-ornament] .arch { position: absolute; inset: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 10px 14px rgb(4 30 70 / .25)); }
+[data-dest-ornament] .archPhoto { height: 100%; aspect-ratio: auto; border-radius: 0; -webkit-mask: var(--dest-arch) center / 100% 100% no-repeat; mask: var(--dest-arch) center / 100% 100% no-repeat; }
+[data-dest-ornament] .archPhoto::after { content: ''; position: absolute; inset: 5px 5px -2px; z-index: 1; background: var(--dest-archline) center / 100% 100% no-repeat; pointer-events: none; }
+[data-dest-ornament] .chip { bottom: 10px; gap: 4px; padding: 5px 9px; font-size: 11px; }
+@media (max-width: 640px) {
+  [data-dest-ornament] .card { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'steps' 'actions'; margin-top: 0; padding: 18px; gap: 12px; }
+  [data-dest-ornament] .archWrap { display: none; }
+  [data-dest-ornament] .title { font-size: 18px; }
+  [data-dest-ornament] .steps { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
+  [data-dest-ornament] .cta { justify-content: center; width: auto; }
+}

@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/optimized/images/destinations/vietnam/hero.webp",
+    "width": 2560,
+    "height": 915,
+    "alt": "Green limestone islands with sheer grey cliffs rising from calm blue-green water in Ha Long Bay, with more karst islands and a small speedboat in the distance under a clear sky",
+    "caption": "Ha Long Bay",
+    "focal": {
+      "fx": 0.72,
+      "fy": 0.49976733364355513
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAYAA4BaJYgCdADV1Xs2AAD+mE1VaMRVw1efAqAg7tass6fGmNnMBA4wsC1vKCZgw2LgDxHSkeSAAAA=",
+    "credit": {
+      "photographer": "Valeria Drozdova",
+      "profile": "https://www.pexels.com/@valeria-drozdova-2148646707",
+      "source": "https://www.pexels.com/photo/scenic-view-of-limestone-islands-in-halong-bay-38116441/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/vietnam/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Green limestone islands with sheer grey cliffs rising from calm blue-green water in Ha Long Bay, with more karst islands and a small speedboat in the distance under a clear sky",
+    "caption": "Ha Long Bay",
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOnKCdKAYT0U3tJFVq30AD+w1J/1iKyWL5pZ2GuybmWJW3V0lQ3AWUn+AopyFx8N6TKLrOGOlgNfsRM/v7u0+ug4plTQUZscDKAAAA=",
+    "credit": {
+      "photographer": "Valeria Drozdova",
+      "profile": "https://www.pexels.com/@valeria-drozdova-2148646707",
+      "source": "https://www.pexels.com/photo/scenic-view-of-limestone-islands-in-halong-bay-38116441/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/vietnam/mosaic-1.webp",
+    "width": 800,
+    "height": 1200,
+    "alt": "Two-storey ochre-yellow merchant houses with tiled roofs, wooden shutters and strings of silk lanterns along the riverside in Hoi An, with cyclos and pedestrians below and a blue sky above",
+    "caption": "Hoi An Old Town",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.64
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdACHZx2hb2Tg+ZsiAAP7XIaeOgI2ae4RO5aESX6Hp3SI62tEhQFcNoT839CUY0ivPEwqfrA4zbp0T4K5mNmDs4pILSnP3LkMmKjx6i9J/4nAK/V3ojPiPTvKF7+znuErxKq8Am0vma79dbBeMDNsz29dtIMzyXDEEAAA=",
+    "credit": {
+      "photographer": "Mare Collantes",
+      "profile": "https://www.pexels.com/@mare-collantes-1164687",
+      "source": "https://www.pexels.com/photo/charming-streetscape-of-h-i-an-ancient-town-32979923/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/vietnam/mosaic-2.webp",
+    "width": 2000,
+    "height": 1330,
+    "alt": "Tall limestone karst islands lit by warm late-afternoon sun, rising from calm water in Ha Long Bay under a pale sky",
+    "caption": "Ha Long Bay",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJYwCsAYsPthbU7MgAP7yO/nuVApfKp+tRxKcXff5gh9LsD0txoqOXtpYr7E2sffCRysoj05RK9um072sSEJM7QypEWe1WJQ/rdwAAAA=",
+    "credit": {
+      "photographer": "Valeria Drozdova",
+      "profile": "https://www.pexels.com/@valeria-drozdova-2148646707",
+      "source": "https://www.pexels.com/photo/majestic-limestone-cliffs-at-halong-bay-38116437/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/vietnam/mosaic-3.webp",
+    "width": 1200,
+    "height": 798,
+    "alt": "The red wooden Huc Bridge leading across Hoan Kiem Lake to the tree-covered islet and gate of Ngoc Son Temple in Hanoi, under a blue sky with light clouds",
+    "caption": "Hoan Kiem Lake, Hanoi",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.62
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAsAA4BaJZACdH8AEfk5qDxegAD+1qxDaVLBDdIZt6cgOThvPtCOpylPiMS4RBPgjkQEN4mzXF9lwtZ6FPy0dYiLkRgA",
+    "credit": {
+      "photographer": "Valeria Drozdova",
+      "profile": "https://www.pexels.com/@valeria-drozdova-2148646707",
+      "source": "https://www.pexels.com/photo/picturesque-hoan-kiem-lake-with-ngoc-son-temple-38003935/",
+      "licence": "Pexels License"
+    }
+  }
+}

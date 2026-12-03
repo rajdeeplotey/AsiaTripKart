@@ -1,0 +1,209 @@
+/* Destination pages: shared building blocks. Site tokens only (packages/tokens/src/tokens.css): deep green brand,
+   orange accent, soft gold hairlines, warm cream surface. Playfair Display for headings, Poppins (--aj-sans) for text. */
+
+/* ── Type ─────────────────────────────────────────────────────────── */
+.kicker {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0;
+  font-family: var(--aj-sans), var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--dest-accent, var(--brand-primary));
+}
+.kicker::before { content: ''; width: 22px; height: 1px; background: color-mix(in srgb, var(--dest-accent, var(--brand-gold)) 80%, transparent); }
+.kickerGold { color: var(--brand-gold); }
+.h2 {
+  margin: 8px 0 0; font-family: var(--font-playfair), var(--font-display); font-weight: 500;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.12; letter-spacing: -.01em; color: rgb(var(--ink-900-rgb));
+  /* A destination's motif, drawn faintly behind the heading (none unless the page sets --dest-motif). */
+  background: var(--dest-motif, none) repeat-x 0 78% / auto var(--dest-motif-size, 0px);
+}
+.h2 em, .accent { font-style: italic; color: var(--dest-accent, var(--brand-accent-text)); }
+.lead { margin: 12px 0 0; font-size: 15.5px; line-height: 1.7; color: var(--ink-600); }
+.muted { color: var(--ink-500); }
+.hair { height: 1px; border: 0; background: color-mix(in srgb, var(--dest-accent, var(--brand-gold)) 45%, transparent); }
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px;
+  padding: 0 22px; border: 1.5px solid transparent; border-radius: var(--radius-pill);
+  font-family: var(--aj-sans), var(--font-body); font-size: 14.5px; font-weight: 600; line-height: 1; white-space: nowrap;
+  cursor: pointer; transition: transform .2s var(--ease-standard), background-color .2s, color .2s, border-color .2s;
+}
+.btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.btn:disabled { cursor: not-allowed; opacity: .55; }
+.btnPrimary { background: var(--brand-primary-800); color: #fff; box-shadow: var(--shadow-card); }
+.btnPrimary:hover:not(:disabled) { background: var(--brand-primary); }
+.btnOutline { border-color: var(--brand-primary-800); background: var(--surface); color: var(--brand-primary-800); }
+.btnOutline:hover:not(:disabled) { background: var(--brand-primary-50); }
+.btnGhostLight { border-color: rgb(255 255 255 / .85); background: rgb(17 24 39 / .18); color: #fff; }
+.btnGhostLight:hover { background: rgb(255 255 255 / .14); }
+.btnGold { border-color: color-mix(in srgb, var(--brand-gold) 85%, transparent); background: var(--surface); color: rgb(var(--ink-900-rgb)); }
+.btnGold:hover { background: color-mix(in srgb, var(--brand-gold) 12%, var(--surface)); }
+.btnSm { min-height: 38px; padding: 0 16px; font-size: 13.5px; }
+.btnBlock { width: 100%; }
+/* "View trip →": lifts on hover and the arrow slides in. */
+.btnArrow svg { transition: transform .25s var(--ease-standard); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btnArrow:hover:not(:disabled) { transform: translateY(-2px); }
+  .btnArrow:hover svg { transform: translateX(4px); }
+}
+
+/* ── Pills & chips ────────────────────────────────────────────────── */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 11px; border-radius: var(--radius-pill);
+  background: var(--surface-warm); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink-600); white-space: nowrap;
+}
+.pillGreen { background: var(--brand-primary-50); border-color: transparent; color: var(--brand-primary-800); }
+.pillAccent { background: var(--brand-accent-700); border-color: transparent; color: #fff; }
+
+/* ── Form fields ──────────────────────────────────────────────────── */
+.field { display: grid; gap: 6px; }
+.label { font-size: 13px; font-weight: 600; color: rgb(var(--ink-900-rgb)); }
+.label small { font-weight: 500; color: var(--ink-500); }
+.input, .select {
+  width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+  background: var(--surface); font: inherit; font-size: 15px; color: rgb(var(--ink-900-rgb));
+}
+.select { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234B5563' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.input:focus-visible, .select:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-color: var(--brand-primary); }
+.input[aria-invalid='true'] { border-color: var(--danger); }
+.error { margin: 0; font-size: 12.5px; color: var(--danger); }
+.phone { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; }
+.check { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.45; color: var(--ink-600); }
+.check input { flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--brand-primary); }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ── Skeleton (cream shimmer, never an empty grey box) ────────────── */
+.shimmer { position: relative; overflow: hidden; background: color-mix(in srgb, var(--brand-gold) 10%, var(--surface-warm)); }
+.shimmer::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .65), transparent);
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+/* ── Dialog ───────────────────────────────────────────────────────── */
+.dialog { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+.backdrop { position: absolute; inset: 0; background: rgb(17 24 39 / .55); animation: fadeIn .22s ease-out; }
+.panel {
+  position: relative; display: flex; flex-direction: column; width: 100%; max-height: calc(100dvh - 48px); overflow: hidden;
+  border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-panel); animation: popIn .26s var(--ease-standard);
+}
+.panel:focus { outline: none; }
+.panel--sm { max-width: 440px; }
+.panel--md { max-width: 560px; }
+.panel--lg { max-width: 860px; }
+.panel--xl { max-width: 1100px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
+.headHidden { position: absolute; right: 12px; top: 12px; z-index: 2; }
+.title { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: 1.35rem; font-weight: 500; color: rgb(var(--ink-900-rgb)); }
+.close { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-warm); color: rgb(var(--ink-900-rgb)); }
+.close:hover { background: var(--line); }
+.close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 20px; }
+.footer { padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
+
+.dialog--drawer { justify-content: flex-end; align-items: stretch; padding: 0; }
+.dialog--drawer .panel { max-width: 460px; max-height: none; height: 100%; border-radius: 0; animation: slideIn .3s var(--ease-standard); }
+.dialog--full { padding: 0; }
+.dialog--full .backdrop { background: rgb(10 14 14 / .94); }
+.dialog--full .panel { max-width: none; max-height: none; height: 100%; border-radius: 0; background: transparent; box-shadow: none; }
+.dialog--full .head { border: 0; }
+.dialog--full .title { color: #fff; font-size: 1rem; font-family: var(--aj-sans), var(--font-body); }
+.dialog--full .close { background: rgb(255 255 255 / .12); color: #fff; }
+.dialog--full .body { padding: 0; overflow: hidden; }
+@media (max-width: 699px) {
+  .dialog--sheet { align-items: flex-end; padding: 0; }
+  .dialog--sheet .panel { max-width: none; max-height: 92dvh; border-radius: 22px 22px 0 0; animation: sheetUp .32s var(--ease-standard); }
+}
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes slideIn { from { transform: translateX(100%); } }
+@keyframes sheetUp { from { transform: translateY(100%); } }
+
+/* ── Accordion ────────────────────────────────────────────────────── */
+.acc { border-bottom: 1px solid var(--line); }
+.accHeading { margin: 0; font: inherit; }
+.accButton { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 2px; text-align: left; color: rgb(var(--ink-900-rgb)); }
+.accButton:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 8px; }
+.accHeader { min-width: 0; flex: 1; font-size: 15.5px; font-weight: 600; }
+.accChevron { flex: none; color: var(--brand-primary); transition: transform .3s var(--ease-standard); }
+.accOpen .accChevron { transform: rotate(180deg); }
+.accPanel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s var(--ease-standard); }
+.accOpen .accPanel { grid-template-rows: 1fr; }
+.accInner { min-height: 0; overflow: hidden; }
+
+/* ── Stepper ──────────────────────────────────────────────────────── */
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
+.stepperLabel { font-size: 14px; font-weight: 600; color: rgb(var(--ink-900-rgb)); }
+.stepperLabel small { display: block; font-size: 12px; font-weight: 500; color: var(--ink-500); }
+.stepperControls { display: inline-flex; align-items: center; gap: 4px; }
+.stepperControls button {
+  display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--stepper-line, var(--line-strong)); border-radius: 50%;
+  background: var(--surface); color: var(--stepper-ink, var(--brand-primary-800));
+}
+.stepperControls button:disabled { opacity: .35; cursor: not-allowed; }
+.stepperControls button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.stepperControls output { min-width: 32px; text-align: center; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, .panel, .dialog--drawer .panel, .dialog--sheet .panel { animation: none !important; }
+  .accPanel, .accChevron, .btn, .btnArrow svg { transition: none; }
+  .shimmer::after { animation: none; }
+}
+
+/* Themed destination (components/destination/theme.ts): eyebrows carry a short accent line. */
+[data-dest-theme] .kicker::before { width: 26px; height: 2px; background: var(--dest-theme-accent); }
+/* Standard-layout theme (Thailand): the eyebrow's short line keeps its size, in the accent; section headings in the
+   heading face at weight 600, letter-spacing 0, upright; the trip-fact chips (rating, hotels) keep the site's grey. */
+[data-dest-layout='standard'] .kicker::before { width: 22px; height: 1px; background: var(--dest-theme-accent); }
+[data-dest-layout='standard'] .h2 { font-weight: 600; letter-spacing: 0; }
+[data-dest-layout='standard'] :is(.h2 em, .accent) { font-style: normal; }
+/* Bali's heading face (theme.headingFont 'philosopher'): weight 700, the accent words in its italic. */
+[data-dest-layout='standard'][data-dest-heading='philosopher'] .h2 { font-weight: 700; }
+[data-dest-layout='standard'][data-dest-heading='philosopher'] :is(.h2 em, .accent) { font-style: italic; }
+/* The Maldives' heading face (theme.headingFont 'tenor-sans'): its one weight, 400, upright, never synthesised. */
+[data-dest-layout='standard'][data-dest-heading='tenor-sans'] .h2 { font-weight: 400; font-synthesis: none; }
+/* Singapore's heading face (theme.headingFont 'plus-jakarta-sans'): 600, upright, letter-spacing -0.01em. */
+[data-dest-layout='standard'][data-dest-heading='plus-jakarta-sans'] .h2 { letter-spacing: -.01em; }
+/* Sri Lanka's heading face (theme.headingFont 'outfit'): 500, upright, -0.01em, at the serif's sizes. */
+[data-dest-layout='standard'][data-dest-heading='outfit'] .h2 { font-weight: 500; letter-spacing: -.01em; }
+/* Cambodia's heading face (theme.headingFont 'marcellus'): its one weight, 400, upright, letter-spacing 0, never synthesised. */
+[data-dest-layout='standard'][data-dest-heading='marcellus'] .h2 { font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+/* Kashmir's heading face (theme.headingFont 'jost'): 500, upright, letter-spacing 0. */
+[data-dest-layout='standard'][data-dest-heading='jost'] .h2 { font-weight: 500; letter-spacing: 0; }
+/* Bali's heading face (theme.headingFont 'poppins', the site's Poppins): 600, upright, letter-spacing 0, about 8% smaller
+   (Poppins is wider than the Philosopher it replaces). */
+[data-dest-layout='standard'][data-dest-heading='poppins'] .h2 { font-weight: 600; letter-spacing: 0; font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92); }
+/* Turkey's heading face (theme.headingFont 'el-messiri'): 600, upright, letter-spacing 0, about 6% larger. */
+[data-dest-layout='standard'][data-dest-heading='el-messiri'] .h2 { font-weight: 600; letter-spacing: 0; font-synthesis: none; font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * 1.06); }
+/* Nepal's heading face (theme.headingFont 'mukta'): 600, upright, -0.005em. */
+[data-dest-layout='standard'][data-dest-heading='mukta'] .h2 { font-weight: 600; letter-spacing: -.005em; }
+/* theme.kickerLinePrimary (Cambodia, Nepal): the short line before eyebrows in the primary (the label on a coloured
+   block, kickerGold, keeps its own). */
+[data-dest-kicker='primary'] .kicker:not(.kickerGold)::before { background: var(--dest-theme-primary); }
+/* Malaysia's heading face (theme.headingFont 'lexend'): 500, upright, -0.01em, 6% smaller (Lexend is wide). */
+[data-dest-layout='standard'][data-dest-heading='lexend'] .h2 { font-weight: 500; letter-spacing: -.01em; font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .94); }
+/* theme.textPrimary (Malaysia, Sri Lanka): eyebrows in the small-text shade, their short line in the primary (the
+   label on a coloured block, kickerGold, keeps its own colour). theme.whiteAccent (Malaysia): that block label white at
+   85%, its line too. */
+[data-dest-text='dark'] .kicker:not(.kickerGold) { color: var(--dest-theme-text, var(--dest-theme-primary)); }
+[data-dest-text='dark'] .kicker:not(.kickerGold)::before { background: var(--dest-theme-primary); }
+/* … and the trip cards' duration pill (12px) in the small-text shade. */
+[data-dest-text='dark'] .pillGreen { color: var(--dest-theme-text, var(--dest-theme-primary)); }
+[data-dest-accent='white'] .kickerGold { color: rgb(255 255 255 / .85); }
+[data-dest-accent='white'] .kickerGold::before { background: rgb(255 255 255 / .85); }
+/* theme.highlight (Kashmir): that block label in the pale highlight colour. */
+[data-dest-highlight] .kickerGold { color: var(--dest-theme-highlight); }
+[data-dest-highlight] .kickerGold::before { background: var(--dest-theme-highlight); }
+/* theme.headingWords (South Korea): the heading accent words on the pale page in their own colour (palace red). */
+[data-dest-words] .h2 em { color: var(--dest-heading-words); }
+[data-dest-layout='standard'] .pill:not(.pillGreen, .pillAccent) { color: #4B5563; }
+
+/* The ornament row after a section heading (an empty element inside the heading): only a themed page with the star
+   ornament shows it (Dubai, below). Everywhere else it takes no space. */
+.orn { display: none; }
+/* Dubai look (theme.ornament 'star'): small labels on the blue blocks are gold (5.8:1 on the primary); text on the pale
+   tint uses the dark shade. */
+[data-dest-ornament] .kickerGold { color: var(--dest-theme-accent); }
+[data-dest-ornament] .pillGreen { color: var(--dest-theme-primary-dark); }
+/* Eyebrows are plain text labels: no mark before them (and so no gap), flush with the left edge. */
+[data-dest-ornament] .kicker::before { content: none; }

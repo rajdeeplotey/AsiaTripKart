@@ -1,0 +1,66 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://unsplash.com/photos/vmGwPt9gpV0/download?force=true",
+    "source": "https://unsplash.com/photos/marina-bay-sands-hotel-during-daytime-vmGwPt9gpV0",
+    "licence": "Unsplash License",
+    "photographer": "Kirill Petropavlov",
+    "profile": "https://unsplash.com/@kp89_",
+    "caption": "Marina Bay",
+    "alt": "Aerial view at golden hour of Marina Bay Sands’ three towers and rooftop SkyPark rising above the Supertree Grove and the green Gardens by the Bay, with the hazy Central Business District skyline and the setting sun on the left",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.47
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/37829361/pexels-photo-37829361.jpeg",
+    "source": "https://www.pexels.com/photo/singapore-jewel-changi-airport-waterfall-37829361/",
+    "licence": "Pexels License",
+    "photographer": "文君 王",
+    "profile": "https://www.pexels.com/@2092361844/",
+    "caption": "Jewel Changi Airport",
+    "alt": "The Rain Vortex indoor waterfall pouring from the centre of Jewel Changi’s glass-and-steel dome into a round pool, surrounded by the terraced trees and plants of the Forest Valley, with visitors walking around the pool",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/6016769/pexels-photo-6016769.jpeg",
+    "source": "https://www.pexels.com/photo/botanical-garden-6016769/",
+    "licence": "Pexels License",
+    "photographer": "Alesia Kozik",
+    "profile": "https://www.pexels.com/@alesiakozik/",
+    "caption": "Gardens by the Bay",
+    "alt": "Looking up at a tall plant-covered Supertree at Gardens by the Bay with the OCBC Skyway walkway circling its trunk, other Supertrees around it and palm fronds in the foreground under a pale blue sky",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.45
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/11062453/pexels-photo-11062453.jpeg",
+    "source": "https://www.pexels.com/photo/colourful-facades-along-koon-seng-road-in-singapore-11062453/",
+    "licence": "Pexels License",
+    "photographer": "Kate Branch",
+    "profile": "https://www.pexels.com/@katebranch/",
+    "caption": "Koon Seng Road, Joo Chiat",
+    "alt": "A row of two-storey Peranakan terrace houses on Koon Seng Road painted pastel green, grey, coral and turquoise, with carved plaster panels, wooden shutters, tiled roofs and ornate front gates",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.55
+    },
+    "role": "photo"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/optimized/images/destinations/uzbekistan/hero.webp",
+    "width": 2560,
+    "height": 915,
+    "alt": "The Shah-i-Zinda necropolis in Samarkand in bright sun: a tall portal covered in turquoise, cobalt and white glazed tiles on the right, a turquoise-domed mausoleum beside it, and a row of smaller ribbed and patterned domes to the left under a clear blue sky",
+    "caption": "Shah-i-Zinda, Samarkand",
+    "focal": {
+      "fx": 0.72,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAYAA4BaJagCdAEOAgWKsuwAAP5bfzt0yhEiokHStAzK6JR+HADsN9WcucZVHYUYKP4NqiD0O2KHGyEQ4vvIIx8AFLAA",
+    "credit": {
+      "photographer": "AXP Photography",
+      "profile": "https://www.pexels.com/@axp-photography-500641970",
+      "source": "https://www.pexels.com/photo/domes-and-mosaic-buildings-in-mausoleum-in-uzbekistan-16796308/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/uzbekistan/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "The Shah-i-Zinda necropolis in Samarkand in bright sun: a tall portal covered in turquoise, cobalt and white glazed tiles on the right, a turquoise-domed mausoleum beside it, and a row of smaller ribbed and patterned domes to the left under a clear blue sky",
+    "caption": "Shah-i-Zinda, Samarkand",
+    "blurDataURL": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoMjbEEQoUI6F+RIGsgA/UWB9ZTfU0LRB4j1ay7peL03d9F78GyYQv3scba5klJ62S4hJXFj+rAk97W/HhTpFSRD45JPmYwRQ2hzEokCWX/zFDfq+W+tm6mt4cd5nRzj5a4BpQlkPLQUHLEcQZ+oT5E17I7O3NwU5888tEA/gAA=",
+    "credit": {
+      "photographer": "AXP Photography",
+      "profile": "https://www.pexels.com/@axp-photography-500641970",
+      "source": "https://www.pexels.com/photo/domes-and-mosaic-buildings-in-mausoleum-in-uzbekistan-16796308/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/uzbekistan/mosaic-1.webp",
+    "width": 2000,
+    "height": 1230,
+    "alt": "Registan Square in Samarkand under a deep blue sky: the tall tiled portal and minarets of the Ulugh Beg Madrasa on the left and the Tilya-Kori Madrasa with its turquoise dome across the paved square on the right, with a few visitors walking",
+    "caption": "Registan, Samarkand",
+    "focal": {
+      "fx": 0.3,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAgCdASoQAAoAA4BaJbACdGuAAtEDxtG8gAAA8fT1V1nwwGN3P+HIx3invaGafVwBXi4eAakBryVm96ToEd4FHElFcbR01zurKUAA9oD0gAAA",
+    "credit": {
+      "photographer": "AXP Photography",
+      "profile": "https://www.pexels.com/@axp-photography-500641970",
+      "source": "https://www.pexels.com/photo/view-of-the-ulugh-beg-madrasah-and-tilya-kori-madrasah-in-samarkand-uzbekistan-19439206/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/uzbekistan/mosaic-2.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The courtyard of the Kalyan Mosque in Bukhara: a large tiled portal with blue geometric patterns and a long arcade of pointed arches in bright sunlight, with a woman and a child walking across the stone-paved courtyard",
+    "caption": "Kalyan Mosque, Bukhara",
+    "focal": {
+      "fx": 0.4,
+      "fy": 0.4
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAsAA4BaJQBOgMXI5i1Fujv0AP7ooLSldFDrEYqIqKB+ijzYJk1Aq/MAQshApi7CJdtPjbOPbsvsVIZnmOn9/r17x6Yw2j4QCFz/O3BAAA==",
+    "credit": {
+      "photographer": "AXP Photography",
+      "profile": "https://www.pexels.com/@axp-photography-500641970",
+      "source": "https://www.pexels.com/photo/sunlit-kalan-mosque-in-buhara-in-uzbekistan-19439124/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/uzbekistan/mosaic-3.webp",
+    "width": 1069,
+    "height": 1200,
+    "alt": "The Hazrati Imam mosque in Tashkent’s old city: a turquoise dome above a tiled brick portal with carved wooden doors, a tall brick minaret to the right and wide steps in front, under a clear blue sky",
+    "caption": "Hazrati Imam, Tashkent",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBQCdASoQABIAPu1iqU2ppaOiMAgBMB2JbACdMoS6CF/90AJCrMk70hxQvfOCxMoAAP5uyon87jQgIrRBQ+Hy21ZHaV+jrCh7EwNUOqpeCySUpUxs4lna72wTMR6l+PDxvhzR/H6PNwgx5BN9z/tlQdZ8ijz81RJFvgACaEWAeh9wSBAAAA==",
+    "credit": {
+      "photographer": "AXP Photography",
+      "profile": "https://www.pexels.com/@axp-photography-500641970",
+      "source": "https://www.pexels.com/photo/hazrati-imam-complex-in-tashkent-16534571/",
+      "licence": "Pexels License"
+    }
+  }
+}

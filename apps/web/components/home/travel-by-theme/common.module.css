@@ -1,0 +1,126 @@
+/* Travel by theme: type and text styles. ThemeHorizon.module.css sets sizes and spacing (never the same property as
+   here, so the order the two modules load in doesn't matter). */
+
+/* Poppins 15px, navy; its own stacking context, so nothing in it can rise above the sticky header. */
+.root {
+  font-family: var(--aj-sans), 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
+  color: #052943;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+}
+
+/* --theme-accent and --theme-tint are set on the section by ThemeHorizon.tsx, per active theme. */
+
+/* The heading, in the hero heading's font (Marcellus, --font-marcellus): white on the photo, with a soft shadow. */
+.h2 {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(14, 24, 48, 0.5);
+}
+
+/* The active phrase: a light tint of the theme colour (no underline, no italics). */
+.mark {
+  position: relative;
+  display: inline-block;
+  color: var(--theme-light);
+}
+
+/* On each theme change the new phrase rolls in. */
+.roll {
+  animation: roll 0.55s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+@keyframes roll {
+  from {
+    opacity: 0;
+    transform: translateY(38%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* "from ₹32,999 per person · 4 trips" under the theme name: body font, navy, the amount large in the accent. */
+.price {
+  min-height: calc(30px * 1.25); /* one line with the amount, also kept by a theme with no price or no packages */
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #052943;
+}
+
+.price strong {
+  margin-inline: 4px;
+  font-size: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-accent);
+  transition: color 0.9s ease;
+}
+
+.nw {
+  white-space: nowrap;
+}
+
+/* The theme name, description and button use the hero heading's font (Marcellus, --font-marcellus, loaded at 400
+   only: heavier weights render as 400, with no synthetic bold). */
+.name {
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.05;
+  color: var(--theme-accent);
+  transition: color 0.9s ease;
+}
+
+.swap {
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* The "See all … trips" button: a solid pill in the theme's colour (--theme-btn), white text; darker on hover. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 99px;
+  background: var(--theme-btn);
+  color: #fff;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-synthesis-weight: none;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.9s ease;
+}
+
+.btn:hover {
+  background: var(--theme-dark);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #fcb213;
+  outline-offset: 3px;
+}
+
+/* Reduced motion: colours and the heading's phrase change at once (no roll). */
+@media (prefers-reduced-motion: reduce) {
+  .name,
+  .price strong {
+    transition: none;
+  }
+
+  .roll {
+    animation: none;
+  }
+}

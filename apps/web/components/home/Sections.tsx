@@ -1,66 +1,19 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import Link from 'next/link';
-import {
-  BadgeCheck, BadgeIndianRupee, Binoculars, Clock, Flower2, Gem, Headset, Heart, Landmark, MapPinned, Mountain,
-  PartyPopper, Quote, ReceiptText, ShieldCheck, Ship, Sparkles, Star, Users, WalletCards, Zap, type LucideIcon,
-} from 'lucide-react';
+import { Quote, Star } from 'lucide-react';
 import {
   activities,
-  DEAL_ENDS_AT,
   destinations,
   formatINR,
   MONTHS,
-  regions,
   reviews,
   stories,
-  themes,
-  valueProps,
 } from '@/lib/content';
+import { listingHref } from '@/lib/destination-links';
 import { photo } from '@/lib/images';
-import { Carousel } from '@/components/ui/Carousel';
-import { Countdown } from '@/components/ui/Countdown';
+import { ThingsToDoRow, type ActivityItem } from './ThingsToDoRow';
+import ttd from './things-to-do.module.css';
 import { Rating, SectionHeading } from '@/components/ui/Primitives';
-
-// Icon keys come from CMS data (themes, value props); unknown keys fall back to Sparkles.
-const ICONS: Record<string, LucideIcon> = {
-  Heart, Users, Mountain, Gem, Landmark, Flower2, PartyPopper, Binoculars, Ship,
-  MapPinned, BadgeIndianRupee, ReceiptText, Headset, WalletCards, ShieldCheck,
-};
-
-function Icon({ name, className }: { name: string; className?: string }) {
-  const C = ICONS[name] ?? Sparkles;
-  return <C aria-hidden className={className} />;
-}
-
-/* 2 · Explore by region */
-export function RegionTiles() {
-  return (
-    <section className="section container-av" aria-label="Explore by region">
-      <SectionHeading eyebrow="Explore by region" title="Six regions, one continent of stories" subtitle="From island-hopping in the Andaman Sea to the Silk Road cities of Central Asia." action={{ label: 'All destinations', href: '/tour-packages' }} />
-      <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3 lg:gap-6">
-        {regions.map((r) => {
-          const p = photo(r.photo);
-          return (
-            <li key={r.slug}>
-              <Link href="/tour-packages" className="group relative block aspect-[4/5] overflow-hidden rounded-card md:aspect-[4/3] lg:aspect-[16/10]">
-                <Image src={p.src} alt={p.alt} fill sizes="(min-width:1280px) 389px, (min-width:1024px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/50 via-40% to-transparent to-75%" />
-                <div className="absolute inset-x-0 bottom-0 p-3 text-white md:p-5">
-                  <h3 className="font-display text-h4 text-white md:text-h3">{r.name}</h3>
-                  <p className="mt-1 text-small text-white/90">
-                    <span className="block md:inline">{r.countries} {r.countries === 1 ? 'country' : 'countries'}</span>
-                    <span aria-hidden className="hidden md:inline"> · </span>
-                    <span className="block md:inline">from <span className="font-semibold">{formatINR(r.from)}</span></span>
-                  </p>
-                </div>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  );
-}
 
 /* 3 · Trending destinations: a client component, for its region tabs and card row */
 export { TrendingDestinations } from './TrendingDestinations';
@@ -68,113 +21,51 @@ export { TrendingDestinations } from './TrendingDestinations';
 /* 4 · Best-selling packages: a client component, for its filter chips */
 export { BestSellers } from './BestSellers';
 
-/* 5 · Travel by theme */
-export function ThemeChips() {
-  return (
-    <section className="section bg-primary-50" aria-label="Travel by theme">
-      <div className="container-av">
-        <SectionHeading eyebrow="Travel by theme" title="Trips for every kind of traveller" />
-        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
-          {themes.map((t) => (
-            <li key={t.slug}>
-              <Link href={`/tour-packages?theme=${t.slug}`} className="group flex flex-col items-center gap-3 rounded-card bg-surface px-2 py-5 text-center shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover">
-                <span className="grid h-12 w-12 place-items-center rounded-pill bg-primary-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                  <Icon name={t.icon} className="h-6 w-6" />
-                </span>
-                <span className="text-small font-semibold text-ink-900">{t.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
+/* 5 · Travel by theme: the arch ring of themes over the active theme's top packages */
+export { TravelByTheme } from './travel-by-theme/TravelByTheme';
 
-/* 6 · Deals banner */
-export function DealsBanner() {
-  const p = photo('r_west');
-  return (
-    <section id="deals" className="section container-av" aria-label="Deals">
-      <div className="relative overflow-hidden rounded-card bg-primary-800 text-white">
-        <Image src={p.src} alt={p.alt} fill sizes="(min-width:1280px) 1216px, 100vw" className="object-cover opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-800 via-primary-800/85 to-transparent" />
-        <div className="relative grid gap-8 p-8 lg:grid-cols-2 lg:p-14">
-          <div>
-            <p className="inline-flex rounded-pill bg-gold px-3 py-1 text-micro font-bold uppercase text-ink-900">Winter Sale · limited period</p>
-            <h2 className="mt-4 text-h1 text-white">Up to 30% off Asia holidays</h2>
-            <p className="mt-3 max-w-md text-white/90">Early-bird savings on Japan cherry blossom, Cappadocia balloons and Maldives water villas. Pay just 25% to lock your price.</p>
-            <Countdown to={DEAL_ENDS_AT} tone="dark" />
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/tour-packages" className="btn-cta">Grab the deal</Link>
-              <Link href="/tour-packages?max=50000" className="inline-flex items-center rounded-pill border border-white/70 px-5 py-2.5 text-small font-semibold text-white hover:bg-white/10">Under ₹50,000</Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+/* 6 · Winter Sale: a client component, for its scroll-driven fly-in window and countdown.
+   Off the homepage for now (2026-11-17); to bring it back, add <WinterSale /> after <TravelByTheme /> in app/page.tsx. */
+export { WinterSale } from './WinterSale';
 
 /* 7 · Things to do */
 export function ThingsToDo() {
   return (
     <section id="things-to-do" className="section bg-surface" aria-label="Things to do">
       <div className="container-av">
-        <SectionHeading eyebrow="Things to do" title="Tours, tickets & experiences" subtitle="Instant confirmation on most activities, with free cancellation up to 24 hours before." />
-        <Carousel label="Things to do">
-          {activities.map((a) => {
+        <div className="mb-8 max-w-2xl lg:mb-10">
+          <p className={ttd.eyebrow}>Things to do</p>
+          <h2 className={ttd.heading}>Tours, tickets &amp; experiences</h2>
+          <p className="mt-3 text-body text-ink-600">Instant confirmation on most activities, with free cancellation up to 24 hours before.</p>
+        </div>
+        <ThingsToDoRow
+          label="Things to do"
+          items={activities.map((a): ActivityItem => {
             const p = photo(a.photo);
-            return (
-              <article key={a.title} className="card w-[17.5rem] shrink-0 snap-start lg:w-[18.75rem]">
-                <div className="relative aspect-[4/3]">
-                  <Image src={p.src} alt={p.alt} fill sizes="300px" className="object-cover" />
-                  <span className="absolute left-3 top-3 rounded-pill bg-surface/95 px-2.5 py-1 text-micro font-semibold text-ink-900">{a.city}</span>
-                </div>
-                <div className="p-4">
-                  <h3 className="line-clamp-2 min-h-[3rem] font-body text-body font-bold leading-snug text-ink-900">{a.title}</h3>
-                  <div className="mt-2 flex items-center gap-3 text-small text-ink-500">
-                    <span className="inline-flex items-center gap-1"><Clock aria-hidden className="h-4 w-4" /> {a.duration}</span>
-                    <Rating value={a.rating} count={a.reviews} />
-                  </div>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {a.instant && <span className="inline-flex items-center gap-1 rounded-pill bg-primary-50 px-2 py-0.5 text-micro font-semibold text-primary"><Zap aria-hidden className="h-3 w-3" /> Instant confirmation</span>}
-                    {a.freeCancel && <span className="inline-flex items-center gap-1 rounded-pill bg-success-bg px-2 py-0.5 text-micro font-semibold text-success-text"><BadgeCheck aria-hidden className="h-3 w-3" /> Free cancellation</span>}
-                  </div>
-                  <p className="mt-3 text-small text-ink-500">from <span className="text-h4 font-bold text-ink-900">{formatINR(a.price)}</span> per person</p>
-                </div>
-              </article>
-            );
+            return {
+              title: a.title,
+              city: a.city,
+              duration: a.duration,
+              rating: a.rating,
+              reviews: a.reviews,
+              priceLabel: formatINR(a.price),
+              instant: a.instant,
+              freeCancel: a.freeCancel,
+              photos: [{ src: p.src, alt: p.alt }],
+              // No activity pages yet: the card opens the city's existing listing.
+              href: listingHref(a.city),
+            };
           })}
-        </Carousel>
+        />
       </div>
     </section>
   );
 }
 
-/* 8 · Why book with us */
-export function WhyUs() {
-  return (
-    <section className="section container-av pb-0 lg:pb-0" aria-label="Why book with us">
-      <SectionHeading eyebrow="Why AsiaTripKart" title="Travel with people who know Asia" />
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {valueProps.map((v) => (
-          <li key={v.title} className="flex gap-4 rounded-card border border-line bg-surface p-6">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-pill bg-primary-50 text-primary">
-              <Icon name={v.icon} className="h-6 w-6" />
-            </span>
-            <div>
-              <h3 className="font-body text-body font-bold text-ink-900">{v.title}</h3>
-              <p className="mt-1 text-small">{v.body}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+/* 8 · Why book with us: its own file (decoration, icons and the card styles) */
+export { WhyUs } from './WhyUs';
 
-/* 10 · Seasonal picks */
+/* 10 · Seasonal picks. Off the homepage for now (2026-11-19); to bring it back, add <SeasonalPicks /> after <PlanMyTrip /> in app/page.tsx. */
 export function SeasonalPicks() {
   const m = new Date().getMonth() + 1;
   const picks = destinations.filter((d) => d.bestMonths.includes(m)).slice(0, 4);
@@ -187,7 +78,7 @@ export function SeasonalPicks() {
             const p = photo(d.photo);
             return (
               <li key={d.name}>
-                <Link href={`/tour-packages?q=${encodeURIComponent(d.name)}`} className="group block">
+                <Link href={listingHref(d.name)} className="group block">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-card">
                     <Image src={p.src} alt={p.alt} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -205,7 +96,7 @@ export function SeasonalPicks() {
   );
 }
 
-/* 11 · Reviews */
+/* 11 · Reviews. Off the homepage for now (2026-11-19); to bring it back, add <Reviews /> after <PlanMyTrip /> in app/page.tsx. */
 export function Reviews() {
   return (
     <section className="section container-av" aria-label="Traveller reviews">
@@ -251,43 +142,37 @@ export function Reviews() {
 }
 
 /* 12 · Travel stories */
+// This section's own photos (Pexels, credits in public/images/stories/CREDITS.md), by article; the shared photo
+// keys in lib/content.ts stay as they are for the other sections that use them.
+const STORY_IMAGES: Record<string, { src: string; alt: string }> = {
+  fuji: { src: '/images/stories/japan-cherry-blossoms.webp', alt: 'Cherry blossom trees in full bloom over the canal on the Philosopher’s Path in Kyoto, Japan' },
+  r_central: { src: '/images/stories/uzbekistan-silk-road.webp', alt: 'Tiled arches in the sunlit courtyard of the Kalyan Mosque in Bukhara, Uzbekistan' },
+  bhutan: { src: '/images/stories/bhutan-first-timers.webp', alt: 'Punakha Dzong beside the Mo Chhu river under a blue sky in Punakha, Bhutan' },
+};
+
 export function Stories() {
   return (
-    <section className="section bg-surface" aria-label="Travel stories">
+    <section
+      className="section bg-surface [font-family:var(--aj-sans)] [&_h2]:[font-family:var(--aj-sans)] [&_h2]:font-semibold [&_h2]:tracking-[-0.01em] [&_h3]:[font-family:var(--aj-sans)] [&_h3]:font-medium"
+      aria-label="Travel stories"
+    >
       <div className="container-av">
         <SectionHeading eyebrow="Travel stories" title="Guides from our destination experts" action={{ label: 'Read the blog', href: '/#stories' }} />
         <ul className="grid gap-6 md:grid-cols-3">
           {stories.map((s) => {
-            const p = photo(s.photo);
+            const p = STORY_IMAGES[s.photo] ?? photo(s.photo);
             return (
               <li key={s.title}>
                 <Link href="/#stories" className="group block">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-card">
-                    <Image src={p.src} alt={p.alt} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Image src={p.src} alt={p.alt} fill sizes="(max-width: 900px) 100vw, 33vw" quality={88} className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <p className="eyebrow mt-4">{s.tag} · {s.minutes} min read</p>
-                  <h3 className="mt-1 font-display text-h4 leading-snug group-hover:text-primary">{s.title}</h3>
+                  <h3 className="mt-1 text-h4 leading-snug group-hover:text-primary">{s.title}</h3>
                 </Link>
               </li>
             );
           })}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/* 13 · Partners & payments */
-export function Partners() {
-  const items = ['UPI', 'Visa', 'Mastercard', 'RuPay', 'American Express', 'Apple Pay', 'Google Pay', 'No-cost EMI'];
-  return (
-    <section className="border-y border-line bg-surface-warm py-10" aria-label="Payment partners">
-      <div className="container-av flex flex-col items-center gap-5 lg:flex-row lg:justify-between">
-        <p className="text-small font-semibold text-ink-900">Pay your way, securely</p>
-        <ul className="flex flex-wrap justify-center gap-3">
-          {items.map((i) => (
-            <li key={i} className="rounded-md border border-line bg-surface px-4 py-2 text-small font-semibold text-ink-600">{i}</li>
-          ))}
         </ul>
       </div>
     </section>

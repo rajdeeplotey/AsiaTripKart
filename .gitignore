@@ -6,3 +6,4 @@ dist
 .env*
 !.env.example
 apps/api/src/generated
+apps/web/scripts/theme-photos/originals/

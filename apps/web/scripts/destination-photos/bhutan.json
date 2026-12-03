@@ -1,0 +1,67 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://unsplash.com/photos/EG9Xtwx1NJM/download?force=true",
+    "source": "https://unsplash.com/photos/EG9Xtwx1NJM",
+    "licence": "Unsplash License",
+    "photographer": "Pema Gyamtsho",
+    "profile": "https://unsplash.com/@pgyamtsho",
+    "caption": "Punakha Dzong",
+    "alt": "Punakha Dzong, a large whitewashed fortress-monastery with tiered red and gold roofs, beside the Mo Chhu river among trees, with forested hills, blue sky and white clouds behind and a covered wooden bridge in the distance",
+    "focal": {
+      "fx": 0.66,
+      "fy": 0.55
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://unsplash.com/photos/Med8BHIsmRU/download?force=true",
+    "source": "https://unsplash.com/photos/white-and-brown-concrete-house-on-top-of-mountain-during-daytime-Med8BHIsmRU",
+    "licence": "Unsplash License",
+    "photographer": "Raimond Klavins",
+    "profile": "https://unsplash.com/@raimondklavins",
+    "caption": "Tiger’s Nest, Paro",
+    "alt": "Paro Taktsang (Tiger’s Nest) monastery, white buildings with red-brown and gold roofs, built into a sheer grey cliff face above a forested valley, with the stepped path leading up to it",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.45
+    },
+    "role": "photo",
+    "width": 2000
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://unsplash.com/photos/QkbIxJhALtk/download?force=true",
+    "source": "https://unsplash.com/photos/brown-wooden-house-on-green-grass-field-near-green-mountains-under-white-clouds-during-daytime-QkbIxJhALtk",
+    "licence": "Unsplash License",
+    "photographer": "Pema Gyamtsho",
+    "profile": "https://unsplash.com/@pgyamtsho",
+    "caption": "Tashichho Dzong, Thimphu",
+    "alt": "Tashichho Dzong in Thimphu, a wide white fortress with dark red upper storeys and gold-topped towers, beyond golden ripening rice terraces, with forested hills and low cloud behind",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.62
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://unsplash.com/photos/RIv4CLslgx0/download?force=true",
+    "source": "https://unsplash.com/photos/brown-and-white-house-near-body-of-water-during-daytime-RIv4CLslgx0",
+    "licence": "Unsplash License",
+    "photographer": "Raimond Klavins",
+    "profile": "https://unsplash.com/@raimondklavins",
+    "caption": "Punakha Dzong",
+    "alt": "Close view of Punakha Dzong’s white walls, red band with round white medallions, carved wooden windows and gold-roofed towers rising above trees on the stone riverbank, with blue-green river water in front and blue sky",
+    "focal": {
+      "fx": 0.4,
+      "fy": 0.45
+    },
+    "role": "photo"
+  }
+]

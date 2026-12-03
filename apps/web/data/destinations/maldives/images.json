@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/optimized/images/destinations/maldives/hero.webp",
+    "width": 2560,
+    "height": 915,
+    "alt": "Aerial view of a small palm-covered island with a long curving white sandbank, surrounded by shallow turquoise lagoon and reef, with the deep blue ocean and a cloud-dotted sky beyond, Maldives",
+    "caption": "Maldives",
+    "focal": {
+      "fx": 0.68,
+      "fy": 0.4999476987447699
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAYAA4BaJbACdAELXPJ8wAD+yKeqwS9oirYNAPjcPz2eJIMj4WR4pacVs216E1Tbd/BCDrSdIPT/C+CQAA==",
+    "credit": {
+      "photographer": "Asad Photo Maldives",
+      "profile": "https://www.pexels.com/@asadphoto",
+      "source": "https://www.pexels.com/photo/beautiful-maldives-island-under-a-cloudy-blue-sky-12807062/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/maldives/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Aerial view of a small palm-covered island with a long curving white sandbank, surrounded by shallow turquoise lagoon and reef, with the deep blue ocean and a cloud-dotted sky beyond, Maldives",
+    "caption": "Maldives",
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoRwAB4mmOXOJm09IAD+3yjhrbJunzCZ498qjQEFzy3zvp/jjr1/nLHLyWT/6w9os+jcwQM6L6JNQ/wylcBVFpf/Fn2VgqYoubQgAA==",
+    "credit": {
+      "photographer": "Asad Photo Maldives",
+      "profile": "https://www.pexels.com/@asadphoto",
+      "source": "https://www.pexels.com/photo/beautiful-maldives-island-under-a-cloudy-blue-sky-12807062/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/maldives/mosaic-1.webp",
+    "width": 2000,
+    "height": 1333,
+    "alt": "Aerial view of a resort island in South Malé Atoll, with a long curving row of thatched overwater villas on a boardwalk over a turquoise lagoon, a white sand beach, palm trees and a pool",
+    "caption": "South Malé Atoll",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAsAA4BaJbACdAD6exTewXrgAP4LIaVXlIL10pZC1D3VTn396GkNylUm1I+WYsGx+faWg85L4+apo/4OExJRvHlZ5+Ean1GNGPPqHwCV8uAA",
+    "credit": {
+      "photographer": "Asad Photo Maldives",
+      "profile": "https://www.pexels.com/@asadphoto",
+      "source": "https://www.pexels.com/photo/aerial-view-of-island-9215861/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/maldives/mosaic-2.webp",
+    "width": 1200,
+    "height": 858,
+    "alt": "Aerial view of a small white sandbank with a patch of exposed reef rock, in shallow turquoise water dotted with coral, with deeper blue ocean around it, Maldives",
+    "caption": "Sandbank picnics",
+    "focal": {
+      "fx": 0.58,
+      "fy": 0.42
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoQAAsAA4BaJbACdAC3NSAAAPyKeSGeymrPj97QUW3hGJq8gk+wsJXdq3Gb8tMfl8ZhFrsOX+OvI7Pn2Ifn/XqtQgAAAA==",
+    "credit": {
+      "photographer": "Asad Photo Maldives",
+      "profile": "https://www.pexels.com/@asadphoto",
+      "source": "https://www.pexels.com/photo/aerial-view-of-turquoise-ocean-and-sandy-island-30037452/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/maldives/mosaic-3.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "Two yellow-and-black raccoon butterflyfish swimming side by side over a coral reef in clear blue water, with smaller reef fish in the background, Maldives",
+    "caption": "Reef snorkelling",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.44
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAwAA4BaJbACdAEQ/jWyNHUAAP7l2rwtEuCLOlRqRYlZCFse14avKLYh95tiLJu2FXzD8O2biZFFPLTzBSLplODKXHd/xCgy5ZN0X6PygMhvJ5Sx7hnMAAA=",
+    "credit": {
+      "photographer": "Charlotte Youlten",
+      "profile": "https://www.pexels.com/@charlotte-youlten-2391790",
+      "source": "https://www.pexels.com/photo/yellow-and-black-striped-fish-7916170/",
+      "licence": "Pexels License"
+    }
+  }
+}

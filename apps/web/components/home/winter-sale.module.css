@@ -1,0 +1,295 @@
+/* 6 · Winter Sale (components/home/WinterSale.tsx): an arch window that flies open into a full-screen offer.
+   The script sets the moving values (clip-path, transform, opacity) every frame; the rules here are the state at the
+   start (before the script runs) and, for reduced motion or no JavaScript, the final state without the pin. */
+
+.pin {
+  /* The parts of the stage covered by the fixed header and, on phones and tablets, the bottom tab bar. */
+  --top: var(--header-sticky-h);
+  --bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  --navy: #052943;
+  --sale-navy: #0b2e6b;
+  --sale-yellow: #ffd23f;
+  --sale-red: #d33a2c;
+  --amber: #fcb213;
+  position: relative;
+  height: 215vh;
+  background: var(--surface-warm);
+}
+
+.anchor {
+  position: absolute;
+  left: 0;
+  /* 88% of the pinned scroll (215vh - 100vh): the offer is fully shown there. */
+  top: calc(115vh * 0.88);
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.stick {
+  /* The window at rest (the script measures the same thing; these only cover the first paint). */
+  --aw0: min(300px, 56vw);
+  --ah0: min(calc(var(--aw0) * 1.5), calc((100svh - var(--top) - var(--bottom)) * 0.62));
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding-top: var(--top);
+  padding-bottom: var(--bottom);
+  overflow: hidden;
+  overflow: clip;
+  background: var(--surface-warm);
+}
+
+/* "Winter" and "Sale", either side of the window (stacked above and below it on phones). */
+.words {
+  position: absolute;
+  inset: var(--top) 0 var(--bottom);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(340px, 68vw);
+  font-family: var(--hm-serif-italic), var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(34px, 7vw, 92px);
+  line-height: 1;
+  color: var(--navy);
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* Two equal halves, so the gap (where the window sits) is centred whatever the words' widths. */
+.word { flex: 1 1 0; will-change: transform, opacity; }
+.word:first-child { text-align: right; }
+.word:last-child { text-align: left; }
+
+/* The window: everything outside the arch is clipped away. */
+.win {
+  position: absolute;
+  inset: 0;
+  background: var(--sale-navy);
+  clip-path: inset(
+    calc(var(--top) + (100% - var(--top) - var(--bottom) - var(--ah0)) / 2)
+    calc((100% - var(--aw0)) / 2)
+    calc(var(--bottom) + (100% - var(--top) - var(--bottom) - var(--ah0)) / 2)
+    round calc(var(--aw0) / 2) calc(var(--aw0) / 2) 18px 18px
+  );
+  will-change: clip-path;
+}
+.ph {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.45);
+  will-change: transform;
+}
+.img { object-fit: cover; object-position: 50% 55%; }
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 46, 107, 0.86), rgba(11, 46, 107, 0.35) 60%, rgba(11, 46, 107, 0));
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* The offer, centred in the visible part of the stage and aligned to the site container. */
+.copy {
+  position: absolute;
+  inset: var(--top) 0 var(--bottom);
+  display: flex;
+  align-items: center;
+  color: #fff;
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.copy > * { width: 100%; }
+.offer {
+  max-width: 860px;
+  text-shadow: 0 2px 18px rgba(11, 46, 107, 0.35);
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-family: var(--ws-condensed), sans-serif;
+  font-weight: 700;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.title {
+  margin: 0;
+  font-family: var(--ws-condensed), sans-serif;
+  text-transform: uppercase;
+  color: #fff;
+}
+.big {
+  display: block;
+  font-weight: 800;
+  font-size: clamp(60px, 11vw, 150px);
+  line-height: 0.9;
+  color: var(--sale-yellow);
+}
+.rest {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: clamp(22px, 3vw, 38px);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+}
+.rest::after {
+  content: '';
+  display: block;
+  width: 90px;
+  height: 5px;
+  margin-top: 14px;
+  background: var(--sale-red);
+}
+.body {
+  max-width: 46ch;
+  margin: 16px 0 0;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.timer {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.unit {
+  min-width: 64px;
+  padding: 8px 6px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  text-align: center;
+  text-shadow: none;
+}
+.digits {
+  display: block;
+  font-family: var(--ws-condensed), sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.unitLabel {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  text-shadow: none;
+}
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.primary { background: var(--sale-yellow); color: var(--sale-navy); }
+.primary:hover { background: #ffdd66; }
+.secondary { border: 1.5px solid rgba(255, 255, 255, 0.85); color: #fff; }
+.secondary:hover { background: rgba(255, 255, 255, 0.12); }
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* Phones: the words stack above and below the window; the scrim covers the whole width, since the text does. */
+@media (max-width: 699px) {
+  .words {
+    flex-direction: column;
+    gap: calc(var(--ah, var(--ah0)) + 28px);
+  }
+  .word { flex: none; }
+  .scrim { background: linear-gradient(90deg, rgba(11, 46, 107, 0.88), rgba(11, 46, 107, 0.72)); }
+}
+/* Tablets: the text runs further across the photo than on a wide screen. */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .scrim { background: linear-gradient(90deg, rgba(11, 46, 107, 0.88), rgba(11, 46, 107, 0.6) 70%, rgba(11, 46, 107, 0.35)); }
+}
+
+/* Very short screens (a small phone with its browser bars showing): tighter spacing, so the offer fits between the
+   header and the tab bar even with the countdown. */
+@media (max-height: 620px) {
+  .kicker { margin-bottom: 4px; }
+  .rest::after { margin-top: 10px; }
+  .body { margin-top: 10px; font-size: 13.5px; line-height: 1.5; }
+  .timer { margin-top: 12px; }
+  .unit { padding: 6px 6px 5px; }
+  .digits { font-size: 26px; }
+  .actions { margin-top: 14px; }
+}
+
+/* Wider screens: the offer line stays on one line. */
+@media (min-width: 700px) {
+  .big { white-space: nowrap; }
+}
+
+@media (min-width: 1024px) {
+  .pin {
+    --top: var(--header-h);
+    --bottom: 0px;
+  }
+}
+
+/* Reduced motion, or no JavaScript: no pin, the window open, the offer shown. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .pin { height: auto; }
+  .anchor { top: 0; }
+  .stick {
+    position: relative;
+    height: auto;
+    max-height: none;
+    padding: 0;
+  }
+  .words { display: none; }
+  .win {
+    position: relative;
+    clip-path: none;
+    will-change: auto;
+  }
+  .ph { transform: none; will-change: auto; }
+  .scrim { opacity: 1; will-change: auto; }
+  .copy {
+    position: relative;
+    inset: auto;
+    min-height: min(100svh, 680px);
+    padding-block: clamp(56px, 10vh, 96px);
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    will-change: auto;
+  }
+}
+/* Without JavaScript the countdown can't run: no "--" boxes. */
+@media (scripting: none) {
+  .timer { display: none; }
+}

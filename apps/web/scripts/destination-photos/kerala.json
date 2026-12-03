@@ -1,0 +1,73 @@
+[
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/37185468/pexels-photo-37185468.jpeg",
+    "source": "https://www.pexels.com/photo/houseboat-on-vembanad-lake-with-lotus-flowers-37185468/",
+    "licence": "Pexels License",
+    "photographer": "Mohit Khare",
+    "profile": "https://www.pexels.com/@mohit-khare-3592184",
+    "caption": "Houseboat on Vembanad Lake",
+    "alt": "A traditional Kerala houseboat with a woven bamboo-and-coir roof and arched windows, moored in front of tall coconut palms on Vembanad Lake, with pink water lilies in bloom in the foreground under a clear blue sky",
+    "focal": {
+      "fx": 0.47,
+      "fy": 0.55
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/32262495/pexels-photo-32262495.jpeg",
+    "source": "https://www.pexels.com/photo/lush-green-tea-plantations-in-rolling-hills-32262495/",
+    "licence": "Pexels License",
+    "photographer": "urtimud.89",
+    "profile": "https://www.pexels.com/@urtimud-89-76108288",
+    "caption": "Tea estates, Munnar",
+    "alt": "Sunlit tea plantation on a steep Munnar hillside, rows of clipped tea bushes cut by winding red-earth footpaths, with a few shade trees and hazy Western Ghats hills in the distance",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.55
+    },
+    "role": "photo",
+    "width": 2000
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/26969133/pexels-photo-26969133.jpeg",
+    "source": "https://www.pexels.com/photo/dead-trees-in-a-scenic-lake-surrounded-by-a-forest-26969133/",
+    "licence": "Pexels License",
+    "photographer": "Sayan Samanta",
+    "profile": "https://www.pexels.com/@stillzonwheelz",
+    "caption": "Periyar Lake, Thekkady",
+    "alt": "Still Periyar Lake reflecting forested hills and the bleached trunks of dead trees standing in the water, with a sandy shoreline under a pale morning sky",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.45
+    },
+    "role": "photo"
+  },
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://images.pexels.com/photos/20214378/pexels-photo-20214378.jpeg",
+    "source": "https://www.pexels.com/photo/chinese-fishing-net-20214378/",
+    "licence": "Pexels License",
+    "photographer": "Nithin Thenkara",
+    "profile": "https://www.pexels.com/@nithin-thenkara-19419664",
+    "caption": "Chinese fishing net, Kochi",
+    "alt": "A Chinese fishing net, a large cantilevered frame of wooden poles with its fine mesh net raised, on a wooden platform in calm blue water at Kochi, with a low green shoreline behind",
+    "focal": {
+      "fx": 0.75,
+      "fy": 0.42
+    },
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 4600,
+      "height": 4160
+    },
+    "role": "hero"
+  }
+]

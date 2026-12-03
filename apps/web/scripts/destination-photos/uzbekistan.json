@@ -1,0 +1,73 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://images.pexels.com/photos/16796308/pexels-photo-16796308.jpeg",
+    "source": "https://www.pexels.com/photo/domes-and-mosaic-buildings-in-mausoleum-in-uzbekistan-16796308/",
+    "licence": "Pexels License",
+    "photographer": "AXP Photography",
+    "profile": "https://www.pexels.com/@axp-photography-500641970",
+    "caption": "Shah-i-Zinda, Samarkand",
+    "alt": "The Shah-i-Zinda necropolis in Samarkand in bright sun: a tall portal covered in turquoise, cobalt and white glazed tiles on the right, a turquoise-domed mausoleum beside it, and a row of smaller ribbed and patterned domes to the left under a clear blue sky",
+    "focal": {
+      "fx": 0.72,
+      "fy": 0.42
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/19439206/pexels-photo-19439206.jpeg",
+    "source": "https://www.pexels.com/photo/view-of-the-ulugh-beg-madrasah-and-tilya-kori-madrasah-in-samarkand-uzbekistan-19439206/",
+    "licence": "Pexels License",
+    "photographer": "AXP Photography",
+    "profile": "https://www.pexels.com/@axp-photography-500641970",
+    "caption": "Registan, Samarkand",
+    "alt": "Registan Square in Samarkand under a deep blue sky: the tall tiled portal and minarets of the Ulugh Beg Madrasa on the left and the Tilya-Kori Madrasa with its turquoise dome across the paved square on the right, with a few visitors walking",
+    "focal": {
+      "fx": 0.3,
+      "fy": 0.5
+    },
+    "role": "photo",
+    "width": 2000
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/19439124/pexels-photo-19439124.jpeg",
+    "source": "https://www.pexels.com/photo/sunlit-kalan-mosque-in-buhara-in-uzbekistan-19439124/",
+    "licence": "Pexels License",
+    "photographer": "AXP Photography",
+    "profile": "https://www.pexels.com/@axp-photography-500641970",
+    "caption": "Kalyan Mosque, Bukhara",
+    "alt": "The courtyard of the Kalyan Mosque in Bukhara: a large tiled portal with blue geometric patterns and a long arcade of pointed arches in bright sunlight, with a woman and a child walking across the stone-paved courtyard",
+    "focal": {
+      "fx": 0.4,
+      "fy": 0.4
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/16534571/pexels-photo-16534571.jpeg",
+    "source": "https://www.pexels.com/photo/hazrati-imam-complex-in-tashkent-16534571/",
+    "licence": "Pexels License",
+    "photographer": "AXP Photography",
+    "profile": "https://www.pexels.com/@axp-photography-500641970",
+    "caption": "Hazrati Imam, Tashkent",
+    "alt": "The Hazrati Imam mosque in Tashkent’s old city: a turquoise dome above a tiled brick portal with carved wooden doors, a tall brick minaret to the right and wide steps in front, under a clear blue sky",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 2883,
+      "height": 3237
+    },
+    "role": "photo"
+  }
+]

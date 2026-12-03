@@ -1,0 +1,169 @@
+/* Travel by theme: the arch ring of the nine themes (ArchRing.tsx), with its arrows and counter. The section sets the
+   box width. */
+
+.ringbox {
+  position: relative;
+}
+
+/* Card size and ring radius; a section can enlarge the ring by setting --arch-cw, --arch-ch, --arch-r on the ring box
+   (and the card label with --arch-label, --arch-label-pb). */
+.ringwrap {
+  --cw: var(--arch-cw, 126px);
+  --ch: var(--arch-ch, 186px);
+  --R: var(--arch-r, 204px);
+  position: relative;
+  perspective: 1100px;
+  height: calc(var(--ch) + 30px);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The soft tint glow behind the ring. */
+.ringwrap::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120%;
+  height: 130%;
+  transform: translate(-50%, -50%);
+  background-color: var(--tint, #fbddd6);
+  transition: background-color 0.7s;
+  -webkit-mask: radial-gradient(closest-side, #000 10%, transparent);
+  mask: radial-gradient(closest-side, #000 10%, transparent);
+  pointer-events: none;
+}
+
+.ringwrap[data-dragging],
+.ringwrap[data-dragging] .card {
+  cursor: grabbing;
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card {
+  position: absolute;
+  left: calc(var(--cw) / -2);
+  top: calc(var(--ch) / -2);
+  width: var(--cw);
+  height: var(--ch);
+  border-radius: 999px 999px 12px 12px;
+  border: 3px solid #fff;
+  outline: 1px solid #cfa766;
+  backface-visibility: hidden;
+  box-shadow: 0 22px 26px -20px rgba(5, 41, 67, 0.75);
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  padding: 0 4px var(--arch-label-pb, 11px);
+  color: #fff;
+  font: 500 var(--arch-label, 13px) var(--font-marcellus), Georgia, serif; /* the hero heading's font (loaded at 400 only) */
+  font-synthesis-weight: none;
+  overflow: hidden;
+  transition: filter 0.4s;
+  filter: saturate(0.8) brightness(0.84);
+  cursor: pointer;
+  background: #052943;
+  text-decoration: none;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(5, 41, 67, 0) 50%, rgba(5, 41, 67, 0.85));
+}
+
+.img {
+  z-index: 0;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+.cardName {
+  position: relative;
+  z-index: 2;
+}
+
+.card.on {
+  filter: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid #fcb213;
+  outline-offset: 3px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  position: relative;
+}
+
+.arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.arrow:focus-visible {
+  outline: 2px solid #fcb213;
+  outline-offset: 3px;
+}
+
+.count {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.95;
+  font-variant-numeric: tabular-nums;
+  min-width: 120px;
+  text-align: center;
+}
+
+.count b {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.prog {
+  display: block;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: rgba(120, 120, 120, 0.28);
+  overflow: hidden;
+}
+
+.prog i {
+  display: block;
+  height: 100%;
+  width: 11.11%;
+  background-color: var(--theme-accent, #fcb213); /* the section's theme accent */
+  transition: transform 0.5s, background-color 0.9s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prog i {
+    transition: transform 0.5s;
+  }
+}

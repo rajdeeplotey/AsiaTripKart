@@ -1,0 +1,651 @@
+/* Homepage hero (HeroClient.tsx): the 768px+ "one line, low centre" layout, and the phone offer (below 768px). */
+
+/* The even layer over the photo is desktop-only (from 768px, see below); phones keep their own look. */
+.layer {
+  display: none;
+}
+
+/* ---------- 768px and up: one screen, laid out from the bottom up ----------
+   The hero (section.hero, below) is exactly one screen, behind the see-through header, the same on every slide, with
+   nothing of the page after it in view until the visitor scrolls. Its content is stacked from the bottom, in the
+   section's own column: the trust row (HeroTrustBar) ends 26px above the window's foot, the slide dots sit 14px above it, and the
+   headline, search pill and Popular chips stay one centred group (same sizes and gaps as before) whose chips end 34px
+   above the dots. The group's row takes the space left (flex: 1) and puts the group at its foot. Plain CSS from known
+   sizes, so nothing moves after the page loads. */
+@media (min-width: 768px) {
+  .hero {
+    /* The size of the former one-line headline. It is no longer drawn (each slide has its own copy block, .copy below),
+       but El Nido's photo framing (topGuard, through --copy-top) was set from it, so it stays to keep that framing. */
+    --h1-fs: clamp(26px, 2.5vw, 48px);
+    --bar-h: 60px; /* 7px padding + 46px button + 7px padding, on tablets and desktops */
+    /* The former headline's top, plus 8px of air, measured up from the hero's foot: the stack below it (trust row, dots,
+       chips, search pill and their gaps, about 242px) plus its one line. A slide's topGuard.keepAbove uses it (HeroClient). */
+    --copy-top: calc(250px + var(--h1-fs) * 1.15);
+    /* The one even layer's strength (owner's choice; change it here only). */
+    --hero-layer: 0.3;
+  }
+}
+/* A short window (under 760px tall): the headline sits too high for the El Nido boat to clear it within topGuard.max,
+   so the photo is not raised for it at all (it stays at its focus, still below the horizon guard). */
+@media (min-width: 768px) and (max-height: 759.98px) {
+  .hero {
+    --copy-top: -100vh;
+  }
+}
+@media (min-width: 768px) {
+
+  /* The margins below make the visible gaps (chips' foot to the dot bars: 34px; dot bars to the trust row: 14px) after
+     the space the dots' 24px buttons and the trust row's own padding already leave; those are in rem, which the site
+     scales by 110% from 1440px, hence the second pair. */
+  .group {
+    width: 100%;
+    align-self: flex-end;
+    margin-bottom: var(--group-gap, 21px);
+  }
+  .dots {
+    margin-bottom: var(--dots-gap, 1px);
+  }
+
+  /* The readability layer (owner's request): flat black at --hero-layer over the whole photo, edge to edge and top to
+     bottom; no gradient, no blur, no shadow on any letter. Each photo has its own (HeroClient: inside the photo's box,
+     .slide, right above the image), so in a slide-over it moves with its photo as one; all of it sits below the top
+     shade and all the content, so the white search bar, the reviews badge and the red button keep their own colours. */
+  .layer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: var(--hero-layer);
+    pointer-events: none;
+  }
+  /* The owner's enhanced photos (El Nido, Burj Al Arab, …): no layer at all. Every other photo keeps --hero-layer. */
+  .slide:is(
+      [data-photo='hero_el_nido'],
+      [data-photo='hero_el_nido_enhanced'],
+      [data-photo='hero_dubai_burj_enhanced'],
+      [data-photo='hero_japan_fuji_enhanced'],
+      [data-photo='hero_japan_lakes_enhanced'],
+      [data-photo='hero_maldives_boat'],
+      [data-photo='hero_singapore_marina_sunset'],
+      [data-photo='hero_singapore_jewel_enhanced'],
+      [data-photo='hero_singapore_sunset_enhanced']
+    )
+    .layer {
+    display: none;
+  }
+  /* Petronas Twin Towers (Malaysia): a lighter layer than --hero-layer (owner's request, was 0.3). */
+  .slide[data-photo='hero_malaysia_petronas'] .layer {
+    opacity: 0.2;
+  }
+  /* Popular chips: a simple dark fill and a thin white border so they read as buttons; no blur, no shadow (the
+     component's own backdrop darkening is switched off here too, on the chips and the "Popular:" label). */
+  .search a[href^='/packages?destination='] {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .search a[href^='/packages?destination=']:hover {
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .search div:has(> a[href^='/packages?destination=']) > span {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* HeroSearch's outer block, 14px below the headline. Its rows: the form (full width), then the Popular chips. When a
+     search has no packages, its "Talk to an expert" line shares the chips' row (it would otherwise push them down into
+     the trust row); the chips keep their own look. */
+  .search > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 16px;
+    margin-top: 14px;
+  }
+  .search > div > form {
+    flex: 0 0 100%;
+  }
+  .search > div > p:not([aria-live]) {
+    margin-top: 10px;
+  }
+
+  /* Popular chips: their 30px pills start 14px below the search pill (the row has 4px of padding above them), centred. */
+  .search div:has(> a[href^='/packages?destination=']) {
+    margin-top: 10px;
+    justify-content: center;
+  }
+
+  /* A picker that would not fit below the search pill opens above it instead (HeroClient sets data-open-up). */
+  .search [data-open-up] {
+    top: auto;
+    bottom: 100%;
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+}
+
+/* ---------- 768px and up: one screen, and the page sliding over it ----------
+   The hero, the area behind the see-through top bar and header included, is exactly one screen tall (100svh, at least
+   560px), on every slide, and the photo reaches the window's foot. Its bottom padding puts the trust row's foot 26px
+   above it (26px less the trust row's own bottom padding, --trust-pb).
+   Scrolling (pure CSS): the hero is sticky at the top, under the page that follows (.next, z-index 1), which starts
+   right below it, at the window's foot; so the photo and the copy stay still while the page's rounded panel rises
+   over them from the bottom (the photo shows behind its rounded corners); once the hero is covered the page scrolls on
+   as usual. Its parent is <main>, which neither clips nor transforms, so sticky works. With reduced motion it scrolls
+   normally. */
+@media (min-width: 768px) {
+  section.hero {
+    --trust-pb: 1rem; /* the trust row's pb-4 (pb-5 from 1024px); rem, as the site scales type by 110% from 1440px */
+    z-index: 0;
+    height: 100svh;
+    min-height: 560px;
+    padding-bottom: calc(26px - var(--trust-pb));
+  }
+}
+@media (min-width: 1024px) {
+  section.hero {
+    --trust-pb: 1.25rem;
+  }
+}
+@media (min-width: 1440px) {
+  section.hero {
+    --group-gap: 20px; /* see .group and .dots above */
+    --dots-gap: 0px;
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  section.hero {
+    position: sticky;
+    top: 0;
+  }
+}
+/* Everything after the hero (app/page.tsx wraps it in this; the sections themselves are unchanged), 768px and up: one
+   opaque block on the page's own background, drawn above the hero, starting right below it (no overlap, so it is out
+   of view until the visitor scrolls), top corners rounded 28px, with a soft shadow upward. Phones: a plain block. */
+@media (min-width: 768px) {
+  .next {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+    border-radius: 28px 28px 0 0;
+    background: var(--surface-warm);
+    box-shadow: 0 -18px 40px -24px rgba(0, 30, 40, 0.5);
+  }
+}
+
+/* 1024px and up: the three-field bar (HeroSearch, the form's first block) as one fully rounded white pill. */
+@media (min-width: 1024px) {
+  .search form[role='search'] > div:first-of-type {
+    height: var(--bar-h);
+    width: min(740px, 92%);
+    max-width: none;
+    padding: 7px 7px 7px 24px;
+    border-radius: 999px;
+    box-shadow: 0 18px 36px -16px rgba(8, 18, 40, 0.65);
+  }
+  /* The fields: the hover and active highlight follows the pill's round shape; labels 9px (the text stays 14px). */
+  .search [data-search-field] > label {
+    border-radius: 999px;
+  }
+  .search [data-search-field] > label > span > span:first-child {
+    font-size: 9px;
+  }
+  /* "View N packages / from ₹…": a fixed 46px tall pill, so the bar never changes height while the count loads. */
+  .search form[role='search'] > div:first-of-type > button[type='submit'] {
+    height: 46px;
+    padding: 11px 24px;
+    border-radius: 999px;
+  }
+  .search form[role='search'] > div:first-of-type > button[type='submit'] > span:first-child {
+    font-size: 13.5px;
+    line-height: 1.1;
+  }
+  .search form[role='search'] > div:first-of-type > button[type='submit'] > span + span {
+    font-size: 10.5px;
+    line-height: 1.1;
+  }
+}
+
+/* Tablets (768–1023px): HeroSearch's tablet fields (they open the same sheets as before) laid out as the same pill. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .search form[role='search'] > div:last-of-type {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    width: min(740px, 92%);
+    height: var(--bar-h);
+    margin-inline: auto;
+    padding: 7px 7px 7px 24px;
+    border-radius: 999px;
+    box-shadow: 0 18px 36px -16px rgba(8, 18, 40, 0.65);
+  }
+  .search form[role='search'] > div:last-of-type > div {
+    display: contents;
+  }
+  /* When and Travellers keep their full text ("Any month", "2 adults"); Where to takes the rest of the room. */
+  .search form[role='search'] > div:last-of-type button[type='button'] {
+    flex: none;
+    width: auto;
+    min-height: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .search form[role='search'] > div:last-of-type > button[type='button'] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  /* The two dividers, as on the desktop bar. */
+  .search form[role='search'] > div:last-of-type > div > button[type='button'] {
+    border-left: 1px solid #e3ddd5;
+  }
+  .search form[role='search'] > div:last-of-type button[type='button'] > span > span:first-child {
+    font-size: 9px;
+  }
+  .search form[role='search'] > div:last-of-type button[type='button'] > span > span:last-child,
+  .search form[role='search'] > div:last-of-type button[type='button'] > span > span:last-child > span {
+    font-size: 14px;
+  }
+  /* The button keeps its one line here ("View N packages · from ₹…"), the price smaller. */
+  .search form[role='search'] > div:last-of-type > button[type='submit'] {
+    flex: none;
+    height: 46px;
+    margin-left: 6px;
+    padding: 11px 24px;
+    border-radius: 999px;
+    font-size: 13.5px;
+  }
+  .search form[role='search'] > div:last-of-type > button[type='submit'] > span {
+    font-size: 10.5px;
+  }
+}
+
+/* ---------- Phones (below 768px) ---------- */
+
+/* No band behind the offer (it had a full-width scrim rising 80px above it until the owner removed the bands): its text
+   reads on the photo with text shadows and one soft local ellipse, which reaches 0 at its own edges. The orange button
+   and the white rating pill keep their own solid backgrounds, so they get no shadow. */
+.offer {
+  position: relative;
+  text-shadow: var(--offer-shadow, 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 12px rgba(0, 0, 0, 0.45));
+}
+.offer::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -40px 0 -10px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, var(--offer-shade, 0.34)), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+.offer a[class*='bg-[#C4401A]'],
+.offer span[class*='bg-white'] {
+  text-shadow: none;
+}
+.offer svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* ---------- The header over the hero (home page only) ----------
+   The header (components/header, not edited here) draws its own dark gradient, 176px tall, while it is see-through over
+   a hero; it renders that layer (div.h-44) only in that state. On the home page (the body holds .hero) that gradient
+   is removed: the hero's one even layer (.layer) is the only thing over the photo. No text shadow, drop-shadow or glass
+   anywhere in the header. Two states, both following the header's own: see-through (T, the gradient element is there)
+   and solid (S: a menu hovered or open, or scrolled).
+   Timing: every colour change in the bar (background, text, icons, borders, top bar, the logo's cross-fade between its
+   dark and white images) runs 180ms ease with no delay, in both directions, so the text turns white exactly as the
+   white background fades out, and back. Home page only; other pages keep the header's own timings. */
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) > :global(div.h-44) {
+  display: none;
+}
+/* White text: the top bar (#E8E2D8) and the menu links (#F3EEE6) are off-white in the header. */
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(.h-header-utility),
+:global(body):has(.hero) :global(header:has(> div.h-44[aria-hidden])) :global(nav [class*='text-[#F3EEE6]']) {
+  color: #fff;
+}
+/* The two rows: background, border, shadow and (top bar, on scroll) height. Not their text colour: all their text is in
+   links and buttons, which transition their own colour (a row fading the colour they inherit as well made the top bar
+   links lag behind the background). */
+:global(body):has(.hero) :global(header) > :global(div) {
+  transition: height 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+/* Links and buttons of the bar (top bar, menu triggers, wishlist, "Talk to an expert", phone icons): their colours.
+   Icons are currentColor, so they follow. Never the menu panels, which keep their own fades. */
+:global(body):has(.hero) :global(header) :global(.h-header-utility :is(a, button)),
+:global(body):has(.hero) :global(header) :global(nav > ul > li > :is(a, button)),
+:global(body):has(.hero) :global(header) :global([class~='lg:justify-self-end'] > a),
+:global(body):has(.hero) :global(header) :global([class~='lg:hidden'] > :is(a, button)) {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+/* The logo's two images (dark and white) cross-fade over the same 180ms. */
+:global(body):has(.hero) :global(header) :global(a[href='/'] img) {
+  transition: opacity 180ms ease;
+}
+
+/* The destination name, price line and button change together with the slide. */
+.fade {
+  animation: hero-offer-fade 250ms ease-out both;
+}
+@keyframes hero-offer-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade { animation: none; }
+}
+
+/* The top shade (owner's request): a very soft black fade behind the see-through top bar and header only, so the logo,
+   menu and top links read on any photo, on every slide (in addition to a slide's own layer). It covers the top 130px
+   (phones) / 190px (768px and up) and fades to nothing with no visible edge; nothing over the rest of the photo.
+   Pure black, no tint, no blur. --hero-top-shade is its one strength (change it here only). The header sits above the
+   hero, so when it turns solid it simply covers the shade: its own look and timing are untouched. */
+.hero {
+  --hero-top-shade: 0.20;
+  /* A slide's own strength (below) is reached smoothly when its caption switches, mid slide-over. */
+  transition: --hero-top-shade 500ms ease, --hero-top-shade-h 500ms ease;
+}
+/* The Maldives slide's photos, whose top is pale (the boat photo's left side; the Fuji Five Lakes photo's sunny sky,
+   kept for switching back): the shade is stronger there, 0.36 (owner's limit), on that slide only. */
+.hero:is([data-slide='hero_maldives_boat'], [data-slide='hero_japan_lakes_enhanced']) {
+  --hero-top-shade: 0.36;
+}
+/* The Jewel Changi photo: its bright, patterned glass roof sits behind the header, so the shade is stronger there, on
+   this slide only. */
+.hero[data-slide='hero_singapore_jewel_enhanced'] {
+  --hero-top-shade: 0.5;
+  --hero-top-shade-h: 220px; /* from 768px; phones keep 130px */
+}
+/* Registered as a number, so the change above can be eased (an unregistered custom property would jump). */
+@property --hero-top-shade {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.2;
+}
+@property --hero-top-shade-h {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 190px;
+}
+.topShade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 130px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, var(--hero-top-shade)) 0%,
+    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.72)) 20%,
+    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.36)) 55%,
+    rgba(0, 0, 0, calc(var(--hero-top-shade) * 0.1)) 75%,
+    rgba(0, 0, 0, 0) 80%
+  );
+}
+@media (min-width: 768px) {
+  .topShade {
+    height: var(--hero-top-shade-h, 190px);
+  }
+}
+
+/* The photos' wrapper is a size container, so a slide's focus can use the drawn size (cqw, cqh; HeroClient, topGuard). */
+.photos {
+  container-type: size;
+}
+/* Each slide photo's focal point (object-position), set per slide in lib/content.ts heroSlides: --focus from 768px,
+   --focus-phone below it (HeroClient sets both; --focus-phone is --focus when a slide gives none). */
+.photo {
+  object-position: var(--focus, 50% 50%);
+}
+@media (max-width: 767px) {
+  .photo {
+    object-position: var(--focus-phone, var(--focus, 50% 50%));
+  }
+}
+
+/* ---------- Phones: text-shadow tiers ----------
+   Used by the phone rules below only (the desktop hero and the header have no shadows). */
+:global(body):has(.hero) {
+  --shadow-s2: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 0, 0, 0.4);
+  --shadow-s3: 0 0 2px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.75), 0 0 16px rgba(0, 0, 0, 0.5);
+}
+
+/* Phones (below 768px), measured the same way at 390 × 844. Without the top band, the glass search bar's white
+   placeholder fell to 1.6–2.8:1 on every slide, so its text shadow is strengthened per slide (the bar itself is
+   unchanged); the offer's small text fell short on Japan and the Maldives (4.1 and 3.7:1). */
+.hero {
+  --shadow-s4: 0 0 1px rgba(0, 0, 0, 1), 0 0 3px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 767.98px) {
+  .search button[class*='md:hidden'] {
+    text-shadow: var(--phone-search-shadow, 0 1px 6px rgba(5, 41, 67, 0.45));
+  }
+  .hero[data-slide='hero_thailand'],
+  .hero[data-slide='hero_japan'],
+  .hero[data-slide='hero_japan_fuji_enhanced'],
+  .hero[data-slide='hero_taj'],
+  .hero[data-slide='hero_maldives_lagoon'],
+  .hero[data-slide='hero_japan_lakes_enhanced'],
+  .hero[data-slide='hero_maldives_boat'],
+  .hero[data-slide='hero_malaysia_petronas'] {
+    --phone-search-shadow: var(--shadow-s2);
+  }
+  .hero[data-slide='hero_dubai_downtown'],
+  .hero[data-slide='hero_dubai_burj_enhanced'],
+  .hero[data-slide='hero_singapore_aerial'],
+  .hero[data-slide='hero_singapore_marina_sunset'],
+  .hero[data-slide='hero_singapore_jewel_enhanced'],
+  .hero[data-slide='hero_singapore_sunset_enhanced'] {
+    --phone-search-shadow: var(--shadow-s3);
+  }
+  /* The temple's bright sky gap sits right behind the bar (4.4:1 even with the third tier). */
+  .hero[data-slide='hero_vietnam_temple'] {
+    --phone-search-shadow: var(--shadow-s4);
+  }
+  .hero[data-slide='hero_japan'],
+  .hero[data-slide='hero_japan_fuji_enhanced'],
+  .hero[data-slide='hero_maldives_lagoon'],
+  .hero[data-slide='hero_japan_lakes_enhanced'],
+  .hero[data-slide='hero_maldives_boat'],
+  .hero[data-slide='hero_dubai_burj_enhanced'] {
+    --offer-shadow: var(--shadow-s2);
+  }
+  /* The El Nido slide (owner's request): nothing over its photo on phones either: no shade behind the offer, no text
+     shadow, no drop-shadow on the icons. */
+  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) {
+    --phone-search-shadow: none;
+    --offer-shadow: none;
+    --offer-shade: 0;
+  }
+  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) .offer::before {
+    display: none;
+  }
+  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) .offer svg {
+    filter: none;
+  }
+}
+
+/* ---------- The per-slide copy block (HeroClient: label, two-line headline, link) ----------
+   Each slide's own text, headline font (--hf, --fw), accent (--acc) and size at a 1920px window (--size), set by
+   HeroClient. Nothing behind or on the text: no shade, no box, no blur, no text shadow; each block is placed on a calm,
+   darker part of its photo. The label and the link keep the site's font. */
+.copy {
+  --fs: clamp(30px, 8.6vw, 34px);
+  color: #fff;
+  text-shadow: none;
+}
+.eb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.eb::before {
+  content: '';
+  flex: none;
+  width: 34px;
+  height: 2px;
+  background: var(--acc);
+}
+.hl {
+  margin: 0;
+  color: #fff; /* the site's own h1 colour is dark */
+  font-family: var(--hf);
+  font-weight: var(--fw);
+  font-size: var(--fs);
+  line-height: 1.08;
+}
+.hl em {
+  font-style: normal;
+  color: var(--acc);
+}
+/* Each headline line: one line, never wrapped. The rise and split entrances slide a line out from behind its own edge. */
+.ln {
+  display: block;
+  white-space: nowrap;
+}
+.copy:is([data-fx='rise'], [data-fx='split']) .ln {
+  overflow: hidden;
+  padding-block: 0.04em 0.08em;
+}
+.li {
+  display: inline-block;
+}
+.go {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--acc);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  transition: border-color 200ms ease;
+}
+.go:hover {
+  border-bottom-color: #fff;
+}
+.go:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+/* Before its entrance (the first slide waits for its photo) the block is not shown; without scripts it simply shows. */
+@media (scripting: enabled) {
+  .copy[data-pending] {
+    visibility: hidden;
+  }
+}
+
+/* Phones (below 768px): every block centred, in the flow between the search bar and the offer (HeroClient), 30–34px,
+   two lines; the Maldives line as two centred lines. The label may wrap; its accent line on both sides, shorter. */
+@media (max-width: 767.98px) {
+  .copyLayer {
+    width: 100%;
+    padding-block: 12px;
+  }
+  .copy {
+    text-align: center;
+  }
+  .eb {
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    text-wrap: balance;
+  }
+  .eb::before,
+  .eb::after {
+    content: '';
+    flex: none;
+    width: 20px;
+    height: 2px;
+    background: var(--acc);
+  }
+  .go {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+}
+
+/* 768px and up: the block lies over the whole hero, in the content column (.copyBox: the column's content box, the
+   hero's full height); HeroClient sets its top (--y) from the search bar and the hero's height, or for the split line
+   the boat's place (--l-end, --r-start, --by). The headline scales with the window: 60% of its 1920px size at the
+   least, its full size at the most. */
+@media (min-width: 768px) {
+  .copyLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .copyBox {
+    position: relative;
+    height: 100%;
+  }
+  .copy {
+    --fs: clamp(calc(var(--size) * 0.6px), calc(var(--size) * 100vw / 1905), calc(var(--size) * 1px));
+    position: absolute;
+    top: var(--y, 40%);
+    left: 0;
+    max-width: 640px;
+    pointer-events: auto;
+  }
+  /* Centred (El Nido, and any slide without its own copy): an accent line on both sides of the label. */
+  .copy[data-at='low-centre'] {
+    right: 0;
+    width: max-content;
+    max-width: min(900px, 100%);
+    margin-inline: auto;
+    text-align: center;
+  }
+  .copy[data-at='low-centre'] .eb {
+    justify-content: center;
+  }
+  .copy[data-at='low-centre'] .eb::after {
+    content: '';
+    flex: none;
+    width: 34px;
+    height: 2px;
+    background: var(--acc);
+  }
+  /* Split around the boat (Maldives): the left half ends --l-end from the column's left edge, the right half starts at
+     --r-start, both centred on the boat's line (--by). The label sits over the left half (right-aligned, its accent
+     line after it); the link under the right half. */
+  .copy[data-at='split'] {
+    inset: 0;
+    max-width: none;
+    pointer-events: none;
+  }
+  .copy[data-at='split'] .ln {
+    position: absolute;
+    top: var(--by);
+    translate: 0 -50%;
+  }
+  .copy[data-at='split'] .ln:first-child {
+    right: calc(100% - var(--l-end));
+  }
+  .copy[data-at='split'] .ln:last-child {
+    left: var(--r-start);
+  }
+  .copy[data-at='split'] .eb {
+    position: absolute;
+    right: calc(100% - var(--l-end));
+    top: calc(var(--by) - var(--fs) * 0.6 - 14px);
+    translate: 0 -100%;
+    margin: 0;
+    flex-direction: row-reverse;
+  }
+  .copy[data-at='split'] .go {
+    position: absolute;
+    left: var(--r-start);
+    top: calc(var(--by) + var(--fs) * 0.6 + 18px);
+    margin: 0;
+    pointer-events: auto;
+  }
+}

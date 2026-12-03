@@ -3,6 +3,7 @@ import { Barlow_Condensed, Cinzel_Decorative, Cormorant_Garamond, DM_Serif_Displ
 import { Header } from '@/components/header/Header';
 import { MobileTabBar } from '@/components/header/MobileTabBar';
 import { Footer } from '@/components/Footer';
+import { NearScreenImages } from '@/components/NearScreenImages';
 import './globals.css';
 
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' });
@@ -15,7 +16,7 @@ const dmSerif = DM_Serif_Display({ subsets: ['latin'], weight: ['400'], variable
 const cinzelDecorative = Cinzel_Decorative({ subsets: ['latin'], weight: ['700'], variable: '--hd-deco', display: 'swap' });
 const josefin = Josefin_Sans({ subsets: ['latin'], weight: ['300', '400', '600', '700'], variable: '--hd-sans', display: 'swap' });
 // Poppins: body type for the Offers, Best Sellers and Trending sections (as --aj-sans, the name it had when the Asia Journey section introduced it)
-const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--aj-sans', display: 'swap' });
+const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--aj-sans', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('http://localhost:3000'),
@@ -38,7 +39,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <MobileTabBar />
-      </body>
+        {/* Lazy photos start loading about 1.5 screens ahead, once the page is idle (components/NearScreenImages). */}
+        <NearScreenImages />
+      </body>      
     </html>
   );
 }
+ 
+
+
+        
+
+ 

@@ -1,0 +1,1655 @@
+/* Thailand listing (/destinations/thailand). Site tokens only; Playfair Display headings, Poppins text. */
+
+.page { background: var(--surface-warm); font-family: var(--aj-sans), var(--font-body); color: rgb(var(--ink-900-rgb)); overflow-x: clip; }
+.section { padding-block: clamp(48px, 6vw, 88px) 0; }
+
+/* Section bar (components/trip/SectionNav, 48px / 52px under the site header): its tab targets, and the heading anchors
+   shared links use, land 12px below it. */
+.page { --ls-jump: calc(var(--header-sticky-h) + 48px + 12px); }
+@media (min-width: 1024px) { .page { --ls-jump: calc(var(--header-h) + 52px + 12px); } }
+.page :global(:is(#results, #best-time, #why-book, #reviews, #faq, #best-time-title, #why-title, #faq-title)) { scroll-margin-top: var(--ls-jump); }
+
+/* ── Hero ─────────────────────────────────────────────────────────── */
+/* dark fallback under the photo: keeps the white text readable if the image fails (and lets contrast checkers see it) */
+.hero { position: relative; display: flex; align-items: flex-end; min-height: max(520px, 64vh); padding: 96px 0 72px; background: rgb(var(--ink-900-rgb)); color: #fff; isolation: isolate; }
+@media (min-width: 768px) { .hero { min-height: max(600px, 72vh); padding-bottom: 96px; } }
+/* The photo itself: no filter, no opacity, no scale; drawn at the smallest size that covers the hero, placed by its
+   focal point (--focal on wide screens, --focal-sm on phones). Thailand's own photo keeps 50% 45%. */
+.heroImg { z-index: -2; object-fit: cover; object-position: var(--focal-sm, 50% 45%); }
+@media (min-width: 768px) { .heroImg { object-position: var(--focal, 50% 45%); } }
+/* Destinations with a desktop and a phone crop of their hero photo show one or the other. */
+/* The art-directed hero (<picture>): the desktop crop is placed around its subject; the phone crop is already centred on it. */
+@media (min-width: 768px) { .heroArt { object-position: var(--focal, 50% 45%); } }
+/* Shade only behind the text column: from 58% of the width to the right edge the photo shows exactly as supplied.
+   Phones (text over most of the photo): top to bottom instead. */
+.heroShade {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(5, 41, 67, .55) 0%, rgba(5, 41, 67, .30) 55%, rgba(5, 41, 67, .10) 100%);
+}
+@media (min-width: 768px) {
+  .heroShade { background: linear-gradient(90deg, rgba(5, 41, 67, .62) 0%, rgba(5, 41, 67, .40) 28%, rgba(5, 41, 67, .12) 46%, rgba(5, 41, 67, 0) 58%); }
+}
+/* heroLayout 'full' (hero-layout.ts): a full-screen cover from the very top of the page, under the see-through header.
+   Phones and tablets (below 1024px): the screen minus the fixed bars at the bottom, the tab bar (64px) and the page's
+   price bar above it (67px, quote.module.css .bar), so the caption and the top of the facts strip stay in view.
+   Content centred under the header. */
+.heroFull {
+  align-items: center; min-height: calc(100svh - 64px - 67px - env(safe-area-inset-bottom));
+  padding: calc(var(--header-sticky-h) + 24px) 0 80px;
+}
+@media (min-width: 1024px) {
+  .heroFull { min-height: max(600px, 100svh); padding: calc(var(--header-h) + 24px) 0 104px; }
+}
+/* Its shades, never one dark layer over the whole photo. Phones: top to bottom behind the text. From 768px: a light
+   shade at the top for the header, the text gradient on the left, a light shade at the bottom for the caption. */
+.shadeFull {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(5, 41, 67, .55) 0%, rgba(5, 41, 67, .38) 45%, rgba(5, 41, 67, .15) 80%, rgba(5, 41, 67, .3) 100%);
+}
+@media (min-width: 768px) {
+  .shadeFull {
+    background:
+      linear-gradient(180deg, rgba(5, 41, 67, .55) 0%, rgba(5, 41, 67, 0) 22%),
+      linear-gradient(0deg, rgba(5, 41, 67, .35) 0%, rgba(5, 41, 67, 0) 16%),
+      linear-gradient(90deg, rgba(5, 41, 67, .62) 0%, rgba(5, 41, 67, .40) 28%, rgba(5, 41, 67, .12) 46%, rgba(5, 41, 67, 0) 58%);
+  }
+}
+.heroInner { position: relative; width: 100%; }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: rgb(255 255 255 / .85); text-shadow: 0 1px 10px rgba(5, 41, 67, .55); }
+.crumbs li + li::before { content: '›'; margin-right: 6px; opacity: .7; }
+.crumbs a { color: #fff; text-underline-offset: 3px; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-current] { font-weight: 600; }
+.heroKicker { margin: 22px 0 0; font-size: 12.5px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--dest-accent-dark, var(--brand-gold)); text-shadow: 0 1px 10px rgba(5, 41, 67, .55); }
+.heroTitle {
+  max-width: 14ch; margin: 10px 0 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-weight: 500;
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 4.6rem); line-height: 1.02; letter-spacing: -.015em; text-shadow: 0 2px 18px rgba(5, 41, 67, .45);
+}
+.heroTitle em { font-style: italic; color: var(--dest-accent-dark, var(--brand-accent)); }
+.heroIntro { max-width: 46ch; margin: 16px 0 0; font-size: clamp(15px, .9rem + .3vw, 17.5px); line-height: 1.6; color: rgb(255 255 255 / .82); text-shadow: 0 2px 18px rgba(5, 41, 67, .45); }
+
+.search {
+  position: relative; display: flex; align-items: center; max-width: 620px; min-height: 60px; margin-top: 26px; padding: 6px 6px 6px 50px;
+  border-radius: var(--radius-pill); background: var(--surface); box-shadow: 0 18px 40px rgb(0 0 0 / .22); color: rgb(var(--ink-900-rgb));
+}
+.searchIcon { position: absolute; left: 20px; color: var(--brand-primary); }
+.searchInput { flex: 1; min-width: 0; height: 48px; border: 0; background: transparent; font: inherit; font-size: 16px; color: inherit; }
+.searchInput:focus { outline: none; }
+.search:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-gold) 70%, transparent), 0 18px 40px rgb(0 0 0 / .22); }
+.searchPlaceholder { position: absolute; left: 50px; font-size: 16px; color: var(--ink-500); pointer-events: none; white-space: nowrap; }
+.searchWord { display: inline-block; color: rgb(var(--ink-900-rgb)); font-weight: 500; animation: wordIn .4s var(--ease-standard); }
+@keyframes wordIn { from { opacity: 0; transform: translateY(6px); } }
+.searchClear { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--ink-500); }
+.searchGo { min-height: 48px; padding: 0 22px; border-radius: var(--radius-pill); background: var(--brand-primary-800); color: #fff; font-weight: 600; font-size: 14.5px; }
+.searchGo:hover { background: var(--brand-primary); }
+.searchGo:focus-visible, .searchClear:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (max-width: 479px) { .searchGo { display: none; } }
+.suggest {
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 20; margin: 0; padding: 6px; list-style: none;
+  border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-panel);
+}
+.suggest li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; cursor: pointer; font-size: 14.5px; }
+.suggest li svg { flex: none; color: var(--brand-primary); }
+.suggest li span { flex: 1; min-width: 0; }
+.suggest li small { font-size: 12px; color: var(--ink-500); }
+.suggest li:hover, .suggestOn { background: var(--brand-primary-50); }
+
+.heroActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.heroBtn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: var(--radius-pill); font-size: 14.5px; font-weight: 600; transition: background-color .2s; }
+.heroBtn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.heroBtnPrimary { background: var(--brand-primary-800); color: #fff; }
+.heroBtnPrimary:hover { background: var(--brand-primary); }
+.heroBtnGhost { border: 1.5px solid rgb(255 255 255 / .85); color: #fff; background: rgb(17 24 39 / .15); }
+.heroBtnGhost:hover { background: rgb(255 255 255 / .14); }
+
+.scrollCue {
+  position: absolute; left: 50%; bottom: 44px; display: none; flex-direction: column; align-items: center; gap: 2px;
+  transform: translateX(-50%); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: rgb(255 255 255 / .85);
+}
+.scrollCue svg { animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(5px); } }
+@media (min-width: 1024px) { .scrollCue { display: flex; } }
+.heroCredit { position: absolute; right: 16px; bottom: 44px; margin: 0; font-size: 11px; color: rgb(255 255 255 / .7); text-shadow: 0 1px 6px rgba(5, 41, 67, .7); }
+/* fit 'whole' pictures: never cropped or stretched. Phones: full width at the bottom, bg colour above. From 900px:
+   as tall as the hero, anchored right, the first 12% of its width fading into the bg colour that fills the left.
+   Both stop 32px above the hero's bottom edge, where the facts strip overlaps it (.facts margin-top: -32px). */
+.whole { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: var(--whole-bg); }
+.wholeImg { position: absolute; left: 0; bottom: 32px; width: 100%; max-width: none; height: auto; }
+@media (min-width: 900px) {
+  .wholeImg {
+    left: auto; right: 0; top: 0; bottom: auto; width: auto; height: calc(100% - 32px);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%); mask-image: linear-gradient(90deg, transparent 0, #000 12%);
+  }
+}
+/* Its text shade: top to bottom on phones; from 900px, dark only behind the text column, none from 62% to the right. */
+.shadeWhole { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5, 41, 67, .55) 0%, rgba(5, 41, 67, .30) 55%, rgba(5, 41, 67, .10) 100%); }
+@media (min-width: 900px) {
+  .shadeWhole { background: linear-gradient(90deg, rgba(5, 41, 67, .78) 0%, rgba(5, 41, 67, .6) 30%, rgba(5, 41, 67, .2) 50%, rgba(5, 41, 67, 0) 62%); }
+}
+/* fit 'poster' (ListingHero, Japan): the owner's poster is the headline. The cover takes the shown part's shape
+   (--poster-r, width ÷ height: the picture from its `top` fraction down) at the full width, with no height limit. The
+   frame (.poster is its size container) is the largest box of that shape that fits: always the full width (only the
+   420px minimum height can add sky colour, --poster-bg, above it). The picture hangs from the frame's bottom at the frame's
+   width, so its top band (template text) is always clipped. Nothing is laid over the picture except the centred block
+   and its soft spot. The facts strip overlaps the bottom edge as on every cover. */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* The breadcrumb gets its own 36px strip of sky above the poster (--band), so it never sits on the letters, whose tops
+   are only ~25px below the cut. */
+.heroPoster {
+  --band: 36px;
+  /* Height: the band plus the shown part at the cover's full width (padding in % is of the width, so it is exact, with
+     no scrollbar error). No height cap, so the poster always reaches both side edges, never leaving a strip. */
+  display: block; width: 100%; height: auto; min-height: 420px; padding: calc(var(--band) + 100% / var(--poster-r)) 0 0;
+  background: var(--poster-bg, #fcf3f4);
+}
+.poster { position: absolute; inset: var(--band) 0 0; z-index: -2; overflow: hidden; background: var(--poster-bg); container-type: size; }
+.posterFrame {
+  position: absolute; left: 50%; bottom: 0; width: min(100cqw, 100cqh * var(--poster-r)); aspect-ratio: var(--poster-r);
+  overflow: hidden; transform: translateX(-50%);
+}
+.posterImg { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; height: auto; aspect-ratio: var(--poster-ar, auto); }
+/* The moving birds (CoverBirds.tsx, config.coverBirds; Japan). .coverBirds is the WHOLE poster picture's box, the same
+   geometry as .posterImg (bottom-left of the frame, its width, the picture's own 1671 x 941 shape), so the % positions
+   from the owner's reference land on the painted birds at every width; the frame clips its top band like the picture.
+   Above the picture, below everything else in the hero; it never takes a click. */
+.coverBirds { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: var(--poster-ar, 1671 / 941); pointer-events: none; }
+.coverEraser { position: absolute; left: 2.334%; top: 26.249%; width: 23.220%; max-width: none; height: auto; display: block; }
+.coverBird { position: absolute; isolation: isolate; }
+.coverBird i { position: absolute; inset: 0; background: var(--im) center / 100% 100% no-repeat; }
+/* Own compositor layers only once the birds move (data-live, set by the script): with motion off nothing is promoted,
+   so the hero (the centred block's text and soft spot included) renders exactly as without the birds. */
+.coverBirds[data-live] .coverBird, .coverBirds[data-live] .coverBird i { will-change: transform; }
+/* Breadcrumb: small navy text on the pale sky, in the strip above the poster. */
+.posterCrumbs { position: absolute; left: 0; right: 0; top: 9px; }
+.posterCrumbs .crumbs ol { color: rgb(var(--ink-900-rgb)); font-weight: 500; text-shadow: none; }
+.posterCrumbs .crumbs a { color: rgb(var(--ink-900-rgb)); }
+/* The centred block (tagline, search bar, buttons), its top at 58% of the cover, on one soft dark spot with no edge. */
+.posterBox {
+  position: absolute; left: 50%; top: 58%; z-index: 1; isolation: isolate; display: grid; justify-items: center; gap: 14px;
+  width: min(660px, calc(100% - 32px)); transform: translateX(-50%); text-align: center;
+}
+.posterBox::before {
+  content: ''; position: absolute; inset: -40% -30%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(5, 41, 67, .5), rgba(5, 41, 67, .28) 55%, rgba(5, 41, 67, 0));
+}
+.posterTag {
+  margin: 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-weight: 500;
+  font-size: clamp(18px, 2.2vw, 30px); line-height: 1.2; text-shadow: 0 2px 16px rgba(5, 41, 67, .6);
+}
+.posterTag em { font-style: italic; color: var(--dest-accent-dark, var(--brand-accent)); }
+.posterBox .search { width: 100%; max-width: none; min-height: 56px; height: 56px; margin: 0; padding: 4px 4px 4px 50px; text-align: left; }
+.posterBox .heroActions { justify-content: center; margin: 0; }
+.posterBox .heroBtnGhost { border-color: #fff; background: #fff; color: rgb(var(--ink-900-rgb)); }
+.posterBox .heroBtnGhost:hover { background: rgb(255 255 255 / .88); }
+.heroPoster .heroCredit { bottom: 54px; }
+/* Phones (below 760px): a navy band with the breadcrumb in white, the poster at full width (same top part hidden),
+   then the tagline, search bar and stacked buttons on navy; the facts strip overlaps the bottom of the navy block. */
+@media (max-width: 759.98px) {
+  .heroPoster {
+    height: auto; min-height: 0; background: #0b2f66;
+    padding: calc(40px + 100vw / var(--poster-r) + 20px) 16px 60px;
+  }
+  .poster { inset: 40px 0 auto; height: auto; aspect-ratio: var(--poster-r); }
+  .posterFrame { left: 0; width: 100%; transform: none; }
+  .posterCrumbs { top: 11px; }
+  .posterCrumbs .crumbs ol, .posterCrumbs .crumbs a { color: #fff; }
+  .posterBox { position: static; width: 100%; transform: none; }
+  .posterBox::before { display: none; }
+  .posterBox .heroActions { flex-direction: column; align-items: center; }
+  .heroPoster .heroCredit { display: none; }
+}
+/* Hero slides (config.hero.slides): two photos crossfading, ~6s each with a 1s fade. The second starts half a cycle
+   in, so the first shows at once on load. Reduced motion: the first photo only. */
+.slides { position: absolute; inset: 0; z-index: -2; }
+.slide { position: absolute; inset: 0; animation: heroSlide 14s infinite; }
+.slide + .slide { animation-delay: -7s; }
+@keyframes heroSlide { 0%, 43% { opacity: 1; } 50%, 93% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .slide { animation: none; }
+  .slide + .slide { display: none; }
+}
+
+/* ── Facts strip (overlaps the hero by 32px) ─────────────────────── */
+.facts {
+  position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -32px 0 0;
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 40%, transparent); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-card);
+}
+.fact { position: relative; min-width: 0; padding: 16px 18px 16px 52px; }
+.fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.fact svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--dest-accent, var(--brand-primary)); }
+.fact dt { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-500); }
+.fact dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; color: rgb(var(--ink-900-rgb)); }
+.fact + .fact { border-left: 1px solid var(--line); }
+.fact:nth-child(odd) { border-left: 0; }
+.fact:nth-child(n + 3) { border-top: 1px solid var(--line); }
+@media (min-width: 1024px) {
+  .facts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .fact { padding: 22px 20px 22px 54px; }
+  .fact:nth-child(n) { border-top: 0; border-left: 1px solid var(--line); }
+  .fact:first-child { border-left: 0; }
+  .fact:last-child:nth-child(odd) { grid-column: auto; }
+  .fact + .fact { border-image: linear-gradient(transparent 22%, var(--line) 22%, var(--line) 78%, transparent 78%) 1; }
+}
+
+/* ── Discover ─────────────────────────────────────────────────────── */
+.discover { display: grid; gap: 36px; padding-block: clamp(56px, 7vw, 96px) 0; }
+@media (min-width: 1024px) { .discover { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: start; } }
+.discoverText .lead { max-width: 60ch; }
+.discoverIntro { max-width: 60ch; margin: 0 0 28px; font-size: 16px; line-height: 1.7; color: var(--ink-700, rgb(var(--ink-900-rgb))); }
+.more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease-standard); }
+.more > div { min-height: 0; overflow: hidden; }
+.moreOpen { grid-template-rows: 1fr; }
+.moreBtn { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--brand-primary-800); }
+.moreBtn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 6px; }
+.flip { transform: rotate(180deg); }
+
+.where {
+  display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: center; gap: 18px; margin-top: 28px; padding: 20px 22px;
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 40%, transparent); border-radius: 20px; background: var(--surface);
+}
+@media (min-width: 640px) { .where { grid-template-columns: minmax(0, 1fr) 180px; } }
+.whereTitle { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: 1.35rem; font-weight: 500; }
+.whereText { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-600); }
+.places { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.places button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface-warm); font-size: 12.5px; font-weight: 600; }
+.places button span { color: var(--ink-500); font-weight: 500; }
+.places button[aria-pressed='true'] { border-color: var(--brand-primary-800); background: var(--brand-primary-800); color: #fff; }
+.places button[aria-pressed='true'] span { color: rgb(255 255 255 / .8); }
+.places button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.whereReset { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--brand-primary-800); text-decoration: underline; text-underline-offset: 3px; }
+.whereMap { max-height: 320px; }
+
+.mosaic { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: repeat(2, minmax(150px, 1fr)); gap: 14px; min-height: 380px; }
+@media (min-width: 1024px) { .mosaic { min-height: 560px; } }
+.tile { position: relative; margin: 0; overflow: hidden; border-radius: 20px; }
+.tileTall { grid-row: span 2; }
+.tile img { object-fit: cover; transition: transform .7s var(--ease-standard); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .tile:hover img { transform: scale(1.05); } }
+.tile figcaption {
+  position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: var(--radius-pill);
+  background: rgb(var(--surface-rgb) / .94); font-size: 12.5px; font-weight: 600; color: rgb(var(--ink-900-rgb)); box-shadow: 0 4px 12px rgb(0 0 0 / .14);
+}
+
+/* ── Results layout: results 68% + sticky quote card ─────────────── */
+.resultsWrap { display: grid; gap: 32px; padding-block: clamp(56px, 7vw, 96px) 0; scroll-margin-top: calc(var(--header-sticky-h) + 8px); }
+.aside { display: none; }
+@media (min-width: 1024px) {
+  .resultsWrap { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+  .aside { display: block; height: 100%; }
+  /* The sticky quote card sits 20px below the section bar (header + 52px), never under it. */
+  .aside > section { top: calc(var(--header-h) + 52px + 20px); }
+}
+.results { min-width: 0; }
+.resultsHead { display: grid; gap: 0; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px; }
+.count { margin: 0 auto 0 0; font-size: 14.5px; color: var(--ink-600); }
+.count strong { color: rgb(var(--ink-900-rgb)); }
+.compareToggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink-600); cursor: pointer; }
+.compareToggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch { position: relative; width: 36px; height: 20px; border-radius: 999px; background: var(--line-strong); transition: background-color .2s; }
+.switch::after { content: ''; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.compareToggle input:checked + .switch { background: var(--brand-primary); }
+.compareToggle input:checked + .switch::after { transform: translateX(16px); }
+.compareToggle input:focus-visible + .switch { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sort select { min-height: 40px; width: auto; font-size: 14px; border-radius: var(--radius-pill); }
+.viewToggle { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); }
+.viewToggle button { display: grid; place-items: center; width: 34px; height: 32px; border-radius: var(--radius-pill); color: var(--ink-500); }
+.viewToggle button[aria-pressed='true'] { background: var(--brand-primary-800); color: #fff; }
+.viewToggle button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (max-width: 639px) { .viewToggle { display: none; } }
+
+.chips { display: flex; gap: 8px; margin: 20px -16px 0; padding: 2px 16px 6px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) { .chips { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; } }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius-pill);
+  background: var(--surface); font-size: 13.5px; font-weight: 600; color: rgb(var(--ink-900-rgb)); white-space: nowrap; transition: background-color .2s, color .2s, border-color .2s;
+}
+.chip span { min-width: 22px; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--surface-warm); font-size: 11.5px; color: var(--ink-600); }
+.chip:hover:not(:disabled) { border-color: var(--brand-primary); }
+.chip:disabled { opacity: .45; cursor: not-allowed; }
+.chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.chipOn { border-color: var(--brand-primary-800); background: var(--brand-primary-800); color: #fff; }
+.chipOn span { background: rgb(255 255 255 / .2); color: #fff; }
+
+.filtersRow { margin-top: 14px; }
+.filterBar { display: none; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; border: 1px solid color-mix(in srgb, var(--brand-gold) 38%, transparent); border-radius: 18px; background: var(--surface); }
+@media (min-width: 768px) { .filterBar { display: flex; } }
+.pop { position: relative; }
+.popBtn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: var(--radius-pill); font-size: 13.5px; font-weight: 600; color: rgb(var(--ink-900-rgb)); }
+.popBtn:hover { background: var(--surface-warm); }
+.popBtn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.popBtnOn { background: var(--brand-primary-50); color: var(--brand-primary-800); }
+.badgeCount { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--brand-primary-800); color: #fff; font-size: 11px; }
+.popPanel {
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; width: max-content; min-width: 240px; max-width: 320px; padding: 14px 16px;
+  border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-panel); border: 1px solid var(--line);
+}
+.clearAll { margin-left: auto; padding: 0 12px; min-height: 40px; font-size: 13.5px; font-weight: 600; color: var(--brand-accent-text); }
+.checks { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; }
+.checkRow { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 6px; border-radius: 10px; font-size: 14px; cursor: pointer; }
+.checkRow:hover { background: var(--surface-warm); }
+.checkRow input { width: 18px; height: 18px; accent-color: var(--brand-primary); }
+.checkRow span { flex: 1; }
+.checkRow small { color: var(--ink-500); font-size: 12px; }
+.note { margin: 10px 4px 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-500); }
+.range { display: grid; gap: 12px; min-width: 260px; }
+.rangeValue { margin: 0; font-weight: 600; }
+.rangeValue small { font-weight: 500; color: var(--ink-500); }
+.rangeTrack { position: relative; height: 28px; }
+.rangeTrack::before { content: ''; position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--line) var(--l), var(--brand-primary) var(--l), var(--brand-primary) var(--r), var(--line) var(--r)); }
+.rangeTrack input { position: absolute; inset: 0; width: 100%; margin: 0; appearance: none; background: transparent; pointer-events: none; }
+.rangeTrack input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--brand-primary); background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .2); pointer-events: auto; cursor: pointer; }
+.rangeTrack input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--brand-primary); background: #fff; pointer-events: auto; cursor: pointer; }
+.rangeTrack input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.mobileFilterBtn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
+  background: var(--surface); font-size: 14px; font-weight: 600;
+}
+@media (min-width: 768px) { .mobileFilterBtn { display: none; } }
+.sheetSection { padding: 6px 0 16px; border-bottom: 1px solid var(--line); }
+.sheetSection + .sheetSection { padding-top: 16px; }
+.sheetSection h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.sheetFoot { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+
+.activeChips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.activeChips button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--brand-primary-50); color: var(--brand-primary-800); font-size: 13px; font-weight: 600; }
+.activeChips button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.activeChips .clearLink { background: none; color: var(--brand-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Grid ────────────────────────────────────────────────────────── */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 22px; animation: resultsIn .35s var(--ease-standard); transition: opacity .2s; }
+@keyframes resultsIn { from { opacity: 0; transform: translateY(6px); } }
+.grid > div { display: flex; min-width: 0; }
+.grid > div > * { flex: 1; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.gridList { grid-template-columns: minmax(0, 1fr) !important; }
+.stale { opacity: .6; }
+.span { grid-column: 1 / -1; }
+.fadeIn { animation: resultsIn .45s var(--ease-standard) both; }
+.loadMore { display: flex; justify-content: center; margin-top: 28px; }
+.empty { margin-top: 24px; padding: 40px 24px; border: 1px dashed color-mix(in srgb, var(--brand-gold) 70%, transparent); border-radius: 20px; background: var(--surface); text-align: center; }
+.empty h3 { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: 1.5rem; font-weight: 500; }
+.empty p { margin: 8px 0 0; color: var(--ink-600); }
+.emptyActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+
+/* Inserted: lead card (green) */
+.lead { display: grid; gap: 20px; padding: clamp(22px, 3vw, 32px); border-radius: 20px; background: var(--brand-primary-800); color: #fff; box-shadow: var(--shadow-card); }
+@media (min-width: 768px) { .lead { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 32px; } }
+.leadText p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: rgb(255 255 255 / .85); }
+.leadTitle { margin: 6px 0 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); font-weight: 500; line-height: 1.15; }
+.leadTitle em { font-style: italic; color: var(--brand-gold); }
+.leadForm { display: grid; gap: 12px; }
+.leadForm p[role='alert'] { color: #FFD2C2; }
+.leadBtn { background: var(--brand-gold); color: rgb(var(--ink-900-rgb)); }
+.leadBtn:hover { background: color-mix(in srgb, var(--brand-gold) 85%, #fff); }
+.leadDone { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; }
+/* On a photo (config.leadImage): the photo fills the block under a dark gradient, darkest behind the text on the left;
+   no pattern or glow. The form sits on a white card with dark labels (ContactFields light tone). */
+.leadPhoto { position: relative; isolation: isolate; overflow: hidden; padding-block: 14px; }
+@media (min-width: 768px) { .leadPhoto { padding-block: 10px; } }
+.leadBg { z-index: -2; object-fit: cover; object-position: 50% 55%; }
+.leadPhoto::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(4 30 70 / .88) 0%, rgb(4 30 70 / .62) 45%, rgb(4 30 70 / .35) 100%); }
+.leadFormCard { padding: 22px; border-radius: 16px; background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: 0 18px 40px -20px rgb(4 30 70 / .6); }
+.leadFormCard p[role='alert'] { color: var(--danger, #B42318); }
+
+/* Inserted: "Build your own trip" card (styles in build.module.css). On the 3-column grid it spans 2 columns,
+   sitting beside a package card like a featured tile; otherwise full width. */
+.promoSpan { grid-column: 1 / -1; }
+@media (min-width: 1280px) { .grid:not(.gridList) .promoSpan { grid-column: span 2; } }
+
+/* Seasonal banner */
+.season { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 180px; margin-top: 20px; padding: 24px; border-radius: 20px; color: #fff; isolation: isolate; }
+.seasonImg { z-index: -2; object-fit: cover; }
+.season::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(17 24 39 / .82), rgb(17 24 39 / .35) 75%); }
+.seasonText { max-width: 520px; }
+.seasonText h3 { margin: 6px 0 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-size: 1.6rem; font-weight: 500; }
+.seasonText p:not(:first-child) { margin: 6px 0 14px; font-size: 14.5px; color: rgb(255 255 255 / .85); }
+
+/* Compare */
+.tray {
+  position: fixed; left: 50%; bottom: calc(4rem + 82px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: center; gap: 14px;
+  width: min(760px, calc(100vw - 24px)); padding: 10px 12px 10px 14px; transform: translateX(-50%);
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 50%, transparent); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-panel);
+  animation: trayUp .3s var(--ease-standard);
+}
+@media (min-width: 1024px) { .tray { bottom: 20px; } }
+@keyframes trayUp { from { transform: translate(-50%, 120%); } }
+.tray ul { display: flex; flex: 1; gap: 10px; min-width: 0; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+.tray li { display: flex; align-items: center; gap: 8px; flex: none; max-width: 220px; padding: 4px 6px 4px 4px; border-radius: 12px; background: var(--surface-warm); }
+.trayThumb { position: relative; flex: none; width: 40px; height: 40px; overflow: hidden; border-radius: 10px; }
+.trayThumb img { object-fit: cover; }
+.trayName { min-width: 0; overflow: hidden; font-size: 12.5px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.tray li button { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--ink-500); }
+@media (max-width: 639px) { .trayName { display: none; } }
+.compareScroll { overflow-x: auto; }
+.compareTable { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
+.compareTable th, .compareTable td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.compareTable tbody th { width: 120px; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-500); }
+.compareThumb { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; }
+.compareThumb img { object-fit: cover; }
+.compareName { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; }
+
+/* ── Best time ───────────────────────────────────────────────────── */
+.months { display: grid; grid-template-columns: repeat(12, minmax(72px, 1fr)); gap: 6px; margin: 24px -16px 0; padding: 0 16px 8px; list-style: none; overflow-x: auto; }
+@media (min-width: 1024px) { .months { margin-inline: 0; padding-inline: 0; overflow: visible; } }
+.months:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 8px; }
+.months li { display: grid; gap: 4px; align-content: start; justify-items: center; text-align: center; }
+.mName { font-size: 13px; font-weight: 700; }
+.mBar { display: grid; place-items: center; width: 100%; height: 44px; border-radius: 12px; color: #fff; }
+.mLevel { font-size: 11.5px; font-weight: 600; }
+.mTemp { font-size: 12px; color: var(--ink-600); }
+.mNote { font-size: 11px; line-height: 1.35; color: var(--ink-500); }
+.m-peak .mBar, .m-peak i { background: var(--brand-primary); }
+.m-good .mBar, .m-good i { background: var(--brand-gold); color: rgb(var(--ink-900-rgb)); }
+.m-rainy .mBar, .m-rainy i { background: #6B8CA3; }
+.m-hot .mBar, .m-hot i { background: #B5532A; }
+.m-peak .mLevel { color: var(--brand-primary-800); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink-600); }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 12px; height: 12px; border-radius: 4px; }
+.tips { display: grid; gap: 14px; margin-top: 24px; }
+@media (min-width: 768px) { .tips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tip { padding: 18px 20px; border-left: 3px solid var(--brand-gold); border-radius: 0 16px 16px 0; background: var(--surface); }
+.tip h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.tip p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-600); }
+
+/* ── Why book ────────────────────────────────────────────────────── */
+.why { display: grid; gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .why { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.why li { padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-card); }
+.whyIcon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--brand-primary-50); color: var(--dest-accent, var(--brand-primary-800)); }
+.why h3 { margin: 14px 0 0; font-size: 16px; font-weight: 700; }
+.why p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-600); }
+
+/* ── Callback modal ──────────────────────────────────────────────── */
+.cbGrid { display: grid; gap: 0; margin: -18px -20px -20px; }
+@media (min-width: 700px) { .cbGrid { grid-template-columns: 42% 1fr; } }
+.cbPhoto { position: relative; display: none; min-height: 460px; }
+.cbPhoto img { object-fit: cover; }
+@media (min-width: 700px) { .cbPhoto { display: block; } }
+.cbForm { padding: 28px 24px 24px; }
+.cbTitle { margin: 6px 0 8px; font-family: var(--font-playfair), var(--font-display); font-size: 2rem; line-height: 1.1; }
+.cbTitle em { font-style: italic; color: var(--brand-accent-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .searchWord, .grid, .fadeIn, .tray, .scrollCue svg { animation: none; }
+  .more, .tile img, .switch, .switch::after, .chip, .heroBtn { transition: none; }
+}
+
+/* ── Destination theme (config.theme, components/destination/theme.ts; Japan) ──────────────────────────────────
+   The wrapper below the hero and facts strip. It adds no box; it redefines the site's tokens for everything inside.
+   The page root keeps the site's own colours as --site-*, so colours with a fixed meaning are pinned back here. */
+.page { --site-primary: var(--brand-primary); --site-primary-800: var(--brand-primary-800); --site-gold: var(--brand-gold); }
+.themed { display: contents; font-family: var(--aj-sans), var(--font-body); }
+/* The best-time months and their key keep their meaning colours. */
+.themed .months, .themed .legend { --brand-primary: var(--site-primary); --brand-primary-800: var(--site-primary-800); --brand-gold: var(--site-gold); }
+/* Headings: bold, slightly tight, upright; the accent words keep their colour. */
+.themed :is(h2, h3) { font-weight: 700; letter-spacing: -.01em; }
+.themed :is(h2, h3) em { font-style: normal; }
+/* Best-time tips: type only (the card is unchanged). Indigo title; the body a touch larger, medium weight, airier. */
+.themed .tip h3 { font-size: 16.5px; line-height: 1.35; letter-spacing: -.005em; color: var(--brand-primary-800); }
+.themed .tip p { font-size: 14.5px; font-weight: 500; line-height: 1.75; letter-spacing: .01em; }
+/* Chip counts on the tint. */
+.themed .chip span { background: var(--brand-primary-50); color: var(--brand-primary-800); }
+.themed .chipOn span { background: rgb(255 255 255 / .2); color: #fff; }
+/* Selected filters: the pale tint is never the only sign. White with a primary border and bold primary text
+   (#0B2F66 on white 13.02:1, on the cream page 12.29:1). The filter bar's outline is a visible warm line on the cream. */
+.themed .filterBar { border-color: #E3DCCF; }
+/* The active filter button: a 1.5px border, padding less 1.5px so it keeps its size. Its count badge is unchanged. */
+.themed .popBtnOn { padding-inline: 12.5px; border: 1.5px solid var(--dest-theme-primary); background: #fff; color: var(--dest-theme-primary); font-weight: 700; }
+.themed .popBtnOn:hover { background: var(--dest-theme-tint); }
+/* The tags under the filter bar ("Kyoto ×"). The × sits in a 20px round area (14px icon + 3px padding). */
+.themed .activeChips button:not(.clearLink) {
+  min-height: 36px; padding: 0 8px 0 14px; border: 1.5px solid var(--dest-theme-primary); background: #fff;
+  color: var(--dest-theme-primary); font-size: 13px; font-weight: 700; box-shadow: 0 4px 10px -6px rgb(11 47 102 / .35);
+}
+.themed .activeChips button:not(.clearLink) svg { box-sizing: content-box; flex: none; padding: 3px; border-radius: 50%; color: var(--dest-theme-primary); transition: background-color .15s; }
+.themed .activeChips button:not(.clearLink):hover svg { background: var(--dest-theme-tint); }
+/* "Clear all", in the bar and in the tag row. */
+.themed :is(.clearAll, .activeChips .clearLink) { font-size: 14px; font-weight: 700; color: var(--dest-theme-primary); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Standard-layout theme (theme.layout 'standard'; Thailand): the standard page, recoloured, with its heading face.
+   The wrapper adds no box. Only colours and the heading face change: no sizes, shapes or spacing. Colours with a
+   fixed meaning (the best-time months and key) are pinned back to the site's, as on the themed pages. ── */
+.recolour { display: contents; }
+.recolour .months, .recolour .legend { --brand-primary: var(--site-primary); --brand-primary-800: var(--site-primary-800); --brand-gold: var(--site-gold); }
+/* Chip count bubbles on the tint (the active chip's stays translucent white). */
+.recolour .chip span { background: var(--dest-theme-tint); }
+.recolour .chipOn span { background: var(--dest-theme-primary-dark); }
+/* "Let us help you decide": the primaryDark → primary gradient in place of the flat green. */
+.recolour .lead { background: linear-gradient(135deg, var(--dest-theme-primary-dark), var(--dest-theme-primary)); }
+/* Headings in the heading face: weight 600, letter-spacing 0, upright (accent words keep their colour). */
+.recolour :is(.whereTitle, .leadTitle, .tip h3, .why h3) { font-weight: 600; letter-spacing: 0; }
+.recolour .leadTitle em { font-style: normal; }
+/* Bali's heading face (Philosopher): weight 700, the accent words in its italic. */
+.recolour[data-dest-heading='philosopher'] :is(.whereTitle, .leadTitle, .tip h3, .why h3) { font-weight: 700; }
+.recolour[data-dest-heading='philosopher'] .leadTitle em { font-style: italic; }
+/* The Maldives' heading face (Tenor Sans): its one weight, 400, upright, never synthesised (the cover title too). */
+.recolour[data-dest-heading='tenor-sans'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .posterTitle, .heroPosterLow .posterTag) { font-weight: 400; font-synthesis: none; }
+/* Bhutan (Tenor Sans, wider than the serif): in the width ranges where a heading would take one more line than before it
+   is 2px smaller (the owner's limit) and keeps its line count (measured at 360–1920px against the serif). Keyed on the
+   page, as the Maldives share the face. */
+@media (min-width: 1279px), (min-width: 768px) and (max-width: 818.98px) {
+  .recolour[data-dest-page='bhutan'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
+}
+@media (max-width: 364.98px) {
+  .recolour[data-dest-page='bhutan'] :global(#best-time-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+}
+@media (min-width: 371px) and (max-width: 398.98px) {
+  .recolour[data-dest-page='bhutan'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+}
+@media (min-width: 488px) and (max-width: 532.98px) {
+  .recolour[data-dest-page='bhutan'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+}
+@media (min-width: 397px) and (max-width: 408.98px) {
+  .recolour[data-dest-page='bhutan'] .whereTitle { font-size: calc(1.35rem - 2px); }
+}
+@media (min-width: 768px) and (max-width: 806.98px) {
+  .recolour[data-dest-page='bhutan'] .tip h3 { font-size: 13px; }
+}
+.recolour .heroPosterFull .posterTag { letter-spacing: 0; }
+/* Singapore's heading face (Plus Jakarta Sans): 600, upright, letter-spacing -0.01em, the "new trips" box's title too. */
+.recolour[data-dest-heading='plus-jakarta-sans'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 600; letter-spacing: -.01em; }
+/* … a little wider than the serif, so a few headings would wrap onto one more line on phones; each is set at most 2px
+   smaller (the owner's limit) and keeps its line count: "Best time to visit Singapore", "Frequently asked questions"
+   and "Why book Singapore with AsiaTripKart" (2px), "New Singapore trips are being added" (2px), "Where you'll go" (1px). */
+@media (max-width: 759.98px) {
+  .recolour[data-dest-heading='plus-jakarta-sans'] :is(:global(#best-time-title), :global(#faq-title), :global(#why-title)) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+  .recolour[data-dest-heading='plus-jakarta-sans'] .empty h3 { font-size: calc(1.5rem - 2px); }
+  .recolour[data-dest-heading='plus-jakarta-sans'] .whereTitle { font-size: calc(1.35rem - 1px); }
+}
+/* Likewise "Let us help you decide" (it would take two lines at 1280px) and the best-time summary titles ("May – Oct:
+   hot with short showers" would take two lines around 900px): 2px and 1px smaller. */
+.recolour[data-dest-heading='plus-jakarta-sans'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
+.recolour[data-dest-heading='plus-jakarta-sans'] .tip h3 { font-size: 14px; }
+/* Sri Lanka's heading face (Outfit): 500, upright, -0.01em, at the serif's sizes. */
+.recolour[data-dest-heading='outfit'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .heroPosterLow .posterTag) { font-weight: 500; letter-spacing: -.01em; }
+/* Cambodia's heading face (Marcellus): its one weight, 400, upright, letter-spacing 0, never synthesised (the cover
+   title too). */
+.recolour[data-dest-heading='marcellus'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .posterBandTitle) { font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+/* … a little wider than the serif, so in a few width ranges a heading would take one more line than before; there it is
+   2px smaller (the owner's limit) and keeps its line count (measured at 360–1920px against the serif). */
+@media (min-width: 1279px) and (max-width: 1439.98px) {
+  .recolour[data-dest-heading='marcellus'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
+}
+@media (min-width: 370px) and (max-width: 379.98px) {
+  .recolour[data-dest-heading='marcellus'] :global(#best-time-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+}
+@media (min-width: 540px) and (max-width: 554.98px) {
+  .recolour[data-dest-heading='marcellus'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+}
+@media (min-width: 397px) and (max-width: 404.98px) {
+  .recolour[data-dest-heading='marcellus'] .whereTitle { font-size: calc(1.35rem - 2px); }
+}
+@media (min-width: 481px) and (max-width: 489.98px) {
+  .recolour[data-dest-heading='marcellus'] .empty h3 { font-size: calc(1.5rem - 2px); }
+}
+/* Kashmir's heading face (Jost): 500, upright, letter-spacing 0 (the phone title too). */
+.recolour[data-dest-heading='jost'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .heroPosterLow .posterTag) { font-weight: 500; letter-spacing: 0; }
+/* Bali's heading face (Poppins, the site's instance): 600, upright, letter-spacing 0, each about 8% smaller than before
+   (Poppins is wider than the Philosopher it replaces). The cover's name keeps Philosopher (low.sky). */
+.recolour[data-dest-heading='poppins'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 600; letter-spacing: 0; }
+.recolour[data-dest-heading='poppins'] .whereTitle { font-size: calc(1.35rem * .92); }
+.recolour[data-dest-heading='poppins'] .empty h3 { font-size: calc(1.5rem * .92); }
+.recolour[data-dest-heading='poppins'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92); }
+.recolour[data-dest-heading='poppins'] .tip h3 { font-size: calc(15px * .92); }
+.recolour[data-dest-heading='poppins'] .why h3 { font-size: calc(16px * .92); }
+/* … and on Bali's page 2px smaller still (the brief's limit) only where a heading would take one more line than before (measured 1px at
+   a time, 360-1920px): "Frequently asked questions" 383-393px, "Why book Bali…" 435-447px, the best-time titles at
+   768px, "Let us help you decide" 1262-1439px (the build block's title is in build.module.css). */
+@media (min-width: 383px) and (max-width: 393.98px) {
+  .recolour[data-dest-page='bali'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+}
+@media (min-width: 435px) and (max-width: 447.98px) {
+  .recolour[data-dest-page='bali'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+}
+@media (min-width: 768px) and (max-width: 768.98px) {
+  .recolour[data-dest-page='bali'] .tip h3 { font-size: calc(15px * .92 - 2px); }
+}
+@media (min-width: 1262px) and (max-width: 1439.98px) {
+  .recolour[data-dest-page='bali'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92 - 2px); }
+}
+/* Uzbekistan (Poppins too): 2px smaller still only where a heading would take one more line than before (measured 1px
+   at a time and on fresh pages): FAQs 371-393px, "Best time to visit…" 380-397px, "Where you'll go" 397-401px, "Why
+   book…" 555-581px, the third best-time title at 833-835px and the first at 902-921px, "Let us help you decide" 1279-1439px (the build
+   block's title is in build.module.css). */
+@media (min-width: 371px) and (max-width: 393.98px) {
+  .recolour[data-dest-page='uzbekistan'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+}
+@media (min-width: 380px) and (max-width: 397.98px) {
+  .recolour[data-dest-page='uzbekistan'] :global(#best-time-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+}
+@media (min-width: 397px) and (max-width: 401.98px) {
+  .recolour[data-dest-page='uzbekistan'] .whereTitle { font-size: calc(1.35rem * .92 - 2px); }
+}
+@media (min-width: 555px) and (max-width: 581.98px) {
+  .recolour[data-dest-page='uzbekistan'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+}
+@media (min-width: 833px) and (max-width: 835.98px) {
+  .recolour[data-dest-page='uzbekistan'] .tip:nth-child(3) h3 { font-size: calc(15px * .92 - 2px); }
+}
+@media (min-width: 902px) and (max-width: 921.98px) {
+  .recolour[data-dest-page='uzbekistan'] .tip:nth-child(1) h3 { font-size: calc(15px * .92 - 2px); }
+}
+@media (min-width: 1279px) and (max-width: 1439.98px) {
+  .recolour[data-dest-page='uzbekistan'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92 - 2px); }
+}
+/* … where "Where you'll go" would take one more line than with the serif (397–398px), 2px smaller (the owner's limit). */
+@media (min-width: 397px) and (max-width: 398.98px) {
+  .recolour[data-dest-heading='jost'] .whereTitle { font-size: calc(1.35rem - 2px); }
+  /* Vietnam (Jost too) keeps its size here: at its full size it wraps as it did before. */
+  .recolour[data-dest-page='vietnam'] .whereTitle { font-size: 1.35rem; }
+}
+/* Turkey's heading face (El Messiri): 600, upright, letter-spacing 0, about 6% larger than the serif (it looks small);
+   the phone title keeps its 30px. */
+.recolour[data-dest-heading='el-messiri'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .heroPosterLow .posterTag) { font-weight: 600; letter-spacing: 0; font-synthesis: none; }
+.recolour[data-dest-heading='el-messiri'] .whereTitle { font-size: calc(1.35rem * 1.06); }
+.recolour[data-dest-heading='el-messiri'] .empty h3 { font-size: calc(1.5rem * 1.06); }
+.recolour[data-dest-heading='el-messiri'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * 1.06); }
+.recolour[data-dest-heading='el-messiri'] .tip h3 { font-size: 16px; }
+.recolour[data-dest-heading='el-messiri'] .why h3 { font-size: 17px; }
+/* … back to the serif's size only where the larger size would take one more line than the serif (measured 1px at a time,
+   360–1920px): "Frequently asked questions", "Where you'll go", the empty-state title, "Why book Turkey…", the best-time
+   titles and "Let us help you decide" (the build block's title is in build.module.css). */
+@media (min-width: 371px) and (max-width: 384.98px) {
+  .recolour[data-dest-heading='el-messiri'] :global(#faq-title) { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); }
+}
+@media (min-width: 397px) and (max-width: 399.98px) {
+  .recolour[data-dest-heading='el-messiri'] .whereTitle { font-size: 1.35rem; }
+}
+@media (min-width: 445px) and (max-width: 451.98px) {
+  .recolour[data-dest-heading='el-messiri'] .empty h3 { font-size: 1.5rem; }
+}
+@media (min-width: 481px) and (max-width: 502.98px) {
+  .recolour[data-dest-heading='el-messiri'] :global(#why-title) { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); }
+}
+@media (min-width: 902px) and (max-width: 925.98px) {
+  .recolour[data-dest-heading='el-messiri'] .tip h3 { font-size: 15px; }
+}
+@media (min-width: 1279px) and (max-width: 1439.98px) {
+  .recolour[data-dest-heading='el-messiri'] .leadTitle { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); }
+}
+/* Nepal's heading face (Mukta): 600, upright, -0.005em (the cover title too, at clamp(20px, 2vw, 27px) on the bar). */
+.recolour[data-dest-heading='mukta'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .posterFrostTitle) { font-weight: 600; letter-spacing: -.005em; }
+@media (min-width: 760px) {
+  .recolour[data-dest-heading='mukta'] .posterFrostTitle { font-size: clamp(20px, 2vw, 27px); }
+}
+/* Malaysia's heading face (Lexend): 500, upright, -0.01em, each about 6% smaller than the serif (Lexend is wide). */
+.recolour[data-dest-heading='lexend'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 500; letter-spacing: -.01em; }
+.recolour[data-dest-heading='lexend'] .whereTitle { font-size: calc(1.35rem * .94); }
+.recolour[data-dest-heading='lexend'] .empty h3 { font-size: calc(1.5rem * .94); }
+/* … and 1px more where a heading would still wrap differently (the owner's limit is 2px): "Let us help you decide",
+   "Best time to visit Malaysia", "Frequently asked questions" (here) and the build block's title (build.module.css). */
+.recolour[data-dest-heading='lexend'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .94 - 1px); }
+.recolour[data-dest-heading='lexend'] :is(:global(#best-time-title), :global(#faq-title)) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .94 - 1px); }
+.recolour[data-dest-heading='lexend'] .tip h3 { font-size: 14px; }
+.recolour[data-dest-heading='lexend'] .why h3 { font-size: 15px; }
+/* theme.whiteAccent with theme.textPrimary (Malaysia): small primary-coloured text ("Read more", "Show all places", the
+   facts strip's labels) in the darker text shade; the best-time cards' left border in the primary; in "Let us help you
+   decide" the word "decide" white with a 2px underline, the intro in solid white (at 85% it fell below 4.5:1 on the
+   orange) and "Get a callback" white with accentInk text; the search bar's focus ring in the primary. */
+/* (The small-text part is keyed on theme.textPrimary, data-dest-text, so Sri Lanka shares it; the facts strip's and
+   "Why book" icons stay in the primary even where the heading accent words take another colour.) */
+.recolour[data-dest-text='dark'] :is(.moreBtn, .whereReset) { color: var(--dest-theme-text, var(--dest-theme-primary)); }
+.recolour[data-dest-text='dark'] .facts .fact dt { color: var(--dest-theme-text, var(--dest-theme-primary)); }
+.recolour[data-dest-text='dark'] :is(.fact svg, .whyIcon) { color: var(--dest-theme-primary); }
+.recolour[data-dest-accent='white'] .tip { border-left-color: var(--dest-theme-primary); }
+.recolour[data-dest-accent='white'] .leadTitle em { color: #fff; text-decoration: underline 2px; text-underline-offset: 5px; }
+.recolour[data-dest-text='dark'] .leadText p:not([class]) { color: #fff; }
+/* Sri Lanka (textPrimary, a gold accent): "Not sure which trip?" in the lighter gold of the build block's label
+   (at least 4.8:1 where it sits on the gradient). Malaysia keeps its white label (ui.module.css). */
+.recolour[data-dest-text='dark']:not([data-dest-accent='white']) .leadText p:first-child { color: color-mix(in srgb, var(--dest-theme-accent) 60%, #fff); }
+/* … with theme.highlight too (Uzbekistan): the label in the highlight, as the build block's, so it reads at 4.5:1 or more. */
+.recolour[data-dest-text='dark'][data-dest-highlight] .leadText p:first-child { color: var(--dest-theme-highlight); }
+.recolour[data-dest-accent='white'] .leadBtn { background: #fff; color: var(--dest-theme-accent-ink); }
+.recolour[data-dest-accent='white'] .leadBtn:hover { background: var(--dest-theme-tint); }
+/* theme.highlight (Kashmir): "decide" and "Not sure which trip?" in the pale highlight colour, no underline. */
+.recolour[data-dest-highlight] .leadTitle em { color: var(--dest-theme-highlight); text-decoration: none; }
+/* theme.accentFill (South Korea): "Let us help you decide"'s button and the place-count pills in the deeper accent with
+   accentInk (white) text, the button darker on hover; theme.headingWords: the callback dialog's "Planning <name>?" word. */
+.recolour[data-dest-fill] .leadBtn { background: var(--dest-theme-accent-fill); color: var(--dest-theme-accent-ink); }
+.recolour[data-dest-fill] .leadBtn:hover { background: color-mix(in srgb, var(--dest-theme-accent-fill) 88%, #000); }
+/* … and its keyboard focus ring in white, as the button sits on the dark block (the primary ring would not show). */
+.recolour[data-dest-fill] .leadBtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.recolour[data-dest-fill] .placeCount { background: var(--dest-theme-accent-fill); color: var(--dest-theme-accent-ink); }
+[data-dest-words] .cbTitle em { color: var(--dest-heading-words); }
+.recolour[data-dest-accent='white'] .search:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--dest-theme-primary) 45%, transparent); }
+/* theme.emptyInTintLine (Singapore): the "new trips" / no-results box's dashed border in the tint line. */
+.recolour[data-dest-empty='tint-line'] .empty { border-color: var(--dest-theme-tint-line); }
+/* theme.factsInPrimary (Bali): the facts strip's labels in the primary, its border in the tint line. */
+.recolour[data-dest-facts='primary'] .facts { border-color: var(--dest-theme-tint-line); }
+.recolour[data-dest-facts='primary'] .fact dt { color: var(--dest-theme-primary); }
+/* Vietnam's heading face (Be Vietnam Pro) is a little wider than the serif: two headings would wrap onto a second line
+   ("Let us help you decide" in the help block, "Frequently asked questions" on phones), so they are set 2px smaller
+   (the owner's limit) and keep their one line. */
+.recolour[data-dest-heading='be-vietnam-pro'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
+.recolour[data-dest-heading='be-vietnam-pro'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+/* "Let us help you decide" as its own pale panel after "Why book" (Results.tsx LeadCard panel). */
+.helpWrap { padding-block: clamp(48px, 6vw, 88px) 0; }
+.helpPanel {
+  display: grid; gap: 20px; padding: clamp(22px, 3vw, 30px); border-radius: 20px;
+  background: var(--dest-theme-tint, var(--brand-primary-50)); border: 1px solid color-mix(in srgb, var(--dest-theme-accent, var(--brand-gold)) 45%, #fff);
+}
+@media (min-width: 768px) { .helpPanel { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 32px; } }
+.helpPanel .leadTitle { color: rgb(var(--ink-900-rgb)); }
+.helpPanel .leadTitle em { color: var(--brand-primary-800); }
+.helpPanel .leadText p { color: var(--ink-600); }
+.helpPanel .leadText p:first-child { color: var(--dest-accent, var(--brand-primary)); }
+.helpPanel .leadDone { color: var(--success-text); }
+
+/* ── "One country, four seasons" (Sections.tsx Seasons) ── */
+.seasonsWrap { position: relative; display: grid; gap: 28px; }
+@media (min-width: 1024px) { .seasonsWrap { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; } }
+/* Compact arch cards (SeasonCards.tsx), the season's clip filling each one. The ring (a 3px page-colour gap, then a
+   3px ring in the season colour) is a box-shadow, so the grid and list padding leave room for it. */
+.seasons { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; margin: 0; padding: 6px; list-style: none; }
+@media (min-width: 640px) { .seasons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.seasonCard {
+  position: relative; isolation: isolate; display: grid; align-content: end; justify-items: center; height: 190px; padding: 0 10px 16px;
+  overflow: hidden; border-radius: 999px 999px 16px 16px; text-align: center; color: #fff;
+  /* Only until the poster photo has loaded: a neutral placeholder (the photo, then the clip, cover it). */
+  background: #E4DED3;
+  box-shadow: 0 0 0 3px var(--surface-warm), 0 0 0 6px var(--ring), 0 18px 28px -20px rgb(8 37 82 / .6);
+}
+@media (min-width: 640px) { .seasonCard { height: 230px; } }
+.seasonCard::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(8 37 82 / 0) 25%, rgb(8 37 82 / .92) 100%); }
+/* The clip's first frame as a photo, always at the bottom: whatever the videos do, the card shows a picture.
+   Same box, fit and crop as the videos, so a video fading in over it lines up exactly. */
+.seasonPoster { z-index: -4; object-fit: cover; object-position: center; pointer-events: none; }
+/* Decorative clip: no controls, no icon (also none from the browser if autoplay is blocked); fades in once it has
+   painted a frame. The looping pair (SeasonCards.tsx LoopingClip): the pass fading in sits on top; the fade takes
+   1s (FADE_MS). */
+.seasonVideo {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center;
+  opacity: 0; transition: opacity 1s var(--ease-standard); pointer-events: none;
+}
+.seasonVideo[data-show] { opacity: 1; }
+.seasonVideo:not([data-front]) { z-index: -3; }
+.seasonVideo::-webkit-media-controls, .seasonVideo::-webkit-media-controls-start-playback-button,
+.seasonVideo::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+.seasonBadge {
+  position: absolute; top: 22px; left: 50%; display: grid; place-items: center; width: 38px; height: 38px; translate: -50% 0;
+  border-radius: 50%; background: #fff; color: var(--ci); font: 600 19px/1 var(--dest-font-jp, serif); box-shadow: 0 4px 10px -4px rgb(8 37 82 / .45);
+}
+.seasonCopy { display: grid; justify-items: center; gap: 3px; text-shadow: 0 1px 8px rgb(8 37 82 / .55); }
+.themed .seasonCopy h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.2; color: #fff; }
+.seasonCopy b { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.seasonCopy small { font-size: 12.5px; line-height: 1.4; }
+.seasonCard:focus-visible { outline: 2px solid #0F2A5C; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .seasonVideo { transition: none; } }
+
+/* Text reveal. Mouse and trackpad (hover: hover, pointer: fine): the card shows only its clip and badge; on hover
+   (after 60ms, so a cursor crossing the row reveals nothing) or keyboard focus, the gradient fades in, the card lifts
+   4px and the text rises from below the bottom edge, its lines staggered (0, 60, 120ms). Leaving reverses it in
+   260ms with no stagger. The text only moves and fades: it stays in the page for screen readers. */
+@media (hover: hover) and (pointer: fine) {
+  .seasonCard { transition: translate 260ms cubic-bezier(.2, .8, .2, 1); }
+  .seasonCard::after { background: linear-gradient(180deg, rgb(8 37 82 / 0) 30%, rgb(8 37 82 / .92) 100%); opacity: 0; transition: opacity 260ms ease; }
+  .seasonCopy { translate: 0 calc(100% + 16px); opacity: 0; transition: translate 260ms cubic-bezier(.2, .8, .2, 1), opacity 260ms ease; }
+  .seasonCopy > * { translate: 0 16px; opacity: 0; transition: translate 260ms cubic-bezier(.2, .8, .2, 1), opacity 260ms ease; }
+
+  .seasonCard:is(:hover, :focus-visible) { translate: 0 -4px; transition-duration: 380ms; }
+  .seasonCard:is(:hover, :focus-visible)::after { opacity: 1; transition-duration: 300ms; }
+  .seasonCard:is(:hover, :focus-visible) .seasonCopy { translate: none; opacity: 1; transition-duration: 380ms; }
+  .seasonCard:is(:hover, :focus-visible) .seasonCopy > * { translate: none; opacity: 1; transition-duration: 380ms; }
+  .seasonCard:is(:hover, :focus-visible) .seasonCopy > :nth-child(2) { transition-delay: 60ms; }
+  .seasonCard:is(:hover, :focus-visible) .seasonCopy > :nth-child(3) { transition-delay: 120ms; }
+  /* Hover waits 60ms before anything moves; keyboard focus doesn't. */
+  .seasonCard:hover, .seasonCard:hover::after, .seasonCard:hover .seasonCopy, .seasonCard:hover .seasonCopy > :first-child { transition-delay: 60ms; }
+  .seasonCard:hover .seasonCopy > :nth-child(2) { transition-delay: 120ms; }
+  .seasonCard:hover .seasonCopy > :nth-child(3) { transition-delay: 180ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seasonCard, .seasonCard:is(:hover, :focus-visible), .seasonCopy, .seasonCopy > * { translate: none; }
+    .seasonCard::after, .seasonCopy, .seasonCopy > * { transition: opacity 150ms linear; }
+  }
+}
+
+/* Touch screens: no hover, so the text always shows (as before). The first time the cards come into view,
+   SeasonCards sets data-rise on the list and the text rises once on each card, 100ms apart. */
+@keyframes seasonRise { from { translate: 0 calc(100% + 16px); opacity: 0; } }
+@keyframes seasonFade { from { opacity: 0; } }
+.seasons[data-rise] .seasonCopy { animation: seasonRise 380ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 100ms); }
+@media (prefers-reduced-motion: reduce) { .seasons[data-rise] .seasonCopy { animation-name: seasonFade; animation-duration: 150ms; } }
+
+/* ── "Best-loved places" (PlaceTiles.tsx): arch tiles, a white ring with a thin accent outline ── */
+.placeTiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; margin: 22px 0 0; padding: 4px; list-style: none; }
+@media (min-width: 640px) { .placeTiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .placeTiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.place {
+  position: relative; isolation: isolate; display: grid; align-content: end; justify-items: center; height: 200px; padding: 0 10px 16px;
+  overflow: hidden; border-radius: 999px 999px 14px 14px; text-align: center; color: #fff; background: var(--brand-primary-800);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--dest-theme-accent, var(--brand-gold)), 0 20px 30px -22px rgb(5 41 67 / .6);
+}
+@media (min-width: 1024px) { .place { height: 250px; } }
+.place img { z-index: -2; object-fit: cover; }
+.place::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brand-primary-800) 35%, transparent), color-mix(in srgb, var(--brand-primary-800) 20%, transparent) 35%, color-mix(in srgb, var(--brand-primary) 95%, transparent));
+}
+.placeNative { position: absolute; top: 30px; left: 0; right: 0; font: 600 30px/1 var(--dest-font-jp, serif); text-shadow: 0 2px 14px rgb(8 37 82 / .7); }
+.place b { font-size: 19px; font-weight: 700; line-height: 1.2; }
+.place small { margin-top: 3px; font-size: 12px; line-height: 1.4; opacity: .92; }
+.placeLink { transition: transform .3s var(--ease-standard); }
+.placeLink:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 6px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .placeLink:hover { transform: translateY(-4px); } }
+
+/* A themed page has its trips straight under the facts strip: a jump to #results lands the section's top just under the
+   header (its own top padding leaves room for the section bar), so the facts strip has scrolled away and the bar shows. */
+.themed :global(#results) { scroll-margin-top: calc(var(--header-sticky-h) - 2px); }
+@media (min-width: 1024px) { .themed :global(#results) { scroll-margin-top: calc(var(--header-h) - 2px); } }
+
+/* ── Dubai look (theme.ornament 'star', theme.headingFont, theme.cover; data/destinations/dubai.ts) ─────────────────
+   Everything here is scoped to the themed wrapper's data attributes, so Japan and every other page are untouched. */
+/* Headings in the heading face (Reem Kufi): weight 600, upright, accent words keep their colour. */
+.themed[data-dest-heading] :is(h2, h3) { font-weight: 600; letter-spacing: 0; }
+.themed[data-dest-heading] :is(h2, h3) em { font-style: normal; }
+/* Text on the pale tint uses the theme's dark shade (the primary is under 4.5:1 there). */
+.themed[data-dest-ornament] .chip span { color: var(--dest-theme-primary-dark); }
+.themed[data-dest-ornament] .chipOn span { color: #fff; }
+.themed[data-dest-ornament] .popBtnOn:hover { color: var(--dest-theme-primary-dark); }
+/* "Best time" summary cards: a thin line border with the primary along the left, the title in ink. */
+.themed[data-dest-ornament] .tip { border: 1px solid var(--line); border-left: 3px solid var(--dest-theme-primary); }
+.themed[data-dest-ornament] .tip h3 { color: rgb(var(--ink-900-rgb)); }
+/* Facts strip: white card with a tint-line border, labels in the primary. From 760px it overlaps the cover's bottom
+   edge with the shared rule (.facts, margin-top -32px) and keeps the shared card shadow, exactly as on Japan; phones
+   keep the soft blue shadow under the cover. */
+.themed[data-dest-ornament] .facts { border-color: var(--dest-theme-tint-line); }
+@media (max-width: 759.98px) { .themed[data-dest-ornament] .facts { box-shadow: 0 18px 32px -24px rgb(7 60 130 / .4); } }
+.themed[data-dest-ornament] .fact dt { color: var(--dest-theme-primary); }
+/* "Let us help you decide" (Results.tsx LeadCard as a block): the blue block (below), a gold eyebrow and heading
+   word, and the gold button with dark text. */
+.themed[data-dest-ornament] .lead { background-color: var(--dest-theme-primary); box-shadow: 0 20px 34px -24px rgb(7 40 90 / .55); }
+.themed[data-dest-ornament] .lead .leadTitle em { font-style: normal; color: var(--dest-theme-accent); }
+.themed[data-dest-ornament] .lead .leadText p { color: rgb(255 255 255 / .92); }
+.themed[data-dest-ornament] .leadBtn { background: var(--dest-theme-accent); color: var(--dest-theme-accent-ink); }
+.themed[data-dest-ornament] .leadBtn:hover { background: var(--dest-cta-hover); }
+
+/* fit 'poster', full (ListingHero; Dubai, Thailand): the whole picture edge to edge at the page's full width, the cover
+   its own shape (--poster-r, width ÷ height), next/image fill + object-fit cover. While it loads, the picture's sky
+   colour shows, never a blank block. No blur, no side fill, nothing stretched. A destination's own values come in as
+   CSS variables (ListingHero, hero.poster); each defaults to Dubai's: --cover-bg (loading colour), --cover-cut (room
+   left under the cover on a short window), --cover-pos (where the picture sits when that cuts it: Dubai the top),
+   --cover-col-bottom (the column's bottom edge), --cover-shade-from / --cover-shade / --cover-shade-at
+   (the bottom shade's top and foot colours and where it starts), --cover-block (the phones' block), --cover-accent
+   ("& trips"). */
+.heroPosterFull { min-height: 0; height: auto; padding: 0; aspect-ratio: var(--poster-r); background: var(--cover-bg, #7DBDF5); }
+.posterWhole { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.posterWholeImg { object-fit: cover; object-position: var(--cover-pos, center top); }
+/* hero.poster.tip (Thailand): the photo wrapper is a size container, so --cover-pos can place the picture from its
+   drawn height (100cqw / ratio) and the cover's (100cqh). */
+.heroPosterTip .posterWhole { container-type: size; }
+/* Breadcrumb: top left on the picture, small and white with a soft dark-blue shadow. */
+.heroPosterFull .posterCrumbs { top: 12px; }
+.heroPosterFull .posterCrumbs .crumbs ol { color: #fff; font-size: 12px; font-weight: 500; text-shadow: 0 1px 6px rgb(4 40 90 / .9), 0 0 2px rgb(4 40 90 / .8); }
+.heroPosterFull .posterCrumbs .crumbs a { color: #fff; }
+/* The column (tagline, search bar, buttons) over the water: centred, at most 640px wide, 9px between its rows. Its
+   bottom edge is 50px above the cover's bottom: the facts strip's 32px overlap plus 18px of clear space above it.
+   Behind it only a soft shade over the cover's lowest 38%, so nothing covers the word or the sky. */
+.heroPosterFull .posterBox { top: auto; bottom: var(--cover-col-bottom, calc(32px + 18px)); gap: 9px; width: min(640px, calc(100% - 32px)); }
+.heroPosterFull .posterBox::before { display: none; }
+.posterWhole::after { content: ''; position: absolute; inset: var(--cover-shade-at, 62%) 0 0; background: linear-gradient(180deg, var(--cover-shade-from, rgb(4 40 90 / 0)), var(--cover-shade, rgb(4 40 90 / .5))); pointer-events: none; }
+/* --tag-text-shadow (hero.poster.tagShadow): a destination's own tagline shadow (Thailand: tighter, over bright water). */
+.heroPosterFull .posterTag { font-weight: 600; font-size: clamp(17px, 2vw, 27px); line-height: 1.2; letter-spacing: .01em; text-shadow: var(--tag-text-shadow, 0 2px 14px rgb(4 40 90 / .75)); }
+.heroPosterFull .posterTag em { font-style: normal; color: var(--cover-accent, var(--dest-theme-accent, var(--brand-gold))); }
+/* The tagline crosses the poster's bright sunset sky, where white and gold read at only 1–2.4:1 over the bottom shade:
+   a soft dark-blue patch just behind its one line (feathered on every side, no blur) lifts it over 3:1, the large-text
+   minimum. Desktop only: on phones the tagline sits on the blue block. */
+.heroPosterFull .posterTag { position: relative; isolation: isolate; padding-inline: 14px; }
+.heroPosterFull .posterTag::before {
+  content: ''; position: absolute; inset: calc(-1 * var(--tag-pad, 8px)) -30px; z-index: -1; pointer-events: none; background: rgb(var(--tag-rgb, 4 40 90) / var(--tag-shade, .72));
+  -webkit-mask: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent), linear-gradient(180deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent), linear-gradient(180deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  mask-composite: intersect;
+}
+.heroPosterFull .search { min-height: 50px; height: 50px; padding: 4px 5px 4px 50px; border: 1px solid var(--dest-theme-tint-line, var(--line)); box-shadow: 0 20px 40px -18px rgb(5 25 50 / .7); }
+.heroPosterFull .searchInput { height: 42px; }
+.heroPosterFull .searchGo { min-height: 40px; }
+.heroPosterFull .heroActions { gap: 10px; margin: 0; }
+.heroPosterFull .heroBtn { min-height: 42px; height: 42px; padding-inline: 20px; }
+/* "View all journeys" in the sunset gold with dark text; "Help me plan my trip" white with a primary outline. */
+.heroPosterFull .heroBtnPrimary { background: var(--dest-theme-accent, var(--brand-gold)); color: var(--dest-theme-accent-ink, rgb(var(--ink-900-rgb))); box-shadow: 0 8px 16px -8px rgb(255 170 40 / .8); }
+.heroPosterFull .heroBtnPrimary:hover { background: var(--dest-cta-hover, var(--brand-gold)); }
+.heroPosterFull .heroBtnGhost { border-color: var(--dest-theme-primary, #fff); background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: inset 0 0 0 .5px var(--dest-theme-primary, #fff); }
+/* hero.poster.lightButtons (Thailand): "View all journeys" is a white pill with dark text too, like the second button. */
+.heroPosterLight .heroBtnPrimary { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
+.heroPosterLight .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
+/* … and the second button keeps its white outline even under a page theme (Thailand). */
+.heroPosterLight .heroBtnGhost { border-color: #fff; box-shadow: none; }
+/* Desktop and tablet (760px and wider): a window too short for the whole poster (cover taller than the window minus the
+   header and 40px) caps the cover at that height; the picture, top-anchored, is cut at the bottom (the water) only. */
+@media (min-width: 760px) {
+  .heroPosterFull { max-height: calc(100svh - var(--header-sticky-h) - var(--cover-cut, 40px)); }
+}
+@media (min-width: 1024px) {
+  .heroPosterFull { max-height: calc(100svh - var(--header-h) - var(--cover-cut, 40px)); }
+}
+/* A very short window (Thailand's tip-anchored cover): the tagline gets smaller and the column's gaps tighten, so it
+   climbs as little as it can over the temple. */
+@media (min-width: 760px) and (max-height: 700px) {
+  .heroPosterTip .posterBox { gap: 6px; }
+  .heroPosterTip .posterTag { font-size: clamp(16px, 1.5vw, 21px); }
+}
+/* hero.poster.firstScreen (Thailand), desktop and tablet: the cover and the facts strip in one block (ListingHero's
+   section, then #th-facts; app/destinations/[destination]/page.tsx wraps them) that ends exactly at the bottom of the
+   first screen: at most the window's height less the site header's own height (the same tokens that reserve the fixed
+   header's room above the page: --header-sticky-h below 1024px, --header-h from 1024px), never less than 560px (a very
+   short window then scrolls to the strip). A column: the cover first, at its natural height (full width ÷ the photo's
+   ratio, never taller), shrinking to whatever the strip leaves (min-height 0); the strip after it at its own height,
+   overlapping the cover by its usual 32px. Pure CSS from known sizes, so the block has its height before the photo
+   arrives. The cover's own cap (window − header − cut) gives way to the block's. */
+@media (min-width: 760px) {
+  .firstScreen { display: flex; flex-direction: column; max-height: max(560px, calc(100svh - var(--header-sticky-h))); }
+  .firstScreen > .heroPosterFull { flex: 0 1 auto; min-height: 0; max-height: none; }
+  .firstScreen > :global(#th-facts) { flex: none; }
+}
+@media (min-width: 1024px) {
+  .firstScreen { max-height: max(560px, calc(100svh - var(--header-h))); }
+}
+/* firstScreen with a column of its own (Vietnam's centreCol, Bali's leftCol): on a window too short for the whole
+   column, the description goes first, so the label, title, search bar and buttons keep clear of the facts strip. */
+@media (min-width: 760px) and (max-height: 700px) {
+  .firstScreen > :is(.heroPosterMid, .heroPosterLeft) .posterIntro { display: none; }
+}
+/* … except where leftCol.stack puts the column in a block under the whole photo (Bali, 760–1279px): there the cover
+   and the strip stay as before, two plain blocks one after the other (the stacked cover cannot shrink to one screen). */
+@media (min-width: 760px) and (max-width: 1279.98px) {
+  .firstScreen:has(> .heroPosterLeftStack) { display: block; max-height: none; }
+  .firstScreen > .heroPosterLeftStack .posterIntro { display: block; }
+}
+/* hero.poster.fillScreen (Vietnam), desktop and tablet: the same block, as grid rows "1fr auto", exactly the window
+   less the header (min-height, so on a very short window it grows to keep the cover at 480px and scrolls a little). The
+   cover takes the 1fr row at any shape (no aspect-ratio), the photo cropped by --cover-pos; the facts strip is the auto
+   row, overlapping the cover by its usual 32px (.facts margin-top), its bottom edge at the bottom of the window. */
+@media (min-width: 760px) {
+  .firstScreen:has(> .heroPosterFill) { display: grid; grid-template-rows: 1fr auto; max-height: none; min-height: calc(100svh - var(--header-sticky-h)); }
+  .firstScreen > .heroPosterFill { aspect-ratio: auto; min-height: 480px; max-height: none; }
+}
+@media (min-width: 1024px) {
+  .firstScreen:has(> .heroPosterFill) { min-height: calc(100svh - var(--header-h)); }
+}
+/* Vietnam's cover options (hero.poster; ListingHero adds the classes, each only when set):
+   - heroPosterUncut (whole): the cover keeps the photo's own shape at the page's full width with no height cap, so the
+     whole photo shows, uncropped (desktop and tablet; phones already show it whole).
+   - --cover-col-bottom as a % (colBottomShare) puts the column's bottom edge at that share of the cover's height; its
+     width and gap come from --cover-col-w / --cover-col-gap (heroPosterCol, desktop and tablet).
+   - heroPosterGlow: no bottom shade; behind the column one soft ellipse only (--cover-glow), reaching --cover-glow-inset
+     beyond it (closest-side: it fades to nothing at its own edges). No text shadow (tagShadow 'none').
+   - heroPosterTitle: the tagline is the visible H1, on one line, clamp(24px, 2.6vw, 34px), in the heading face.
+   - heroPosterLeftSm: phones, the block under the photo is left aligned. */
+@media (min-width: 760px) {
+  .heroPosterCol .posterBox { width: min(var(--cover-col-w, 640px), calc(100% - 32px)); gap: var(--cover-col-gap, 9px); }
+  .heroPosterUncut { max-height: none !important; }
+  .heroPosterGlow .posterWhole::after { display: none; }
+  .heroPosterGlow .posterBox::before {
+    display: block; content: ''; position: absolute; inset: var(--cover-glow-inset); z-index: -1; pointer-events: none;
+    background: var(--cover-glow);
+  }
+  .heroPosterTitle .posterTag { margin: 0; white-space: nowrap; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; font-style: normal; }
+}
+.heroPosterTitle .posterTag em { font-style: normal; }
+@media (max-width: 759.98px) {
+  /* The title on the block: one line on a 390px phone (the shared phone tagline rule sets 15px; this wins). */
+  .heroPosterFull.heroPosterTitle .posterTag { margin: 0; font-size: clamp(18px, 5.2vw, 22px); font-weight: 600; }
+  .heroPosterLeftSm .posterBox { justify-items: start; text-align: left; }
+  .heroPosterLeftSm .posterBox .heroActions { justify-content: flex-start; }
+}
+/* hero.poster.colCenter (Thailand), desktop and tablet: the column (same width, gaps and content) centred vertically at
+   --cover-col-centre, a share of the cover's height, so it holds at every window size. Clamped so it always keeps 24px
+   clear of the breadcrumb (which ends about 29px down: 29 + 24 + 71, half the column's tallest height, = 124px) and
+   of the facts strip (which overlaps the cover's last 32px: 32 + 24 + 71 = 127px). No bottom shade; behind the column
+   only one soft ellipse, 760 × 260px, centred on it (closest-side: it fades to nothing at its own edges). */
+@media (min-width: 760px) {
+  .heroPosterCentre .posterBox { top: clamp(124px, var(--cover-col-centre), 100% - 127px); bottom: auto; transform: translate(-50%, -50%); }
+  .heroPosterCentre .posterBox::before {
+    display: block; content: ''; inset: auto; left: 50%; top: 50%; width: 760px; height: 260px; transform: translate(-50%, -50%);
+    z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(3, 40, 40, .38), rgba(3, 40, 40, 0));
+  }
+  .heroPosterCentre .posterWhole::after { display: none; }
+}
+/* Phones (below 760px): the whole poster on top at its own shape with nothing on it; under it, a block in the primary
+   blue (primary → primaryDark) with the tagline, the search bar and the two buttons, centred; then the facts strip. */
+@media (max-width: 759.98px) {
+  .heroPosterFull { aspect-ratio: auto; height: auto; padding: 0; background: none; }
+  .heroPosterFull .posterWhole { position: relative; inset: auto; aspect-ratio: var(--poster-r); background: var(--cover-bg, #7DBDF5); }
+  .posterWhole::after { display: none; }
+  .heroPosterFull .posterCrumbs { display: none; }
+  .heroPosterFull .posterBox {
+    position: relative; left: auto; top: auto; bottom: auto; z-index: 1; width: auto; transform: none; gap: 8px;
+    padding: 16px 16px 20px; background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary, #0A4796), var(--dest-theme-primary-dark, #06336E)));
+  }
+  .heroPosterFull .posterTag { font-size: 15px; text-shadow: none; padding-inline: 0; }
+  .heroPosterFull .posterTag::before { display: none; }
+  .heroPosterFull .search { min-height: 48px; height: 48px; }
+  .heroPosterFull .searchInput { height: 40px; }
+  .heroPosterFull .heroActions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .heroPosterFull + :global(#th-facts) .facts { margin-top: 14px; }
+}
+
+/* hero.poster.layer (Vietnam), desktop and tablet: one flat colour over the whole photo (--cover-layer) in place of the
+   bottom shade (it also wins over heroPosterGlow, which turns that shade off), and no text shadow on the cover's letters
+   (the breadcrumb included). Phones: nothing on the photo (the shared phone rules hide the shade and the breadcrumb).
+   hero.poster.caption: the photo's caption at the bottom right, 46px above the cover's bottom edge, in plain white. */
+@media (min-width: 760px) {
+  .heroPosterLayer .posterWhole::after { display: block; inset: 0; background: var(--cover-layer); }
+  .heroPosterLayer .posterCrumbs .crumbs ol { text-shadow: none; }
+  .heroPosterCaptioned .heroCredit { bottom: 46px; font-size: 11.5px; font-weight: 500; color: var(--caption-ink, #fff); text-shadow: none; }
+}
+
+/* hero.poster.centreCol (Vietnam; ListingHero adds .heroPosterMid), desktop and tablet: one centred column, its top at
+   --cover-col-top (a share of the cover's height), at most --cover-col-w wide, 12px between its rows, all text centred
+   and white with no shadow: the region label in the accent; the H1 as the name on its own line (700, 50–78px) and
+   "tours & trips <year>" 8px under it (500, 19–25px, "& trips" in the accent); the intro; the search bar at the column's
+   full width; the two buttons as white pills (lightButtons). Behind it the one soft ellipse (heroPosterGlow).
+   Phones keep their block exactly as before: the H1 on one line, the search bar and the buttons (no label, no intro). */
+.posterTagName, .posterTagSub { display: block; }
+@media (min-width: 760px) {
+  .heroPosterMid .posterBox { top: var(--cover-col-top, 22%); bottom: auto; gap: 12px; width: min(var(--cover-col-w, 620px), calc(100% - 32px)); }
+  .heroPosterMid .posterKicker { color: var(--dest-theme-accent, var(--brand-gold)); letter-spacing: .22em; }
+  .heroPosterMid .posterTag { padding-inline: 0; }
+  .heroPosterMid .posterTag::before { display: none; }
+  .heroPosterMid .posterTagName { font-weight: 700; font-size: clamp(50px, 5.6vw, 78px); line-height: 1; letter-spacing: -0.01em; }
+  .heroPosterMid .posterTagSub { margin-top: 8px; font-weight: 500; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.2; letter-spacing: 0; }
+  .heroPosterMid .posterIntro { max-width: none; font-size: 13.5px; line-height: 1.6; color: #fff; }
+}
+@media (max-width: 759.98px) {
+  .heroPosterMid .posterKicker, .heroPosterMid .posterIntro { display: none; }
+  .heroPosterMid :is(.posterTagName, .posterTagSub) { display: inline; }
+}
+
+/* hero.poster.leftCol (ListingHero adds .heroPosterLeft; Bali, Maldives): nothing laid over the photo (no shade, no
+   glow, no text shadow) and one left-aligned column: the region label, the H1, the intro (or the destination's short
+   hero line, config.heroLine), the search bar (at most 440px) and the two buttons.
+   - From 760px wide: the column in dark text on the photo's bright sky, at the container's left edge, its top at
+     --cover-col-top (a share of the cover's height), at most --cover-col-w wide, 14px between its rows. "View all
+     journeys" in the primary, "Help me plan my trip" white with a tint-line border.
+   - Phones: the photo alone at its own shape, the column under it in the primary block (--cover-block), in white,
+     both buttons white pills.
+   - Colours of the label, title, accent words, intro and breadcrumb: --col-* (leftCol.colors); without them Bali's
+     (primary label, primaryDark title, terracotta italic accent words, ink intro and breadcrumb).
+   - leftCol.pageEdge (Bali), from 1440px: the column and the breadcrumb 32px from the page's left edge (the owner's
+     choice: at the container's edge it crossed the side shrine).
+   - leftCol.stack 1280 (Bali), 760–1279px: the phones' arrangement (there the column would touch or cross the side
+     shrine; owner's choice); the facts strip overlaps the block's bottom edge by its usual 32px.
+   - leftCol.split (Maldives): the H1 as the name on its own large line, then "tours & trips <year>". */
+.posterKicker { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--col-kicker, var(--dest-theme-primary, #14596B)); }
+.posterTitle {
+  margin: 0; font-family: var(--font-display); font-weight: var(--col-title-weight, 700); font-size: clamp(34px, 3.9vw, 54px); line-height: 1.04;
+  letter-spacing: -0.01em; color: var(--col-title, var(--dest-theme-primary-dark, #0D3F4D));
+}
+/* Exactly two lines (Bali: "Bali tours & trips" / year), even where the column is narrower than the first line. */
+.posterTitle span { display: block; white-space: nowrap; }
+/* The accent words: Bali italic, in the terracotta of the shrine's brick walls (used only there). */
+.posterTitle em { font-style: var(--col-accent-style, italic); color: var(--col-accent, #B4551A); }
+.posterIntro { margin: 0; max-width: var(--col-text-w, 44ch); font-size: 14px; line-height: 1.65; color: var(--col-text, var(--ink-900, #17282D)); }
+/* leftCol.split (Maldives): the name, then "tours & trips <year>" 8px under it in the same face. */
+.posterTitleName { font-size: clamp(60px, 6.4vw, 88px); line-height: .92; }
+.posterTitleSub { margin-top: 8px; font-size: clamp(20px, 2.05vw, 28px); line-height: 1.25; letter-spacing: 0; }
+@media (min-width: 760px) {
+  .heroPosterLeft .posterWhole::after { display: none; }
+  .heroPosterLeft .posterCrumbs .crumbs ol { color: var(--col-crumbs, var(--ink-900, #17282D)); text-shadow: none; }
+  .heroPosterLeft .posterCrumbs .crumbs a { color: var(--col-crumbs, var(--ink-900, #17282D)); }
+  .heroPosterLeft .posterBox {
+    left: 0; right: 0; top: var(--cover-col-top, 24%); bottom: auto; width: 100%; transform: none;
+    grid-template-columns: minmax(0, var(--cover-col-w, 480px)); justify-items: start; align-content: start; gap: 14px; text-align: left;
+  }
+  .heroPosterLeft .search { width: 100%; max-width: 440px; border: 1px solid var(--dest-theme-tint-line, #CDE2E6); box-shadow: 0 14px 28px -18px rgba(10, 40, 50, .45); }
+  /* Side by side even where the column is narrower than the two buttons together. */
+  .heroPosterLeft .heroActions { justify-content: flex-start; flex-wrap: nowrap; width: max-content; }
+  .heroPosterLeft .heroBtnPrimary { border: 1px solid transparent; background: var(--dest-theme-primary, #14596B); color: #fff; box-shadow: none; }
+  .heroPosterLeft .heroBtnPrimary:hover { background: var(--dest-theme-primary-dark, #0D3F4D); }
+  .heroPosterLeft .heroBtnGhost { border: 1px solid var(--dest-theme-tint-line, #CDE2E6); background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeft .heroBtnGhost:hover { background: var(--dest-theme-tint, #EEF6F7); }
+  /* The buttons sit on the pale sky: a visible ring in the primary instead of the white one. */
+  .heroPosterLeft .heroBtn:focus-visible { outline-color: var(--dest-theme-primary, #14596B); }
+}
+@media (min-width: 1440px) {
+  .heroPosterLeftPage .posterCrumbs { max-width: none; padding-inline: 32px; }
+  .heroPosterLeftPage .posterBox { max-width: none; padding-inline: 32px; }
+}
+/* leftCol.stack 1280, 760–1279px: the photo, then the block (the phones' arrangement, at the container's padding: 16px,
+   32px from 1024px), its text in white and both buttons white pills. */
+@media (min-width: 760px) and (max-width: 1279.98px) {
+  .heroPosterLeftStack { aspect-ratio: auto; height: auto; max-height: none; padding: 0; background: none; }
+  .heroPosterLeftStack .posterWhole { position: relative; inset: auto; aspect-ratio: var(--poster-r); background: var(--cover-bg, #BFDCE6); }
+  .heroPosterLeftStack .posterBox {
+    position: relative; left: auto; right: auto; top: auto; bottom: auto; z-index: 1; width: 100%; max-width: none; transform: none;
+    grid-template-columns: minmax(0, 560px); padding: 28px 16px calc(32px + 28px);
+    background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary, #14596B), var(--dest-theme-primary-dark, #0D3F4D)));
+  }
+  .heroPosterLeftStack .posterKicker, .heroPosterLeftStack .posterTitle, .heroPosterLeftStack .posterIntro { color: #fff; }
+  .heroPosterLeftStack .posterTitle em { color: var(--dest-theme-accent, #F4B63F); }
+  .heroPosterLeftStack .heroBtnPrimary { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeftStack .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
+  .heroPosterLeftStack .heroBtnGhost { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeftStack .heroBtn:focus-visible { outline-color: #fff; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .heroPosterLeftStack .posterBox { padding-inline: max(32px, calc((100% - 1338px) / 2)); }
+}
+@media (max-width: 759.98px) {
+  .heroPosterLeft .posterBox { gap: 12px; }
+  .heroPosterLeft .posterTitle { font-size: 32px; }
+  .heroPosterLeft .posterTitleName { font-size: 36px; }
+  .heroPosterLeft .posterKicker, .heroPosterLeft .posterTitle, .heroPosterLeft .posterIntro { color: #fff; }
+  .heroPosterLeft .posterTitle em { color: var(--dest-theme-accent, #F4B63F); }
+  .heroPosterLeft .heroBtnPrimary { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeft .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
+  .heroPosterLeft .heroBtnGhost { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+}
+/* hero.poster.screen (Maldives), desktop and tablet: the cover is about one screen tall (--cover-h), the photo
+   cropped by --cover-pos, so the column and the top of the facts strip are in view without scrolling. Phones keep the
+   whole photo at its own shape. */
+@media (min-width: 760px) {
+  .heroPosterScreen { aspect-ratio: auto; height: var(--cover-h); max-height: none; }
+}
+/* leftCol.narrow (Maldives), 1200–1439px: the column 400px wide (at 1366 the search bar would touch the umbrellas). */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .heroPosterLeftNarrow .posterBox { grid-template-columns: minmax(0, 400px); }
+}
+/* leftCol.stack 1200 (Maldives), 760–1199px: the phones' arrangement (the island too close for the column; owner's
+   choice): the whole photo at its own shape, then the block, as leftCol.stack 1280 does below 1280px for Bali. */
+@media (min-width: 760px) and (max-width: 1199.98px) {
+  .heroPosterLeftStackSm { aspect-ratio: auto; height: auto; max-height: none; padding: 0; background: none; }
+  .heroPosterLeftStackSm .posterWhole { position: relative; inset: auto; aspect-ratio: var(--poster-r); background: var(--cover-bg, #BFDCE6); }
+  .heroPosterLeftStackSm .posterBox {
+    position: relative; left: auto; right: auto; top: auto; bottom: auto; z-index: 1; width: 100%; max-width: none; transform: none;
+    grid-template-columns: minmax(0, 560px); padding: 28px 16px calc(32px + 28px);
+    background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary, #14596B), var(--dest-theme-primary-dark, #0D3F4D)));
+  }
+  .heroPosterLeftStackSm .posterKicker, .heroPosterLeftStackSm .posterTitle, .heroPosterLeftStackSm .posterIntro { color: #fff; }
+  .heroPosterLeftStackSm .posterTitle em { color: var(--dest-theme-accent, #F4B63F); }
+  .heroPosterLeftStackSm .heroBtnPrimary { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeftStackSm .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
+  .heroPosterLeftStackSm .heroBtnGhost { border: 1px solid #fff; background: #fff; color: var(--ink-900, #17282D); box-shadow: none; }
+  .heroPosterLeftStackSm .heroBtn:focus-visible { outline-color: #fff; }
+}
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .heroPosterLeftStackSm .posterBox { padding-inline: max(32px, calc((100% - 1338px) / 2)); }
+}
+
+/* Dubai look: the shapes and patterns from the reference, as custom properties on the themed wrapper (inherited by
+   every module below it). Pointed arch (an SVG mask stretched to the box) and its thin pale inner outline; the faint
+   eight-point-star lattice for coloured blocks (white lines); and the blue block's ground (--dest-block): a soft sunset glow
+   in the bottom-left corner, the lattice, and the primaryDark → primary gradient. */
+.themed[data-dest-ornament='star'] {
+  --dest-arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V36C0 19 31 9 50 0c19 9 50 19 50 36v64z'/%3E%3C/svg%3E");
+  --dest-archline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M1 100V36C1 19.5 31 9.5 50 1c19 8.5 49 18.5 49 35v64' fill='none' stroke='%23FFE7CF' stroke-opacity='.85' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --dest-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='.13'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 28h8M48 28h8M28 0v8M28 48v8'/%3E%3C/g%3E%3C/svg%3E");
+  --dest-block: radial-gradient(60% 90% at 0% 100%, rgb(255 200 87 / .34), rgb(255 200 87 / 0) 70%), var(--dest-pattern), linear-gradient(135deg, var(--dest-theme-primary-dark), var(--dest-theme-primary));
+}
+/* "Let us help you decide": the blue block. */
+.themed[data-dest-ornament] .lead { background-image: var(--dest-block); }
+.themed[data-dest-ornament] .leadPhoto { background-image: none; }
+/* Place tiles (Dubai look): five in a row on desktop, two per row on phones, 16px apart. Each is a photo of its own
+   place in a pointed arch with 16px bottom corners (the arch mask cuts the top, the radius rounds the bottom), 250px
+   tall (210px on phones), with a soft shadow (on the list item, since a mask clips the tile's own shadow), a dark
+   gradient over the lower part, and the name, line and gold trip count centred at the bottom in white. A tile that
+   links lifts 4px on hover while its photo scales to 1.04; a place without trips is not a link and does not move. */
+.themed[data-dest-ornament] .placeTiles { gap: 16px; }
+@media (min-width: 1024px) { .themed[data-dest-ornament] .placeTiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 1023.98px) { .themed[data-dest-ornament] .placeTiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.themed[data-dest-ornament] .placeTiles > li { filter: drop-shadow(0 12px 16px rgb(4 30 70 / .22)); }
+.themed[data-dest-ornament] .place {
+  height: 210px; padding: 0 10px 16px; border-radius: 0 0 16px 16px; box-shadow: none;
+  -webkit-mask: var(--dest-arch) center / 100% 100% no-repeat; mask: var(--dest-arch) center / 100% 100% no-repeat;
+}
+@media (min-width: 1024px) { .themed[data-dest-ornament] .place { height: 250px; } }
+.themed[data-dest-ornament] .place::before { background: linear-gradient(180deg, rgb(4 30 70 / 0) 40%, rgb(4 30 70 / .88) 100%); }
+.themed[data-dest-ornament] .place b { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.themed[data-dest-ornament] .place small { font-size: 12.5px; }
+.themed[data-dest-ornament] .place img { transition: transform .4s var(--ease-standard); }
+.themed[data-dest-ornament] .placeLink { transition: transform .4s var(--ease-standard); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .themed[data-dest-ornament] .placeLink:hover img { transform: scale(1.04); }
+}
+/* The real trip count as a small gold pill with dark text (Dubai look; PlaceTiles). */
+.placeCount { margin-top: 7px; padding: 3px 10px; border-radius: 999px; background: var(--dest-theme-accent, var(--brand-gold)); color: var(--dest-theme-accent-ink, rgb(var(--ink-900-rgb))); font-size: 11px; font-weight: 600; font-style: normal; }
+@media (prefers-reduced-motion: reduce) { .themed[data-dest-ornament] .placeLink, .themed[data-dest-ornament] .place img { transition: none; } }
+
+/* ── "One city, three worlds" (Sections.tsx Worlds; Dubai): the intro on the left, three pointed-arch photo cards ── */
+.worldsWrap { position: relative; isolation: isolate; display: grid; gap: 28px; }
+@media (min-width: 1024px) { .worldsWrap { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 34px; align-items: center; } }
+.worlds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .worlds { gap: 12px; } }
+.world {
+  position: relative; isolation: isolate; display: grid; align-content: end; justify-items: center; gap: 3px; height: 190px;
+  padding: 0 6px 16px; overflow: hidden; text-align: center; color: #fff; background: var(--dest-theme-primary, var(--brand-primary-800));
+  -webkit-mask: var(--dest-arch) center / 100% 100% no-repeat; mask: var(--dest-arch) center / 100% 100% no-repeat;
+}
+@media (min-width: 640px) { .world { height: 240px; padding-inline: 12px; padding-bottom: 18px; } }
+.world img { z-index: -2; object-fit: cover; }
+.world::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(10 10 10 / 0) 30%, rgb(10 10 10 / .88)); }
+.world::after { content: ''; position: absolute; inset: 5px 5px -2px; background: var(--dest-archline) center / 100% 100% no-repeat; pointer-events: none; }
+.world b { font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.2; }
+.world small { font-size: 11.5px; line-height: 1.45; opacity: .92; }
+@media (min-width: 640px) { .world b { font-size: 19px; } .world small { font-size: 12px; } }
+
+/* fit 'poster' (Japan): a light dark layer (--poster-dim) over the poster and the strip of sky above it, so the bright
+   picture is easier on the eyes. Phones keep their navy band; only the picture gets the layer there. */
+.heroPoster:not(.heroPosterFull) { --poster-dim: rgb(8 20 40 / .14); background: linear-gradient(var(--poster-dim), var(--poster-dim)), var(--poster-bg, #fcf3f4); }
+.poster::after { content: ''; position: absolute; inset: 0; background: var(--poster-dim); pointer-events: none; }
+@media (max-width: 759.98px) { .heroPoster:not(.heroPosterFull) { background: #0b2f66; } }
+/* Japan's cover buttons ("Search" in the search bar and "View all journeys"): soft cherry-blossom pink with the Japan
+   indigo for the text and arrow (5.78:1; 4.90:1 on the hover pink), indigo focus ring; the search icon in the indigo
+   too, so no green is left on the cover. Only the colours change. */
+.heroPoster:not(.heroPosterFull) :is(.searchGo, .heroBtnPrimary) { background: #EC92B1; color: #0B2F66; }
+.heroPoster:not(.heroPosterFull) :is(.searchGo, .heroBtnPrimary):is(:hover, :focus-visible) { background: #E57FA3; }
+.heroPoster:not(.heroPosterFull) :is(.searchGo, .heroBtnPrimary):focus-visible { outline: 2px solid #0B2F66; outline-offset: 2px; }
+.heroPoster:not(.heroPosterFull) .searchIcon { color: #0B2F66; }
+/* Japan's cover tagline ("Tours & trips 2026–27") in Marcellus (the site's next/font instance, --font-marcellus, loaded
+   in app/layout.tsx), upright throughout, 22px on phones up to 31px on desktop (the same 2.2vw scaling as before);
+   colours and text shadow unchanged. */
+.heroPoster:not(.heroPosterFull) .posterTag {
+  font-family: var(--font-marcellus), Georgia, serif; font-weight: 400; font-size: clamp(22px, 2.2vw, 31px); line-height: 1.15;
+  letter-spacing: .02em; white-space: nowrap;
+  /* The box keeps the old line's height (the same expression as before), so the search bar and buttons below stay
+     exactly where they were; the slightly taller new line overflows it by a few pixels into the gap. */
+  height: calc(1.2 * clamp(18px, 2.2vw, 30px));
+}
+.heroPoster:not(.heroPosterFull) .posterTag em { font-style: normal; }
+
+/* poster.band (Singapore; ListingHero adds .heroPosterBand): the whole photo at its own shape (--poster-r), full width,
+   uncropped, with nothing on it but the breadcrumb and the caption (no shade, no layer); then a band touching it,
+   primaryDark → primary (135deg), with one row inside the container: the H1 on one line ("<Name> tours & trips <year>",
+   the accent words in the accent, upright, 600, 21–28px), the search bar (330px × 46px; its rotating placeholder cut
+   with an ellipsis, never wrapped) and the two buttons ("View all journeys" accent / accentInk, "Help me plan my trip"
+   white), 16px apart, the title taking the remaining width. 22px above the row, 56px below it: the facts strip
+   overlaps the band's last 32px. Below 1280px the title has its own row, the search bar and buttons the next.
+   Phones (below 760px): the photo cropped to 58vw high at --cover-pos-sm, nothing on it; the band (primary →
+   primaryDark) with the title (30px, may wrap), the intro, the search bar and both buttons as white pills, left aligned. */
+.heroPosterFull.heroPosterBand { display: block; aspect-ratio: auto; height: auto; max-height: none; padding: 0; background: none; }
+.heroPosterBand .posterWhole { position: relative; inset: auto; z-index: 0; aspect-ratio: var(--poster-r); background: var(--cover-bg, #1B2A4A); }
+.heroPosterBand .posterWhole::after { display: none; }
+.heroPosterBand .heroCredit { right: 16px; bottom: 12px; font-size: 11.5px; font-weight: 500; color: #fff; }
+.posterBand { background: var(--cover-block, linear-gradient(135deg, var(--dest-theme-primary-dark, var(--brand-primary)), var(--dest-theme-primary, var(--brand-primary-600)))); color: #fff; }
+.posterBandRow { display: flex; align-items: center; gap: 16px; padding-block: 22px 56px; }
+.posterBandTitle {
+  flex: 1 1 auto; min-width: 0; margin: 0; font-family: var(--font-playfair), var(--font-display); font-weight: 600;
+  font-size: clamp(21px, 2vw, 28px); line-height: 1.2; letter-spacing: -.015em; color: #fff; white-space: nowrap;
+}
+.posterBandTitle em { font-style: normal; color: var(--dest-theme-accent, var(--brand-gold)); }
+.posterBand .posterIntro { display: none; }
+.heroPosterBand .posterBand .search { flex: 0 1 330px; width: 330px; min-width: 240px; min-height: 46px; height: 46px; margin: 0; padding: 4px 4px 4px 50px; }
+.heroPosterBand .posterBand .searchInput { height: 38px; }
+.heroPosterBand .posterBand .searchGo { min-height: 38px; padding-inline: 18px; }
+/* The placeholder stops short of the Search button; a word too long for the room ends in an ellipsis. */
+.heroPosterBand .posterBand .searchPlaceholder { right: 96px; display: flex; overflow: hidden; }
+.heroPosterBand .posterBand .searchWord { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.heroPosterBand .posterBand .heroActions { flex: none; flex-wrap: nowrap; gap: 10px; margin: 0; }
+.heroPosterBand .posterBand .heroBtn { min-height: 46px; height: 46px; padding-inline: 20px; white-space: nowrap; }
+.heroPosterBand .posterBand .heroBtnPrimary { border: 0; background: var(--dest-theme-accent, var(--brand-gold)); color: var(--dest-theme-accent-ink, rgb(var(--ink-900-rgb))); box-shadow: none; }
+.heroPosterBand .posterBand .heroBtnPrimary:hover { background: var(--dest-cta-hover, var(--brand-gold)); }
+.heroPosterBand .posterBand .heroBtnGhost { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
+.heroPosterBand .posterBand .heroBtnGhost:hover { background: rgb(255 255 255 / .88); }
+@media (min-width: 760px) and (max-width: 1279.98px) {
+  .posterBandRow { flex-wrap: wrap; row-gap: 14px; }
+  .posterBandTitle { flex-basis: 100%; }
+}
+@media (max-width: 759.98px) {
+  .heroPosterBand .posterWhole { aspect-ratio: auto; height: var(--cover-h-sm, 58vw); }
+  .heroPosterBand .posterWholeImg { object-position: var(--cover-pos-sm, 50% 50%); }
+  .heroPosterBand .heroCredit { display: none; }
+  .posterBand { background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary, var(--brand-primary-600)), var(--dest-theme-primary-dark, var(--brand-primary)))); }
+  .posterBandRow { display: grid; justify-items: start; gap: 12px; padding-block: 20px 24px; text-align: left; }
+  .posterBandTitle { font-size: 30px; line-height: 1.15; white-space: normal; }
+  .posterBand .posterIntro { display: block; max-width: none; font-size: 14px; line-height: 1.6; color: #fff; }
+  .heroPosterBand .posterBand .search { width: 100%; min-width: 0; min-height: 48px; height: 48px; }
+  .heroPosterBand .posterBand .searchInput { height: 40px; }
+  .heroPosterBand .posterBand .searchGo { min-height: 40px; }
+  .heroPosterBand .posterBand .heroActions { flex-wrap: wrap; justify-content: flex-start; }
+  .heroPosterBand .posterBand .heroBtnPrimary { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterBand .posterBand .heroBtnPrimary:hover { background: rgb(255 255 255 / .88); }
+}
+@media (max-width: 479px) { .heroPosterBand .posterBand .searchPlaceholder { right: 16px; } }
+/* poster.band.light (Cambodia; ListingHero adds .heroPosterBandLight): the same photo and row, but the band has no fill
+   (the page background shows) and nothing on the photo carries a text shadow. Desktop and tablet: the H1 in the main
+   text, 400, clamp(22px, 2.1vw, 30px), letter-spacing 0, "tours & trips" in the primary (the gold cannot be read on
+   white); the search bar with a tint-line border and its button in the primary; "View all journeys" in the primary
+   with white text, "Help me plan my trip" white with a tint-line border. The row stays on one line down to 1200px (the
+   band's two rows below that). The region label is in the markup for phones only, where the band is Singapore's
+   primary block (with the label in white) and the photo is --cover-h-sm high. */
+.posterBand .posterKicker { display: none; }
+.heroPosterBandLight .posterCrumbs .crumbs ol, .heroPosterBandLight .heroCredit { text-shadow: none; }
+@media (min-width: 760px) {
+  .heroPosterBandLight .posterBand { background: none; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterBandLight .posterBandTitle { font-size: clamp(22px, 2.1vw, 30px); letter-spacing: 0; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterBandLight .posterBandTitle em { color: var(--dest-theme-primary, var(--brand-primary)); }
+  .heroPosterBandLight .posterBand .search { border: 1px solid var(--dest-theme-tint-line, var(--line)); box-shadow: none; }
+  .heroPosterBandLight .posterBand .search:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--dest-theme-primary, var(--brand-primary)) 40%, transparent); }
+  .heroPosterBandLight .posterBand .searchGo { background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; }
+  .heroPosterBandLight .posterBand .searchGo:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+  .heroPosterBandLight .posterBand .heroBtnPrimary { border: 1px solid transparent; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; }
+  .heroPosterBandLight .posterBand .heroBtnPrimary:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+  .heroPosterBandLight .posterBand .heroBtnGhost { border: 1px solid var(--dest-theme-tint-line, var(--line)); background: #fff; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterBandLight .posterBand .heroBtnGhost:hover { background: var(--dest-theme-tint, var(--brand-primary-50)); }
+  .heroPosterBandLight .posterBand .heroBtn:focus-visible { outline-color: var(--dest-theme-primary, var(--focus-ring)); }
+}
+@media (min-width: 1200px) and (max-width: 1279.98px) {
+  .heroPosterBandLight .posterBandRow { flex-wrap: nowrap; }
+  .heroPosterBandLight .posterBandTitle { flex-basis: auto; }
+}
+@media (max-width: 759.98px) {
+  .heroPosterBand .posterBand .posterKicker { display: block; color: #fff; }
+}
+
+/* poster.card (Malaysia; ListingHero adds .heroPosterCard): the whole photo at its own shape (--poster-r), full width,
+   uncropped, with nothing on it but the breadcrumb (white, no shadow) and the caption (white, 11.5px, just above the
+   card); then a white card inside the container, pulled 78px up over the photo's bottom edge: the region label (11px,
+   600, .24em), the H1 on one line (500, 24–34px, -0.015em; "tours & trips" in the primary, upright) and the intro
+   (13.5px, muted, about 62 characters wide) on the left; the search bar (column width, 50px) and the two buttons
+   ("View all journeys" in the primary, "Help me plan my trip" white with a tint-line border) on the right, at most
+   440px, 48px apart. Below 1100px the two columns stack. The facts strip sits 18px under the card (no overlap).
+   Phones (below 760px): the photo cropped to 58vw high at --cover-pos-sm, nothing on it; the card's content in a
+   block (primaryDark → primary, so the small white label and intro sit on the dark end), white text, both buttons
+   white pills, left aligned; then the facts strip as on the other pages. */
+.heroPosterFull.heroPosterCard { display: block; aspect-ratio: auto; height: auto; max-height: none; padding: 0; background: none; }
+.heroPosterCard .posterWhole { position: relative; inset: auto; z-index: 0; aspect-ratio: var(--poster-r); background: var(--cover-bg, #2A1436); }
+.heroPosterCard .posterWhole::after { display: none; }
+.heroPosterCard .posterCrumbs .crumbs ol { text-shadow: none; }
+.heroPosterCard .heroCredit { right: 16px; bottom: calc(78px + 10px); font-size: 11.5px; font-weight: 500; color: #fff; text-shadow: none; }
+.posterCardWrap { position: relative; z-index: 1; margin-top: -78px; }
+.posterCard {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: 48px; padding: 24px 30px;
+  border: 1px solid var(--dest-theme-tint-line, var(--line)); border-radius: 20px; background: #fff;
+  box-shadow: 0 26px 50px -30px rgba(20, 10, 30, .6); color: rgb(var(--ink-900-rgb));
+}
+.posterCardText { display: grid; gap: 8px; min-width: 0; }
+.posterCard .posterKicker { color: var(--dest-theme-text, var(--dest-theme-primary, var(--brand-primary))); }
+.posterCardTitle {
+  margin: 0; font-family: var(--font-playfair), var(--font-display); font-weight: 500; font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.15; letter-spacing: -.015em; color: rgb(var(--ink-900-rgb)); white-space: nowrap;
+}
+.posterCardTitle em { font-style: normal; color: var(--dest-theme-primary, var(--brand-primary)); }
+.posterCard .posterIntro { max-width: 62ch; font-size: 13.5px; line-height: 1.6; color: var(--ink-600); }
+.posterCardSearch { display: grid; gap: 12px; min-width: 0; }
+.heroPosterCard .posterCard .search {
+  width: 100%; max-width: none; min-height: 50px; height: 50px; margin: 0; padding: 4px 4px 4px 50px;
+  border: 1px solid var(--dest-theme-tint-line, var(--line)); box-shadow: none;
+}
+.heroPosterCard .posterCard .searchInput { height: 42px; }
+.heroPosterCard .posterCard .searchGo { min-height: 42px; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; }
+.heroPosterCard .posterCard .searchGo:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+/* The placeholder stops short of the Search button; a word too long for the room ends in an ellipsis. */
+.heroPosterCard .posterCard .searchPlaceholder { right: 100px; display: flex; overflow: hidden; }
+.heroPosterCard .posterCard .searchWord { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.heroPosterCard .posterCard .heroActions { flex-wrap: nowrap; gap: 10px; margin: 0; }
+.heroPosterCard .posterCard .heroBtn { min-height: 44px; height: 44px; padding-inline: 20px; white-space: nowrap; }
+.heroPosterCard .posterCard .heroBtnPrimary { border: 1px solid transparent; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; box-shadow: none; }
+.heroPosterCard .posterCard .heroBtnPrimary:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+.heroPosterCard .posterCard .heroBtnGhost { border: 1px solid var(--dest-theme-tint-line, var(--line)); background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
+.heroPosterCard .posterCard .heroBtnGhost:hover { background: var(--dest-theme-tint, var(--brand-primary-50)); }
+.heroPosterCard .posterCard .heroBtn:focus-visible { outline-color: var(--dest-theme-primary, var(--focus-ring)); }
+@media (min-width: 760px) {
+  .heroPosterCard + :global(#th-facts) .facts { margin-top: 18px; }
+}
+@media (min-width: 760px) and (max-width: 1099.98px) {
+  .posterCard { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .posterCardSearch { max-width: 560px; }
+}
+@media (max-width: 759.98px) {
+  .heroPosterCard .posterWhole { aspect-ratio: auto; height: 58vw; }
+  .heroPosterCard .posterWholeImg { object-position: var(--cover-pos-sm, 50% 50%); }
+  .heroPosterCard .heroCredit { display: none; }
+  .posterCardWrap { margin-top: 0; padding: 0; max-width: none; }
+  .posterCard {
+    grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px 16px 24px; border: 0; border-radius: 0; box-shadow: none; color: #fff;
+    background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary-dark, var(--brand-primary)), var(--dest-theme-primary, var(--brand-primary-600))));
+  }
+  .posterCard .posterKicker, .posterCard .posterIntro, .posterCardTitle, .posterCardTitle em { color: #fff; }
+  .posterCardTitle { font-size: 30px; white-space: normal; }
+  .posterCard .posterIntro { max-width: none; font-size: 14px; }
+  .heroPosterCard .posterCard .search { border: 0; min-height: 48px; height: 48px; }
+  .heroPosterCard .posterCard .searchInput { height: 40px; }
+  .heroPosterCard .posterCard .searchGo { min-height: 40px; }
+  .heroPosterCard .posterCard .heroActions { flex-wrap: wrap; justify-content: flex-start; }
+  .heroPosterCard .posterCard :is(.heroBtnPrimary, .heroBtnGhost) { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterCard .posterCard :is(.heroBtnPrimary, .heroBtnGhost):hover { background: rgb(255 255 255 / .88); }
+  .heroPosterCard .posterCard .heroBtn:focus-visible { outline-color: #fff; }
+}
+@media (max-width: 479px) { .heroPosterCard .posterCard .searchPlaceholder { right: 16px; } }
+
+/* poster.frost (Sri Lanka; ListingHero adds .heroPosterFrost, with poster.firstScreen: Thailand's one-screen cover and
+   facts strip): nothing on the photo but the breadcrumb (white, no shadow), no shade or layer. Near its bottom, inside
+   the container and 52px clear of the facts strip (which overlaps the cover's last 32px), the caption (white, 11.5px)
+   and under it one frosted white bar (rgba(255,255,255,.86) + 10px backdrop blur; .94 without blur support; 18px
+   radius, padding 16px 22px, no border): the H1 on one line (500, 19–26px, -0.01em, "tours & trips" in primaryDark,
+   upright), the search bar (320px × 46px) and the two buttons ("View all journeys" in the primary, "Help me plan my
+   trip" white with a tint-line border), 16px apart, the title taking the remaining width (never shrinking: the search
+   bar gives way first, down to 240px). The title has
+   its own row below 1100px. Phones (below 760px): the photo at most 62vw high at --cover-pos-sm, nothing on it; the bar's content
+   (region label, title 30px with "tours & trips" in the accent, intro, search bar, white buttons) in a block
+   (primaryDark → primary, so the small white label and intro sit on the dark end); then the facts strip. */
+.heroPosterFrost .posterWhole::after { display: none; }
+.heroPosterFrost .posterCrumbs .crumbs ol { text-shadow: none; }
+.posterFrostWrap { position: absolute; left: 0; right: 0; bottom: calc(32px + 52px); z-index: 1; display: grid; justify-items: end; gap: 10px; }
+.heroPosterFrost .posterFrostWrap .heroCredit { position: static; margin: 0; font-size: 11.5px; font-weight: 500; color: #fff; text-shadow: none; }
+.posterFrost {
+  justify-self: stretch; display: flex; align-items: center; gap: 16px; min-width: 0; padding: 16px 22px; border-radius: 18px;
+  background: rgba(255, 255, 255, .94); box-shadow: 0 24px 44px -28px rgba(0, 0, 0, .6); color: rgb(var(--ink-900-rgb));
+}
+@supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+  .posterFrost { background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+}
+.posterFrost .posterKicker, .posterFrost .posterIntro { display: none; }
+.posterFrostTitle {
+  flex: 1 0 auto; min-width: 0; margin: 0; font-family: var(--font-playfair), var(--font-display); font-weight: 500;
+  font-size: clamp(19px, 1.9vw, 26px); line-height: 1.2; letter-spacing: -.01em; color: rgb(var(--ink-900-rgb)); white-space: nowrap;
+}
+.posterFrostTitle em { font-style: normal; color: var(--dest-theme-primary-dark, var(--brand-primary)); }
+.heroPosterFrost .posterFrost .search {
+  flex: 0 1 320px; width: 320px; min-width: 240px; min-height: 46px; height: 46px; margin: 0; padding: 4px 4px 4px 50px;
+  border: 1px solid var(--dest-theme-tint-line, var(--line)); box-shadow: none;
+}
+.heroPosterFrost .posterFrost .searchInput { height: 38px; }
+.heroPosterFrost .posterFrost .searchGo { min-height: 38px; padding-inline: 18px; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; }
+.heroPosterFrost .posterFrost .searchGo:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+.heroPosterFrost .posterFrost .search:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--dest-theme-primary, var(--brand-primary)) 40%, transparent); }
+/* The placeholder stops short of the Search button; a word too long for the room ends in an ellipsis. */
+.heroPosterFrost .posterFrost .searchPlaceholder { right: 96px; display: flex; overflow: hidden; }
+.heroPosterFrost .posterFrost .searchWord { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.heroPosterFrost .posterFrost .heroActions { flex: none; flex-wrap: nowrap; gap: 10px; margin: 0; }
+.heroPosterFrost .posterFrost .heroBtn { min-height: 46px; height: 46px; padding-inline: 20px; white-space: nowrap; }
+.heroPosterFrost .posterFrost .heroBtnPrimary { border: 1px solid transparent; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; box-shadow: none; }
+.heroPosterFrost .posterFrost .heroBtnPrimary:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+.heroPosterFrost .posterFrost .heroBtnGhost { border: 1px solid var(--dest-theme-tint-line, var(--line)); background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
+.heroPosterFrost .posterFrost .heroBtnGhost:hover { background: var(--dest-theme-tint, var(--brand-primary-50)); }
+.heroPosterFrost .posterFrost .heroBtn:focus-visible { outline-color: var(--dest-theme-primary, var(--focus-ring)); }
+@media (min-width: 760px) and (max-width: 1099.98px) {
+  .posterFrost { flex-wrap: wrap; row-gap: 12px; }
+  .posterFrostTitle { flex-basis: 100%; }
+}
+@media (max-width: 759.98px) {
+  .heroPosterFrost .posterWhole { aspect-ratio: auto; height: min(62vw, 100vw / var(--poster-r)); }
+  .heroPosterFrost .posterWholeImg { object-position: var(--cover-pos-sm, 50% 50%); }
+  .posterFrostWrap { position: static; display: block; max-width: none; padding: 0; }
+  .heroPosterFrost .posterFrostWrap .heroCredit { display: none; }
+  .posterFrost {
+    display: grid; justify-items: start; gap: 12px; padding: 20px 16px 24px; border-radius: 0; box-shadow: none; color: #fff;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: var(--cover-block, linear-gradient(180deg, var(--dest-theme-primary-dark, var(--brand-primary)), var(--dest-theme-primary, var(--brand-primary-600))));
+  }
+  .posterFrost .posterKicker, .posterFrost .posterIntro { display: block; color: #fff; }
+  .posterFrost .posterIntro { max-width: none; font-size: 14px; line-height: 1.6; }
+  .posterFrostTitle { font-size: 30px; line-height: 1.15; color: #fff; white-space: normal; }
+  .posterFrostTitle em { color: var(--dest-theme-accent, var(--brand-gold)); }
+  .heroPosterFrost .posterFrost .search { width: 100%; min-width: 0; min-height: 48px; height: 48px; border: 0; }
+  .heroPosterFrost .posterFrost .searchInput { height: 40px; }
+  .heroPosterFrost .posterFrost .searchGo { min-height: 40px; }
+  .heroPosterFrost .posterFrost .heroActions { flex-wrap: wrap; justify-content: flex-start; }
+  .heroPosterFrost .posterFrost :is(.heroBtnPrimary, .heroBtnGhost) { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); }
+  .heroPosterFrost .posterFrost :is(.heroBtnPrimary, .heroBtnGhost):hover { background: rgb(255 255 255 / .88); }
+  .heroPosterFrost .posterFrost .heroBtn:focus-visible { outline-color: #fff; }
+}
+@media (max-width: 479px) { .heroPosterFrost .posterFrost .searchPlaceholder { right: 16px; } }
+
+/* poster.low (Bhutan; ListingHero adds .heroPosterLow, with poster.firstScreen: Thailand's one-screen cover and facts
+   strip): nothing on the photo but the breadcrumb (white, no shadow), the caption (heroPosterCaptioned) and one centred
+   column, at most --cover-col-w wide, its bottom edge at --cover-col-bottom (a share of the cover's height) above the
+   cover's bottom edge and never closer than 18px to the facts strip (which overlaps the cover's last 32px). No shade,
+   no soft patch, no text shadow. In it, 12px apart: the H1 on one line (white, --cover-title-size, the heading face,
+   upright, "tours & trips" in the accent), the search bar (column width, 50px; "Search" in the primary) and the two
+   buttons ("View all journeys" in the primary with white text, "Help me plan my trip" a white pill). The region label
+   and the intro are for phones only. Phones (below 760px): the photo at its own shape, nothing on it; under it the
+   column as a left-aligned block (primary → primaryDark) with the label, the title (30px, may wrap), the intro, the
+   search bar and both buttons as white pills. */
+.heroPosterLow .posterWhole::after { display: none; }
+.heroPosterLow .posterCrumbs .crumbs ol { text-shadow: none; }
+.heroPosterLow .posterTag { text-shadow: none; }
+.heroPosterLow .posterTag::before { display: none; }
+.heroPosterLow .posterTag em { font-style: normal; color: var(--cover-accent-sm, var(--dest-theme-accent, var(--brand-gold))); }
+@media (min-width: 760px) {
+  .heroPosterLow .posterBox { bottom: max(min(var(--cover-col-bottom, 12%), var(--cover-col-max-bottom, 100%)), calc(32px + 18px)); width: min(var(--cover-col-w, 600px), calc(100% - 32px)); gap: 12px; }
+  .heroPosterLow .posterKicker, .heroPosterLow .posterIntro { display: none; }
+  .heroPosterLow .posterTag { margin: 0; padding: 0; font-size: var(--cover-title-size, clamp(26px, 3vw, 42px)); line-height: 1.15; white-space: nowrap; color: #fff; }
+  .heroPosterLow .searchGo { background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; }
+  .heroPosterLow .searchGo:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+  .heroPosterLow .heroBtnPrimary { border: 1px solid transparent; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff; box-shadow: none; }
+  .heroPosterLow .heroBtnPrimary:hover { background: var(--dest-theme-primary-dark, var(--brand-primary)); }
+  .heroPosterLow .heroBtnGhost { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
+  .heroPosterLow .heroBtnGhost:hover { background: rgb(255 255 255 / .88); }
+}
+@media (max-width: 759.98px) {
+  .heroPosterLow .posterBox { justify-items: start; gap: 12px; padding: 20px 16px 24px; text-align: left; }
+  .heroPosterLow .posterKicker, .heroPosterLow .posterIntro { display: block; color: #fff; }
+  .heroPosterLow .posterIntro { max-width: none; font-size: 14px; line-height: 1.6; }
+  .heroPosterLow .posterTag { font-size: 30px; line-height: 1.15; white-space: normal; }
+  .heroPosterLow .search { border: 0; }
+  .heroPosterLow .heroActions { justify-content: flex-start; }
+  .heroPosterLow :is(.heroBtnPrimary, .heroBtnGhost) { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); box-shadow: none; }
+  .heroPosterLow :is(.heroBtnPrimary, .heroBtnGhost):hover { background: rgb(255 255 255 / .88); }
+  .heroPosterLow .heroBtn:focus-visible { outline-color: #fff; }
+}
+/* poster.low options (Kerala): --cover-col-max-bottom, the highest the column's bottom may sit (low.maxBottom; on a
+   short window the column moves down, never closer than 18px to the facts strip, to keep 24px clear of the cover word);
+   --cover-search-h, the search bar's height on desktop; tagline (.lowName / .lowLead), the
+   name visually hidden on desktop and "Tours & trips" capitalised, phones the whole title with "tours & trips" in the
+   accent; heroPosterLowCrop, phones: the photo --cover-h-sm high at --cover-pos-sm. */
+@media (min-width: 760px) {
+  .heroPosterLow .search { min-height: var(--cover-search-h, 50px); height: var(--cover-search-h, 50px); }
+  .heroPosterLow .searchInput { height: calc(var(--cover-search-h, 50px) - 8px); }
+  .heroPosterLow .searchGo { min-height: calc(var(--cover-search-h, 50px) - 10px); }
+  .lowName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .lowLead { text-transform: capitalize; }
+}
+@media (max-width: 759.98px) {
+  .lowLead { color: var(--dest-theme-accent, var(--brand-gold)); }
+  .heroPosterLowCrop .posterWhole { aspect-ratio: auto; height: var(--cover-h-sm); }
+  .heroPosterLowCrop .posterWholeImg { object-position: var(--cover-pos-sm, 50% 0%); }
+}
+
+/* poster.word (Kerala; ListingHero adds .heroPosterWord): three layers inside the photo box (.posterWhole), back to
+   front: the photo; the word (.coverWord: real text in Anton, aria-hidden, not selectable, no pointer events; centred
+   on one line, its top at --word-top of the cover's height, --word-size high, letter-spacing .05em with the same
+   padding on the left so it stays optically centred; filled through background-clip: text with a deep blue that fades
+   to transparent towards its bottom; no outline or shadow); then the same photo again (.coverFg: same file, sizes and
+   object-position) masked with the foreground mask at the photo's own size and position (mask-size: cover, as the
+   mask has the photo's shape), so the ridges and the cloud sea pass in front of the bottom of the letters. Where
+   mask-image is not supported the foreground copy is left out and the word simply sits on the sky.
+   Centred with left: 50% and translateX(-50%) (not a full-width box with centred text), so when Anton replaces its
+   fallback only the word's width changes, not where its text starts: no layout shift with display swap.
+   Phones: the word at --word-size-sm, its top --word-top-sm below the photo's top, both copies on the phone crop. */
+.coverWord {
+  position: absolute; left: 50%; top: var(--word-top, 4%); width: max-content; margin: 0; padding-left: var(--word-spacing, .05em);
+  transform: translateX(-50%);
+  font-size: var(--word-size, 19vw); font-weight: 400; line-height: var(--word-lh, 1); letter-spacing: var(--word-spacing, .05em); word-spacing: var(--word-gap, normal); text-align: center;
+  text-transform: uppercase; white-space: nowrap; color: transparent;
+  background-image: var(--word-fill, linear-gradient(180deg, #06245A 0%, #0C3F86 40%, transparent 96%));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-user-select: none; user-select: none; pointer-events: none;
+}
+.coverFg {
+  pointer-events: none;
+  -webkit-mask-image: var(--cover-mask); mask-image: var(--cover-mask);
+  -webkit-mask-size: cover; mask-size: cover;
+  -webkit-mask-position: var(--cover-pos, center top); mask-position: var(--cover-pos, center top);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+@supports not ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+  .coverFg { display: none; }
+}
+@media (max-width: 759.98px) {
+  .coverWord { top: var(--word-top-sm, 3vw); font-size: var(--word-size-sm, 24vw); }
+  .heroPosterLowCrop .coverFg { -webkit-mask-position: var(--cover-pos-sm, 50% 0%); mask-position: var(--cover-pos-sm, 50% 0%); }
+}
+/* poster.word options (Kashmir): --word-fill, the gradient inside the letters, and --word-spacing, the letter-spacing
+   (and the matching left padding); .coverLine, the small line above everything at the cover's top (3% of its height),
+   centred, the site's sans, 600, clamp(12px, 1vw, 16px), letter-spacing .42em (and the same padding on the left),
+   capitals, white, no shadow; desktop and tablet only.
+   low.hideTitle (.heroPosterLowTitleOnly): on desktop the H1 is screen-reader-only (nothing of the column shows on the
+   photo); on phones the block holds the title and the intro only (no region label). */
+.coverLine {
+  position: absolute; left: 50%; top: var(--line-top, 3%); z-index: 1; margin: 0; padding-left: .42em; transform: translateX(-50%);
+  font-family: var(--aj-sans), var(--font-body); font-size: clamp(12px, 1vw, 16px); font-weight: 600; line-height: 1.2;
+  letter-spacing: .42em; text-transform: uppercase; white-space: nowrap; color: var(--line-ink, #fff); text-shadow: none; pointer-events: none;
+}
+@media (min-width: 760px) {
+  .heroPosterLowTitleOnly .posterTag { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 759.98px) {
+  .coverLine { display: none; }
+  .heroPosterLowTitleOnly .posterKicker { display: none; }
+}
+/* … and on a narrow phone, where the heading face (Jost) breaks the title before the year, the year is on its own
+   line from the first paint, so the narrower fallback face (which fits the title on one line) does not move it when
+   the heading face arrives (no layout shift). */
+@media (max-width: 459.98px) {
+  .heroPosterLowTitleOnly .lowYear { display: block; }
+}
+/* word.headingWeight (Turkey): the cover word in the page's heading face (El Messiri) at that weight, not Anton;
+ word.lineAmp: the small line's "&" in the accent gold. */
+.coverWordHeading { font-family: var(--dest-heading-font), var(--font-display); font-weight: var(--word-weight, 700); font-synthesis: none; }
+.coverLineAmp { color: var(--line-amp, inherit); }
+/* South Korea: word.lineInk (--line-ink, the small line's colour: palace red) and word.gap (--word-gap, the word's
+   word-spacing) above; poster.crumbInk (.heroPosterCrumbInk): the breadcrumb in dark ink, no shadow, as it sits on a pale
+   sky; low.plainTitleSm (.heroPosterLowPlainSm): the phones' visible title all white. */
+.heroPosterCrumbInk .posterCrumbs .crumbs ol { color: var(--crumb-ink); text-shadow: none; }
+.heroPosterCrumbInk .posterCrumbs .crumbs a { color: var(--crumb-ink); }
+@media (max-width: 759.98px) {
+  .heroPosterLowPlainSm .posterTag em { color: inherit; }
+}
+/* low.sky (Vietnam, Bali; .heroPosterLowSky): the H1 in Cormorant Garamond 700 (the site's instance, --font-cormorant;
+   Bali: --sky-font, Philosopher 700). Bali also sets --sky-shift (the group's translateY, so top 50% centres it a
+   little above the middle), --sky-size (the name's size) and --sky-rule (the rule's colour).
+   - From 760px: one centred group in the photo's sky, its top --sky-top (a share of the cover's height) below the
+     cover's top, all in --sky-ink, no shadow, no fade: the name in capitals (clamp(60px, 7.3vw, 118px), line-height 1,
+     letter-spacing .16em with the same left padding); 12px under it "tours & trips <year>" in the site's sans (500,
+     clamp(14px, 1.25vw, 20px), letter-spacing .3em with the same left padding, capitals); 16px under that a 64 x 2px
+     rule with rounded ends. The column box gives up its position so the H1 is placed on the cover itself (the label
+     and intro are phones-only and there are no actions, so the box holds nothing else on desktop).
+   - Phones: the H1 in the block under the photo, 34px, white, "tours & trips" in the accent. */
+.heroPosterFull.heroPosterLow.heroPosterLowSky .posterTag { font-family: var(--sky-font, var(--font-cormorant)), Georgia, serif; font-weight: 700; font-synthesis: none; letter-spacing: 0; }
+@media (min-width: 760px) {
+  .heroPosterLow.heroPosterLowSky .posterBox { position: static; transform: none; }
+  .heroPosterLow.heroPosterLowSky .posterTag {
+    position: absolute; left: 50%; top: var(--sky-top, 7%); z-index: 1; width: max-content; margin: 0; padding: 0;
+    transform: translate(-50%, var(--sky-shift, 0%)); text-align: center; white-space: nowrap; color: var(--sky-ink); text-shadow: none;
+  }
+  .heroPosterLow.heroPosterLowSky .posterTag::after { content: ''; display: block; width: 64px; height: 2px; margin: 16px auto 0; border-radius: 2px; background: var(--sky-rule, currentColor); }
+  .heroPosterLowSky .skyName { display: block; font-size: var(--sky-size, clamp(60px, 7.3vw, 118px)); line-height: 1; letter-spacing: .16em; padding-left: .16em; text-transform: uppercase; }
+  .heroPosterLowSky .skySub {
+    display: block; margin-top: 12px; font-family: var(--aj-sans), var(--font-body); font-weight: 500;
+    font-size: clamp(14px, 1.25vw, 20px); line-height: 1.2; letter-spacing: .3em; padding-left: .3em; text-transform: uppercase;
+  }
+  .heroPosterLow.heroPosterLowSky .skySub em { font-style: normal; color: inherit; }
+  /* Bali (.heroPosterLowSkyFill): the name filled with --sky-fill through background-clip: text (the colour lives only
+     inside the letters) and masked with --sky-mask, so their lower part melts into the photo. No shadow, no glow. */
+  .heroPosterLowSkyFill .skyName {
+    color: transparent; background-image: var(--sky-fill); -webkit-background-clip: text; background-clip: text;
+    -webkit-mask-image: var(--sky-mask, none); mask-image: var(--sky-mask, none);
+  }
+}
+@media (max-width: 759.98px) {
+  .heroPosterLow.heroPosterLowSky .posterTag { font-size: 34px; line-height: 1.1; }
+}
+/* Bali (the name in Philosopher, which arrives after the first paint): below 427px Philosopher breaks the phones' title
+   before the year, so the year is on its own line from the first paint there; the fallback face, which fits it on the
+   first line, then does not move it when Philosopher arrives (no layout shift). */
+@media (max-width: 426.98px) {
+  .heroPosterLowSkyPhil .skyYear { display: block; }
+}

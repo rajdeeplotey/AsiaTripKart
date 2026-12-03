@@ -1,0 +1,67 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://images.pexels.com/photos/38116441/pexels-photo-38116441.jpeg",
+    "source": "https://www.pexels.com/photo/scenic-view-of-limestone-islands-in-halong-bay-38116441/",
+    "licence": "Pexels License",
+    "photographer": "Valeria Drozdova",
+    "profile": "https://www.pexels.com/@valeria-drozdova-2148646707",
+    "caption": "Ha Long Bay",
+    "alt": "Green limestone islands with sheer grey cliffs rising from calm blue-green water in Ha Long Bay, with more karst islands and a small speedboat in the distance under a clear sky",
+    "focal": {
+      "fx": 0.72,
+      "fy": 0.55
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/32979923/pexels-photo-32979923.jpeg",
+    "source": "https://www.pexels.com/photo/charming-streetscape-of-h-i-an-ancient-town-32979923/",
+    "licence": "Pexels License",
+    "photographer": "Mare Collantes",
+    "profile": "https://www.pexels.com/@mare-collantes-1164687",
+    "caption": "Hoi An Old Town",
+    "alt": "Two-storey ochre-yellow merchant houses with tiled roofs, wooden shutters and strings of silk lanterns along the riverside in Hoi An, with cyclos and pedestrians below and a blue sky above",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.64
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/38116437/pexels-photo-38116437.jpeg",
+    "source": "https://www.pexels.com/photo/majestic-limestone-cliffs-at-halong-bay-38116437/",
+    "licence": "Pexels License",
+    "photographer": "Valeria Drozdova",
+    "profile": "https://www.pexels.com/@valeria-drozdova-2148646707",
+    "caption": "Ha Long Bay",
+    "alt": "Tall limestone karst islands lit by warm late-afternoon sun, rising from calm water in Ha Long Bay under a pale sky",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "role": "photo",
+    "width": 2000
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/38003935/pexels-photo-38003935.jpeg",
+    "source": "https://www.pexels.com/photo/picturesque-hoan-kiem-lake-with-ngoc-son-temple-38003935/",
+    "licence": "Pexels License",
+    "photographer": "Valeria Drozdova",
+    "profile": "https://www.pexels.com/@valeria-drozdova-2148646707",
+    "caption": "Hoan Kiem Lake, Hanoi",
+    "alt": "The red wooden Huc Bridge leading across Hoan Kiem Lake to the tree-covered islet and gate of Ngoc Son Temple in Hanoi, under a blue sky with light clouds",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.62
+    },
+    "role": "photo"
+  }
+]

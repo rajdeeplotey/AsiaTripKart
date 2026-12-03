@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/optimized/images/destinations/malaysia/hero.webp",
+    "width": 2560,
+    "height": 915,
+    "alt": "The curved Langkawi Sky Bridge hanging from a single tilted pylon above forested peaks, with its white-canopied station below and the sea and distant islands under a golden evening sky",
+    "caption": "Langkawi Sky Bridge",
+    "focal": {
+      "fx": 0.65,
+      "fy": 0.5000798722044728
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAYAA4BaJYgCdAEDmTvXaAD+mF4p5AOmjQkewRSkcLuFCbhZv4wRPH3LWXsAIPltGidZLCmgAA==",
+    "credit": {
+      "photographer": "Mahidul Islam Nakib",
+      "profile": "https://www.pexels.com/@mahidulislamnakib",
+      "source": "https://www.pexels.com/photo/breathtaking-langkawi-sky-bridge-at-sunset-40295209/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/malaysia/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "The curved Langkawi Sky Bridge hanging from a single tilted pylon above forested peaks, with its white-canopied station below and the sea and distant islands under a golden evening sky",
+    "caption": "Langkawi Sky Bridge",
+    "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoQABQAPu1iqk2ppaQiMAgBMB2JYgC7ABbiTtkJefwrcjHWwCSAAP6zj1LBMrMJ6BzYxWYTD6FF/XTUxfH8NjZBfg960xWt9Cuvtf7pUmfnKqKFf8yBMf6AAAA=",
+    "credit": {
+      "photographer": "Mahidul Islam Nakib",
+      "profile": "https://www.pexels.com/@mahidulislamnakib",
+      "source": "https://www.pexels.com/photo/breathtaking-langkawi-sky-bridge-at-sunset-40295209/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/malaysia/mosaic-1.webp",
+    "width": 675,
+    "height": 1200,
+    "alt": "A trishaw with an orange hood and a parasol parked beside a weathered ochre corner shophouse with pale-blue louvred shutters, under the Lebuh Cannon street sign in George Town, Penang",
+    "caption": "George Town, Penang",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.64
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBACdASoQABwAPu1iqk2ppaQiMAgBMB2JQAO0AIjcVgF2UcXG+wAPTAAA8n9SR7xEP71/MwdwnffWY6eXMYdjSrz7QfdHvSv6BQlyseDajUVeReXpn4UTboGDSkHC51huNKJ/YXkOesJlUez2LG1vfCSIFp5OrwRe347A+UyN4aATs8NW+xQoZ0A4nlaH9UED4GRLACLSvkb+gQQAAA==",
+    "credit": {
+      "photographer": "Beck Luo",
+      "profile": "https://www.pexels.com/@beck-luo-2150408661",
+      "source": "https://www.pexels.com/photo/street-view-of-trishaw-in-penang-malaysia-38546796/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/malaysia/mosaic-2.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Looking up at the steel-clad Petronas Twin Towers and the skybridge between them against a blue sky with light cloud, Kuala Lumpur",
+    "caption": "Petronas Twin Towers, Kuala Lumpur",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAsAA4BaJZgCdADRCipjs5AA4cEAxV8nmg/CR79GnImcC/t4kmAck3meu+4ieOrXJMLouIGjQIhZcVs0IyJweMXYrFQA",
+    "credit": {
+      "photographer": "Pixabay",
+      "profile": "https://www.pexels.com/@pixabay/",
+      "source": "https://www.pexels.com/photo/petronas-tower-malaysia-433942/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/malaysia/mosaic-3.webp",
+    "width": 1200,
+    "height": 801,
+    "alt": "Rows of bright green tea bushes over rolling hills in Cameron Highlands, with forested mountains and low mist behind",
+    "caption": "Cameron Highlands",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAsAA4BaJbACdAEfhk0GAeIYAP7ts120iCejgjlSpaFtrTykWwkUIMLLow/Q4zDaDBC3/Th2A8r611pvU8H6L7gAAA==",
+    "credit": {
+      "photographer": "Munzir",
+      "profile": "https://www.pexels.com/@munzir-1936997",
+      "source": "https://www.pexels.com/photo/fields-in-mountains-14956932/",
+      "licence": "Pexels License"
+    }
+  }
+}

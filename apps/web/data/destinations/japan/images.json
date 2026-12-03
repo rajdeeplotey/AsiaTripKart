@@ -1,0 +1,192 @@
+{
+  "hero": {
+    "src": "/optimized/images/destinations/japan/hero.webp",
+    "width": 2560,
+    "height": 915,
+    "alt": "The main hall of Kiyomizu-dera in Kyoto, with its wide wooden veranda on tall pillars projecting over green trees, and the Kyoto skyline, Kyoto Tower and distant hills under a pale blue sky on the left",
+    "caption": "Kiyomizu-dera, Kyoto",
+    "focal": {
+      "fx": 0.72,
+      "fy": 0.500123034859877
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAYAA4BaJaACdAEOzYIEoAD+8f1c3TRh6MyzRwQ/MLbPPUKcmVzNoxXfQzIPvZYIFBgfKP4CHgN74AA=",
+    "credit": {
+      "photographer": "jp pasku",
+      "profile": "https://www.pexels.com/@jp-pasku-2150100309",
+      "source": "https://www.pexels.com/photo/kiyomizu-dera-temple-view-in-kyoto-japan-30947495/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/japan/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "The main hall of Kiyomizu-dera in Kyoto, with its wide wooden veranda on tall pillars projecting over green trees, and the Kyoto skyline, Kyoto Tower and distant hills under a pale blue sky on the left",
+    "caption": "Kiyomizu-dera, Kyoto",
+    "blurDataURL": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYwCdMoADM0YLzNwX6qL50AD+51K+y6wg12eYNIdCQxpwkUJQvHrKkRs6ca7q9rz2ZOnMNiCcO6Ik6ss/AFMpoaqyIZ+wPRQjvzwjpK/c/LvVbL3u0OA4gPodILAgAAA=",
+    "credit": {
+      "photographer": "jp pasku",
+      "profile": "https://www.pexels.com/@jp-pasku-2150100309",
+      "source": "https://www.pexels.com/photo/kiyomizu-dera-temple-view-in-kyoto-japan-30947495/",
+      "licence": "Pexels License"
+    }
+  },
+  "fuji-wide": {
+    "src": "/optimized/images/destinations/japan/fuji-wide.webp",
+    "width": 2560,
+    "height": 947,
+    "alt": "The red five-storey Chureito Pagoda above the trees of Arakurayama Sengen Park in Fujiyoshida, with snow-capped Mount Fuji and the town below it under a clear blue sky",
+    "caption": "Chureito Pagoda and Mount Fuji, Fujiyoshida",
+    "focal": {
+      "fx": 0.68,
+      "fy": 0.49998390342052307
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoQAAYAA4BaJZACdAEIluAdyLAAynjysKv4C1cpvcgiKpl5mveTg7eSqJVbsvlH8EVQAA==",
+    "credit": {
+      "photographer": "Guohua Song",
+      "profile": null,
+      "source": "https://www.pexels.com/photo/scenic-view-of-chureito-pagoda-and-mount-fuji-37438033/",
+      "licence": "Pexels License"
+    }
+  },
+  "fuji-wide-mobile": {
+    "src": "/images/destinations/japan/fuji-wide-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "The red five-storey Chureito Pagoda above the trees of Arakurayama Sengen Park in Fujiyoshida, with snow-capped Mount Fuji and the town below it under a clear blue sky",
+    "caption": "Chureito Pagoda and Mount Fuji, Fujiyoshida",
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZACdMoMh1BwQZMji8dgAAOhEJMJu4BG/I8V1VhQHQhzo256VR+NRBVoPb+6JvPDVO+pRcBpmzFDdMaiWZ41UOd7reLHmTKeReSAAAAA=",
+    "credit": {
+      "photographer": "Guohua Song",
+      "profile": null,
+      "source": "https://www.pexels.com/photo/scenic-view-of-chureito-pagoda-and-mount-fuji-37438033/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/japan/mosaic-1.webp",
+    "width": 800,
+    "height": 1200,
+    "alt": "Snow-capped Mount Fuji rising behind forested hills above Lake Ashi in Hakone, with the red lakeside torii of Hakone Shrine standing in the water at the foot of the wooded shore, under a clear blue sky",
+    "caption": "Lake Ashi, Hakone",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.6
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQAwCdASoQABgALrV2u12jqampiYC0S2AE6ZQANT9W0R++b6fgAP7FSp6m4ScJpk4E9S3Oi1MjHcMA0n7brN1BrItu/UfG3nHuFBvQfbRWnSVarcqSC8ZRYpNa5NsCuZRroI5TlTC6yqlm30qjSF2AAAA=",
+    "credit": {
+      "photographer": "Jochen Meyer",
+      "profile": "https://www.pexels.com/@jochen-meyer-2148428490",
+      "source": "https://www.pexels.com/photo/iconic-view-of-mount-fuji-from-hakone-japan-30091614/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/japan/mosaic-2.webp",
+    "width": 2000,
+    "height": 1333,
+    "alt": "Cherry trees in full bloom leaning over the Chidorigafuchi moat of the Imperial Palace in Tokyo, with people in small rowing boats on the water, office towers behind and white clouds in a blue sky",
+    "caption": "Chidorigafuchi, Tokyo",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.6
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQAAsAA4BaJQBOgCPzl7PBrwHMAAD94yXcubZEb1IqPMrsgr1qiNkneQztnrhko0XGkWbQfxjrhnURxVKsims36vs2MAAA",
+    "credit": {
+      "photographer": "Maheshwaran Shanmugam",
+      "profile": "https://www.pexels.com/@auspiciousajay",
+      "source": "https://www.pexels.com/photo/people-canoeing-by-the-chidorigafuchi-waterways-in-tokyo-japan-18939723/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/japan/mosaic-3.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The main keep of Osaka Castle, with green-tiled roofs, white walls and gold ornaments, rising above spring trees and pink cherry blossom under a soft blue sky",
+    "caption": "Osaka Castle",
+    "focal": {
+      "fx": 0.52,
+      "fy": 0.42
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJbACdAEDH8oTmOMOYAD+7WEWNC16Yipd222RQAbN0pW6SOTMdbN0u5PC95iBKWMRRhPCByosaBRK1432Q2HwAAA=",
+    "credit": {
+      "photographer": "Bjorn Pierre",
+      "profile": "https://www.pexels.com/@bjorn-pierre-2147988187",
+      "source": "https://www.pexels.com/photo/osaka-castle-amid-spring-blossoms-31226097/",
+      "licence": "Pexels License"
+    }
+  },
+  "place-tokyo": {
+    "src": "/images/destinations/japan/place-tokyo.webp",
+    "width": 675,
+    "height": 1200,
+    "alt": "The red five-storey pagoda of Senso-ji temple in Asakusa, Tokyo, its gold spire against a clear blue sky, with the curved eaves of the temple hall on the left and visitors below",
+    "caption": "Senso-ji, Asakusa, Tokyo",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBACdASoQABwAPu1orU2ppqSiMAgBMB2JagCsAYwofyePtqkytOcVgLrj+gAA/cfZwHS/2dnbyQH623fyKxWvZnUfViF51Vb2SIhkqwTBe1a55BAHHc/XfJMoXl0/3IBrbcXoEPMtz9njJ+24j/CVzTKshpH/3UucSSodlpBfgW2cy3ck5o5DvxviaTsZtBt+jFr4ys+YIaUsfzMcODHApFSYKNVE/hNq9wAA",
+    "credit": {
+      "photographer": "Ariyan",
+      "profile": "https://www.pexels.com/@ariyan",
+      "source": "https://www.pexels.com/photo/traditional-five-story-pagoda-in-tokyo-japan-34974345/",
+      "licence": "Pexels License"
+    }
+  },
+  "place-hakone": {
+    "src": "/images/destinations/japan/place-hakone.webp",
+    "width": 800,
+    "height": 1200,
+    "alt": "A red torii gate standing in the still water of Lake Ashi in Hakone, reflected in the lake, in front of the dark forested shore",
+    "caption": "Lake Ashi, Hakone",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.42
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JQBdmUGUnJ/AWLXjmj89YoDNy51gA/ujj5hoHebpNeF/0lpb2qtKgreluFhnEK7XU7TQuh8asYfAhE3J6KwnFMBv3dBHWjENIiDZ4gjTjE5KDjA7A9xt7uZqgAA==",
+    "credit": {
+      "photographer": "Iban Lopez Luna",
+      "profile": "https://www.pexels.com/@iban-lopez-luna-2159602676",
+      "source": "https://www.pexels.com/photo/iconic-torii-gate-at-lake-ashi-in-hakone-japan-37194559/",
+      "licence": "Pexels License"
+    }
+  },
+  "place-osaka": {
+    "src": "/images/destinations/japan/place-osaka.webp",
+    "width": 800,
+    "height": 1200,
+    "alt": "The main keep of Osaka Castle, with green-tiled roofs, white walls and gold ornaments, rising above green summer trees under a clear blue sky",
+    "caption": "Osaka Castle",
+    "focal": {
+      "fx": 0.45,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBACdASoQABgAPu1krU6ppaSiMAgBMB2JZgCdMoAKQ3pw9V+0phwsz4W9qAD+8+tSjkFFLP2+opRBg4ysKACQc6i9iVbfnWIa864tzNAt7qewr+DEcLW1mHYoEWWN9XxGiFWZh18uB6W55hROtNyjXVy2zyyRc35TA1XRmFnvoJ0s/fr7FTx7QShAAA==",
+    "credit": {
+      "photographer": "Liuuu _61",
+      "profile": "https://www.pexels.com/@liuuu-_61-2383408",
+      "source": "https://www.pexels.com/photo/stunning-view-of-osaka-castle-in-full-summer-glory-30813051/",
+      "licence": "Pexels License"
+    }
+  },
+  "place-nara": {
+    "src": "/images/destinations/japan/place-nara.webp",
+    "width": 800,
+    "height": 1200,
+    "alt": "A young sika deer standing on the grass of Nara Park beside a bare tree, with a five-storey pagoda and leafless trees behind it under a pale sky",
+    "caption": "Nara Park",
+    "focal": {
+      "fx": 0.62,
+      "fy": 0.6
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JQBOgMZPVJMJ7Efa8k/Pp7ziQAPZrfnUQNZGZLwzuYuCbDau6gJJWQqEhaXPHJpzWsvLkto0U1zHw2kWI3JiI8Havy0OTbnLh/5US1FGSTr3PnQo+428zyvIT5Y3O2jtCaomujFYA27iMIrexzG57n9bi79hO2TcQAA==",
+    "credit": {
+      "photographer": "Wenny Cheng",
+      "profile": "https://www.pexels.com/@wenny-cheng-3215142",
+      "source": "https://www.pexels.com/photo/deer-grazing-in-nara-park-with-pagoda-in-background-31257447/",
+      "licence": "Pexels License"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/optimized/images/destinations/kashmir/hero.webp",
+    "width": 2560,
+    "height": 915,
+    "alt": "Snow-covered slopes of the Apharwat range above dark, snow-dusted fir forest in Gulmarg, with a smooth snowfield and a few small trees in the foreground under a pale, partly cloudy sky",
+    "caption": "Gulmarg in winter",
+    "focal": {
+      "fx": 0.68,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAYAA4BaJZACdAEOuyQKQAD+sj7qcKwffmwqfeyJPO+uOIPVD/zR2HOig+LcYD0OTL3zFj4wmksMAAA=",
+    "credit": {
+      "photographer": "Iqbal farooz",
+      "profile": "https://www.pexels.com/@wanderinglenses",
+      "source": "https://www.pexels.com/photo/snowy-mountain-view-in-gulmarg-kashmir-30750204/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/kashmir/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Snow-covered slopes of the Apharwat range above dark, snow-dusted fir forest in Gulmarg, with a smooth snowfield and a few small trees in the foreground under a pale, partly cloudy sky",
+    "caption": "Gulmarg in winter",
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOgBH/vAuAW4AAA/vABIMR+B4HNvxGpvKpoA7o+ZHFDnz1hn0KKD75KfcmG2VHL8urPrUS0eabVc55oKAAA",
+    "credit": {
+      "photographer": "Iqbal farooz",
+      "profile": "https://www.pexels.com/@wanderinglenses",
+      "source": "https://www.pexels.com/photo/snowy-mountain-view-in-gulmarg-kashmir-30750204/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/kashmir/mosaic-1.webp",
+    "width": 2000,
+    "height": 1333,
+    "alt": "Wooden shikara boats carrying passengers across Dal Lake in Srinagar, with houseboats and lakeside houses on the far shore below a long, snow-streaked mountain range under a blue sky",
+    "caption": "Dal Lake, Srinagar",
+    "focal": {
+      "fx": 0.47,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAQCdASoQAAsAA4BaJQBOgCPwwKCkHgAA/rFCiA0QOM3bve9IXmgjkgy1O+5NxgA=",
+    "credit": {
+      "photographer": "Amjed wani",
+      "profile": "https://www.pexels.com/@amjed-wani-1355393378",
+      "source": "https://www.pexels.com/photo/boats-crossing-the-dal-lake-with-view-of-snowcapped-mountains-in-the-background-25786566/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/kashmir/mosaic-2.webp",
+    "width": 900,
+    "height": 1200,
+    "alt": "Aerial view of Betaab Valley near Pahalgam: the Lidder River curving through green lawns and willow groves, with pine-covered mountain slopes rising on both sides under a blue sky with white clouds",
+    "caption": "Betaab Valley, Pahalgam",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.62
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JQBWAA9KGQI4q4HsBOd73YAD+s06TOEKLf9Y5RXmwcw5Y4Cpsjiv2SpeRaLGFqZR38JBwfZlyXvC7bcubgM3XXh4GmCJM9oA6ijxWjPPb3xnFiJXnHWxREQXzZeguHs4AAA==",
+    "credit": {
+      "photographer": "Vidit Goel",
+      "profile": "https://www.pexels.com/@vidit-goel-2136806",
+      "source": "https://www.pexels.com/photo/scenic-landscape-of-a-valley-17400910/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/kashmir/mosaic-3.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A slope of white daisies in the foreground leading to Gulmarg’s green summer meadow, scattered cottages and fir forest, with the broad Apharwat ridge behind under a soft, cloudy sky",
+    "caption": "Gulmarg meadows",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAgCdASoQAAsAA4BaJQBOj+ADE4kfozYJ9wAA+T/JtK3xiX1oezGHvSAq1Guh7lU6mv4CfvelD+bRF0xuvWFZjJHIEw4VMqbq0iEg1tywAAAA",
+    "credit": {
+      "photographer": "Imad Clicks",
+      "profile": "https://www.pexels.com/@imadclicks",
+      "source": "https://www.pexels.com/photo/scenic-meadow-in-gulmarg-with-daisies-and-mountains-33000454/",
+      "licence": "Pexels License"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/optimized/images/destinations/cambodia/hero.webp",
+    "width": 2560,
+    "height": 915,
+    "alt": "The five lotus-bud towers of Angkor Wat in silhouette against a peach sunrise sky, framed by tall sugar palms, with the temple reflected in the still pond in front",
+    "caption": "Angkor Wat",
+    "focal": {
+      "fx": 0.645,
+      "fy": 0.5002950819672133
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAYAA4BaJQBOgB6JVU8+AAD2RlEw9i3aeGtuoIy6BdvnYlNTM6yIjffzKyxKUv6bmcRI3ay64AAA",
+    "credit": {
+      "photographer": "Niels Baars",
+      "profile": "https://unsplash.com/@nielsbaars",
+      "source": "https://unsplash.com/photos/angkor-wat-temple-complex-at-sunrise-with-reflection-ridd77X1G6Y",
+      "licence": "Unsplash License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/cambodia/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "The five lotus-bud towers of Angkor Wat in silhouette against a peach sunrise sky, framed by tall sugar palms, with the temple reflected in the still pond in front",
+    "caption": "Angkor Wat",
+    "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoQABQAPu1iqk2ppaQiMAgBMB2JQBOmUABwVe97z24JXkPhvuAA/NJhF2gzqlYVLpBPpfo+Zk2kvQYx+vqrtnLmPrnr4DnvUZFfUInTLNFKuFQdjyVDNH9yVa917qdUiZoTrUEOkGwIX//qYABdKBqBIl2oAA==",
+    "credit": {
+      "photographer": "Niels Baars",
+      "profile": "https://unsplash.com/@nielsbaars",
+      "source": "https://unsplash.com/photos/angkor-wat-temple-complex-at-sunrise-with-reflection-ridd77X1G6Y",
+      "licence": "Unsplash License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/cambodia/mosaic-1.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Pale strangler-fig roots pouring over a carved stone doorway and walls at Ta Prohm temple, with moss-covered fallen blocks and green leaves in the foreground",
+    "caption": "Ta Prohm",
+    "focal": {
+      "fx": 0.42,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoQAAsAA4BaJYgCdACsr7CAAP7AeU1a/GnvMt2fLGeYF+tmmXbGjkIgT15zp6ArDoGkojVgIhUBVheBAKaiQ6UxL7ESLPQ8LjJwLoAA",
+    "credit": {
+      "photographer": "Daniel Lienert",
+      "profile": "https://www.pexels.com/@daniel-lienert-399431",
+      "source": "https://www.pexels.com/photo/tree-roots-over-ta-prohm-temple-in-cambodia-18148494/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/cambodia/mosaic-2.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The Bayon temple’s cluster of stone towers carved with large faces, lit by warm late-day sun under a clear blue sky, with a worn stone terrace in front",
+    "caption": "Bayon, Angkor Thom",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAsAA4BaJZACdADwKDDjYdAAAM4fbTiAFRSiSm45ZMYBzWgbi4uF9Xnu+AepRLwlk18m5kxIIWHJ3hyedU2w3GMYi9WSAdmGDz4PAAA=",
+    "credit": {
+      "photographer": "Serg Alesenko",
+      "profile": "https://www.pexels.com/@sergk1",
+      "source": "https://www.pexels.com/photo/temple-ruins-at-the-angkor-wat-complex-siem-reap-cambodia-15929038/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/cambodia/mosaic-3.webp",
+    "width": 1200,
+    "height": 870,
+    "alt": "The Throne Hall of the Royal Palace in Phnom Penh, with tiered golden-orange and green roofs, a tall gilded spire and cream walls with red shutters, beside a clipped tree in the palace courtyard",
+    "caption": "Royal Palace, Phnom Penh",
+    "focal": {
+      "fx": 0.46,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAQCdASoQAAwAA4BaJZgCdACYa+QAAP72E+A0AnfSawQdpBWTVZCiFO9cn29AHhFwT+ech0k4u3b+9Q2xY+bRLkwVuWXrCjcuMxVXUyvH1++Iy6/Ee04F0AA=",
+    "credit": {
+      "photographer": "So Phors",
+      "profile": "https://www.pexels.com/@sophors",
+      "source": "https://www.pexels.com/photo/royal-palace-in-phnom-penh-architectural-view-30965076/",
+      "licence": "Pexels License"
+    }
+  }
+}

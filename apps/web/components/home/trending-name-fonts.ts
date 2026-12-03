@@ -14,16 +14,16 @@ import {
 } from 'next/font/google';
 
 // Lettering for the destination names on the "Where travellers are heading" cards, one font per landmark.
-// Only the weights used are loaded. The browser downloads a font only when a card that uses it is on screen; the five
-// cards of the opening "Trending" tab (Thailand, Vietnam, Singapore, Malaysia, Bali) are also preloaded.
+// Only the weights used are loaded. The browser downloads a font only when a card that uses it is on screen; the fonts of
+// the Thailand, Vietnam, Bali, Dubai and Singapore cards (opening "Trending" tab) are also preloaded.
 // next/font adds a size-adjusted local fallback for each, so swapping in the real font doesn't shift the layout.
 const chonburi = Chonburi({ subsets: ['latin'], display: 'swap', weight: '400', variable: '--tn-chonburi' });
 const lobster = Lobster({ subsets: ['latin'], display: 'swap', weight: '400', variable: '--tn-lobster' });
 const bebas = Bebas_Neue({ subsets: ['latin'], display: 'swap', weight: '400', variable: '--tn-bebas' });
-const righteous = Righteous({ subsets: ['latin'], display: 'swap', weight: '400', variable: '--tn-righteous' });
+const righteous = Righteous({ subsets: ['latin'], display: 'swap', weight: '400', variable: '--tn-righteous', preload: false });
 const kaushan = Kaushan_Script({ subsets: ['latin'], display: 'swap', weight: '400', variable: '--tn-kaushan' });
 const shojumaru = Shojumaru({ subsets: ['latin'], display: 'swap', weight: '400', variable: '--tn-shojumaru', preload: false });
-const reemKufi = Reem_Kufi({ subsets: ['latin'], display: 'swap', weight: '700', variable: '--tn-reem-kufi', preload: false });
+const reemKufi = Reem_Kufi({ subsets: ['latin'], display: 'swap', weight: '700', variable: '--tn-reem-kufi' });
 const pacifico = Pacifico({ subsets: ['latin'], display: 'swap', weight: '400', variable: '--tn-pacifico', preload: false });
 const cinzel = Cinzel({ subsets: ['latin'], display: 'swap', weight: '700', variable: '--tn-cinzel', preload: false });
 const cinzelDeco = Cinzel_Decorative({ subsets: ['latin'], display: 'swap', weight: '700', variable: '--tn-cinzel-deco', preload: false });

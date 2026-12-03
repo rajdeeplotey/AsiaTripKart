@@ -1,7 +1,9 @@
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import { Plane } from 'lucide-react';
 
 /**
+ * NOT RENDERED since the section's clean-up (Nov 2026, owner's request): kept, with its image files, in case it is
+ * wanted again; its styles were removed from trending-destinations.css (see git history).
  * Background art for the "Where travellers are heading" section. Purely decorative: aria-hidden, no pointer events,
  * and always below the content (z-0 vs the content's z-[1]). Styles live in trending-destinations.css (.td-*).
  */

@@ -1,61 +1,71 @@
 /* "Where travellers are heading" (components/home/TrendingDestinations.tsx).
-   Built on the site tokens only. The section has no fill of its own: it sits on the page's --surface-warm and adds
-   soft glows that fade to transparent before the edges, so it joins the sections above and below without a seam. */
+   A clean section: flat background in the page's base colour, the Asia map faint in the top-right corner, a
+   left-aligned header with plain-word tabs, the arch photo cards and one bottom row of text links. */
 
 .td {
   --td-gap: 14px;
-  background-image:
-    radial-gradient(60% 34% at 50% 16%, rgb(var(--surface-rgb) / 0.75), transparent 72%),
-    radial-gradient(42% 36% at 8% 52%, color-mix(in srgb, var(--brand-gold) 11%, transparent), transparent 72%),
-    radial-gradient(42% 36% at 92% 58%, color-mix(in srgb, var(--brand-accent) 7%, transparent), transparent 72%),
-    radial-gradient(70% 30% at 50% 88%, color-mix(in srgb, var(--brand-gold) 8%, transparent), transparent 75%);
-  padding: 48px 0 5.5rem; /* top: section edge to heading */
+  --td-ink: #0E2A3A;
+  --td-muted: #5E6B70;
+  --td-accent: var(--brand-accent-700); /* the site's orange accent (#C4471B) */
+  position: relative;
+  isolation: isolate;
+  background-color: var(--surface-warm);
+  padding: 54px 0 50px;
 }
-@media (min-width: 768px) { .td { --td-gap: 18px; } }
-@media (min-width: 768px) { .td { padding-top: 60px; } }
-@media (min-width: 1024px) { .td { padding: 72px 0 7rem; } }
-@media (min-width: 1280px) { .td { --td-gap: 22px; } }
+/* From 768px this section is the first thing in the rounded panel that slides over the hero (hero.module.css .next):
+   the same 28px top corners, so neither its background nor the map ever covers the hero in the panel's corners. */
+@media (min-width: 768px) { .td { border-radius: 28px 28px 0 0; } }
+/* Card gaps: 14px on phones, 24px from 760px. */
+@media (min-width: 760px) { .td { --td-gap: 24px; } }
 
-/* ---------- Header: "flight-path swoosh" (logo navy, amber and orange) ---------- */
+/* ---------- Header: label, heading and the line under it on the left; the tabs on the right ---------- */
+
+/* One grid: the header's own lines (label, heading, sub-line) are its rows (.td-head is display: contents). From 1200px
+   the tabs share the sub-line's row on the right, bottom-aligned with it, so the one-line heading may run above them;
+   below 1200px they sit under the sub-line. */
+.td-top { display: grid; grid-template-columns: minmax(0, 1fr); }
+.td-head { display: contents; }
+@media (min-width: 1200px) {
+  .td-top { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: end; }
+  .td-kick, .td-title { grid-column: 1 / -1; }
+  .td-line { grid-column: 1; grid-row: 3; }
+}
 
 .td-kick {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 0 0 14px;
+  gap: 14px;
+  margin: 0;
   font-family: var(--aj-sans), var(--font-body);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  line-height: 1.4;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #D9620C;
+  color: var(--td-accent);
 }
-.td-kick::before,
-.td-kick::after { content: ''; width: 26px; height: 2px; border-radius: 2px; background: #FCB213; }
+.td-kick::before { content: ''; flex-shrink: 0; width: 34px; height: 1.5px; background: currentColor; }
 
+/* Be Vietnam Pro 600 (trending-fonts.ts, --td-heading-font). Phones: the earlier mobile size (32–34px), may wrap onto
+   two balanced lines; from 760px one line, 34px growing to 47px. "heading" is upright, in the accent orange. */
 .td-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(36px, 5.6vw, 68px);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  color: #052943;
+  margin: 12px 0 18px; /* 18px: room for the swoosh above the sub-line */
+  font-family: var(--td-heading-font), system-ui, sans-serif;
+  font-size: clamp(32px, 4.5vw, 54px);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--td-ink);
   text-wrap: balance;
-  /* Soft glow in the page background colour so the heading stays crisp over the map. */
-  text-shadow: 0 0 24px var(--surface-warm), 0 0 10px var(--surface-warm);
 }
-.td-title em {
-  position: relative;
-  white-space: nowrap;
-  font-family: var(--td-serif-italic), var(--font-display);
-  font-style: italic;
-  font-weight: 700;
-  color: #D9620C;
-}
+@media (min-width: 760px) { .td-title { font-size: clamp(34px, 3.3vw, 47px); white-space: nowrap; } }
+.td-title-accent { position: relative; display: inline-block; color: var(--td-accent); white-space: nowrap; }
 
-/* Amber brushstroke under "heading" (two strokes, as in the reference). */
+/* ---------- The heading's swoosh, dashed trail and logo plane (restored from commit 919148d) ----------
+   All inside "heading", decorative (aria-hidden, no pointer events), nothing clips them. The server HTML is the final
+   state; the component arms the intro (.is-armed) and plays it once (.is-in): the swoosh draws left to right (700ms),
+   then the plane flies up the trail (600ms, a Web Animation in the component) as the trail fades in, then it floats. */
 .td-swoosh {
   position: absolute;
   left: -2%;
@@ -67,136 +77,127 @@
 }
 .td-swoosh path { fill: none; stroke: #FCB213; stroke-linecap: round; }
 
-/* Dashed trail from the swoosh's right end up to the plane. */
+/* From the swoosh's right end up to the plane's tail. */
 .td-trail {
   position: absolute;
-  left: calc(100% - 0.06em);
-  top: 0.18em;
-  width: 0.3em;
-  height: 0.62em;
+  left: calc(100% + 0.02em);
+  top: 0.12em;
+  width: 0.34em;
+  height: 1.06em;
   overflow: visible;
   pointer-events: none;
 }
 .td-trail path { fill: none; stroke: #FCB213; stroke-width: 1.5px; stroke-dasharray: 3 5; stroke-linecap: round; opacity: 0.7; }
 
-/* Logo plane at the top-right end of "heading", just taken off from the swoosh. */
+/* The logo plane just past the word's top-right end. Two layers, so the flight (.td-jet, a Web Animation) and the
+   float (.td-jet-float) never fight over one transform. */
 .td-jet {
   position: absolute;
-  right: -0.7em;
-  top: -0.35em;
-  width: 0.62em;
-  height: 0.62em;
+  left: calc(100% + 0.26em);
+  top: -0.42em;
+  width: 0.66em;
+  height: 0.66em;
   pointer-events: none;
 }
-/* Two layers, so the flight and the float never fight over one transform: .td-jet carries only the flight (a Web
-   Animation set up in TrendingDestinations.tsx), .td-jet-float only the idle float. */
 .td-jet-float {
   display: block;
   width: 100%;
   height: 100%;
-  transform-origin: 50% 60%;
   backface-visibility: hidden;
-  will-change: transform;
-  animation: td-float 4s ease-in-out infinite;
+  animation: td-float 3.5s ease-in-out infinite;
 }
 .td-jet-svg { display: block; width: 100%; height: 100%; transform: rotate(-12deg); shape-rendering: geometricPrecision; }
-/* Phones: the heading wraps, so "heading" sits under the end of "travellers"; drop the plane and its trail a little
-   so they stay beside the word instead of over the line above. */
-@media (max-width: 639px) {
-  .td-jet { top: 0.06em; right: -0.74em; }
-  .td-trail { top: 0.5em; height: 0.34em; }
+/* Phones: the heading wraps, so "heading" has a line of text above it; the plane stays within the word's own line
+   (lower, a little smaller, shorter trail) instead of rising into that line. */
+@media (max-width: 759px) {
+  .td-jet { top: 0.02em; width: 0.56em; height: 0.56em; }
+  .td-trail { top: 0.5em; height: 0.68em; }
 }
 
-/* Short line, then the "included" pills. The swoosh hangs below the heading's box by --td-swoosh-drop (set from the
-   heading size), so the 26px gap is measured from the swoosh, not from the text. */
-.td-head { --td-h: clamp(36px, 5.6vw, 68px); --td-swoosh-drop: calc(var(--td-h) * 0.335); }
-.td-sub {
-  margin: calc(26px + var(--td-swoosh-drop)) auto 0;
-  font-family: var(--aj-sans), var(--font-body);
-  font-size: clamp(16px, 1.5vw, 19px);
-  font-weight: 500;
-  line-height: 1.4;
-  color: #052943;
-  text-wrap: balance;
-}
-@media (min-width: 768px) { .td-sub { white-space: nowrap; } }
+.td-title.is-armed .td-swoosh { clip-path: inset(-60% 100% -60% -4%); }
+.td-title.is-armed .td-trail,
+.td-title.is-armed .td-jet { opacity: 0; }
+.td-title.is-armed.is-flown .td-jet { opacity: 1; }
+.td-title.is-armed .td-jet-float { animation: none; }
+.td-title.is-in .td-swoosh { animation: td-draw 700ms ease-out forwards; }
+.td-title.is-in .td-trail { animation: td-fade 600ms ease-out 700ms forwards; }
+/* The float starts at rest the moment the flight lands: 700ms + 600ms. */
+.td-title.is-armed.is-in .td-jet-float { animation: td-float 3.5s ease-in-out 1300ms infinite; }
+.td-title.is-paused .td-jet-float { animation-play-state: paused; }
 
-.td-incl-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 10px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--aj-sans), var(--font-body);
-}
-.td-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 13px 6px 9px;
-  border: 1px solid #E6DECF;
-  border-radius: 99px;
-  background: #FFFFFF;
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: #052943;
-}
-.td-pill svg { flex: none; width: 16px; height: 16px; }
-.td-incl-word { font-size: 13.5px; font-weight: 400; color: #4E6170; }
-
-/* Intro, armed by JS only (the server HTML is the finished state) and played once per visit: the swoosh draws left
-   to right, the trail fades in, the plane flies up the trail (JS, 550ms in, 900ms long), then the float starts. */
-.td-head.is-armed .td-swoosh path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.td-head.is-armed .td-trail,
-.td-head.is-armed .td-jet { opacity: 0; }
-.td-head.is-armed.is-flown .td-jet { opacity: 1; }
-.td-head.is-in .td-swoosh path { animation: td-draw 700ms ease-out forwards; }
-.td-head.is-in .td-swoosh path + path { animation-delay: 120ms; }
-.td-head.is-in .td-trail { animation: td-fade 350ms ease-out 550ms forwards; }
-/* No float while armed; it starts fresh at rest (translate 0) the moment the flight lands: 550ms + 900ms. */
-.td-head.is-armed .td-jet-float { animation: none; }
-.td-head.is-armed.is-in .td-jet-float { animation: td-float 4s ease-in-out 1450ms infinite; }
-.td-head.is-paused .td-jet-float { animation-play-state: paused; }
-
-@keyframes td-draw { to { stroke-dashoffset: 0; } }
+@keyframes td-draw { from { clip-path: inset(-60% 100% -60% -4%); } to { clip-path: inset(-60% -4% -60% -4%); } }
 @keyframes td-fade { to { opacity: 1; } }
 @keyframes td-float {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(0, -4px, 0) rotate(-2deg); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -3px, 0); }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .td-jet-float,
-  .td-head.is-armed.is-in .td-jet-float,
-  .td-head.is-in .td-swoosh path,
-  .td-head.is-in .td-trail { animation: none; will-change: auto; }
-  .td-head.is-armed .td-swoosh path { stroke-dashoffset: 0; }
-  .td-head.is-armed .td-trail,
-  .td-head.is-armed .td-jet { opacity: 1; }
+  .td-title.is-armed.is-in .td-jet-float { animation: none; }
 }
 
-/* Region tabs. Mobile keeps its one swipeable row; 26px below the subheading (22px + the row's 4px padding). */
-.td-tabs { margin-top: 22px; }
-.td-tab {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 16px;
-  border: 1px solid #E6DECF;
-  border-radius: 99px;
-  background: #FFFFFF;
-  font-size: 13.5px;
-  color: #052943;
-  transition: background-color 200ms, border-color 200ms, color 200ms;
+.td-line {
+  margin: 0;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--td-muted);
 }
-.td-tab:not(.is-on):hover { background: #FEB112; border-color: #FEB112; color: #052943; }
-.td-tab.is-on { background: #052943; border-color: #052943; color: #FFFFFF; box-shadow: 0 10px 20px -12px rgba(5, 41, 67, 0.6); }
-.td-tab-dot { width: 7px; height: 7px; border-radius: 50%; background: #FCB213; }
+.td-line-incl { font-weight: 600; color: var(--td-ink); }
+
+/* Tabs as plain words, 28px apart. The row's 6px padding top and bottom (cancelled by its margins) holds the active
+   underline and the focus ring, so the words stay bottom-aligned with the line under the heading. Phones: one
+   sideways-scrolling row under the header; 760–1199px: under the sub-line, wrapping if needed; from 1200px: on the
+   sub-line's row, at the right. */
+.td-tabs {
+  display: flex;
+  column-gap: 28px;
+  row-gap: 10px;
+  margin: 18px -16px -6px;
+  padding: 6px 16px;
+  overflow-x: auto;
+}
+@media (min-width: 760px) {
+  .td-tabs { flex-wrap: wrap; margin: 12px 0 -6px; padding: 6px 0; overflow: visible; }
+}
+@media (min-width: 1200px) {
+  .td-tabs { grid-column: 2; grid-row: 3; flex-wrap: nowrap; margin: -6px 0; }
+}
+.td-tab {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--aj-sans), var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--td-muted);
+  cursor: pointer;
+  transition: color 0.2s var(--ease-standard);
+}
+/* An invisible bold copy of the label holds each tab at its bold width, so nothing moves when the active tab changes. */
+.td-tab::before { content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+.td-tab:hover { color: var(--td-ink); }
+.td-tab.is-on { font-weight: 600; color: var(--td-ink); }
+.td-tab.is-on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5.5px; /* 4px under the word */
+  height: 1.5px;
+  background: var(--td-accent);
+}
+.td-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 3px; }
+
+/* Cards start 34px under the header: 24px here plus the row's 10px top padding. */
+.td-stage { margin-top: 24px; }
 
 /* ---------- Card row ---------- */
 
@@ -207,13 +208,12 @@
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   touch-action: pan-x pan-y;
-  /* room for the rank circle above, the hover lift and shadow below, and focus rings at the sides */
-  padding: 20px 16px 28px;
+  /* Room for the hover lift and keyboard ring above, and for the cards' whole soft shadow below and at the sides, so
+     the row's edges never cut it (the bottom row pulls back up to sit 30px under the cards). The next card never
+     peeks into the 16px at the sides: the gap between cards is wider. */
+  padding: 10px 16px 44px;
   margin-inline: -16px;
   scroll-padding-inline: 16px;
-}
-@media (min-width: 768px) {
-  .td-row { padding-inline: 4px; margin-inline: -4px; scroll-padding-inline: 4px; }
 }
 /* Trackpads and mice: proximity snap, so a slow trackpad scroll is never pulled back mid-gesture. Touch keeps mandatory. */
 @media (pointer: fine) { .td-row { scroll-snap-type: x proximity; } }
@@ -228,21 +228,19 @@
   scroll-snap-stop: normal;
   container-type: inline-size;
 }
-@media (min-width: 768px) { .td-item { flex-basis: calc((100% - 2 * var(--td-gap)) / 3); } }
-@media (min-width: 1280px) { .td-item { flex-basis: calc((100% - 4 * var(--td-gap)) / 5); } }
+/* Three cards in view from 760px, five from 1200px, filling the container. */
+@media (min-width: 760px) { .td-item { flex-basis: calc((100% - 2 * var(--td-gap)) / 3); } }
+@media (min-width: 1200px) { .td-item { flex-basis: calc((100% - 4 * var(--td-gap)) / 5); } }
 
-/* Arch: a full semicircle on top (50cqw = half the card width), slightly rounded at the bottom.
-   Thin gold frame, a small white gap, then the photo. */
+/* Arch: a full semicircle on top (50cqw = half the card width), 22px corners at the bottom. No frame: the card is the
+   photo, with one soft shadow under it. The photo box sets the card height (width × 1.45). */
 .td-card {
   position: relative;
   display: block;
-  aspect-ratio: 0.62;
-  border: 1px solid color-mix(in srgb, var(--brand-gold) 70%, transparent);
-  border-radius: 50cqw 50cqw 20px 20px;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+  border-radius: 50cqw 50cqw 22px 22px;
+  box-shadow: 0 26px 36px -28px rgba(0, 0, 0, 0.6);
   transition: transform 0.35s var(--ease-standard);
-  contain: layout; /* not paint: the rank circle sits half outside the card */
+  contain: layout;
 }
 /* The deeper hover shadow sits on a pseudo-element and fades in with opacity (box-shadow itself is never animated). */
 .td-card::after {
@@ -255,77 +253,80 @@
   transition: opacity 0.35s var(--ease-standard);
   pointer-events: none;
 }
-.td-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 50cqw 50cqw 20px 20px; }
+.td-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 50cqw 50cqw 22px 22px; }
 /* Hover lift and photo zoom only with a real mouse; touch screens get no hover transforms. */
 @media (hover: hover) and (pointer: fine) {
   .td-card:hover::after { opacity: 1; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .td-card:hover { transform: translateY(-6px); }
-  .td-card:hover .td-img { transform: scale(1.06); }
+  /* 1.03 around the name line (--td-line), composed with the photo's own zoom and shift: no jump when it starts. */
+  .td-card:hover .td-img { transform: translateY(calc(var(--td-ty, 0%) * 1.03 - 0.03 * var(--td-line, 22%))) scale(calc(var(--td-k, 1) * 1.03)); }
 }
 
 .td-photo {
-  position: absolute;
-  inset: 5px;
+  position: relative;
+  aspect-ratio: 1 / 1.45;
   overflow: hidden;
   isolation: isolate;
   contain: layout paint;
-  border-radius: calc(50cqw - 6px) calc(50cqw - 6px) 15px 15px;
+  border-radius: 50cqw 50cqw 22px 22px;
   background: var(--line);
 }
 
-.td-rank {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  transform: translate(-50%, -50%);
-  border: 1.5px solid var(--brand-gold);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink-900);
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 2px 6px rgb(var(--ink-900-rgb) / 0.12);
+/* No filters on the photo: cover, never stretched. Each lettered photo gets its own small zoom and shift (below) so its
+   name's centre sits on one line across the row; the hover zoom grows from that line, so the names barely move; with
+   reduced motion there is no zoom (the hover rule above only applies with no-preference). */
+.td-img {
+  object-fit: cover;
+  object-position: center top;
+  /* The lettered name on one line across the row: each photo's zoom (--td-k) and shift (--td-ty, a share of the box's
+     height) come from its measured name centre (data/trending.ts nameCentre, TrendingDestinations.tsx nameFit), scaled
+     from the top edge. Without them the photo sits as before (no zoom, no shift). --td-line is the line itself, the
+     point the hover zoom grows from (22%, as before, for a card without nameCentre). */
+  --td-line: 22%;
+  transform-origin: 50% 0;
+  transform: translateY(var(--td-ty, 0%)) scale(var(--td-k, 1));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.td-rank.is-first { border-color: var(--brand-accent-700); background: var(--brand-accent-700); color: var(--cta-label); }
+.td-card.is-poster .td-img { --td-line: 13%; }
+/* The owner's enhanced portrait photos (titleInImage: the name is printed in the picture): centred, never moved or
+   scaled to fit the arch. */
+.td-card.is-poster .td-img { object-position: 50% 50%; }
+/* Reduced motion: no transition and no hover zoom (the hover rule above only applies with no-preference); the photo
+   keeps its position, which is not motion. */
+@media (prefers-reduced-motion: reduce) {
+  .td-img { transition: none; }
+}
 
 .td-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(var(--ink-900-rgb) / 0.92) 0%, rgb(var(--ink-900-rgb) / 0.68) 30%, rgb(var(--ink-900-rgb) / 0) 60%);
+  /* Bottom 45% only (starts at 55% of the height); the top of the photo is never covered. */
+  background: linear-gradient(to top, rgb(var(--ink-900-rgb) / 0.92) 0%, rgb(var(--ink-900-rgb) / 0.68) 22%, rgb(var(--ink-900-rgb) / 0) 45%);
 }
+/* Cards whose photo carries its own lettered name (titleInImage): only the price sits on the photo, so a softer shade
+   that starts at 68% lets more of the photo show. */
+.td-card.is-poster .td-shade {
+  /* Top layer: a very soft dark glow centred on the price line, so it reads on bright photos (Thailand's white beach). */
+  background:
+    radial-gradient(70% 22% at 50% 92%, rgba(0, 0, 0, 0.35), transparent 70%),
+    linear-gradient(180deg, transparent 68%, rgba(0, 0, 0, 0.35) 82%, rgba(0, 0, 0, 0.7) 100%);
+}
+/* A gentle shadow under the whole price line (from, amount, / person) on those cards; colours unchanged. */
+.td-card.is-poster .td-price { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.35); }
 
+/* The name, for cards whose photo has none lettered on it; sits just above the price line. */
 .td-body {
   position: absolute;
-  inset: auto 0 0 0;
-  display: flex;
-  flex-direction: column;
-  padding: 0 7.5cqw 6cqw;
+  inset: auto 0 52px 0;
+  padding: 0 7.5cqw;
+  text-align: center;
   color: #fff;
 }
 
-.td-badge {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 6px;
-  padding: 5px 10px;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: var(--radius-pill);
-  background: rgb(var(--ink-900-rgb) / 0.7); /* solid enough without a backdrop blur, which is costly while scrolling */
-  font-size: clamp(10.5px, 4.4cqw, 12px);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
 .td-name {
-  margin: 3cqw 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-size: clamp(24px, 12.5cqw, 34px);
   font-weight: 600;
@@ -347,150 +348,145 @@
   text-shadow: 0 0 10px rgb(255 255 255 / 0.35), 0 2px 10px rgb(0 0 0 / 0.35);
 }
 
+/* The only text on the card: the starting price, centred at the same spot on every card. With a mouse, hovering swaps
+   it for "View trips →" (short fade) so it's clear the card is a link; touch screens always show the price. */
 .td-price {
-  margin-top: 1.5cqw;
-  font-size: clamp(12px, 5.2cqw, 14.5px);
-  color: rgb(255 255 255 / 0.92);
-}
-.td-price b { color: var(--brand-gold); font-size: clamp(17px, 8.4cqw, 23px); font-weight: 700; }
-
-.td-incl {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 4cqw;
-  padding-top: 3.5cqw;
-  border-top: 1px solid rgb(255 255 255 / 0.25);
-  font-size: clamp(10.5px, 4.3cqw, 12px);
-  font-weight: 500;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  font-family: var(--aj-sans), sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 28px;
+  text-align: center;
   white-space: nowrap;
+  color: rgb(255 255 255 / 0.85);
 }
-.td-incl > span { display: inline-flex; align-items: center; gap: 5px; }
-.td-sep { width: 1px; height: 12px; background: rgb(255 255 255 / 0.3); }
-.td-incl svg { width: 13px; height: 13px; flex: none; }
+.td-price b { font-size: 20px; font-weight: 700; color: #FFD27A; }
+.td-price-amt, .td-price-cta { transition: opacity 0.2s var(--ease-standard); }
+.td-price-cta { position: absolute; inset: 0; opacity: 0; font-size: 15px; font-weight: 600; color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .td-card:hover .td-price-amt { opacity: 0; }
+  .td-card:hover .td-price-cta { opacity: 1; }
+}
 
 .td-arrow:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 50%; }
 
-/* ---------- Trust strip ---------- */
+/* ---------- Bottom row, 30px under the cards (the row's 44px bottom padding less 14px) ---------- */
 
-.td-trust {
+.td-foot {
+  position: relative;
+  z-index: 1; /* above the card row's bottom padding it overlaps, so the links get every click */
+  margin-top: -14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  font-family: var(--aj-sans), var(--font-body);
+}
+.td-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.td-link {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--td-muted);
+  transition: color 0.2s var(--ease-standard);
+}
+.td-link:hover { color: var(--td-ink); }
+.td-link--main {
+  font-weight: 600;
+  color: var(--td-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--td-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.td-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 3px; }
+
+/* Always at the right end, also when it wraps under the links (760–1199px). */
+.td-foot-end { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+/* The row keeps the 40px height the slider arrows gave it before they moved onto the cards, so nothing below shifts. */
+@media (min-width: 760px) { .td-foot-end { min-height: 40px; } }
+/* The three services as one small line, separated by middle dots. */
+.td-services {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--td-muted);
+}
+.td-services > li + li::before { content: '\00B7'; margin: 0 8px; }
+
+/* Slider arrows: two small round white buttons on the card row's outer edges. The layer covers exactly the cards'
+   height (the row's 10px top and 44px bottom padding left out), so top 50% is the cards' middle; each arrow's centre
+   sits on the outer card edge (half over the card). It sits in .td-stage, outside the scrolling row, so nothing cuts
+   it. The component hides "previous" at the start and "next" at the end (invisible + opacity-0, faded over 150ms).
+   From 760px only: phones swipe. */
+.td-stage { position: relative; }
+.td-arrows { position: absolute; inset: 10px 0 44px; z-index: 2; display: none; pointer-events: none; }
+@media (min-width: 760px) { .td-arrows { display: block; } }
+.td-arrow {
+  position: absolute;
+  top: 50%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--line);
-  box-shadow: var(--shadow-card);
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--td-ink);
+  box-shadow: 0 10px 24px -10px rgba(10, 20, 30, 0.55), 0 0 0 1px rgba(20, 30, 40, 0.06);
+  transform: translateY(-50%);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.15s var(--ease-standard), visibility 0.15s;
 }
-.td-trust > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-@media (min-width: 1024px) {
-  .td-trust { display: flex; gap: 0; background: var(--surface); }
-  .td-trust > li { position: relative; flex: 1 1 0; }
-  .td-trust > li + li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 24%;
-    bottom: 24%;
-    width: 1px;
-    background: var(--line);
-  }
+.td-arrow--prev { left: -15px; }
+.td-arrow--next { right: -15px; }
+
+/* Phones: the two links stacked, the services line under them (it may wrap). */
+@media (max-width: 759px) {
+  .td-foot { display: block; }
+  .td-links { flex-direction: column; align-items: flex-start; }
+  .td-foot-end { margin-top: 16px; }
 }
 
-/* ---------- Asia watermark map behind the header and tabs (public/maps/asia-watermark.svg, from npm run gen:map) ----------
-   No names on the map, only small destination dots. Centred, whole, top edge ~30px above the heading, no mask (the SVG
-   has its own transparent margin, so Turkey and Japan stay whole). Width and height are set separately: the map is
-   stretched wider than its 1200:860 shape (~1.3x on tablet/desktop, a little on phones; the SVG uses
-   preserveAspectRatio=none) because the heading, subheading and tabs are only ~210-250px tall and the bottom edge
-   (Indonesia) has to end just below the tabs, clear of the cards' number badges. */
+/* ---------- Asia map (public/asia-map.svg): faint, in the top-right corner, behind everything ----------
+   Sized and placed in vw so it scales with the screen; it runs off the section's top and right edges (the section
+   clips it: overflow hidden on .td only, never on an ancestor of the sticky hero) and fades out completely before its
+   bottom edge. Hidden on phones. The previous watermark (public/maps/asia-watermark.svg) is no longer shown. */
 
-.td-top { position: relative; isolation: isolate; }
-
-.td-map {
+.td { overflow: hidden; }
+.td-asia {
   position: absolute;
-  z-index: -1;
-  top: -30px;
-  left: 50%;
-  width: 94vw; /* phones */
-  height: 250px;
-  transform: translateX(-50%);
-  opacity: 0.2;
+  z-index: 0; /* the content (.container-av) sits above at z 1 */
+  top: -5vw;
+  right: -7.9vw;
+  width: 55.6vw;
+  aspect-ratio: 1000 / 632;
+  background: url(/asia-map.svg) center / contain no-repeat;
+  opacity: 0.7;
   pointer-events: none;
-  user-select: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 80%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 80%);
 }
-.td-map img { display: block; width: 100%; height: 100%; object-fit: fill; }
+@media (max-width: 759px) { .td-asia { display: none; } }
 
-/* From ~400px the subheading fits on one line, so the header is shorter and the map must be too. */
-@media (min-width: 400px) { .td-map { width: 92vw; height: 222px; } }
-@media (min-width: 768px) { .td-map { width: 400px; height: 222px; opacity: 0.35; } }
-@media (min-width: 1024px) {
-  .td-map { width: clamp(410px, 9.6vw + 312px, 450px); height: clamp(226px, 5.3vw + 172px, 248px); }
-}
-
-/* Dark theme (tokens.css, behind a flag): lighter lines at a lower opacity. */
-:root[data-theme='dark'] .td-map { opacity: 0.22; filter: brightness(1.5) saturate(0.6); }
-
-/* ---------- Decorations (never above content, never interactive) ---------- */
-
-.td-deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-
-/* Sits up and right of the map so the dashed path stays clear of the Japan pin. */
-.td-flight {
+/* Keyboard browsing ring (Left/Right arrow keys, see TrendingDestinations): a thin solid orange line around whichever
+   card is current. Sits in the row's padding, so the row's overflow never clips it. */
+.td-card.is-key-on::before {
+  content: '';
   position: absolute;
-  top: 1.75rem;
-  right: 1.5%;
-  display: none;
-  width: 260px;
-  aspect-ratio: 300 / 170;
-  color: var(--brand-primary-800);
+  inset: -3px;
+  z-index: 1;
+  border: 1.5px solid #D9620C;
+  border-radius: calc(50cqw + 3px) calc(50cqw + 3px) 25px 25px;
+  pointer-events: none;
 }
-.td-path { width: 100%; height: 100%; opacity: 0.5; }
-.td-plane { position: absolute; left: calc(86% - 4px); top: calc(28% - 26px); width: 34px; height: 34px; }
-
-/* Edge scenery: each image fades towards the centre (--td-side-dir) and at top and bottom into the section background. */
-.td-side {
-  --td-side-dir: to right;
-  position: absolute;
-  top: 38%;
-  bottom: 30%;
-  display: none;
-  width: clamp(150px, 17vw, 320px);
-  opacity: 0.42;
-  filter: saturate(0.8) contrast(0.92);
-  -webkit-mask-image: linear-gradient(var(--td-side-dir), #000 20%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(var(--td-side-dir), #000 20%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
-  mask-composite: intersect;
-}
-.td-side--l { left: 0; }
-.td-side--r { right: 0; --td-side-dir: to left; }
-
-.td-skyline {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: min(88vw, 420px);
-  height: auto;
-  opacity: 0.35;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
-  mask-image: linear-gradient(to right, transparent, #000 22%);
-}
-
-.td-wave {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: min(90vw, 820px);
-  height: auto;
-  opacity: 0.5;
-  -webkit-mask-image: linear-gradient(to right, #000 55%, transparent);
-  mask-image: linear-gradient(to right, #000 55%, transparent);
-}
-
-@media (min-width: 768px) {
-  .td-skyline { width: min(52vw, 680px); opacity: 0.5; }
-  .td-wave { width: min(62vw, 820px); opacity: 0.65; }
-}
-@media (min-width: 1024px) { .td-side { display: block; } }
-@media (min-width: 1280px) { .td-flight { display: block; } }

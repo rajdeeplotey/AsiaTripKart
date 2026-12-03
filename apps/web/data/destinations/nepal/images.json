@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/optimized/images/destinations/nepal/hero.webp",
+    "width": 2560,
+    "height": 915,
+    "alt": "The snow-covered, sharply pointed summit of Machapuchare (Fishtail) and its rocky ridges against a deep blue, cloudless sky, seen from Pokhara",
+    "caption": "Machapuchare, Pokhara",
+    "focal": {
+      "fx": 0.62,
+      "fy": 0.49988636363636374
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoQAAYAA4BaJbACdAEKoH8V7AAA/uLzUlXJ96z1jOCmSA+n861ytuGwP8b+fUPhffCAAA==",
+    "credit": {
+      "photographer": "Sanjeed Quazi",
+      "profile": "https://www.pexels.com/@sanjeed-quazi-50261515",
+      "source": "https://www.pexels.com/photo/majestic-machhapuchhre-mountain-in-nepal-39746326/",
+      "licence": "Pexels License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/nepal/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "The snow-covered, sharply pointed summit of Machapuchare (Fishtail) and its rocky ridges against a deep blue, cloudless sky, seen from Pokhara",
+    "caption": "Machapuchare, Pokhara",
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoRwACnIL2iyKIB+9EdYAAD+yu7VxLYQE0+0lf9PDKP5EZJj5Tma3FTEo9evTWs+93Mdk3O4EWW9dS8FAuNoIaoxLckaLRqgJsAAAA==",
+    "credit": {
+      "photographer": "Sanjeed Quazi",
+      "profile": "https://www.pexels.com/@sanjeed-quazi-50261515",
+      "source": "https://www.pexels.com/photo/majestic-machhapuchhre-mountain-in-nepal-39746326/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/nepal/mosaic-1.webp",
+    "width": 675,
+    "height": 1200,
+    "alt": "The gilded spire and harmika of Swayambhunath stupa, painted with the Buddha’s eyes, with strings of coloured prayer flags running down from the top against a pale blue sky",
+    "caption": "Swayambhunath, Kathmandu",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.46
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBACdASoQABwAPu1kqU2ppaOiMAgBMB2JagCdAYxQtW0EUvl+HLhz7FIoAP70z8vcLCR2s0P6i6hbNvUfd8GGuuS97uc0dskGQZbL1pi2eJY0mYFYMKg/ih0sLR9jZF9Ng8lWevuaz8uRYrwCAAl3rTukWIKbGPbw82vUl0q8PklgSGLloY3N1/OEHjCAOt4ehNvVpylTTmVAPIqVkt65zNAAAA==",
+    "credit": {
+      "photographer": "Anuja Dangol",
+      "profile": "https://www.pexels.com/@anuja-dangol-257777512",
+      "source": "https://www.pexels.com/photo/swayambhunath-stupa-in-kathmandu-nepal-31465558/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/nepal/mosaic-2.webp",
+    "width": 2000,
+    "height": 1333,
+    "alt": "The snow-capped Annapurna range with the pointed peak of Machapuchare rising above green forested hills and the blue water of Phewa Lake in Pokhara, under a clear blue sky",
+    "caption": "Phewa Lake & the Annapurnas, Pokhara",
+    "focal": {
+      "fx": 0.52,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwAgCdASoQAAsAA4BaJbACdGuAAsOg46TGAAD6nvDc+Wu5rygZ463UtmtWeMo2imVZIg5NMnH7vt45D37Kt64qkAAAAA==",
+    "credit": {
+      "photographer": "Subash Thapa",
+      "profile": "https://www.pexels.com/@subash-thapa-1093438",
+      "source": "https://www.pexels.com/photo/stunning-himalayan-mountain-and-lake-view-39060195/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/nepal/mosaic-3.webp",
+    "width": 1200,
+    "height": 941,
+    "alt": "The two-roofed Vishwanath Temple with stone elephants at its steps and the three-roofed Bhimsen Temple behind it in Patan Durbar Square, framed by a carved wooden eave and pillar, with people walking on the sunlit brick square under a blue sky",
+    "caption": "Patan Durbar Square, Kathmandu Valley",
+    "focal": {
+      "fx": 0.38,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwAgCdASoQAA0AA4BaJbACdAYrx2WOfHYySofAAPasHsy018PLp9Tv+oNeKguxhBpuylZk7YHwYF9rDmL+IbNB+1DdfhFLcWBfe0zEaM3MYKgeTMUt9l0NsIJIvQY1zLu5AQ2xDZ1xAAAA",
+    "credit": {
+      "photographer": "Volker Meyer",
+      "profile": "https://www.pexels.com/@vome",
+      "source": "https://www.pexels.com/photo/historic-patan-durbar-square-in-kathmandu-nepal-36526508/",
+      "licence": "Pexels License"
+    }
+  }
+}

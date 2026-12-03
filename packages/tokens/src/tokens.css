@@ -73,9 +73,11 @@
   --shadow-panel: 0 24px 48px rgba(17, 24, 39, 0.12);
   --container-max: 80rem;
   --megamenu-max: 75rem;
-  --header-utility-h: 2.3125rem;
-  --header-h: 5rem;
-  --header-sticky-h: 4rem;
+  /* Site header (components/header/Header.tsx sizes itself from these, and every sticky offset reads them):
+     desktop utility strip 30px + main row 62px; phones 56px. In px, so they stay exact where the root font size scales. */
+  --header-utility-h: 30px;
+  --header-h: 68px;
+  --header-sticky-h: 56px;
 
   /* Motion */
   --dur-menu-intent: 120ms;

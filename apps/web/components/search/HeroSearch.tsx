@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Calendar, MapPin, Users, type LucideIcon } from 'lucide-react';
+import { Calendar, MapPin, Search, Users, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePackageCount } from '@/hooks/usePackageCount';
 import { formatINR } from '@/lib/content';
@@ -28,6 +28,8 @@ import { WhenContent, WhenPopover } from './WhenPopover';
 
 const STORAGE_KEY = 'asia-travels:last-search';
 const DESKTOP_QUERY = '(min-width: 1024px)';
+/** Below 768px the hero shows the slim phone panel instead of the three-field card. */
+const PHONE_QUERY = '(max-width: 767px)';
 const SHEET_TITLE: Record<SearchField, string> = { where: 'Where to', when: 'When', travellers: 'Travellers' };
 
 /** Reads the saved search, dropping anything malformed or now in the past. */
@@ -72,7 +74,7 @@ function resultsUrl({ destinationId, destinationText, when, travellers }: Search
   return `/packages?${parts.join('&')}`;
 }
 
-export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => void }) {
+export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; until?: number | null } }) {
   const router = useRouter();
   const [search, setSearch] = useState<SearchState>(INITIAL_SEARCH);
   const [openField, setOpenField] = useState<SearchField | null>(null);
@@ -80,6 +82,10 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
   const [sheet, setSheet] = useState<SearchField | null>(null);
   const triggers = useRef<Partial<Record<SearchField, HTMLElement | null>>>({});
   const mobileTriggers = useRef<Partial<Record<SearchField, HTMLElement | null>>>({});
+  const phoneBar = useRef<HTMLButtonElement>(null);
+  // The sheet that was last closed with the close button, Escape or the backdrop: its trigger gets focus back once
+  // the sheet has slid away (MobileSearchSheet onExited).
+  const returnFocusTo = useRef<SearchField | null>(null);
   const { data, loading } = usePackageCount(search);
   const focusOnMount = useCallback((el: HTMLInputElement | null) => el?.focus(), []);
 
@@ -91,9 +97,18 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
 
   const closeSheet = useCallback(() => {
     setSheet((current) => {
-      if (current) mobileTriggers.current[current]?.focus();
+      returnFocusTo.current = current;
       return null;
     });
+  }, []);
+
+  const onSheetExited = useCallback(() => {
+    const field = returnFocusTo.current;
+    returnFocusTo.current = null;
+    if (!field) return;
+    // Phones: the one search bar opened the whole Where → When → Travellers flow, so focus goes back to it.
+    if (window.matchMedia(PHONE_QUERY).matches) phoneBar.current?.focus();
+    else mobileTriggers.current[field]?.focus();
   }, []);
 
   const closePopover = useCallback((returnFocus: boolean) => {
@@ -174,7 +189,7 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
     const isOpen = openField === field;
     return (
       <label className={fieldClass(highlighted === field)}>
-        <Icon aria-hidden size={20} strokeWidth={2} className="shrink-0 text-[#C4401A]" />
+        <Icon aria-hidden size={17} strokeWidth={2} className="shrink-0 text-[#C4401A]" />
         <span className="flex min-w-0 flex-col gap-0.5">
           <span className={FIELD_LABEL}>{label}</span>
           {/* The ::after stretches the button over the whole field, which is also what makes it a 44px+ target. */}
@@ -201,18 +216,18 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
       }}
       type="button"
       onClick={() => setSheet(field)}
-      className="flex w-full min-w-0 items-center gap-2 rounded-lg bg-[#F6F3EF] px-3 py-2 text-left"
+      className="flex min-h-[46px] w-full min-w-0 items-center gap-2 rounded-lg bg-[#F6F3EF] px-3 py-1 text-left"
     >
-      <Icon aria-hidden size={18} strokeWidth={2} className="shrink-0 text-[#C4401A]" />
+      <Icon aria-hidden size={16} strokeWidth={2} className="shrink-0 text-[#C4401A]" />
       <span className="flex min-w-0 flex-col">
-        <span className="text-[0.625rem] font-bold uppercase leading-tight tracking-[0.06em] text-[#5E564E]">{label}</span>
-        <span className="truncate text-[0.9375rem] font-semibold leading-snug text-[#14110F]">{value}</span>
+        <span className="text-[9.5px] font-bold uppercase leading-tight tracking-[0.06em] text-[#5E564E]">{label}</span>
+        <span className="truncate text-[14px] font-semibold leading-snug text-[#14110F]">{value}</span>
       </span>
     </button>
   );
 
   return (
-    <div className="mt-5 text-left [font-family:var(--font-manrope)] md:mt-6">
+    <div className="mt-3.5 text-left [font-family:var(--font-manrope)] max-md:mt-0 lg:mt-[18px]">
       <form
         role="search"
         aria-label="Search packages"
@@ -223,7 +238,7 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
         className="[--focus-ring:#14110F]"
       >
         {/* Desktop bar */}
-        <div className="relative mx-auto hidden max-w-[52rem] grid-cols-[1.5fr_1fr_1fr_auto] items-stretch rounded-[1.125rem] bg-white p-2 shadow-[0_24px_60px_rgba(0,0,0,0.30)] lg:grid">
+        <div className="relative mx-auto hidden h-[58px] max-w-[700px] grid-cols-[1.5fr_1fr_1fr_auto] items-stretch rounded-2xl bg-white p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.28)] lg:grid">
           <div data-search-field className="relative min-w-0" {...fieldEvents('where')}>
             <DestinationCombobox
               ref={(el) => {
@@ -236,7 +251,7 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
               onSelect={(item: DestinationSuggestion) => chooseDestination(item.id, item.name)}
               onOpen={() => setOpenField('where')}
               onClose={() => setOpenField(null)}
-              onWordChange={onWordChange}
+              typed={typed}
             />
           </div>
           {/* In exact-dates mode the wide calendar anchors to the bar rather than this column. */}
@@ -248,14 +263,26 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
             {popupField('travellers', Users, 'Travellers', describeTravellers(search.travellers))}
             {openField === 'travellers' && <TravellersPopover value={search.travellers} onChange={(travellers) => setSearch((s) => ({ ...s, travellers }))} onDone={() => closePopover(true)} />}
           </div>
-          <button type="submit" className="ml-2 flex min-h-[3.25rem] min-w-[11rem] flex-col items-center justify-center whitespace-nowrap rounded-xl bg-[#C4401A] px-6 text-white transition-[background-color,transform] duration-150 hover:bg-[#A8361A] active:scale-[0.98]">
-            <span className="text-[0.9375rem] font-bold leading-tight">{primaryLabel}</span>
-            {priceLabel && <span className="mt-0.5 text-[0.6875rem] font-semibold leading-tight text-[#FFF1EB]">{priceLabel}</span>}
+          <button type="submit" className="ml-1.5 flex h-[42px] min-w-[9.5rem] flex-col items-center justify-center self-center whitespace-nowrap rounded-[0.625rem] bg-[#C4401A] px-5 text-white transition-[background-color,transform] duration-150 hover:bg-[#A8361A] active:scale-[0.98]">
+            <span className="text-[13.5px] font-bold leading-tight">{primaryLabel}</span>
+            {priceLabel && <span className="text-[10px] font-semibold leading-tight text-[#FFF1EB]">{priceLabel}</span>}
           </button>
         </div>
 
-        {/* Mobile card */}
-        <div className="mx-3 grid gap-1.5 rounded-2xl bg-white p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.30)] lg:hidden">
+        {/* Phone search bar (below 768px): see-through glass just under the header. It opens the Where sheet; the flow
+            then continues to When, Travellers and the results as before. The ::before keeps the tap area 44px+ tall. */}
+        <button
+          ref={phoneBar}
+          type="button"
+          onClick={() => setSheet('where')}
+          className="relative flex h-[clamp(42px,11.3vw,48px)] w-full items-center gap-2.5 rounded-full border border-white/35 bg-white/[0.18] px-4 text-left text-[clamp(13px,3.5vw,14.5px)] text-white backdrop-blur-[6px] [--focus-ring:#FFFFFF] [text-shadow:0_1px_6px_rgba(5,41,67,0.45)] before:absolute before:inset-x-0 before:-inset-y-1 before:content-[''] md:hidden"
+        >
+          <Search aria-hidden size={18} strokeWidth={2.2} className="shrink-0" />
+          <span className="truncate">Search destinations or trips</span>
+        </button>
+
+        {/* Tablet card (768–1023px) */}
+        <div className="grid gap-1.5 rounded-2xl bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.28)] max-md:hidden lg:hidden">
           {mobileField(
             'where',
             MapPin,
@@ -263,14 +290,14 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
             <>
               {search.destinationText}
               {!search.destinationText && <span className="sr-only">Search destinations</span>}
-              <TypewriterPlaceholder active={!search.destinationText} paused={!!sheet} onWordChange={onWordChange} className="block text-[0.9375rem]" />
+              <TypewriterPlaceholder active={!search.destinationText} paused={!!sheet} word={typed?.word} wordMs={typed?.ms} wordUntil={typed?.until} className="block text-[14px]" />
             </>,
           )}
           <div className="grid grid-cols-2 gap-1.5">
             {mobileField('when', Calendar, 'When', describeWhen(search.when))}
             {mobileField('travellers', Users, 'Travellers', describeTravellers(search.travellers))}
           </div>
-          <button type="submit" className="flex h-11 items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-[#C4401A] px-3 text-[0.9375rem] font-bold text-white transition-[background-color,transform] duration-150 hover:bg-[#A8361A] active:scale-[0.98]">
+          <button type="submit" className="flex h-[46px] items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-[#C4401A] px-3 text-[14px] font-bold text-white transition-[background-color,transform] duration-150 hover:bg-[#A8361A] active:scale-[0.98]">
             {primaryLabel}
             {priceLabel && <span className="font-semibold text-[#FFF1EB] max-[359px]:hidden">· {priceLabel}</span>}
           </button>
@@ -278,19 +305,30 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
       </form>
 
       {noPackages && (
-        <p className="mt-2 text-center [--focus-ring:#FFFFFF]">
+        <p className="mt-2 text-center [--focus-ring:#FFFFFF] max-md:hidden">
           <Link href="/#plan-my-trip" className="inline-flex min-h-11 items-center text-[0.9375rem] font-bold text-white underline underline-offset-4 [text-shadow:0_1px_8px_rgba(8,12,10,0.7)]">
             Talk to an expert
           </Link>
         </p>
       )}
 
-      <PopularChips onPick={chooseDestination} />
+      {/* Phones offer these inside the Where sheet ("Popular destinations") instead. */}
+      <div className="max-md:hidden">
+        <PopularChips onPick={chooseDestination} />
+      </div>
 
       <p aria-live="polite" className="sr-only">{announcement}</p>
 
-      {sheet && (
-        <MobileSearchSheet title={SHEET_TITLE[sheet]} footerLabel={sheetFooter} focusOnOpen={sheet !== 'where'} onClose={closeSheet} onSubmit={submit}>
+      {/* Always rendered: with open={false} the sheet slides out, keeping its last content, then leaves the page. */}
+      <MobileSearchSheet
+        open={!!sheet}
+        title={sheet ? SHEET_TITLE[sheet] : ''}
+        footerLabel={sheetFooter}
+        focusOnOpen={sheet !== 'where'}
+        onClose={closeSheet}
+        onSubmit={submit}
+        onExited={onSheetExited}
+      >
           {sheet === 'where' && (
             <DestinationCombobox
               inline
@@ -304,12 +342,12 @@ export function HeroSearch({ onWordChange }: { onWordChange?: (word: string) => 
               }}
               onOpen={() => {}}
               onClose={closeSheet}
+              typed={typed}
             />
           )}
           {sheet === 'when' && <WhenContent stacked value={search.when} onChange={(when) => setSearch((s) => ({ ...s, when }))} />}
           {sheet === 'travellers' && <TravellersContent value={search.travellers} onChange={(travellers) => setSearch((s) => ({ ...s, travellers }))} />}
-        </MobileSearchSheet>
-      )}
+      </MobileSearchSheet>
     </div>
   );
 }

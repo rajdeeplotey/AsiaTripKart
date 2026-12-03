@@ -1,0 +1,110 @@
+/* Header dropdowns: desktop mega-menu panels (MegaMenu.tsx) and the mobile drawer's submenus (MobileDrawer.tsx).
+   Opened and closed by toggling data-open; everything below is CSS transitions. */
+
+/* ---------- Desktop panel ---------- */
+
+/* Closed: faded out, 8px low and not clickable. Fading out, visibility waits until the fade has finished so the panel
+   never flickers or vanishes early. */
+.dropdown {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease-in,
+    transform 0.16s ease-in,
+    visibility 0s linear 0.16s;
+}
+.dropdown[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.28s cubic-bezier(0.22, 0.8, 0.2, 1),
+    visibility 0s;
+}
+/* Another menu opened: this one goes at once, so the two never overlap. */
+.dropdown[data-instant]:not([data-open]) { transition: none; }
+
+/* Invisible 12px bridge above the panel, so the pointer can cross from the link into the menu without leaving both.
+   It takes the panel's pointer-events (none while closed). */
+.dropdown::before {
+  content: '';
+  position: absolute;
+  inset: -12px 0 auto;
+  height: 12px;
+}
+
+/* Links fade up one after another (--i: the link's row in its column, 0–7, so at most 8 steps of 25ms). Closing, they
+   only reset once the panel has faded out. */
+.item {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0s linear 0.16s,
+    transform 0s linear 0.16s;
+}
+[data-open] .item {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.2s ease-out calc(var(--i, 0) * 25ms),
+    transform 0.2s ease-out calc(var(--i, 0) * 25ms);
+}
+
+/* The ▾ turns over while its menu is open. */
+.chevron { transition: transform 0.2s ease-in-out; }
+.chevronOpen { transform: rotate(180deg); }
+
+/* ---------- Mobile drawer submenu ---------- */
+
+/* Expands with the same fade plus a smooth height (grid rows 0fr → 1fr). Hidden while closed so its links can't be
+   reached with Tab or a screen reader. */
+.sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.25s ease-in,
+    opacity 0.16s ease-in,
+    visibility 0s linear 0.25s;
+}
+.sub[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.25s cubic-bezier(0.22, 0.8, 0.2, 1),
+    opacity 0.22s ease-out,
+    visibility 0s;
+}
+.subInner { min-height: 0; overflow: hidden; }
+
+/* ---------- Reduced motion: no movement or stagger, just a quick 0.1s opacity change ---------- */
+
+/* !important on the durations: globals.css cuts every transition to 0.01ms (!important) under reduced motion, and this
+   0.1s fade is the one exception. */
+@media (prefers-reduced-motion: reduce) {
+  .dropdown,
+  .dropdown[data-open],
+  .sub,
+  .sub[data-open] {
+    transform: none;
+    transition-property: opacity, visibility;
+    transition-timing-function: linear;
+    transition-duration: 0.1s, 0s !important;
+    transition-delay: 0s, 0.1s;
+  }
+  .dropdown[data-open],
+  .sub[data-open] { transition-delay: 0s, 0s; }
+  .item,
+  [data-open] .item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .chevron { transition: none; }
+}

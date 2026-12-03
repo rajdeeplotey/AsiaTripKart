@@ -1,0 +1,488 @@
+/* Travel by theme: the row of tall trip panels (FPanel.tsx). Sizes can be tuned through custom properties on .fp:
+   --pad-top and, under 900px, --mh, --mpad.
+   The photos start at the section's top edge; their top 60px row holds only the heading pill (ThemeHorizon.module.css).
+   Every trip block sits in its own panel's top-left corner, 28px from the left and 68px from the top (--pad-top), so
+   the trip names in a theme start at one height, below the pill's row. */
+
+.fp {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 3px;
+}
+
+.fpan {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--pad-top, 68px) 28px 0;
+  color: #fff;
+  text-decoration: none;
+  transition: flex-grow 450ms cubic-bezier(0.22, 0.8, 0.2, 1);
+  animation: rise 0.6s both;
+  background: var(--panel-bg, #052943);
+}
+
+/* Hover (after the cursor rests 120ms, FPanel.tsx) or keyboard focus: the panel grows only slightly (1.12, about 4% of
+   the row; HOVER_GROW in focalFit.ts), with no zoom. Its photo keeps its place (focalFit.ts fits each photo to the
+   resting width), so the extra width just reveals a little more of it; the other photos dim by 6%. */
+.on,
+.fpan:focus-visible {
+  flex-grow: 1.12;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  transition: filter 450ms cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.fp:has(.on, .fpan:focus-visible) .fpan:not(.on, :focus-visible) .media {
+  filter: brightness(0.94);
+}
+
+/* Touch screens and reduced motion: no width change at all. */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .on,
+  .fpan:focus-visible {
+    flex-grow: 1;
+  }
+}
+
+/* Shade for the text only, never a tint over the rest of the photo: a top shade across the whole row (each panel
+   carries its own copy, so they line up) for the heading, and a left shade on each panel behind its trip block.
+   --shade-l: the left shade's strength (1 = as specified), raised for a photo that is too bright behind the text. */
+.fpan::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  --k: var(--shade-l, 1);
+  background:
+    linear-gradient(180deg, rgba(14, 24, 48, 0.45) 0, rgba(14, 24, 48, 0) 34%),
+    linear-gradient(100deg, rgba(14, 24, 48, calc(0.7 * var(--k))) 0, rgba(14, 24, 48, calc(0.35 * var(--k))) 30%, rgba(14, 24, 48, 0) 58%);
+}
+
+/* Text in the hero heading's style ("Discover Asia, Crafted Around You", components/home/Hero.tsx): Marcellus via
+   the same --font-marcellus variable, 400, normal letter-spacing, line-height 1.1, white with amber #FEB112. The site
+   loads Marcellus at 400 only, so the 500/600 weights below render as 400 (no synthetic bold: it smears). */
+/* The resting width less the side padding (28px each), kept while a neighbour widens, so the name wraps the same at
+   rest and on hover (the name itself stops at 20ch, well inside a narrowed panel). */
+.text {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: fit-content;
+  max-width: calc(var(--rest-w, 100%) - 56px);
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-synthesis-weight: none;
+  transition: opacity 0.22s ease;
+}
+
+/* Desktop theme change (ThemeHorizon.tsx, PhotoRow): the leaving row's trip texts fade out in 220ms; the new row's
+   stay hidden until then and fade in over the next 220ms, in their places (they are never clipped by the wipe). */
+.txtOff .text {
+  opacity: 0;
+}
+
+/* A row that arrives by a theme change does not rise in like the first one. */
+.noRise .fpan {
+  animation: none;
+}
+
+/* While a row is wiped in, only its photos are uncovered (each photo is clipped and scaled on its own, so the edge
+   runs across the panels as one): the panel's own fill and its text shade move into the photo box, so the row below
+   shows through until the edge has passed. */
+.wiping .fpan {
+  background: transparent;
+}
+
+.wiping .fpan::before {
+  display: none;
+}
+
+.wiping .media {
+  background: var(--panel-bg, #052943);
+}
+
+.wiping .media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --k: var(--shade-l, 1);
+  background:
+    linear-gradient(180deg, rgba(14, 24, 48, 0.45) 0, rgba(14, 24, 48, 0) 34%),
+    linear-gradient(100deg, rgba(14, 24, 48, calc(0.7 * var(--k))) 0, rgba(14, 24, 48, calc(0.35 * var(--k))) 30%, rgba(14, 24, 48, 0) 58%);
+}
+
+/* The panel's stronger shade, for a photo too bright behind its trip block (--spot, set per photo in FPanel.tsx; 0 =
+   none): a soft-edged dark patch just behind the block, so the rest of the photo keeps its own colours. */
+.text::before {
+  content: '';
+  position: absolute;
+  inset: -22px -40px -24px -40px;
+  z-index: -1;
+  background: rgba(14, 24, 48, var(--spot, 0));
+  -webkit-mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent), linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 24px), transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent), linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 24px), transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* The trip block, top to bottom (desktop), in the panel's top-left corner as before (28px in, 68px down):
+   - the label: the destination in capitals ("THAILAND"), Be Vietnam Pro (--td-heading-font, the section's next/font
+     instance) 11.5px, 600, letter-spacing .24em, in the hero's amber #feb112; no line before it, no shadow;
+   - the name, 10px below it (a theme with no trips: the theme's name, first): Marcellus 17px (400, as before),
+     line-height 1.25, white, with its readability shadow as before; one line where it fits, else it wraps inside the
+     block (the panel's resting width less 56px), never cut;
+   - one row 8px below: the price ("from ₹32,999 / person", 14px, the amount 16.5px, its shadow as before), then 17px
+     to its right on the same baseline "View trip →" (or "See all trips →") as an underlined text link in the same
+     amber, 14px, the underline 1px and 3px below the words. Hover and keyboard focus (the whole panel is the link):
+     the arrow moves 3px right and the underline becomes 2px. 12px of padding above and below (taken back by margins)
+     make its hit area over 40px high without moving anything. */
+.label {
+  display: block;
+  font-family: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.3;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #feb112;
+}
+
+.title {
+  display: block;
+  font-size: 17px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(14, 24, 48, 0.55);
+}
+
+.label + .title {
+  margin-top: 10px;
+}
+
+/* "Vietnam:" — the part of a name before a colon, in the hero's amber (the phones' trip text, ThemeHorizon.tsx). */
+.lead {
+  color: #feb112;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 17px;
+  margin-top: 8px;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 400;
+  text-shadow: 0 1px 12px rgba(14, 24, 48, 0.55);
+}
+
+.price strong {
+  font-size: 16.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cta {
+  padding: 12px 0;
+  margin: -12px 0;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  color: #feb112;
+  white-space: nowrap;
+}
+
+.ctaText {
+  text-decoration: underline 1px #feb112;
+  text-underline-offset: 3px;
+}
+
+.ctaArrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.fpan:focus-visible .ctaText {
+  text-decoration-thickness: 2px;
+}
+
+.fpan:focus-visible .ctaArrow {
+  transform: translateX(3px);
+}
+
+@media (hover: hover) {
+  .fpan:hover .ctaText {
+    text-decoration-thickness: 2px;
+  }
+
+  .fpan:hover .ctaArrow {
+    transform: translateX(3px);
+  }
+}
+
+/* Inside the panel: an outside ring would be clipped by the stage and the next panel. */
+.fpan:focus-visible {
+  outline: 2px solid #fcb213;
+  outline-offset: -6px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .fp {
+    position: relative;
+    inset: auto;
+    flex-direction: column;
+  }
+
+  /* min-height, not height: a real package name can take two lines, and the pill must stay inside. */
+  .fpan,
+  .on {
+    flex: none;
+    min-height: var(--mh, 150px);
+    padding: var(--mpad, 16px 18px);
+  }
+
+  .title {
+    max-width: none;
+    margin-top: 2px;
+  }
+
+  .text {
+    width: auto;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fpan,
+  .text {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* The photo's zoom wrapper (all panels): it only scales in a row of two or three photos (below). */
+.zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+/* ── A row of two or three photos (PhotoRow sets data-n and, while one is pointed at or focused, data-hot) ──
+   - Widths: fixed shares of the row (less its 3px gaps), one flex-basis transition of 700ms,
+     cubic-bezier(.22, .61, .36, 1): at rest equal; pointed at, three photos 36 / 32 / 32 (the centre one grows evenly
+     both ways), two photos 53.5 / 46.5. Moving to the next photo retargets from the current widths (the row keeps the
+     state until the pointer leaves it). The old flex-grow widening and the dimming of the others are off here.
+   - Each photo is drawn in a box of fixed width (the widest frame's, plus 4px), centred in its frame (no transform: the
+     theme-change animations use transform), so the frame only reveals more or less of it; the photo pointed at zooms
+     1 to 1.045 over 1400ms (.zoom).
+   - The corner block keeps its place (so the photo's fit is unchanged) but shows only the label; pointed at, the label
+     fades out (300ms) and the centred block rises (.rise): 30px lower and transparent to its place, transform 520ms
+     and opacity 320ms, both after 120ms; it sinks and fades back at once. Its bottom edge is 55px above the curve at
+     the frame's resting centre (--rise-b, focalFit.ts); it is at most 80% of the frame's resting width (--rest-w). No
+     shadow and no layer behind it. */
+/* Grow 1 / shrink 1 around the share: while the frames glide from different starting widths, any difference is shared
+   out, so the three (or two) frames always fill the row exactly (no gap at its end); at rest the shares add up anyway. */
+.fp[data-n] .fpan {
+  flex: 1 1 var(--fb);
+  transition: flex-basis 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.fp[data-n='3'] .fpan { --fb: calc((100% - 6px) / 3); }
+.fp[data-n='3'][data-hot] .fpan { --fb: calc((100% - 6px) * 0.32); }
+.fp[data-n='3'][data-hot] .fpan.hot { --fb: calc((100% - 6px) * 0.36); }
+.fp[data-n='2'] .fpan { --fb: calc((100% - 3px) / 2); }
+.fp[data-n='2'][data-hot] .fpan { --fb: calc((100% - 3px) * 0.465); }
+.fp[data-n='2'][data-hot] .fpan.hot { --fb: calc((100% - 3px) * 0.535); }
+
+.fp[data-n] .fpan .media {
+  filter: none !important;
+}
+
+.fp[data-n='3'] .media {
+  right: auto;
+  left: 50%;
+  width: calc((100cqw - 6px) * 0.36 + 4px);
+  margin-left: calc((100cqw - 6px) * -0.18 - 2px);
+}
+
+.fp[data-n='2'] .media {
+  right: auto;
+  left: 50%;
+  width: calc((100cqw - 3px) * 0.535 + 4px);
+  margin-left: calc((100cqw - 3px) * -0.2675 - 2px);
+}
+
+.fp[data-n] .zoom {
+  transition: transform 1400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.fp[data-n] .hot .zoom {
+  transform: scale(1.045);
+}
+
+.fp[data-n] .text .title,
+.fp[data-n] .text .row {
+  visibility: hidden;
+}
+
+/* The dark patch some photos have behind the corner block (--spot) was for its name and price, which these rows no
+   longer show there: off, so no empty dark patch stays on the photo. */
+.fp[data-n] .text::before {
+  display: none;
+}
+
+.fp[data-n] .text .label {
+  transition: opacity 300ms ease;
+}
+
+.fp[data-n] .hot .text .label {
+  opacity: 0;
+}
+
+.rise {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: var(--rise-b, 120px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: calc(var(--rest-w, 100%) * 0.8);
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 30px);
+  transition: transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 320ms ease;
+  pointer-events: none;
+}
+
+.hot .rise {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 120ms;
+}
+
+.riseLabel {
+  padding-left: 0.26em;
+  font-family: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.3;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #ffd27a;
+}
+
+.riseName {
+  margin-top: 11px;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.2;
+  color: #fff;
+}
+
+/* The pill in the AsiaTripKart logo yellow (#FEB112, public/brand/asiatripkart-horizontal.png): the price, then the
+   button; its arrow moves 3px when the pill is pointed at (the pill takes the pointer only while shown). */
+.risePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 17px;
+  padding: 11px 13px 11px 22px;
+  border-radius: 999px;
+  background: #feb112;
+  white-space: nowrap;
+}
+
+.hot .risePill {
+  pointer-events: auto;
+}
+
+.risePrice {
+  font-family: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2a1d06;
+}
+
+.risePrice strong {
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.riseBtn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: #2a1d06;
+  font-family: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.riseArrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.risePill:hover .riseArrow,
+.fpan:focus-visible .riseArrow {
+  transform: translateX(3px);
+}
+
+/* Screens without a mouse (touch tablets, desktop layout): no hover, so the block shows in every photo, in its place,
+   with no corner label and no width change. */
+@media (hover: none) {
+  .fp[data-n] .rise {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition: none;
+  }
+
+  .fp[data-n] .text .label {
+    visibility: hidden;
+  }
+}
+
+/* Reduced motion: no width change and no zoom; the block only fades in, in its place. */
+@media (prefers-reduced-motion: reduce) {
+  .fp[data-n='3'][data-hot] .fpan,
+  .fp[data-n='3'][data-hot] .fpan.hot { --fb: calc((100% - 6px) / 3); }
+  .fp[data-n='2'][data-hot] .fpan,
+  .fp[data-n='2'][data-hot] .fpan.hot { --fb: calc((100% - 3px) / 2); }
+
+  .fp[data-n] .fpan { transition: none; }
+  .fp[data-n] .hot .zoom { transform: none; }
+
+  .rise,
+  .hot .rise {
+    transform: translate(-50%, 0);
+    transition: opacity 320ms ease;
+  }
+}

@@ -1,0 +1,250 @@
+/* 7 · Things to do (components/home/ThingsToDoRow.tsx): the card row and its slide-in detail panel. */
+
+/* ── Heading ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+.eyebrow,
+.loc {
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--brand-accent-text); /* orange, 5.2:1 on white and on the card's cream */
+}
+
+.eyebrow {
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+}
+
+.heading {
+  font-family: var(--font-body);
+  font-size: var(--text-h2);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #052943;
+}
+
+/* ── Card row ──────────────────────────────────────────────────────────────────────────────────────────────────────
+   Full-bleed on phones, flush with the container from lg. Room inside the scroller (cancelled by the negative top
+   margin) keeps the hover lift and the focus ring from being clipped; a thin scrollbar sits under the cards. */
+.rail {
+  scroll-snap-type: x mandatory;
+  margin: -8px -1rem 0;
+  padding: 8px 1rem 20px;
+  scroll-padding-inline: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: #b9b2a6 transparent;
+}
+
+/* Mouse drag (ThingsToDoRow): no snapping mid-drag, a grabbing hand everywhere, and no text selection. */
+.rail.dragging,
+.rail.dragging * {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.rail::-webkit-scrollbar {
+  height: 8px;
+}
+
+.rail::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: #b9b2a6;
+}
+
+.rail::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (min-width: 1024px) {
+  .rail {
+    margin: -8px -8px 0;
+    padding: 8px 8px 20px;
+    scroll-padding-inline: 8px;
+  }
+}
+
+a.tile {
+  scroll-snap-align: start;
+  overflow: hidden;
+  border: 1px solid #e6ddcf;
+  border-radius: 16px;
+  background: #f7f2ea;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tilePhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--line);
+}
+
+.tileBody {
+  padding: 14px 16px 16px;
+}
+
+.loc {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.tileTitle {
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.6em; /* two lines, so every card is the same height */
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #052943;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 30px -24px rgba(5, 41, 67, 0.55);
+  }
+}
+
+a.tile:focus-visible {
+  outline: 2px solid #fcb213;
+  outline-offset: 3px;
+}
+
+/* ── Panel ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70; /* the modal layer: above the sticky header (40), mega menu (50) and drawer (60) */
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 41, 67, 0.5);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(470px, 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface-warm);
+  box-shadow: -30px 0 50px -30px rgba(5, 41, 67, 0.6);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.shown .dim {
+  opacity: 1;
+}
+
+.shown .panel {
+  transform: translateX(0);
+}
+
+/* While closing, clicks on the fading dim layer do nothing. */
+.layer:not(.shown) {
+  pointer-events: none;
+}
+
+@media (max-width: 519.98px) {
+  .panel {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dim,
+  .panel {
+    transition: none;
+  }
+}
+
+/* A zero-height sticky bar keeps the round close button at the panel's top-right while its content scrolls. */
+.closeBar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.closeRound {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 12px 12px 0 0;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #052943;
+  box-shadow: 0 6px 18px -8px rgba(5, 41, 67, 0.55);
+  transition: background-color 0.2s ease;
+}
+
+.closeRound:hover {
+  background: #fff;
+}
+
+.closeRound:focus-visible,
+.textBtn:focus-visible {
+  outline: 2px solid #fcb213;
+  outline-offset: 3px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--line);
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px 24px 0;
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.body {
+  padding: 22px 24px 28px;
+}
+
+.title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.2;
+  color: #052943;
+}
+
+.price {
+  font-variant-numeric: tabular-nums;
+}
+
+.amount {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-900); /* as on the card */
+}

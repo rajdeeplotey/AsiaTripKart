@@ -1,0 +1,66 @@
+[
+  {
+    "key": "hero",
+    "file": "hero.jpg",
+    "download": "https://images.pexels.com/photos/30370450/pexels-photo-30370450.jpeg",
+    "source": "https://www.pexels.com/photo/vibrant-hot-air-balloons-over-cappadocia-landscape-30370450/",
+    "licence": "Pexels License",
+    "photographer": "Sena",
+    "profile": "https://www.pexels.com/@sena-1959966536",
+    "caption": "Cappadocia",
+    "alt": "Dozens of hot-air balloons rising at sunrise over the eroded rock valleys and fairy chimneys around Göreme, Cappadocia, with a flat-topped ridge and distant mountains under a clear blue-to-peach sky",
+    "focal": {
+      "fx": 0.62,
+      "fy": 0.7
+    },
+    "role": "hero"
+  },
+  {
+    "key": "mosaic-1",
+    "file": "mosaic-1.jpg",
+    "download": "https://images.pexels.com/photos/13816237/pexels-photo-13816237.jpeg",
+    "source": "https://www.pexels.com/photo/suleymaniye-mosque-on-the-orange-sky-in-istanbul-13816237/",
+    "licence": "Pexels License",
+    "photographer": "424fotograf",
+    "profile": "https://www.pexels.com/@424fotograf-169879395",
+    "caption": "Süleymaniye Mosque, Istanbul",
+    "alt": "The domes and four slender minarets of the Süleymaniye Mosque on its hill above the Golden Horn in Istanbul, under an orange sunset sky, with a blue-and-white passenger ferry crossing the water in front",
+    "focal": {
+      "fx": 0.52,
+      "fy": 0.48
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-2",
+    "file": "mosaic-2.jpg",
+    "download": "https://images.pexels.com/photos/29800608/pexels-photo-29800608.jpeg",
+    "source": "https://www.pexels.com/photo/sunset-at-pamukkale-travertine-terraces-turkey-29800608/",
+    "licence": "Pexels License",
+    "photographer": "Elvin Muradzade",
+    "profile": "https://www.pexels.com/@elvin-muradzade-1879795",
+    "caption": "Pamukkale",
+    "alt": "Pamukkale’s white travertine terraces lit warm by the late-afternoon sun, with visitors walking barefoot up the slope towards a grove of umbrella pines and ruins of Hierapolis at the top",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.55
+    },
+    "role": "photo"
+  },
+  {
+    "key": "mosaic-3",
+    "file": "mosaic-3.jpg",
+    "download": "https://images.pexels.com/photos/15071054/pexels-photo-15071054.jpeg",
+    "source": "https://www.pexels.com/photo/ruins-of-library-of-celsus-15071054/",
+    "licence": "Pexels License",
+    "photographer": "Mehmet Turgut Kirkgoz",
+    "profile": "https://www.pexels.com/@tkirkgoz",
+    "caption": "Library of Celsus, Ephesus",
+    "alt": "The two-storey marble façade of the Library of Celsus at Ephesus, with paired Corinthian columns, open windows to the blue sky and statues in the lower niches, lit by low winter sun",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "role": "photo"
+  }
+]

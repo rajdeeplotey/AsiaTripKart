@@ -1,6 +1,7 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
+import { useNearScreen } from '@/hooks/useNearScreen';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
@@ -43,6 +44,9 @@ type Props = {
 };
 
 export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAllHref, available, fontClass }: Props) {
+  // Below the first screen on the homepage: the first 2x2 photos turn eager only once the section is near (after the page
+  // is idle), so they are not preloaded with the first screen.
+  const [sectionRef, near] = useNearScreen<HTMLElement>();
   const tabs = useMemo(() => OFFER_TABS.filter((t) => offers.some((o) => o.tab === t.id)), [offers]);
   const [tab, setTab] = useState<OfferTab | undefined>(tabs[0]?.id);
   // The featured (Best deal) offer always comes first, so it sits top-left in the slider.
@@ -398,7 +402,7 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
     has.has(b.logo.src) ? (
       <span className={`${className} has-logo`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={b.logo.src} alt={b.name} width={b.logo.width} height={b.logo.height} decoding="async" className="otp-bank-logo" />
+        <img src={b.logo.src} alt={b.name} width={b.logo.width} height={b.logo.height} loading="lazy" decoding="async" className="otp-bank-logo" />
       </span>
     ) : (
       <span className={className}>{b.name}</span>
@@ -412,9 +416,11 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
         {cardLink(o)}
         {o.featured && <span className="otp-ribbon" aria-hidden>Best deal</span>}
         <div className="otp-photo">
-          {/* Photo column: ~200px on desktop, 30% of the card on tablets and phones; the first 2x2 (visible at load) are eager. */}
+          {/* Photo column: ~200 × 245px on desktop, ~105 × 290px on phones. With object-fit: cover a landscape (3:2) photo
+              is drawn about 1.5 × the column height wide (~370px desktop, ~435px phones), so `sizes` gives that drawn
+              width, not the column width; a smaller file would look soft. The first 2x2 (visible at load) are eager. */}
           {o.image && has.has(o.image) ? (
-            <Image src={o.image} alt={o.imageAlt ?? ''} fill sizes="(min-width: 1001px) 200px, (min-width: 621px) 26vw, 30vw" loading={eager ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: o.imageFocus ?? 'center' }} />
+            <Image src={o.image} alt={o.imageAlt ?? ''} fill quality={88} sizes="(min-width: 621px) 380px, 440px" loading={eager && near ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: o.imageFocus ?? 'center' }} />
           ) : (
             <div className="otp-ph" aria-hidden />
           )}
@@ -502,7 +508,7 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
   );
 
   return (
-    <section className={`otp section ${fontClass}`} aria-labelledby={`${baseId}-title`}>
+    <section ref={sectionRef} className={`otp section ${fontClass}`} aria-labelledby={`${baseId}-title`}>
       <div className="container-av">
         <div className="otp-head">
           <div className="max-w-2xl">

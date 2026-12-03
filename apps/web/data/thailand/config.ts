@@ -23,7 +23,8 @@ export const THAILAND = {
   loyalty: null as null | { pointsPerRupee: number; name: string },
 } as const;
 
-export const STYLE_LABELS: Record<TripStyle, string> = {
+/** Thailand's trip styles, in chip order (also the quote form's options). */
+export const STYLE_LABELS = {
   honeymoon: 'Honeymoon',
   family: 'Family',
   group: 'Group tours',
@@ -32,7 +33,7 @@ export const STYLE_LABELS: Record<TripStyle, string> = {
   budget: 'Budget friendly',
   luxury: 'Luxury',
   festival: 'Festivals',
-};
+} as const satisfies Partial<Record<TripStyle, string>>;
 
 /** Short blurbs for the place-name popovers and the map tooltips. */
 export const PLACES: Record<string, { blurb: string; image?: ImageKey }> = {

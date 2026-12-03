@@ -1,4 +1,4 @@
-/* Site footer: newsletter + contact → tabbed SEO links → brand + link columns → trust/payments → legal → sunset panorama.
+/* Site footer: newsletter + contact → tabbed SEO links → brand + link columns → trust/payments → legal (the sunset panorama was removed).
    Colours from the AsiaTripKart logo (footer tokens in packages/tokens). */
 
 .footer {
@@ -10,24 +10,47 @@
 .footer :focus-visible { outline: 2px solid var(--footer-amber); outline-offset: 3px; border-radius: 4px; }
 .footer ul { margin: 0; padding: 0; list-style: none; }
 .footer svg { flex: none; }
-.in { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.in { width: 100%; max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+/* From 1024px: the header's own container (.container-av: 80rem wide, 2rem sides; the root font grows 10% from 1440px),
+   so the footer lines up with the header logo up to 1440px. Wider screens: it grows with the screen, keeping the
+   1440px side space, until the content is 1520px wide (200px each side at 1920). */
+@media (min-width: 1024px) {
+  .in { max-width: clamp(80rem, calc(80rem + (100vw - 1440px)), calc(1520px + 4rem)); padding-left: 2rem; padding-right: 2rem; }
+}
 
 /* ── a) Top band ─────────────────────────────────────────────────── */
-.top { display: grid; grid-template-columns: 1fr 1.35fr; align-items: center; gap: 24px 48px; padding-block: 36px 30px; border-bottom: 1px solid var(--footer-line); }
+.top { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 24px 64px; padding-block: 36px 30px; border-bottom: 1px solid var(--footer-line); }
 .top > *, .cols > *, .contact > * { min-width: 0; }
-.topSolo { grid-template-columns: 1fr; }
+.newsCol { max-width: 620px; }
+@media (min-width: 1001px) { .news { max-width: 620px; } }
+.topSide { display: grid; gap: 18px; }
+
+/* App panel on the right of the top band (wide screens only). */
+.app { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 28px; padding: 20px 24px; border-radius: 20px; background: rgb(244 238 226 / .06); border: 1px solid var(--footer-line); }
+.appTitle { margin: 0; color: var(--footer-ink); font-family: var(--aj-sans), var(--font-body); font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.appTitleHi { color: #FEB112; }
+.appSub { grid-column: 1; margin: 0; color: var(--footer-muted); font-size: 13.5px; line-height: 1.5; }
+.appBadges { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 10px; }
+.appBadge { display: grid; padding: 8px 16px; border-radius: 12px; border: 1px solid rgb(255 255 255 / .35); background: var(--footer-navy-deep); line-height: 1.2; white-space: nowrap; }
+.appBadge span { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--footer-muted); }
+.appBadge b { font-size: 15px; font-weight: 600; color: var(--footer-ink); }
+/* Up to 1535px the right column is too narrow for text and badges side by side: badges go under the text. */
+@media (max-width: 1535px) {
+  .app { grid-template-columns: 1fr; }
+  .appBadges { grid-column: 1; grid-row: auto; margin-top: 8px; }
+}
 .kick { margin: 0; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--footer-amber); font-weight: 600; }
-.h2 { margin: 6px 0 14px; color: var(--footer-ink); font-family: var(--font-playfair), var(--font-display); font-size: clamp(22px, 2.2vw, 27px); line-height: 1.15; font-weight: 700; text-wrap: balance; }
-.h2 em { color: var(--footer-orange); font-weight: 600; }
+.h2 { margin: 6px 0 14px; color: var(--footer-ink); font-family: var(--aj-sans), var(--font-body); font-size: clamp(21px, 2.1vw, 26px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.h2 em { color: #FEB112; font-weight: 700; font-style: italic; }
 .news { display: flex; gap: 8px; max-width: 520px; padding: 6px; border-radius: 99px; background: rgb(244 238 226 / .08); border: 1px solid var(--footer-line); }
 .news:focus-within { border-color: color-mix(in srgb, var(--footer-amber) 70%, transparent); }
 .news input { flex: 1; min-width: 0; padding: 10px 14px; border: 0; background: transparent; color: var(--footer-ink); font: inherit; font-size: 14.5px; outline: none; }
 .news input::placeholder { color: var(--footer-muted); }
 .news button {
-  border: 0; border-radius: 99px; padding: 11px 22px; background: var(--footer-orange); color: var(--footer-navy);
+  border: 0; border-radius: 99px; padding: 11px 22px; background: #FEB112; color: var(--footer-navy);
   font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .2s, transform .2s;
 }
-.news button:hover { background: color-mix(in srgb, var(--footer-orange) 88%, #fff); }
+.news button:hover { background: color-mix(in srgb, #FEB112 85%, #fff); }
 .news button:disabled { cursor: progress; opacity: .8; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .fine { margin: 10px 0 0; font-size: 12.5px; color: var(--footer-muted); }
@@ -88,16 +111,35 @@ a.cp:hover { background: rgb(244 238 226 / .13); border-color: color-mix(in srgb
 .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .bdg { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 12px; background: rgb(244 238 226 / .08); border: 1px solid var(--footer-line); font-size: 12.5px; }
 .bdg svg { width: 18px; height: 18px; color: var(--footer-amber); stroke-width: 1.8; }
-.pay { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.pay small { margin-right: 4px; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--footer-muted); }
+/* "We accept": label, then same-height white tiles 8px apart. Brand tiles are all 64 × 40 (56 × 36 below 768px); the
+   logo is centred in them, its visible mark sized for optical balance (Footer.tsx PAYMENT_MARKS). */
+.pay { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.pay small { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--footer-muted); }
 .pay ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 /* white tile so each brand's original colours read correctly on navy */
-.pm { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 4px 10px; border-radius: 8px; background: #fff; }
-/* official files already include their clear space, so the mark fills the tile height */
-.pmLogo { padding: 0 2px; }
-.pm img { display: block; width: auto; height: 100%; }
-.pmText { gap: 6px; color: #1B2420; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
-.pmText svg { width: 15px; height: 15px; color: var(--footer-navy); stroke-width: 2; }
+.pm {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; height: 40px; border-radius: 8px; background: #fff;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 6px 14px -8px rgb(0 0 0 / .55); transition: transform .2s var(--ease-standard), box-shadow .2s;
+}
+.pm:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 10px 18px -8px rgb(0 0 0 / .6), 0 0 0 2px rgb(252 178 19 / .35); }
+.pmBrand { width: 64px; padding: 0; overflow: hidden; }
+/* The files keep their own transparent clear space, so the image box is a little larger than the mark it shows. */
+.pmBrand img { display: block; flex: none; width: auto; max-width: none; height: var(--logo-h); }
+/* No brand-owner file on hand: the brand name, in the tile's navy. Condensed (the site's Barlow Condensed), so even
+   "Mastercard" keeps clear space inside the 64px tile. */
+.pmName { color: var(--footer-navy); font-family: var(--hd-condensed), var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+/* Net banking, EMI: as tall as the brand tiles, as wide as their content */
+.pmText { gap: 6px; padding: 0 12px; color: var(--footer-navy); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pmText svg { width: 16px; height: 16px; flex: none; color: var(--footer-navy); stroke-width: 2; }
+/* Below 768px: the label on its own line, tiles wrapping from the left */
+@media (max-width: 767px) {
+  .pay { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .pay ul { justify-content: flex-start; }
+  .pm { height: 36px; }
+  .pmBrand { width: 56px; }
+  .pmBrand img { height: var(--logo-h-sm); }
+  .pmName { font-size: 10.5px; }
+}
 
 /* ── e) Legal bar ────────────────────────────────────────────────── */
 .legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; font-size: 13px; color: var(--footer-muted); }
@@ -115,12 +157,32 @@ a.cp:hover { background: rgb(244 238 226 / .13); border-color: color-mix(in srgb
 }
 .totop:hover { border-color: var(--footer-amber); background: rgb(244 238 226 / .06); }
 
-/* ── f) Panorama ─────────────────────────────────────────────────── */
-.pano { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 200; min-height: 110px; margin-top: -8px; object-fit: cover; object-position: 50% 100%; }
+/* ── Small laptops: six link columns get too narrow below ~1200px, so names broke onto two lines ── */
+@media (max-width: 1199px) {
+  .links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Six columns of links with a wider gap on full desktop widths. */
+@media (min-width: 1200px) {
+  .cols { grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr)); column-gap: 56px; }
+}
+
+/* Big screens: slightly larger text and logo. */
+@media (min-width: 1440px) {
+  .links a, .col a { font-size: 15.5px; }
+  .links { row-gap: 12px; }
+  .col ul { gap: 12px; }
+  .col h3 { font-size: 17px; }
+  .brand p { font-size: 15.5px; }
+  .h2 { font-size: 32px; }
+  .logo { width: 198px; }
+}
 
 /* ── Tablet ──────────────────────────────────────────────────────── */
 @media (max-width: 1000px) {
   .top { grid-template-columns: 1fr; }
+  /* Tablets and phones keep their previous top band: no app panel. */
+  .app, .appOnly { display: none; }
   .links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cols { grid-template-columns: 1fr 1fr; }
   .brand { grid-column: 1 / -1; }
@@ -144,14 +206,22 @@ a.cp:hover { background: rgb(244 238 226 / .13); border-color: color-mix(in srgb
   .col ul li a { display: inline-block; padding-block: 4px; }
   .open ul { display: grid; }
   .news button { padding: 11px 16px; }
-  .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The four explore tabs wrap onto two rows instead of hiding off the right edge. */
+  .tabs { flex-wrap: wrap; overflow-x: visible; }
+  .tab { padding: 8px 13px; font-size: 13px; }
+  /* Two columns with a tighter gap and slightly smaller text, so names like "Singapore tour packages" stay on one line. */
+  .links { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .links a { font-size: 13.5px; }
   .links li:nth-child(n + 7) { display: none; }
   .links a { padding-block: 6px; }
   .cp { grid-template-columns: 1fr; justify-items: center; padding: 10px 6px; text-align: center; }
   .cpText span { display: none; }
-  .pm { height: 28px; padding: 3px 8px; }
-  .pmLogo { padding: 0 2px; }
   .legal { padding-bottom: 20px; }
+}
+
+/* Narrow phones (under 390px): one column, so the destination names never break. */
+@media (max-width: 389px) {
+  .links { grid-template-columns: 1fr; }
 }
 
 /* Leave room for the fixed mobile tab bar's safe-area inset (the body already pads by the bar's 64px). */
@@ -161,5 +231,5 @@ a.cp:hover { background: rgb(244 238 226 / .13); border-color: color-mix(in srgb
 
 @media (prefers-reduced-motion: reduce) {
   .footer *, .footer *::before, .footer *::after { transition: none !important; }
-  .soc a:hover { transform: none; }
+  .soc a:hover, .pm:hover { transform: none; }
 }

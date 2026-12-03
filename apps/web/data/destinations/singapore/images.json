@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "src": "/optimized/images/destinations/singapore/hero.webp",
+    "width": 2560,
+    "height": 915,
+    "alt": "Aerial view at golden hour of Marina Bay Sands’ three towers and rooftop SkyPark rising above the Supertree Grove and the green Gardens by the Bay, with the hazy Central Business District skyline and the setting sun on the left",
+    "caption": "Marina Bay",
+    "focal": {
+      "fx": 0.6,
+      "fy": 0.49989754098360656
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAYAA4BaJaACdAERHNzjHUEAAP7wG8PPlFdup4pVTwZJNzh5Lw8RpQCt/2cLdBdLq9h76BczoSrfBqDwAA==",
+    "credit": {
+      "photographer": "Kirill Petropavlov",
+      "profile": "https://unsplash.com/@kp89_",
+      "source": "https://unsplash.com/photos/marina-bay-sands-hotel-during-daytime-vmGwPt9gpV0",
+      "licence": "Unsplash License"
+    }
+  },
+  "hero-mobile": {
+    "src": "/images/destinations/singapore/hero-mobile.webp",
+    "width": 1200,
+    "height": 1500,
+    "alt": "Aerial view at golden hour of Marina Bay Sands’ three towers and rooftop SkyPark rising above the Supertree Grove and the green Gardens by the Bay, with the hazy Central Business District skyline and the setting sun on the left",
+    "caption": "Marina Bay",
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoQABQAPu1iqk2ppaQiMAgBMB2JQBUehDwChyQ7dv5P357HAAD+78JOdDkUxvyYw62Gf7tGEfv6qaoagnas2VdKYrljGpne5h/hNqh9Hprg1IsfSF6UpHMPCB8cYAAA",
+    "credit": {
+      "photographer": "Kirill Petropavlov",
+      "profile": "https://unsplash.com/@kp89_",
+      "source": "https://unsplash.com/photos/marina-bay-sands-hotel-during-daytime-vmGwPt9gpV0",
+      "licence": "Unsplash License"
+    }
+  },
+  "mosaic-1": {
+    "src": "/images/destinations/singapore/mosaic-1.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "The Rain Vortex indoor waterfall pouring from the centre of Jewel Changi’s glass-and-steel dome into a round pool, surrounded by the terraced trees and plants of the Forest Valley, with visitors walking around the pool",
+    "caption": "Jewel Changi Airport",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.5
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAwAA4BaJZACdACyxh1S09BgAP3TdJ17thBXEyaDaHpPlX9R1NtNGPGcQOvb4FKxDAIemUPGmQoeOKVSp4qwOwxDn6Ttq7DAAA==",
+    "credit": {
+      "photographer": "文君 王",
+      "profile": "https://www.pexels.com/@2092361844/",
+      "source": "https://www.pexels.com/photo/singapore-jewel-changi-airport-waterfall-37829361/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-2": {
+    "src": "/images/destinations/singapore/mosaic-2.webp",
+    "width": 1200,
+    "height": 801,
+    "alt": "Looking up at a tall plant-covered Supertree at Gardens by the Bay with the OCBC Skyway walkway circling its trunk, other Supertrees around it and palm fronds in the foreground under a pale blue sky",
+    "caption": "Gardens by the Bay",
+    "focal": {
+      "fx": 0.55,
+      "fy": 0.45
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoQAAsAA4BaJYwC7AEerP5t3jc5AAD+0rv3WjESAS2onoTtzcfYOwLfH3OX2ErDfiw89xN5qzf6H9yz7GGz+bsdu9NCqVjs7wLEuEMuIyGyHYmlVevOmBfkOzpL1TIAAAA=",
+    "credit": {
+      "photographer": "Alesia Kozik",
+      "profile": "https://www.pexels.com/@alesiakozik/",
+      "source": "https://www.pexels.com/photo/botanical-garden-6016769/",
+      "licence": "Pexels License"
+    }
+  },
+  "mosaic-3": {
+    "src": "/images/destinations/singapore/mosaic-3.webp",
+    "width": 1200,
+    "height": 795,
+    "alt": "A row of two-storey Peranakan terrace houses on Koon Seng Road painted pastel green, grey, coral and turquoise, with carved plaster panels, wooden shutters, tiled roofs and ornate front gates",
+    "caption": "Koon Seng Road, Joo Chiat",
+    "focal": {
+      "fx": 0.5,
+      "fy": 0.55
+    },
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAsAA4BaJYwC7AYulvqXK17AAAD+Zt7212ILJkrv+CfSN4W0e3UQjwnQ5ijmULMHOqjllp/ogGO9BhtDHfuEKFQX+6Zn3XnR2009HHR2gAAA",
+    "credit": {
+      "photographer": "Kate Branch",
+      "profile": "https://www.pexels.com/@katebranch/",
+      "source": "https://www.pexels.com/photo/colourful-facades-along-koon-seng-road-in-singapore-11062453/",
+      "licence": "Pexels License"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { Camera, ChevronLeft, ChevronRight, Hotel, Plane, Car, Utensils } from 'lucide-react';
 import { HeartButton } from '@/components/wishlist/HeartButton';
