@@ -730,3 +730,24 @@
 @media (max-width: 1023.98px) {
   .hd-arrow { width: 44px; height: 44px; }
 }
+
+/* ---------- Phones (below 768px, mobile M2) ----------
+   Banners 88% of the width (at most 520px, HandpickedDeals), each keeping its own 2.45 shape so nothing inside is cut,
+   14px corners, 12px apart, centred with the next one peeking in, dots below. Heading at the section size, label 11px,
+   the line under it 14px. */
+.hd-pager { display: none; }
+@media (max-width: 767.98px) {
+  .hd-sub { font-size: 14px; }
+  .hd-track {
+    gap: 12px;
+    transform: translateX(calc(6% - var(--hd-pos) * (88% + 12px)));
+  }
+  .hd-slide,
+  .hd-slide:focus-visible { border-radius: 14px; }
+  .hd-pager { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+  .hd-pager span { width: 6px; height: 6px; border-radius: 99px; background: rgb(5 41 67 / .22); transition: width .3s, background-color .3s; }
+  .hd-pager span.is-on { width: 18px; background: #052943; }
+}
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .hd-pager span { transition: none; }
+}

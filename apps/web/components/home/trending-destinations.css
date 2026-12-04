@@ -588,7 +588,8 @@
     font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; white-space: nowrap;
   }
   .td-cta--main { min-height: 46px; padding-inline: 16px; background: var(--td-accent); color: #fff; }
-  .td-cta--line { min-height: 42px; padding-inline: 16px; border: 1.5px solid var(--td-ink); color: var(--td-ink); background: transparent; }
+  .td-cta--line { position: relative; min-height: 42px; padding-inline: 16px; border: 1.5px solid var(--td-ink); color: var(--td-ink); background: transparent; }
+  .td-cta--line::after { content: ''; position: absolute; inset: -2.5px -1.5px; } /* 42px to look at, 44px to tap */
   .td-cta:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
   /* The services: one row of three equal parts, small icon each, thin lines between, never wrapping. */
   .td-perks {

@@ -5,9 +5,10 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { HeartButton } from '@/components/wishlist/HeartButton';
 import { wishFromContent } from '@/lib/wishlist-content';
-import { useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type RefObject } from 'react';
 import { discountPercent, formatINR, packages, type Inclusion, type Package } from '@/lib/content';
 import { photo } from '@/lib/images';
+import { BestSellerPhotos } from './BestSellerPhotos';
 
 type Filter = 'all' | Package['type'] | 'honeymoon';
 
@@ -33,6 +34,8 @@ export function BestSellers() {
   const [filter, setFilter] = useState<Filter>('all');
   const active = FILTERS.find((f) => f.id === filter)!;
   const list = ranked.filter(active.match).slice(0, SHOWN);
+  const chipsRef = useRef<HTMLDivElement>(null);
+  useEdgeFade(chipsRef);
 
   return (
     <section
@@ -51,14 +54,16 @@ export function BestSellers() {
         </Link>
       </div>
 
-      <div role="group" aria-label="Filter packages" className="mb-7 mt-[22px] flex flex-wrap gap-2">
+      {/* Below 1024px (mobile M2): one row that swipes sideways, edge to edge, with a soft fade where more chips are
+          hidden (useEdgeFade); the 4px padding holds the chips' 44px tap areas inside the scroll box. */}
+      <div ref={chipsRef} role="group" aria-label="Filter packages" className="mb-7 mt-[22px] flex flex-wrap gap-2 max-lg:no-scrollbar max-lg:mx-[calc(-1*var(--m-side))] max-lg:mb-5 max-lg:mt-4 max-lg:flex-nowrap max-lg:overflow-x-auto max-lg:overscroll-x-contain max-lg:px-[var(--m-side)] max-lg:py-1">
         {FILTERS.filter((f) => packages.some(f.match)).map((f) => (
           <button
             key={f.id}
             type="button"
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
-            className={`rounded-pill border px-[14px] py-[7px] text-[13px] font-medium transition-colors max-lg:relative max-lg:min-h-[var(--m-chip-h)] max-lg:py-0 max-lg:before:absolute max-lg:before:inset-x-0 max-lg:before:-inset-y-1 max-lg:before:content-[''] max-md:text-[length:var(--m-chip-text)] ${
+            className={`rounded-pill border px-[14px] py-[7px] text-[13px] font-medium transition-colors max-lg:shrink-0 max-lg:whitespace-nowrap max-lg:relative max-lg:min-h-[var(--m-chip-h)] max-lg:py-0 max-lg:before:absolute max-lg:before:inset-x-0 max-lg:before:-inset-y-1 max-lg:before:content-[''] max-md:text-[length:var(--m-chip-text)] ${
               filter === f.id ? 'border-primary bg-primary-50 text-primary' : 'border-line bg-transparent text-ink-600 hover:border-line-strong'
             }`}
           >
@@ -70,10 +75,10 @@ export function BestSellers() {
       {list.length === 0 ? (
         <p role="status" className="py-10 text-center text-small text-ink-500">No packages in this category yet.</p>
       ) : (
-        <ul className="grid gap-x-[22px] gap-y-[26px] min-[601px]:grid-cols-2 min-[981px]:grid-cols-3">
-          {list.map((p) => (
+        <ul className="grid gap-x-[22px] gap-y-[26px] max-md:gap-y-5 min-[600px]:grid-cols-2 min-[981px]:grid-cols-3">
+          {list.map((p, n) => (
             <li key={p.slug} className="flex">
-              <BestSellerCard pkg={p} showBooked={TOP_BOOKED.has(p.slug)} />
+              <BestSellerCard pkg={p} showBooked={TOP_BOOKED.has(p.slug)} order={n} />
             </li>
           ))}
         </ul>
@@ -82,7 +87,7 @@ export function BestSellers() {
   );
 }
 
-function BestSellerCard({ pkg, showBooked }: { pkg: Package; showBooked: boolean }) {
+function BestSellerCard({ pkg, showBooked, order }: { pkg: Package; showBooked: boolean; order: number }) {
   const [i, setI] = useState(0);
   const p = photo(pkg.photos[i]!);
   const many = pkg.photos.length > 1;
@@ -98,25 +103,33 @@ function BestSellerCard({ pkg, showBooked }: { pkg: Package; showBooked: boolean
 
   return (
     <article className="group relative flex w-full flex-col">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-line">
-        <Image
-          key={p.src}
-          src={p.src}
-          alt={pkg.title}
-          fill
-          sizes="(min-width: 981px) 33vw, (min-width: 601px) 50vw, 100vw"
-          className="animate-fade object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
-        <span className="absolute left-3 top-3 rounded-pill bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#111827]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-line max-lg:aspect-[16/10]">
+        {/* Desktop: one photo, changed by the arrows on hover. Below 1024px (mobile M2): the photo strip, which swipes
+            and slides on by itself (BestSellerPhotos). Each wrapper is display: none at the other size, so only its
+            own (lazy) photos load. */}
+        <div className="max-lg:hidden">
+          <Image
+            key={p.src}
+            src={p.src}
+            alt={pkg.title}
+            fill
+            sizes="(min-width: 981px) 33vw, (min-width: 601px) 50vw, 100vw"
+            className="animate-fade object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        </div>
+        <div className="lg:hidden">
+          <BestSellerPhotos photos={pkg.photos.map((k) => ({ src: photo(k).src }))} href="/tour-packages" alt={pkg.title} offset={order * 1300} />
+        </div>
+        <span className="absolute left-3 top-3 rounded-pill bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#111827] max-lg:pointer-events-none max-lg:z-[3]">
           {pkg.nights}N/{pkg.nights + 1}D
         </span>
         {pkg.badge && (
-          <span className="absolute bottom-3 left-3 rounded-[6px] bg-[rgba(10,16,15,0.62)] px-2 py-1 text-[11px] font-semibold text-white">{pkg.badge}</span>
+          <span className="absolute bottom-3 left-3 rounded-[6px] bg-[rgba(10,16,15,0.62)] px-2 py-1 text-[11px] font-semibold text-white max-lg:pointer-events-none max-lg:z-[3]">{pkg.badge}</span>
         )}
         {many && (
           <>
             {/* Touch screens have no hover: the arrows always show there, with a 44px tap area. */}
-            <div className="absolute inset-x-0 top-1/2 z-[2] flex -translate-y-1/2 justify-between px-2 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
+            <div className="absolute inset-x-0 top-1/2 z-[2] flex -translate-y-1/2 justify-between px-2 max-lg:hidden opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
               <button type="button" aria-label="Previous photo" onClick={stop(() => setI((v) => (v - 1 + pkg.photos.length) % pkg.photos.length))} className="grid h-8 w-8 place-items-center rounded-pill bg-white/90 text-[#111827] max-lg:relative max-lg:before:absolute max-lg:before:-inset-1.5 max-lg:before:content-['']">
                 <ChevronLeft aria-hidden className="h-4 w-4" />
               </button>
@@ -124,7 +137,7 @@ function BestSellerCard({ pkg, showBooked }: { pkg: Package; showBooked: boolean
                 <ChevronRight aria-hidden className="h-4 w-4" />
               </button>
             </div>
-            <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden>
+            <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 opacity-0 transition-opacity group-hover:opacity-100 max-lg:hidden" aria-hidden>
               {pkg.photos.map((_, d) => (
                 <span key={d} className={`h-1.5 rounded-pill bg-white transition-all ${d === i ? 'w-4' : 'w-1.5 opacity-70'}`} />
               ))}
@@ -134,7 +147,7 @@ function BestSellerCard({ pkg, showBooked }: { pkg: Package; showBooked: boolean
         <HeartButton item={wishFromContent(pkg)} size={16} className="absolute right-3 top-3 z-[2] grid h-[34px] w-[34px] place-items-center rounded-pill bg-white text-[#111827] shadow-card transition-transform hover:scale-105 max-lg:before:absolute max-lg:before:-inset-[5px] max-lg:before:content-['']" />
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 pt-3.5">
+      <div className="flex flex-1 flex-col gap-1.5 pt-3.5 max-md:gap-1 max-md:pt-2.5">
         <div className="flex items-center justify-between gap-2 text-[12.5px]">
           <span className="inline-flex items-center gap-1 text-ink-500">
             <Star aria-hidden className="h-3.5 w-3.5 fill-gold text-gold" />
@@ -176,4 +189,29 @@ function BestSellerCard({ pkg, showBooked }: { pkg: Package; showBooked: boolean
       </div>
     </article>
   );
+}
+
+/** A soft fade on the side of a sideways-scrolling row where more of it is out of view (mobile M2). Set inline, so it
+ *  only ever applies while the row actually scrolls (below 1024px; the desktop chips wrap and never do). */
+function useEdgeFade(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const sync = () => {
+      const more = el.scrollWidth - el.clientWidth;
+      const start = more > 1 && el.scrollLeft > 1;
+      const end = more > 1 && el.scrollLeft < more - 1;
+      const mask = start || end ? `linear-gradient(to right, ${start ? 'transparent, #000 40px' : '#000'}, ${end ? '#000 calc(100% - 40px), transparent' : '#000'})` : '';
+      el.style.maskImage = mask;
+      el.style.setProperty('-webkit-mask-image', mask);
+    };
+    sync();
+    el.addEventListener('scroll', sync, { passive: true });
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener('scroll', sync);
+      ro.disconnect();
+    };
+  }, [ref]);
 }

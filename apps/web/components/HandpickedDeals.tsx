@@ -17,6 +17,9 @@ const CLONES = CAN_LOOP ? 2 : 0;
 const SLIDES = CAN_LOOP ? [...deals.slice(-CLONES), ...deals, ...deals.slice(0, CLONES)] : deals;
 
 const GAP = 3;
+/** Phones (below 768px, mobile M2): 12px between banners, each 88% of the width but at most 520px. */
+const PHONE_GAP = 12;
+const PHONE_MAX = 520;
 const ASPECT = 2.45;
 const DESKTOP_QUERY = '(min-width: 768px)';
 const DESKTOP_RATIO = 0.749;
@@ -30,7 +33,7 @@ const realIndexOf = (pos: number) => mod(pos - CLONES);
 const isClone = (pos: number) => pos < CLONES || pos >= CLONES + COUNT;
 const toRealPos = (pos: number) => realIndexOf(pos) + CLONES;
 
-type Size = { viewport: number; slide: number };
+type Size = { viewport: number; slide: number; gap: number };
 type Drag = { pointerId: number; startX: number; startOffset: number; moved: boolean };
 
 const PRICE_FORMAT = new Intl.NumberFormat('en-IN');
@@ -205,7 +208,7 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
       // On a landing clone, swap to its identical real slide under the same on-screen offset, as a drag does,
       // so the press moves on at once instead of waiting for the clone to settle.
       const currentX = new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
-      const restClone = Math.floor((s.viewport - s.slide) / 2) - p * (s.slide + GAP);
+      const restClone = Math.floor((s.viewport - s.slide) / 2) - p * (s.slide + s.gap);
       flushSync(() => {
         setAnimate(false);
         setPos(toRealPos(p));
@@ -236,9 +239,9 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
       const width = viewport.clientWidth;
       if (width === lastWidth) return;
       lastWidth = width;
-      const ratio = window.matchMedia(DESKTOP_QUERY).matches ? DESKTOP_RATIO : MOBILE_RATIO;
+      const desktop = window.matchMedia(DESKTOP_QUERY).matches;
       setAnimate(false);
-      setSize({ viewport: width, slide: Math.floor(width * ratio) });
+      setSize(desktop ? { viewport: width, slide: Math.floor(width * DESKTOP_RATIO), gap: GAP } : { viewport: width, slide: Math.min(PHONE_MAX, Math.floor(width * MOBILE_RATIO)), gap: PHONE_GAP });
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -312,7 +315,7 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
     (track.children[pos] as HTMLElement | undefined)?.focus({ preventScroll: true });
   }, [pos]);
 
-  const step = size ? size.slide + GAP : 0;
+  const step = size ? size.slide + size.gap : 0;
   const restX = (p: number) => (size ? Math.floor((size.viewport - size.slide) / 2) - p * step : 0);
   const clampOffset = (offset: number) => Math.max(-step, Math.min(step, offset));
 
@@ -451,7 +454,7 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
                   src={deal.image}
                   alt={deal.alt}
                   fill
-                  sizes="(min-width: 768px) 75vw, 88vw"
+                  sizes="(min-width: 768px) 75vw, min(88vw, 520px)"
                   className="hd-image"
                   draggable={false}
                   // The centre slide and its neighbours (one slide each side) once the section is near; the rest lazily.
@@ -474,6 +477,15 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
           </>
         )}
       </div>
+      {/* Phones (below 768px): dots under the banners showing which one is in the centre (a swipe or the autoplay
+          changes it; too small to tap, so they are indicators only, docs/mobile-rules.md). */}
+      {CAN_LOOP && (
+        <div className="hd-pager" aria-hidden>
+          {deals.map((d, i) => (
+            <span key={d.id} className={i === realIndex ? 'is-on' : undefined} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
