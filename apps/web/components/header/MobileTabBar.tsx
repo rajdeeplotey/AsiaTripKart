@@ -20,7 +20,8 @@ export function MobileTabBar() {
   const wish = useWishBadge();
   return (
     <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-header border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
-      <ul className="grid h-16 grid-cols-5">
+      {/* Row height from --tabbar-row (styles/mobile.css, 4rem as before); --tabbar-h adds the home indicator. */}
+      <ul className="grid h-[var(--tabbar-row,4rem)] grid-cols-5">
         {TABS.map(({ href, label, Icon, match }) => {
           const active = match(path);
           const isWish = label === 'Wishlist';

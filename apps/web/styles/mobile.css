@@ -1,0 +1,126 @@
+/* Mobile and tablet sizes for the whole site (docs/mobile-rules.md). The ONE mobile stylesheet.
+   - Variables are defined for every width, but every rule that changes how something looks sits inside a media query
+     that ends at 1023.98px, so desktop (1024px and up) is exactly as before.
+   - Loaded from components/SiteChrome.tsx (imported by app/layout.tsx), so layout.tsx is untouched. It loads before
+     globals.css, so the few rules here that must win use a slightly stronger selector (html:root, body[class]).
+   - Section-specific sizes live in each section's own stylesheet, inside @media (max-width: 1023.98px / 767.98px)
+     blocks that read these variables. */
+
+/* ── Bottom tab bar and stacking order (one place) ───────────────────────────────────────────────────────────────── */
+html:root {
+  /* The tab bar's own row (components/header/MobileTabBar.tsx), and the space it takes including the home indicator.
+     Everything fixed to the bottom on phones and tablets sits at bottom: var(--tabbar-h) or higher. */
+  --tabbar-row: 4rem;
+  --tabbar-h: calc(var(--tabbar-row) + env(safe-area-inset-bottom, 0px));
+  /* Height of the price/quote bars that sit on top of the tab bar (country, trip, wishlist, booking pages). */
+  --m-bar-h: 68px;
+
+  /* Stacking order for everything that sticks to the screen, lowest first. */
+  --z-subnav: 30;      /* page sub-menu under the header (trip and country section menu) */
+  --z-header: 40;      /* site header (tailwind z-header) */
+  --z-tabbar: 40;      /* bottom tab bar (same layer as the header: they never meet) */
+  --z-bar: 40;         /* quote bar, trip price bar, wishlist bar: directly above the tab bar, never over it */
+  --z-float: 41;       /* small floating buttons above those bars ("Ask an expert") */
+  --z-compare: 45;     /* compare tray on country pages */
+  --z-megamenu: 50;
+  --z-sheet: 60;       /* drawers and bottom sheets (tailwind z-drawer), toasts that belong to a section */
+  --z-modal: 70;       /* tailwind z-modal */
+  --z-toast: 80;       /* tailwind z-toast */
+  --z-dialog: 1000;    /* full-screen dialogs (quote form, offer details) */
+  --z-fly: 1150;       /* wishlist "fly to heart" effect and its toast (1200) */
+}
+
+/* ── The size scale ───────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Phones (below 768px). clamp() shrinks on a 344px screen and grows a little on 430px. */
+@media (max-width: 767.98px) {
+  html:root {
+    --m-side: 16px;
+    --m-text: 15px;          /* body text, line-height 1.5 */
+    --m-lh: 1.5;
+    --m-text-2: 13.5px;      /* secondary text */
+    --m-text-sm: 12px;       /* small print */
+    --m-text-min: 11px;      /* nothing smaller */
+    --m-label: 11px;         /* small capital labels above headings */
+    --m-label-ls: .14em;
+    --m-h1: clamp(24px, 6.8vw, 30px);   /* hero and page headings, line-height 1.15 */
+    --m-h1-lh: 1.15;
+    --m-h2: clamp(21px, 5.9vw, 26px);   /* section headings, line-height 1.2 */
+    --m-h2-lh: 1.2;
+    --m-h3: clamp(17px, 4.6vw, 19px);   /* sub-headings inside a section */
+    --m-card-title: clamp(16px, 4.3vw, 17px);
+    --m-price: clamp(18px, 4.9vw, 20px);
+    --m-btn-h: 46px;         /* main buttons, 15px text */
+    --m-btn-text: 15px;
+    --m-btn2-h: 42px;        /* secondary buttons (40 to 42px) */
+    --m-btn-max: 48px;       /* no button taller */
+    --m-chip-h: 36px;        /* chips, 13.5px text; their tap area is 44px (see .m-hit rules) */
+    --m-chip-text: 13.5px;
+    --m-input-h: 46px;       /* inputs, 16px text so iPhones do not zoom */
+    --m-input-text: 16px;
+    --m-gap: 40px;           /* space between sections */
+    --m-card-pad: clamp(14px, 4.1vw, 16px);
+    --m-radius: 16px;
+    --m-tap: 44px;
+
+    /* The site's type tokens (packages/tokens) follow the scale on phones. */
+    --text-display: var(--m-h1);
+    --text-h1: var(--m-h1);
+    --text-h2: var(--m-h2);
+    --text-h3: var(--m-h3);
+    --text-h4: var(--m-card-title);
+    --text-body: var(--m-text);
+    --text-small: var(--m-text-2);
+  }
+}
+@media (max-width: 359.98px) {
+  html:root { --m-side: 14px; --m-gap: 32px; }
+}
+/* Tablets and open folding phones (600 to 1023px): 24px side space, section headings 28 to 32px, two-column lists,
+   carousels showing about 2.3 cards. */
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  html:root {
+    --m-side: 24px;
+    --m-h1: clamp(30px, 4.2vw, 38px);
+    --m-h1-lh: 1.15;
+    --m-h2: clamp(28px, 3.4vw, 32px);
+    --m-h2-lh: 1.2;
+    --m-gap: 56px;
+    --m-carousel-card: calc((100% - 2 * 16px) / 2.3);
+    --text-h2: var(--m-h2);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  html:root {
+    --m-text: 16px; --m-lh: 1.55; --m-text-2: 14px; --m-text-sm: 12.5px; --m-text-min: 11px;
+    --m-label: 12px; --m-label-ls: .14em;
+    --m-h3: 20px; --m-card-title: 17px; --m-price: 20px;
+    --m-btn-h: 46px; --m-btn-text: 15px; --m-btn2-h: 42px; --m-btn-max: 48px;
+    --m-chip-h: 38px; --m-chip-text: 14px; --m-input-h: 46px; --m-input-text: 16px;
+    --m-card-pad: 18px; --m-radius: 16px; --m-tap: 44px;
+  }
+}
+
+/* ── Site-wide rules below 1024px ─────────────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 1023.98px) {
+  /* Room for the tab bar (and the home indicator) under the last thing on every page. */
+  body[class] { padding-bottom: var(--tabbar-h); }
+
+  /* Text inputs at 16px so iPhones do not zoom in on focus. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='button']),
+  select,
+  textarea { font-size: 16px !important; }
+
+  /* Shared building blocks from globals.css. */
+  .container-av { padding-inline: var(--m-side, 16px); }
+  .btn-cta { min-height: var(--m-btn-h, 46px); font-size: var(--m-btn-text, 15px); }
+  .btn-outline { min-height: var(--m-btn2-h, 42px); }
+}
+@media (max-width: 767.98px) {
+  .section { padding-block: var(--m-gap); }
+  .eyebrow { font-size: var(--m-label); letter-spacing: var(--m-label-ls); }
+}
+
+/* Long words and URLs wrap instead of pushing the page sideways. */
+@media (max-width: 1023.98px) {
+  main :where(h1, h2, h3, h4, p, li, dd, td, figcaption, blockquote) { overflow-wrap: break-word; }
+}

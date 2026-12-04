@@ -4,6 +4,8 @@ import { Header } from '@/components/header/Header';
 import { MobileTabBar } from '@/components/header/MobileTabBar';
 import { Footer } from '@/components/Footer';
 import { NearScreenImages } from '@/components/NearScreenImages';
+// The site's one mobile stylesheet (sizes below 1024px; docs/mobile-rules.md), before globals.css as on the full site.
+import '@/styles/mobile.css';
 import './globals.css';
 
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' });
