@@ -17,6 +17,7 @@ import s from './ThemeHorizon.module.css';
 // panel.module.css (its phone rules override .fp at the same specificity).
 import { PhotoRow, panelSizes, useThemeWipe } from './PhotoRow';
 import { ThemeRow } from './ThemeRow';
+import { PhoneThemes } from './PhoneThemes';
 
 /**
  * Travel by theme ("Horizon"): the active theme's top three packages as full-height panels, with the arch ring of
@@ -48,6 +49,11 @@ const COLOURS: Record<string, Colours> = {
   cruise: { tint: '#E6F1F9', accent: '#1B6CA8', light: '#BFE0FA', dark: '#114B76', strongPill: true },
 };
 const FALLBACK = COLOURS.honeymoon!;
+/** A theme's colours as the CSS variables the section uses (also for the phone block, PhoneThemes). */
+const themeVars = (slug: string) => {
+  const col = COLOURS[slug] ?? FALLBACK;
+  return { '--theme-tint': col.tint, '--theme-accent': col.accent, '--theme-light': col.light, '--theme-dark': col.dark } as CSSProperties;
+};
 
 /** "Vietnam: Hanoi…" with the part before the colon in amber, as on the desktop panels. */
 function TwoTone({ title }: { title: string }) {
@@ -193,6 +199,8 @@ function usePreloadNeighbours(themes: ThemeView[], active: number, rootRef: RefO
   useEffect(() => {
     if (!near) return;
     const phone = window.matchMedia('(max-width: 900px)').matches;
+    // Phones (mobile M3) show PhoneThemes, which loads its own photos as they are needed.
+    if (phone) return;
     const n = themes.length;
     for (const i of [active + 1, active - 1]) {
       const items = panelItems(themes[((i % n) + n) % n]!, 3);
@@ -353,6 +361,8 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
         </div>
       </div>
       <ThemeRow themes={themes} shown={wipe.text.i} phase={wipe.text.phase} dir={wipe.text.dir} onPick={pick} fade={fade} />
+      {/* Phones (900px and narrower, mobile M3): the new photo-led block; the parts above are hidden there (CSS). */}
+      <PhoneThemes themes={themes} start={start} fade={fade} colours={themeVars} />
     </section>
   );
 }

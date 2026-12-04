@@ -233,3 +233,42 @@ a.cp:hover { background: rgb(244 238 226 / .13); border-color: color-mix(in srgb
   .footer *, .footer *::before, .footer *::after { transition: none !important; }
   .soc a:hover, .pm:hover { transform: none; }
 }
+
+/* ── Phones (below 768px, mobile M3: the only prompt allowed to change the footer, and only below 1024px) ──
+   Same content and links, smaller and tighter. Desktop (1024px+) unchanged. */
+@media (max-width: 767.98px) {
+  .brand p { max-width: none; margin: 10px 0; font-size: 13.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .brand ul { font-size: 13px; }
+  .brand li svg { width: 15px; height: 15px; }
+  /* Fold-out groups: 48px rows, 15px titles, 13.5px links. */
+  .acc { min-height: 48px; padding-block: 0; font-size: 15px; }
+  .col a { font-size: 13.5px; }
+  .col ul { gap: 2px; padding-bottom: 12px; }
+  .col ul li a { padding-block: 6px; }
+  /* Trust chips: one row of small chips, 32px, 12.5px text. */
+  .trust { gap: 12px; padding-block: 16px; }
+  .badges { flex-wrap: nowrap; gap: 8px; }
+  .bdg { height: 32px; padding: 0 10px; gap: 6px; border-radius: 10px; font-size: 12.5px; white-space: nowrap; }
+  .bdg svg { width: 15px; height: 15px; }
+  /* "We accept": one row of small tiles, about 28px tall; they wrap neatly on very narrow screens. */
+  .pay { gap: 6px; }
+  .pay small { font-size: 11px; }
+  .pay ul { gap: 5px; }
+  .pm { height: 28px; border-radius: 6px; }
+  .pmBrand { width: 42px; }
+  .pmBrand img { height: calc(var(--logo-h-sm) * 0.78); }
+  .pmName { width: auto; padding: 0 6px; font-size: 11px; }
+  .pmText { gap: 0; padding: 0 8px; font-size: 11px; }
+  .pmText svg { display: none; }
+  /* The copyright line and a small "Back to top" on one row (any social icons on the next). */
+  .legal { flex-wrap: wrap; gap: 10px 12px; padding-block: 14px; font-size: 12px; }
+  .legal p { flex: 1 1 0; min-width: 0; }
+  .soc { order: 3; width: 100%; }
+  .totop { position: relative; min-height: 32px; padding: 0 12px; gap: 6px; font-size: 12px; }
+  .totop::after { content: ''; position: absolute; inset: -6px 0; }
+  .totop svg { width: 14px; height: 14px; }
+}
+/* Very narrow phones: the two trust chips may wrap rather than be cut. */
+@media (max-width: 359.98px) {
+  .badges { flex-wrap: wrap; }
+}

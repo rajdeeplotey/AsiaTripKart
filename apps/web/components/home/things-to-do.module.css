@@ -273,3 +273,20 @@ a.tile:focus-visible {
     scroll-padding-inline: var(--m-side);
   }
 }
+
+/* Phones and tablets (mobile M3): the activity panel slides in from the right (and back out) about 12% faster than on
+   desktop: 0.45s → 0.396s, the dim layer with it. Nothing else changes. */
+@media (max-width: 1023.98px) {
+  .panel {
+    transition-duration: 0.396s;
+  }
+  .dim {
+    transition-duration: 0.308s;
+  }
+}
+@media (max-width: 1023.98px) and (prefers-reduced-motion: reduce) {
+  .panel,
+  .dim {
+    transition: none;
+  }
+}

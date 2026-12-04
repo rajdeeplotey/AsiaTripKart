@@ -856,3 +856,21 @@
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .soonText small { font-size: var(--m-text-min); }
 }
+
+/* Phones (mobile M3): the same card, two fixes. The phone picture at a phone's true shape (its screen 14% taller than
+   before: 266.8 → 304px at 150px wide, about 19.5 : 9 with the frame), and the card about 15% more compact (padding,
+   heading 27px, feature boxes 12.5px). Store badges 44px tall side by side; on the narrowest phones (under 340px),
+   where the Google badge cannot fit half the row at that height, one under the other instead of cut off. */
+@media (max-width: 640px) {
+  .screen { height: calc(var(--k) * 380.63px * 1.14); }
+  .card { padding: 0 15px 19px; }
+  .text { margin-top: 15px; }
+  .title { font-size: 27px; line-height: 1.2; }
+  .side { margin-top: 14px; }
+  .features { gap: 7px; }
+  .features li { padding: 9px 4px; font-size: 12.5px; }
+  .stores { --badge-h: 44px; margin-top: 14px; }
+}
+@media (max-width: 339.98px) {
+  .stores { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}

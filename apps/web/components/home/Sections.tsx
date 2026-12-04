@@ -157,18 +157,30 @@ export function Stories() {
       aria-label="Travel stories"
     >
       <div className="container-av">
-        <SectionHeading eyebrow="Travel stories" title="Guides from our destination experts" action={{ label: 'Read the blog', href: '/#stories' }} />
-        <ul className="grid gap-6 min-[600px]:grid-cols-2 md:grid-cols-3">
+        <div className="max-md:hidden">
+          <SectionHeading eyebrow="Travel stories" title="Guides from our destination experts" action={{ label: 'Read the blog', href: '/#stories' }} />
+        </div>
+        {/* Phones (below 768px, mobile M3): the heading with "View all stories" beside it, then one swipe row. */}
+        <div className="mb-5 flex items-end justify-between gap-4 md:hidden">
+          <div className="min-w-0">
+            <p className="eyebrow mb-2">Travel stories</p>
+            <h2 className="text-h2">Guides from our destination experts</h2>
+          </div>
+          <Link href="/#stories" className="inline-flex min-h-11 shrink-0 items-center text-[13.5px] font-semibold text-primary">
+            View all stories →
+          </Link>
+        </div>
+        <ul className="grid gap-6 min-[600px]:grid-cols-2 md:grid-cols-3 max-md:no-scrollbar max-md:-mx-[var(--m-side)] max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-[var(--m-side)] max-md:scroll-px-[var(--m-side)]">
           {stories.map((s) => {
             const p = STORY_IMAGES[s.photo] ?? photo(s.photo);
             return (
-              <li key={s.title}>
+              <li key={s.title} className="max-md:w-[min(78vw,340px)] max-md:shrink-0 max-md:snap-start">
                 <Link href="/#stories" className="group block">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-card">
-                    <Image src={p.src} alt={p.alt} fill sizes="(max-width: 599px) 100vw, (max-width: 767px) 50vw, 33vw" quality={88} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Image src={p.src} alt={p.alt} fill sizes="(max-width: 767px) min(78vw, 340px), 33vw" quality={88} className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
-                  <p className="eyebrow mt-4">{s.tag} · {s.minutes} min read</p>
-                  <h3 className="mt-1 text-h4 leading-snug group-hover:text-primary">{s.title}</h3>
+                  <p className="eyebrow mt-4 max-md:mt-3 max-md:text-[11px]">{s.tag} · {s.minutes} min read</p>
+                  <h3 className="mt-1 text-h4 leading-snug group-hover:text-primary max-md:line-clamp-2 max-md:text-[16px]">{s.title}</h3>
                 </Link>
               </li>
             );

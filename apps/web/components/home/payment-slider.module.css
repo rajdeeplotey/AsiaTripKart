@@ -90,3 +90,14 @@
   }
   .row::-webkit-scrollbar { display: none; }
 }
+
+/* Phones (below 768px, mobile M3): smaller logos (each mark 21px tall) and words (13px), 10px between the rows. */
+@media (max-width: 767.98px) {
+  .section { padding: 16px 0; }
+  .group { gap: 10px; }
+  .left { --gap: 32px; }
+  .right { --gap: 22px; }
+  .logo { height: calc(21px / var(--share)); }
+  .name { font-size: 13px; }
+  .perk { font-size: 13px; }
+}

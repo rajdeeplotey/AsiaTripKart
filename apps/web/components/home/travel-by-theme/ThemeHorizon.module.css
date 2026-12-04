@@ -517,7 +517,6 @@
 }
 
 @media (max-width: 900px) {
-
   /* 2. Photo stage */
   .stage {
     height: auto;
@@ -856,5 +855,20 @@
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .chip {
     font-size: var(--m-text-min);
+  }
+}
+
+/* Phones (900px and narrower, mobile M3): the section is PhoneThemes (phone.module.css) only: the heading pill, the
+   photo stage with the trips strip, the cream curve, the arch ring, the theme name, price line and button, and the
+   slim row are hidden. The desktop (901px and up) is unchanged. */
+@media (max-width: 900px) {
+  .section > :not([data-phone-themes]) {
+    display: none;
+  }
+  .section {
+    padding: 0;
+    min-height: 0;
+    height: auto;
+    background: none;
   }
 }

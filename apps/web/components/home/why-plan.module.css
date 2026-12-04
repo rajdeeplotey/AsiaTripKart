@@ -301,3 +301,86 @@
   .grid { margin-top: 24px; }
   .cardBody { font-size: var(--m-text-sm); }
 }
+
+/* Why AsiaTripKart on phones and tablets (mobile M3): the six points as small tiles, two columns (three from 600px),
+   so the section fits about one screen. Each tile: the icon (28px) at the top left, the title 14px / 600, the real
+   description 12.5px. Desktop (1024px and up) keeps its cards. */
+@media (max-width: 1023.98px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+  .card { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border-radius: 14px; }
+  .badge { width: 28px; height: 28px; background: none; }
+  .badge svg { width: 28px; height: 28px; }
+  .cardTitle { font-size: 14px; font-weight: 600; line-height: 1.25; }
+  .cardBody { margin-top: 3px; font-size: 12.5px; line-height: 1.4; }
+}
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ── Free itinerary form on phones (below 768px, mobile M3) ──
+   Fits one visible screen at every step (393 × 852 and 360 × 740, header and tab bar showing).
+   - The picture: a band about 110px tall showing only "PLAN MY TRIP" and "Free itinerary from a local expert" (the
+     image file's y 29–66.5%), scaled so the lettering (its left 51%) fits the card; "Tell us your dream trip…" (from
+     y 72%) stays below the band, cropped by positioning only (the file is unchanged). With the image W wide:
+     its height is W / 2.25, W = (card − 12px) / 0.51, the band is 0.395 of its height, and it starts 0.27 down.
+   - The form's curved top overlaps the band by 6px only, so it never touches the lettering.
+   - Steps: 28px circles, 12.5px labels. Trip styles: a tidy grid of equal 40px choices (three, then two).
+   - Two fields a row in steps 2 and 3; Back and Continue (46px) side by side. */
+@media (max-width: 767.98px) {
+  .plan { container-type: inline-size; }
+  .photo { height: calc((100cqw - 12px) * 0.3442 + 6px); }
+  .photo img {
+    inset: auto !important;
+    top: calc((100cqw - 12px) * -0.2353) !important;
+    left: 0 !important;
+    width: calc((100cqw - 12px) * 1.9608) !important;
+    height: calc((100cqw - 12px) * 0.8715) !important;
+    max-width: none;
+    object-fit: cover;
+    object-position: left top;
+  }
+  .form {
+    margin-top: -6px;
+    padding: 20px var(--m-card-pad, 16px) 16px;
+    border-radius: 50% 50% 0 0 / 14px 14px 0 0;
+  }
+  .track { top: 13px; }
+  .dot { width: 28px; height: 28px; }
+  .step { gap: 6px; font-size: 12.5px; }
+  .fields { margin-top: 16px; gap: 12px; }
+  .twoCol { grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .label { font-size: 12.5px; }
+  .input { margin-top: 4px; }
+  .chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .chip { grid-column: span 2; }
+  .chip:nth-child(n + 4) { grid-column: span 3; }
+  .chip span {
+    position: relative;
+    justify-content: center;
+    width: 100%;
+    gap: 5px;
+    min-height: 40px;
+    padding: 0 4px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+  /* 40px to look at, 44px to tap (the 8px gaps hold the extra). */
+  .chip span::before { content: ''; position: absolute; inset: -2px 0; }
+  .actions { flex-direction: row; align-items: center; gap: 12px; margin-top: 16px; }
+  .actions > span:empty { display: none; }
+  .back { flex: none; padding-inline: 4px; }
+  .submit { flex: 1; width: auto; min-height: 46px; }
+  .consent { font-size: 12.5px; }
+}
+@media (max-width: 374.98px) {
+  /* Below 375px the icon gives way, so each word fits its equal box at 13.5px. */
+  .chip span svg { display: none; }
+}
+@media (max-width: 767.98px) {
+  /* Dates & budget: the month and the budget each take a full row (their values are long), nights and travellers
+     share one. */
+  .twoCol:has(input[name='month']) > label:nth-child(1),
+  .twoCol:has(input[name='month']) > label:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+}
