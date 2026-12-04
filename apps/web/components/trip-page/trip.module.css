@@ -282,7 +282,8 @@
   .link, .wa, .allLink { position: relative; }
   .link::after, .wa::after, .allLink::after { inset: -11px -4px; }
   .crumbs a { position: relative; }
-  .crumbs a::after { content: ''; position: absolute; inset: -13px -4px; }
+  .crumbs a { display: inline-block; min-width: 44px; text-align: center; }
+  .crumbs a::after { content: ''; position: absolute; inset: -14px 0; }
   .tiers button { min-height: 44px; }
 }
 @media (max-width: 767.98px) {
@@ -296,3 +297,10 @@
 }
 /* Tablets and open folds (600px+): related trips in two columns (they switched at 640px before). */
 @media (min-width: 600px) and (max-width: 639.98px) { .relatedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Phones in landscape (short screens): the section bar at the top carries price and booking instead (section-nav). */
+@media (max-width: 1023.98px) and (orientation: landscape) and (max-height: 500px) { .phoneBar, .phoneSpacer { display: none; } }
+/* With the price bar on the page, the page's bottom padding covers it too, so the footer's last line scrolls clear. */
+@media (max-width: 1023.98px) and (orientation: portrait), (max-width: 1023.98px) and (min-height: 501px) {
+  :global(body[class]):has(.phoneBar) { padding-bottom: calc(var(--tabbar-h) + var(--m-bar-h) + 16px); }
+  :global(body[class]):has(.phoneBar) .phoneSpacer { display: none; }
+}

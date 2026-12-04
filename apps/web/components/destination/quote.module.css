@@ -89,3 +89,22 @@
 /* keep the page's last content clear of the bar */
 .barSpacer { height: calc(var(--m-bar-h) + 16px); }
 @media (min-width: 1024px) { .barSpacer { display: none; } }
+/* Phones in landscape (short screens): the section bar at the top carries price and quote instead (section-nav). */
+@media (max-width: 1023.98px) and (orientation: landscape) and (max-height: 500px) { .bar, .barSpacer { display: none; } }
+/* With the bar on the page, the page's bottom padding covers it as well as the tab bar, so the footer's last line also
+   scrolls clear (docs/mobile-rules.md); the spacer is then not needed (kept for browsers without :has). */
+@media (max-width: 1023.98px) and (orientation: portrait), (max-width: 1023.98px) and (min-height: 501px) {
+  :global(body[class]):has(.bar) { padding-bottom: calc(var(--tabbar-h) + var(--m-bar-h) + 16px); }
+  :global(body[class]):has(.bar) .barSpacer { display: none; }
+}
+/* Narrow phones (below 360px, folds closed): the bar stays one row; price never breaks, the button is tighter. */
+@media (max-width: 1023.98px) {
+  .bar { min-height: var(--m-bar-h); padding-inline: var(--m-side); }
+  .barPrice strong { white-space: nowrap; }
+}
+@media (max-width: 359.98px) {
+  .bar { gap: 8px; }
+  .bar > button { padding-inline: 12px; font-size: 14px; }
+  .barPrice small:last-child { display: none; }
+  .wa { width: 44px; height: 44px; }
+}

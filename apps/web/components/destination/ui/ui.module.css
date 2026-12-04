@@ -226,3 +226,5 @@
   .accHeader { font-size: var(--m-text); }
   .title { font-size: var(--m-h3); }
 }
+/* The consent line is the checkbox's tap area: at least 44px tall. */
+@media (max-width: 1023.98px) { .check { min-height: 44px; align-items: center; } }

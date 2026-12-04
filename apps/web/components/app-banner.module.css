@@ -853,3 +853,6 @@
   .sub { font-size: var(--m-text-2); }
   .soonText small { font-size: var(--m-text-min); }
 }
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .soonText small { font-size: var(--m-text-min); }
+}

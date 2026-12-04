@@ -107,3 +107,8 @@
   .actionsTotal strong { font-size: var(--m-price); }
   .sumTitle { font-size: var(--m-h3); }
 }
+/* With the booking bar on the page, the page's bottom padding covers it too, so the footer's last line scrolls clear. */
+@media (max-width: 979.98px) {
+  :global(body[class]):has(.bar) { padding-bottom: calc(var(--tabbar-h) + var(--m-bar-h) + 16px); }
+  :global(body[class]):has(.bar) .barSpacer { display: none; }
+}

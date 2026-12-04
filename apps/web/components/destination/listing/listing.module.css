@@ -1710,5 +1710,6 @@
 @media (max-width: 1023.98px) {
   .popBtn { min-height: 44px; }
   .crumbs a { position: relative; }
-  .crumbs a::after { content: ''; position: absolute; inset: -13px -4px; }
+  .crumbs a { display: inline-block; min-width: 44px; text-align: center; }
+  .crumbs a::after { content: ''; position: absolute; inset: -14px 0; }
 }

@@ -727,3 +727,6 @@
     .hd-price-suffix { font-size: max(11px, 1.3cqw); }
   }
 }
+@media (max-width: 1023.98px) {
+  .hd-arrow { width: 44px; height: 44px; }
+}

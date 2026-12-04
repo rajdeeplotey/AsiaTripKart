@@ -160,3 +160,18 @@
 @media print {
   .bar { display: none; }
 }
+
+/* Phones in landscape (short screens): the price and quote move up here, as on desktop, and the bottom price bar
+   steps aside (quote.module.css, trip.module.css), so the page keeps room to read (docs/mobile-rules.md). */
+@media (max-width: 1023.98px) and (orientation: landscape) and (max-height: 500px) {
+  .aside {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .iconBtn {
+    width: 44px;
+    height: 44px;
+  }
+}

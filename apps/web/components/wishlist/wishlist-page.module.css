@@ -78,3 +78,8 @@
 }
 /* Tablets and open folds (600px+): two columns (they switched at 640px before). */
 @media (min-width: 600px) and (max-width: 639.98px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* With the quote bar on the page, the page's bottom padding covers it too, so the footer's last line scrolls clear. */
+@media (max-width: 1023.98px) {
+  :global(body[class]):has(.cta) { padding-bottom: calc(var(--tabbar-h) + var(--m-bar-h) + 16px); }
+  :global(body[class]):has(.cta) .ctaSpacer { display: none; }
+}
