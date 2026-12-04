@@ -272,3 +272,12 @@ a.cp:hover { background: rgb(244 238 226 / .13); border-color: color-mix(in srgb
 @media (max-width: 359.98px) {
   .badges { flex-wrap: wrap; }
 }
+/* Phones: 44px tap areas around the small footer controls (transparent, so nothing grows). */
+@media (max-width: 767.98px) {
+  .tab, .links a, .col ul li a, .logo { position: relative; }
+  .tab::after, .links a::after, .col ul li a::after, .logo::after { content: ''; position: absolute; }
+  .tab::after { inset: -3px 0; }
+  .links a::after { inset: -5px 0; }
+  .col ul li a::after { inset: -6px 0; }
+  .logo::after { inset: -14px 0; }
+}
