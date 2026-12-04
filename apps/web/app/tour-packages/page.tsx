@@ -1,74 +1,75 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { matchesQuery, packages, themes } from '@/lib/content';
+import { TourPackagesView } from '@/components/tour-packages/TourPackagesView';
+import { parseChoices, type Category, type ListingTrip } from '@/components/tour-packages/filters';
+import { themes } from '@/lib/content';
+import { listDestinations } from '@/lib/data/catalogue';
 import { countryPageHref } from '@/lib/destination-links';
-import { PackageCard } from '@/components/home/PackageCard';
+import { STYLE_LABELS } from '@/data/destinations/styles';
+import { fromPrice, packageHref } from '@/lib/trips';
 
 export const metadata: Metadata = {
   title: 'Asia Tour Packages',
   description: 'Compare holiday packages across Asia by destination, theme and budget.',
 };
 
-type Search = { q?: string; theme?: string; max?: string };
+type Search = Record<string, string | string[] | undefined>;
 
-// Minimal listing so header and hero search have somewhere to land. Full filter rail, sort and map arrive in Phase 2.
-// An exact search for a country with its own redesigned page (lib/destination-links) still moves there, for old or
-// typed URLs; the site's own links go to that page directly.
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The card name: the title without a leading "<destination>:" (the card's label already names the destination). */
+function cardName(title: string, destination: string): string {
+  const first = destination.split(/[\s,]+/)[0] ?? destination;
+  for (const prefix of [destination, first]) {
+    const m = title.match(new RegExp(`^${escapeRe(prefix)}\\s*[:–—-]\\s*`, 'i'));
+    if (m) return title.slice(m[0].length);
+  }
+  return title;
+}
+
+/**
+ * "Asia tour packages" (/tour-packages): every published trip from every destination, from the catalogue (the
+ * database when it is set up, the data files otherwise). The page loads the whole list once; search, destination,
+ * trip length, budget, category and sort then work in the browser and live in the address (components/tour-packages).
+ * An exact search for a country with its own page (lib/destination-links) still moves there, for old or typed URLs.
+ */
 export default async function TourPackagesPage({ searchParams }: { searchParams: Promise<Search> }) {
-  const { q, theme, max } = await searchParams;
-  const country = countryPageHref(q, theme);
+  const sp = await searchParams;
+  const country = countryPageHref(one(sp.q), one(sp.theme));
   if (country) redirect(country);
-  const maxPrice = max ? Number(max) : undefined;
-  const results = packages.filter(
-    (p) => matchesQuery(p, q) && (!theme || p.themes.includes(theme)) && (!maxPrice || p.price <= maxPrice),
-  );
-  const themeName = themes.find((t) => t.slug === theme)?.name;
-  const heading = [themeName, q ? `${q[0]!.toUpperCase()}${q.slice(1)}` : 'Asia'].filter(Boolean).join(' ');
 
-  return (
-    <div className="container-av py-10 lg:py-14">
-      <nav aria-label="Breadcrumb" className="text-small text-ink-500">
-        <Link href="/" className="hover:text-primary">Home</Link> <span aria-hidden>/</span> Tour packages
-      </nav>
-      <h1 className="mt-3 text-h1">{heading} tour packages</h1>
-      <p className="mt-2">
-        {results.length} {results.length === 1 ? 'package' : 'packages'}
-        {maxPrice ? ` under ₹${maxPrice.toLocaleString('en-IN')}` : ''}
-      </p>
+  const destinations = await listDestinations();
+  const trips: ListingTrip[] = [];
+  for (const d of destinations) {
+    for (const p of d.packages) {
+      // The trip's own listing photo (the first of its gallery), exactly as its destination's listing cards show it.
+      const photo = d.images[p.images[0] ?? ''];
+      const price = fromPrice(p);
+      if (!photo || !(price > 0)) continue;
+      const categories = themes.filter((t) => (p.styles as string[]).includes(t.slug));
+      trips.push({
+        slug: p.slug,
+        title: p.title,
+        name: cardName(p.title, d.config.name),
+        destination: { slug: d.config.slug, name: d.config.name },
+        nights: p.nights,
+        route: p.cities.map((c) => `${c.name} ${c.nights}N`).join(' → '),
+        cities: p.cities.map((c) => c.name),
+        price,
+        href: packageHref(p),
+        image: { src: photo.src, alt: photo.alt },
+        categories: categories.map((c) => c.slug),
+        categoryNames: [...categories.map((c) => c.name), ...p.styles.map((s) => STYLE_LABELS[s]).filter(Boolean)],
+        order: trips.length,
+      });
+    }
+  }
 
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Filter by theme">
-        <li>
-          <Link href={q ? `/tour-packages?q=${encodeURIComponent(q)}` : '/tour-packages'} className={`inline-block rounded-pill border px-4 py-1.5 text-small font-semibold ${!theme ? 'border-primary bg-primary text-white' : 'border-line-strong bg-surface text-ink-600 hover:border-primary hover:text-primary'}`}>
-            All
-          </Link>
-        </li>
-        {themes.map((t) => {
-          const params = new URLSearchParams({ ...(q ? { q } : {}), theme: t.slug });
-          const on = theme === t.slug;
-          return (
-            <li key={t.slug}>
-              <Link href={`/tour-packages?${params}`} className={`inline-block rounded-pill border px-4 py-1.5 text-small font-semibold ${on ? 'border-primary bg-primary text-white' : 'border-line-strong bg-surface text-ink-600 hover:border-primary hover:text-primary'}`}>
-                {t.name}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+  // The site's trip categories, in the order the site already uses them (lib/content themes: footer, home, this page).
+  const categories: Category[] = themes.map((t) => ({ slug: t.slug, name: t.name }));
+  const destinationList = [...new Map(trips.map((t) => [t.destination.slug, t.destination])).values()].sort((a, b) => a.name.localeCompare(b.name));
+  const initial = parseChoices(sp, { destinations: destinationList.map((d) => d.slug), categories: categories.map((c) => c.slug) });
 
-      {results.length ? (
-        <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {results.map((p) => (
-            <PackageCard key={p.slug} pkg={p} />
-          ))}
-        </div>
-      ) : (
-        <div className="mt-10 rounded-card bg-surface p-10 text-center shadow-card">
-          <h2 className="text-h3">No packages match yet</h2>
-          <p className="mt-2">Tell us where you want to go and an expert will build a trip for you.</p>
-          <Link href="/#plan-my-trip" className="btn-cta mt-6">Plan my trip</Link>
-        </div>
-      )}
-    </div>
-  );
+  return <TourPackagesView trips={trips} categories={categories} destinations={destinationList} initial={initial} />;
 }
