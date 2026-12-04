@@ -410,7 +410,7 @@
 
 /* Compare */
 .tray {
-  position: fixed; left: 50%; bottom: calc(4rem + 82px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: center; gap: 14px;
+  position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + var(--m-bar-h) + 14px); z-index: var(--z-compare); display: flex; align-items: center; gap: 14px;
   width: min(760px, calc(100vw - 24px)); padding: 10px 12px 10px 14px; transform: translateX(-50%);
   border: 1px solid color-mix(in srgb, var(--brand-gold) 50%, transparent); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-panel);
   animation: trayUp .3s var(--ease-standard);
@@ -1652,4 +1652,43 @@
    first line, then does not move it when Philosopher arrives (no layout shift). */
 @media (max-width: 426.98px) {
   .heroPosterLowSkyPhil .skyYear { display: block; }
+}
+
+/* ── Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. ──────────────
+   The per-destination heading tweaks above (1-2px at set widths, made for the older, larger phone sizes) give way to
+   the scale below 1024px: these selectors match their weight and come later. */
+@media (max-width: 1023.98px) {
+  .page :is(.recolour, .recolour[data-dest-page], .recolour[data-dest-heading]) :is(:global(#best-time-title), :global(#faq-title), :global(#why-title), :global(#discover-title), :global(#results-title)),
+  .page :global(:is(#best-time-title, #faq-title, #why-title, #discover-title, #results-title)) { font-size: var(--m-h2); line-height: var(--m-h2-lh); }
+  .heroBtn { min-height: var(--m-btn-h); font-size: var(--m-btn-text); }
+  /* The search field fills its pill's full height (the pill's padding included), so the whole bar is the tap area. */
+  .page .search .searchInput { height: calc(100% + 8px); margin-block: -4px; }
+  .sort select { min-height: 44px; }
+  .compareToggle { min-height: 44px; }
+  /* Category chips: 36px to look at, 44px to tap. */
+  .chips { padding-block: 6px 10px; margin-top: 16px; }
+  .chip { position: relative; min-height: var(--m-chip-h); }
+  .chip::after { content: ''; position: absolute; inset: -4px 0; }
+  .chips { margin-inline: calc(-1 * var(--m-side)); padding-inline: var(--m-side); }
+  /* "Where you'll go" places: 36px chips with 44px tap areas, 8px apart. */
+  .places { gap: 8px; }
+  .places button { position: relative; min-height: var(--m-chip-h); padding: 0 12px; }
+  .places button::after { content: ''; position: absolute; inset: -4px 0; }
+  .moreBtn, .whereReset { position: relative; }
+  .moreBtn::after, .whereReset::after { content: ''; position: absolute; inset: -11px -4px; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .chips { margin-inline: 0; padding-inline: 0; }
+}
+@media (max-width: 767.98px) {
+  .section { padding-top: var(--m-gap); }
+  .page :is(.recolour, .recolour[data-dest-page], .recolour[data-dest-heading]) .whereTitle,
+  .page .whereTitle { font-size: var(--m-h3); }
+  .page :is(.recolour, .recolour[data-dest-page], .recolour[data-dest-heading]) .leadTitle,
+  .page .leadTitle { font-size: var(--m-h2); }
+  .page :is(.recolour, .recolour[data-dest-page], .recolour[data-dest-heading]) .empty h3,
+  .page .empty h3 { font-size: var(--m-h3); }
+  .count { font-size: var(--m-text-2); }
+  .chip { font-size: var(--m-chip-text); padding: 0 14px; }
+  .places button { font-size: 12.5px; }
 }

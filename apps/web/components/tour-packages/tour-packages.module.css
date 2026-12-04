@@ -164,3 +164,41 @@ select.control, .sortSelect {
 .sortSelect { padding-right: 30px; background-position: right 10px center; }
 
 @media (max-width: 599px) { .sortLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .tools { flex-wrap: nowrap; gap: 14px; } }
+
+/* ── Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. ── */
+@media (max-width: 1023.98px) {
+  .wrap { padding-inline: var(--m-side); }
+  .h1 { font-size: var(--m-h1); line-height: var(--m-h1-lh); }
+  /* Each field's control is the 44px tap area; the field keeps its height (less padding, taller control). */
+  .control { min-height: 44px; }
+  .searchBtn { min-height: var(--m-btn-h); font-size: var(--m-btn-text); }
+  .sortSelect { min-height: 44px; }
+  .cat { padding: 12px 0 10px; }
+  .viewBtn { position: relative; min-height: var(--m-btn2-h); }
+  .viewBtn::after { content: ''; position: absolute; inset: -1px 0; }
+  .inkBtn, .emptyBtn { min-height: var(--m-btn-h); }
+  .textLink { position: relative; }
+  .textLink::after { content: ''; position: absolute; inset: -12px -4px; }
+  .close { width: 44px; height: 44px; }
+  .dialog { max-height: calc(100dvh - 48px); }
+}
+@media (max-width: 979px) {
+  .field { padding: 4px 14px; }
+}
+@media (min-width: 980px) and (max-width: 1023.98px) {
+  .field { padding: 0 14px; }
+}
+@media (max-width: 767.98px) {
+  .top { padding: 32px 0 28px; }
+  .kicker { font-size: var(--m-label); letter-spacing: var(--m-label-ls); }
+  .lead { font-size: var(--m-text); line-height: var(--m-lh); }
+  .results { padding: 24px 0 var(--m-gap); }
+  .grid { gap: 16px; }
+  .card { border-radius: var(--m-radius); }
+  .body { padding: var(--m-card-pad); }
+  .cardName { font-size: var(--m-card-title); }
+  .route { font-size: var(--m-text-2); }
+  .price { font-size: var(--m-price); }
+  .helpTitle, .emptyTitle { font-size: var(--m-h3); }
+  .helpText { font-size: var(--m-text-2); }
+}

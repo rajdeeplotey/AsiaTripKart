@@ -824,3 +824,25 @@
     transition: none;
   }
 }
+
+/* Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. */
+@media (max-width: 767.98px) {
+  .chip {
+    font-size: var(--m-text-min);
+    letter-spacing: var(--m-label-ls);
+  }
+  .mTitle {
+    font-size: var(--m-h3);
+  }
+  .section .name {
+    font-size: var(--m-h2);
+    line-height: var(--m-h2-lh);
+  }
+  .section .price strong {
+    font-size: var(--m-price);
+  }
+  .section .btn {
+    min-height: var(--m-btn-h);
+    font-size: var(--m-btn-text);
+  }
+}

@@ -650,35 +650,29 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
             <span aria-hidden className="h-[clamp(7px,2vw,8px)] w-[clamp(7px,2vw,8px)] shrink-0 rounded-full bg-[#FEB112]" />
             <span className="truncate">{current.name}</span>
           </p>
-          {/* Each dot's button is 14px wide (26px for the current one); the ::before makes it 44px tall to tap. */}
-          <div className="flex shrink-0 items-center">
+          {/* Phones: the dots only show where you are (too close together to tap at 44px); the arrows below and a swipe
+              change the photo, and the live line above announces it (docs/mobile-rules.md, touch). */}
+          <div aria-hidden className="flex shrink-0 items-center">
             {heroSlides.map((sl, i) => (
-              <button
-                key={sl.photo}
-                type="button"
-                aria-label={`Show ${[sl.name, sl.country].filter(Boolean).join(', ')}`}
-                aria-current={i === slide}
-                onClick={() => goTo(i, 'nearest')}
-                className={`relative grid h-6 place-items-center before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-[''] ${i === slide ? 'w-[26px]' : 'w-[14px]'}`}
-              >
+              <span key={sl.photo} className={`grid h-6 place-items-center ${i === slide ? 'w-[26px]' : 'w-[14px]'}`}>
                 <span className={`block h-[5px] rounded-full bg-white outline outline-1 outline-[rgba(0,0,0,.35)] transition-all ${i === slide ? 'w-[18px]' : 'w-[6px] opacity-55'}`} />
-              </button>
+              </span>
             ))}
           </div>
         </div>
 
         {/* Name, price and button change together, with a short fade (none with reduced motion). */}
         <div key={slide} className={`${css.fade} flex flex-col gap-3`}>
-          <p className="text-[clamp(32px,9vw,40px)] leading-[1.05] [font-family:var(--font-marcellus)]">{offer ? offer.name : 'Discover Asia'}</p>
+          <p className="text-[length:var(--m-h1)] leading-[1.15] [font-family:var(--font-marcellus)]">{offer ? offer.name : 'Discover Asia'}</p>
           {offer && (
-            <p className="text-[clamp(13px,3.6vw,15px)] leading-snug">
+            <p className="text-[length:var(--m-text-2)] leading-snug">
               {offer.count} {offer.count === 1 ? 'trip' : 'trips'} · from{' '}
-              <b className="text-[clamp(17px,4.6vw,20px)] font-bold text-[#FEB112]">{inr(offer.minPrice)}</b> per person
+              <b className="text-[length:var(--m-price)] font-bold text-[#FEB112]">{inr(offer.minPrice)}</b> per person
             </p>
           )}
           <Link
             href={offer ? offer.href : '/tour-packages'}
-            className="flex h-[clamp(48px,12.8vw,54px)] items-center justify-center gap-2 rounded-[12px] bg-[#C4401A] text-[clamp(14.5px,3.9vw,16px)] font-bold text-white transition-colors hover:bg-[#A8361A]"
+            className="flex h-[var(--m-btn-h)] items-center justify-center gap-2 rounded-[12px] bg-[#C4401A] text-[length:var(--m-btn-text)] font-bold text-white transition-colors hover:bg-[#A8361A]"
           >
             {offer ? `View ${offer.name} trips` : 'Browse all trips'} <span aria-hidden>→</span>
           </Link>
@@ -730,7 +724,7 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
             aria-label={`Show ${[s.name, s.country].filter(Boolean).join(', ')}`}
             aria-current={i === slide}
             onClick={() => request(i, 'nearest')}
-            className="group grid h-6 min-w-6 place-items-center px-1"
+            className="group grid h-6 min-w-6 place-items-center px-1 max-lg:h-11 max-lg:min-w-11"
           >
             <span className={`block h-1.5 rounded-pill bg-white outline outline-1 outline-[rgba(0,0,0,.35)] transition-all ${i === slide ? 'w-8' : 'w-3 opacity-60 group-hover:opacity-100'}`} />
           </button>

@@ -42,11 +42,11 @@ export function BestSellers() {
     >
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="max-w-2xl">
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-primary">Best sellers</p>
-          <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#052943] [font-family:var(--font-body)] [text-wrap:balance]">Holiday packages travellers love</h2>
-          <p className="mt-2 text-[14.5px] text-ink-500">Hotels, transfers, sightseeing and breakfast included. Flights optional.</p>
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-primary max-md:text-[length:var(--m-label)] max-md:tracking-[0.14em]">Best sellers</p>
+          <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#052943] [font-family:var(--font-body)] [text-wrap:balance] max-lg:text-[length:var(--m-h2)] max-lg:leading-[1.2]">Holiday packages travellers love</h2>
+          <p className="mt-2 text-[14.5px] text-ink-500 max-md:text-[length:var(--m-text-2)]">Hotels, transfers, sightseeing and breakfast included. Flights optional.</p>
         </div>
-        <Link href="/tour-packages" className="text-small font-semibold text-primary underline-offset-4 hover:underline">
+        <Link href="/tour-packages" className="text-small font-semibold text-primary underline-offset-4 hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">
           View all packages →
         </Link>
       </div>
@@ -58,7 +58,7 @@ export function BestSellers() {
             type="button"
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
-            className={`rounded-pill border px-[14px] py-[7px] text-[13px] font-medium transition-colors ${
+            className={`rounded-pill border px-[14px] py-[7px] text-[13px] font-medium transition-colors max-lg:relative max-lg:min-h-[var(--m-chip-h)] max-lg:py-0 max-lg:before:absolute max-lg:before:inset-x-0 max-lg:before:-inset-y-1 max-lg:before:content-[''] max-md:text-[length:var(--m-chip-text)] ${
               filter === f.id ? 'border-primary bg-primary-50 text-primary' : 'border-line bg-transparent text-ink-600 hover:border-line-strong'
             }`}
           >
@@ -115,11 +115,12 @@ function BestSellerCard({ pkg, showBooked }: { pkg: Package; showBooked: boolean
         )}
         {many && (
           <>
-            <div className="absolute inset-x-0 top-1/2 z-[2] flex -translate-y-1/2 justify-between px-2 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
-              <button type="button" aria-label="Previous photo" onClick={stop(() => setI((v) => (v - 1 + pkg.photos.length) % pkg.photos.length))} className="grid h-8 w-8 place-items-center rounded-pill bg-white/90 text-[#111827]">
+            {/* Touch screens have no hover: the arrows always show there, with a 44px tap area. */}
+            <div className="absolute inset-x-0 top-1/2 z-[2] flex -translate-y-1/2 justify-between px-2 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
+              <button type="button" aria-label="Previous photo" onClick={stop(() => setI((v) => (v - 1 + pkg.photos.length) % pkg.photos.length))} className="grid h-8 w-8 place-items-center rounded-pill bg-white/90 text-[#111827] max-lg:relative max-lg:before:absolute max-lg:before:-inset-1.5 max-lg:before:content-['']">
                 <ChevronLeft aria-hidden className="h-4 w-4" />
               </button>
-              <button type="button" aria-label="Next photo" onClick={stop(() => setI((v) => (v + 1) % pkg.photos.length))} className="grid h-8 w-8 place-items-center rounded-pill bg-white/90 text-[#111827]">
+              <button type="button" aria-label="Next photo" onClick={stop(() => setI((v) => (v + 1) % pkg.photos.length))} className="grid h-8 w-8 place-items-center rounded-pill bg-white/90 text-[#111827] max-lg:relative max-lg:before:absolute max-lg:before:-inset-1.5 max-lg:before:content-['']">
                 <ChevronRight aria-hidden className="h-4 w-4" />
               </button>
             </div>
@@ -130,7 +131,7 @@ function BestSellerCard({ pkg, showBooked }: { pkg: Package; showBooked: boolean
             </div>
           </>
         )}
-        <HeartButton item={wishFromContent(pkg)} size={16} className="absolute right-3 top-3 z-[2] grid h-[34px] w-[34px] place-items-center rounded-pill bg-white text-[#111827] shadow-card transition-transform hover:scale-105" />
+        <HeartButton item={wishFromContent(pkg)} size={16} className="absolute right-3 top-3 z-[2] grid h-[34px] w-[34px] place-items-center rounded-pill bg-white text-[#111827] shadow-card transition-transform hover:scale-105 max-lg:before:absolute max-lg:before:-inset-[5px] max-lg:before:content-['']" />
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 pt-3.5">
@@ -142,7 +143,7 @@ function BestSellerCard({ pkg, showBooked }: { pkg: Package; showBooked: boolean
           </span>
           {showBooked && pkg.bookedThisWeek && <span className="font-medium text-success-text">{pkg.bookedThisWeek} booked this week</span>}
         </div>
-        <h3 className="line-clamp-2 text-[16.5px] font-semibold leading-[1.35] [font-family:inherit]">
+        <h3 className="line-clamp-2 text-[16.5px] font-semibold leading-[1.35] [font-family:inherit] max-md:text-[length:var(--m-card-title)]">
           {/* The ::after stretches this link over the whole card, so the card is one link without nesting the buttons inside it. */}
           <Link
             href="/tour-packages"
@@ -166,7 +167,7 @@ function BestSellerCard({ pkg, showBooked }: { pkg: Package; showBooked: boolean
               </p>
             )}
             <p className="flex items-baseline gap-1.5">
-              <span className="text-[20px] font-bold tabular-nums text-ink-900">{formatINR(pkg.price)}</span>
+              <span className="text-[20px] font-bold tabular-nums text-ink-900 max-md:text-[length:var(--m-price)]">{formatINR(pkg.price)}</span>
               <span className="text-[12px] text-ink-500">per person</span>
             </p>
           </div>

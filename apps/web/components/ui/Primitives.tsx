@@ -24,7 +24,7 @@ export function SectionHeading({
         {subtitle && <p className={`mt-3 text-body ${dark ? 'text-white/90' : 'text-ink-600'}`}>{subtitle}</p>}
       </div>
       {action && (
-        <Link href={action.href} className={`text-small font-semibold underline-offset-4 hover:underline ${dark ? 'text-white' : 'text-primary'}`}>
+        <Link href={action.href} className={`text-small font-semibold underline-offset-4 hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center ${dark ? 'text-white' : 'text-primary'}`}>
           {action.label} →
         </Link>
       )}

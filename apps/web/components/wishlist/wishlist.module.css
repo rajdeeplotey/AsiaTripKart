@@ -12,7 +12,7 @@
 @keyframes shrink { 0% { transform: scale(1); } 45% { transform: scale(.85); } 100% { transform: scale(1); } }
 
 /* ── Burst + ring, drawn in a fixed overlay at the heart's position ─── */
-.fx { position: fixed; z-index: 1150; width: 0; height: 0; pointer-events: none; }
+.fx { position: fixed; z-index: var(--z-fly); width: 0; height: 0; pointer-events: none; }
 .particle {
   position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--c);
   animation: burst .5s cubic-bezier(.2, .7, .3, 1) forwards;

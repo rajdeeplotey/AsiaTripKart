@@ -691,3 +691,19 @@
     display: grid;
   }
 }
+
+/* ---------- Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. ---------- */
+@media (max-width: 1023.98px) {
+  .hd-heading { font-size: var(--m-h2); line-height: var(--m-h2-lh); }
+  /* Banner text scales with the banner; on small banners the price never drops below the 11px floor. */
+  @container hd-slide (max-width: 619.98px) {
+    .hd-price { font-size: max(11px, 3.4cqw); }
+    .hd-price-amount { font-size: max(14px, 4.4cqw); }
+    .hd-price-suffix { font-size: max(11px, 2.6cqw); }
+  }
+}
+@media (max-width: 767.98px) {
+  .hd-section { padding-top: var(--m-gap); }
+  .hd-eyebrow { font-size: var(--m-label); letter-spacing: var(--m-label-ls); }
+  .hd-sub { font-size: var(--m-text-2); }
+}

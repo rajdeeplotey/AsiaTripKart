@@ -120,7 +120,7 @@ a.tile:focus-visible {
 .layer {
   position: fixed;
   inset: 0;
-  z-index: 70; /* the modal layer: above the sticky header (40), mega menu (50) and drawer (60) */
+  z-index: var(--z-modal); /* the modal layer: above the sticky header (40), mega menu (50) and drawer (60) */
 }
 
 .dim {
@@ -247,4 +247,21 @@ a.tile:focus-visible {
   font-weight: 700;
   line-height: 1;
   color: var(--ink-900); /* as on the card */
+}
+
+/* Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. */
+@media (max-width: 767.98px) {
+  .eyebrow {
+    font-size: var(--m-label);
+    letter-spacing: var(--m-label-ls);
+  }
+  .title {
+    font-size: var(--m-h2);
+  }
+  .amount {
+    font-size: var(--m-price);
+  }
+  .body {
+    padding: 20px var(--m-side) 24px;
+  }
 }

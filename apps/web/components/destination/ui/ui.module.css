@@ -81,7 +81,7 @@
 @keyframes shimmer { to { transform: translateX(100%); } }
 
 /* ── Dialog ───────────────────────────────────────────────────────── */
-.dialog { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+.dialog { position: fixed; inset: 0; z-index: var(--z-dialog); display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
 .backdrop { position: absolute; inset: 0; background: rgb(17 24 39 / .55); animation: fadeIn .22s ease-out; }
 .panel {
   position: relative; display: flex; flex-direction: column; width: 100%; max-height: calc(100dvh - 48px); overflow: hidden;
@@ -207,3 +207,22 @@
 [data-dest-ornament] .pillGreen { color: var(--dest-theme-primary-dark); }
 /* Eyebrows are plain text labels: no mark before them (and so no gap), flush with the left edge. */
 [data-dest-ornament] .kicker::before { content: none; }
+
+/* ── Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. ── */
+@media (max-width: 1023.98px) {
+  .h2 { font-size: var(--m-h2); line-height: var(--m-h2-lh); }
+  .btn { min-height: var(--m-btn-h); font-size: var(--m-btn-text); }
+  /* Small buttons look 42px; a 1px transparent margin of tap area makes them 44px. */
+  .btnSm { min-height: var(--m-btn2-h); font-size: var(--m-text-2); }
+  .btnSm::after { content: ''; position: absolute; inset: -1px 0; }
+  .input, .select { min-height: var(--m-input-h); }
+  .close { width: 44px; height: 44px; }
+  .stepperControls { gap: 8px; }
+  .stepperControls button { width: 44px; height: 44px; }
+}
+@media (max-width: 767.98px) {
+  .kicker { font-size: var(--m-label); letter-spacing: var(--m-label-ls); }
+  .lead { font-size: var(--m-text); line-height: 1.6; }
+  .accHeader { font-size: var(--m-text); }
+  .title { font-size: var(--m-h3); }
+}

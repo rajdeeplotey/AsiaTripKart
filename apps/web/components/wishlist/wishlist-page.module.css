@@ -51,8 +51,28 @@
 .danger:hover { background: #B91C1C; }
 
 /* Sticky "Get a quote" on phones/tablets, above the site's bottom tab bar */
-.cta { position: fixed; left: 0; right: 0; bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); z-index: 40; padding: 10px 16px; background: rgb(var(--surface-rgb) / .97); border-top: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent); box-shadow: 0 -8px 24px rgb(17 24 39 / .08); }
-.ctaSpacer { height: 68px; }
+.cta { position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: var(--z-bar); padding: 10px 16px; background: rgb(var(--surface-rgb) / .97); border-top: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent); box-shadow: 0 -8px 24px rgb(17 24 39 / .08); }
+.ctaSpacer { height: calc(var(--m-bar-h) + 16px); }
 @media (min-width: 1024px) { .cta, .ctaSpacer { display: none; } }
 
 @media (prefers-reduced-motion: reduce) { .cardInner { transition: none; } .leaving { animation: none; } }
+
+/* Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. */
+@media (max-width: 1023.98px) {
+  .page { min-height: 70dvh; }
+  .title { font-size: var(--m-h1); line-height: var(--m-h1-lh); }
+  .sort select { min-height: 44px; }
+  /* Popular places: 36px chips with a 44px tap area. */
+  .popular a { position: relative; min-height: var(--m-chip-h); }
+  .popular a::after { content: ''; position: absolute; inset: -4px 0; }
+  .cta { padding-inline: var(--m-side); }
+}
+@media (max-width: 767.98px) {
+  .page { padding-block: 28px var(--m-gap); }
+  .count { font-size: var(--m-text-2); }
+  .sharedHead h2, .empty h2 { font-size: var(--m-h2); line-height: var(--m-h2-lh); }
+  .empty { margin-top: 28px; padding: 36px var(--m-card-pad); border-radius: var(--m-radius); }
+  .empty > p { font-size: var(--m-text); }
+  .popularLabel { font-size: var(--m-label) !important; }
+  .popular a { font-size: var(--m-chip-text); }
+}

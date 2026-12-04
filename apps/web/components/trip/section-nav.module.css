@@ -10,7 +10,7 @@
   top: var(--header-sticky-h);
   left: 0;
   right: 0;
-  z-index: 30;
+  z-index: var(--z-subnav);
   height: var(--nav-h);
   border-bottom: 1px solid var(--dest-nav-line, #e6decf);
   background: var(--surface, #fff);

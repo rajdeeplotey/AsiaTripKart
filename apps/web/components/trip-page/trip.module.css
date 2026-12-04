@@ -235,13 +235,13 @@
 
 /* Phone bar. */
 .phoneBar {
-  position: fixed; left: 0; right: 0; bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: var(--z-bar);
   display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: rgb(var(--surface-rgb) / .97);
   border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgb(17 24 39 / .08);
 }
 .phoneBar p { flex: 1; min-width: 0; margin: 0; font-size: 12px; line-height: 1.25; color: var(--ink-500); }
 .phoneBar strong { display: block; font-family: var(--tp-heading); font-size: 18px; font-weight: 700; color: rgb(var(--ink-900-rgb)); }
-.phoneSpacer { height: 72px; }
+.phoneSpacer { height: calc(var(--m-bar-h) + 16px); }
 @media (min-width: 1024px) { .phoneBar, .phoneSpacer { display: none; } }
 
 /* Related trips. */
@@ -266,4 +266,30 @@
   .page :global([data-noprint]), .aside, .photosPill, .cardBtns, .related, .phoneBar, .phoneSpacer, .addonFoot, .sectionHead button { display: none !important; }
   .body { display: block; }
   .rowPanel[hidden] { display: block !important; }
+}
+
+/* ── Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. ── */
+@media (max-width: 1023.98px) {
+  .title { font-size: var(--m-h1); line-height: var(--m-h1-lh); }
+  .h2 { font-size: var(--m-h2); line-height: var(--m-h2-lh); }
+  .btn { min-height: var(--m-btn-h); font-size: var(--m-btn-text); }
+  .btnSm { min-height: var(--m-btn2-h); font-size: var(--m-text-2); }
+  /* 44px tap areas around small controls and text links, without moving anything. */
+  .photosPill::after, .link::after, .wa::after, .allLink::after, .btnSm::after { content: ''; position: absolute; }
+  .photosPill::after { inset: -4px 0; }
+  .btnSm { position: relative; }
+  .btnSm::after { inset: -1px 0; }
+  .link, .wa, .allLink { position: relative; }
+  .link::after, .wa::after, .allLink::after { inset: -11px -4px; }
+  .crumbs a { display: inline-block; padding-block: 13px; margin-block: -13px; }
+  .tiers button { min-height: 44px; }
+}
+@media (max-width: 767.98px) {
+  .label { font-size: var(--m-label); letter-spacing: var(--m-label-ls); }
+  .summary { font-size: var(--m-text); line-height: var(--m-lh); }
+  .text { font-size: var(--m-text); line-height: 1.6; }
+  .priceFrom strong { font-size: var(--m-price); }
+  .bookFrom strong { font-size: var(--m-price); }
+  .total dd { font-size: var(--m-price); }
+  .card { padding: 20px var(--m-card-pad); border-radius: var(--m-radius); }
 }

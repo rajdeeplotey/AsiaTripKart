@@ -158,14 +158,14 @@ export function Stories() {
     >
       <div className="container-av">
         <SectionHeading eyebrow="Travel stories" title="Guides from our destination experts" action={{ label: 'Read the blog', href: '/#stories' }} />
-        <ul className="grid gap-6 md:grid-cols-3">
+        <ul className="grid gap-6 min-[600px]:grid-cols-2 md:grid-cols-3">
           {stories.map((s) => {
             const p = STORY_IMAGES[s.photo] ?? photo(s.photo);
             return (
               <li key={s.title}>
                 <Link href="/#stories" className="group block">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-card">
-                    <Image src={p.src} alt={p.alt} fill sizes="(max-width: 900px) 100vw, 33vw" quality={88} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Image src={p.src} alt={p.alt} fill sizes="(max-width: 599px) 100vw, (max-width: 767px) 50vw, 33vw" quality={88} className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <p className="eyebrow mt-4">{s.tag} · {s.minutes} min read</p>
                   <h3 className="mt-1 text-h4 leading-snug group-hover:text-primary">{s.title}</h3>

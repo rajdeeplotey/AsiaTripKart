@@ -144,3 +144,21 @@
 [data-dest-ornament] .more { color: var(--dest-theme-primary-dark); }
 /* theme.textPrimary (Sri Lanka): the route line (13px) and the "+n more" bubble in the small-text shade. */
 [data-dest-text='dark'] :is(.route, .more) { color: var(--dest-theme-text, var(--dest-theme-primary)); }
+
+/* ── Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. ── */
+/* Touch screens have no hover, so the photo arrows (shown on hover) would be invisible tap targets: a swipe and the
+   dots do the job there. */
+@media (hover: none) and (max-width: 1023.98px) { .arrow { display: none; } }
+@media (max-width: 1023.98px) {
+  .compare { min-height: 44px; }
+}
+@media (max-width: 767.98px) {
+  .card { border-radius: var(--m-radius); }
+  .card:not(.list) .media { border-radius: calc(var(--m-radius) - 1px) calc(var(--m-radius) - 1px) 0 0; }
+  .list .media { border-radius: calc(var(--m-radius) - 1px) 0 0 calc(var(--m-radius) - 1px); }
+  .body { padding: 13px var(--m-card-pad) 14px; }
+  .title { font-size: var(--m-card-title); }
+  .now strong { font-size: var(--m-price); }
+  .terms { font-size: var(--m-text-min); }
+  .cta { min-height: var(--m-btn2-h); font-size: var(--m-text-2); }
+}

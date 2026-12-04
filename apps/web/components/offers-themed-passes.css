@@ -207,7 +207,7 @@
 
 .otp-toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; margin: 0; padding: 10px 16px; border-radius: 10px; background: rgb(var(--ink-900-rgb)); color: var(--otp-bg); font-size: 13px; opacity: 0; transform: translate(-50%, 20px); transition: opacity .3s, transform .3s; pointer-events: none; }
 .otp-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
-@media (max-width: 1023px) { .otp-toast { bottom: calc(4rem + 16px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 1023px) { .otp-toast { bottom: calc(var(--tabbar-h) + 16px); } }
 
 
 /* ── Phones: the stub becomes a row under the pass ────────────────── */
@@ -241,7 +241,7 @@
 
 /* ── Offer details popup: bottom sheet on phones, centred modal from 700px ─────────────────────── */
 .otp-link { cursor: pointer; }
-.otp-od { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+.otp-od { position: fixed; inset: 0; z-index: var(--z-dialog); display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
 .otp-od[hidden] { display: none; }
 .otp-od__backdrop { position: absolute; inset: 0; background: rgba(8, 12, 12, .55); animation: otp-od-fade .25s ease-out; }
 .otp-od__panel {
@@ -301,4 +301,24 @@
 
 @media (prefers-reduced-motion: reduce) {
   .otp-od__backdrop, .otp-od__panel { animation: none; }
+}
+
+/* ---------- Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. ---------- */
+@media (max-width: 1023.98px) {
+  .otp-title { font-size: var(--m-h2); line-height: var(--m-h2-lh); }
+  .otp-mute { width: 44px; height: 44px; }
+  /* Copy buttons and the dialog's close: a 44px tap area around the same look. */
+  .otp-copy::after { content: ''; position: absolute; inset: -7px -4px; border-radius: 99px; }
+  .otp-od__close::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+  .otp-od__copy { min-height: 44px; }
+  .otp-all-row > a { min-height: var(--m-btn-h); padding-block: 0; font-size: var(--m-btn-text); }
+  .otp-od__panel { max-height: calc(100dvh - 48px); }
+}
+@media (max-width: 767.98px) {
+  .otp-head { margin-bottom: 20px; }
+  .otp-sub { font-size: var(--m-text-2); }
+  .otp-all-row { margin-top: 24px; }
+}
+@media (max-width: 699px) {
+  .otp-od__panel { max-height: 88dvh; }
 }

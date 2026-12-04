@@ -81,13 +81,13 @@
 
 /* Phones: Total + Continue in a sticky bottom bar. */
 .bar {
-  position: fixed; left: 0; right: 0; bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; align-items: center; gap: 12px;
+  position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: var(--z-bar); display: flex; align-items: center; gap: 12px;
   padding: 10px 16px; background: rgb(var(--surface-rgb) / .97); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgb(17 24 39 / .08);
 }
 .barBack { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: rgb(var(--ink-900-rgb)); cursor: pointer; }
 .barBack:focus-visible { outline: 2px solid var(--tp-primary); outline-offset: 2px; }
 .bar p { flex: 1; margin: 0; font-size: 12px; color: var(--ink-500); }
 .bar strong { display: block; font-family: var(--tp-heading); font-size: 18px; font-weight: 700; color: rgb(var(--ink-900-rgb)); }
-.barSpacer { height: 72px; }
+.barSpacer { height: calc(var(--m-bar-h) + 16px); }
 @media (min-width: 980px) { .bar, .barSpacer { display: none; } }
 @media (max-width: 979.98px) { .actions .actionsTotal, .actions .continue { display: none; } }

@@ -167,3 +167,11 @@
     transition: transform 0.5s;
   }
 }
+
+/* Mobile and tablet: 44px arrows (docs/mobile-rules.md). Desktop (1024px+) unchanged. */
+@media (max-width: 1023.98px) {
+  .arrow {
+    width: var(--m-tap, 44px);
+    height: var(--m-tap, 44px);
+  }
+}

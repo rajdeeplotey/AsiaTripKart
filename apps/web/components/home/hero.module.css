@@ -550,14 +550,15 @@
     padding-block: 12px;
   }
   .copy {
+    --fs: var(--m-h1); /* mobile scale: hero heading */
     text-align: center;
   }
   .eb {
     justify-content: center;
     gap: 10px;
     margin-bottom: 10px;
-    font-size: 11.5px;
-    letter-spacing: 0.18em;
+    font-size: var(--m-label);
+    letter-spacing: var(--m-label-ls);
     text-wrap: balance;
   }
   .eb::before,
@@ -569,8 +570,15 @@
     background: var(--acc);
   }
   .go {
+    position: relative;
     margin-top: 12px;
     font-size: 14px;
+  }
+  /* 44px tap area around the text link, without moving anything. */
+  .go::after {
+    content: '';
+    position: absolute;
+    inset: -9px -4px -9px;
   }
 }
 

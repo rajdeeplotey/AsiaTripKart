@@ -490,3 +490,33 @@
   border-radius: calc(50cqw + 3px) calc(50cqw + 3px) 25px 25px;
   pointer-events: none;
 }
+
+/* ---------- Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. ---------- */
+@media (max-width: 1023.98px) {
+  .td-title { font-size: var(--m-h2); line-height: var(--m-h2-lh); }
+  /* The bleeding rows follow the page's side space (16px phones, 14px below 360px, 24px tablets). */
+  .td-row { margin-inline: calc(-1 * var(--m-side)); padding-inline: var(--m-side); scroll-padding-inline: var(--m-side); }
+  /* Slider arrows (760px+): 30px circles with a 44px tap area. */
+  .td-arrow::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; }
+}
+@media (min-width: 600px) and (max-width: 759.98px) {
+  .td-item { flex-basis: calc((100% - 2 * var(--td-gap)) / 2.3); }
+}
+@media (max-width: 767.98px) {
+  .td { padding: var(--m-gap) 0 calc(var(--m-gap) - 4px); }
+  .td-kick { font-size: var(--m-label); letter-spacing: var(--m-label-ls); }
+  .td-title { margin-bottom: 16px; }
+  .td-line { font-size: var(--m-text-2); }
+  .td-price b { font-size: var(--m-price); }
+  .td-price-cta { font-size: var(--m-text-2); }
+}
+/* Phones: tabs and links get a 44px tap area (padding, cancelled by the row's margins, so nothing moves). */
+@media (max-width: 759.98px) {
+  .td-tabs { margin: 12px calc(-1 * var(--m-side)) -12px; padding: 0 var(--m-side); }
+  .td-tab { padding-block: 12px; }
+  .td-tab.is-on::after { bottom: 6.5px; }
+  .td-links { gap: 8px; }
+  .td-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .td-foot { margin-top: -24px; }
+  .td-foot-end { margin-top: 8px; }
+}

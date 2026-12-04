@@ -843,3 +843,13 @@
   .isPlaying *::before,
   .isPlaying *::after { animation: none !important; }
 }
+
+/* Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. The phone mock-up
+   is a picture (aria-hidden): its text scales with it. */
+@media (max-width: 1023.98px) {
+  .title { font-size: var(--m-h2); line-height: var(--m-h2-lh); }
+}
+@media (max-width: 767.98px) {
+  .sub { font-size: var(--m-text-2); }
+  .soonText small { font-size: var(--m-text-min); }
+}

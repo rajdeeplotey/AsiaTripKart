@@ -75,7 +75,7 @@
 
 /* Mobile/tablet price bar, above the site's bottom tab bar (4rem) */
 .bar {
-  position: fixed; left: 0; right: 0; bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: var(--z-bar);
   display: flex; align-items: center; gap: 10px; padding: 10px 16px;
   background: rgb(var(--surface-rgb) / .97); border-top: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent);
   box-shadow: 0 -8px 24px rgb(17 24 39 / .08);
@@ -87,5 +87,5 @@
 .wa:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 @media (min-width: 1024px) { .bar { display: none; } }
 /* keep the page's last content clear of the bar */
-.barSpacer { height: 72px; }
+.barSpacer { height: calc(var(--m-bar-h) + 16px); }
 @media (min-width: 1024px) { .barSpacer { display: none; } }

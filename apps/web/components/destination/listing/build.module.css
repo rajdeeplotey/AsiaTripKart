@@ -283,3 +283,14 @@
   [data-dest-ornament] .steps { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
   [data-dest-ornament] .cta { justify-content: center; width: auto; }
 }
+
+/* Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. The per-destination
+   title tweaks above (made for the older phone sizes) give way: these selectors match their weight and come later. */
+@media (max-width: 1023.98px) {
+  .card .title, [data-dest-layout][data-dest-heading] .card .title, [data-dest-page] [data-dest-layout] .card .title { font-size: var(--m-h2); line-height: var(--m-h2-lh); }
+  .cta { min-height: var(--m-btn-h); padding-block: 0; font-size: var(--m-btn-text); }
+}
+@media (max-width: 767.98px) {
+  .kicker { font-size: var(--m-label); letter-spacing: var(--m-label-ls); }
+  .sub { font-size: var(--m-text-2); }
+}
