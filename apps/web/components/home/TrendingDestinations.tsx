@@ -4,7 +4,7 @@ import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CreditCard, Headset, Stamp } from 'lucide-react';
 import { TRENDING, TRENDING_INCLUDED, TRENDING_TABS, trendingHref, type TrendingDestination } from '@/data/trending';
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
 import { headingSans } from './trending-fonts';
@@ -98,6 +98,25 @@ export function TrendingDestinations() {
     const dx = c.left < r.left + 16 ? c.left - r.left - 16 : c.right > r.right - 16 ? c.right - r.right + 16 : 0;
     if (dx) el.scrollBy({ left: dx, behavior: reduce ? 'auto' : 'smooth' });
   }, [tab, reduce]);
+
+  // A soft fade on the edge where more tabs are out of view (data-more-start / data-more-end, trending-destinations.css).
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const sync = () => {
+      const more = el.scrollWidth - el.clientWidth;
+      el.toggleAttribute('data-more-start', more > 1 && el.scrollLeft > 1);
+      el.toggleAttribute('data-more-end', more > 1 && el.scrollLeft < more - 1);
+    };
+    sync();
+    el.addEventListener('scroll', sync, { passive: true });
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener('scroll', sync);
+      ro.disconnect();
+    };
+  }, []);
 
   // Scrolling never re-renders React: the arrows and the grab-cursor class are switched on the DOM directly, once per
   // frame and only when the start/end state changes; card width and the furthest scroll position are cached (re-read
@@ -401,6 +420,33 @@ export function TrendingDestinations() {
             </ul>
           </div>
         </div>
+
+        {/* Phones (below 760px, mobile M2), in place of the row above: a full-width main button and an outline button
+            (side by side from 360px), then the three services in one row of equal parts with small icons. */}
+        <div className="td-foot-m">
+          <div className="td-ctas">
+            <Link href="/tour-packages" className="td-cta td-cta--main">
+              Browse all packages
+            </Link>
+            <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="td-cta td-cta--line">
+              Talk to an expert
+            </a>
+          </div>
+          <ul className="td-perks" aria-label="Why book with us">
+            <li>
+              <Stamp aria-hidden strokeWidth={2} />
+              Visa assistance
+            </li>
+            <li>
+              <Headset aria-hidden strokeWidth={2} />
+              24×7 support
+            </li>
+            <li>
+              <CreditCard aria-hidden strokeWidth={2} />
+              No-cost EMI
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -528,6 +574,9 @@ const TrendingHeader = memo(function TrendingHeader() {
 
   return (
     <header className="td-head">
+      {/* Phones only (the large map is hidden there): the small map at the heading block's top right; the label,
+          heading and line wrap to its left (float). */}
+      <span aria-hidden className="td-asia-mini" />
       <p className="td-kick">This week&rsquo;s top picks</p>
       <h2 ref={titleRef} id="td-title" className={`td-title ${headingSans.variable}`}>
         Where travellers are{' '}

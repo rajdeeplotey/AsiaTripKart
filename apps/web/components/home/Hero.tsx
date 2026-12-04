@@ -13,7 +13,10 @@ import { HeroClient, type HeroLink, type HeroOffer } from './HeroClient';
 export function Hero() {
   const offers: (HeroOffer | null)[] = heroSlides.map((s) => {
     const d = s.destination ? getDestination(s.destination) : undefined;
-    if (!d || d.packages.length === 0) return null;
+    if (!d) return null;
+    // A destination page with no trips yet (Singapore, Malaysia): the slide still names its own country and links to
+    // its page (count 0: no trips line, no price), so the phone block never shows another place than the photo.
+    if (d.packages.length === 0) return { name: d.config.name, href: destinationHref(d.config.slug), count: 0, minPrice: 0 };
     return { name: d.config.name, href: destinationHref(d.config.slug), count: d.packages.length, minPrice: lowestPrice(d.packages) };
   });
   const links: (HeroLink | null)[] = heroSlides.map((s) => {

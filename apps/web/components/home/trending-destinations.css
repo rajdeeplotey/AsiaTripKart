@@ -528,3 +528,90 @@
   .td-link { display: inline-flex; align-items: center; min-height: 44px; }
   .td-links { row-gap: 0; }
 }
+
+/* ---------- Phones (below 760px, mobile M2) ---------- */
+.td-asia-mini, .td-foot-m { display: none; }
+@media (max-width: 759.98px) {
+  /* The heading block flows as plain blocks (one column anyway), so the small map can float at its top right and the
+     label, heading and line wrap to its left; it never overlaps them. */
+  .td-top { display: block; }
+  .td-asia-mini {
+    display: block;
+    float: right;
+    width: 92px;
+    aspect-ratio: 1000 / 632;
+    margin: 0 0 4px 12px;
+    background: url(/asia-map.svg) center / contain no-repeat;
+    opacity: 0.7;
+  }
+  .td-line {
+    font-size: 14px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .td-tabs { clear: both; }
+  .td-tab { font-size: 14px; }
+  /* A soft fade on the side where more tabs are out of view (set by TrendingDestinations). */
+  .td-tabs[data-more-end] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
+  }
+  .td-tabs[data-more-start] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 44px);
+    mask-image: linear-gradient(to right, transparent, #000 44px);
+  }
+  .td-tabs[data-more-start][data-more-end] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent);
+  }
+
+  /* Smaller cards, the same shape: almost two in view on a 393px screen; they snap to the side space when swiped. */
+  .td-item { flex: 0 0 clamp(168px, 46vw, 200px); scroll-snap-align: start; }
+  .td-row { --td-gap: 12px; gap: 12px; scroll-snap-type: x mandatory; padding-bottom: 36px; }
+  /* Name and price scale with the card. */
+  .td-name { font-size: 15cqw; }
+  .td-name.is-styled { font-size: calc(15cqw * var(--td-name-scale, 1)); }
+  .td-body { bottom: 34px; padding: 0 7cqw; }
+  .td-price { bottom: 10px; font-size: 7cqw; line-height: 2; }
+  .td-price b { font-size: 10.5cqw; }
+
+  /* The foot: the old links and services row give way to the phone foot. */
+  .td-foot { display: none; }
+  .td-foot-m { display: grid; gap: 16px; margin-top: 6px; font-family: var(--aj-sans), var(--font-body); }
+  .td-ctas { display: grid; gap: 10px; align-items: center; }
+  .td-cta {
+    display: flex; align-items: center; justify-content: center; border-radius: 999px;
+    font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; white-space: nowrap;
+  }
+  .td-cta--main { min-height: 46px; padding-inline: 16px; background: var(--td-accent); color: #fff; }
+  .td-cta--line { min-height: 42px; padding-inline: 16px; border: 1.5px solid var(--td-ink); color: var(--td-ink); background: transparent; }
+  .td-cta:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  /* The services: one row of three equal parts, small icon each, thin lines between, never wrapping. */
+  .td-perks {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none;
+    font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--td-muted);
+  }
+  .td-perks li {
+    display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; padding-inline: 4px;
+    white-space: nowrap; text-align: center;
+  }
+  .td-perks li + li { border-left: 1px solid color-mix(in srgb, var(--td-muted) 30%, transparent); }
+  .td-perks svg { width: 14px; height: 14px; flex: none; color: var(--td-accent); }
+}
+/* From 360px the two buttons sit side by side, equal widths. */
+@media (min-width: 360px) and (max-width: 759.98px) {
+  .td-ctas { grid-template-columns: 1fr 1fr; }
+}
+/* Below 420px each service's icon sits above its words, so the row never wraps or crowds; folds (below 360px) use 11px. */
+@media (max-width: 419.98px) {
+  .td-perks li { flex-direction: column; gap: 4px; padding-inline: 2px; }
+}
+@media (max-width: 359.98px) {
+  /* Too narrow for three equal parts of the longest words: each part gets at least its words, the rest shared. */
+  .td-perks { font-size: 11px; grid-template-columns: repeat(3, minmax(max-content, 1fr)); }
+  .td-perks li { padding-inline: 0; }
+}

@@ -676,3 +676,72 @@
     display: none;
   }
 }
+
+/* ---------- Phones (mobile M2) ----------
+   The hero fills the visible screen exactly: the header floats over its top, so it is the header plus the space between
+   the header and the bottom tab bar (100svh less both, at least 520px, at most 760px). Between the search bar and the
+   offer block, the copy layer takes the space left; each slide's headline sits in it where its photo is calm
+   (lib/content.ts copy.phoneAt: top, middle or low-left), so it never covers the search bar or the offer. */
+@media (max-width: 767.98px) {
+  section.hero {
+    min-height: 0;
+    height: calc(var(--header-sticky-h) + clamp(520px, 100svh - var(--header-sticky-h) - var(--tabbar-h, 4rem), 760px));
+  }
+  .copyLayer {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding-block: 18px;
+  }
+  .copyLayer > div {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+  .copyBox {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .copyLayer[data-phone-at='top'] .copyBox {
+    justify-content: flex-start;
+  }
+  .copyLayer[data-phone-at='low-left'] .copyBox {
+    justify-content: flex-end;
+  }
+  .copyLayer[data-phone-at='low-left'] .copy {
+    text-align: left;
+  }
+  .copyLayer[data-phone-at='low-left'] .eb {
+    justify-content: flex-start;
+  }
+  .copyLayer[data-phone-at='low-left'] .eb::before {
+    display: none;
+  }
+  .copy {
+    --fs: clamp(24px, 6.6vw, 30px);
+  }
+  .hl {
+    line-height: 1.12;
+  }
+  .eb {
+    font-size: 11px;
+  }
+}
+/* Phones: the first slide shows its phone photo (Phi Phi, lib/content.ts `phone`), not El Nido, so it takes the usual
+   phone readability (offer shade and text shadows) that the El Nido photo did without. */
+@media (max-width: 767.98px) {
+  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) {
+    --phone-search-shadow: var(--shadow-s2);
+    --offer-shadow: var(--shadow-s2);
+    --offer-shade: 0.34;
+  }
+  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) .offer::before {
+    display: block;
+  }
+  .hero:is([data-slide='hero_el_nido'], [data-slide='hero_el_nido_enhanced']) .offer svg {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+  }
+}

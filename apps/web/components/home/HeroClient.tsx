@@ -1,10 +1,10 @@
 'use client';
 
-import Image from '@/components/ui/Image';
+import Image, { getImageProps } from '@/components/ui/Image';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { heroCopy, heroSlides, heroTrust, type HeroCopy } from '@/lib/content';
+import { heroCopy, heroSlides, heroTrust, type HeroCopy, type HeroPhone } from '@/lib/content';
 import { photo } from '@/lib/images';
 import { inr } from '@/lib/trips';
 import { HeroSearch } from '@/components/search/HeroSearch';
@@ -27,6 +27,13 @@ type Move = { from: number; to: number; dir: 1 | -1 };
 /** Phone swipe: the least horizontal travel that counts, and it must be clearly more sideways than up or down. */
 const SWIPE_PX = 40;
 const PHONE_QUERY = '(max-width: 767px)';
+
+type Slide = (typeof heroSlides)[number];
+/** A slide's phone record (lib/content.ts `phone`): only for a slide whose desktop photo is of another country than
+ *  its phone offer's trips. On phones the slide then shows this photo, place and caption, so all of it is one place. */
+const phoneOf = (s: Slide): HeroPhone | null => ('phone' in s && s.phone ? s.phone : null);
+/** The place named at the top of the phone offer block. */
+const placeName = (s: Slide) => phoneOf(s)?.name ?? s.name;
 
 /** One slide's offer on phones, computed on the server from its destination's real packages (Hero.tsx). */
 export type HeroOffer = { name: string; href: string; count: number; minPrice: number };
@@ -130,6 +137,17 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
   const sectionRef = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  // Phones: a finger resting on the hero holds the slideshow (it goes on when the finger lifts).
+  const [holding, setHolding] = useState(false);
+  // Below 768px (after mount; the server renders the desktop text): which alt text the art-directed photo carries.
+  const [isPhone, setIsPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_QUERY);
+    const sync = () => setIsPhone(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   // Each picker is placed once, as it appears: the observer runs before the picker's own scroll-into-view check.
   useEffect(() => {
@@ -380,14 +398,14 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
   // change is due (Date.now() time), so the search placeholder can finish erasing its word just before it.
   const [nextAt, setNextAt] = useState<number | null>(null);
   useEffect(() => {
-    if (isPaused || tabHidden) return;
+    if (isPaused || tabHidden || holding) return;
     setNextAt(Date.now() + ROTATE_MS);
     const t = setInterval(() => {
       setNextAt(Date.now() + ROTATE_MS);
       request(shownRef.current + 1, 'forward');
     }, ROTATE_MS);
     return () => clearInterval(t);
-  }, [isPaused, tabHidden, slide, request]);
+  }, [isPaused, tabHidden, holding, slide, request]);
 
   // Keyboard (owner's request): while the hero fills the screen, one Space press pauses the slideshow and the next one
   // resumes it, like the pause button. Two presses in quick succession scroll the page down instead, the way Space
@@ -460,12 +478,19 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
       data-slide={heroSlides[slide]?.photo}
       onTouchStart={(e) => {
         const t = e.touches[0];
-        touchStart.current = t && window.matchMedia(PHONE_QUERY).matches ? { x: t.clientX, y: t.clientY } : null;
+        const phone = window.matchMedia(PHONE_QUERY).matches;
+        touchStart.current = t && phone ? { x: t.clientX, y: t.clientY } : null;
+        if (phone) setHolding(true);
+      }}
+      onTouchCancel={() => {
+        touchStart.current = null;
+        setHolding(false);
       }}
       onTouchEnd={(e) => {
         const start = touchStart.current;
         const t = e.changedTouches[0];
         touchStart.current = null;
+        if (e.touches.length === 0) setHolding(false);
         if (!start || !t) return;
         const dx = t.clientX - start.x;
         const dy = t.clientY - start.y;
@@ -515,8 +540,26 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
           const spareW = `(${drawnW} - 100cqw)`;
           return `calc(-1 * max(0px, min(${spareW} * ${parseFloat(x) / 100}, ${drawnW} * ${leftGuard.x} - ${leftGuard.gap}px))) ${y}`;
         };
-        const phoneFocus = 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus;
-        const focus = { '--focus': guardLeft(desktopFocus), '--focus-phone': guardLeft(phoneFocus) } as CSSProperties;
+        const ph = phoneOf(s);
+        const phoneFocus = ph ? ph.focus : 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus;
+        const focus = { '--focus': guardLeft(desktopFocus), '--focus-phone': ph ? ph.focus : guardLeft(phoneFocus) } as CSSProperties;
+        // The photo covers a box one screen tall (object-fit: cover), so on a window narrower than the photo's own
+        // shape its full height shows and it is drawn wider than the window: then it needs (window height × photo
+        // ratio) pixels across, or phones and tall windows get a blurry small copy. Otherwise the window's width.
+        // A slide may give its own (s.sizes), except one marked `original` (lib/content.ts: formerly sent as the
+        // untouched file on disk; now resized here from that full-size original, one file pixel per screen pixel).
+        const sizes =
+          'sizes' in s && s.sizes && !('original' in s && s.original === true)
+            ? s.sizes
+            : // Phones: the hero is one screen less the bottom tab bar (4rem) tall.
+              `(max-width: 767px) and (max-aspect-ratio: ${p.width}/${p.height}) calc((100vh - 4rem) * ${(p.width / p.height).toFixed(3)}), (max-aspect-ratio: ${p.width}/${p.height}) calc(100vh * ${(p.width / p.height).toFixed(3)}), 100vw`;
+        const imgRef = (el: HTMLImageElement | null) => {
+          photoEls.current[i] = el;
+        };
+        const onPhotoError = () => {
+          failed.current.add(i);
+          markLoaded(i);
+        };
         // Each photo and its own layer are one box, so they move as one. At rest only the photo shown is visible; in a
         // move, the incoming one is on top and the outgoing one under it, both fully opaque.
         const incoming = move?.to === i;
@@ -531,10 +574,33 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
             className={`${css.slide} absolute inset-0`}
             style={{ opacity: visible ? 1 : 0, zIndex: incoming ? 2 : visible ? 1 : 0 }}
           >
+          {ph ? (
+            // A slide with a phone record: one <picture>, so each device downloads only its own photo. From 768px the
+            // <source> is exactly the desktop photo as before (same files, sizes and focus); below it, the phone photo.
+            (() => {
+              const alt = i === slide ? (isPhone ? ph.alt : p.alt) : '';
+              const d = getImageProps({ src: p.src, alt, fill: true, sizes, quality: 92 }).props;
+              const ratio = (ph.width / ph.height).toFixed(3);
+              const m = getImageProps({ src: ph.src, alt, fill: true, priority: i === 0, quality: 92, sizes: `(max-aspect-ratio: ${ph.width}/${ph.height}) calc((100vh - 4rem) * ${ratio}), 100vw` }).props;
+              return (
+                <picture>
+                  <source media="(min-width: 768px)" srcSet={d.srcSet} sizes={d.sizes} />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- next/image's own props (getImageProps), art-directed */}
+                  <img
+                    {...m}
+                    alt={alt}
+                    ref={imgRef}
+                    onLoad={() => markLoaded(i)}
+                    onError={onPhotoError}
+                    style={{ ...m.style, ...focus }}
+                    className={`${css.photo} object-cover`}
+                  />
+                </picture>
+              );
+            })()
+          ) : (
           <Image
-            ref={(el) => {
-              photoEls.current[i] = el;
-            }}
+            ref={imgRef}
             src={p.src}
             alt={i === slide ? p.alt : ''}
             fill
@@ -542,26 +608,14 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
             priority={i === 0}
             fetchPriority={i === 0 ? 'high' : undefined}
             onLoad={() => markLoaded(i)}
-            onError={() => {
-              failed.current.add(i);
-              markLoaded(i);
-            }}
-            // The photo covers a box one screen tall (object-fit: cover), so on a window narrower than the photo's own
-            // shape its full height shows and it is drawn wider than the window: then it needs (window height × photo
-            // ratio) pixels across, or phones and tall windows get a blurry small copy. Otherwise the window's width.
-            // A slide may give its own (s.sizes), except one marked `original` (lib/content.ts: formerly sent as the
-            // untouched file on disk; now resized here from that full-size original, one file pixel per screen pixel).
-            sizes={
-              'sizes' in s && s.sizes && !('original' in s && s.original === true)
-                ? s.sizes
-                : // Phones: the hero is one screen less the bottom tab bar (4rem) tall.
-                  `(max-width: 767px) and (max-aspect-ratio: ${p.width}/${p.height}) calc((100vh - 4rem) * ${(p.width / p.height).toFixed(3)}), (max-aspect-ratio: ${p.width}/${p.height}) calc(100vh * ${(p.width / p.height).toFixed(3)}), 100vw`
-            }
+            onError={onPhotoError}
+            sizes={sizes}
             // 92 (allowed in next.config images.qualities); served as WebP, see next.config images.formats.
             quality={92}
             style={focus}
             className={`${css.photo} object-cover`}
           />
+          )}
             {/* From 768px: this photo's even layer (hero.module.css .layer, strength --hero-layer; none on El Nido),
                 over the photo and moving with it. Phones: none. */}
             <div aria-hidden className={css.layer} />
@@ -583,8 +637,11 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
         const font = HERO_FONTS[c.font];
         const link = links[copy.idx];
         const Headline = copy.idx === 0 ? 'h1' : 'p';
+        const ph = phoneOf(heroSlides[copy.idx]!);
         return (
-          <div className={`${css.copyLayer} max-md:order-1 max-md:mt-auto`}>
+          // Phones: this layer fills the space between the search bar and the offer block, and the slide's headline
+          // sits in it where its photo is calm (c.phoneAt: top, middle or low-left), so it never covers either.
+          <div data-phone-at={c.phoneAt ?? 'middle'} className={`${css.copyLayer} max-md:order-1`}>
             <div className="container-av h-full max-md:px-[clamp(14px,3.8vw,16px)]">
               <div className={css.copyBox}>
                 <div
@@ -599,7 +656,14 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
                   style={{ '--hf': font.family, '--fw': font.weight, '--acc': c.accent, '--size': c.size } as CSSProperties}
                 >
                   <p data-eb className={css.eb}>
-                    {c.label}
+                    {ph ? (
+                      <>
+                        <span className="max-md:hidden">{c.label}</span>
+                        <span className="md:hidden">{ph.label}</span>
+                      </>
+                    ) : (
+                      c.label
+                    )}
                   </p>
                   <Headline data-hl className={css.hl}>
                     {c.lines.map((text, k) => (
@@ -639,16 +703,18 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
         </div>
       </div>
 
-      {/* Phones only: the offer for the place in the photo, at the foot of the hero. Sizes scale with the screen width
-          between a minimum (360px) and a maximum (about 430px). */}
-      <div className={`${css.offer} order-2 mt-auto flex flex-col gap-3 px-[clamp(14px,3.8vw,16px)] pb-[clamp(12px,3.4vw,16px)] text-white [--focus-ring:#FFFFFF] [font-family:var(--font-manrope)] md:hidden`}>
+      {/* Phones only: the offer for the place in the photo, at the foot of the hero. One record per slide: the place
+          (the phone record's own place when the slide has one, lib/content.ts `phone`), its country's trips, price and
+          button. Compact sizes (mobile M2): place 12px, country 28px, trips line 14px with the price 17px, button 46px,
+          "or plan a custom trip" 13.5px, arrows 36px. */}
+      <div className={`${css.offer} order-2 flex flex-col gap-2.5 px-[var(--m-side)] pb-3 text-white [--focus-ring:#FFFFFF] [font-family:var(--font-manrope)] md:hidden`}>
         <p aria-live="polite" className="sr-only">
-          {current.name}. {offer ? `${offer.name}: ${offer.count} ${offer.count === 1 ? 'trip' : 'trips'} from ${inr(offer.minPrice)} per person.` : ''}
+          {placeName(current)}. {offer ? (offer.count > 0 ? `${offer.name}: ${offer.count} ${offer.count === 1 ? 'trip' : 'trips'} from ${inr(offer.minPrice)} per person.` : `${offer.name}.`) : ''}
         </p>
         <div className="flex items-center justify-between gap-3">
-          <p className="flex min-w-0 items-center gap-1.5 text-[clamp(11.5px,3.1vw,13.5px)] font-semibold">
-            <span aria-hidden className="h-[clamp(7px,2vw,8px)] w-[clamp(7px,2vw,8px)] shrink-0 rounded-full bg-[#FEB112]" />
-            <span className="truncate">{current.name}</span>
+          <p className="flex min-w-0 items-center gap-1.5 text-[12px] font-semibold">
+            <span aria-hidden className="h-[7px] w-[7px] shrink-0 rounded-full bg-[#FEB112]" />
+            <span className="truncate">{placeName(current)}</span>
           </p>
           {/* Phones: the dots only show where you are (too close together to tap at 44px); the arrows below and a swipe
               change the photo, and the live line above announces it (docs/mobile-rules.md, touch). */}
@@ -662,23 +728,23 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
         </div>
 
         {/* Name, price and button change together, with a short fade (none with reduced motion). */}
-        <div key={slide} className={`${css.fade} flex flex-col gap-3`}>
-          <p className="text-[length:var(--m-h1)] leading-[1.15] [font-family:var(--font-marcellus)]">{offer ? offer.name : 'Discover Asia'}</p>
-          {offer && (
-            <p className="text-[length:var(--m-text-2)] leading-snug">
+        <div key={slide} className={`${css.fade} flex flex-col gap-2`}>
+          <p className="text-[28px] leading-[1.1] [font-family:var(--font-marcellus)]">{offer ? offer.name : 'Discover Asia'}</p>
+          {offer && offer.count > 0 && (
+            <p className="text-[14px] leading-snug">
               {offer.count} {offer.count === 1 ? 'trip' : 'trips'} · from{' '}
-              <b className="text-[length:var(--m-price)] font-bold text-[#FEB112]">{inr(offer.minPrice)}</b> per person
+              <b className="text-[17px] font-bold text-[#FEB112]">{inr(offer.minPrice)}</b> per person
             </p>
           )}
           <Link
             href={offer ? offer.href : '/tour-packages'}
             className="flex h-[var(--m-btn-h)] items-center justify-center gap-2 rounded-[12px] bg-[#C4401A] text-[length:var(--m-btn-text)] font-bold text-white transition-colors hover:bg-[#A8361A]"
           >
-            {offer ? `View ${offer.name} trips` : 'Browse all trips'} <span aria-hidden>→</span>
+            {offer ? (offer.count > 0 ? `View ${offer.name} trips` : `Explore ${offer.name}`) : 'Browse all trips'} <span aria-hidden>→</span>
           </Link>
         </div>
 
-        <p className="text-center text-[clamp(12.5px,3.3vw,14px)]">
+        <p className="text-center text-[13.5px]">
           or{' '}
           <Link href="/#plan-my-trip" className="relative font-semibold underline underline-offset-[3px] before:absolute before:inset-x-0 before:-inset-y-3 before:content-['']">
             plan a custom trip
@@ -686,20 +752,22 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
         </p>
 
         <div className="flex items-center justify-between gap-3">
-          <p className="flex min-w-0 items-center gap-2 whitespace-nowrap text-[clamp(11.5px,3.1vw,13px)]">
-            <span className="rounded-full bg-white px-2 py-0.5 font-bold text-[#052943]">
+          {/* The rating and the travellers line together on one small readable chip (content unchanged). */}
+          <p className="flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[12px] text-[#052943] [text-shadow:none]">
+            <span className="font-bold">
               {heroTrust.rating.toFixed(1)} <span aria-hidden className="text-[#E9A100]">★</span>
               <span className="sr-only"> out of 5 rating,</span>
             </span>
+            <span aria-hidden className="text-[#052943]/40">·</span>
             <span className="truncate">{heroTrust.travellers} travellers</span>
           </p>
-          {/* 30–34px circles; the ::before makes each at least 44px to tap. */}
-          <div className="flex shrink-0 items-center gap-2.5">
+          {/* 36px circles, 8px apart; the ::before makes each 44px to tap without overlapping the other. */}
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               aria-label="Previous destination"
               onClick={() => goTo(shownRef.current - 1, 'back')}
-              className="relative grid h-[clamp(30px,8vw,34px)] w-[clamp(30px,8vw,34px)] place-items-center rounded-full border border-white/45 bg-white/[0.14] text-white before:absolute before:-inset-[7px] before:content-['']"
+              className="relative grid h-9 w-9 place-items-center rounded-full border border-white/45 bg-white/[0.14] text-white before:absolute before:-inset-1 before:content-['']"
             >
               <ChevronLeft size={17} strokeWidth={2.2} aria-hidden />
             </button>
@@ -707,7 +775,7 @@ export function HeroClient({ offers, links }: { offers: (HeroOffer | null)[]; li
               type="button"
               aria-label="Next destination"
               onClick={() => goTo(shownRef.current + 1, 'forward')}
-              className="relative grid h-[clamp(30px,8vw,34px)] w-[clamp(30px,8vw,34px)] place-items-center rounded-full bg-white text-[#052943] before:absolute before:-inset-[7px] before:content-['']"
+              className="relative grid h-9 w-9 place-items-center rounded-full bg-white text-[#052943] before:absolute before:-inset-1 before:content-['']"
             >
               <ChevronRight size={17} strokeWidth={2.2} aria-hidden />
             </button>

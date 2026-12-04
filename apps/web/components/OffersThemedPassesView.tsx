@@ -9,6 +9,7 @@ import { MAX_OFFERS_PER_TAB, OFFER_TABS, type BankRef, type Offer, type OfferTab
 import { formatOfferDate } from '@/lib/offer-terms';
 import { useDetentFeedback } from '@/hooks/useDetentFeedback';
 import { OfferDetails } from './OfferDetails';
+import { OfferSegments } from './OfferSegments';
 import './offers-themed-passes.css';
 
 const DAY = 86_400_000;
@@ -71,16 +72,25 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
 
   // Offer details popup: opened by tapping a card; focus returns to that card on close.
   const [detail, setDetail] = useState<Offer | null>(null);
+  // The photo file the card already shows (its currentSrc), so the popup draws it from its first frame (mobile M2).
+  const [detailPhoto, setDetailPhoto] = useState<string | null>(null);
   const opener = useRef<HTMLElement | null>(null);
+  const openOffer = (o: Offer, card: HTMLElement | null) => {
+    opener.current = card?.querySelector<HTMLElement>('.otp-link') ?? null;
+    // Opening an offer remembers its code for checkout (still checked by the server, step 5b).
+    if (o.code) rememberOfferCode(o.code);
+    setDetailPhoto(card?.querySelector<HTMLImageElement>('.otp-photo img')?.currentSrc || null);
+    setDetail(o);
+  };
   const openDetails = (o: Offer) => (e: MouseEvent<HTMLElement>) => {
     // A faded card (outside the content area) only scrolls into it; a click once it is crisp opens the offer.
+    // (Desktop and mouse only: on touch screens a tap opens the card at once, see the rail's touch handlers.)
     const card = e.currentTarget.closest('article');
     if (card?.classList.contains('is-out')) {
       revealCard(card);
       return;
     }
-    opener.current = e.currentTarget;
-    setDetail(o);
+    openOffer(o, card);
   };
 
   // ── Slider: two rows on desktop, one row up to 1000px. Moved by hand only: swipe, trackpad, shift + wheel, keys, arrows. ──
@@ -133,14 +143,19 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
   // Detent feedback: one tick each time a different column reaches the snap point (scrollLeft / column step, as the
   // first column sits there at scrollLeft 0), so a fast swipe past 3 columns gives 3 ticks. Only scrolling ticks;
   // resizes and the reset on a tab change just note the current column.
+  // Phones (mobile M2): ticks only for movement the visitor caused (a finger, a wheel or a mouse on the rail, or the
+  // arrows); a programmatic scroll (a new tab starting at the beginning) is silent. The flag is set by the rail's own
+  // touch / pointer / wheel handlers and cleared once the rail has settled (150ms after the last scroll event).
   const { tick, muted, setMuted } = useDetentFeedback();
   const detentCol = useRef(0);
+  const userMoved = useRef(false);
+  const touching = useRef(false);
   const detent = useCallback(
     (silent: boolean, at?: number) => {
       const el = track.current, { step } = metrics.current;
       if (!el || !step) return;
       const col = Math.round((at ?? el.scrollLeft) / step);
-      if (!silent && col !== detentCol.current) tick(Math.abs(col - detentCol.current));
+      if (!silent && userMoved.current && col !== detentCol.current) tick(Math.abs(col - detentCol.current));
       detentCol.current = col;
     },
     [tick],
@@ -201,6 +216,7 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
       idle = window.setTimeout(() => {
         el.classList.remove('is-scrolling');
         target.current = null;
+        if (!touching.current) userMoved.current = false;
       }, 150);
     };
     el.addEventListener('scroll', onScroll, { passive: true });
@@ -246,6 +262,7 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
   const scrollColumns = (dir: 1 | -1) => {
     const el = track.current;
     if (!el) return;
+    userMoved.current = true;
     readMetrics();
     const { step, max } = metrics.current;
     if (!step) return;
@@ -276,6 +293,60 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
     scrollColumns(dir);
   };
 
+  // Touch (mobile M2): a tap opens the card under the finger at once, even while the cards are still settling after a
+  // swipe. Tap or drag is told by movement only (under 8px and 300ms is a tap), never by waiting for the scroll to end.
+  // The tap stops the cards where they are and opens that card; its touchend cancels the browser's delayed click, so the
+  // card opens exactly once. The Copy button and links keep their own click. Touches also mark the movement as the
+  // visitor's own (for the ticks).
+  const listRef = useRef(list);
+  listRef.current = list;
+  const openOfferRef = useRef(openOffer);
+  openOfferRef.current = openOffer;
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    let start: { x: number; y: number; t: number; moved: boolean } | null = null;
+    const onStart = (e: TouchEvent) => {
+      touching.current = true;
+      userMoved.current = true;
+      const t = e.touches[0];
+      start = t && e.touches.length === 1 ? { x: t.clientX, y: t.clientY, t: performance.now(), moved: false } : null;
+    };
+    const onMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (start && t && Math.hypot(t.clientX - start.x, t.clientY - start.y) >= 8) start.moved = true;
+    };
+    const onEnd = (e: TouchEvent) => {
+      touching.current = e.touches.length > 0;
+      const s = start;
+      start = null;
+      const t = e.changedTouches[0];
+      if (!s || !t || s.moved || performance.now() - s.t >= 300 || Math.hypot(t.clientX - s.x, t.clientY - s.y) >= 8) return;
+      const hit = e.target as Element | null;
+      if (!hit || hit.closest('.otp-copy, a[href]')) return;
+      const card = hit.closest<HTMLElement>('[data-offer]');
+      const o = card && listRef.current.find((x) => x.id === card.dataset.offer);
+      if (!card || !o) return;
+      e.preventDefault();
+      el.scrollTo({ left: el.scrollLeft, behavior: 'instant' });
+      openOfferRef.current(o, card);
+    };
+    const onCancel = () => {
+      touching.current = false;
+      start = null;
+    };
+    el.addEventListener('touchstart', onStart, { passive: true });
+    el.addEventListener('touchmove', onMove, { passive: true });
+    el.addEventListener('touchend', onEnd, { passive: false });
+    el.addEventListener('touchcancel', onCancel, { passive: true });
+    return () => {
+      el.removeEventListener('touchstart', onStart);
+      el.removeEventListener('touchmove', onMove);
+      el.removeEventListener('touchend', onEnd);
+      el.removeEventListener('touchcancel', onCancel);
+    };
+  }, []);
+
   // Mouse drag: grab the slider with the cursor and swipe it, in one or two rows. Touch keeps the browser's own swipe.
   // While dragging, snap and smooth scrolling are switched off inline (React doesn't manage the rail's style); on release
   // it settles on a column, going on to the next one in the drag direction once it is dragged past 20% of a column.
@@ -284,6 +355,7 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
   const DRAG_START_PX = 6;
   const onRailPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     dragged.current = false;
+    userMoved.current = true;
     const el = track.current;
     if (e.pointerType !== 'mouse' || e.button !== 0 || !el || el.scrollWidth <= el.clientWidth) return;
     drag.current = { x: e.clientX, left: el.scrollLeft, id: e.pointerId, moved: false };
@@ -355,6 +427,18 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
   }, []);
 
   const selectTab = (id: OfferTab) => setTab(id);
+  // Phones and tablets: a new segment's cards come in with a short slide from the side of the segment picked.
+  const slideDir = useRef<1 | -1 | 0>(0);
+  const selectSegment = (id: OfferTab, dir: 1 | -1) => {
+    slideDir.current = dir;
+    setTab(id);
+  };
+  useEffect(() => {
+    const el = track.current, dir = slideDir.current;
+    slideDir.current = 0;
+    if (!el || !dir || reducedMotion || !window.matchMedia('(max-width: 1023.98px)').matches) return;
+    el.animate([{ transform: `translateX(${dir * 28}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  }, [tab, reducedMotion]);
 
   const onTabKey = (e: React.KeyboardEvent, index: number) => {
     const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -420,7 +504,7 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
               is drawn about 1.5 × the column height wide (~370px desktop, ~435px phones), so `sizes` gives that drawn
               width, not the column width; a smaller file would look soft. The first 2x2 (visible at load) are eager. */}
           {o.image && has.has(o.image) ? (
-            <Image src={o.image} alt={o.imageAlt ?? ''} fill quality={88} sizes="(min-width: 621px) 380px, 440px" loading={eager && near ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: o.imageFocus ?? 'center' }} />
+            <Image src={o.image} alt={o.imageAlt ?? ''} fill quality={88} sizes="(max-width: 767px) min(82vw, 320px), (min-width: 621px) 380px, 440px" loading={eager && near ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: o.imageFocus ?? 'center' }} />
           ) : (
             <div className="otp-ph" aria-hidden />
           )}
@@ -524,6 +608,8 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
             </h2>
             {subtitle && <p className="otp-sub">{subtitle}</p>}
           </div>
+          {/* Desktop: the pill tabs and the sound toggle. Below 1024px both give way (CSS): the segmented control below
+              replaces the tabs, and phones have no sound toggle (mobile M2). */}
           <div className="otp-tools">
             {tabList}
             <button
@@ -537,6 +623,11 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
             </button>
           </div>
         </div>
+        {tabs.length > 1 && (
+          <div className="otp-seg-wrap">
+            <OfferSegments tabs={tabs} value={tab} onChange={selectSegment} idPrefix={baseId} panelId={`${baseId}-panel`} />
+          </div>
+        )}
         <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} ref={box} className="otp-slider">
           <div
             ref={track}
@@ -550,6 +641,9 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
             onPointerUp={onRailPointerEnd}
             onPointerCancel={onRailPointerEnd}
             onClickCapture={onRailClickCapture}
+            onWheel={() => {
+              userMoved.current = true;
+            }}
             onDragStart={(e) => e.preventDefault()}
           >
             {list.map((o, i) => (o.theme === 'bank' ? bankCard(o) : pass(o, i < 4)))}
@@ -588,6 +682,7 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
         big={detail ? bigValue(detail) : null}
         endsLabel={detail && soonDays(detail) !== null ? endsLabel(soonDays(detail)!) : null}
         hasImage={!!detail?.image && has.has(detail.image)}
+        photoSrc={detailPhoto}
         onCopy={copy}
         onClose={closeDetails}
       />
