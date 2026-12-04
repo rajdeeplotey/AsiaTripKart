@@ -520,3 +520,11 @@
   .td-foot { margin-top: -24px; }
   .td-foot-end { margin-top: 8px; }
 }
+/* Tablets (760–1023px): tabs and links get the 44px tap area too (padding cancelled by the row's margins). */
+@media (min-width: 760px) and (max-width: 1023.98px) {
+  .td-tabs { margin: 6px 0 -12px; padding: 0; row-gap: 0; }
+  .td-tab { padding-block: 12px; }
+  .td-tab.is-on::after { bottom: 6.5px; }
+  .td-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .td-links { row-gap: 0; }
+}

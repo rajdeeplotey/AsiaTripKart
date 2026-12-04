@@ -24,7 +24,7 @@ export function Carousel({ label, children }: { label: string; children: React.R
 
   return (
     <div className="relative" role="region" aria-roledescription="carousel" aria-label={label}>
-      <div ref={ref} onScroll={update} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 lg:mx-0 lg:scroll-px-0 lg:px-0 lg:gap-6">
+      <div ref={ref} onScroll={update} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 max-lg:mx-[calc(-1*var(--m-side))] max-lg:px-[var(--m-side)] max-lg:scroll-px-[var(--m-side)] lg:mx-0 lg:scroll-px-0 lg:px-0 lg:gap-6">
         {children}
       </div>
       {(['prev', 'next'] as const).map((d) => {

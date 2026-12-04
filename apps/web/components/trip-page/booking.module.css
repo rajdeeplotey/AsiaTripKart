@@ -91,3 +91,19 @@
 .barSpacer { height: calc(var(--m-bar-h) + 16px); }
 @media (min-width: 980px) { .bar, .barSpacer { display: none; } }
 @media (max-width: 979.98px) { .actions .actionsTotal, .actions .continue { display: none; } }
+
+/* Mobile scale (docs/mobile-rules.md; variables in styles/mobile.css). Desktop (1024px+) unchanged. */
+@media (max-width: 1023.98px) {
+  .title { font-size: var(--m-h1); line-height: var(--m-h1-lh); }
+  .stepBtn { min-height: 44px; }
+  .radios label { min-height: 44px; }
+  .back { position: relative; }
+  .back::after { content: ''; position: absolute; inset: -12px -4px; }
+  .bar { min-height: var(--m-bar-h); padding-inline: var(--m-side); }
+}
+@media (max-width: 767.98px) {
+  .blockTitle { font-size: var(--m-h3); }
+  .cityLabel, .sumLabel { font-size: var(--m-label); letter-spacing: var(--m-label-ls); }
+  .actionsTotal strong { font-size: var(--m-price); }
+  .sumTitle { font-size: var(--m-h3); }
+}

@@ -281,7 +281,8 @@
   .btnSm::after { inset: -1px 0; }
   .link, .wa, .allLink { position: relative; }
   .link::after, .wa::after, .allLink::after { inset: -11px -4px; }
-  .crumbs a { display: inline-block; padding-block: 13px; margin-block: -13px; }
+  .crumbs a { position: relative; }
+  .crumbs a::after { content: ''; position: absolute; inset: -13px -4px; }
   .tiers button { min-height: 44px; }
 }
 @media (max-width: 767.98px) {
@@ -293,3 +294,5 @@
   .total dd { font-size: var(--m-price); }
   .card { padding: 20px var(--m-card-pad); border-radius: var(--m-radius); }
 }
+/* Tablets and open folds (600px+): related trips in two columns (they switched at 640px before). */
+@media (min-width: 600px) and (max-width: 639.98px) { .relatedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

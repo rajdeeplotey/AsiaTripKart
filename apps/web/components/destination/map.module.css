@@ -36,3 +36,7 @@
   .routeOn { animation: none; }
   .dot::before { transition: none; }
 }
+
+/* Touch screens (docs/mobile-rules.md): the map dots sit too close together for 44px taps; the place chips beside the
+   map do the same job, so on touch the dots only show where the places are (keyboard focus still works). */
+@media (hover: none) and (max-width: 1023.98px) { .dot { pointer-events: none; } }

@@ -1692,3 +1692,23 @@
   .chip { font-size: var(--m-chip-text); padding: 0 14px; }
   .places button { font-size: 12.5px; }
 }
+/* Tablets and open folds (600px+): lists in two columns (they switched at 640px before). */
+@media (min-width: 600px) and (max-width: 639.98px) {
+  .grid, .why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* The months row bleeds by the page's side space, never more (16px phones, 14px below 360px, 24px tablets). */
+@media (max-width: 1023.98px) {
+  .months { margin-inline: calc(-1 * var(--m-side)); padding-inline: var(--m-side); }
+}
+/* Hero buttons and the search button (every hero variant): main-button height, 44px tap area. */
+@media (max-width: 1023.98px) {
+  .page .heroBtn { min-height: var(--m-btn-h); height: var(--m-btn-h); font-size: var(--m-btn-text); }
+  .page .searchGo { position: relative; }
+  .page .searchGo::after { content: ''; position: absolute; inset: -4px 0; border-radius: var(--radius-pill); }
+}
+/* Tablets: filter buttons and breadcrumb links get 44px tap areas. */
+@media (max-width: 1023.98px) {
+  .popBtn { min-height: 44px; }
+  .crumbs a { position: relative; }
+  .crumbs a::after { content: ''; position: absolute; inset: -13px -4px; }
+}

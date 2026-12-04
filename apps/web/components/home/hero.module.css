@@ -241,7 +241,7 @@
     border-left: 1px solid #e3ddd5;
   }
   .search form[role='search'] > div:last-of-type button[type='button'] > span > span:first-child {
-    font-size: 9px;
+    font-size: 11px; /* mobile scale floor (docs/mobile-rules.md) */
   }
   .search form[role='search'] > div:last-of-type button[type='button'] > span > span:last-child,
   .search form[role='search'] > div:last-of-type button[type='button'] > span > span:last-child > span {
@@ -257,7 +257,7 @@
     font-size: 13.5px;
   }
   .search form[role='search'] > div:last-of-type > button[type='submit'] > span {
-    font-size: 10.5px;
+    font-size: 11px; /* mobile scale floor */
   }
 }
 
@@ -655,5 +655,17 @@
     top: calc(var(--by) + var(--fs) * 0.6 + 18px);
     margin: 0;
     pointer-events: auto;
+  }
+}
+
+/* Tablets (768–1023px): the "Explore … trips →" link gets the same 44px tap area as on phones. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .go {
+    position: relative;
+  }
+  .go::after {
+    content: '';
+    position: absolute;
+    inset: -8px -4px;
   }
 }

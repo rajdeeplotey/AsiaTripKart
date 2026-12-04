@@ -162,3 +162,7 @@
   .terms { font-size: var(--m-text-min); }
   .cta { min-height: var(--m-btn2-h); font-size: var(--m-text-2); }
 }
+/* Tablets: the 38px heart gets a 44px tap area too (phones already have one above). */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .heart::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; }
+}

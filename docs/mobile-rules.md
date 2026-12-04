@@ -20,8 +20,10 @@ these rules and this size scale.
    the page sideways.
 6. **Touch.** Every tap target at least 44 × 44px with 8px between targets. A target may look smaller (a 36px chip, a
    text link) if its tap area is 44px, made with padding or a transparent `::after`, never by overlapping a neighbour.
-   Nothing works by hover only. Text inputs use 16px text (set site-wide in mobile.css) so iPhones do not zoom in on
-   focus. Never disable pinch zoom.
+   Nothing works by hover only: controls that appear on hover (photo arrows) either always show on touch screens
+   (`@media (hover: none)`) or give way to a swipe. Dots and map pins too close together for 44px taps are indicators
+   on touch, never the only way to do something. Text inputs use 16px text (set site-wide in mobile.css) so iPhones do
+   not zoom in on focus. Never disable pinch zoom.
 7. **Heights** use `svh`/`dvh`, not `vh`. Respect the safe areas with `env(safe-area-inset-*)`. Check landscape too.
 8. **Motion** uses `transform` and `opacity` only, stays smooth on a mid-range phone and respects "reduce motion". No
    text shadows. No dark layer over a photo unless the desktop design already has one there.
@@ -57,7 +59,7 @@ All values are CSS variables in `styles/mobile.css` (`--m-…`). Sections read t
 
 | What | Size | Variable |
 | --- | --- | --- |
-| Side space | 16px (14px below 360px) | `--m-side` |
+| Side space | 16px (14px below 360px); rows that bleed to the screen edge use `calc(-1 * var(--m-side))`, never a fixed 16px | `--m-side` |
 | Body text | 15px, line-height 1.5 | `--m-text`, `--m-lh` |
 | Secondary text | 13.5px | `--m-text-2` |
 | Small print | 12px; nothing below 11px | `--m-text-sm`, `--m-text-min` |

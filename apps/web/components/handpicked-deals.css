@@ -707,3 +707,23 @@
   .hd-eyebrow { font-size: var(--m-label); letter-spacing: var(--m-label-ls); }
   .hd-sub { font-size: var(--m-text-2); }
 }
+/* Tablets and phones in landscape: banners up to 920px wide would set their small print at 6–10px (sized from the
+   banner's width), under the 11px floor; they show only the title and price, as small banners on phones do. */
+@media (max-width: 1023.98px) {
+  @container hd-slide (max-width: 919.98px) {
+    .hd-tagline,
+    .hd-highlight,
+    .hd-offer,
+    .hd-cta,
+    .hd-badge,
+    .hd-rule,
+    .hd-terms {
+      display: none;
+    }
+  }
+  @container hd-slide (min-width: 620px) and (max-width: 919.98px) {
+    .hd-price { font-size: max(11px, 1.8cqw); }
+    .hd-price-amount { font-size: max(14px, 2.5cqw); }
+    .hd-price-suffix { font-size: max(11px, 1.3cqw); }
+  }
+}

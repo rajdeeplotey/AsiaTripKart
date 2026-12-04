@@ -76,3 +76,5 @@
   .popularLabel { font-size: var(--m-label) !important; }
   .popular a { font-size: var(--m-chip-text); }
 }
+/* Tablets and open folds (600px+): two columns (they switched at 640px before). */
+@media (min-width: 600px) and (max-width: 639.98px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -265,3 +265,11 @@ a.tile:focus-visible {
     padding: 20px var(--m-side) 24px;
   }
 }
+/* The row bleeds by the page's side space (16px phones, 14px below 360px, 24px tablets), never more. */
+@media (max-width: 1023.98px) {
+  .rail {
+    margin-inline: calc(-1 * var(--m-side));
+    padding-inline: var(--m-side);
+    scroll-padding-inline: var(--m-side);
+  }
+}

@@ -110,8 +110,9 @@ html:root {
   select,
   textarea { font-size: 16px !important; }
 
-  /* Shared building blocks from globals.css. */
-  .container-av { padding-inline: var(--m-side, 16px); }
+  /* Shared building blocks from globals.css. Page content only: the header (frozen) and the footer (prompt M3) keep
+     their own side space. */
+  main .container-av { padding-inline: var(--m-side, 16px); }
   .btn-cta { min-height: var(--m-btn-h, 46px); font-size: var(--m-btn-text, 15px); }
   .btn-outline { min-height: var(--m-btn2-h, 42px); }
 }

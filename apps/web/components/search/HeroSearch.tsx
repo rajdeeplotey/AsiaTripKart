@@ -220,7 +220,7 @@ export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; unt
     >
       <Icon aria-hidden size={16} strokeWidth={2} className="shrink-0 text-[#C4401A]" />
       <span className="flex min-w-0 flex-col">
-        <span className="text-[9.5px] font-bold uppercase leading-tight tracking-[0.06em] text-[#5E564E]">{label}</span>
+        <span className="text-[11px] font-bold uppercase leading-tight tracking-[0.06em] text-[#5E564E]">{label}</span>
         <span className="truncate text-[14px] font-semibold leading-snug text-[#14110F]">{value}</span>
       </span>
     </button>
