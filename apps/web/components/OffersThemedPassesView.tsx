@@ -77,8 +77,6 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
   const opener = useRef<HTMLElement | null>(null);
   const openOffer = (o: Offer, card: HTMLElement | null) => {
     opener.current = card?.querySelector<HTMLElement>('.otp-link') ?? null;
-    // Opening an offer remembers its code for checkout (still checked by the server, step 5b).
-    if (o.code) rememberOfferCode(o.code);
     setDetailPhoto(card?.querySelector<HTMLImageElement>('.otp-photo img')?.currentSrc || null);
     setDetail(o);
   };

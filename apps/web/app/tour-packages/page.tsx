@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { TourPackagesView } from '@/components/tour-packages/TourPackagesView';
 import { parseChoices, type Category, type ListingTrip } from '@/components/tour-packages/filters';
 import { themes } from '@/lib/content';
-import { listDestinations } from '@/lib/data/catalogue';
+import { DESTINATION_SLUGS, getDestination, type DestinationData } from '@/lib/destinations';
 import { countryPageHref } from '@/lib/destination-links';
 import { STYLE_LABELS } from '@/data/destinations/styles';
 import { fromPrice, packageHref } from '@/lib/trips';
@@ -29,8 +29,8 @@ function cardName(title: string, destination: string): string {
 }
 
 /**
- * "Asia tour packages" (/tour-packages): every published trip from every destination, from the catalogue (the
- * database when it is set up, the data files otherwise). The page loads the whole list once; search, destination,
+ * "Asia tour packages" (/tour-packages): every trip from every destination, from the sample data files (lib/destinations).
+ * The page loads the whole list once; search, destination,
  * trip length, budget, category and sort then work in the browser and live in the address (components/tour-packages).
  * An exact search for a country with its own page (lib/destination-links) still moves there, for old or typed URLs.
  */
@@ -39,7 +39,8 @@ export default async function TourPackagesPage({ searchParams }: { searchParams:
   const country = countryPageHref(one(sp.q), one(sp.theme));
   if (country) redirect(country);
 
-  const destinations = await listDestinations();
+  // The showcase reads the sample data files (no database).
+  const destinations = DESTINATION_SLUGS.map((s) => getDestination(s)).filter((d): d is DestinationData => !!d);
   const trips: ListingTrip[] = [];
   for (const d of destinations) {
     for (const p of d.packages) {
