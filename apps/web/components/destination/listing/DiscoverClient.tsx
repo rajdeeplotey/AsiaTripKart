@@ -9,12 +9,17 @@ import { DestinationMap } from '../DestinationMap';
 import { useListing } from './ListingState';
 import s from './listing.module.css';
 
-/** Extra paragraphs that open smoothly (grid-rows animation) behind a "Read more" button. */
-export function ReadMore({ children }: { children: ReactNode }) {
+/**
+ * Extra paragraphs that open smoothly (grid-rows animation) behind a "Read more" button. `first`: the paragraph that
+ * always shows; below 1024px it is cut to three lines until "Read more" opens the text in place (listing.module.css
+ * .readWrap).
+ */
+export function ReadMore({ children, first }: { children: ReactNode; first?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
     <>
+      {first && <div className={s.readWrap} data-open={open ? '' : undefined}>{first}</div>}
       <div id={id} className={`${s.more} ${open ? s.moreOpen : ''}`} inert={!open}>
         <div>{children}</div>
       </div>

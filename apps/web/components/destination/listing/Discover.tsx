@@ -2,6 +2,7 @@ import Image from '@/components/ui/Image';
 import type { DestinationData } from '@/lib/destinations';
 import { focalStyle } from '../focal';
 import { DiscoverMap, ReadMore } from './DiscoverClient';
+import { PlacesSlider } from './PlacesSlider';
 import u from '../ui/ui.module.css';
 import s from './listing.module.css';
 
@@ -13,19 +14,27 @@ export function Discover({ d }: { d: DestinationData }) {
   // A full poster cover (Thailand) leaves the intro out of the page, so this section stays as it was.
   const cover = images[config.hero.image];
   const posterIntro = cover?.fit === 'poster' && !cover.full ? config.heroIntro : null;
+  // Popular places for the phones' slider: the destination's own places that have a photo of their own (config.places),
+  // in config order. Nothing is invented: a place without a photo is left out.
+  const places = Object.entries(config.places).flatMap(([name, p]) => {
+    const im = p.image ? images[p.image] : undefined;
+    return im ? [{ name, src: im.src, alt: im.alt, blur: im.blurDataURL, focal: focalStyle(im) }] : [];
+  });
   return (
     <section id="discover" className={`container-av ${s.discover}`} aria-labelledby="discover-title">
       <div className={s.discoverText}>
         {posterIntro && <p className={s.discoverIntro}>{posterIntro}</p>}
         <p className={u.kicker}>{config.name}</p>
         <h2 id="discover-title" className={u.h2}>Discover <em>{config.name}</em></h2>
-        <p className={u.lead}>{first}</p>
-        <ReadMore>
+        <ReadMore first={<p className={u.lead}>{first}</p>}>
           {rest.map((p) => <p key={p.slice(0, 20)} className={u.lead}>{p}</p>)}
         </ReadMore>
+        {/* "Where you'll go" is a desktop section: below 1024px it is left out (listing.module.css .where). */}
         <DiscoverMap />
       </div>
-      <div className={s.mosaic}>
+      {/* Below 1024px the three photos give way to a swipe row of the destination's popular places. */}
+      {places.length > 0 && <PlacesSlider places={places} name={config.name} />}
+      <div className={places.length ? `${s.mosaic} ${s.mosaicDesk}` : s.mosaic}>
         {config.discover.mosaic.map(({ image, label }, i) => {
           const im = images[image]!;
           return (

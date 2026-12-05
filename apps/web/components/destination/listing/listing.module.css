@@ -1887,3 +1887,108 @@
 /* Each painted poster's zoom (its word's share of the picture: Dubai 74%, Japan 72%) and the colour its foot continues. */
 .heroOne[data-dest='dubai'] { --painted-zoom: 1.19; --painted-foot: linear-gradient(180deg, #2A9BDD, #1269B0); }
 .heroOne[data-dest='japan'] { --painted-zoom: 1.22; --painted-foot: #0B2F66; }
+
+/* ── Facts card (prompt M4, below 1024px): one white card under the cover, overlapping its photo by 28px on phones (the
+   tablet covers keep their 32px), holding one row of the five facts. Phones: the row swipes sideways and snaps, a soft
+   fade on the right edge while more facts are hidden there (EdgeFades marks data-fade-end). From 600px all five share
+   the row, nothing to swipe. Each fact: an 18px icon, the label in 10.5px capitals, the value 14.5px semibold, thin
+   lines between facts. */
+@media (max-width: 1023.98px) {
+  .page .facts {
+    display: flex; grid-template-columns: none; border-radius: var(--m-radius, 16px); overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .page .facts::-webkit-scrollbar { display: none; }
+  .page .facts .fact {
+    flex: 0 0 auto; grid-column: auto; min-width: 0; padding: 13px 16px 13px 44px; border: 0; scroll-snap-align: start;
+  }
+  .page .facts .fact + .fact { border-left: 1px solid var(--line); border-image: linear-gradient(transparent 18%, var(--line) 18%, var(--line) 82%, transparent 82%) 1; }
+  .page .facts .fact svg { left: 16px; width: 18px; height: 18px; }
+  .page .facts .fact dt { font-size: 10.5px; line-height: 1.3; letter-spacing: .07em; white-space: nowrap; }
+  .page .facts .fact dd { margin-top: 3px; font-size: 14.5px; line-height: 1.3; font-weight: 600; white-space: nowrap; }
+  /* The fade: a strip of the card's own white over the row's right edge, kept at the edge while the row scrolls. */
+  .page .facts::after {
+    content: ''; position: sticky; right: 0; flex: none; width: 40px; margin-left: -40px; pointer-events: none;
+    background: linear-gradient(90deg, rgb(255 255 255 / 0), var(--surface, #fff) 85%); opacity: 0; transition: opacity .2s;
+  }
+  .page .facts[data-fade-end]::after { opacity: 1; }
+}
+@media (max-width: 759.98px) {
+  .page .heroOne + :global(#th-facts) .facts { margin-top: -28px; }
+}
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  .page .facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; }
+  .page .facts::after { display: none; }
+  .page .facts .fact { padding: 14px 12px; }
+  .page .facts .fact svg { position: static; display: block; margin-bottom: 6px; transform: none; }
+  .page .facts .fact :is(dt, dd) { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .page .facts::after { transition: none; } }
+
+/* ── Discover below 1024px (prompt M4): the first paragraph cut to three lines until "Read more" opens the text in place;
+   "Where you'll go" left out (desktop keeps it); the three photos give way to the popular-places row (PlacesSlider). ── */
+@media (max-width: 1023.98px) {
+  .readWrap:not([data-open]) > p:first-child {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  }
+  .readWrap > p:first-child { font-size: var(--m-text, 15px); }
+  .page .where { display: none; }
+  .page .discover { gap: 24px; }
+  .mosaicDesk { display: none; }
+}
+.placesSlider { display: none; }
+@media (max-width: 1023.98px) {
+  .placesSlider { display: block; min-width: 0; }
+  .placesHead { margin: 0; font-size: var(--m-h3, 18px); font-weight: 600; line-height: 1.3; color: rgb(var(--ink-900-rgb)); }
+  .placesRow {
+    position: relative; display: flex; gap: 12px; margin: 12px calc(-1 * var(--m-side, 16px)) 0; padding: 0 var(--m-side, 16px) 6px;
+    list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--m-side, 16px); scrollbar-width: none;
+  }
+  .placesRow::-webkit-scrollbar { display: none; }
+  .placesRow:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .placeCard {
+    position: relative; flex: 0 0 64vw; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--m-radius, 16px);
+    background: var(--surface-warm); scroll-snap-align: start; box-shadow: 0 14px 26px -20px rgb(5 41 67 / .55);
+  }
+  .placeCard img { object-fit: cover; }
+  .placeLabel {
+    position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 6px 12px; border-radius: var(--radius-pill);
+    background: #fff; font-size: 13px; font-weight: 600; line-height: 1.25; color: rgb(var(--ink-900-rgb));
+    box-shadow: 0 4px 12px rgb(0 0 0 / .16); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+}
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  .placeCard { flex-basis: calc((100% - 2 * 12px) / 2.3); }
+}
+
+/* ── "Choose your journey" on phones (prompt M4, below 768px): the package count and the Compare switch share the first
+   line; then two equal 44px controls, "Sort: <choice>" and "Filters"; then the categories as one sideways row with their
+   counts, soft fades on a side while more chips are hidden there (EdgeFades). The same categories open the filter sheet. */
+.sortFace { display: none; }
+@media (max-width: 767.98px) {
+  .toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 12px 8px; margin-top: 14px; }
+  .toolbar .count { grid-column: 1; margin: 0; }
+  .toolbar .compareToggle { grid-column: 2; justify-self: end; }
+  .toolbar .sort { position: relative; grid-column: 1; min-width: 0; }
+  .sortFace {
+    display: flex; align-items: center; gap: 3px; height: 44px; padding: 0 10px 0 13px; border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill); background: var(--surface); font-size: 13px; font-weight: 500; color: var(--ink-600); white-space: nowrap;
+  }
+  .sortFace b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: rgb(var(--ink-900-rgb)); }
+  .sortFace svg { flex: none; width: 14px; height: 14px; margin-left: auto; color: var(--ink-500); }
+  .page .toolbar .sort select { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; cursor: pointer; }
+  .toolbar .sort:has(select:focus-visible) .sortFace { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .toolbar .mobileFilterBtn { grid-column: 2; justify-content: center; width: 100%; height: 44px; min-height: 44px; padding: 0 12px; font-size: 13.5px; }
+  .chips {
+    --fade-s: 0px; --fade-e: 0px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+  }
+  .chips[data-fade-start] { --fade-s: 32px; }
+  .chips[data-fade-end] { --fade-e: 32px; }
+  .chips + .filtersRow { margin-top: 0; }
+}
+.sheetChips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.sheetChips .chip { position: relative; min-height: var(--m-chip-h, 36px); }
+.sheetChips .chip::after { content: ''; position: absolute; inset: -4px 0; }

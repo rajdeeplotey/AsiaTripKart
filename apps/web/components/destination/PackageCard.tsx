@@ -2,6 +2,7 @@
 
 import Image from '@/components/ui/Image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowRight, Bed, Bus, Camera, ChevronLeft, ChevronRight, Plane, Stamp, UserRound, Utensils } from 'lucide-react';
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import type { InclusionKey, Package } from '@/data/destinations/types';
@@ -23,12 +24,80 @@ export const INCLUSION_META: Record<InclusionKey, { label: string; Icon: Compone
 };
 
 
-/** Photo carousel: native swipe (scroll-snap), round arrows on hover, dots. Index updates only when it changes. */
-function Gallery({ pkg, eager, sizes }: { pkg: Package; eager: boolean; sizes: string }) {
+/** Seconds between photos when they move on by themselves (phones and tablets), and the slide's own length. */
+const AUTO_MS = 5000;
+const SLIDE_MS = 500;
+const AFTER_TOUCH_MS = 5000;
+
+/**
+ * Photo carousel: native swipe (scroll-snap), round arrows on hover, dots. Index updates only when it changes.
+ * Below 1024px a trip with two or more photos also moves on by itself, slowly (every 5s, a 500ms slide), only while the
+ * card is on screen, never with "reduce motion", each card starting at its own moment; a finger on the photos holds
+ * it. There the photos sit above the card's link, so a swipe moves the photos only, and a plain tap opens the trip.
+ */
+function Gallery({ pkg, eager, sizes, onOpen }: { pkg: Package; eager: boolean; sizes: string; onOpen?: () => void }) {
   const { img } = useDest();
+  const router = useRouter();
   const track$ = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const count = pkg.images.length;
+  useEffect(() => {
+    const el = track$.current;
+    if (!el || count < 2) return;
+    const small = window.matchMedia('(max-width: 1023.98px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let onScreen = false;
+    let touching = false;
+    let heldUntil = 0;
+    let anim = 0;
+    const stop = () => {
+      if (!anim) return;
+      cancelAnimationFrame(anim);
+      anim = 0;
+      el.style.removeProperty('scroll-snap-type');
+    };
+    const slideTo = (i: number) => {
+      stop();
+      const from = el.scrollLeft;
+      const to = i * el.clientWidth;
+      const t0 = performance.now();
+      // Snapping would pull each frame back to a photo edge: it is off while the slide runs.
+      el.style.scrollSnapType = 'none';
+      const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+      const frame = (now: number) => {
+        const t = Math.min(1, (now - t0) / SLIDE_MS);
+        el.scrollLeft = from + (to - from) * ease(t);
+        if (t < 1) anim = requestAnimationFrame(frame);
+        else { anim = 0; el.style.removeProperty('scroll-snap-type'); }
+      };
+      anim = requestAnimationFrame(frame);
+    };
+    const tick = () => {
+      if (!small.matches || reduce.matches || !onScreen || touching || document.hidden || Date.now() < heldUntil) return;
+      const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+      slideTo((i + 1) % count);
+    };
+    // Each card starts at its own moment (from its trip's name), so a list of cards never turns in step.
+    const offset = [...pkg.slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % AUTO_MS, 7);
+    let timer = 0;
+    const start = window.setTimeout(() => { tick(); timer = window.setInterval(tick, AUTO_MS); }, 1500 + offset);
+    const io = new IntersectionObserver(([e]) => { onScreen = !!e && e.intersectionRatio >= 0.6; }, { threshold: [0, 0.6, 1] });
+    io.observe(el);
+    const down = () => { touching = true; stop(); };
+    const up = () => { touching = false; heldUntil = Date.now() + AFTER_TOUCH_MS; };
+    el.addEventListener('touchstart', down, { passive: true });
+    el.addEventListener('touchend', up, { passive: true });
+    el.addEventListener('touchcancel', up, { passive: true });
+    return () => {
+      window.clearTimeout(start);
+      window.clearInterval(timer);
+      io.disconnect();
+      stop();
+      el.removeEventListener('touchstart', down);
+      el.removeEventListener('touchend', up);
+      el.removeEventListener('touchcancel', up);
+    };
+  }, [count, pkg.slug]);
   useEffect(() => {
     const el = track$.current;
     if (!el) return;
@@ -50,8 +119,15 @@ function Gallery({ pkg, eager, sizes }: { pkg: Package; eager: boolean; sizes: s
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollTo({ left: Math.max(0, Math.min(count - 1, to)) * el.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
   };
+  // Below 1024px the photos lie above the card's link (card.module.css): a tap (never a swipe, which fires no click)
+  // opens the trip from here instead.
+  const open = () => {
+    if (!window.matchMedia('(max-width: 1023.98px)').matches) return;
+    onOpen?.();
+    router.push(packageHref(pkg));
+  };
   return (
-    <div className={s.gallery}>
+    <div className={s.gallery} onClick={open}>
       <div ref={track$} className={s.slides} aria-label={`${pkg.title}: photos`} role="group" tabIndex={0}>
         {pkg.images.map((key, i) => {
           const im = img(key);
@@ -67,10 +143,10 @@ function Gallery({ pkg, eager, sizes }: { pkg: Package; eager: boolean; sizes: s
       </div>
       {count > 1 && (
         <>
-          <button type="button" className={`${s.arrow} ${s.arrowPrev}`} aria-label="Previous photo" disabled={index === 0} onClick={() => go(index - 1)}>
+          <button type="button" className={`${s.arrow} ${s.arrowPrev}`} aria-label="Previous photo" disabled={index === 0} onClick={(e) => { e.stopPropagation(); go(index - 1); }}>
             <ChevronLeft aria-hidden size={18} />
           </button>
-          <button type="button" className={`${s.arrow} ${s.arrowNext}`} aria-label="Next photo" disabled={index === count - 1} onClick={() => go(index + 1)}>
+          <button type="button" className={`${s.arrow} ${s.arrowNext}`} aria-label="Next photo" disabled={index === count - 1} onClick={(e) => { e.stopPropagation(); go(index + 1); }}>
             <ChevronRight aria-hidden size={18} />
           </button>
           <div className={s.dots} aria-hidden>
@@ -106,9 +182,17 @@ export function PackageCard({ pkg, view = 'grid', eager = false, compare, positi
   return (
     <article className={`${s.card} ${s[view]}`} aria-labelledby={`pkg-${pkg.slug}`}>
       <div className={s.media}>
-        <Gallery pkg={pkg} eager={eager} sizes={sizes} />
+        <Gallery pkg={pkg} eager={eager} sizes={sizes} onOpen={onOpen} />
         {pkg.badge && <span className={s.badge}>{pkg.badge}</span>}
         <HeartButton item={wishFromPackage(pkg, img(pkg.images[0]!), config.name)} className={s.heart} />
+        {/* Below 1024px the compare tick is a chip at the photo's top left, well away from "View trip" (the tick under
+            the button stays on desktop). Both controls share one state. */}
+        {compare && (
+          <label className={`${s.compareChip}${compare.checked ? ` ${s.compareChipOn}` : ''}`}>
+            <input type="checkbox" className="sr-only" checked={compare.checked} disabled={compare.disabled && !compare.checked} onChange={(e) => compare.onChange(e.target.checked)} aria-label={`Compare: ${pkg.title}`} />
+            <span aria-hidden>{compare.checked ? '✓ Added' : '＋ Compare'}</span>
+          </label>
+        )}
       </div>
 
       <div className={s.body}>

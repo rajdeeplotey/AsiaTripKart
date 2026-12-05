@@ -122,6 +122,8 @@ export function SectionNav({
     if (!row || !ind) return;
     if (!tab) {
       ind.style.opacity = '0';
+      // Before any tab is marked (above the first section), the fades still show where more tabs are hidden.
+      updateFades(row);
       return;
     }
     const r = row.getBoundingClientRect();

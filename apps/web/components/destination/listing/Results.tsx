@@ -3,10 +3,10 @@
 import Image from '@/components/ui/Image';
 import { useNearScreen } from '@/hooks/useNearScreen';
 import Link from 'next/link';
-import { CheckCircle2, LayoutGrid, List, X } from 'lucide-react';
+import { CheckCircle2, ChevronDown, LayoutGrid, List, X } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { STYLE_LABELS } from '@/data/destinations/styles';
-import type { InclusionKey, Package } from '@/data/destinations/types';
+import type { InclusionKey, Package, TripStyle } from '@/data/destinations/types';
 import { track } from '@/lib/analytics';
 import { checkContact, sendLead } from '@/lib/enquiry';
 import { durationLabel, filterPackages, fromPrice, inr, packageHref, SORTS, styleCounts, type SortId } from '@/lib/trips';
@@ -15,7 +15,8 @@ import { INCLUSION_META, PackageCard } from '../PackageCard';
 import { ContactFields, EMPTY_CONTACT, type Contact } from '../ui/ContactFields';
 import { Dialog } from '../ui/Dialog';
 import { BuildYourOwnCard } from './BuildYourOwnCard';
-import { ActiveChips, FilterBar, MobileFilters } from './Filters';
+import { useEdgeFades } from './EdgeFades';
+import { ActiveChips, FilterBar, MobileFilters, type Category } from './Filters';
 import { useListing } from './ListingState';
 import u from '../ui/ui.module.css';
 import s from './listing.module.css';
@@ -158,6 +159,11 @@ export function Results() {
   const counts = useMemo(() => styleCounts(deferred, packages), [deferred, packages]);
   // Quick chips: the destination's styles that have at least one trip (Thailand's always show, as before).
   const chipStyles = config.slug === 'thailand' ? config.styles : config.styles.filter((st) => packages.some((p) => p.styles.includes(st)));
+  const styleLabel = (st: TripStyle) => (st === 'festival' && config.festivalChip ? config.festivalChip : STYLE_LABELS[st]);
+  // The same categories open the phones' filter sheet (Filters.tsx MobileFilters).
+  const categories: Category[] = [{ id: null, label: 'All' }, ...chipStyles.map((st) => ({ id: st, label: styleLabel(st) }))];
+  const chipsRef = useRef<HTMLUListElement>(null);
+  useEdgeFades(chipsRef);
   const [shown, setShown] = useState(FIRST_PAGE);
   const [compareMode, setCompareMode] = useState(false);
   const firstNew = useRef<number | null>(null);
@@ -260,6 +266,9 @@ export function Results() {
           )}
           <label className={s.sort}>
             <span className="sr-only">Sort by</span>
+            {/* Phones: the control reads "Sort: <choice>" in 13.5px; the real select (16px, so iPhones do not zoom) lies
+                over it, invisible, and opens the system picker (listing.module.css "Choose your journey"). */}
+            <span className={s.sortFace} aria-hidden>Sort: <b>{SORTS.find((o) => o.id === filters.sort)?.label}</b><ChevronDown size={16} /></span>
             <select className={u.select} value={filters.sort} onChange={(e) => update({ sort: e.target.value as SortId })}>
               {SORTS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
             </select>
@@ -268,17 +277,18 @@ export function Results() {
             <button type="button" aria-pressed={filters.view === 'grid'} aria-label="Grid view" onClick={() => update({ view: 'grid' }, 'replace')}><LayoutGrid aria-hidden size={18} /></button>
             <button type="button" aria-pressed={filters.view === 'list'} aria-label="List view" onClick={() => update({ view: 'list' }, 'replace')}><List aria-hidden size={18} /></button>
           </div>
+          {/* Phones: the Filters button sits beside Sort (hidden from 768px, where the filter bar shows). */}
+          <MobileFilters categories={categories} />
         </div>
       </header>
 
-      <ul className={s.chips} aria-label="Quick access">
+      <ul ref={chipsRef} className={s.chips} aria-label="Quick access">
         {chip('all', 'All', counts.all, !filters.style, () => update({ style: null }))}
-        {chipStyles.map((st) => chip(st, st === 'festival' && config.festivalChip ? config.festivalChip : STYLE_LABELS[st], counts[st], filters.style === st, () => update({ style: filters.style === st ? null : st })))}
+        {chipStyles.map((st) => chip(st, styleLabel(st), counts[st], filters.style === st, () => update({ style: filters.style === st ? null : st })))}
       </ul>
 
       <div className={s.filtersRow}>
         <FilterBar />
-        <MobileFilters />
       </div>
       <ActiveChips />
 

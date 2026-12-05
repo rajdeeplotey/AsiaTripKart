@@ -2,8 +2,8 @@
 
 import { ChevronDown, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { City, TripType } from '@/data/destinations/types';
-import { activeFilterCount, cityCounts, DURATIONS, filterPackages, INCLUSION_FILTERS, inr, priceBounds, TRIP_TYPES, type Filters } from '@/lib/trips';
+import type { City, TripStyle, TripType } from '@/data/destinations/types';
+import { activeFilterCount, cityCounts, DURATIONS, filterPackages, INCLUSION_FILTERS, inr, priceBounds, styleCounts, TRIP_TYPES, type Filters } from '@/lib/trips';
 import { STYLE_LABELS } from '@/data/destinations/styles';
 import { useDest } from '../DestinationContext';
 import { Dialog } from '../ui/Dialog';
@@ -133,8 +133,14 @@ export function FilterBar() {
   );
 }
 
-/** Phones: "Filters (n)" opens a bottom sheet; changes are drafted and applied with "Apply · Show N trips". */
-export function MobileFilters() {
+/** A category of the quick chips (Results): `id` null is "All". */
+export type Category = { id: TripStyle | null; label: string };
+
+/**
+ * Phones: "Filters (n)" opens a bottom sheet; changes are drafted and applied with "Apply · Show N trips". `categories`:
+ * the same categories as the quick chips, as the sheet's first group (one at a time, with their counts).
+ */
+export function MobileFilters({ categories }: { categories?: Category[] }) {
   const { filters, update } = useListing();
   const { packages } = useDest();
   const [open, setOpen] = useState(false);
@@ -142,6 +148,7 @@ export function MobileFilters() {
   const n = activeFilterCount(filters);
   const results = filterPackages(draft, packages).length;
   const sections = useSections();
+  const counts = useMemo(() => styleCounts(draft, packages), [draft, packages]);
   return (
     <>
       <button type="button" className={s.mobileFilterBtn} onClick={() => { setDraft(filters); setOpen(true); }}>
@@ -158,6 +165,24 @@ export function MobileFilters() {
           </div>
         }
       >
+        {categories && categories.length > 1 && (
+          <div className={s.sheetSection}>
+            <h3>Categories</h3>
+            <ul className={s.sheetChips} aria-label="Categories">
+              {categories.map((c) => {
+                const on = draft.style === c.id;
+                const count = c.id ? counts[c.id] : counts.all;
+                return (
+                  <li key={c.id ?? 'all'}>
+                    <button type="button" aria-pressed={on} className={`${s.chip} ${on ? s.chipOn : ''}`} disabled={!count && !on} onClick={() => setDraft({ ...draft, style: c.id })}>
+                      {c.label} <span>{count}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
         {sections.map((sec) => (
           <div key={sec.id} className={s.sheetSection}>
             <h3>{sec.label}</h3>

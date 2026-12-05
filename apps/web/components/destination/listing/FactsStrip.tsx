@@ -1,6 +1,7 @@
 import { CalendarHeart, Coins, Compass, IndianRupee, Stamp } from 'lucide-react';
 import type { DestinationData } from '@/lib/destinations';
 import { inr, lowestPrice } from '@/lib/trips';
+import { EdgeFades } from './EdgeFades';
 import s from './listing.module.css';
 
 /** Facts under the hero. Numbers come from the package data; the rest from config (nothing typed in by hand here). */
@@ -16,7 +17,8 @@ export function FactsStrip({ d }: { d: DestinationData }) {
   ];
   return (
     <div id="th-facts" className="container-av">
-      <dl className={s.facts}>
+      {/* Below 600px one row that swipes sideways (listing.module.css "Facts card"); EdgeFades marks the side with more. */}
+      <dl id="th-facts-list" className={s.facts}>
         {facts.map(({ Icon, label, value }) => (
           <div key={label} className={s.fact}>
             <dt><Icon aria-hidden size={22} strokeWidth={1.6} />{label}</dt>
@@ -24,6 +26,7 @@ export function FactsStrip({ d }: { d: DestinationData }) {
           </div>
         ))}
       </dl>
+      <EdgeFades id="th-facts-list" />
     </div>
   );
 }
