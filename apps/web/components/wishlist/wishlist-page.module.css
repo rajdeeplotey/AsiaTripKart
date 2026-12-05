@@ -50,8 +50,8 @@
 .danger { background: var(--danger); color: #fff; }
 .danger:hover { background: #B91C1C; }
 
-/* Sticky "Get a quote" on phones/tablets, above the site's bottom tab bar */
-.cta { position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: var(--z-bar); padding: 10px 16px; background: rgb(var(--surface-rgb) / .97); border-top: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent); box-shadow: 0 -8px 24px rgb(17 24 39 / .08); }
+/* Sticky "Get a quote" on phones/tablets, 8px above the floating glass task bar */
+.cta { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-top, var(--tabbar-h)) + 8px); z-index: var(--z-bar); padding: 10px 16px; background: rgb(var(--surface-rgb) / .97); border-top: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent); box-shadow: 0 -8px 24px rgb(17 24 39 / .08); }
 .ctaSpacer { height: calc(var(--m-bar-h) + 16px); }
 @media (min-width: 1024px) { .cta, .ctaSpacer { display: none; } }
 

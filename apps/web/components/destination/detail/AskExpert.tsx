@@ -17,7 +17,7 @@ function contentAt(x: number, y: number, self: Element) {
   for (const el of document.elementsFromPoint(x, y)) {
     if (el === self || self.contains(el)) continue;
     // The bars and the tab bar below are not content to avoid (the button sits above them).
-    if (el.closest('[data-noprint], nav[aria-label="Primary"]') && getComputedStyle(el.closest('[data-noprint], nav[aria-label="Primary"]')!).position === 'fixed') return false;
+    if (el.closest('[data-noprint], [data-tabbar]') && getComputedStyle(el.closest('[data-noprint], [data-tabbar]')!).position === 'fixed') return false;
     if (el.closest('button, a, input, select, textarea, label, [role="button"], [role="tab"]')) return true;
     return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim().length > 0);
   }

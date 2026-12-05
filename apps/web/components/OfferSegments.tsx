@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import { useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react';
 import type { OfferTab } from '@/data/offers';
+import { glideBubble, placeBubble, useBubbleDrag } from '@/components/ui/glassBubble';
 
 type Props = {
   tabs: { id: OfferTab; label: string }[];
@@ -15,69 +16,43 @@ type Props = {
 /**
  * "Offers for you" filter on phones and tablets (below 1024px, mobile M2; desktop keeps its pill tabs): a full-width
  * segmented control, 44px high, with equal segments and a "glass" thumb (offers-themed-passes.css .otp-seg). The thumb
- * slides to a tapped segment with a soft spring (CSS, ~380ms); it can also be pressed and dragged across the segments:
- * it follows the finger, grows slightly (1.04) while held and snaps to the nearest segment on release. The control
- * lets vertical page scrolling through (touch-action: pan-y), so a finger that starts on it can still scroll the page.
- * A tablist with arrow keys, Home and End, like the desktop tabs.
+ * moves exactly as the task bar's bubble (components/ui/glassBubble.ts, shared): a tap glides it to the segment with a
+ * soft spring and a liquid stretch; pressed and slid, it follows the finger (grown slightly while held) and the
+ * nearest segment is chosen on release. The control lets vertical page scrolling through (touch-action: pan-y), so a
+ * finger that starts on it can still scroll the page. A tablist with arrow keys, Home and End, like the desktop tabs.
  */
 export function OfferSegments({ tabs, value, onChange, idPrefix, panelId }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const thumb = useRef<HTMLSpanElement>(null);
   const index = Math.max(0, tabs.findIndex((t) => t.id === value));
-  const drag = useRef<{ id: number; x0: number; from: number; w: number; moved: boolean } | null>(null);
-  const swallowClick = useRef(false);
+  const shown = useRef(index);
 
   const pick = (i: number) => {
     const next = tabs[i];
     if (!next || next.id === value) return;
+    if (thumb.current && i !== shown.current) glideBubble(thumb.current, i);
+    shown.current = i;
     onChange(next.id, i > index ? 1 : -1);
   };
 
-  const resetThumb = () => {
-    const th = thumb.current;
-    if (!th) return;
-    th.style.transition = '';
-    th.style.transform = '';
-    th.removeAttribute('data-held');
-  };
+  const drag = useBubbleDrag({
+    count: tabs.length,
+    current: index,
+    row: root,
+    pad: 4, // .otp-seg --pad
+    bubble: thumb,
+    onPick: (i) => {
+      shown.current = i;
+      const next = tabs[i];
+      if (next && next.id !== value) onChange(next.id, i > index ? 1 : -1);
+    },
+  });
 
-  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    swallowClick.current = false;
-    if (e.button !== 0 || !thumb.current) return;
-    // A drag starts only from the selected segment (where the thumb is); a press elsewhere is a tap on that segment.
-    if (!(e.target as HTMLElement).closest('[aria-selected="true"]')) return;
-    drag.current = { id: e.pointerId, x0: e.clientX, from: index * thumb.current.offsetWidth, w: thumb.current.offsetWidth, moved: false };
-  };
-  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    const d = drag.current, th = thumb.current, el = root.current;
-    if (!d || !th || !el || e.pointerId !== d.id) return;
-    const dx = e.clientX - d.x0;
-    if (!d.moved) {
-      if (Math.abs(dx) < 6) return;
-      d.moved = true;
-      el.setPointerCapture(d.id);
-      th.style.transition = 'none';
-      th.setAttribute('data-held', '');
-    }
-    const x = Math.max(0, Math.min((tabs.length - 1) * d.w, d.from + dx));
-    th.style.transform = `translateX(${x}px) scale(1.04)`;
-  };
-  const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
-    const d = drag.current, el = root.current;
-    drag.current = null;
-    if (!d || !d.moved) return;
-    if (el?.hasPointerCapture(d.id)) el.releasePointerCapture(d.id);
-    swallowClick.current = true; // the click after a drag must not pick the segment under the finger again
-    const x = Math.max(0, Math.min((tabs.length - 1) * d.w, d.from + (e.clientX - d.x0)));
-    const nearest = Math.round(x / d.w);
-    // The thumb springs from where the finger left it to the nearest segment (the CSS transition comes back on).
-    resetThumb();
-    pick(nearest);
-  };
-  const onPointerCancel = () => {
-    drag.current = null;
-    resetThumb();
-  };
+  // Changed from elsewhere: the thumb goes to the selected segment at once.
+  useLayoutEffect(() => {
+    if (thumb.current && shown.current !== index) placeBubble(thumb.current, index);
+    shown.current = index;
+  }, [index]);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const last = tabs.length - 1;
@@ -95,10 +70,10 @@ export function OfferSegments({ tabs, value, onChange, idPrefix, panelId }: Prop
       aria-label="Offer type"
       className="otp-seg"
       style={{ '--n': tabs.length, '--i': index } as CSSProperties}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerCancel}
+      onPointerDown={drag.onPointerDown}
+      onPointerMove={drag.onPointerMove}
+      onPointerUp={drag.onPointerUp}
+      onPointerCancel={drag.onPointerCancel}
       onKeyDown={onKey}
     >
       <span ref={thumb} aria-hidden className="otp-seg__thumb" />
@@ -113,8 +88,8 @@ export function OfferSegments({ tabs, value, onChange, idPrefix, panelId }: Prop
           tabIndex={t.id === value ? 0 : -1}
           className="otp-seg__btn"
           onClick={() => {
-            if (swallowClick.current) {
-              swallowClick.current = false;
+            if (drag.swallowClick.current) {
+              drag.swallowClick.current = false;
               return;
             }
             pick(i);

@@ -73,9 +73,9 @@
 .ref { padding: 8px 14px; border: 1px dashed color-mix(in srgb, var(--brand-gold) 80%, transparent); border-radius: 12px; background: var(--surface-warm); }
 .ref strong { font-family: ui-monospace, monospace; letter-spacing: .06em; color: rgb(var(--ink-900-rgb)); }
 
-/* Mobile/tablet price bar, above the site's bottom tab bar (4rem) */
+/* Mobile/tablet price bar, 8px above the floating glass task bar */
 .bar {
-  position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: var(--z-bar);
+  position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-top, var(--tabbar-h)) + 8px); z-index: var(--z-bar);
   display: flex; align-items: center; gap: 10px; padding: 10px 16px;
   background: rgb(var(--surface-rgb) / .97); border-top: 1px solid color-mix(in srgb, var(--brand-gold) 45%, transparent);
   box-shadow: 0 -8px 24px rgb(17 24 39 / .08);
@@ -109,9 +109,10 @@
   .wa { width: 44px; height: 44px; }
 }
 
-/* The country page's bar (MobileQuoteBar autoHide, prompt M4): scrolling down slides it down behind the tab bar (which
-   comes later in the page, so it paints on top at the same layer), transform only, 300ms. touch-action: none so a
+/* The country page's bar (MobileQuoteBar autoHide, prompt M4): scrolling down slides it down off the screen, past the
+   floating glass task bar, transform only, 300ms. touch-action: none so a
    downward swipe on the bar moves the bar, not the page. */
 .barAuto { transition: transform .3s var(--ease-standard); touch-action: none; }
-.barAuto[data-tucked] { transform: translateY(calc(100% + 2px)); box-shadow: none; }
+/* Tucked: all the way below the screen (the glass task bar floats and shows what is behind it). */
+.barAuto[data-tucked] { transform: translateY(calc(100% + var(--tabbar-top, 0px) + 10px)); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .barAuto { transition: none; } }

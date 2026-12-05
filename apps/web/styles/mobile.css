@@ -8,10 +8,15 @@
 
 /* ── Bottom tab bar and stacking order (one place) ───────────────────────────────────────────────────────────────── */
 html:root {
-  /* The tab bar's own row (components/header/MobileTabBar.tsx), and the space it takes including the home indicator.
-     Everything fixed to the bottom on phones and tablets sits at bottom: var(--tabbar-h) or higher. */
-  --tabbar-row: 4rem;
-  --tabbar-h: calc(var(--tabbar-row) + env(safe-area-inset-bottom, 0px));
+  /* The task bar (components/header/MobileTabBar.tsx): a floating glass capsule. --tabbar-row: its height.
+     --tabbar-gap: its bottom edge above the screen's bottom (the home indicator's safe area, at least 10px).
+     --tabbar-top: its top edge above the screen's bottom. --tabbar-h: the space every page keeps free at the bottom
+     (the bar, its gap and 10px), so nothing ends up behind it. Sticky bottom bars sit 8px above it:
+     bottom: calc(var(--tabbar-top) + 8px). */
+  --tabbar-row: 62px;
+  --tabbar-gap: max(10px, env(safe-area-inset-bottom, 0px));
+  --tabbar-top: calc(var(--tabbar-row) + var(--tabbar-gap));
+  --tabbar-h: calc(var(--tabbar-top) + 10px);
   /* Height of the price/quote bars that sit on top of the tab bar (country, trip, wishlist, booking pages). */
   --m-bar-h: 68px;
 

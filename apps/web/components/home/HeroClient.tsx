@@ -368,18 +368,8 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
     };
   }, [loaded, copy.on, fontReady]);
 
-  // Phones: the hero ends exactly where the fixed bottom tab bar begins. The bar's real height (it includes the safe
-  // area) is measured into --tabbar-h; until then the CSS falls back to 4rem + the safe area.
-  useEffect(() => {
-    const bar = document.querySelector<HTMLElement>('nav[aria-label="Primary"]');
-    const section = sectionRef.current;
-    if (!bar || !section) return;
-    const sync = () => section.style.setProperty('--tabbar-h', `${bar.offsetHeight}px`);
-    sync();
-    const ro = new ResizeObserver(sync);
-    ro.observe(bar);
-    return () => ro.disconnect();
-  }, []);
+  // Phones: the hero is one screen and runs behind the floating glass task bar; its foot keeps the pill above the bar
+  // with the bar's own variables (hero.module.css, styles/mobile.css), so nothing here measures it.
 
   // Read after mount because the server cannot know the visitor's motion preference.
   useEffect(() => {
@@ -467,8 +457,8 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
   const typedWord = heroCopy(typedSlide).link?.name || typedSlide.country || typedSlide.name;
 
   return (
-    // Desktop: the whole first screen (100svh, 560px floor), under the see-through header. Phones: the screen down to the
-    // top of the bottom tab bar (--tabbar-h, measured above). The top padding clears the header; the copy centres in the
+    // Desktop: the whole first screen (100svh, 560px floor), under the see-through header. Phones: the whole screen too,
+    // behind the floating glass task bar (hero.module.css). The top padding clears the header; the copy centres in the
     // space left between it and the dots and trust bar.
     // Only the photo layer clips, and z-[1] lifts the hero above later sections on phones, so search popovers can float
     // past its bottom edge. From 768px the hero is one screen, sticky, under the page that follows (hero.module.css).

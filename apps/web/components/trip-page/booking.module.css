@@ -81,7 +81,7 @@
 
 /* Phones: Total + Continue in a sticky bottom bar. */
 .bar {
-  position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: var(--z-bar); display: flex; align-items: center; gap: 12px;
+  position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-top, var(--tabbar-h)) + 8px); z-index: var(--z-bar); display: flex; align-items: center; gap: 12px;
   padding: 10px 16px; background: rgb(var(--surface-rgb) / .97); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgb(17 24 39 / .08);
 }
 .barBack { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: rgb(var(--ink-900-rgb)); cursor: pointer; }
