@@ -12,6 +12,7 @@ import { tripSections } from '@/components/trip/sections';
 import { BookingCard, PhoneBookBar } from '@/components/trip-page/BookingCard';
 import { TripFaqs, TripHotels, TripIncluded, TripItinerary, TripOverview, TripPolicies } from '@/components/trip-page/TripBody';
 import { TripHero } from '@/components/trip-page/TripHero';
+import { TripLegal } from '@/components/trip-page/TripLegal';
 import { TripNavAside } from '@/components/trip-page/TripNavAside';
 import { TripRelated } from '@/components/trip-page/TripRelated';
 import { TripState } from '@/components/trip-page/TripState';
@@ -80,7 +81,8 @@ export default async function PackagePage({ params }: Params) {
   const description = pkg.description ?? `${durationLabel(pkg)} in ${config.name}: ${pkg.cities.map((c) => `${c.nights}N ${c.name}`).join(', ')}.`;
 
   return (
-    <TripTheme config={config} className={t.page}>
+    // tripMain: below 1024px a trip page has no site footer, only TripLegal's slim line (trip.module.css, prompt M5).
+    <TripTheme config={config} className={`${t.page} ${t.tripMain}`}>
       <DestinationProvider value={d}>
         <DetailState pkg={pkg}>
           <TripState>
@@ -101,6 +103,7 @@ export default async function PackagePage({ params }: Params) {
             </div>
             <TripRelated pkg={pkg} d={d} />
             <AskExpert />
+            <TripLegal />
             <PhoneBookBar />
           </TripState>
         </DetailState>

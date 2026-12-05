@@ -1,7 +1,7 @@
 'use client';
 
 import { CheckCircle2, MessageCircleQuestion } from 'lucide-react';
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { checkContact, sendLead } from '@/lib/enquiry';
 import { durationLabel, TIER_LABEL, tiersOf } from '@/lib/trips';
@@ -11,6 +11,47 @@ import { Dialog } from '../ui/Dialog';
 import { useDetail } from './DetailState';
 import u from '../ui/ui.module.css';
 import s from './detail.module.css';
+
+/** Does a point have page content a floating button must not cover: a control, or an element holding text? */
+function contentAt(x: number, y: number, self: Element) {
+  for (const el of document.elementsFromPoint(x, y)) {
+    if (el === self || self.contains(el)) continue;
+    // The bars and the tab bar below are not content to avoid (the button sits above them).
+    if (el.closest('[data-noprint], nav[aria-label="Primary"]') && getComputedStyle(el.closest('[data-noprint], nav[aria-label="Primary"]')!).position === 'fixed') return false;
+    if (el.closest('button, a, input, select, textarea, label, [role="button"], [role="tab"]')) return true;
+    return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim().length > 0);
+  }
+  return false;
+}
+
+/**
+ * Below 1024px the round button sits 12px above the bars (detail.module.css) and steps aside (fades out, no taps)
+ * whenever a button, link, field or text is under it, coming back once the spot is clear (prompt M5).
+ */
+function useStepAside(ref: React.RefObject<HTMLButtonElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const small = window.matchMedia('(max-width: 1023.98px)');
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      if (!small.matches) { delete el.dataset.aside; return; }
+      const r = el.getBoundingClientRect();
+      const pts: [number, number][] = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.top + 4], [r.right - 4, r.top + 4], [r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4]];
+      const covered = pts.some(([x, y]) => contentAt(x, y, el));
+      if (covered) el.dataset.aside = '';
+      else delete el.dataset.aside;
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    const mo = new MutationObserver(on);
+    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-expanded'] });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); window.removeEventListener('resize', on); mo.disconnect(); };
+  }, [ref]);
+}
 
 /** Floating "Ask an expert" pill → "Have questions about this package?" form, pre-filled with the package and its chips. */
 export function AskExpert() {
@@ -24,6 +65,8 @@ export function AskExpert() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [ref, setRef] = useState('');
   const [busy, setBusy] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
+  useStepAside(btn);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,7 +84,7 @@ export function AskExpert() {
 
   return (
     <>
-      <button type="button" className={s.ask} onClick={() => setOpen(true)}>
+      <button ref={btn} type="button" className={s.ask} onClick={() => setOpen(true)}>
         <MessageCircleQuestion aria-hidden size={19} /> <span>Ask an expert</span>
       </button>
       <Dialog open={open} onClose={() => setOpen(false)} title="Have questions about this package?" variant="sheet" size="md">

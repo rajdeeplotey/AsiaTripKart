@@ -3,7 +3,7 @@
 import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { Bus, Check, Hotel, MapPin, StickyNote, Utensils, X } from 'lucide-react';
-import { Fragment, useId, useMemo, useState } from 'react';
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ItineraryDay, Meal, Tier } from '@/data/destinations/types';
 import { useDest } from '@/components/destination/DestinationContext';
 import { useDetail } from '@/components/destination/detail/DetailState';
@@ -223,12 +223,14 @@ function TierTabs({ idBase }: { idBase: string }) {
     document.getElementById(`${idBase}-tab-${next}`)?.focus();
   };
   return (
-    <div className={t.tiers} role="tablist" aria-label="Hotel tier">
+    // --n / --i: below 1024px the tabs are equal and one 2px line slides under the chosen one (trip.module.css .tierLine).
+    <div className={t.tiers} role="tablist" aria-label="Hotel tier" style={{ '--n': tiers.length, '--i': Math.max(0, tiers.indexOf(tier)) } as React.CSSProperties}>
       {tiers.map((x, i) => (
         <button key={x} id={`${idBase}-tab-${x}`} type="button" role="tab" aria-selected={tier === x} aria-controls={`${idBase}-panel`} tabIndex={tier === x ? 0 : -1} onClick={() => setTier(x)} onKeyDown={(e) => onKey(e, i)}>
           {TIER_LABEL[x]} <small>({TIER_STARS[x]}★)</small>
         </button>
       ))}
+      <span className={t.tierLine} aria-hidden />
     </div>
   );
 }
@@ -238,7 +240,8 @@ export function DateField({ id, value, onChange }: { id: string; value: string; 
   const { pkg } = useDetail();
   const dates = departureDates(pkg);
   return (
-    <div className={u.field}>
+    // fieldRow: in the booking box below 1024px the label and the field share one 44px row (trip.module.css).
+    <div className={`${u.field} ${t.fieldRow}`}>
       <label className={u.label} htmlFor={id}>Travel date</label>
       {dates ? (
         dates.length ? (
@@ -314,52 +317,100 @@ function TripCalculator() {
   );
 }
 
-export function TripHotels() {
-  const { pkg, tier } = useDetail();
+/** One tier's hotels and prices per person (the two halves of the box). */
+function TierPanel({ tier }: { tier: Tier }) {
+  const { pkg } = useDetail();
   const { config, img } = useDest();
-  const idBase = useId();
   const prices = pricesOf(pkg, tier);
   const hotels = pkg.hotelsByTier[tier] ?? [];
   const rows: [string, number | undefined][] = [['Twin sharing', prices.twin], ['Triple sharing', prices.triple], ['Single room', prices.single], ['Child with bed', prices.childWithBed], ['Child without bed', prices.childNoBed]];
-  const multi = tiersOf(pkg).length > 1;
+  return (
+    <>
+      {hotels.length > 0 && (
+        <div>
+          <h3 className={`${t.h3} ${t.hd}`}>Your hotels</h3>
+          <ul className={t.hotels}>
+            {hotels.map((h) => {
+              const key = config.places[h.city]?.image;
+              const im = key ? img(key) : null;
+              return (
+                <li key={h.city + h.name}>
+                  <span className={t.thumb}>{im && <Image src={im.src} alt="" fill sizes="114px" />}</span>
+                  <span>
+                    <strong>{h.name}<span className={t.stars} aria-label={`${h.stars} star`}>{'★'.repeat(h.stars)}</span></strong>
+                    <small>{plural(h.nights, 'night')} · {h.city}</small>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+      <div>
+        <h3 className={`${t.h3} ${t.hd}`}>Price per person</h3>
+        <table className={t.ppTable}>
+          <caption className="sr-only">{TIER_LABEL[tier]} prices per person</caption>
+          <tbody>
+            {rows.filter(([, v]) => v).map(([label, v]) => (
+              <tr key={label}><th scope="row">{label}</th><td>{pkg.discountPct ? <s>{inr(beforeDiscount(v!, pkg.discountPct))}</s> : null}{inr(v!)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+const PUSH_MS = 280;
+
+export function TripHotels() {
+  const { pkg, tier, setTier } = useDetail();
+  const idBase = useId();
+  const tiers = tiersOf(pkg);
+  const multi = tiers.length > 1;
+  // Below 1024px a new category PUSHES in (prompt M5): the old hotels move out to the left as the new ones come in from
+  // the right (280ms), always to the left; both share one grid cell, so the box keeps its height. Desktop switches at
+  // once, as before. A sideways swipe on the box picks the next or the previous category.
+  const [out, setOut] = useState<{ tier: Tier; n: number } | null>(null);
+  const shownTier = useRef(tier);
+  useEffect(() => {
+    if (shownTier.current === tier) return;
+    const from = shownTier.current;
+    shownTier.current = tier;
+    const push = window.matchMedia('(max-width: 1023.98px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!push) return;
+    setOut({ tier: from, n: Date.now() });
+    const timer = window.setTimeout(() => setOut(null), PUSH_MS + 40);
+    return () => window.clearTimeout(timer);
+  }, [tier]);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => { const p = e.touches[0]; swipe.current = p ? { x: p.clientX, y: p.clientY } : null; };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const st = swipe.current;
+    const p = e.changedTouches[0];
+    swipe.current = null;
+    if (!st || !p || !multi) return;
+    const dx = p.clientX - st.x, dy = p.clientY - st.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const i = tiers.indexOf(tier);
+    const next = tiers[(i + (dx < 0 ? 1 : -1) + tiers.length) % tiers.length]!;
+    setTier(next);
+  };
   return (
     <section id="hotels" className={t.section} aria-labelledby="hotels-title">
       {/* The section's earlier id, kept so #prices links (shared links) still land here. */}
       <span id="prices" className={t.anchor} aria-hidden />
       <h2 id="hotels-title" className={`${t.h2} ${t.hd}`}>Hotels &amp; prices</h2>
       <TierTabs idBase={idBase} />
-      <div id={`${idBase}-panel`} role={multi ? 'tabpanel' : undefined} aria-labelledby={multi ? `${idBase}-tab-${tier}` : undefined} className={`${t.box} ${t.hp}`}>
-        {hotels.length > 0 && (
-          <div>
-            <h3 className={`${t.h3} ${t.hd}`}>Your hotels</h3>
-            <ul className={t.hotels}>
-              {hotels.map((h) => {
-                const key = config.places[h.city]?.image;
-                const im = key ? img(key) : null;
-                return (
-                  <li key={h.city + h.name}>
-                    <span className={t.thumb}>{im && <Image src={im.src} alt="" fill sizes="114px" />}</span>
-                    <span>
-                      <strong>{h.name}<span className={t.stars} aria-label={`${h.stars} star`}>{'★'.repeat(h.stars)}</span></strong>
-                      <small>{plural(h.nights, 'night')} · {h.city}</small>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
-        <div>
-          <h3 className={`${t.h3} ${t.hd}`}>Price per person</h3>
-          <table className={t.ppTable}>
-            <caption className="sr-only">{TIER_LABEL[tier]} prices per person</caption>
-            <tbody>
-              {rows.filter(([, v]) => v).map(([label, v]) => (
-                <tr key={label}><th scope="row">{label}</th><td>{pkg.discountPct ? <s>{inr(beforeDiscount(v!, pkg.discountPct))}</s> : null}{inr(v!)}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <div
+        id={`${idBase}-panel`} role={multi ? 'tabpanel' : undefined} aria-labelledby={multi ? `${idBase}-tab-${tier}` : undefined}
+        className={`${t.box} ${t.hpBox}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
+      >
+        {/* Below 1024px the other categories lie invisibly in the same cell, so the box is always as tall as the tallest
+            one and never changes height (hidden from 1024px, where the box fits its own category as before). */}
+        {multi && tiers.filter((x) => x !== tier && x !== out?.tier).map((x) => <div key={`ghost-${x}`} className={`${t.hp} ${t.ghost}`} aria-hidden inert><TierPanel tier={x} /></div>)}
+        {out && <div key={`out-${out.n}`} className={`${t.hp} ${t.pushOut}`} aria-hidden inert><TierPanel tier={out.tier} /></div>}
+        <div key={`in-${tier}`} className={`${t.hp}${out ? ` ${t.pushIn}` : ''}`}><TierPanel tier={tier} /></div>
       </div>
       <p className={t.small}>Hotels are subject to availability; a similar category may be provided. Photos show the destination, not the hotel.</p>
       <TripCalculator />
@@ -367,7 +418,6 @@ export function TripHotels() {
   );
 }
 
-/* ── Policies and FAQs ────────────────────────────────────────────────── */
 export function TripPolicies() {
   const { pkg } = useDetail();
   const { config } = useDest();

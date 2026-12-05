@@ -40,7 +40,7 @@ export function BookingCard() {
         <label className={u.check}><input type="checkbox" checked={choices.childBed} onChange={(e) => setChoices({ childBed: e.target.checked })} /> Children need an extra bed</label>
       )}
       {rooms.length > 1 && (
-        <div className={u.field}>
+        <div className={`${u.field} ${t.fieldRow}`}>
           <label className={u.label} htmlFor={`${id}-room`}>Room type</label>
           <select id={`${id}-room`} className={u.select} value={choices.room} onChange={(e) => setChoices({ room: e.target.value as typeof choices.room })}>
             {rooms.map((r) => <option key={r} value={r}>{ROOM_LABEL[r]}</option>)}

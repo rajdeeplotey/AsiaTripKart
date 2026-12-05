@@ -304,3 +304,132 @@
   :global(body[class]):has(.phoneBar) { padding-bottom: calc(var(--tabbar-h) + var(--m-bar-h) + 16px); }
   :global(body[class]):has(.phoneBar) .phoneSpacer { display: none; }
 }
+
+/* ── Trip pages below 1024px (prompt M5). Desktop unchanged. ────────────────────────────────────────────────────────
+   B1 the scale: section headings 22px, body text 14.5px, tables and lists 13.5px, 32px between sections. */
+.tierLine, .legal { display: none; }
+.hpBox { display: grid; }
+.hpBox > .hp { grid-area: 1 / 1; min-width: 0; }
+@media (max-width: 1023.98px) {
+  .page .h2 { font-size: 22px; line-height: 1.25; }
+  .page .h3 { font-size: 16px; }
+  .body { gap: 32px; padding-block: 24px 16px; }
+  .main { gap: 32px; }
+  .section { gap: 14px; }
+  .page .text, .dayText { font-size: 14.5px; line-height: 1.6; }
+  .list, .good ul, .ticks li, .dayHas > div, .addon span, .glance dd, .ppTable, .priceBox dl > div { font-size: 13.5px; }
+  .glance dt { font-size: 12.5px; }
+  .glance > div { padding: 11px 14px; grid-template-columns: 96px minmax(0, 1fr); }
+  .boxPad { padding: 14px; }
+  .rowBtn { min-height: 48px; padding: 12px 14px; font-size: 14.5px; }
+  .rowPanel { padding: 0 14px 14px; }
+  .dayNo + .rowTitle { font-size: 15.5px; }
+  .cityRow { padding: 8px 14px; font-size: 11px; }
+  .good { padding: 14px; }
+  .addon { padding: 12px 14px; }
+  .addon strong { font-size: 14.5px; }
+
+  /* B2 the top: the box over the photo, compact. Label 10.5px capitals; name 22px on at most two lines; rating 13px;
+     nights/days and the route 13.5px (the longer facts and the summary are in Overview below); "From ₹…" 22px with
+     "per adult" 12px; the two buttons side by side at 44px. */
+  .card { gap: 10px; margin-top: -56px; padding: 14px 16px 16px; border-radius: 16px; }
+  .page .label { font-size: 10.5px; letter-spacing: .14em; }
+  .labelRow { gap: 6px 12px; }
+  .rating { font-size: 13px; }
+  .page .title {
+    margin-top: 6px; font-size: 22px; line-height: 1.2;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  }
+  .page .summary { display: none; }
+  .keyFacts { gap: 4px 14px; margin-top: 8px; font-size: 13.5px; }
+  .keyFacts li:nth-child(n + 3) { display: none; }
+  .keyFacts svg { width: 15px; height: 15px; }
+  .cardBuy { gap: 10px; justify-items: stretch; }
+  .was { gap: 6px; font-size: 12.5px; }
+  .priceFrom { font-size: 12px; }
+  .page .priceFrom strong { font-size: 22px; }
+  .cardBtns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .page .cardBtns .btn { min-height: 44px; height: 44px; padding: 0 10px; font-size: 14px; }
+  /* The booking box: the same content, each field one 44px row, no empty gaps; it fits one screen. */
+  .book { gap: 8px; padding: 14px 16px; }
+  .bookFrom { font-size: 12px; }
+  .page .bookFrom strong { display: inline; margin-right: 6px; font-size: 22px; }
+  .bookFrom small { display: inline; margin: 0; font-size: 12px; }
+  .book .fieldRow { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; min-height: 44px; }
+  .book .fieldRow label { margin: 0; font-size: 14px; font-weight: 600; }
+  .book .fieldRow :is(input, select) { min-height: 44px; height: 44px; }
+  .book > [role='group'] { min-height: 44px; }
+  .book .priceBox { gap: 6px; padding: 10px 12px; }
+  .book .priceBox dl { gap: 4px; }
+  .page .book .total dd { font-size: 18px; }
+  .book .total { padding-top: 6px; }
+  .page .book .btn { min-height: 44px; height: 44px; }
+  .book .small { font-size: 12.5px; line-height: 1.45; }
+  .bookFoot { padding-top: 8px; }
+
+  /* B3 What's included: "Included" and "Not included" side by side at every width, equal, starting together. */
+  .page .inc { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .page .inc > div + div { border-top: 0; border-left: 1px solid var(--line); }
+  .page .inc > div:only-child { grid-column: 1 / -1; }
+  .inc > div { padding: 12px 10px 14px 12px; }
+  .page .inc .h3 { font-size: 14.5px; }
+  .inc ul { gap: 7px; margin-top: 8px; }
+  .inc li { gap: 6px; font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+  .yes svg { width: 15px; height: 15px; }
+  .no svg { width: 13px; height: 13px; }
+
+  /* B4 Hotels & prices: the categories as equal tabs in one line; the chosen one ink and semibold, one 2px line sliding
+     under it (250ms); the box compact, and a new category pushes in from the right (TripHotels). */
+  .tiers { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--line); }
+  .page .tiers button {
+    min-height: 44px; padding: 0 4px; border: 0; border-radius: 0; background: none; color: var(--ink-500);
+    font-size: 13.5px; font-weight: 500; white-space: nowrap; transition: color .2s;
+  }
+  .page .tiers button:is([aria-selected='true'], [aria-checked='true']) { background: none; color: rgb(var(--ink-900-rgb)); font-weight: 600; }
+  .page .tiers button small { color: inherit; font-weight: 400; }
+  .tiers button:focus-visible { outline-offset: -2px; }
+  .tierLine {
+    display: block; position: absolute; left: 0; bottom: -1px; width: calc(100% / var(--n, 3)); height: 2px; border-radius: 2px;
+    background: rgb(var(--ink-900-rgb)); transform: translateX(calc(100% * var(--i, 0))); transition: transform .25s var(--ease-standard);
+  }
+  .hpBox { overflow: hidden; touch-action: pan-y; }
+  .hp > div { padding: 14px; }
+  .hotels { gap: 10px; margin-top: 10px; }
+  .hotels li { grid-template-columns: 48px minmax(0, 1fr); gap: 10px; }
+  .thumb { width: 48px; height: 48px; border-radius: 10px; }
+  .hotels strong { font-size: 14.5px; }
+  .hotels small { font-size: 13px; }
+  .ppTable th, .ppTable td { padding: 7px 0; }
+  .pushOut { animation: pushOut .28s var(--ease-standard) forwards; }
+  .pushIn { animation: pushIn .28s var(--ease-standard) backwards; }
+
+  /* B5 You might also like: one sideways row of the same trip cards, about 78% of the screen wide, snapping, the next
+     one peeking in (2.3 to a row from 600px). */
+  .related { padding-block: 16px 24px; }
+  .relatedGrid {
+    display: flex; gap: 12px; margin: 14px -16px 0; padding: 0 16px 8px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none;
+  }
+  .relatedGrid::-webkit-scrollbar { display: none; }
+  .relatedGrid > * { flex: 0 0 78vw; min-width: 0; scroll-snap-align: start; }
+
+  /* B6 No site footer on trip pages: one slim line with the copyright and the legal links (TripLegal). */
+  :global(body):has(.tripMain) :global(#footer) { display: none; }
+  .legal { display: block; padding: 4px 16px 16px; }
+  .legal p { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; margin: 0; font-size: 12.5px; color: var(--ink-500); }
+  .legal a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-600); text-decoration: underline; text-underline-offset: 3px; }
+  .legal span { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  .relatedGrid > * { flex-basis: calc((100% - 2 * 12px) / 2.3); }
+}
+@keyframes pushOut { to { transform: translateX(-100%); } }
+@keyframes pushIn { from { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .tierLine { transition: none; } .pushOut, .pushIn { animation: none; } }
+.ghost { display: none; }
+@media (max-width: 1023.98px) {
+  .ghost { display: grid; visibility: hidden; }
+  /* The price bar is exactly the shared bar height, so things placed above it (the help button, 12px) line up. */
+  .phoneBar { box-sizing: border-box; height: var(--m-bar-h); padding-block: 0; }
+  .phoneBar p, .phoneBar strong { line-height: 1.15; }
+}
