@@ -3,7 +3,7 @@
 import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Bed, Bus, Camera, ChevronLeft, ChevronRight, Plane, Stamp, UserRound, Utensils } from 'lucide-react';
+import { ArrowRight, Bed, Check, Bus, Camera, ChevronLeft, ChevronRight, Plane, Stamp, UserRound, Utensils } from 'lucide-react';
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import type { InclusionKey, Package } from '@/data/destinations/types';
 import { track } from '@/lib/analytics';
@@ -179,9 +179,70 @@ type Props = {
   eager?: boolean;
   compare?: { checked: boolean; disabled: boolean; onChange: (checked: boolean) => void };
   position?: number;
+  /**
+   * Touch screens below 1024px (prompt M5), compare on: a tap anywhere on the card selects or unselects it (the heart
+   * still works), "View trip" reads "Tap to select" and opens nothing; `checked` shows the yellow ring and the tick.
+   */
+  select?: { checked: boolean; onToggle: () => void };
+  /** Touch screens below 1024px: a still touch-and-hold (450ms, under 10px of movement) starts compare with this trip. */
+  onHold?: (card: HTMLElement) => void;
+  /** The card just held: it lifts above the dimmed page and a yellow line draws itself once around its edge. */
+  lifted?: boolean;
 };
 
-export function PackageCard({ pkg, view = 'grid', eager = false, compare, position }: Props) {
+const HOLD_MS = 450;
+const HOLD_SLOP = 10;
+
+/**
+ * Touch-and-hold on a card (touch pointers only). Starts only on a still finger: moving more than 10px, the browser
+ * taking the touch for a scroll or a photo swipe (pointercancel), the page scrolling, or lifting the finger all cancel
+ * it. While held the card presses in slightly. Returns the handlers and whether it is pressed.
+ */
+function useHold(onHold: ((card: HTMLElement) => void) | undefined) {
+  const [pressed, setPressed] = useState(false);
+  const state = useRef<{ x: number; y: number; timer: number; el: HTMLElement } | null>(null);
+  const fired = useRef(0);
+  const cancel = () => {
+    const st = state.current;
+    if (!st) return;
+    window.clearTimeout(st.timer);
+    window.removeEventListener('scroll', cancel, true);
+    state.current = null;
+    setPressed(false);
+  };
+  useEffect(() => cancel, []);
+  if (!onHold) return { pressed: false, fired, handlers: {} };
+  const handlers = {
+    onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
+      if (e.pointerType !== 'touch' || !window.matchMedia('(max-width: 1023.98px)').matches) return;
+      if ((e.target as HTMLElement).closest('button, input, label')) return;
+      cancel();
+      const el = e.currentTarget;
+      const timer = window.setTimeout(() => {
+        window.removeEventListener('scroll', cancel, true);
+        state.current = null;
+        setPressed(false);
+        fired.current = Date.now();
+        onHold(el);
+      }, HOLD_MS);
+      state.current = { x: e.clientX, y: e.clientY, timer, el };
+      window.addEventListener('scroll', cancel, { capture: true, passive: true });
+      setPressed(true);
+    },
+    onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
+      const st = state.current;
+      if (st && Math.hypot(e.clientX - st.x, e.clientY - st.y) > HOLD_SLOP) cancel();
+    },
+    onPointerUp: cancel,
+    onPointerCancel: cancel,
+    onPointerLeave: cancel,
+    // The phone's own touch-and-hold menu (open in new tab, save image) never appears on a card.
+    onContextMenu: (e: React.MouseEvent) => { if (window.matchMedia('(max-width: 1023.98px) and (hover: none)').matches || Date.now() - fired.current < 1500) e.preventDefault(); },
+  };
+  return { pressed, fired, handlers };
+}
+
+export function PackageCard({ pkg, view = 'grid', eager = false, compare, position, select, onHold, lifted = false }: Props) {
   const { config, img } = useDest();
   const price = fromPrice(pkg);
   const tiers = tiersOf(pkg);
@@ -192,22 +253,31 @@ export function PackageCard({ pkg, view = 'grid', eager = false, compare, positi
   const tierLabel = !tiers.length ? null : tiers.length > 1 ? `${TIER_STARS[tiers[0]!]}–${TIER_STARS[tiers[tiers.length - 1]!]}★ hotels` : `${TIER_LABEL[tiers[0]!]} ${TIER_STARS[tiers[0]!]}★`;
   const included = (Object.keys(INCLUSION_META) as InclusionKey[]).filter((k) => pkg.inclusions[k]);
   const onOpen = () => track('package_click', { package: pkg.slug, position: position ?? 0 });
+  const hold = useHold(onHold);
+  // Compare on (touch): a tap anywhere but the heart selects the card instead of opening the trip. A tap that ends a
+  // touch-and-hold does nothing more.
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (Date.now() - hold.fired.current < 700) { e.preventDefault(); e.stopPropagation(); return; }
+    if (!select || (e.target as HTMLElement).closest(`.${s.heart}`)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    select.onToggle();
+  };
+  const cls = [s.card, s[view], select && s.selecting, select?.checked && s.selected, hold.pressed && s.pressed, lifted && s.lifted].filter(Boolean).join(' ');
 
   return (
-    <article className={`${s.card} ${s[view]}`} aria-labelledby={`pkg-${pkg.slug}`}>
+    <article className={cls} aria-labelledby={`pkg-${pkg.slug}`} onClickCapture={onClickCapture} {...hold.handlers}>
       <div className={s.media}>
         <Gallery pkg={pkg} eager={eager} sizes={sizes} onOpen={onOpen} />
         {pkg.badge && <span className={s.badge}>{pkg.badge}</span>}
         <HeartButton item={wishFromPackage(pkg, img(pkg.images[0]!), config.name)} className={s.heart} />
-        {/* Below 1024px the compare tick is a chip at the photo's top left, well away from "View trip" (the tick under
-            the button stays on desktop). Both controls share one state. */}
-        {compare && (
-          <label className={`${s.compareChip}${compare.checked ? ` ${s.compareChipOn}` : ''}`}>
-            <input type="checkbox" className="sr-only" checked={compare.checked} disabled={compare.disabled && !compare.checked} onChange={(e) => compare.onChange(e.target.checked)} aria-label={`Compare: ${pkg.title}`} />
-            <span aria-hidden>{compare.checked ? '✓ Added' : '＋ Compare'}</span>
-          </label>
-        )}
+        {select?.checked && <span className={s.tick} aria-hidden><Check size={16} strokeWidth={3} /></span>}
       </div>
+      {/* The yellow line that draws itself once around a card that was just held (card.module.css .ring). */}
+      {lifted && (
+        <svg className={s.ring} aria-hidden><rect pathLength={1} /></svg>
+      )}
+      {select && <span className="sr-only" aria-live="polite">{select.checked ? `${pkg.title} selected for compare` : ''}</span>}
 
       <div className={s.body}>
         <ul className={s.chips} aria-label="Trip facts">
@@ -255,9 +325,16 @@ export function PackageCard({ pkg, view = 'grid', eager = false, compare, positi
             <p className={s.terms}>{pkg.taxes ? <>on twin sharing · taxes {pkg.taxes}</> : 'on twin sharing'}</p>
           </div>
           <div className={s.actions}>
-            <Link href={href} className={`${u.btn} ${u.btnPrimary} ${u.btnSm} ${u.btnArrow} ${s.cta}`} onClick={onOpen} aria-label={`View trip: ${pkg.title}`}>
-              View trip <ArrowRight aria-hidden size={16} />
-            </Link>
+            {select ? (
+              // Compare on (touch): the button selects instead of opening the trip.
+              <button type="button" className={`${u.btn} ${u.btnPrimary} ${u.btnSm} ${s.cta}`} aria-pressed={select.checked} aria-label={`Select ${pkg.title} for compare`}>
+                {select.checked ? 'Selected' : 'Tap to select'}
+              </button>
+            ) : (
+              <Link href={href} className={`${u.btn} ${u.btnPrimary} ${u.btnSm} ${u.btnArrow} ${s.cta}`} onClick={onOpen} aria-label={`View trip: ${pkg.title}`}>
+                View trip <ArrowRight aria-hidden size={16} />
+              </Link>
+            )}
             {compare && (
               <label className={s.compare}>
                 <input type="checkbox" checked={compare.checked} disabled={compare.disabled && !compare.checked} onChange={(e) => compare.onChange(e.target.checked)} />

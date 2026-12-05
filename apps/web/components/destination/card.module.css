@@ -170,21 +170,44 @@
 }
 
 /* Below 1024px (prompt M4): the photos lie above the card's link, so a swipe moves the photos only (a tap still opens
-   the trip, PackageCard Gallery). In compare mode the tick is a chip at the photo's top left ("＋ Compare" / "✓ Added",
-   44px tap area), well away from "View trip"; the badge steps down under it. Desktop keeps the tick under the button. */
-.compareChip { display: none; }
+   the trip, PackageCard Gallery). The desktop's compare tick under "View trip" is not used there: compare on, the
+   whole card is the control (prompt M5, below). */
 @media (max-width: 1023.98px) {
   .gallery { z-index: 2; }
   .compare { display: none; }
-  .compareChip {
-    position: absolute; left: 10px; top: 10px; z-index: 4; display: inline-flex; align-items: center; height: 34px; padding: 0 13px;
-    border-radius: var(--radius-pill); background: rgb(255 255 255 / .96); color: rgb(var(--ink-900-rgb)); font-size: 13px; font-weight: 700;
-    box-shadow: 0 4px 12px rgb(0 0 0 / .2); cursor: pointer; transition: background-color .15s, color .15s;
-  }
-  .compareChip::after { content: ''; position: absolute; inset: -5px -4px; }
-  .compareChipOn { background: var(--brand-primary-800); color: #fff; }
-  .compareChip:has(input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-  .compareChip:has(input:disabled) { opacity: .6; cursor: not-allowed; }
-  .media:has(.compareChip) .badge { top: 54px; }
 }
-@media (prefers-reduced-motion: reduce) { .compareChip { transition: none; } }
+
+/* Touch-and-hold and compare on touch screens (prompt M5, PackageCard useHold / select; below 1024px only).
+   - No phone touch-and-hold menu, text selection or image saving on a card.
+   - Held: the card presses in a little; when compare starts it lifts (1.03) above the dimmed page (Results HoldLayer,
+     --z-sheet) and a yellow line draws itself once around its edge (500ms), then fades.
+   - Compare on: the whole card is the control; a selected card has a 2px yellow ring and a tick on its photo. */
+.tick, .ring { display: none; }
+@media (max-width: 1023.98px) {
+  .card { transition: transform .25s var(--ease-standard), box-shadow .2s; }
+  .pressed { transform: scale(.985); transition-duration: .45s; }
+  .lifted { z-index: calc(var(--z-sheet) + 1); transform: scale(1.03); box-shadow: 0 26px 50px -22px rgb(10 20 30 / .55); }
+  .selecting { cursor: pointer; }
+  .selected { box-shadow: 0 0 0 2px var(--compare-ring, #F5B400), var(--shadow-card); }
+  .tick {
+    position: absolute; left: 10px; top: 10px; z-index: 4; display: grid; place-items: center; width: 30px; height: 30px;
+    border-radius: 50%; background: var(--compare-ring, #F5B400); color: rgb(var(--ink-900-rgb)); box-shadow: 0 4px 12px rgb(0 0 0 / .22);
+  }
+  .media:has(.tick) .badge { top: 48px; }
+  .ring { display: block; position: absolute; inset: -3px; z-index: 5; width: calc(100% + 6px); height: calc(100% + 6px); overflow: visible; pointer-events: none; animation: ringFade .4s 1.1s both; }
+  .ring rect {
+    x: 1.5px; y: 1.5px; width: calc(100% - 3px); height: calc(100% - 3px); rx: calc(var(--m-radius, 16px) + 3px);
+    fill: none; stroke: var(--compare-ring, #F5B400); stroke-width: 3px; stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: ringDraw .5s var(--ease-standard) forwards;
+  }
+}
+@media (max-width: 1023.98px) and (hover: none) {
+  .card { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  .card img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+}
+@keyframes ringDraw { to { stroke-dashoffset: 0; } }
+@keyframes ringFade { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pressed, .lifted { transform: none; }
+  .ring rect { animation: none; stroke-dashoffset: 0; }
+}

@@ -56,6 +56,9 @@ function useAutoHide(bar: React.RefObject<HTMLDivElement | null>, on: boolean) {
       if (h) el.dataset.tucked = '';
       else delete el.dataset.tucked;
       el.inert = h;
+      // Others that stack on the bar (the compare bar, listing.module.css) follow it down and up.
+      if (h) document.documentElement.dataset.quoteBar = 'tucked';
+      else delete document.documentElement.dataset.quoteBar;
     };
     let lastY = window.scrollY;
     let down = 0;
@@ -107,6 +110,7 @@ function useAutoHide(bar: React.RefObject<HTMLDivElement | null>, on: boolean) {
     el.addEventListener('touchend', end, { passive: true });
     el.addEventListener('touchcancel', end, { passive: true });
     return () => {
+      delete document.documentElement.dataset.quoteBar;
       window.removeEventListener('scroll', onScroll);
       el.removeEventListener('touchstart', start);
       el.removeEventListener('touchmove', move);

@@ -2,19 +2,19 @@
 
 import Image from '@/components/ui/Image';
 import { useNearScreen } from '@/hooks/useNearScreen';
-import Link from 'next/link';
 import { CheckCircle2, ChevronDown, LayoutGrid, List, X } from 'lucide-react';
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { STYLE_LABELS } from '@/data/destinations/styles';
-import type { InclusionKey, Package, TripStyle } from '@/data/destinations/types';
+import type { TripStyle } from '@/data/destinations/types';
 import { track } from '@/lib/analytics';
 import { checkContact, sendLead } from '@/lib/enquiry';
-import { durationLabel, filterPackages, fromPrice, inr, packageHref, SORTS, styleCounts, type SortId } from '@/lib/trips';
+import { filterPackages, SORTS, styleCounts, type SortId } from '@/lib/trips';
 import { useDest } from '../DestinationContext';
-import { INCLUSION_META, PackageCard } from '../PackageCard';
+import { PackageCard } from '../PackageCard';
 import { ContactFields, EMPTY_CONTACT, type Contact } from '../ui/ContactFields';
 import { Dialog } from '../ui/Dialog';
 import { BuildYourOwnCard } from './BuildYourOwnCard';
+import { buzz, CompareTray, HoldLayer, MAX_COMPARE, UndoToast, useTouchCompare } from './Compare';
 import { useEdgeFades } from './EdgeFades';
 import { ActiveChips, FilterBar, MobileFilters, type Category } from './Filters';
 import { useListing } from './ListingState';
@@ -22,6 +22,7 @@ import u from '../ui/ui.module.css';
 import s from './listing.module.css';
 
 const FIRST_PAGE = 12;
+const TIP_KEY = 'av:compare-tip-seen';
 const PAGE = 9;
 
 /**
@@ -95,82 +96,6 @@ function LeadStrip({ remaining }: { remaining: number }) {
   );
 }
 
-function CompareModal({ items, open, onClose }: { items: Package[]; open: boolean; onClose: () => void }) {
-  const { config, img } = useDest();
-  const rows: { label: string; cell: (p: Package) => React.ReactNode }[] = [
-    { label: 'Duration', cell: (p) => durationLabel(p) },
-    { label: 'Cities', cell: (p) => p.cities.map((c) => `${c.nights}N ${c.name}`).join(' · ') },
-    { label: 'Trip type', cell: (p) => (p.tripType ? p.tripType + (p.groupSize ? ` (${p.groupSize})` : '') : '–') },
-    { label: 'Hotels', cell: (p) => p.hotelsByTier[p.defaultTier]?.map((h) => `${h.name} ${h.stars}★`).join(', ') ?? '–' },
-    { label: 'Inclusions', cell: (p) => (Object.keys(INCLUSION_META) as InclusionKey[]).filter((k) => p.inclusions[k]).map((k) => INCLUSION_META[k].label).join(' · ') + (p.flightsIncluded ? ' · Flights included' : ' · Flights optional') },
-    { label: 'Price from', cell: (p) => <><strong>{inr(fromPrice(p))}</strong> per adult<br /><small>{p.taxes ? <>twin sharing · taxes {p.taxes}</> : 'twin sharing'}</small></> },
-  ];
-  return (
-    <Dialog open={open} onClose={onClose} title={`Compare ${items.length} ${config.name} trips`} size="xl">
-      <div className={s.compareScroll}>
-        <table className={s.compareTable}>
-          <thead>
-            <tr>
-              <th scope="col"><span className="sr-only">Detail</span></th>
-              {items.map((p) => {
-                const im = img(p.images[0]!);
-                return (
-                  <th key={p.slug} scope="col">
-                    <span className={s.compareThumb}><Image src={im.src} alt="" fill sizes="220px" /></span>
-                    <span className={s.compareName}>{p.title}</span>
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.label}>
-                <th scope="row">{r.label}</th>
-                {items.map((p) => <td key={p.slug}>{r.cell(p)}</td>)}
-              </tr>
-            ))}
-            <tr>
-              <th scope="row"><span className="sr-only">Open</span></th>
-              {items.map((p) => <td key={p.slug}><Link href={packageHref(p)} className={`${u.btn} ${u.btnPrimary} ${u.btnSm}`}>View trip</Link></td>)}
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </Dialog>
-  );
-}
-
-function CompareTray() {
-  const { compare, setCompare } = useListing();
-  const { packages, img } = useDest();
-  const [open, setOpen] = useState(false);
-  const items = compare.map((slug) => packages.find((p) => p.slug === slug)!).filter(Boolean);
-  if (!items.length) return null;
-  return (
-    <>
-      <div className={s.tray} role="region" aria-label="Compare trips">
-        <ul>
-          {items.map((p) => {
-            const im = img(p.images[0]!);
-            return (
-              <li key={p.slug}>
-                <span className={s.trayThumb}><Image src={im.src} alt="" fill sizes="56px" /></span>
-                <span className={s.trayName}>{p.title}</span>
-                <button type="button" aria-label={`Remove ${p.title} from compare`} onClick={() => setCompare(compare.filter((x) => x !== p.slug))}><X aria-hidden size={14} /></button>
-              </li>
-            );
-          })}
-        </ul>
-        <button type="button" className={`${u.btn} ${u.btnPrimary} ${u.btnSm}`} disabled={items.length < 2} onClick={() => { setOpen(true); track('compare_open', { count: items.length }); }}>
-          {items.length < 2 ? 'Pick 1 more' : `Compare (${items.length})`}
-        </button>
-      </div>
-      <CompareModal items={items} open={open} onClose={() => setOpen(false)} />
-    </>
-  );
-}
-
 export function Results() {
   const { filters, update, clearAll, compare, setCompare, openQuote } = useListing();
   const { config, packages } = useDest();
@@ -192,6 +117,42 @@ export function Results() {
   useEdgeFades(chipsRef);
   const [shown, setShown] = useState(FIRST_PAGE);
   const [compareMode, setCompareMode] = useState(false);
+  // Compare by touch below 1024px (prompt M5, Compare.tsx): touch-and-hold starts it, a tap selects; desktop keeps ticks.
+  const touch = useTouchCompare();
+  const [held, setHeld] = useState<{ slug: string; rect: DOMRect; n: number } | null>(null);
+  const [nudge, setNudge] = useState(0);
+  const [undo, setUndo] = useState<string[] | null>(null);
+  const toggleSelect = (slug: string) => {
+    if (compare.includes(slug)) { setCompare(compare.filter((x) => x !== slug)); return; }
+    if (compare.length >= MAX_COMPARE) { setNudge((n) => n + 1); buzz(30); return; }
+    setCompare([...compare, slug]);
+  };
+  const startHold = (slug: string, card: HTMLElement) => {
+    setCompareMode(true);
+    if (!compare.includes(slug)) {
+      if (compare.length >= MAX_COMPARE) setNudge((n) => n + 1);
+      else setCompare([...compare, slug]);
+    }
+    buzz(15);
+    setHeld({ slug, rect: card.getBoundingClientRect(), n: Date.now() });
+    try { localStorage.setItem(TIP_KEY, '1'); } catch { /* ignore */ }
+    setTip(false);
+  };
+  const closeCompare = () => {
+    if (compare.length) setUndo(compare);
+    setCompare([]);
+    setCompareMode(false);
+  };
+  // The one-time tip under the heading (touch screens): shown on the first visit only.
+  const [tip, setTip] = useState(false);
+  useEffect(() => {
+    if (!touch || packages.length < 2) return;
+    try {
+      if (localStorage.getItem(TIP_KEY)) return;
+      localStorage.setItem(TIP_KEY, '1');
+      setTip(true);
+    } catch { /* ignore */ }
+  }, [touch, packages.length]);
   const firstNew = useRef<number | null>(null);
   // Cards per row, so the inserted cards come at the end of a row (never leaving a card alone on its row).
   const [cols, setCols] = useState(1);
@@ -226,7 +187,10 @@ export function Results() {
       <div key={p.slug} data-card className={i >= FIRST_PAGE ? s.fadeIn : undefined}>
         <PackageCard
           pkg={p} view={filters.view} eager={near && i < 3} position={i + 1}
-          compare={compareMode ? { checked: compare.includes(p.slug), disabled: compare.length >= 3, onChange: (on) => setCompare(on ? [...compare, p.slug] : compare.filter((x) => x !== p.slug)) } : undefined}
+          compare={compareMode && !touch ? { checked: compare.includes(p.slug), disabled: compare.length >= 3, onChange: (on) => setCompare(on ? [...compare, p.slug] : compare.filter((x) => x !== p.slug)) } : undefined}
+          select={compareMode && touch ? { checked: compare.includes(p.slug), onToggle: () => toggleSelect(p.slug) } : undefined}
+          onHold={touch && packages.length > 1 ? (card) => startHold(p.slug, card) : undefined}
+          lifted={held?.slug === p.slug}
         />
       </div>,
     );
@@ -282,6 +246,12 @@ export function Results() {
           <span>{config.resultsHeading ? <>{`${config.resultsHeading.title} `}<em>{config.resultsHeading.accent}</em></> : themed ? <>{`All ${config.name} `}<em>trips</em></> : <>Choose your <em>journey</em></>}</span>
           <i className={u.orn} aria-hidden />
         </h2>
+        {tip && (
+          <p className={s.compareTip} role="note">
+            Tip: touch and hold a trip to compare
+            <button type="button" aria-label="Hide tip" onClick={() => setTip(false)}><X aria-hidden size={14} /></button>
+          </p>
+        )}
         <div className={s.toolbar}>
           <p className={s.count} aria-live="polite"><strong>{results.length}</strong> {results.length === 1 ? 'package' : 'packages'}</p>
           {packages.length > 1 && (
@@ -340,7 +310,13 @@ export function Results() {
           </button>
         </div>
       )}
-      <CompareTray />
+      <CompareTray
+        items={compare.map((slug) => packages.find((p) => p.slug === slug)!).filter(Boolean)}
+        onRemove={(slug) => setCompare(compare.filter((x) => x !== slug))}
+        onClose={closeCompare} nudge={nudge} touch={touch}
+      />
+      {held && <HoldLayer key={held.n} rect={held.rect} onDone={() => setHeld(null)} />}
+      {undo && <UndoToast onUndo={() => { setCompare(undo); setCompareMode(true); setUndo(null); }} onDone={() => setUndo(null)} />}
     </div>
   );
 }
