@@ -1,6 +1,13 @@
-/* Travel by theme on phones (PhoneThemes.tsx, 900px and narrower; mobile M3). Hidden from 901px, where the desktop
-   design shows. No text shadows; the only darkening is the soft shade behind the trip text and the slim bars, as the
-   desktop panels darken behind their text. */
+/* Travel by theme on phones and small tablets (PhoneThemes.tsx, 900px and narrower). Hidden from 901px, where the
+   desktop design shows unchanged. The desktop section made to fit a phone (owner-approved design):
+   1. a full-width photo block (54svh, 380–460px; up to 520px from 480px wide), no dark layer, gradient or text shadow;
+   2. the desktop heading pill, smaller, top centre;
+   3. one trip: its heading low in the photo (country, name, one slim white pill: places and "View trip →", no price);
+   4. two or three trips: upright strips (open 70 / 15 / 15, or 78 / 22);
+   5. the desktop curve (ThemeHorizon.module.css .hz: the same element and ellipse), at the same proportion of the width;
+   6. a slim pale panel: theme names with arrows, the counter, the trips line with the price and "See all →".
+   Sizes are for a 390px phone. Fonts as on desktop: Marcellus for the trip name and the phrase, the section's sans
+   (Be Vietnam Pro, --td-heading-font) for the rest. */
 
 .block {
   display: none;
@@ -8,13 +15,27 @@
 
 @media (max-width: 900px) {
   .block {
+    --serif: var(--font-marcellus), Georgia, serif;
+    --sans: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
     position: relative;
     display: block;
-    height: clamp(440px, 68svh, 600px);
+    color: #14263b;
+    font-family: var(--sans);
+    /* The curve: the desktop ellipse (150% of the width, the top of it showing) at a height of 14.14% of the width, so
+       it rises 3.6% of the width from the edges to the centre (about 14px at 390px), and lowered by 36% of its height
+       as on desktop. --over: how far it then reaches up into the photo at the centre. */
+    --curve-h: 14.14cqw;
+    --over: calc(var(--curve-h) * 0.64);
+  }
+
+  /* 1. The photo block. */
+  .photos {
+    position: relative;
+    height: clamp(380px, 54svh, 460px);
     overflow: hidden;
     background: #14211f;
     color: #fff;
-    font-family: var(--aj-sans), var(--font-body), system-ui, sans-serif;
+    container-type: inline-size;
   }
 
   .stage {
@@ -28,29 +49,19 @@
     background: #14211f;
   }
 
-  /* One photo per screen; swipes inside itself, never the page. */
-  .strip {
+  .one {
     position: absolute;
     inset: 0;
-    display: flex;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-  }
-
-  .slide {
-    position: relative;
     display: block;
-    flex: 0 0 100%;
-    height: 100%;
-    scroll-snap-align: start;
     color: #fff;
+    text-decoration: none;
     -webkit-touch-callout: none;
   }
 
-  .slide:focus-visible {
+  .one:focus-visible,
+  .hit:focus-visible {
     outline: 2px solid #fcb213;
-    outline-offset: -6px;
+    outline-offset: -4px;
   }
 
   .photo {
@@ -59,231 +70,490 @@
     overflow: hidden;
   }
 
-  /* The shade behind the trip text and the bottom row (the desktop panels darken behind their text too). */
-  .photo::after {
-    content: '';
+  /* 2. The heading pill: the desktop pill (dark glass, thin white border, the white chip and the phrase), smaller. One
+     line, never wider than the screen less 24px. */
+  .band {
     position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(to top, rgb(8 14 28 / 0.78) 0, rgb(8 14 28 / 0.5) 26%, rgb(8 14 28 / 0) 58%),
-      linear-gradient(to bottom, rgb(8 14 28 / 0.45) 0, rgb(8 14 28 / 0) 22%);
+    top: 14px;
+    left: 12px;
+    right: 12px;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
     pointer-events: none;
   }
 
-  /* Bottom-left: the country label, the trip name and the yellow pill, above the theme row. */
-  .text {
-    position: absolute;
-    left: var(--m-side, 16px);
-    right: var(--m-side, 16px);
-    bottom: calc(44px + 30px);
+  .pill {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    gap: 9px;
+    max-width: 100%;
+    margin: 0;
+    padding: 4px 13px 4px 4px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    background: var(--pill-bg, rgba(20, 30, 55, 0.38));
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    white-space: nowrap;
+    transition: background-color 0.6s ease;
   }
 
-  .label {
-    font-family: var(--td-heading-font), 'Be Vietnam Pro', system-ui, sans-serif;
-    font-size: 11px;
+  .chip {
+    flex: none;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--theme-dark);
+    font-family: var(--aj-sans), 'Segoe UI', system-ui, sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: color 0.6s ease;
+  }
+
+  .phrase {
+    min-width: 0;
+    font-family: var(--serif);
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  .who {
+    color: var(--theme-light);
+  }
+
+  /* 3. The trip heading, low in the photo: its pill's foot 52px above the photo block's foot (and always 17px clear of
+     the curve, which reaches higher on wide screens), 12px from the sides, everything centred. */
+  .head {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: max(52px, calc(var(--over) + 17px));
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    pointer-events: none;
+  }
+
+  .country {
+    font-size: 10.5px;
     font-weight: 600;
     line-height: 1.3;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
     color: #ffd27a;
   }
 
   .title {
     display: -webkit-box;
-    margin-top: 6px;
-    max-width: 30ch;
+    max-width: 100%;
+    margin-top: 7px;
     overflow: hidden;
-    font-family: var(--font-marcellus), Georgia, serif;
-    font-size: 19px;
-    font-weight: 400;
-    line-height: 1.25;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
     -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-wrap: balance;
+    color: #fff;
   }
 
-  /* The desktop hover pill (panel.module.css .risePill), always shown here, a little more compact. */
-  .pill {
-    gap: 10px;
-    margin-top: 12px;
-    padding: 6px 6px 6px 16px;
-  }
-
-  .pill > span:last-child {
-    padding: 8px 14px;
-  }
-
-  .dots {
-    position: absolute;
-    right: var(--m-side, 16px);
-    bottom: calc(44px + 36px);
+  /* One slim white pill on one line: the places (cut with "…" when long) and "View trip →" (always whole). */
+  .tripPill {
     display: flex;
-    gap: 6px;
+    align-items: center;
+    max-width: 100%;
+    margin-top: 12px;
+    padding: 5px 6px 5px 16px;
+    border-radius: 999px;
+    background: #fff;
+    white-space: nowrap;
+  }
+
+  .places {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: #14263b;
+  }
+
+  .view {
+    position: relative;
+    flex: none;
+    margin-left: 12px;
+    padding: 7px 10px 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--theme-on-white, var(--theme-accent));
+  }
+
+  /* The thin upright line between the places and "View trip →". */
+  .view::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1px;
+    height: 16px;
+    background: #e3ded5;
+    transform: translateY(-50%);
+  }
+
+  /* A theme with no trips: the words the desktop shows (the theme's name and "See all trips →"), no pill. */
+  .plain {
+    margin-top: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+  }
+
+  /* 4. Two or three trips: upright strips, 2px apart in the panel colour. Each photo keeps the block's full width,
+     centred in its strip, so a strip only shows more or less of it. One width transition, 600ms. */
+  .strips {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: 2px;
+    background: var(--theme-tint);
+  }
+
+  .strip {
+    position: relative;
+    flex: 15 1 0;
+    min-width: 0;
+    overflow: hidden;
+    transition: flex-grow 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .strips[data-n='3'] .strip[data-open] {
+    flex-grow: 70;
+  }
+
+  .strips[data-n='2'] .strip {
+    flex-grow: 22;
+  }
+
+  .strips[data-n='2'] .strip[data-open] {
+    flex-grow: 78;
+  }
+
+  .stripPhoto {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100cqw;
+    transform: translateX(-50%);
+  }
+
+  /* The whole strip is the one thing to tap: the trip's link when open, the button that opens it when narrow. */
+  .hit {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A narrow strip's country, upright, reading from bottom to top, its lower end 64px above the block's foot. */
+  .upright {
+    position: absolute;
+    left: 50%;
+    bottom: max(64px, calc(var(--over) + 29px));
+    z-index: 5;
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #ffd27a;
     pointer-events: none;
   }
 
-  .dots span {
-    width: 6px;
-    height: 6px;
-    border-radius: 99px;
-    background: rgb(255 255 255 / 0.55);
-    transition: width 0.3s, background-color 0.3s;
+  .strip[data-open] .upright {
+    visibility: hidden;
   }
 
-  .dots .dotOn {
-    width: 16px;
-    background: #fff;
+  /* The open strip's heading, a little smaller, as wide as the open strip less 12px each side (fixed, so it does not
+     re-wrap while the strip widens). It fades in 150ms after the strip starts opening; the others hide at once. */
+  .strip .head {
+    left: 50%;
+    right: auto;
+    width: calc((100cqw - 4px) * 0.7 - 24px);
+    transform: translateX(-50%);
+    opacity: 0;
   }
 
-  /* Top row: the small pill and the theme line at the left, "See all" at the right. */
-  .top {
+  .strips[data-n='2'] .strip .head {
+    width: calc((100cqw - 2px) * 0.78 - 24px);
+  }
+
+  .strip[data-open] .head {
+    opacity: 1;
+    transition: opacity 300ms ease 150ms;
+  }
+
+  .small .title {
+    font-size: 18.5px;
+  }
+
+  .small .places {
+    font-size: 10.5px;
+  }
+
+  .small .view {
+    font-size: 11.5px;
+  }
+
+  .small .tripPill {
+    padding-left: 12px;
+  }
+
+  /* 5. The desktop curve (.hz: a 150%-wide ellipse in the panel's colour), at the photo block's foot; no shadow. */
+  .block .curve {
+    display: block;
+    left: -25%;
+    right: -25%;
+    bottom: calc(var(--curve-h) * -0.36);
+    z-index: 4;
+    height: var(--curve-h);
+    box-shadow: none;
+    pointer-events: none;
+    transition: background-color 0.6s ease;
+  }
+
+  /* 6. The pale panel under the curve: about 110px. */
+  /* Above the photo block's raised layers, so the controls' 44px tap areas (which reach a little up past the
+     panel's top) are theirs. */
+  .panel {
+    position: relative;
+    z-index: 7;
+    padding: 6px 16px 16px;
+    background: var(--theme-tint);
+    transition: background-color 0.6s ease;
+  }
+
+  .panelIn {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* Row 1: arrow, previous name, the current name (underlined, theme colour), next name, arrow; 14px apart. Each has a
+     44 × 44px tap area that does not show. */
+  .names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+
+  .names[data-names='1'] .side {
+    display: none;
+  }
+
+  .arrow {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #14263b;
+    cursor: pointer;
+  }
+
+  .arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .prev svg {
+    rotate: 180deg;
+  }
+
+  /* 44 × 44 to tap, reaching outward (away from the names): 21px out, 5px in, so it never overlaps a name's. */
+  .arrow::before {
+    content: '';
     position: absolute;
-    top: 14px;
-    left: var(--m-side, 16px);
-    right: var(--m-side, 16px);
-    z-index: 2;
+    inset: -13px -21px -13px -5px;
+  }
+
+  .prev::before {
+    inset: -13px -5px -13px -21px;
+  }
+
+  .side {
+    position: relative;
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #7c8691;
+    cursor: pointer;
+  }
+
+  .side::before {
+    content: '';
+    position: absolute;
+    inset: -14px -8px;
+  }
+
+  .arrow:focus-visible,
+  .side:focus-visible,
+  .seeAll:focus-visible {
+    outline: 2px solid #fcb213;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .current {
+    flex: none;
+    padding-bottom: 2px;
+    border-bottom: 2px solid var(--theme-on-tint, var(--theme-accent));
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--theme-on-tint, var(--theme-accent));
+    transition: color 0.6s ease, border-color 0.6s ease;
+  }
+
+  /* Row 2: "01 / 09". */
+  .count {
+    margin: 6px 0 0;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    color: #8a939d;
+  }
+
+  .count b {
+    font-weight: 600;
+    color: #14263b;
+  }
+
+  /* Row 3: the trips line with the lowest price, and "See all →". */
+  .foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    pointer-events: none;
-  }
-
-  .heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-    min-width: 0;
-    margin: 0;
-  }
-
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    height: 26px;
-    padding: 0 10px;
-    border-radius: 999px;
-    background: #fff;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--theme-dark, #052943);
+    margin-top: 10px;
   }
 
   .line {
-    font-family: var(--font-marcellus), Georgia, serif;
-    font-size: 15px;
-    line-height: 1.25;
-    color: #fff;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: #5a6672;
   }
 
-  .who {
-    color: var(--theme-light, #ffd27a);
+  .line strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--theme-on-tint, var(--theme-accent));
+    transition: color 0.6s ease;
   }
 
   .seeAll {
     position: relative;
     flex: none;
-    font-size: 13.5px;
-    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--theme-btn, var(--theme-accent));
     color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    pointer-events: auto;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.6s ease;
   }
 
-  .seeAll::after {
+  /* 44px tall to tap. */
+  .seeAll::before {
     content: '';
     position: absolute;
-    inset: -13px -10px;
+    inset: -8px 0;
   }
+}
 
-  .seeAll:focus-visible {
-    outline: 2px solid #fcb213;
-    outline-offset: 3px;
-    border-radius: 3px;
+/* From 480px: the photo block may be taller. */
+@media (min-width: 480px) and (max-width: 900px) {
+  .photos {
+    height: clamp(380px, 54svh, 520px);
   }
+}
 
-  /* The theme chooser: one slim row along the bottom edge, the names as plain words; the chosen one underlined in
-     yellow; fades on the sides where more names are hidden. */
-  .row {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 2;
-    display: flex;
-    gap: 22px;
-    height: 44px;
-    padding-inline: var(--m-side, 16px);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    background: rgb(8 14 28 / 0.55);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+/* 320–344px: the trip name 19px. Narrow phones: the heading's phrase 13px, so the pill stays on one line. */
+@media (max-width: 344.98px) {
+  .title {
+    font-size: 19px;
   }
-
-  .row[data-more-end] {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+@media (max-width: 374.98px) {
+  .phrase {
+    font-size: 13px;
   }
-
-  .row[data-more-start] {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 40px);
-    mask-image: linear-gradient(to right, transparent, #000 40px);
+}
+/* Old folds (under 320px): the chip a little tighter and the phrase 12px, so the pill still fits on one line. */
+@media (max-width: 319.98px) {
+  .pill {
+    gap: 6px;
+    padding-right: 10px;
   }
-
-  .row[data-more-start][data-more-end] {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
-    mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  .chip {
+    padding: 6px 7px;
+    letter-spacing: 0.1em;
   }
-
-  .name {
-    position: relative;
-    flex: none;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    white-space: nowrap;
-    color: rgb(255 255 255 / 0.75);
-    cursor: pointer;
-  }
-
-  .name[aria-pressed='true'] {
-    font-weight: 600;
-    color: #fff;
-  }
-
-  .name[aria-pressed='true']::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 7px;
-    height: 2px;
-    border-radius: 2px;
-    background: #feb112;
-  }
-
-  .name:focus-visible {
-    outline: 2px solid #fcb213;
-    outline-offset: -4px;
-    border-radius: 4px;
+  .phrase {
+    font-size: 12px;
   }
 }
 
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
-  .dots span {
+  .strip,
+  .strip[data-open] .head,
+  .pill,
+  .chip,
+  .curve,
+  .panel,
+  .current,
+  .line strong,
+  .seeAll {
     transition: none;
   }
 }

@@ -1,0 +1,84 @@
+/* The hero search capsule below 1024px (HeroSearch.tsx), in the manner of the floating glass search bar of iOS Safari.
+   Same place, size, words and action as before; only the look and the touch feel.
+   - A full capsule, 46px high. Glass: the photo behind blurred (18px) and a little richer (saturation 160%), under a
+     very light neutral tint so the white words stay readable on bright photos (clouds, a glass roof).
+   - Light: a thin light edge all round, a faint bright line along the top inside edge and a fainter one along the
+     bottom, and one soft wide shadow under it. No text shadow.
+   - Touch: pressed it shrinks to 97% at once and springs back on release (data-pressed, set from pointer events).
+   - Scroll: --leave (0 to 1, set from the page scroll while the hero leaves the screen) eases it to 95% and a little
+     lighter; it comes back on scrolling up. `scale` (scroll, inline) and `transform` (press) are separate, so they combine.
+   - No backdrop blur in the browser: a plain translucent white capsule with dark words.
+   - Reduced motion: no press, scroll or grow effects. */
+.capsule {
+  --leave: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: left;
+  background: rgba(58, 66, 76, 0.22);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.16),
+    0 14px 34px -12px rgba(8, 14, 24, 0.42);
+  /* No transform at rest (one would make the browser composite the capsule as its own layer, which changes how other
+     text on the page is drawn); the scroll scale is set inline only while scrolled (HeroSearch). */
+  opacity: calc(1 - 0.22 * var(--leave));
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.capsule[data-pressed] {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+  transition-timing-function: ease-out;
+}
+/* 44px+ tap area. */
+.capsule::before {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+.capsule svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.capsule:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+/* Desktop has its own search bar (this rule, not Tailwind's lg:hidden, wins over the display above). */
+@media (min-width: 1024px) {
+  .capsule {
+    display: none;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .capsule {
+    background: rgba(255, 255, 255, 0.86);
+    color: #14263b;
+  }
+  .capsule:focus-visible {
+    outline-color: #14263b;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .capsule {
+    opacity: 1;
+    transition: none;
+  }
+  .capsule[data-pressed] {
+    transform: none;
+  }
+}

@@ -1,22 +1,26 @@
-/* Phone search sheet (MobileSearchSheet.tsx). A transition rather than a keyframe animation, so a sheet reopened
-   while it is still sliding out turns around from where it is instead of jumping. Transform only.
-   Opening: 250ms, the site's ease-out curve (as the old .animate-sheet). Closing: the same 250ms reversed, with the
-   matching ease-in curve (--ease-exit). */
+/* Phone search screen (MobileSearchSheet.tsx). It sits exactly over the visible part of the screen (its top, left,
+   width and height are set from window.visualViewport), so it never reaches under the on-screen keyboard.
+   The white screen is its own layer (.layer), which the component grows out of the search capsule with the Web
+   Animations API (transform, plus the corner radius so it starts as the capsule); the content fades in over it. */
 .sheet {
-  transform: translateY(100%);
-  transition: transform 250ms var(--ease-exit);
-  will-change: transform;
+  isolation: isolate;
 }
-.shown {
-  transform: translateY(0);
-  transition-timing-function: var(--ease-standard);
+.layer {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: 0 0;
 }
-/* Sliding out: nothing on the sheet reacts to taps, so a second tap on ✕ can't act. The sheet itself still catches
-   them, so they don't fall through to whatever is under it either (e.g. the header's menu button). */
+/* The button's bottom space: the phone's home bar area, except with the keyboard up (the button then sits right on
+   the keyboard). */
+.foot {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
+.sheet[data-keyboard] .foot {
+  padding-bottom: 0.75rem;
+}
+/* Closing: nothing on the screen reacts to taps, so a second tap on ✕ can't act. The screen itself still catches them,
+   so they don't fall through to whatever is under it either (e.g. the header's menu button). */
 .closing * {
   pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sheet { transition: none; }
 }

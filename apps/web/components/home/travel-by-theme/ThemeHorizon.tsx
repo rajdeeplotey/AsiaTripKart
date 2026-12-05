@@ -49,10 +49,27 @@ const COLOURS: Record<string, Colours> = {
   cruise: { tint: '#E6F1F9', accent: '#1B6CA8', light: '#BFE0FA', dark: '#114B76', strongPill: true },
 };
 const FALLBACK = COLOURS.honeymoon!;
-/** A theme's colours as the CSS variables the section uses (also for the phone block, PhoneThemes). */
+/**
+ * The phone block's small theme-coloured text (PhoneThemes): the accent where it reads at 4.5:1 or more, else a darker
+ * shade of the same theme. On white ("View trip →" in the trip pill): Family 3.68 and Luxury 3.65 take their button
+ * shade. On the pale tint (the current theme name and the price in the panel): Honeymoon 4.23 takes its dark shade,
+ * Family 3.41 and Luxury 3.13 their button shade.
+ */
+const ON_WHITE: Record<string, string> = { family: '#B44F08', luxury: '#8A6618' };
+const ON_TINT: Record<string, string> = { honeymoon: '#8E2747', family: '#B44F08', luxury: '#8A6618' };
+/** A theme's colours as the CSS variables the phone block uses (PhoneThemes). */
 const themeVars = (slug: string) => {
   const col = COLOURS[slug] ?? FALLBACK;
-  return { '--theme-tint': col.tint, '--theme-accent': col.accent, '--theme-light': col.light, '--theme-dark': col.dark } as CSSProperties;
+  return {
+    '--theme-tint': col.tint,
+    '--theme-accent': col.accent,
+    '--theme-light': col.light,
+    '--theme-dark': col.dark,
+    '--theme-btn': col.btn ?? col.accent,
+    '--pill-bg': col.strongPill ? 'rgba(20, 30, 55, 0.55)' : 'rgba(20, 30, 55, 0.38)',
+    '--theme-on-white': ON_WHITE[slug] ?? col.accent,
+    '--theme-on-tint': ON_TINT[slug] ?? col.accent,
+  } as CSSProperties;
 };
 
 /** "Vietnam: Hanoi…" with the part before the colon in amber, as on the desktop panels. */

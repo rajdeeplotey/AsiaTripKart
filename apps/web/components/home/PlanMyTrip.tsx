@@ -59,9 +59,9 @@ export function PlanMyTrip() {
               fill
               // 90 is the highest quality next.config.ts allows (images.qualities); 95 would need a config change.
               quality={90}
-              // Shown at the picture area's height × 2.25 (cropped on the right): ~610px wide on phones, ~1030–1080px on
-              // tablets, ~900–930px on desktop.
-              sizes="(max-width: 640px) 640px, (max-width: 1099px) 1080px, 940px"
+              // Below 1024px the whole picture across the card (card width, about the screen's); from 1024px shown at the
+              // picture area's height × 2.25 (cropped on the right): ~1030–1080px up to 1099px, ~900–930px from 1100px.
+              sizes="(max-width: 1023.98px) 100vw, (max-width: 1099px) 1080px, 940px"
               loading="lazy"
             />
           </div>
@@ -114,11 +114,18 @@ export function PlanMyTrip() {
                         <fieldset aria-label="Trip style">
                           <legend className={s.srOnly}>Trip style</legend>
                           <div className={s.chips}>
-                            {STYLES.map(([t, icon]) => (
-                              <label key={t} className={s.chip}>
-                                <input type="radio" name="style" value={t} />
-                                <span>{icon}{t}</span>
-                              </label>
+                            {/* Two rows below 1024px (Honeymoon, Family, Friends; then Solo, Corporate / MICE); from 1024px
+                                the rows are not boxes (display: contents), so the chips flow in one wrapping line as before. */}
+                            {[STYLES.slice(0, 3), STYLES.slice(3)].map((row) => (
+                              <div key={row[0]![0]} className={s.chipRow}>
+                                {row.map(([t, icon]) => (
+                                  <label key={t} className={s.chip}>
+                                    <input type="radio" name="style" value={t} />
+                                    {/* data-t: below 1024px the chip keeps room for its word in the chosen (bolder) weight. */}
+                                    <span>{icon}<span className={s.chipText} data-t={t}>{t}</span></span>
+                                  </label>
+                                ))}
+                              </div>
                             ))}
                           </div>
                         </fieldset>

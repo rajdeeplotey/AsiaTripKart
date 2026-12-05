@@ -3,7 +3,7 @@
 import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { Bus, Check, Hotel, MapPin, StickyNote, Utensils, X } from 'lucide-react';
-import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ItineraryDay, Meal, Tier } from '@/data/destinations/types';
 import { useDest } from '@/components/destination/DestinationContext';
 import { useDetail } from '@/components/destination/detail/DetailState';
@@ -210,8 +210,8 @@ export function TripIncluded() {
 }
 
 /* ── Hotels & prices ──────────────────────────────────────────────────── */
-function TierTabs({ idBase }: { idBase: string }) {
-  const { pkg, tier, setTier } = useDetail();
+function TierTabs({ idBase, setTier }: { idBase: string; setTier: (t: Tier) => void }) {
+  const { pkg, tier } = useDetail();
   const tiers = tiersOf(pkg);
   if (tiers.length < 2) return null;
   const onKey = (e: React.KeyboardEvent, i: number) => {
@@ -220,7 +220,8 @@ function TierTabs({ idBase }: { idBase: string }) {
     e.preventDefault();
     const next = tiers[(i + d + tiers.length) % tiers.length]!;
     setTier(next);
-    document.getElementById(`${idBase}-tab-${next}`)?.focus();
+    // Focus never scrolls the page (the tabs are on screen; a tab row may only scroll sideways in itself).
+    document.getElementById(`${idBase}-tab-${next}`)?.focus({ preventScroll: true });
   };
   return (
     // --n / --i: below 1024px the tabs are equal and one 2px line slides under the chosen one (trip.module.css .tierLine).
@@ -276,8 +277,8 @@ export function PriceLines({ quote, choices, discountPct }: { quote: TripQuote; 
 }
 
 /** The price calculator (its fields and rules as before), on the shared choices; its button opens the booking flow. */
-function TripCalculator() {
-  const { pkg, tier, setTier } = useDetail();
+function TripCalculator({ setTier }: { setTier: (t: Tier) => void }) {
+  const { pkg, tier } = useDetail();
   const { choices, setChoices, bookUrl, quote } = useTrip();
   const id = useId();
   const tiers = tiersOf(pkg);
@@ -364,8 +365,34 @@ function TierPanel({ tier }: { tier: Tier }) {
 const PUSH_MS = 280;
 
 export function TripHotels() {
-  const { pkg, tier, setTier } = useDetail();
+  const { pkg, tier, setTier: pickTier } = useDetail();
   const idBase = useId();
+  // Below 1024px, choosing a category never moves the heading, the tabs or anything above them. A category change also
+  // changes text ABOVE this section (the open itinerary day names that category's hotel, which may wrap to one more
+  // line), and the browser's scroll anchoring did not always make up for it (its anchor could be in the hotel list that
+  // is replaced), so the page jumped. So: the heading's place on screen is noted just before the change and put back
+  // right after layout (and once more on the next frame), and scroll anchoring is off for the changing box (CSS).
+  const headRef = useRef<HTMLHeadingElement>(null);
+  const holdAt = useRef<number | null>(null);
+  const setTier = useCallback((x: Tier) => {
+    const h = headRef.current;
+    holdAt.current = h && window.matchMedia('(max-width: 1023.98px)').matches ? h.getBoundingClientRect().top : null;
+    pickTier(x);
+  }, [pickTier]);
+  useLayoutEffect(() => {
+    const at = holdAt.current;
+    holdAt.current = null;
+    if (at === null) return;
+    const keep = () => {
+      const h = headRef.current;
+      if (!h) return;
+      const d = h.getBoundingClientRect().top - at;
+      if (Math.abs(d) > 0.1) window.scrollBy({ top: d, behavior: 'instant' });
+    };
+    keep();
+    const raf = requestAnimationFrame(keep);
+    return () => cancelAnimationFrame(raf);
+  }, [tier]);
   const tiers = tiersOf(pkg);
   const multi = tiers.length > 1;
   // Below 1024px a new category PUSHES in (prompt M5): the old hotels move out to the left as the new ones come in from
@@ -400,8 +427,8 @@ export function TripHotels() {
     <section id="hotels" className={t.section} aria-labelledby="hotels-title">
       {/* The section's earlier id, kept so #prices links (shared links) still land here. */}
       <span id="prices" className={t.anchor} aria-hidden />
-      <h2 id="hotels-title" className={`${t.h2} ${t.hd}`}>Hotels &amp; prices</h2>
-      <TierTabs idBase={idBase} />
+      <h2 ref={headRef} id="hotels-title" className={`${t.h2} ${t.hd}`}>Hotels &amp; prices</h2>
+      <TierTabs idBase={idBase} setTier={setTier} />
       <div
         id={`${idBase}-panel`} role={multi ? 'tabpanel' : undefined} aria-labelledby={multi ? `${idBase}-tab-${tier}` : undefined}
         className={`${t.box} ${t.hpBox}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
@@ -413,7 +440,7 @@ export function TripHotels() {
         <div key={`in-${tier}`} className={`${t.hp}${out ? ` ${t.pushIn}` : ''}`}><TierPanel tier={tier} /></div>
       </div>
       <p className={t.small}>Hotels are subject to availability; a similar category may be provided. Photos show the destination, not the hotel.</p>
-      <TripCalculator />
+      <TripCalculator setTier={setTier} />
     </section>
   );
 }

@@ -228,7 +228,7 @@
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; cursor: pointer; }
 .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.chip span {
+.chip > span {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -242,9 +242,9 @@
   font-weight: 500;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-@media (min-width: 900px) { .chip span { min-height: 38px; } }
+@media (min-width: 900px) { .chip > span { min-height: 38px; } }
 .chip svg { width: 15px; height: 15px; flex: none; color: var(--wp-navy); }
-.chip:hover span { border-color: #a9b1ba; }
+.chip:hover > span { border-color: #a9b1ba; }
 .chip input:checked + span { background: var(--wp-blue); border-color: var(--wp-navy); color: var(--wp-navy); font-weight: 600; }
 .chip input:focus-visible + span { outline: 3px solid var(--wp-navy); outline-offset: 2px; }
 
@@ -319,26 +319,11 @@
 
 /* ── Free itinerary form on phones (below 768px, mobile M3) ──
    Fits one visible screen at every step (393 × 852 and 360 × 740, header and tab bar showing).
-   - The picture: a band about 110px tall showing only "PLAN MY TRIP" and "Free itinerary from a local expert" (the
-     image file's y 29–66.5%), scaled so the lettering (its left 51%) fits the card; "Tell us your dream trip…" (from
-     y 72%) stays below the band, cropped by positioning only (the file is unchanged). With the image W wide:
-     its height is W / 2.25, W = (card − 12px) / 0.51, the band is 0.395 of its height, and it starts 0.27 down.
-   - The form's curved top overlaps the band by 6px only, so it never touches the lettering.
-   - Steps: 28px circles, 12.5px labels. Trip styles: a tidy grid of equal 40px choices (three, then two).
+   - The picture: the whole image, uncropped (see "below 1024px" further down).
+   - The form's curved top overlaps the picture by 6px only, so it never touches the lettering.
+   - Steps: 28px circles, 12.5px labels. Trip styles: two tidy rows (see "below 1024px").
    - Two fields a row in steps 2 and 3; Back and Continue (46px) side by side. */
 @media (max-width: 767.98px) {
-  .plan { container-type: inline-size; }
-  .photo { height: calc((100cqw - 12px) * 0.3442 + 6px); }
-  .photo img {
-    inset: auto !important;
-    top: calc((100cqw - 12px) * -0.2353) !important;
-    left: 0 !important;
-    width: calc((100cqw - 12px) * 1.9608) !important;
-    height: calc((100cqw - 12px) * 0.8715) !important;
-    max-width: none;
-    object-fit: cover;
-    object-position: left top;
-  }
   .form {
     margin-top: -6px;
     padding: 20px var(--m-card-pad, 16px) 16px;
@@ -351,30 +336,53 @@
   .twoCol { grid-template-columns: 1fr 1fr; gap: 10px 12px; }
   .label { font-size: 12.5px; }
   .input { margin-top: 4px; }
-  .chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-  .chip { grid-column: span 2; }
-  .chip:nth-child(n + 4) { grid-column: span 3; }
-  .chip span {
-    position: relative;
-    justify-content: center;
-    width: 100%;
-    gap: 5px;
-    min-height: 40px;
-    padding: 0 4px;
-    font-size: 13.5px;
-    white-space: nowrap;
-  }
-  /* 40px to look at, 44px to tap (the 8px gaps hold the extra). */
-  .chip span::before { content: ''; position: absolute; inset: -2px 0; }
   .actions { flex-direction: row; align-items: center; gap: 12px; margin-top: 16px; }
   .actions > span:empty { display: none; }
   .back { flex: none; padding-inline: 4px; }
   .submit { flex: 1; width: auto; min-height: 46px; }
   .consent { font-size: 12.5px; }
 }
-@media (max-width: 374.98px) {
-  /* Below 375px the icon gives way, so each word fits its equal box at 13.5px. */
-  .chip span svg { display: none; }
+/* ── Free itinerary card below 1024px (phones and tablets) ──
+   The picture (public/optimized/free.jpg, 1881 × 836) has the card's words lettered into it, and the project has no
+   copy of the photo without them, so it is shown whole: full card width at its own proportions (2.25 : 1), never
+   zoomed or cropped; its lettering stays inside the picture, clear of every edge. (The words are also on the page as
+   visually hidden text.) The form's curved top and amber rim are unchanged. */
+@media (max-width: 1023.98px) {
+  .photo { height: auto; aspect-ratio: 1881 / 836; }
+  .photo img { object-fit: cover; object-position: center; }
+}
+/* The trip styles: two rows that line up with the input's edges (Honeymoon, Family, Friends; Solo, Corporate / MICE).
+   Each choice is as wide as its words (in the chosen, bolder weight, so choosing one never shifts the row) plus an
+   equal share of the row's spare space; 40px tall (44px to tap: the 8px gaps hold the rest), 12px inside on each side,
+   15px icon, 6px gap, 13.5px text, centred. Where row 1 does not fit (it needs 327.4px: the fields under 328px, so screens under about 392px), two equal columns:
+   Honeymoon | Family, Friends | Solo, then Corporate / MICE across. From 1024px the rows are not boxes. */
+.chipRow { display: contents; }
+@media (max-width: 1023.98px) {
+  .fields { container: pmt-fields / inline-size; }
+  .chips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .chipRow { display: flex; gap: 8px; }
+  .chip { flex: 1 0 auto; }
+  .chip > span {
+    position: relative;
+    justify-content: center;
+    width: 100%;
+    gap: 6px;
+    min-height: 40px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+  .chip svg { width: 15px; height: 15px; }
+  /* 40px to look at, 44px to tap (the 8px gaps hold the extra). */
+  .chip > span::before { content: ''; position: absolute; inset: -2px 0; }
+  .chipText { display: inline-flex; flex-direction: column; }
+  .chipText::after { content: attr(data-t); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+}
+@container pmt-fields (max-width: 327.98px) {
+  .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chipRow { display: contents; }
+  .chipRow:last-child > .chip:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 767.98px) {
   /* Dates & budget: the month and the budget each take a full row (their values are long), nights and travellers

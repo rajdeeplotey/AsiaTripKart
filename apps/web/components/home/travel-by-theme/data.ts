@@ -18,8 +18,10 @@ const withBlur = (img: Img): Img => ({ ...img, blur: (BLUR as Record<string, str
  */
 export type Img = { src: string; alt: string; focus?: string; focal?: Focal; quality?: number; sizes?: string; clear?: boolean; blur?: string };
 /** place: the trip's destination ("Thailand", "Bali"), the label above its name on the panel. name: the name as shown
- *  there, without a leading "<place>:" (the label carries it); title stays the package's own name. */
-export type TripView = { slug: string; title: string; name: string; place: string; price: string; href: string; img: Img };
+ *  there, without a leading "<place>:" (the label carries it); title stays the package's own name. places: the cities of
+ *  the package's route, in order (the route the package cards print; the phone layout shows the first three). nights:
+ *  the trip's length, shown on phones in place of the places when a trip has none. */
+export type TripView = { slug: string; title: string; name: string; place: string; price: string; href: string; img: Img; places: string[]; nights: number };
 
 /** A package's destination by name: the destination page whose catalogue country it is ("Bali Indonesia" → "Bali"),
  *  else the package's own country ("Thailand"). */
@@ -107,6 +109,8 @@ export function themeViews(): ThemeView[] {
           name: withoutPlace(p.title, place),
           place,
           price: formatINR(p.price),
+          places: p.route.map((r) => r.city).filter(Boolean),
+          nights: p.nights,
           // No package pages exist yet: the listing filtered to this one trip.
           href: `/tour-packages?q=${encodeURIComponent(p.title)}`,
           // Under Honeymoon, the owner's honeymoon photo for the trip; else this category's own photo of the trip

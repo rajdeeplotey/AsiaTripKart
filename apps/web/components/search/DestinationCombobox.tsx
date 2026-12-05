@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart, MapPin } from 'lucide-react';
+import { Heart, MapPin, Search } from 'lucide-react';
 import { forwardRef, useEffect, useId, useState } from 'react';
 import { packagesLabel, type DestinationSuggestion, type DestinationType } from '@/lib/search-types';
 import { FIELD_LABEL, FIELD_VALUE, fieldClass, SearchPanel } from './SearchPanel';
@@ -185,16 +185,15 @@ export const DestinationCombobox = forwardRef<
   );
 
   if (inline) {
+    // The search screen (phones and tablets): the typing box stays at the top as a soft capsule with the hero capsule's
+    // magnifier; only the list under it scrolls (overscroll contained, so the page behind never moves).
     return (
-      <div>
-        <label className="flex min-h-14 cursor-text items-center gap-3 rounded-xl bg-[#F6F3EF] px-3.5 py-2.5 focus-within:shadow-[inset_0_0_0_2px_#14110F]">
-          <MapPin aria-hidden size={20} strokeWidth={2} className="shrink-0 text-[#C4401A]" />
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className={FIELD_LABEL}>Where to</span>
-            {input('text-[1rem] font-semibold text-[#14110F]', 'text-[1rem]')}
-          </span>
+      <div className="flex min-h-0 flex-1 flex-col">
+        <label className="flex h-[50px] shrink-0 cursor-text items-center gap-2.5 rounded-full bg-[#F2F0ED] px-4 shadow-[inset_0_0_0_1px_rgba(20,17,15,0.06)] focus-within:shadow-[inset_0_0_0_2px_#14110F]">
+          <Search aria-hidden size={17} strokeWidth={2.2} className="shrink-0 text-[#5E564E]" />
+          <span className="min-w-0 flex-1">{input('text-[16px] font-semibold text-[#14110F]', 'text-[16px]')}</span>
         </label>
-        <div className="mt-2">{panelBody}</div>
+        <div data-sheet-scroll className="mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain">{panelBody}</div>
       </div>
     );
   }

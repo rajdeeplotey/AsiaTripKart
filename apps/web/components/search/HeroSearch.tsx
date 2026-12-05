@@ -25,6 +25,7 @@ import { FIELD_LABEL, FIELD_VALUE, fieldClass } from './SearchPanel';
 import { TravellersContent, TravellersPopover } from './TravellersPopover';
 import { TypewriterPlaceholder } from './TypewriterPlaceholder';
 import { WhenContent, WhenPopover } from './WhenPopover';
+import capsule from './hero-capsule.module.css';
 
 const STORAGE_KEY = 'asia-travels:last-search';
 const DESKTOP_QUERY = '(min-width: 1024px)';
@@ -74,7 +75,20 @@ function resultsUrl({ destinationId, destinationText, when, travellers }: Search
   return `/packages?${parts.join('&')}`;
 }
 
-export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; until?: number | null } }) {
+/** What the search button says and does, handed to the hero so phones show the very same offer (HeroClient). */
+export type SearchSummary = {
+  label: string;
+  price: string;
+  /** The live count and lowest per-person price behind the label (null while loading or when the count failed). */
+  count: number | null;
+  minPrice: number | null;
+  /** Where the button goes: the results page for the current search. */
+  href: string;
+  go: () => void;
+  pick: (id: string, name: string) => void;
+};
+
+export function HeroSearch({ typed, onSummary }: { typed?: { word: string; ms?: number; until?: number | null }; onSummary?: (s: SearchSummary) => void }) {
   const router = useRouter();
   const [search, setSearch] = useState<SearchState>(INITIAL_SEARCH);
   const [openField, setOpenField] = useState<SearchField | null>(null);
@@ -87,7 +101,40 @@ export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; unt
   // the sheet has slid away (MobileSearchSheet onExited).
   const returnFocusTo = useRef<SearchField | null>(null);
   const { data, loading } = usePackageCount(search);
-  const focusOnMount = useCallback((el: HTMLInputElement | null) => el?.focus(), []);
+  // The typing box takes focus as the search screen mounts (in the tap, so the phone keyboard opens), without letting
+  // the browser scroll the page to it.
+  const focusOnMount = useCallback((el: HTMLInputElement | null) => el?.focus({ preventScroll: true }), []);
+  // The search screen grows out of the hero capsule when the capsule opened it.
+  const growFromBar = useRef(false);
+  const growFrom = useCallback(() => {
+    const from = growFromBar.current ? phoneBar.current?.getBoundingClientRect() ?? null : null;
+    growFromBar.current = false;
+    return from;
+  }, []);
+  // Set just before leaving for the results from the open search screen: the router replaces the screen's history
+  // entry (so Back from the results returns to the page, not to a closed screen).
+  const historyTaken = useRef(false);
+  const [pressed, setPressed] = useState(false);
+
+  // Below 1024px, as the hero leaves the screen the capsule eases a little smaller and lighter (--leave 0 → 1 over the
+  // first 100px of scroll), and back on scrolling up. Written straight to the element: no re-render per frame.
+  useEffect(() => {
+    const bar = phoneBar.current;
+    if (!bar) return;
+    const small = window.matchMedia('(max-width: 1023.98px)');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let raf = 0;
+    const set = () => {
+      raf = 0;
+      const p = small.matches && !still.matches ? Math.min(1, Math.max(0, window.scrollY / 100)) : 0;
+      bar.style.setProperty('--leave', p.toFixed(3));
+      bar.style.scale = p > 0 ? (1 - 0.05 * p).toFixed(4) : '';
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(set); };
+    set();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, []);
 
   // After mount, because the server can't read localStorage.
   useEffect(() => {
@@ -158,9 +205,12 @@ export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; unt
 
   const submit = () => {
     setOpenField(null);
+    const fromSheet = sheet !== null && window.history.state?.__searchSheet;
+    if (fromSheet) historyTaken.current = true;
     setSheet(null);
     saveLastSearch(search);
-    router.push(resultsUrl(search));
+    if (fromSheet) router.replace(resultsUrl(search));
+    else router.push(resultsUrl(search));
   };
 
   const count = data?.count;
@@ -171,6 +221,21 @@ export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; unt
   const sheetFooter = loading ? 'Finding packages…' : noPackages ? 'No packages yet' : hasResult ? `Show ${packagesLabel(count!)}` : 'Show packages';
   const announcement = hasResult ? `${packagesLabel(count!)} ${priceLabel}` : noPackages ? 'No packages yet' : '';
   const highlighted = openField ?? focusedField;
+  // The hero's phone offer block shows this same button (its wording, count and price) and the Popular chips: one
+  // source, so phones can never show a different offer from desktop.
+  const actions = useRef({ submit, chooseDestination });
+  actions.current = { submit, chooseDestination };
+  useEffect(() => {
+    onSummary?.({
+      label: primaryLabel,
+      price: priceLabel,
+      count: hasResult ? count! : noPackages ? 0 : null,
+      minPrice: hasResult ? data!.minPrice : null,
+      href: resultsUrl(search),
+      go: () => actions.current.submit(),
+      pick: (id, name) => actions.current.chooseDestination(id, name),
+    });
+  }, [onSummary, primaryLabel, priceLabel, hasResult, noPackages, count, data, search]);
 
   const fieldEvents = (field: SearchField) => ({
     onFocus: () => setFocusedField(field),
@@ -227,7 +292,7 @@ export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; unt
   );
 
   return (
-    <div className="mt-3.5 text-left [font-family:var(--font-manrope)] max-md:mt-0 lg:mt-[18px]">
+    <div className="mt-3.5 text-left [font-family:var(--font-manrope)] max-lg:mt-0 lg:mt-[18px]">
       <form
         role="search"
         aria-label="Search packages"
@@ -269,20 +334,30 @@ export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; unt
           </button>
         </div>
 
-        {/* Phone search bar (below 768px): see-through glass just under the header. It opens the Where sheet; the flow
-            then continues to When, Travellers and the results as before. The ::before keeps the tap area 44px+ tall. */}
+        {/* The hero search capsule (below 1024px): glass in the manner of the iOS Safari bar (hero-capsule.module.css),
+            just under the header. It opens the Where screen, which grows out of it; the flow then continues to When,
+            Travellers and the results as before. */}
         <button
           ref={phoneBar}
           type="button"
-          onClick={() => setSheet('where')}
-          className="relative flex h-[clamp(42px,11.3vw,48px)] w-full items-center gap-2.5 rounded-full border border-white/35 bg-white/[0.18] px-4 text-left text-[clamp(13px,3.5vw,14.5px)] text-white backdrop-blur-[6px] [--focus-ring:#FFFFFF] [text-shadow:0_1px_6px_rgba(5,41,67,0.45)] before:absolute before:inset-x-0 before:-inset-y-1 before:content-[''] md:hidden"
+          data-pressed={pressed ? '' : undefined}
+          onPointerDown={(e) => { if (e.isPrimary) setPressed(true); }}
+          onPointerUp={() => setPressed(false)}
+          onPointerCancel={() => setPressed(false)}
+          onPointerLeave={() => setPressed(false)}
+          onClick={() => {
+            growFromBar.current = true;
+            setSheet('where');
+          }}
+          className={`${capsule.capsule} [--focus-ring:#FFFFFF] lg:hidden`}
         >
-          <Search aria-hidden size={18} strokeWidth={2.2} className="shrink-0" />
+          <Search aria-hidden size={17} strokeWidth={2.2} />
           <span className="truncate">Search destinations or trips</span>
         </button>
 
         {/* Tablet card (768–1023px) */}
-        <div className="grid gap-1.5 rounded-2xl bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.28)] max-md:hidden lg:hidden">
+        {/* The former tablet search card: not shown (below 1024px the hero uses the phone search bar, prompt C5). */}
+        <div className="hidden gap-1.5 rounded-2xl bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.28)]">
           {mobileField(
             'where',
             MapPin,
@@ -305,7 +380,7 @@ export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; unt
       </form>
 
       {noPackages && (
-        <p className="mt-2 text-center [--focus-ring:#FFFFFF] max-md:hidden">
+        <p className="mt-2 text-center [--focus-ring:#FFFFFF] max-lg:hidden">
           <Link href="/#plan-my-trip" className="inline-flex min-h-11 items-center text-[0.9375rem] font-bold text-white underline underline-offset-4 [text-shadow:0_1px_8px_rgba(8,12,10,0.7)]">
             Talk to an expert
           </Link>
@@ -313,7 +388,7 @@ export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; unt
       )}
 
       {/* Phones offer these inside the Where sheet ("Popular destinations") instead. */}
-      <div className="max-md:hidden">
+      <div className="max-lg:hidden">
         <PopularChips onPick={chooseDestination} />
       </div>
 
@@ -325,6 +400,8 @@ export function HeroSearch({ typed }: { typed?: { word: string; ms?: number; unt
         title={sheet ? SHEET_TITLE[sheet] : ''}
         footerLabel={sheetFooter}
         focusOnOpen={sheet !== 'where'}
+        growFrom={growFrom}
+        historyTaken={historyTaken}
         onClose={closeSheet}
         onSubmit={submit}
         onExited={onSheetExited}

@@ -325,8 +325,9 @@ export const stories = [
   { title: 'Bhutan for first-timers: permits, SDF and what to pack', tag: 'Know before you go', photo: 'bhutan', minutes: 6 },
 ];
 
-// `destination`: the site destination (data/destinations) the photo shows; the phone hero sells its real trips. null
-// when the site has no destination for it (Taj Mahal: no India-wide page), and the hero shows its general fallback.
+// `destination`: the site destination (data/destinations) the photo shows (the copy block's "Explore" link when a slide
+// gives none); null when the site has no page for it. Phones show exactly the same slides as desktop: the same photo,
+// caption and headline; only the crop (focusPhone) and the headline's place (copy.phoneAt) may differ (lib/hero-slide.ts).
 // `focus` is the photo's subject (CSS object-position), so narrow screens crop around it rather than the centre.
 // `copy`: the slide's own text block on the photo (HeroClient): a small label, a two-line headline (the word between
 // *asterisks* in the accent colour), the headline font (hero-fonts.ts), its size at a 1920px window, where it sits
@@ -347,13 +348,12 @@ export type HeroCopy = {
   boat?: { x: number; y: number; w: number };
   fx: 'rise' | 'left' | 'split' | 'focus' | 'settle' | 'wipe';
   link?: { slug: string; name: string };
-  /** Phones (below 768px): where the headline sits on this photo, between the search bar and the offer block:
-   *  'top' (just under the search bar), 'middle', or 'low-left' (just above the offer, at the left). Default middle. */
-  phoneAt?: 'top' | 'middle' | 'low-left';
+  /** Below 1024px (prompt C5): where the headline group sits on this photo, chosen by looking at it, the way the desktop
+   *  places its own: 'top' (centred, about 16px under the search bar: calm sky or water at the top), 'middle' (centred
+   *  in the photo's middle), 'top-left' (a narrow left column under the search bar, for a tall subject on the right).
+   *  Never over the main subject, the search bar or the link row. Default middle. */
+  phoneAt?: 'top' | 'middle' | 'top-left';
 };
-/** Phones only: a slide's own record when its desktop photo is of another country than the trips its phone offer shows
- *  (HeroClient): the phone photo (from that destination's own gallery), the place name and the caption. */
-export type HeroPhone = { src: string; width: number; height: number; alt: string; name: string; label: string; focus: string };
 /** A slide's copy block; a slide with none gets the brand line for its country, placed and animated as El Nido's. */
 export function heroCopy(s: { name: string; country: string; destination: string | null; copy?: HeroCopy }): HeroCopy {
   if (s.copy) return s.copy;
@@ -394,12 +394,9 @@ export const heroSlides = [
   // above the headline (HeroClient); 50% 60% on phones.
   // original: served as the file on disk, untouched (next/image unoptimized: no resize, no re-encode), so it is as sharp
   // as the owner's file; sizes stays 100vw (the browser gets the one file whatever the size).
-  // Phones (mobile M2): this slide's phone offer is Thailand's trips (destination: 'thailand'), but El Nido is in the
-  // Philippines, which has no destination page. So on phones the slide is one Thailand record: `phone` gives a photo
-  // from the Thailand page's own gallery (data/thailand/images.json 'hero-phi-phi-sunrise', the Thailand page's hero), its
-  // place and caption. Desktop and tablets (which show no trip count for this slide) keep El Nido unchanged.
-  { photo: 'hero_el_nido', previousPhoto: 'hero_el_nido_enhanced', name: 'El Nido', country: 'Philippines', destination: 'thailand', focus: '50% 32%', topGuard: { y: 0.106, max: 0.43, keepAbove: 0.582 }, focusPhone: '50% 60%', sizes: '100vw', original: true,
-    phone: { src: '/images/thailand/hero-phi-phi-sunrise.webp', width: 2000, height: 1333, alt: 'Golden sunrise over the twin bays of Koh Phi Phi Don, boats moored below green limestone hills, Thailand', name: 'Phi Phi Islands', label: 'Phi Phi Islands · Thailand', focus: '50% 50%' } satisfies HeroPhone,
+  // Phones show this slide exactly as desktop does: the El Nido photo, "El Nido · Philippines" (owner's correction, Dec
+  // 2026; mobile M2 had swapped in Thailand's Phi Phi photo and Thailand's trips). The Philippines has no page: null.
+  { photo: 'hero_el_nido', previousPhoto: 'hero_el_nido_enhanced', name: 'El Nido', country: 'Philippines', destination: null, focus: '50% 32%', topGuard: { y: 0.106, max: 0.43, keepAbove: 0.582 }, focusPhone: '50% 60%', sizes: '100vw', original: true,
     copy: { label: 'El Nido · Philippines', lines: ['Discover *Asia,*', 'Crafted Around You'], font: 'marcellus', size: 58, accent: '#FEB112', at: 'low-centre', fx: 'rise', link: { slug: 'philippines', name: 'Philippines' }, phoneAt: 'middle' } satisfies HeroCopy },
   // was (kept on purpose, owner's request): { photo: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '45% 100%' },
   // Now the owner's enhanced Mount Fuji (public/JAPAN1 ENHANCED.jpg, 3840 × 2160), served as the file on disk
@@ -426,7 +423,7 @@ export const heroSlides = [
   // evening sky at the left. previousPhoto: 'hero_dubai_downtown' is kept on purpose, owner's request, not used:
   // switch back by replacing this line with the one in its "was" note.
   { photo: 'hero_dubai_burj_enhanced', previousPhoto: 'hero_dubai_downtown', name: 'Burj Al Arab', country: 'Dubai', destination: 'dubai', focus: '50% 55%', tipGuard: { y: 0.058, gap: 12 }, focusPhone: '72% 55%', sizes: '100vw', original: true,
-    copy: { label: 'Burj Al Arab · Dubai', lines: ['Evenings on the', 'Arabian *Gulf*'], font: 'reemKufi', size: 60, accent: '#FFC857', at: 'left', top: 0.32, fx: 'focus', link: { slug: 'dubai', name: 'Dubai' }, phoneAt: 'top' } satisfies HeroCopy },
+    copy: { label: 'Burj Al Arab · Dubai', lines: ['Evenings on the', 'Arabian *Gulf*'], font: 'reemKufi', size: 60, accent: '#FFC857', at: 'left', top: 0.32, fx: 'focus', link: { slug: 'dubai', name: 'Dubai' }, phoneAt: 'top-left' } satisfies HeroCopy },
   // was: { photo: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '55% 50%' },
   // was (kept on purpose, owner's request): { photo: 'hero_maldives_lagoon', previousPhoto: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '60% 70%', focusPhone: '67% 50%', sizes: '(max-width: 767px) 356vw, 100vw' },
   //   (its file, public/MALDIVES.jpg, now holds the boat photo below; the beach-villas original is in git history and
@@ -474,8 +471,8 @@ export const heroSlides = [
   // on the dark forest). Same destination and display time as the Singapore slide. focus 50% 40%: the waterfall down
   // the centre, its top ring below the header, its glowing pool behind the search bar; 52% 45% on phones. Its bright
   // roof sits behind the header, so this slide has a stronger, taller top shade (hero.module.css).
-  { photo: 'hero_singapore_jewel_enhanced', name: 'Jewel Changi Airport', country: 'Singapore', destination: 'singapore', focus: '50% 40%', focusPhone: '52% 45%', sizes: '100vw', original: true,
-    copy: { label: 'Jewel Changi · Singapore', lines: ['A *waterfall*', 'under a glass sky'], font: 'outfit', size: 60, accent: '#F0B4FF', at: 'left-low', gap: 55, fx: 'settle', link: { slug: 'singapore', name: 'Singapore' }, phoneAt: 'low-left' } satisfies HeroCopy },
+  { photo: 'hero_singapore_jewel_enhanced', name: 'Jewel Changi Airport', country: 'Singapore', destination: 'singapore', focus: '50% 40%', focusPhone: '43% 45%', sizes: '100vw', original: true,
+    copy: { label: 'Jewel Changi · Singapore', lines: ['A *waterfall*', 'under a glass sky'], font: 'outfit', size: 60, accent: '#F0B4FF', at: 'left-low', gap: 55, fx: 'settle', link: { slug: 'singapore', name: 'Singapore' }, phoneAt: 'top-left' } satisfies HeroCopy },
   // Last, after Singapore, as the typewriter's last word (lib/search-config.ts). `country` holds the city here so the
   // caption reads "Petronas Twin Towers, Kuala Lumpur"; the typewriter word "Malaysia" matches it by its destination.
   { photo: 'hero_malaysia_petronas', name: 'Petronas Twin Towers', country: 'Kuala Lumpur', destination: 'malaysia', focus: '50% 0%', focusPhone: '51% 50%', sizes: '(max-width: 767px) 301vw, 100vw',
