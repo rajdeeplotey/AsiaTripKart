@@ -5,6 +5,7 @@ import { ChevronDown } from 'lucide-react';
 import type { DestinationData } from '@/lib/destinations';
 import { HeroEffect } from '../HeroEffect';
 import { CoverBirds } from './CoverBirds';
+import { CoverFit } from './CoverFit';
 import { anton } from './cover-word-font';
 import { philosopher } from '../theme';
 import { HeroActions, HeroSearch } from './HeroSearch';
@@ -122,6 +123,9 @@ export function ListingHero({ d }: { d: DestinationData }) {
     // kept between 0 and (cover − picture) height, so only spare sky is cut at the top and the rest comes off the bottom.
     const [lead = '', ...rest] = config.heading.accentWords.split(' ');
     const pv = hero.poster;
+    // Phones draw the photo as tall as the cover (at most 560px), so it is wider than the screen: the file is chosen for
+    // about 80% of that drawn width (capped), sharp on a phone without fetching the desktop original. 100vw from 760px.
+    const coverSizes = `(max-width: 759.98px) ${Math.min(900, Math.round((448 * hero.width) / hero.height))}px, 100vw`;
     const vars: Record<string, string> = { '--poster-r': (hero.width / hero.height).toFixed(4) };
     if (pv?.bg) vars['--cover-bg'] = pv.bg;
     if (pv?.cut !== undefined) vars['--cover-cut'] = `${pv.cut}px`;
@@ -280,20 +284,25 @@ export function ListingHero({ d }: { d: DestinationData }) {
     return (
       <section
         // heroPosterTip: Thailand's cover (tip, or now a fixed pos): its tighter column on a very short window.
-        className={`${s.hero} ${s.heroPoster} ${s.heroPosterFull}${pv?.lightButtons ? ` ${s.heroPosterLight}` : ''}${pv?.tip || pv?.pos ? ` ${s.heroPosterTip}` : ''}${pv?.colCenter !== undefined ? ` ${s.heroPosterCentre}` : ''}${extra}`}
+        // heroOne: below 760px the cover is one block, the photo filling it with the title, search and buttons on it
+        // (listing.module.css "Phone cover"). heroPainted (Dubai: a full poster without cover settings): its word is
+        // painted into the picture.
+        className={`${s.hero} ${s.heroOne}${pv ? '' : ` ${s.heroPainted}`} ${s.heroPoster} ${s.heroPosterFull}${pv?.lightButtons ? ` ${s.heroPosterLight}` : ''}${pv?.tip || pv?.pos ? ` ${s.heroPosterTip}` : ''}${pv?.colCenter !== undefined ? ` ${s.heroPosterCentre}` : ''}${extra}`}
         style={vars as CSSProperties}
         aria-labelledby="th-title"
+        data-dest={config.slug}
       >
         <div className={s.posterWhole}>
-          <Image src={hero.src} alt={hero.alt} fill priority fetchPriority="high" quality={pv?.quality ?? 90} sizes="100vw" className={s.posterWholeImg} />
+          <Image src={hero.src} alt={hero.alt} fill priority fetchPriority="high" quality={pv?.quality ?? 90} sizes={coverSizes} className={s.posterWholeImg} />
           {word && (
             <>
               {/* poster.word (Kerala): the word in the sky (decoration), then the same photo again, masked to its
                   foreground (same file, size and position), so the ridges pass in front of the letters. */}
               {/* word.headingWeight (Turkey): the page's heading face (--dest-heading-font) instead of Anton. */}
-              <p className={word.headingWeight ? `${s.coverWord} ${s.coverWordHeading}` : `${s.coverWord} ${anton.className}`} aria-hidden="true">{word.text}</p>
+              {/* data-fit: phones size it to 88% of the cover's width (CoverFit). */}
+              <p className={word.headingWeight ? `${s.coverWord} ${s.coverWordHeading}` : `${s.coverWord} ${anton.className}`} aria-hidden="true" data-fit="">{word.text}</p>
               {/* No mask (Uzbekistan): the word sits fully in the sky, nothing passes in front of it. */}
-              {word.mask && <Image src={hero.src} alt="" fill quality={pv?.quality ?? 90} sizes="100vw" className={`${s.posterWholeImg} ${s.coverFg}`} aria-hidden="true" />}
+              {word.mask && <Image src={hero.src} alt="" fill quality={pv?.quality ?? 90} sizes={coverSizes} className={`${s.posterWholeImg} ${s.coverFg}`} aria-hidden="true" />}
             </>
           )}
           {/* poster.band / poster.card with poster.caption (Singapore, Malaysia): the caption at the photo's own bottom right
@@ -353,7 +362,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
                 // Vietnam: desktop shows the name, then "tours & trips <year>", as one group in the sky; phones show the
                 // title in one run in the block, "tours & trips" in the accent.
                 <>
-                  <span className={s.skyName}>{config.name}</span>{' '}
+                  <span className={s.skyName} data-fit="">{config.name}</span>{' '}
                   <span className={s.skySub}><em>{config.heading.accentWords}</em>{' '}<span className={s.skyYear}>{config.heading.year}</span></span>
                 </>
               ) : low.tagline ? (
@@ -444,6 +453,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
         )}
         {/* poster.caption (Vietnam): the photo's caption at the bottom right (hidden on phones, .heroPoster .heroCredit). */}
         {pv?.caption && !band && !card && !frost && <p className={s.heroCredit}>{hero.caption}</p>}
+        {(word || low?.sky) && <CoverFit />}
       </section>
     );
   }
@@ -454,9 +464,10 @@ export function ListingHero({ d }: { d: DestinationData }) {
     const [lead = '', ...rest] = config.heading.accentWords.split(' ');
     return (
       <section
-        className={`${s.hero} ${s.heroPoster}`}
+        className={`${s.hero} ${s.heroOne} ${s.heroPainted} ${s.heroPoster}`}
         style={{ '--poster-r': posterRatio.toFixed(4), '--poster-w': `${hero.width}px`, ...(hero.bg ? { '--poster-bg': hero.bg } : {}) } as CSSProperties}
         aria-labelledby="th-title"
+        data-dest={config.slug}
       >
         {poster(hero)}
         {/* The destination's own light effect (Japan: a few cherry-blossom petals drifting down the right half). */}
@@ -477,7 +488,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
     );
   }
   return (
-    <section className={full ? `${s.hero} ${s.heroFull}` : s.hero} aria-labelledby="th-title">
+    <section className={full ? `${s.hero} ${s.heroOne} ${s.heroFull}` : `${s.hero} ${s.heroOne}`} aria-labelledby="th-title" data-dest={config.slug}>
       {more.length ? (
         <div className={s.slides}>
           {[hero, ...more].map((im, i) => (

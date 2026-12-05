@@ -1713,3 +1713,177 @@
   .crumbs a { display: inline-block; min-width: 44px; text-align: center; }
   .crumbs a::after { content: ''; position: absolute; inset: -14px 0; }
 }
+
+/* ── Phone cover (prompt M4, below 760px; ListingHero adds .heroOne to every cover) ─────────────────────────────────
+   One block, like desktop: the cover photo fills it, min(72svh, 560px) tall, at the desktop's focal point (the phone
+   point where a destination set one); the title sits on the photo in its clear area with the desktop's face, colours,
+   fade and foreground-in-front effect; where the desktop cover has the search bar and the two buttons, they sit on the
+   photo near its bottom (search 46px, the buttons side by side at 42px). No coloured block under the photo, no dark
+   layer, no text shadow (the default cover keeps the shade its desktop design has). The facts card overlaps the
+   cover's last 28px (16px clear above it). Tablets and desktop (760px and up) are untouched. */
+@media (max-width: 759.98px) {
+  .page .heroOne { --m-cover-h: min(72svh, 560px); --m-cover-foot: calc(28px + 16px); }
+  .page .heroOne .heroCredit, .page .heroOne .posterCrumbs { display: none; }
+
+  /* Photo covers (every full poster except Dubai's painted one). */
+  .page .heroOne.heroPosterFull:not(.heroPainted) {
+    display: flex; flex-direction: column; align-items: stretch; aspect-ratio: auto; height: auto; max-height: none;
+    min-height: var(--m-cover-h); padding: 0; background: var(--cover-bg, #24384A);
+  }
+  .page .heroOne.heroPosterFull:not(.heroPainted) .posterWhole { position: absolute; inset: 0; z-index: -2; height: auto; aspect-ratio: auto; background: none; }
+  .page .heroOne .posterWhole::after { display: none; }
+  .page .heroOne .posterWholeImg { object-position: var(--cover-pos-sm, var(--cover-pos, 50% 50%)); }
+  .page .heroOne .coverFg {
+    -webkit-mask-position: var(--cover-pos-sm, var(--cover-pos, 50% 50%)); mask-position: var(--cover-pos-sm, var(--cover-pos, 50% 50%));
+  }
+
+  /* The column: the cover's whole height, the title at its top, the search bar and the buttons at its bottom. */
+  .page .heroOne :is(.posterBox, .posterBandRow, .posterCard, .posterFrostWrap) {
+    position: relative; inset: auto; z-index: 1; flex: 1 1 auto; display: flex; flex-direction: column; align-items: stretch;
+    gap: 10px; width: auto; max-width: none; margin: 0; padding: 18px var(--m-side) var(--m-cover-foot);
+    transform: none; background: none; border: 0; border-radius: 0; box-shadow: none; text-align: left;
+  }
+  .page .heroOne :is(.posterBox, .posterBandRow, .posterCard, .posterFrostWrap)::before { display: none; }
+  .page .heroOne :is(.posterBand, .posterCardWrap) { flex: 1 1 auto; display: flex; flex-direction: column; margin: 0; padding: 0; background: none; }
+  .page .heroOne .posterCardText { display: grid; gap: 6px; }
+  .page .heroOne .posterCardSearch { display: grid; gap: 10px; margin-top: auto; max-width: none; }
+  .page .heroOne .search { margin-top: auto; }
+  .page .heroOne :is(.posterIntro, .posterKicker) { display: none; }
+
+  /* Search bar 46px, white, on the photo; its suggestions open upwards (the facts card follows the cover). */
+  .page .heroOne .search {
+    flex: none; width: 100%; max-width: none; min-width: 0; min-height: 46px; height: 46px; padding: 4px 4px 4px 46px;
+    border: 0; border-radius: var(--radius-pill); background: #fff; box-shadow: 0 12px 26px -14px rgb(0 0 0 / .55);
+  }
+  .page .heroOne .searchIcon { left: 16px; }
+  .page .heroOne .searchPlaceholder { left: 46px; right: 16px; display: flex; overflow: hidden; }
+  .page .heroOne .searchWord { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .page .heroOne .searchGo { min-height: 38px; padding-inline: 16px; }
+  .page .heroOne .suggest { top: auto; bottom: calc(100% + 8px); }
+
+  /* The two buttons side by side, 42px (44px tap area), equal widths; one under the other only where they cannot fit. */
+  .page .heroOne .heroActions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px 8px; width: 100%; margin: 0; }
+  .page .heroOne .heroBtn {
+    position: relative; justify-content: center; min-height: 42px; height: 42px; padding: 0 10px; font-size: 13.5px;
+    white-space: nowrap; box-shadow: none;
+  }
+  .page .heroOne .heroBtn::after { content: ''; position: absolute; inset: -1px 0; }
+  .page .heroOne .heroBtnGhost { border: 1px solid #fff; background: #fff; color: rgb(var(--ink-900-rgb)); }
+  .page .heroOne .heroBtnGhost:hover { background: rgb(255 255 255 / .9); }
+  .page .heroOne:is(.heroPosterLow, .heroPosterLeft, .heroPosterCard, .heroPosterFrost, .heroPosterBandLight) .heroBtnPrimary {
+    border: 1px solid transparent; background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff;
+  }
+  .page .heroOne:is(.heroPosterLow, .heroPosterLeft, .heroPosterCard, .heroPosterFrost, .heroPosterBandLight) .searchGo {
+    background: var(--dest-theme-primary, var(--brand-primary-800)); color: #fff;
+  }
+  .page .heroOne.heroPosterBand:not(.heroPosterBandLight) .heroBtnPrimary {
+    border: 1px solid transparent; background: var(--dest-theme-accent, var(--brand-gold)); color: var(--dest-theme-accent-ink, rgb(var(--ink-900-rgb)));
+  }
+  .page .heroOne .heroBtn:focus-visible { outline-color: #fff; }
+
+  /* Titles that stay with the search bar near the bottom, as on desktop (Thailand's tagline, Bhutan, Kerala's line). */
+  .page .heroOne.heroPosterFull:not(.heroPosterLowSky):not(.heroPosterLowTitleOnly):not(.heroPosterLeft):not(.heroPainted) .posterTag { margin-top: auto; }
+  .page .heroOne.heroPosterFull:not(.heroPosterLowSky):not(.heroPosterLowTitleOnly):not(.heroPosterLeft):not(.heroPainted) .posterTag ~ .search { margin-top: 4px; }
+  .page .heroOne.heroPosterFull .posterTag {
+    margin: 0; padding: 0; font-size: clamp(19px, 5.4vw, 22px); line-height: 1.2; white-space: normal; text-align: center; color: #fff;
+    /* No text shadow, except where the destination's desktop cover has one for this line (Thailand: tagShadow). */
+    text-shadow: var(--tag-text-shadow, none);
+  }
+  .page .heroOne.heroPosterFull .posterTag::before { display: none; }
+  .page .heroOne.heroPosterLow .posterTag { font-size: clamp(22px, 6.4vw, 26px); }
+  .page .heroOne.heroPosterLow .posterTag em { color: var(--cover-accent-sm, var(--dest-theme-accent, var(--brand-gold))); }
+  /* Kerala (low.tagline): the word names the page, so the line reads "Tours & trips <year>" as on desktop. */
+  .page .heroOne .lowName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .page .heroOne .lowLead { text-transform: capitalize; color: inherit; }
+
+  /* The big word (poster.word): in the sky, 88% of the cover's width (CoverFit), its top at --word-top-m. Its small
+     line above it, as on desktop. */
+  .page .heroOne .coverWord { top: var(--word-top-m, 22px); }
+  .page .heroOne:has(.coverLine) .coverWord { top: var(--word-top-m, 34px); }
+  .page .heroOne .coverLine { display: block; top: var(--line-top-m, 12px); font-size: 11px; letter-spacing: .36em; padding-left: .36em; }
+  /* Titles that are the word alone (Kashmir, Turkey, South Korea, Uzbekistan): the H1 is for screen readers only. */
+  .page .heroOne.heroPosterLowTitleOnly .posterBox { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* low.sky (Vietnam, Bali): the desktop's group in the sky: the name in capitals (88% wide), "tours & trips <year>"
+     spaced under it, the short rule. */
+  .page .heroOne.heroPosterLowSky .posterBox { padding-top: var(--sky-top-m, 22px); }
+  .page .heroOne.heroPosterLowSky .posterTag {
+    margin: 0; font-size: 16px; line-height: 1; text-align: center; color: var(--sky-ink); white-space: nowrap;
+  }
+  .page .heroOne.heroPosterLowSky .posterTag::after { content: ''; display: block; width: 48px; height: 2px; margin: 12px auto 0; border-radius: 2px; background: var(--sky-rule, currentColor); }
+  .page .heroOne .skyName { display: block; width: max-content; margin-inline: auto; font-size: 64px; line-height: 1; letter-spacing: .16em; padding-left: .16em; text-transform: uppercase; }
+  .page .heroOne .skySub {
+    display: block; margin-top: 10px; font-family: var(--aj-sans), var(--font-body); font-weight: 500; font-size: 12px; line-height: 1.2;
+    letter-spacing: .3em; padding-left: .3em; text-transform: uppercase;
+  }
+  .page .heroOne.heroPosterLowSky .skySub em { font-style: normal; color: inherit; }
+  .page .heroOne .skyYear { display: inline; }
+  .page .heroOne.heroPosterLowSkyFill .skyName {
+    color: transparent; background-image: var(--sky-fill); -webkit-background-clip: text; background-clip: text;
+    -webkit-mask-image: var(--sky-mask, none); mask-image: var(--sky-mask, none);
+  }
+
+  /* leftCol (Maldives): the desktop's column colours on the bright sky, top left. */
+  .page .heroOne.heroPosterLeft .posterTitle { color: var(--col-title, var(--dest-theme-primary-dark, #0D3F4D)); font-size: 30px; }
+  .page .heroOne.heroPosterLeft .posterTitle em { color: var(--col-accent, #B4551A); }
+  .page .heroOne.heroPosterLeft .posterTitleName { font-size: 44px; }
+  .page .heroOne.heroPosterLeft .posterTitleSub { font-size: 20px; }
+
+  /* band (Singapore, Cambodia) and card (Malaysia): the title on one or two lines at the top of the photo. */
+  .page .heroOne :is(.posterBandTitle, .posterCardTitle) { font-size: clamp(26px, 7.4vw, 30px); line-height: 1.12; white-space: normal; color: #fff; }
+  .page .heroOne .posterBandTitle em { color: var(--dest-theme-accent, var(--brand-gold)); }
+  /* band.light (Cambodia): the desktop's colours, the main text with "tours & trips" in the primary, on the pale sky. */
+  .page .heroOne.heroPosterBandLight .posterBandTitle { color: rgb(var(--ink-900-rgb)); }
+  .page .heroOne.heroPosterBandLight .posterBandTitle em { color: var(--dest-theme-primary, var(--brand-primary)); }
+  .page .heroOne .posterCardTitle em { color: #fff; }
+
+  /* frost (Sri Lanka, Nepal): the desktop's frosted white bar near the bottom, holding the title, search and buttons. */
+  .page .heroOne .posterFrostWrap { justify-content: flex-end; }
+  .page .heroOne .posterFrost {
+    display: grid; gap: 10px; justify-items: stretch; padding: 14px; border-radius: var(--m-radius, 16px);
+    background: rgba(255, 255, 255, .94); color: rgb(var(--ink-900-rgb)); box-shadow: 0 24px 44px -28px rgba(0, 0, 0, .6);
+  }
+  @supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+    .page .heroOne .posterFrost { background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  }
+  .page .heroOne .posterFrostTitle { font-size: clamp(20px, 5.8vw, 23px); line-height: 1.2; white-space: normal; color: rgb(var(--ink-900-rgb)); }
+  .page .heroOne .posterFrostTitle em { color: var(--dest-theme-primary-dark, var(--brand-primary)); }
+  .page .heroOne .posterFrost .search { margin-top: 2px; border: 1px solid var(--dest-theme-tint-line, var(--line)); box-shadow: none; }
+  .page .heroOne .posterFrost .heroBtnGhost { border-color: var(--dest-theme-tint-line, var(--line)); }
+
+  /* The default cover (Georgia, Jordan, Kazakhstan): its own shade, the breadcrumb, label, title and intro at the top,
+     the search bar and buttons at the bottom. */
+  .page .heroOne:not(.heroPoster) { align-items: stretch; min-height: var(--m-cover-h); padding: 0; }
+  .page .heroOne:not(.heroPoster) .heroInner { display: flex; flex-direction: column; padding-top: 16px; padding-bottom: var(--m-cover-foot); }
+  .page .heroOne:not(.heroPoster) .heroKicker { margin-top: 16px; }
+  .page .heroOne:not(.heroPoster) .heroIntro { margin: 12px 0 16px; font-size: 14px; line-height: 1.55; }
+  .page .heroOne:not(.heroPoster) .search { margin-top: auto; margin-bottom: 10px; }
+
+  /* Painted posters (Dubai, Japan): the word is part of the picture, so the picture is never cut at the sides beyond
+     what brings the word to about 88% of the width; under it the tagline, search bar and buttons on the picture's own
+     bottom colour (--painted-foot), so the cover still reads as one block. */
+  .page .heroOne.heroPainted { overflow: clip; }
+  .page .heroOne.heroPainted.heroPosterFull { display: block; aspect-ratio: auto; height: auto; padding: 0; background: var(--painted-foot, #1C6FB8); }
+  .page .heroOne.heroPainted.heroPosterFull .posterWhole {
+    position: relative; inset: auto; width: calc(100% * var(--painted-zoom, 1.19)); margin-left: calc(50% - 50% * var(--painted-zoom, 1.19));
+    aspect-ratio: var(--poster-r); background: var(--cover-bg, #7DBDF5);
+  }
+  .page .heroOne.heroPainted.heroPosterFull .posterWholeImg { object-position: 50% 50%; }
+  .page .heroOne.heroPainted .posterBox { flex: none; padding: 4px var(--m-side) var(--m-cover-foot); background: none; }
+  .page .heroOne.heroPainted .posterBox .search { margin-top: 2px; }
+  .page .heroOne.heroPainted:not(.heroPosterFull) {
+    padding: calc(100vw * var(--painted-zoom, 1.22) / var(--poster-r) + 6px) 0 0; background: var(--painted-foot, #0B2F66);
+  }
+  .page .heroOne.heroPainted:not(.heroPosterFull) .poster {
+    inset: 0 auto auto calc(50% - 50% * var(--painted-zoom, 1.22)); width: calc(100% * var(--painted-zoom, 1.22)); height: auto; aspect-ratio: var(--poster-r);
+  }
+  .page .heroOne.heroPainted:not(.heroPosterFull) .posterTag { height: auto; font-size: clamp(19px, 5.4vw, 22px); text-align: center; color: #fff; text-shadow: none; }
+  .page .heroOne.heroPainted .posterTag::before { display: none; }
+}
+/* Where each masked word sits on phones, so the foreground passes in front of its lower part as on desktop. */
+.heroOne[data-dest='kerala'] { --word-top-m: 84px; }
+.heroOne[data-dest='south-korea'] { --word-top-m: 92px; --line-top-m: 70px; }
+.heroOne[data-dest='turkey'] { --word-top-m: 100px; --line-top-m: 78px; }
+/* Each painted poster's zoom (its word's share of the picture: Dubai 74%, Japan 72%) and the colour its foot continues. */
+.heroOne[data-dest='dubai'] { --painted-zoom: 1.19; --painted-foot: linear-gradient(180deg, #2A9BDD, #1269B0); }
+.heroOne[data-dest='japan'] { --painted-zoom: 1.22; --painted-foot: #0B2F66; }
