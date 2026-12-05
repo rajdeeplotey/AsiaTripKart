@@ -215,6 +215,8 @@ function useHold(onHold: ((card: HTMLElement) => void) | undefined) {
   const handlers = {
     onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
       if (e.pointerType !== 'touch' || !window.matchMedia('(max-width: 1023.98px)').matches) return;
+      // A new touch: the previous hold's "ignore the click that ends it" mark is spent.
+      fired.current = 0;
       if ((e.target as HTMLElement).closest('button, input, label')) return;
       cancel();
       const el = e.currentTarget;
@@ -257,7 +259,8 @@ export function PackageCard({ pkg, view = 'grid', eager = false, compare, positi
   // Compare on (touch): a tap anywhere but the heart selects the card instead of opening the trip. A tap that ends a
   // touch-and-hold does nothing more.
   const onClickCapture = (e: React.MouseEvent) => {
-    if (Date.now() - hold.fired.current < 700) { e.preventDefault(); e.stopPropagation(); return; }
+    // The click that ends the touch which started compare (however long the finger stayed) does nothing more.
+    if (hold.fired.current) { hold.fired.current = 0; e.preventDefault(); e.stopPropagation(); return; }
     if (!select || (e.target as HTMLElement).closest(`.${s.heart}`)) return;
     e.preventDefault();
     e.stopPropagation();
