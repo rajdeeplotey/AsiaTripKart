@@ -228,3 +228,29 @@
 }
 /* The consent line is the checkbox's tap area: at least 44px tall. */
 @media (max-width: 1023.98px) { .check { min-height: 44px; align-items: center; } }
+
+/* FAQ (Faq.tsx). The answer keeps the size and spacing it had (an inline style before). Below 1024px (prompt M4):
+   compact 48px rows, the question 14.5px semibold, the answer 14px; the first four questions, then "Show all N
+   questions" (the others are only folded away: still in the page). */
+.faqA { margin: 0 0 18px; font-size: 15px; }
+.faqAll { display: none; }
+@media (max-width: 1023.98px) {
+  .faqList:not([data-all]) .faqMore { display: none; }
+  .faq .accButton { min-height: 48px; padding: 12px 2px; gap: 12px; }
+  .faq .accHeader { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+  .faq .faqA { margin: 0 0 14px; font-size: 14px; line-height: 1.55; }
+  .faqAll {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 16px; padding: 0 20px;
+    border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface);
+    font-size: 14px; font-weight: 600; color: var(--dest-theme-primary, var(--brand-primary-800));
+  }
+  .faqAll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+}
+
+/* A softer dialog (rootClassName, the timed "Planning <name>?" offer, prompt M4), below 1024px: a light dim, and the
+   panel fades in while growing slightly (220ms). Desktop keeps the standard backdrop and entrance. */
+@media (max-width: 1023.98px) {
+  .dialogSoft .backdrop { background: rgb(17 24 39 / .3); }
+  .dialogSoft .panel { animation: softIn .22s var(--ease-standard); }
+}
+@keyframes softIn { from { opacity: 0; transform: scale(.96); } }

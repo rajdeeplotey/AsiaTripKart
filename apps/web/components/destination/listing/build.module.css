@@ -294,3 +294,70 @@
   .kicker { font-size: var(--m-label); letter-spacing: var(--m-label-ls); }
   .sub { font-size: var(--m-text-2); }
 }
+
+/* ── Compact card below 1024px (prompt M4, BuildYourOwnCompact): the full card above is hidden there. At most ~300px:
+   the label, the title (20px), one line, the three steps as small chips in one row (it swipes where they do not fit)
+   and one 44px button, on the card's own colours (each theme's as above). The one decoration: the aeroplane crossing
+   the top band on a gentle path, every 7s, only while the card is on screen (data-fly), still with "reduce motion". ── */
+.compact { display: none; }
+@media (max-width: 1023.98px) {
+  section.card { display: none; }
+  .compact {
+    position: relative; display: grid; gap: 8px; min-width: 0; padding: 44px 18px 18px; border-radius: var(--m-radius, 16px); overflow: hidden;
+    cursor: pointer; color: #fff; font-family: var(--aj-sans), var(--font-body);
+    background: linear-gradient(135deg, var(--brand-primary-800) 0%, color-mix(in srgb, var(--brand-primary-800) 72%, #000) 100%);
+    box-shadow: 0 18px 34px -24px rgb(11 82 71 / .7);
+  }
+  [data-dest-theme] .compact { background: var(--dest-theme-primary); box-shadow: 0 18px 30px -24px rgb(5 25 50 / .6); }
+  [data-dest-layout='standard'] .compact { background: linear-gradient(135deg, var(--dest-theme-primary-dark), var(--dest-theme-primary)); }
+  [data-dest-ornament] .compact { border: 1px solid var(--dest-theme-tint-line); background: var(--dest-theme-tint); box-shadow: none; color: rgb(var(--ink-900-rgb)); }
+  .cKicker { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--dest-theme-accent, var(--brand-gold)); }
+  [data-dest-ornament] .cKicker { color: var(--dest-theme-primary); }
+  .cTitle { margin: 0; font-family: var(--dest-heading-font, var(--font-playfair)), var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.22; letter-spacing: 0; color: inherit; }
+  .cTitle em { font-style: normal; color: var(--dest-theme-accent, var(--brand-gold)); }
+  [data-dest-ornament] .cTitle em { color: var(--dest-theme-primary); }
+  .cSub { margin: 0; font-size: 13.5px; line-height: 1.45; color: rgb(255 255 255 / .86); }
+  [data-dest-ornament] .cSub { color: var(--ink-600); }
+  .cSteps {
+    display: flex; gap: 6px; margin: 4px calc(-1 * 18px) 0; padding: 0 18px; list-style: none; overflow-x: auto; scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .cSteps::-webkit-scrollbar { display: none; }
+  .cSteps li {
+    flex: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 4px; border-radius: var(--radius-pill);
+    border: 1px solid rgb(255 255 255 / .18); background: rgb(255 255 255 / .12); font-size: 12px; font-weight: 600; white-space: nowrap;
+  }
+  .cSteps li span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--dest-theme-accent, var(--brand-gold)); color: var(--dest-theme-accent-ink, rgb(var(--ink-900-rgb))); font-size: 11px; font-weight: 700; }
+  [data-dest-ornament] .cSteps li { border-color: var(--dest-theme-tint-line); background: #fff; }
+  [data-dest-ornament] .cSteps li span { background: var(--dest-theme-primary); color: #fff; }
+  .cCta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; margin-top: 6px; padding: 0 22px;
+    border-radius: var(--radius-pill); background: var(--dest-cta-bg, var(--brand-accent-700)); color: var(--dest-cta-ink, var(--cta-label));
+    font-size: 15px; font-weight: 700; justify-self: start;
+  }
+  [data-dest-ornament] .cCta { background: var(--dest-theme-primary); color: #fff; }
+  .cCta:focus-visible { outline: 3px solid var(--dest-theme-accent, var(--brand-gold)); outline-offset: 3px; }
+  /* The aeroplane: a 36px band at the card's top; the band's mover crosses the card's full width (translate % of its own
+     width, which is the card's), the plane inside it rises and dips a little and tilts with it. */
+  .cSky { position: absolute; left: 0; right: 0; top: 6px; height: 34px; pointer-events: none; }
+  .cFly { display: block; width: 100%; height: 100%; animation: cFlyX 7s linear infinite; }
+  .cPlane { display: block; width: 22px; height: 22px; color: var(--dest-theme-accent, var(--brand-gold)); animation: cBob 3.5s ease-in-out infinite alternate; }
+  [data-dest-ornament] .cPlane { color: var(--dest-theme-primary); }
+  .compact:not([data-fly]) :is(.cFly, .cPlane) { animation-play-state: paused; }
+}
+@keyframes cFlyX { from { transform: translateX(-30px); } to { transform: translateX(calc(100% + 8px)); } }
+@keyframes cBob { from { transform: translateY(10px) rotate(84deg); } to { transform: translateY(0) rotate(96deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cFly, .cPlane { animation: none; }
+  .cFly { transform: translateX(calc(100% - 44px)); }
+  .cPlane { transform: translateY(6px) rotate(90deg); }
+}
+@media (max-width: 1023.98px) {
+  .cSteps {
+    --fade-s: 0px; --fade-e: 0px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+  }
+  .cSteps[data-fade-start] { --fade-s: 28px; }
+  .cSteps[data-fade-end] { --fade-e: 36px; }
+}

@@ -108,3 +108,10 @@
   .barPrice small:last-child { display: none; }
   .wa { width: 44px; height: 44px; }
 }
+
+/* The country page's bar (MobileQuoteBar autoHide, prompt M4): scrolling down slides it down behind the tab bar (which
+   comes later in the page, so it paints on top at the same layer), transform only, 300ms. touch-action: none so a
+   downward swipe on the bar moves the bar, not the page. */
+.barAuto { transition: transform .3s var(--ease-standard); touch-action: none; }
+.barAuto[data-tucked] { transform: translateY(calc(100% + 2px)); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .barAuto { transition: none; } }

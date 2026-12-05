@@ -4,6 +4,7 @@ import Image from '@/components/ui/Image';
 import { ArrowRight, Check, IndianRupee } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useDest } from '../DestinationContext';
+import { useEdgeFades } from './EdgeFades';
 import s from './build.module.css';
 
 const STEPS = ['Pick cities', 'Choose nights & hotels', 'Get your price'];
@@ -38,7 +39,57 @@ function planeAt(w: number, h: number, size: number, content: DOMRect[]) {
   return best;
 }
 
+/**
+ * Below 1024px (the full card is hidden there, build.module.css): a compact card, at most ~300px, with the label, the
+ * title (20px), one line, the three steps as small chips in one row and one 44px button. No map, frame or photo: the one
+ * decoration is the aeroplane, which flies across the top of the card on a gentle path every 7s while the card is on
+ * screen, and stays still with "reduce motion".
+ */
+function BuildYourOwnCompact({ onOpen }: { onOpen: () => void }) {
+  const ref = useRef<HTMLElement>(null);
+  const steps = useRef<HTMLOListElement>(null);
+  const [fly, setFly] = useState(false);
+  const { config } = useDest();
+  useEdgeFades(steps);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setFly(!!e?.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <section ref={ref} className={s.compact} data-fly={fly ? '' : undefined} aria-labelledby="byo-title-sm" onClick={onOpen}>
+      <span className={s.cSky} aria-hidden>
+        <span className={s.cFly}>
+          <svg className={s.cPlane} viewBox="0 0 24 24"><path d={PLANE} fill="currentColor" /></svg>
+        </span>
+      </span>
+      <p className={s.cKicker}>Tailor-made</p>
+      <h3 id="byo-title-sm" className={s.cTitle}>{`Build your own ${config.name} trip in `}<em>10 minutes</em></h3>
+      <p className={s.cSub}>We price your plan free, with no obligation.</p>
+      <ol ref={steps} className={s.cSteps} aria-label="How it works">
+        {STEPS.map((x, i) => (
+          <li key={x}><span>{i + 1}</span>{x}</li>
+        ))}
+      </ol>
+      <button type="button" className={s.cCta} onClick={(e) => { e.stopPropagation(); onOpen(); }}>
+        Start building <ArrowRight aria-hidden size={18} />
+      </button>
+    </section>
+  );
+}
+
 export function BuildYourOwnCard({ onOpen }: { onOpen: () => void }) {
+  return (
+    <>
+      <BuildYourOwnFull onOpen={onOpen} />
+      <BuildYourOwnCompact onOpen={onOpen} />
+    </>
+  );
+}
+
+function BuildYourOwnFull({ onOpen }: { onOpen: () => void }) {
   const ref = useRef<HTMLElement>(null);
   // 'shown' until JS runs (never invisible without it); 'wait' if still below the fold, then 'in' once it scrolls in.
   const [phase, setPhase] = useState<'shown' | 'wait' | 'in'>('shown');

@@ -1992,3 +1992,108 @@
 .sheetChips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
 .sheetChips .chip { position: relative; min-height: var(--m-chip-h, 36px); }
 .sheetChips .chip::after { content: ''; position: absolute; inset: -4px 0; }
+
+/* ── "Let us help you decide" in the trips list below 1024px (prompt M4): a compact strip (LeadStrip, at most ~132px),
+   the title (16px), one short line (13px) and "Get help" (40px, 44px tap area), which opens the same form in a centred
+   pop-up (LeadCard inDialog); under it how many trips follow. Desktop keeps the full block (.leadFull). ── */
+.leadStrip, .moreBelow { display: none; }
+@media (max-width: 1023.98px) {
+  .page .leadFull { display: none; }
+  .grid > div:has(> .leadStrip) { flex-direction: column; }
+  .leadStrip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 14px 16px; border-radius: var(--m-radius, 16px);
+    background: var(--dest-theme-tint, var(--brand-primary-50));
+    border: 1px solid color-mix(in srgb, var(--dest-theme-accent, var(--brand-gold)) 45%, #fff);
+  }
+  .leadStripText { flex: 1 1 180px; min-width: 0; }
+  .leadStripText h3 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25; color: rgb(var(--ink-900-rgb)); }
+  .leadStripText h3 em { font-style: normal; color: var(--dest-theme-primary, var(--brand-primary-800)); }
+  .leadStripText p { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-600); }
+  .leadStripBtn { position: relative; flex: none; min-height: 40px; height: 40px; padding: 0 18px; font-size: 14px; }
+  .leadStripBtn::after { content: ''; position: absolute; inset: -2px 0; }
+  .moreBelow { display: block; margin: 10px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: var(--ink-600); }
+}
+/* The form in the pop-up: the block's text and form on the dialog's white, in the page's colours. */
+.leadDialog { display: grid; gap: 16px; padding-top: 4px; }
+.leadDialog .leadText > p:first-child { padding-right: 44px; color: var(--dest-theme-primary, var(--brand-primary)); }
+.leadDialog .leadTitle { margin-top: 4px; font-size: 24px; color: rgb(var(--ink-900-rgb)); }
+.leadDialog .leadTitle em { color: var(--dest-theme-primary, var(--brand-primary-800)); }
+.leadDialog .leadText p:not(:first-child) { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-600); }
+.leadDialog .leadDone { color: var(--success-text); }
+
+/* ── Best time to visit below 1024px (prompt M4, BestTimePhone): one line saying the destination works year-round, three
+   choices (Best weather · Best prices · Fewer crowds) that light up the months best for each, and the months in one
+   sideways row (about 96px cards, edge fades). Every level in a pleasant colour: no grey, no red. Desktop keeps its
+   grid and key (.months, .legend). ── */
+.btPhone { display: none; }
+@media (max-width: 1023.98px) {
+  .page .months, .page .legend { display: none; }
+  .btPhone { display: block; }
+  .btIntro { margin: 10px 0 0; font-size: var(--m-text, 15px); line-height: 1.5; color: var(--ink-600); }
+  .btChoices { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; max-width: 520px; }
+  .btChoice {
+    position: relative; min-height: var(--m-chip-h, 36px); padding: 4px 6px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
+    background: var(--surface); font-size: 13px; line-height: 1.2; font-weight: 600; color: rgb(var(--ink-900-rgb)); transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .btChoice::after { content: ''; position: absolute; inset: -4px 0; }
+  .btChoice[aria-pressed='true'] { border-color: var(--site-primary-800, var(--brand-primary-800)); background: var(--site-primary-800, var(--brand-primary-800)); color: #fff; }
+  .btChoice:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .btMonths {
+    --fade-s: 0px; --fade-e: 0px;
+    display: flex; gap: 8px; margin: 16px calc(-1 * var(--m-side, 16px)) 0; padding: 4px var(--m-side, 16px) 8px; list-style: none;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--m-side, 16px); scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+  }
+  .btMonths::-webkit-scrollbar { display: none; }
+  .btMonths[data-fade-start] { --fade-s: 28px; }
+  .btMonths[data-fade-end] { --fade-e: 28px; }
+  .btMonths:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .btMonth {
+    --lv: var(--site-primary, var(--brand-primary)); --lv-ink: #fff;
+    /* position: relative keeps the screen-reader note (absolutely placed) inside the scrolling row. */
+    position: relative; flex: 0 0 96px; display: grid; gap: 4px; align-content: start; justify-items: center; padding: 10px 6px 12px; text-align: center;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--surface); scroll-snap-align: start;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+  }
+  .btMonth[data-level='good'] { --lv: var(--site-gold, var(--brand-gold)); --lv-ink: rgb(var(--ink-900-rgb)); }
+  .btMonth[data-level='rainy'] { --lv: #2F9E8F; --lv-ink: #fff; }
+  .btMonth[data-level='hot'] { --lv: #F0A85A; --lv-ink: rgb(var(--ink-900-rgb)); }
+  .btMonth[data-on] {
+    border-color: var(--lv); background: color-mix(in srgb, var(--lv) 9%, var(--surface));
+    box-shadow: 0 0 0 1px var(--lv), 0 10px 20px -16px color-mix(in srgb, var(--lv) 80%, #000);
+  }
+  .btName { font-size: 13.5px; font-weight: 700; color: rgb(var(--ink-900-rgb)); }
+  .btBar { display: grid; place-items: center; width: 100%; height: 34px; border-radius: 10px; background: var(--lv); color: var(--lv-ink); }
+  .btLevel { min-height: 2.6em; font-size: 11.5px; font-weight: 700; line-height: 1.3; color: rgb(var(--ink-900-rgb)); }
+  .btTemp { font-size: 12.5px; font-weight: 600; color: var(--ink-600); }
+  .btPlus { font-size: 11.5px; font-weight: 600; line-height: 1.3; color: color-mix(in srgb, var(--lv) 55%, rgb(var(--ink-900-rgb))); }
+  .btNote { font-size: 11px; line-height: 1.35; color: var(--ink-500); }
+}
+@media (prefers-reduced-motion: reduce) { .btChoice, .btMonth { transition: none; } }
+
+/* ── "Why book <name> with AsiaTripKart" below 1024px (prompt M4): small tiles, 2 columns by 3 rows (3 columns from
+   600px): a 28px icon, the title 14px, the description 12.5px on at most two lines. ── */
+@media (max-width: 1023.98px) {
+  .page .why { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+  .page .why li { padding: 14px 12px; border-radius: 14px; box-shadow: none; }
+  .page .whyIcon { width: 28px; height: 28px; border-radius: 8px; }
+  .page .whyIcon svg { width: 17px; height: 17px; }
+  .page :is(.recolour, .recolour[data-dest-page], .recolour[data-dest-heading]) .why h3,
+  .page .why h3 { margin: 10px 0 0; font-size: 14px; line-height: 1.3; }
+  .page .why p {
+    margin: 4px 0 0; font-size: 12.5px; line-height: 1.45;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  }
+}
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  .page .why { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* The timed callback offer below 700px (prompt M4): a small centred form, min(88vw, 360px) wide and at most 80svh tall
+   (its content scrolls inside if needed), not a bottom sheet. */
+@media (max-width: 699.98px) {
+  .cbPanel { width: min(88vw, 360px); max-height: 80svh; border-radius: 18px; }
+  .cbForm { padding: 22px 18px 18px; }
+  .cbTitle { margin: 4px 0 6px; font-size: 24px; }
+}

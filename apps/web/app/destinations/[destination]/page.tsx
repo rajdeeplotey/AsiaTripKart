@@ -85,7 +85,8 @@ export default async function DestinationPage({ params, searchParams }: { params
       )}
       <Faq items={faq} />
       <CallbackModal />
-      <MobileQuoteBar fromPrice={min} source="listing" />
+      {/* autoHide: tucks behind the tab bar while scrolling down (prompt M4). */}
+      <MobileQuoteBar fromPrice={min} source="listing" autoHide />
     </>
   );
   // theme.cover (Dubai): the theme starts at the top of the page, so the cover and the facts strip carry it too.

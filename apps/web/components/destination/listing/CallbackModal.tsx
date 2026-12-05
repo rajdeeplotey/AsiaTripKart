@@ -2,7 +2,7 @@
 
 import Image from '@/components/ui/Image';
 import { CheckCircle2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { checkContact, sendLead } from '@/lib/enquiry';
 import { useDest } from '../DestinationContext';
@@ -11,12 +11,16 @@ import { Dialog } from '../ui/Dialog';
 import u from '../ui/ui.module.css';
 import s from './listing.module.css';
 
-const DESKTOP_MS = 45_000;
-const MOBILE_MS = 60_000;
+/** The same delay on every screen (prompt M4: phones waited 60s before). */
+const DELAY_MS = 45_000;
+/** While another dialog or sheet is open, look again this often. */
+const RETRY_MS = 2_000;
 
 /**
- * Timed callback offer: once per session, only after 45s on the page AND 50% scrolled (never on phones within the
- * first 60s). Closing it (Esc, overlay, ×) or sending it is remembered in sessionStorage.
+ * Timed callback offer: once per visit (session), only after 45s on the page AND 50% scrolled, and never on top of
+ * another open dialog or sheet (it waits until that closes). Closing it (Esc, overlay, ×, or the phone's back gesture)
+ * or sending it is remembered in sessionStorage. Below 700px it is a small centred form (listing.module.css .cbPanel),
+ * fading and growing in over a light dim (ui.module.css .dialogSoft), like the desktop's centred dialog.
  */
 export function CallbackModal() {
   const [open, setOpen] = useState(false);
@@ -28,27 +32,52 @@ export function CallbackModal() {
   const photo = img(config.callbackImage);
   const KEY = config.analytics.callbackKey;
   const page = config.analytics.page;
+  // The back gesture closes it: opening adds one history entry (the same address, Next's own state kept), which a
+  // close by ×, overlay or Esc takes back off.
+  const pushed = useRef(false);
+  useEffect(() => {
+    if (!open) return;
+    window.history.pushState({ ...(window.history.state ?? {}), cbModal: true }, '');
+    pushed.current = true;
+    const onPop = () => { pushed.current = false; setOpen(false); };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [open]);
+  const close = () => {
+    setOpen(false);
+    if (pushed.current) {
+      pushed.current = false;
+      window.history.back();
+    }
+  };
 
   useEffect(() => {
     try { if (sessionStorage.getItem(KEY)) return; } catch { return; }
-    const mobile = window.matchMedia('(max-width: 767px)').matches;
-    let timeUp = false, scrolled = false, done = false;
+    let timeUp = false, scrolled = false, done = false, retry = 0;
     const maybe = () => {
       if (done || !timeUp || !scrolled) return;
+      // Another dialog or sheet is open (filters, quote form, …): wait until it has closed.
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) {
+        window.clearTimeout(retry);
+        retry = window.setTimeout(maybe, RETRY_MS);
+        return;
+      }
       done = true;
       setOpen(true);
       try { sessionStorage.setItem(KEY, 'shown'); } catch { /* ignore */ }
       track('callback_modal_shown', { page });
     };
-    const t = window.setTimeout(() => { timeUp = true; maybe(); }, mobile ? MOBILE_MS : DESKTOP_MS);
+    const t = window.setTimeout(() => { timeUp = true; maybe(); }, DELAY_MS);
     // Scroll depth via an observer on a marker halfway down the page (no scroll listener).
+    // A band, not a 1px line: a fast flick on a phone moves the page further than 1px per frame and could jump over it.
     const marker = document.createElement('div');
-    marker.style.cssText = 'position:absolute;left:0;width:1px;height:1px;pointer-events:none;';
+    marker.style.cssText = 'position:absolute;left:0;width:1px;pointer-events:none;';
     marker.style.top = `${Math.round(document.documentElement.scrollHeight * 0.5)}px`;
+    marker.style.height = `${Math.round(document.documentElement.scrollHeight * 0.25)}px`;
     document.body.appendChild(marker);
     const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting || (e && e.boundingClientRect.top < 0)) { scrolled = true; maybe(); } });
     io.observe(marker);
-    return () => { window.clearTimeout(t); io.disconnect(); marker.remove(); };
+    return () => { window.clearTimeout(t); window.clearTimeout(retry); io.disconnect(); marker.remove(); };
   }, [KEY, page]);
 
   const submit = async (e: React.FormEvent) => {
@@ -65,7 +94,7 @@ export function CallbackModal() {
   };
 
   return (
-    <Dialog open={open} onClose={() => setOpen(false)} title={`Talk to a ${config.name} specialist`} hideTitle size="lg" variant="sheet">
+    <Dialog open={open} onClose={close} title={`Talk to a ${config.name} specialist`} hideTitle size="lg" variant="center" className={s.cbPanel} rootClassName={u.dialogSoft}>
       <div className={s.cbGrid}>
         <div className={`${s.cbPhoto} ${u.shimmer}`}>
           <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 700px) 380px, 0px" />

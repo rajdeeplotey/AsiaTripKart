@@ -18,6 +18,8 @@ type Props = {
   children: ReactNode;
   footer?: ReactNode;
   className?: string;
+  /** A class on the dialog's root (the backdrop's parent), e.g. a softer backdrop for one dialog. */
+  rootClassName?: string;
 };
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -26,7 +28,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([t
  * Accessible dialog: focus moves in and is trapped, Esc / overlay / × close it, page scroll is locked, and focus returns
  * to whatever opened it. Rendered in a portal so no parent's overflow or transform can clip it.
  */
-export function Dialog({ open, onClose, title, hideTitle, variant = 'center', size = 'md', children, footer, className }: Props) {
+export function Dialog({ open, onClose, title, hideTitle, variant = 'center', size = 'md', children, footer, className, rootClassName }: Props) {
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(null);
   const titleId = useId();
@@ -69,7 +71,7 @@ export function Dialog({ open, onClose, title, hideTitle, variant = 'center', si
 
   if (!mounted || !open) return null;
   const dialog = (
-    <div className={`${s.dialog} ${s[`dialog--${variant}`]}`} role="presentation">
+    <div className={`${s.dialog} ${s[`dialog--${variant}`]}${rootClassName ? ` ${rootClassName}` : ''}`} role="presentation">
       <div className={s.backdrop} onClick={onClose} aria-hidden />
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className={`${s.panel} ${s[`panel--${size}`]} ${className ?? ''}`}>
         <div className={hideTitle ? s.headHidden : s.head}>

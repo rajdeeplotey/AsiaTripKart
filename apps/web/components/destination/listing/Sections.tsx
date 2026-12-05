@@ -3,6 +3,7 @@ import Image from '@/components/ui/Image';
 import type { DestinationData } from '@/lib/destinations';
 import { focalStyle } from '../focal';
 import { ReadMore } from './DiscoverClient';
+import { BestTimePhone } from './BestTimePhone';
 import { SeasonCards } from './SeasonCards';
 import u from '../ui/ui.module.css';
 import s from './listing.module.css';
@@ -28,6 +29,8 @@ export function BestTime({ d }: { d: DestinationData }) {
     <section id="best-time" className={`container-av ${s.section}`} aria-labelledby="best-time-title">
       <p className={u.kicker}>When to go</p>
       <h2 id="best-time-title" className={u.h2}><span>Best time to visit <em>{config.name}</em></span><i className={u.orn} aria-hidden /></h2>
+      {/* Below 1024px the months are presented by BestTimePhone; the grid and key below are the desktop's. */}
+      <BestTimePhone months={config.bestTimeByMonth} name={config.name} />
       <ol className={s.months} aria-label="Month by month" tabIndex={0}>
         {config.bestTimeByMonth.map((m) => {
           const { label, Icon } = LEVEL[m.level];

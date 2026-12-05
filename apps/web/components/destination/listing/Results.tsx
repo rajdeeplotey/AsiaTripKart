@@ -4,7 +4,7 @@ import Image from '@/components/ui/Image';
 import { useNearScreen } from '@/hooks/useNearScreen';
 import Link from 'next/link';
 import { CheckCircle2, ChevronDown, LayoutGrid, List, X } from 'lucide-react';
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { STYLE_LABELS } from '@/data/destinations/styles';
 import type { InclusionKey, Package, TripStyle } from '@/data/destinations/types';
 import { track } from '@/lib/analytics';
@@ -28,10 +28,11 @@ const PAGE = 9;
  * "Let us help you decide": the full-width green lead card after the 4th result. `panel`: the pale panel a themed page
  * (config.theme) shows on its own after "Why book", with the same form.
  */
-export function LeadCard({ panel = false }: { panel?: boolean }) {
+export function LeadCard({ panel = false, inDialog = false, className }: { panel?: boolean; inDialog?: boolean; className?: string }) {
   const { config, img } = useDest();
+  const titleId = useId();
   // The coloured block can sit on a photo (config.leadImage): a dark gradient over it, the form on a white card.
-  const photo = !panel && config.leadImage ? img(config.leadImage) : null;
+  const photo = !panel && !inDialog && config.leadImage ? img(config.leadImage) : null;
   const [c, setC] = useState<Contact>(EMPTY_CONTACT);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [ref, setRef] = useState('');
@@ -49,23 +50,48 @@ export function LeadCard({ panel = false }: { panel?: boolean }) {
     track('callback_submit', { source: 'listing-inline' });
   };
   return (
-    <section className={`${panel ? s.helpPanel : s.lead}${photo ? ` ${s.leadPhoto}` : ''}`} aria-labelledby="lead-title">
+    <section className={`${inDialog ? s.leadDialog : panel ? s.helpPanel : s.lead}${photo ? ` ${s.leadPhoto}` : ''}${className ? ` ${className}` : ''}`} aria-labelledby={titleId}>
       {photo && <Image src={photo.src} alt="" fill quality={90} sizes="(min-width: 1440px) 1340px, (min-width: 768px) 105vw, 1400px" className={s.leadBg} placeholder={photo.blurDataURL ? 'blur' : 'empty'} blurDataURL={photo.blurDataURL} />}
       <div className={s.leadText}>
-        <p className={panel ? u.kicker : `${u.kicker} ${u.kickerGold}`}>Not sure which trip?</p>
-        <h3 id="lead-title" className={s.leadTitle}>Let us help you <em>decide</em></h3>
+        <p className={panel || inDialog ? u.kicker : `${u.kicker} ${u.kickerGold}`}>Not sure which trip?</p>
+        <h3 id={titleId} className={s.leadTitle}>Let us help you <em>decide</em></h3>
         <p>{`Tell us how you like to travel and a ${config.name} specialist will call with two or three ideas that fit your dates and budget.`}</p>
       </div>
       {ref ? (
         <p className={s.leadDone} role="status"><CheckCircle2 aria-hidden size={22} /> Thanks! We’ll call you soon. Reference <strong>{ref}</strong></p>
       ) : (
         <form className={`${s.leadForm}${photo ? ` ${s.leadFormCard}` : ''}`} onSubmit={submit} noValidate>
-          <ContactFields value={c} onChange={setC} errors={errors} tone={panel || photo ? 'light' : 'dark'} compact />
+          <ContactFields value={c} onChange={setC} errors={errors} tone={panel || photo || inDialog ? 'light' : 'dark'} compact />
           {errors.form && <p className={u.error} role="alert">{errors.form}</p>}
-          <button type="submit" className={`${u.btn} ${panel ? u.btnPrimary : s.leadBtn}`} disabled={busy}>{busy ? 'Sending…' : 'Get a callback'}</button>
+          <button type="submit" className={`${u.btn} ${panel || inDialog ? u.btnPrimary : s.leadBtn}`} disabled={busy}>{busy ? 'Sending…' : 'Get a callback'}</button>
         </form>
       )}
     </section>
+  );
+}
+
+/**
+ * Below 1024px, in the trips list (LeadCard stays on desktop): "Let us help you decide" as a compact strip, the title,
+ * one short line and "Get help", which opens the same form in a centred pop-up; under it, how many trips follow, so the
+ * list does not seem to end here.
+ */
+function LeadStrip({ remaining }: { remaining: number }) {
+  const [open, setOpen] = useState(false);
+  const titleId = useId();
+  return (
+    <>
+      <section className={s.leadStrip} aria-labelledby={titleId}>
+        <div className={s.leadStripText}>
+          <h3 id={titleId}>Let us help you <em>decide</em></h3>
+          <p>Free ideas from our specialists.</p>
+        </div>
+        <button type="button" className={`${u.btn} ${u.btnPrimary} ${s.leadStripBtn}`} onClick={() => setOpen(true)} aria-haspopup="dialog">Get help</button>
+      </section>
+      {remaining > 0 && <p className={s.moreBelow}>{`${remaining} more ${remaining === 1 ? 'trip' : 'trips'} below`} <span aria-hidden>↓</span></p>}
+      <Dialog open={open} onClose={() => setOpen(false)} title="Let us help you decide" hideTitle variant="center" size="sm">
+        <LeadCard inDialog />
+      </Dialog>
+    </>
   );
 }
 
@@ -204,12 +230,12 @@ export function Results() {
         />
       </div>,
     );
-    if (i === leadAfter && !themed) items.push(<div key="lead" className={s.span}><LeadCard /></div>);
+    if (i === leadAfter && !themed) items.push(<div key="lead" className={s.span}><LeadCard className={s.leadFull} /><LeadStrip remaining={results.length - i - 1} /></div>);
     if (i === promoAfter) items.push(<div key="promo" className={s.promoSpan}><BuildYourOwnCard onOpen={() => openQuote('listing-build-your-own')} /></div>);
   });
   // A destination with only a few trips never reaches those positions: the help cards follow its last trip instead.
   if (packages.length < 4 && visible.length > 0) {
-    const lead = <div key="lead" className={s.span}><LeadCard /></div>;
+    const lead = <div key="lead" className={s.span}><LeadCard className={s.leadFull} /><LeadStrip remaining={0} /></div>;
     const promo = <div key="promo" className={s.promoSpan}><BuildYourOwnCard onOpen={() => openQuote('listing-build-your-own')} /></div>;
     // On three columns the build-your-own card (two columns wide) completes a row holding one trip.
     if (themed) items.push(promo);
