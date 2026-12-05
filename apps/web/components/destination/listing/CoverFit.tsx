@@ -1,33 +1,33 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /** The share of the cover's width a big cover word spans on phones (docs/mobile-rules.md, prompt M4). */
 const SHARE = 0.88;
 
 /**
- * Phones (below 760px): sizes the cover's big word (Kerala's "KERALA", Vietnam's sky name, every element marked
- * data-fit inside the same cover) so it spans 88% of the cover's width whatever its letters and face. The word is
- * absolutely placed decoration or a one-line heading, so its size never moves anything else on the page. Wider screens
- * keep the stylesheet's sizes (the inline size is removed). Re-measured when the face arrives and when the cover resizes.
+ * A cover's big word (Kerala's "KERALA", Vietnam's sky name) that, below 760px, sizes itself to span 88% of the cover's
+ * width whatever its letters and face. Wider screens keep the stylesheet's size. The size is React state, so the server
+ * HTML and the first client render match (no size), and it is measured after hydration, again when the face arrives and
+ * when the cover's width changes. The word is placed decoration or a one-line heading, so its size moves nothing else.
  */
-export function CoverFit() {
-  const ref = useRef<HTMLSpanElement>(null);
+export function FitText({ as: Tag = 'span', className, children, hidden }: { as?: 'p' | 'span'; className?: string; children: string; hidden?: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  const [size, setSize] = useState<string | undefined>(undefined);
   useEffect(() => {
-    const hero = ref.current?.closest('section');
-    if (!hero) return;
-    const words = [...hero.querySelectorAll<HTMLElement>('[data-fit]')];
-    if (!words.length) return;
+    const el = ref.current;
+    const hero = el?.closest('section');
+    if (!el || !hero) return;
     const mq = window.matchMedia('(max-width: 759.98px)');
     const fit = () => {
-      for (const w of words) {
-        w.style.removeProperty('font-size');
-        if (!mq.matches) continue;
-        const size = parseFloat(getComputedStyle(w).fontSize);
-        const width = w.getBoundingClientRect().width;
-        if (!size || !width) continue;
-        w.style.fontSize = `${((size * hero.clientWidth * SHARE) / width).toFixed(2)}px`;
-      }
+      if (!mq.matches) { setSize(undefined); return; }
+      // Measure at the stylesheet's size (the inline size taken off for the measurement), then scale.
+      const prev = el.style.fontSize;
+      el.style.fontSize = '';
+      const base = parseFloat(getComputedStyle(el).fontSize);
+      const width = el.getBoundingClientRect().width;
+      el.style.fontSize = prev;
+      if (base && width) setSize(`${((base * hero.clientWidth * SHARE) / width).toFixed(2)}px`);
     };
     fit();
     document.fonts?.ready.then(fit).catch(() => {});
@@ -44,5 +44,9 @@ export function CoverFit() {
       mq.removeEventListener('change', fit);
     };
   }, []);
-  return <span ref={ref} hidden />;
+  return (
+    <Tag ref={ref as never} className={className} aria-hidden={hidden || undefined} style={size ? { fontSize: size } : undefined}>
+      {children}
+    </Tag>
+  );
 }

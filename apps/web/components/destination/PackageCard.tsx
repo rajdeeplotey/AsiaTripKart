@@ -119,15 +119,29 @@ function Gallery({ pkg, eager, sizes, onOpen }: { pkg: Package; eager: boolean; 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollTo({ left: Math.max(0, Math.min(count - 1, to)) * el.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
   };
-  // Below 1024px the photos lie above the card's link (card.module.css): a tap (never a swipe, which fires no click)
-  // opens the trip from here instead.
+  // Below 1024px the photos lie above the card's link (card.module.css): a tap opens the trip from here instead. A
+  // finger that moved more than 10px was a swipe (even one at the last photo, where the row cannot scroll and a browser
+  // may still send a click), and one held for more than 600ms was a long press: neither opens the trip.
+  const touch = useRef<{ x: number; y: number; t: number; moved: boolean } | null>(null);
   const open = () => {
+    const t = touch.current;
+    touch.current = null;
+    if (t && (t.moved || performance.now() - t.t > 600)) return;
     if (!window.matchMedia('(max-width: 1023.98px)').matches) return;
     onOpen?.();
     router.push(packageHref(pkg));
   };
   return (
-    <div className={s.gallery} onClick={open}>
+    <div
+      className={s.gallery}
+      onClick={open}
+      onTouchStart={(e) => { const p = e.touches[0]; if (p) touch.current = { x: p.clientX, y: p.clientY, t: performance.now(), moved: false }; }}
+      onTouchMove={(e) => {
+        const p = e.touches[0];
+        const t = touch.current;
+        if (p && t && Math.hypot(p.clientX - t.x, p.clientY - t.y) > 10) t.moved = true;
+      }}
+    >
       <div ref={track$} className={s.slides} aria-label={`${pkg.title}: photos`} role="group" tabIndex={0}>
         {pkg.images.map((key, i) => {
           const im = img(key);

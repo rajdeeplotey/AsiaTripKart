@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react';
 import type { DestinationData } from '@/lib/destinations';
 import { HeroEffect } from '../HeroEffect';
 import { CoverBirds } from './CoverBirds';
-import { CoverFit } from './CoverFit';
+import { FitText } from './CoverFit';
 import { anton } from './cover-word-font';
 import { philosopher } from '../theme';
 import { HeroActions, HeroSearch } from './HeroSearch';
@@ -299,8 +299,8 @@ export function ListingHero({ d }: { d: DestinationData }) {
               {/* poster.word (Kerala): the word in the sky (decoration), then the same photo again, masked to its
                   foreground (same file, size and position), so the ridges pass in front of the letters. */}
               {/* word.headingWeight (Turkey): the page's heading face (--dest-heading-font) instead of Anton. */}
-              {/* data-fit: phones size it to 88% of the cover's width (CoverFit). */}
-              <p className={word.headingWeight ? `${s.coverWord} ${s.coverWordHeading}` : `${s.coverWord} ${anton.className}`} aria-hidden="true" data-fit="">{word.text}</p>
+              {/* FitText: phones size it to 88% of the cover's width. */}
+              <FitText as="p" className={word.headingWeight ? `${s.coverWord} ${s.coverWordHeading}` : `${s.coverWord} ${anton.className}`} hidden>{word.text}</FitText>
               {/* No mask (Uzbekistan): the word sits fully in the sky, nothing passes in front of it. */}
               {word.mask && <Image src={hero.src} alt="" fill quality={pv?.quality ?? 90} sizes={coverSizes} className={`${s.posterWholeImg} ${s.coverFg}`} aria-hidden="true" />}
             </>
@@ -362,7 +362,7 @@ export function ListingHero({ d }: { d: DestinationData }) {
                 // Vietnam: desktop shows the name, then "tours & trips <year>", as one group in the sky; phones show the
                 // title in one run in the block, "tours & trips" in the accent.
                 <>
-                  <span className={s.skyName} data-fit="">{config.name}</span>{' '}
+                  <FitText className={s.skyName}>{config.name}</FitText>{' '}
                   <span className={s.skySub}><em>{config.heading.accentWords}</em>{' '}<span className={s.skyYear}>{config.heading.year}</span></span>
                 </>
               ) : low.tagline ? (
@@ -453,7 +453,6 @@ export function ListingHero({ d }: { d: DestinationData }) {
         )}
         {/* poster.caption (Vietnam): the photo's caption at the bottom right (hidden on phones, .heroPoster .heroCredit). */}
         {pv?.caption && !band && !card && !frost && <p className={s.heroCredit}>{hero.caption}</p>}
-        {(word || low?.sky) && <CoverFit />}
       </section>
     );
   }
