@@ -2,7 +2,7 @@
    Values (docs/mobile-rules.md, "The task bar"):
    - capsule: 62px high (--tabbar-row), 12px from the sides (or the safe areas), at most 440px wide and centred, its
      bottom edge --tabbar-gap (max(10px, the home-indicator area)) above the screen's bottom; fully rounded;
-   - glass: white at 62%, backdrop blur 22px with saturation 180%, a 1px border of white at 70%, a thin bright inner
+   - glass: white at 78% (62% left the muted labels under 4.5:1 over the hero), backdrop blur 22px with saturation 180%, a 1px border of white at 70%, a thin bright inner
      top edge (white at 60%) and one soft shadow under it; no text or icon shadow;
    - items: five equal columns inside a 5px inner gap; icon 22px, 3px gap, label 10.5px / 500 (current 600);
    - bubble: the current item's column, 52px high, white at 92%, a 1px white border, a soft shadow; pressed, it lifts

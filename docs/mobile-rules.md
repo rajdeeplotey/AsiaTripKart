@@ -7,10 +7,10 @@ these rules and this size scale.
 
 1. **Desktop does not change.** At 1024px wide and above every page looks exactly as it did. Mobile rules end at
    `max-width: 1023.98px`. Prove it with before/after screenshots at 1440.
-2. **The bottom tab bar does not change** (Home, Explore, Trips, Wishlist, Account): same look, size, items and
-   behaviour. Its height lives in one variable, `--tabbar-h` (the bar's row `--tabbar-row`, 4rem, plus the home
-   indicator). Nothing (content, button or bar) may sit hidden behind it: anything fixed to the bottom sits at
-   `bottom: var(--tabbar-h)` or higher, and every page's last item scrolls fully above all bars.
+2. **The task bar is the floating glass bar built on 2026-12-05.** Its look, size, items and movement must not
+   change. It floats over the page, so every page keeps `--tabbar-h` free at the bottom. Nothing (content, button or
+   bar) may sit hidden behind it: a bar fixed to the bottom sits 8px above it (`bottom: calc(var(--tabbar-top) +
+   8px)`), and every page's last item scrolls fully above all bars. Its values are in "The task bar" below.
 3. **Where mobile changes live.** Inside media queries (`max-width: 1023.98px`, `767.98px`, …) or in mobile-only
    components. Do not edit `globals.css`. The one mobile stylesheet is `apps/web/styles/mobile.css`, loaded from
    `components/SiteChrome.tsx`, so `app/layout.tsx` is untouched. The header does not change. The footer is changed
@@ -114,9 +114,68 @@ One order for everything that sticks to the screen, defined once in `styles/mobi
 | Full-screen dialogs (quote form, offer details) | 1000 | `--z-dialog` |
 | Wishlist "fly to heart" effect and its toast | 1150 to 1200 | `--z-fly` |
 
-Bars at the bottom never overlap: the tab bar is at the bottom, a page's price or quote bar sits on top of it
-(`bottom: var(--tabbar-h)`, height `--m-bar-h`), and floating buttons sit above that. A page that shows such a bar ends
-with a spacer of `--m-bar-h`, so its last item scrolls fully above both bars.
+Bars at the bottom never overlap: the task bar floats at the bottom, a page's price or quote bar sits 8px above it
+(`bottom: calc(var(--tabbar-top) + 8px)`, height `--m-bar-h`), and floating buttons sit above that. A page that shows
+such a bar ends with a spacer of `--m-bar-h`, so its last item scrolls fully above both bars.
+
+## The task bar
+
+The phone and tablet task bar (below 1024px): `components/header/MobileTabBar.tsx` with
+`components/header/tab-bar.module.css`; the bubble's movement is in `components/ui/glassBubble.ts`, shared with the
+"Offers for you" filter (`components/OfferSegments.tsx`). It is a `<nav aria-label="Main" data-tabbar>`. From 1024px
+there is no task bar.
+
+### Place and size (variables in `styles/mobile.css`)
+
+| What | Value | Variable |
+| --- | --- | --- |
+| Capsule height | 62px | `--tabbar-row` |
+| Gap under the capsule | `max(10px, env(safe-area-inset-bottom))` | `--tabbar-gap` |
+| Capsule top above the screen's foot | `--tabbar-row` + `--tabbar-gap` (72px without a home indicator) | `--tabbar-top` |
+| Space every page keeps free at the bottom | `--tabbar-top` + 10px (82px without a home indicator); body `padding-bottom` | `--tabbar-h` |
+| Sticky bottom bars (quote, price, booking, wishlist) | `bottom: calc(var(--tabbar-top) + 8px)` | |
+| Sides | 12px from each side (or the safe area, if larger), at most 440px wide, centred | |
+| Layer | z-index 40 | `--z-tabbar` |
+
+### Glass
+
+- Capsule: fully rounded, 5px inner padding; white at 78%; `backdrop-filter: blur(22px) saturate(180%)`; an inner 1px
+  ring of white at 70%; a bright inner top edge (white at 60%); one shadow `0 8px 24px rgb(10 20 40 / .14)`. No text
+  or icon shadow.
+- No backdrop-filter support, or "reduce transparency": the same capsule in plain white at 96% (no blur).
+- Items: five equal columns (Home, Explore, Trips, Wishlist, Account); icon 22px, 3px gap, label 10.5px weight 500
+  in ink-600 (#4B5563); the current item and the item under a sliding finger in the brand colour, the current one
+  weight 600. Each item fills its column (about 72 × 52px at 393px wide), well over 44px.
+- Bubble: one element under the current item, its column's width, 52px high, white at 92%, a 1px white border,
+  shadow `0 2px 8px rgb(10 20 40 / .1)`. Pressed it lifts: scale 1.08, white at 60%, a brighter double rim, a deeper
+  shadow, 120ms. When no item matches the address (an offer page, the account page) the bubble is hidden.
+- Contrast measured 2026-12-05: labels 4.67:1 or better over every hero slide, a white page, a dark photo and the
+  footer. With ink-500 they fell to 3.1 to 3.4:1 over the hero and the dark footer, so ink-600 is the muted grey.
+
+### Movement
+
+- Tap: the bubble glides to the tapped item in 420ms with a soft spring (`cubic-bezier(.3, 1.4, .5, 1)`, a very small
+  overshoot), stretching like liquid on the way (scale 1.14 × 0.94 at 45% of the trip); the tapped icon pops (1 → 1.08
+  → 1, 260ms); the page opens at once. Trips and Account still open home-page anchors, so after the glide the bubble
+  goes on to the item the address really matches (Home).
+- Press and slide: the bubble lifts on press; after 8px it follows the finger with no lag; the item under it turns
+  the brand colour, its icon grows to 1.1 and Android phones give an 8ms vibration per new item. On release the
+  nearest item opens; released more than 40px above the bar, nothing opens and the bubble springs back.
+- Opened another way (the back button, a link): the bubble is placed on the current item without animation. The
+  server render already puts it there (`--i`), so nothing moves on first paint.
+- Keyboard: while a text field has focus, or the visible area is under 75% of the window, the bar fades and slides
+  down out of sight (200ms) so it never covers a field.
+- Transform and opacity only (`translate`, `scale`). Reduced motion: no stretch, no lift, no pop; a glide is a 150ms
+  fade at the new place; press and slide still works. Measured 60 fps for the glide and the slide with the CPU slowed
+  4 times.
+
+### What the floating bar changed around it (2026-12-05)
+
+- `--tabbar-h` is now the capsule, its gap and 10px (was the 4rem row plus the home indicator).
+- Quote bar (country), price bar (trip), booking bar and the wishlist "Get a quote" bar: 8px above the capsule.
+- The country page's quote bar tucks all the way below the screen (the glass shows what is behind it).
+- The homepage hero is one full screen and runs behind the bar; its pill sits 12px above the capsule.
+- "Ask an expert" ignores the bar by `[data-tabbar]` when it looks for content to step aside from.
 
 ## Viewport
 
