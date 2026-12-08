@@ -19,6 +19,11 @@
 /* Nothing moves on this page, including the shared form parts inside its dialog. */
 .page, .page :global(*), .page :global(*)::before, .page :global(*)::after { transition: none !important; animation: none !important; }
 
+/* The page as it is from 1024px. Under 1024px phones and tablets get ExploreMobile (explore-mobile.module.css) instead,
+   so the rules for small screens further down no longer show (kept as they were). */
+.desk { display: contents; }
+@media (max-width: 1023.98px) { .desk { display: none; } }
+
 .wrap { box-sizing: content-box; max-width: 1240px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 24px); }
 
 /* ── Top area ───────────────────────────────────────────────────────────────────────────────────── */

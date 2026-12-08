@@ -1,6 +1,7 @@
 // The "Asia tour packages" page (/tour-packages): its trip list, the choices in the address, and the filtering and
 // sorting. Pure, so the server (first render) and the browser (every change) give the same answer, and the tests
 // can check it (tests/tour-packages.test.ts). Used only by this page.
+import type { WishItem } from '@/lib/wishlist';
 
 /** One trip card, built on the server from the catalogue (database or data files). Prices in rupees per person. */
 export type ListingTrip = {
@@ -22,7 +23,17 @@ export type ListingTrip = {
   categoryNames: string[];
   /** Position in the catalogue: "Recommended" keeps this order. */
   order: number;
+  /** The trip's own badge from the catalogue ("Best seller", "Trending", …); phones use it for "This week's top picks". */
+  badge?: string;
+  /** The trip as the wishlist stores it (the same id as every other heart on the site). */
+  wish?: Omit<WishItem, 'savedAt'>;
 };
+
+/** The catalogue's badges that mark a trip as popular: the trips shown as "This week's top picks" on phones. */
+export const TOP_PICK_BADGES: readonly string[] = ['Best seller', 'Most booked', 'Trending'];
+
+/** "This week's top picks": the popular trips among the cards shown, in their order. */
+export const topPicks = (results: ListingTrip[]): ListingTrip[] => results.filter((t) => !!t.badge && TOP_PICK_BADGES.includes(t.badge));
 
 export type Category = { slug: string; name: string };
 

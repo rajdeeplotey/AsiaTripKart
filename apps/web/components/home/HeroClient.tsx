@@ -34,6 +34,15 @@ const PHONE_QUERY = '(max-width: 1023.98px)';
 const SMALL_MOVE_MS = 350;
 const SMALL_COPY_OUT_MS = 140;
 const SMALL_COPY_IN_MS = 150;
+/** Phones (below 768px): each slide's headline has its own place on the photo (copy.phoneAt) and plays its desktop
+ *  entrance. Tablets (768–1023px) keep the prompt C5 design: the headline in the flow, one short fade. */
+const SMALL_PHONE_QUERY = '(max-width: 767.98px)';
+const TABLET_QUERY = '(min-width: 768px) and (max-width: 1023.98px)';
+/** Phones: the new headline starts as the new photo settles, at the same point of the move as on desktop
+ *  (COPY_IN_MS of MOVE_MS), so 217ms into the 350ms move. */
+const PHONE_COPY_IN_MS = Math.round((SMALL_MOVE_MS * 620) / 1000);
+/** Phones: the space kept between the headline block and the search bar above it, and the link row below it. */
+const PHONE_CLEAR = 14;
 
 /** A slide's phone pill (below 1024px): its own destination's trips, lowest per-person price and page (Hero.tsx). */
 export type HeroPill = { name: string; href: string; count: number; minPrice: number };
@@ -55,19 +64,39 @@ function CopyLine({ text }: { text: string }) {
   return <>{text.split('*').map((part, k) => (part ? k % 2 ? <em key={k}>{part}</em> : part : null))}</>;
 }
 
-/** Plays a block's entrance: its own one from 768px, one fade-up for every slide on phones, a 200ms fade with reduced
- *  motion (the Maldives line then simply appears in place). */
+/** A headline's lines, with a newline where a phone line break falls (c.phoneAt.lines: the same words in more lines;
+ *  if they are not exactly the same words, no phone breaks). The line stays one text node: from 768px the newline is
+ *  an ordinary space (white-space collapses it), so the text renders exactly as before; phones keep it (white-space:
+ *  pre, hero.module.css). */
+function phoneBreaks(c: HeroCopy): string[] {
+  const ph = c.phoneAt?.lines;
+  if (!ph) return c.lines;
+  const out: string[] = [];
+  let j = 0;
+  for (const line of c.lines) {
+    const parts: string[] = [];
+    while (j < ph.length && parts.join(' ') !== line) parts.push(ph[j++]!);
+    if (parts.join(' ') !== line) return c.lines;
+    out.push(parts.join('\n'));
+  }
+  return j === ph.length ? out : c.lines;
+}
+
+/** Plays a block's entrance: its own one on desktop and on phones (the same code, timings and easing), one short
+ *  fade-up on tablets (768–1023px), a 200ms fade with reduced motion (the Maldives line then simply appears in place).
+ *  A phone Maldives line too wide to split around the boat (data-fallback, placeCopy) is two centred lines: it rises. */
 function enterCopy(block: HTMLElement, fx: HeroCopy['fx']) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     block.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'linear', fill: 'backwards' });
     return;
   }
   const o = { fill: 'backwards', easing: COPY_EASE } as const;
-  if (window.matchMedia(PHONE_QUERY).matches) {
-    // Below 1024px: the headline group comes in with its photo (the move is SMALL_MOVE_MS), one short fade.
+  if (window.matchMedia(TABLET_QUERY).matches) {
+    // Tablets: the headline group comes in with its photo (the move is SMALL_MOVE_MS), one short fade.
     block.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { ...o, duration: 220 });
     return;
   }
+  if (fx === 'split' && 'fallback' in block.dataset) fx = 'rise';
   const eb = block.querySelector<HTMLElement>('[data-eb]');
   const lines = [...block.querySelectorAll<HTMLElement>('[data-li]')];
   const fade = (el: HTMLElement | null, duration: number, delay = 0) => el?.animate([{ opacity: 0 }, { opacity: 1 }], { ...o, duration, delay });
@@ -99,6 +128,61 @@ function enterCopy(block: HTMLElement, fx: HeroCopy['fx']) {
     block.animate([{ opacity: 0, transform: 'scale(1.1)' }, { opacity: 1, transform: 'none' }], { ...o, duration: 1300 });
   }
   block.querySelector<HTMLElement>('[data-go]')?.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { ...o, duration: 600, delay: 900 });
+}
+
+/* Phones (below 768px): where a slide's headline block sits (copy.phoneAt; hero.module.css "Phones"), worked out from
+   the real layout on entrance and on every resize or rotation, in the copy box's coordinates (the box is the space
+   between the search row and the link row; b: its rectangle, secR: the hero's):
+   - middle: centred in the box (as before);
+   - centre / left: the block's top (the label's top) at `top` of the hero's height;
+   - split (Maldives): the two halves on the boat's line, the clear space between the hull and each half
+     clamp(14px, 7.6vw, 30px) on both sides, the label 14px above the boat's front tip, all from where the boat lands in
+     the drawn photo (boatAt, the desktop's own sum). If a half would come closer than 14px to the screen's edge, the
+     block gets data-fallback: two centred lines under the search bar (hero.module.css), entering with the rise.
+   Every block keeps PHONE_CLEAR (14px) from the search bar and from the link row; data-nudge records how far a block
+   had to move for that (0 when it sits exactly where asked). */
+function placePhoneCopy(
+  block: HTMLElement,
+  c: HeroCopy,
+  focus: string,
+  b: DOMRect,
+  secR: DOMRect,
+  boatAt: (focus: string, boat: { x: number; y: number }) => { bx: number; by: number; dw: number; dh: number; y0: number },
+  bar: DOMRect | undefined,
+  row: DOMRect | undefined,
+) {
+  const ph = c.phoneAt ?? { at: 'middle' as const };
+  const minY = (bar ? bar.bottom - b.top : 0) + PHONE_CLEAR;
+  const maxBottom = (row ? row.top - b.top : b.height) - PHONE_CLEAR;
+  let fallback = false;
+  if (ph.at === 'split' && c.boat && ph.hull) {
+    const { bx, by, dw, dh, y0 } = boatAt(focus, c.boat);
+    const half = (ph.hull.w * dw) / 2;
+    const gap = Math.min(30, Math.max(14, window.innerWidth * 0.076));
+    const lEnd = bx - half - gap;
+    const rStart = bx + half + gap;
+    block.style.setProperty('--l-end', `${lEnd}px`);
+    block.style.setProperty('--r-start', `${rStart}px`);
+    block.style.setProperty('--by', `${by}px`);
+    block.style.setProperty('--bx', `${bx}px`);
+    block.style.setProperty('--tip', `${y0 + ph.hull.tip * dh}px`);
+    // Each half's own width at the split's size (the inline-block inside its row), so the split layout first: a block
+    // that fell back earlier (before a rotation, say) is measured again as a split.
+    delete block.dataset.fallback;
+    const [w0 = 0, w1 = 0] = [...block.querySelectorAll<HTMLElement>('[data-li]')].map((el) => el.offsetWidth);
+    fallback = b.left + lEnd - w0 < 14 || b.left + rStart + w1 > window.innerWidth - 14;
+    if (!fallback) {
+      block.dataset.nudge = '0';
+      return;
+    }
+  }
+  if (fallback) block.dataset.fallback = '';
+  else delete block.dataset.fallback;
+  const h = block.offsetHeight;
+  const want = fallback ? minY + 2 : ph.at === 'middle' || ph.top === undefined ? (b.height - h) / 2 : ph.top * secR.height - (b.top - secR.top);
+  const y = Math.max(minY, Math.min(want, maxBottom - h));
+  block.dataset.nudge = String(Math.round(y - want));
+  block.style.setProperty('--y', `${Math.round(y)}px`);
 }
 
 /* Readability (owner's request): from 768px one flat, even black layer over the whole photo (hero.module.css .layer,
@@ -140,6 +224,8 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
   const [isPaused, setIsPaused] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
+  // Phones: the link row ("or plan a custom trip" and the slide marks), the lowest a headline may reach.
+  const linkRowRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   // Phones: a finger resting on the hero holds the slideshow (it goes on when the finger lifts).
   const [holding, setHolding] = useState(false);
@@ -277,7 +363,8 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
     // fade), or at the latest when the move ends.
     copyRef.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 150 : small ? SMALL_COPY_OUT_MS : COPY_OUT_MS, fill: 'forwards' });
     const showCopy = () => setCopy((c) => (c.idx === move.to && c.on ? c : { idx: move.to, on: true }));
-    const copyTimer = window.setTimeout(showCopy, reduce ? 160 : small ? SMALL_COPY_IN_MS : COPY_IN_MS);
+    const copyIn = !small ? COPY_IN_MS : window.matchMedia(SMALL_PHONE_QUERY).matches ? PHONE_COPY_IN_MS : SMALL_COPY_IN_MS;
+    const copyTimer = window.setTimeout(showCopy, reduce ? 160 : copyIn);
     let live = true;
     Promise.all(anims.map((a) => a.finished))
       .catch(() => {})
@@ -310,19 +397,32 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
     const block = copyRef.current;
     const sec = sectionRef.current;
     const box = block?.parentElement;
-    if (!block || !sec || !box || window.matchMedia(PHONE_QUERY).matches) return;
+    if (!block || !sec || !box) return;
+    const smallPhone = window.matchMedia(SMALL_PHONE_QUERY).matches;
+    if (!smallPhone && window.matchMedia(PHONE_QUERY).matches) return; // tablets: in the flow (prompt C5)
     const s = heroSlides[Number(block.dataset.idx)]!;
     const c = heroCopy(s);
     const b = box.getBoundingClientRect();
     const secR = sec.getBoundingClientRect();
-    if (c.at === 'split' && c.boat) {
+    // Where the boat lands on screen: from the photo's drawn size (object-fit: cover over the hero) and the slide's
+    // focus (desktop) or phone focus (a plain "x% y%"), in the copy box's own coordinates.
+    const boatAt = (focus: string, boat: { x: number; y: number }) => {
       const p = photo(s.photo);
-      const [fx = 50, fy = 50] = s.focus.split(' ').map(parseFloat);
+      const [fx = 50, fy = 50] = focus.split(' ').map(parseFloat);
       const k = Math.max(secR.width / p.width, secR.height / p.height);
       const dw = p.width * k;
       const dh = p.height * k;
-      const bx = ((secR.width - dw) * fx) / 100 + c.boat.x * dw - (b.left - secR.left);
-      const by = ((secR.height - dh) * fy) / 100 + c.boat.y * dh - (b.top - secR.top);
+      const x0 = ((secR.width - dw) * fx) / 100 - (b.left - secR.left);
+      const y0 = ((secR.height - dh) * fy) / 100 - (b.top - secR.top);
+      return { bx: x0 + boat.x * dw, by: y0 + boat.y * dh, dw, dh, y0 };
+    };
+    if (smallPhone) {
+      const bar = [...(searchRef.current?.querySelectorAll<HTMLElement>('button, form[role="search"] > div') ?? [])].find((d) => d.offsetHeight >= 40);
+      placePhoneCopy(block, c, 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus, b, secR, boatAt, bar?.getBoundingClientRect(), linkRowRef.current?.getBoundingClientRect());
+      return;
+    }
+    if (c.at === 'split' && c.boat) {
+      const { bx, by, dw } = boatAt(s.focus, c.boat);
       const half = (c.boat.w * dw) / 2;
       const gap = Math.min(135, Math.max(80, window.innerWidth * 0.071));
       block.style.setProperty('--l-end', `${bx - half - gap}px`);
@@ -602,9 +702,10 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
         const link = links[copy.idx];
         const Headline = copy.idx === 0 ? 'h1' : 'p';
         return (
-          // Phones: this layer fills the space between the search bar and the offer block, and the slide's headline
-          // sits in it where its photo is calm (c.phoneAt: top, middle or low-left), so it never covers either.
-          <div data-phone-at={c.phoneAt ?? 'middle'} className={`${css.copyLayer} max-lg:order-1`}>
+          // Below 1024px this layer fills the space between the search bar and the offer block. Tablets: the slide's
+          // headline sits in it where its photo is calm (c.phoneAt.tablet: top, middle or top-left). Phones: placed on
+          // its photo by placePhoneCopy (c.phoneAt.at), never over the search bar or the link row.
+          <div data-phone-at={c.phoneAt?.tablet ?? 'middle'} className={`${css.copyLayer} max-lg:order-1`}>
             <div className="container-av h-full max-lg:px-4">
               <div className={css.copyBox}>
                 <div
@@ -614,13 +715,15 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
                   data-idx={copy.idx}
                   data-at={c.at}
                   data-fx={c.fx}
+                  data-ph={c.phoneAt?.at ?? 'middle'}
+                  data-label-one={c.phoneAt?.oneLineLabel ? '' : undefined}
                   data-pending={copy.on ? undefined : ''}
                   className={css.copy}
                   style={{ '--hf': font.family, '--fw': font.weight, '--acc': c.accent, '--size': c.size } as CSSProperties}
                 >
                   <p data-eb className={css.eb}>{c.label}</p>
                   <Headline data-hl className={css.hl}>
-                    {c.lines.map((text, k) => (
+                    {phoneBreaks(c).map((text, k) => (
                       <span key={k} data-line className={css.ln}>
                         <span data-li className={css.li}>
                           <CopyLine text={text} />
@@ -673,7 +776,7 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
           : `View ${what}${price ? `, from ${inr(price)} per person` : ''}`;
         return (
           <div className={`${css.foot} order-2 lg:hidden`}>
-            <div className={css.linkRow}>
+            <div ref={linkRowRef} className={css.linkRow}>
               <Link href="/#plan-my-trip" className={css.plan}>or plan a custom trip</Link>
               {/* Where you are: one line per slide (an indicator; a swipe or the arrow keys change the slide). */}
               <span aria-hidden className={css.marks}>

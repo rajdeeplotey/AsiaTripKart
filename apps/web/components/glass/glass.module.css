@@ -1,0 +1,77 @@
+/* The glass recipes for the phone pages redesigned from docs/account-pages-design (Explore, Trips, Wishlist,
+   Account). One place for every recipe, so the pages stay alike; each page adds only its own size and layout.
+   The glass header is not here: the header is shared, so each page frosts it from its own stylesheet (exception a).
+   Where backdrop-filter is missing, or the visitor asked for less transparency, every recipe turns solid. */
+
+/* Glass control: search bar, segmented bars, tool bars. */
+.control {
+  background: rgb(255 255 255 / .7);
+  border: 1px solid rgb(255 255 255 / .9);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 8px 22px rgb(10 20 40 / .12);
+}
+
+/* The strip behind a sticky glass control. */
+.strip {
+  background: rgb(251 248 243 / .6);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+}
+
+/* A caption on a photo: a small frosted panel, white text. The tint is .30 to .36: the page sets --cap-a. */
+.caption {
+  background: rgb(14 30 50 / var(--cap-a, .32));
+  border: 1px solid rgb(255 255 255 / .32);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  color: #fff;
+}
+
+/* A small pill on a photo (counts, nights, the heart). */
+.pill {
+  background: rgb(255 255 255 / .22);
+  border: 1px solid rgb(255 255 255 / .58);
+  -webkit-backdrop-filter: blur(11px) saturate(160%);
+  backdrop-filter: blur(11px) saturate(160%);
+  color: #fff;
+}
+
+/* A pill or icon over a photo too bright for white glass turns to the caption's navy tint (components/glass/photo-glass.ts
+   sets data-tone and --cap-a). */
+.pill[data-tone='dark'] { background: rgb(14 30 50 / var(--cap-a, .5)); }
+
+/* A sheet that opens from the bottom, and the dimmed page behind it. */
+.sheet {
+  background: rgb(255 255 255 / .78);
+  border-top: 1px solid rgb(255 255 255 / .9);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+}
+.dim { background: rgb(20 38 59 / .2); }
+
+/* The "gentle" glass card (Account pages). */
+.card {
+  background: rgb(255 255 255 / .68);
+  border: 1px solid rgb(255 255 255 / .82);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  backdrop-filter: blur(26px) saturate(200%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 10px 26px rgb(10 20 40 / .12);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .control, .strip, .sheet, .card { background: rgb(255 255 255 / .94); }
+  .caption, .pill, .pill[data-tone='dark'] { background: rgb(14 30 50 / .72); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .control, .strip, .sheet, .card {
+    background: rgb(255 255 255 / .94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .caption, .pill, .pill[data-tone='dark'] {
+    background: rgb(14 30 50 / .72);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

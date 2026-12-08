@@ -526,13 +526,6 @@
     text-wrap: balance;
   }
   .ln { display: inline; white-space: normal; }
-  /* top-left (a tall subject on the right, such as the Burj Al Arab): a narrow left column, 24px. */
-  .copyLayer[data-phone-at='top-left'] .copy {
-    --fs: 24px;
-    max-width: 46%;
-    text-align: left;
-  }
-  .copyLayer[data-phone-at='top-left'] .eb { justify-content: flex-start; flex-wrap: wrap; row-gap: 4px; }
 
   /* The foot: the link row ~12px above the pill, the pill 12px from the sides and 12px above the tab bar. */
   /* The pill 12px above the glass task bar (its top edge is --tabbar-top above the screen's foot). */
@@ -599,11 +592,17 @@
   .pill:hover .pillGo { background: #a8361a; }
 }
 @media (prefers-reduced-motion: reduce) { .marks i { transition: none; } }
-/* 344px and narrower: the headline 24px. Narrower still (folds closed): "/ person" moves to the end of the small line. */
-@media (max-width: 344.98px) {
-  .copy { --fs: 24px; }
-  .copyLayer[data-phone-at='top-left'] .copy { --fs: 22px; }
+/* Tablets (768–1023px), c.phoneAt.tablet 'top-left' (a tall subject on the right, such as the Burj Al Arab): a narrow
+   left column (its size and width below, 600–1023px). Phones have their own places (end of this file). */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .copyLayer[data-phone-at='top-left'] .copy {
+    --fs: 24px;
+    max-width: 46%;
+    text-align: left;
+  }
+  .copyLayer[data-phone-at='top-left'] .eb { justify-content: flex-start; flex-wrap: wrap; row-gap: 4px; }
 }
+/* Folds closed (under 330px): "/ person" moves to the end of the small line. */
 @media (max-width: 329.98px) {
   .pillPer { display: none; }
   .pillPerTail { display: inline; }
@@ -612,8 +611,108 @@
    24px side space (the link row too). */
 @media (min-width: 600px) and (max-width: 1023.98px) {
   .copy { --fs: 30px; }
-  .copyLayer[data-phone-at='top-left'] .copy { --fs: 28px; max-width: 40%; }
   .foot { padding: 0 24px calc(var(--tabbar-top, 72px) + 12px); }
   .linkRow { padding-inline: 0; max-width: 420px; }
   .pill { max-width: 420px; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .copyLayer[data-phone-at='top-left'] .copy { --fs: 28px; max-width: 40%; }
+}
+
+/* ---------- Phones (below 768px): each slide's headline in its own place on the photo ----------
+   The owner's places (lib/content.ts copy.phoneAt), worked out by HeroClient placePhoneCopy on entrance, resize and
+   rotation: the block lies over the copy box (the space between the search row and the link row) at --y; the Maldives
+   line is split around the boat (--l-end, --r-start, --by, --bx, --tip). Sizes are 13% under the former phone sizes
+   (prompt C5: 26px, 24px in a left column; 24 / 22px at 344px and under; 30 / 28px from 600px); the label 9.5px (13%
+   under 10.5px would be 9.1px, and it never goes under 9.5px) and its accent line 13% shorter; the Maldives line
+   clamp(17px, 5.6vw, 22px). Each headline line is its own row (the desktop entrances slide each line inside its row),
+   never wrapped; a newline in it (a phone line break, copy.phoneAt.lines) starts a new row here only (white-space:
+   pre on the line; from 768px the same newline is an ordinary space). */
+@media (max-width: 767.98px) {
+  .copyBox {
+    position: relative;
+  }
+  .copy {
+    --fs: calc(26px * 0.87);
+    position: absolute;
+    top: var(--y, 40%);
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+  /* A left column (Dubai, Singapore): at most 46% of the content width; the label may wrap, unless it is kept on one
+     line (data-label-one: the column is then as wide as its label). */
+  .copy[data-ph='left'] {
+    --fs: calc(24px * 0.87);
+    right: auto;
+    max-width: 46%;
+    text-align: left;
+  }
+  .copy[data-ph='left'] .eb { justify-content: flex-start; flex-wrap: wrap; row-gap: 4px; }
+  .copy[data-label-one] { max-width: none; }
+  .copy[data-label-one] .eb { flex-wrap: nowrap; white-space: nowrap; }
+  .eb { font-size: 9.5px; }
+  .eb::before { width: calc(18px * 0.87); }
+  /* pre-line on the row drops the space after the first line (it would widen a right-aligned or centred row);
+     pre on the line itself keeps its newline and never wraps. */
+  .ln { display: block; white-space: pre-line; }
+  .li { white-space: pre; }
+
+  /* The Maldives: "The Maldives" ends --l-end from the box's left edge and "is calling" starts at --r-start, both
+     centred on the hull's middle (--by); the label is centred on the boat (--bx), 14px above its front tip (--tip),
+     with a 16px accent line on each side. */
+  .copy[data-ph='split'] {
+    --fs: clamp(17px, 5.6vw, 22px);
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+  }
+  .copy[data-ph='split'] .ln {
+    position: absolute;
+    top: var(--by);
+    translate: 0 -50%;
+  }
+  .copy[data-ph='split'] .ln:first-child { right: calc(100% - var(--l-end)); }
+  .copy[data-ph='split'] .ln:last-child { left: var(--r-start); }
+  .copy[data-ph='split'] .eb {
+    position: absolute;
+    top: calc(var(--tip) - 14px);
+    left: var(--bx);
+    translate: -50% -100%;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .copy[data-ph='split'] .eb::before,
+  .copy[data-ph='split'] .eb::after {
+    content: '';
+    flex: none;
+    width: 16px;
+    height: 2px;
+    background: #feb112;
+  }
+  /* Too narrow for the split (placePhoneCopy sets data-fallback): the two lines centred just under the search bar,
+     as before, at the smaller size. */
+  .copy[data-ph='split'][data-fallback] {
+    --fs: calc(26px * 0.87);
+    top: var(--y, 40%);
+    bottom: auto;
+  }
+  .copy[data-ph='split'][data-fallback] .ln { position: static; translate: none; }
+  .copy[data-ph='split'][data-fallback] .eb { position: static; translate: none; margin: 0 0 8px; }
+  .copy[data-ph='split'][data-fallback] .eb::after { content: none; }
+}
+@media (max-width: 344.98px) {
+  .copy { --fs: calc(24px * 0.87); }
+  .copy[data-ph='left'] { --fs: calc(22px * 0.87); }
+  .copy[data-ph='split'][data-fallback] { --fs: calc(24px * 0.87); }
+}
+/* Under 300px (folds closed) the Burj Al Arab's arc reaches "Arabian Gulf" (5.8px into the "f" at 280 × 653): this
+   slide's headline 2px smaller there (the most the owner allowed), which keeps it about 6px clear. */
+@media (max-width: 299.98px) {
+  .copy[data-copy='hero_dubai_burj_enhanced'] { --fs: calc(22px * 0.87 - 2px); }
+}
+@media (min-width: 600px) and (max-width: 767.98px) {
+  .copy { --fs: calc(30px * 0.87); }
+  .copy[data-ph='left'] { --fs: calc(28px * 0.87); max-width: 40%; }
+  .copy[data-ph='split'][data-fallback] { --fs: calc(30px * 0.87); }
 }

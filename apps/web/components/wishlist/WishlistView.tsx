@@ -3,10 +3,9 @@
 import Image from '@/components/ui/Image';
 import Link from 'next/link';
 import { ArrowRight, Check, Share2, Trash2, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { track } from '@/lib/analytics';
+import { useState } from 'react';
 import { listingHref } from '@/lib/destination-links';
-import { useWishlist, wishlist, type WishItem } from '@/lib/wishlist';
+import { inr, SORT_OPTIONS, useCardRemoval, useWishlistPage, type Snap, type Sort } from './use-wishlist-page';
 import { QuoteDialog } from '@/components/destination/QuoteCard';
 import { Dialog } from '@/components/destination/ui/Dialog';
 import { HeartButton } from './HeartButton';
@@ -15,35 +14,12 @@ import card from '@/components/destination/card.module.css';
 import list from '@/components/destination/listing/listing.module.css';
 import s from './wishlist-page.module.css';
 
-type Snap = Omit<WishItem, 'savedAt'>;
-type Sort = 'recent' | 'price' | 'duration';
-const INR = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
-const inr = (n: number) => `₹${INR.format(n)}`;
 const POPULAR = ['Thailand', 'Bali', 'Vietnam', 'Japan', 'Maldives', 'Dubai'];
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** A saved (or shared) trip in the site's package-card style. Phones: swipe left to reveal "Remove". */
 function WishCard({ item, saved, compare }: { item: Snap; saved: boolean; compare?: { checked: boolean; disabled: boolean; onChange: (on: boolean) => void } }) {
-  const [leaving, setLeaving] = useState(false);
-  const [x, setX] = useState(0);
-  const drag = useRef<{ x0: number; y0: number; base: number; horizontal: boolean | null } | null>(null);
-
-  const removeAnimated = () => {
-    if (reduced()) { wishlist.remove(item.id); return; }
-    setLeaving(true);
-    window.setTimeout(() => wishlist.remove(item.id), 280);
-  };
-
   // Touch swipe (pan-y stays native, so vertical scrolling is unaffected).
-  const onDown = (e: React.PointerEvent) => { if (!saved || e.pointerType === 'mouse') return; drag.current = { x0: e.clientX, y0: e.clientY, base: x, horizontal: null }; };
-  const onMove = (e: React.PointerEvent) => {
-    const d = drag.current;
-    if (!d) return;
-    const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
-    if (d.horizontal === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) d.horizontal = Math.abs(dx) > Math.abs(dy);
-    if (d.horizontal) setX(Math.max(-96, Math.min(0, d.base + dx)));
-  };
-  const onUp = () => { const d = drag.current; drag.current = null; if (d?.horizontal) setX(x < -48 ? -96 : 0); };
+  const { x, leaving, removeAnimated, swipe } = useCardRemoval(item.id, saved);
 
   return (
     <div className={`${s.swipe} ${leaving ? s.leaving : ''}`}>
@@ -55,7 +31,7 @@ function WishCard({ item, saved, compare }: { item: Snap; saved: boolean; compar
       <article
         className={`${card.card} ${card.grid} ${s.cardInner}`}
         style={x ? { transform: `translateX(${x}px)` } : undefined}
-        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+        {...swipe}
         aria-labelledby={`w-${item.id}`}
       >
         <div className={card.media}>
@@ -98,6 +74,23 @@ function WishCard({ item, saved, compare }: { item: Snap; saved: boolean; compar
   );
 }
 
+/** "Clear your wishlist?": the one confirmation for clearing, on both views of the page. */
+export function ClearWishlistDialog({ open, count, onClose, onClear }: { open: boolean; count: number; onClose: () => void; onClear: () => void }) {
+  return (
+    <Dialog
+      open={open} onClose={onClose} title="Clear your wishlist?" variant="sheet" size="sm"
+      footer={
+        <div className={s.confirmFoot}>
+          <button type="button" className={`${u.btn} ${u.btnOutline}`} onClick={onClose}>Keep my trips</button>
+          <button type="button" className={`${u.btn} ${s.danger}`} onClick={() => { onClear(); onClose(); }}>Clear all</button>
+        </div>
+      }
+    >
+      <p className={u.lead} style={{ margin: 0 }}>This removes all {count} saved {count === 1 ? 'trip' : 'trips'} from this device.</p>
+    </Dialog>
+  );
+}
+
 function EmptyState() {
   return (
     <div className={s.empty}>
@@ -117,39 +110,11 @@ function EmptyState() {
 }
 
 export function WishlistView({ shared }: { shared: Snap[] }) {
-  const { items, count, isSaved, addMany } = useWishlist();
-  const [ready, setReady] = useState(false);
-  const [sort, setSort] = useState<Sort>('recent');
+  const { count, ready, sort, setSort, sorted, sharedNew, compare, compared, toggleCompare, share, copied, saveShared, clearAll, notice, trackCompare, quoteNote } = useWishlistPage(shared, 3);
   const [confirm, setConfirm] = useState(false);
   const [quote, setQuote] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [compare, setCompare] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
-  const [notice, setNotice] = useState('');
-  useEffect(() => setReady(true), []);
-
-  const sorted = useMemo(() => {
-    const out = [...items];
-    if (sort === 'price') out.sort((a, b) => a.priceFrom - b.priceFrom);
-    else if (sort === 'duration') out.sort((a, b) => a.nights - b.nights || a.priceFrom - b.priceFrom);
-    else out.sort((a, b) => b.savedAt - a.savedAt);
-    return out;
-  }, [items, sort]);
-  const sharedNew = shared.filter((x) => !isSaved(x.id));
-  const compared = compare.map((id) => items.find((x) => x.id === id)).filter((x): x is WishItem => !!x);
-  useEffect(() => setCompare((c) => c.filter((id) => items.some((x) => x.id === id))), [items]);
-
-  const share = async () => {
-    const url = `${window.location.origin}/wishlist?ids=${items.map((x) => x.id).join(',')}`;
-    track('wishlist_share', { count });
-    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
-      try { await navigator.share({ title: 'My AsiaTripKart wishlist', url }); } catch { /* cancelled */ }
-      return;
-    }
-    try { await navigator.clipboard.writeText(url); setCopied(true); window.setTimeout(() => setCopied(false), 2000); } catch { /* ignore */ }
-  };
-
-  const note = `Quote for my saved trips: ${items.map((x) => x.title).join('; ')}`;
+  const note = quoteNote();
 
   return (
     <div className={s.page}>
@@ -167,7 +132,7 @@ export function WishlistView({ shared }: { shared: Snap[] }) {
                 <h2 id="shared-title">Shared with you</h2>
                 <p>{sharedNew.length} {sharedNew.length === 1 ? 'trip' : 'trips'} from a friend’s wishlist.</p>
               </div>
-              <button type="button" className={`${u.btn} ${u.btnPrimary}`} onClick={() => { const n = addMany(sharedNew); setNotice(`${n} ${n === 1 ? 'trip' : 'trips'} saved to your wishlist`); track('wishlist_save_shared', { count: n }); }}>
+              <button type="button" className={`${u.btn} ${u.btnPrimary}`} onClick={saveShared}>
                 Save all to my wishlist
               </button>
             </div>
@@ -186,9 +151,7 @@ export function WishlistView({ shared }: { shared: Snap[] }) {
               <label className={s.sort}>
                 <span>Sort</span>
                 <select className={u.select} value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-                  <option value="recent">Recently saved</option>
-                  <option value="price">Price: low to high</option>
-                  <option value="duration">Duration</option>
+                  {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                 </select>
               </label>
               <button type="button" className={`${u.btn} ${u.btnOutline} ${u.btnSm}`} onClick={share}>
@@ -205,7 +168,7 @@ export function WishlistView({ shared }: { shared: Snap[] }) {
               {sorted.map((it) => (
                 <WishCard
                   key={it.id} item={it} saved
-                  compare={{ checked: compare.includes(it.id), disabled: compare.length >= 3, onChange: (on) => setCompare(on ? [...compare, it.id] : compare.filter((x) => x !== it.id)) }}
+                  compare={{ checked: compare.includes(it.id), disabled: compare.length >= 3, onChange: (on) => toggleCompare(it.id, on) }}
                 />
               ))}
             </div>
@@ -220,11 +183,11 @@ export function WishlistView({ shared }: { shared: Snap[] }) {
               <li key={p.id}>
                 <span className={list.trayThumb}><Image src={p.image} alt="" fill sizes="56px" /></span>
                 <span className={list.trayName}>{p.title}</span>
-                <button type="button" aria-label={`Remove ${p.title} from compare`} onClick={() => setCompare(compare.filter((x) => x !== p.id))}><X aria-hidden size={14} /></button>
+                <button type="button" aria-label={`Remove ${p.title} from compare`} onClick={() => toggleCompare(p.id, false)}><X aria-hidden size={14} /></button>
               </li>
             ))}
           </ul>
-          <button type="button" className={`${u.btn} ${u.btnPrimary} ${u.btnSm}`} disabled={compared.length < 2} onClick={() => { setCompareOpen(true); track('compare_open', { count: compared.length, page: 'wishlist' }); }}>
+          <button type="button" className={`${u.btn} ${u.btnPrimary} ${u.btnSm}`} disabled={compared.length < 2} onClick={() => { setCompareOpen(true); trackCompare(compared.length); }}>
             {compared.length < 2 ? 'Pick 1 more' : `Compare (${compared.length})`}
           </button>
         </div>
@@ -248,26 +211,7 @@ export function WishlistView({ shared }: { shared: Snap[] }) {
         </div>
       </Dialog>
 
-      <Dialog
-        open={confirm} onClose={() => setConfirm(false)} title="Clear your wishlist?" variant="sheet" size="sm"
-        footer={
-          <div className={s.confirmFoot}>
-            <button type="button" className={`${u.btn} ${u.btnOutline}`} onClick={() => setConfirm(false)}>Keep my trips</button>
-            <button type="button" className={`${u.btn} ${s.danger}`} onClick={() => { wishlist.clear(); setConfirm(false); setNotice('Wishlist cleared'); track('wishlist_clear', {}); }}>Clear all</button>
-          </div>
-        }
-      >
-        <p className={u.lead} style={{ margin: 0 }}>This removes all {count} saved {count === 1 ? 'trip' : 'trips'} from this device.</p>
-      </Dialog>
-
-      {ready && count > 0 && (
-        <>
-          <div className={s.ctaSpacer} aria-hidden />
-          <div className={s.cta}>
-            <button type="button" className={`${u.btn} ${u.btnPrimary} ${u.btnBlock}`} onClick={() => setQuote(true)}>Get a quote for my saved trips</button>
-          </div>
-        </>
-      )}
+      <ClearWishlistDialog open={confirm} count={count} onClose={() => setConfirm(false)} onClear={clearAll} />
       <QuoteDialog open={quote} onClose={() => setQuote(false)} source="wishlist" prefill={{ note }} />
     </div>
   );

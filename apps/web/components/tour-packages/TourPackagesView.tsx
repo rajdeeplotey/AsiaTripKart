@@ -5,7 +5,9 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { inr } from '@/lib/trips';
+import { ExploreMobile, type ExploreStats } from './ExploreMobile';
 import { HelpDialog } from './HelpDialog';
+import type { ListingPlace } from './listing-trips';
 import {
   anyFilter, applyChoices, BUDGETS, LENGTHS, NO_CHOICES, parseChoices, SORTS, toQuery,
   type BudgetId, type Category, type Choices, type LengthId, type ListingTrip, type SortId,
@@ -16,9 +18,21 @@ import s from './tour-packages.module.css';
 // once and rewrites the address (history.replaceState for typing, pushState for everything else, so Back steps
 // through choices and a copied address opens the same view). Nothing typed is ever inserted as HTML.
 
-type Props = { trips: ListingTrip[]; categories: Category[]; destinations: { slug: string; name: string }[]; initial: Choices };
+type Props = {
+  trips: ListingTrip[];
+  categories: Category[];
+  destinations: { slug: string; name: string }[];
+  initial: Choices;
+  /** Phones: the round place photos and the banner's numbers (ExploreMobile). */
+  places: ListingPlace[];
+  stats: ExploreStats;
+  banner: { src: string; position: string };
+};
 
-export function TourPackagesView({ trips, categories, destinations, initial }: Props) {
+// From 1024px the page below is unchanged; under 1024px it is hidden and ExploreMobile shows the same choices, results
+// and address in the phone design (docs/account-pages-design, "Explore" design 2). One state, one filter: both views
+// always agree.
+export function TourPackagesView({ trips, categories, destinations, initial, places, stats, banner }: Props) {
   const [c, setC] = useState<Choices>(initial);
   const [dialog, setDialog] = useState<'' | 'callback' | 'quote'>('');
   const params = useSearchParams();
@@ -74,8 +88,16 @@ export function TourPackagesView({ trips, categories, destinations, initial }: P
     results.current?.focus({ preventScroll: true });
   };
 
+  // Phones: write the typed search now (the search key or the filter sheet), instead of after the typing pause.
+  const flush = () => {
+    window.clearTimeout(typing.current);
+    write(c, 'replace');
+  };
+
   return (
+    <>
     <div className={s.page}>
+      <div className={s.desk}>
       <div className={s.wrap}>
         <header className={s.top}>
           <span className={s.bar} aria-hidden />
@@ -149,7 +171,7 @@ export function TourPackagesView({ trips, categories, destinations, initial }: P
                   <li key={`${t.destination.slug}/${t.slug}`}>
                     <Link href={t.href} className={s.card}>
                       <span className={s.photo}>
-                        <Image src={t.image.src} alt={t.image.alt} fill sizes="(min-width: 1272px) 397px, (min-width: 980px) calc((100vw - 80px) / 3), (min-width: 600px) calc((100vw - 56px) / 2), calc(100vw - 32px)" priority={i < 3} />
+                        <Image src={t.image.src} alt={t.image.alt} fill sizes="(max-width: 1023.98px) 1px, (min-width: 1272px) 397px, calc((100vw - 80px) / 3)" priority={i < 3} />
                       </span>
                       <span className={s.body}>
                         <span className={s.cardLabel}>{t.destination.name} · {t.nights} {t.nights === 1 ? 'night' : 'nights'}</span>
@@ -187,8 +209,24 @@ export function TourPackagesView({ trips, categories, destinations, initial }: P
           )}
         </div>
       </div>
+      </div>
 
       <HelpDialog kind={dialog} onClose={() => setDialog('')} />
     </div>
+    <ExploreMobile
+      c={c}
+      results={view.results}
+      categories={view.categories}
+      destinations={destinations}
+      places={places}
+      stats={stats}
+      banner={banner}
+      choose={choose}
+      type={type}
+      flush={flush}
+      clearAll={clearAll}
+      onHelp={(kind) => setDialog(kind)}
+    />
+    </>
   );
 }

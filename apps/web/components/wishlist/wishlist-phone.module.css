@@ -1,0 +1,248 @@
+/* Wishlist (/wishlist) under 1024px: the phone design "Wishlist · A · Glass" (docs/account-pages-design, drawn at 393px).
+   Glass recipes from components/glass/glass.module.css; the brighter heart, the compare bar and the tick follow the
+   reference's own values (below). From 1024px this view is hidden and the existing page shows (WishlistView).
+   Text: Manrope. Nothing is smaller than 11px (docs/mobile-rules.md): the reference's 9 to 10px labels are 11px here.
+   Tap areas reach 44px. Movement: transform and opacity only, none with "reduce motion". The --x-* colours are the
+   same names as Explore's, so its photo cards (TopPickCards) fit. */
+
+.root {
+  --x-cream: #FBF8F3;
+  --x-line: #ECE7DF;
+  --x-ink: #052943;
+  --x-mut: #4B5563;
+  --x-green: #0F6B5C;
+  --x-amber: #FCB213;
+  --x-on-amber: #2A1D06;
+  --x-orange: #D9620C;
+  --x-gold: #FFC24A;
+  --x-chip-line: #D9D1C3;
+  min-height: 60vh;
+  padding-bottom: 8px;
+  background: var(--x-cream);
+  color: var(--x-ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+@media (min-width: 1024px) { .root { display: none; } }
+
+/* The site header turns to glass on this page only, under 1024px (owner's exception a): its background only. */
+@media (max-width: 1023.98px) {
+  :global(body):has(.root) :global(header.z-header > div:last-child) {
+    background-color: rgb(255 255 255 / .76);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :global(body):has(.root) :global(header.z-header > div:last-child) { background-color: rgb(255 255 255 / .94); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :global(body):has(.root) :global(header.z-header > div:last-child) {
+    background-color: rgb(255 255 255 / .94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:where(.root, .sheet) :is(button, select) { font: inherit; }
+/* The site's headings are serif and dark (globals.css); here they are Manrope, in the colour around them. */
+.root :is(h1, h2, h3), .sheet :is(h2, h3) { font-family: inherit; color: inherit; }
+.root :is(button, a, select):focus-visible, .sheet :is(button, a):focus-visible { outline: 2px solid var(--x-ink); outline-offset: 2px; }
+.root [data-photo] :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px var(--x-ink); }
+
+/* ── Photo banner: 318px, starts behind the glass header ────────────────────────────────────────── */
+.ban {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 318px;
+  margin-top: calc(-1 * var(--header-sticky-h)); padding: calc(var(--header-sticky-h) + 16px) 12px 38px; overflow: hidden; color: #fff;
+  background: #2B3A44;
+}
+.ban img { object-fit: cover; }
+.cap { --cap-a: .36; position: relative; display: flex; align-items: center; gap: 12px; padding: 13px 13px 13px 15px; border-radius: 20px; }
+.capText { flex: 1; min-width: 0; }
+.eyb { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgb(255 255 255 / .9); }
+.eyb::before { content: ''; flex: none; width: 26px; height: 3px; border-radius: 3px; background: var(--x-amber); }
+.t1 { margin: 5px 0 4px; font-size: 19px; font-weight: 700; line-height: 1.22; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.t1 em { font-style: normal; color: var(--x-gold); }
+.sub { min-height: 1.5em; margin: 0; font-size: 12.5px; color: rgb(255 255 255 / .92); }
+/* How many are saved: a round glass counter with a heart. */
+.cd {
+  flex: none; display: grid; place-content: center; justify-items: center; width: 64px; height: 64px; margin: 0; border-radius: 50%;
+  text-align: center; line-height: 1; color: #fff;
+}
+.cd svg { margin-bottom: 3px; }
+.cd b { display: block; font-size: 17px; font-weight: 700; }
+
+/* ── Content ────────────────────────────────────────────────────────────────────────────────────── */
+.pad { position: relative; z-index: 1; padding: 0 var(--m-side); }
+
+.big {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0; padding: 0 18px;
+  border: 0; border-radius: 99px; background: var(--x-amber); color: var(--x-on-amber); font-size: 14.5px; font-weight: 600;
+  text-align: center; text-decoration: none; cursor: pointer;
+}
+.white { border: 1px solid var(--x-line); background: #fff; color: var(--x-ink); font-weight: 500; }
+/* The first button overlaps the photo's edge by 22px. */
+.lift { position: relative; z-index: 2; margin-top: -22px; }
+
+.sh2 { margin: 20px 0 10px; font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.sh2 em { font-style: normal; color: var(--x-orange); }
+.shRow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.link { position: relative; padding: 0; border: 0; background: none; font-size: 12.5px; color: var(--x-mut); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link::after { content: ''; position: absolute; inset: -14px -8px; }
+.line { margin: -4px 0 10px; font-size: 13px; color: var(--x-mut); }
+
+/* ── Sort, Compare, Share: one glass bar on the photo's edge; sticks under the header ────────────── */
+.stk {
+  position: sticky; top: var(--header-sticky-h); z-index: var(--z-subnav, 30);
+  margin: -24px calc(-1 * var(--m-side)) 0; padding: 0 var(--m-side) 10px;
+}
+.wt { display: grid; grid-template-columns: 1.35fr 1fr 1fr; padding: 4px; border-radius: 99px; font-size: 12.5px; font-weight: 500; text-align: center; }
+.part {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; height: 38px; margin: 0; padding: 0 6px;
+  border: 0; border-radius: 99px; background: none; color: var(--x-ink); white-space: nowrap; cursor: pointer;
+}
+.part::after { content: ''; position: absolute; inset: -4px 0; }
+.part + .part { box-shadow: -1px 0 0 rgb(5 41 67 / .1); }
+.part[aria-pressed='true'] { background: var(--x-ink); color: #fff; box-shadow: none; }
+.part[aria-pressed='true'] + .part { box-shadow: none; }
+.part:disabled { color: var(--x-mut); cursor: default; }
+.part svg { flex: none; }
+.partText { overflow: hidden; text-overflow: ellipsis; }
+.narrow { display: none; }
+/* The sort: the page's own select, invisible on top of its words, so the phone's own picker opens. */
+.sortSel { position: absolute; inset: -4px 0; z-index: 1; width: 100%; height: auto; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.part:has(.sortSel:focus-visible) { outline: 2px solid var(--x-ink); outline-offset: 2px; }
+.hint { margin: 2px 0 8px; text-align: center; font-size: 12.5px; color: var(--x-mut); }
+
+/* ── Saved trips: photo cards in two columns, 236px tall ────────────────────────────────────────── */
+.wg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
+.cell { position: relative; border-radius: 20px; }
+.wc {
+  position: relative; isolation: isolate; z-index: 1; height: 236px; overflow: hidden; border-radius: 20px; background: #2B3A44; color: #fff;
+  touch-action: pan-y; transition: transform .25s cubic-bezier(.2, .8, .2, 1), opacity .28s ease;
+}
+.wc img { object-fit: cover; }
+.cell[data-chosen] .wc { box-shadow: 0 0 0 2px var(--x-cream), 0 0 0 4px var(--x-ink); }
+.cell[data-leaving] .wc { opacity: 0; transform: scale(.92); pointer-events: none; }
+.cover { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+.cover[aria-disabled='true'] { cursor: default; }
+/* The saved heart: a bright glass circle with the filled orange heart (the reference's own values). */
+.whb {
+  position: absolute; right: 8px; top: 8px; z-index: 2; display: grid; width: 32px; height: 32px; border-radius: 50%;
+  background: rgb(255 255 255 / .82); border: 1px solid rgb(255 255 255 / .9);
+  -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
+  --danger: var(--x-orange);
+}
+.whbBtn { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--x-ink); cursor: pointer; }
+.whbBtn::after { content: ''; position: absolute; inset: -8px; }
+/* Compare: a round tick on each card (white when chosen). */
+.ck {
+  position: absolute; left: 8px; top: 8px; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  color: transparent; background: rgb(255 255 255 / .3); border: 1.5px solid #fff; pointer-events: none;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.cell[data-chosen] .ck { background: #fff; color: var(--x-green); }
+.cover[aria-disabled='true'] ~ .ck { opacity: .55; }
+.wcap { --cap-a: .36; position: absolute; left: 6px; right: 6px; bottom: 6px; z-index: 0; padding: 9px 10px 10px 11px; border-radius: 15px; pointer-events: none; }
+.k { margin: 0; font-size: 11px; font-weight: 600; line-height: 1.35; letter-spacing: .1em; text-transform: uppercase; overflow-wrap: anywhere; color: rgb(255 255 255 / .86); }
+.nm { display: -webkit-box; margin: 2px 0 0; overflow: hidden; font-size: 13px; font-weight: 600; line-height: 1.3; color: #fff; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.pr { margin: 6px 0 0; font-size: 11px; color: #fff; white-space: nowrap; }
+.pr b { font-size: 14px; font-weight: 600; }
+/* Swipe left (touch screens): "Remove" behind the card. */
+.swipeAction {
+  position: absolute; right: 0; top: 0; bottom: 0; z-index: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 104px; padding-left: 8px; border: 0; border-radius: 20px; background: #B3261E; color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.skel { height: 236px; border-radius: 20px; background: #EFE8DC; }
+
+/* ── Quote card: a photo with a glass caption ───────────────────────────────────────────────────── */
+.qg { position: relative; isolation: isolate; margin-top: 14px; padding: 8px; overflow: hidden; border-radius: 22px; background: #2B3A44; color: #fff; }
+.qg img { object-fit: cover; }
+.qcap { --cap-a: .36; position: relative; padding: 14px; border-radius: 15px; }
+.qcap h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.qcap p { margin: 3px 0 0; font-size: 12.5px; color: rgb(255 255 255 / .92); }
+.qcap .big { min-height: 44px; margin-top: 12px; }
+.tip { margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--x-mut); }
+.tip .link { margin-left: 6px; font-size: 12px; }
+
+/* ── "2 trips chosen · Compare now": a glass bar 8px above the task bar ────────────────────────── */
+.cbar {
+  position: fixed; left: var(--m-side); right: var(--m-side); bottom: calc(var(--tabbar-top, var(--tabbar-h)) + 8px); z-index: var(--z-bar, 40);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 600px; margin: 0 auto; padding: 7px 7px 7px 18px;
+  border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--x-ink);
+  background: rgb(255 255 255 / .72); border: 1px solid rgb(255 255 255 / .9);
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); box-shadow: 0 8px 24px rgb(10 20 40 / .16);
+  animation: barIn .24s cubic-bezier(.2, .8, .2, 1);
+}
+.cbar p { margin: 0; }
+.cbarBtn { position: relative; min-height: 38px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--x-ink); color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.cbarBtn::after { content: ''; position: absolute; inset: -4px -2px; }
+.cbarSpace { height: 64px; }
+@keyframes barIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cbar, .whb { background: rgb(255 255 255 / .94); }
+  .ck { background: rgb(14 30 50 / .5); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cbar, .whb { background: rgb(255 255 255 / .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ck { background: rgb(14 30 50 / .5); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ── Compare: the two trips side by side in a frosted sheet ─────────────────────────────────────── */
+.sheet {
+  position: fixed; inset: auto 0 0 0; width: 100%; max-width: 640px; max-height: min(88dvh, 760px); margin: 0 auto;
+  padding: 10px var(--m-side) calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain;
+  border: 0; border-top: 1px solid rgb(255 255 255 / .9); border-radius: 22px 22px 0 0; color: var(--x-ink);
+  font-family: var(--font-manrope), system-ui, sans-serif; font-size: 14px; line-height: 1.5;
+  --x-line: #ECE7DF; --x-ink: #052943; --x-mut: #4B5563; --x-amber: #FCB213; --x-on-amber: #2A1D06; --x-chip-line: #D9D1C3;
+}
+.sheet::backdrop { background: rgb(20 38 59 / .2); }
+.sheet[open] { animation: sheetUp .32s cubic-bezier(.2, .8, .2, 1); }
+.sheet[open]::backdrop { animation: fadeIn .32s ease-out; }
+.sheet[data-closing] { animation: sheetDown .2s ease-in forwards; }
+.sheet[data-closing]::backdrop { animation: fadeOut .2s ease-in forwards; }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheetDown { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+.grab { display: block; width: 38px; height: 4px; margin: 0 auto 12px; border-radius: 4px; background: var(--x-chip-line); }
+.sh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sh h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.cmpCol { display: flex; flex-direction: column; min-width: 0; }
+.cmpPh { position: relative; display: block; height: 96px; overflow: hidden; border-radius: 14px; background: #EFE8DC; }
+.cmpPh img { object-fit: cover; }
+.cmp h3 { min-height: 2.6em; margin: 8px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.cmp dl { flex: 1; margin: 8px 0 0; font-size: 12.5px; }
+.cmp dt { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--x-line); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--x-mut); }
+.cmp dd { min-height: 32px; margin: 2px 0 0; font-weight: 500; overflow-wrap: anywhere; }
+.cmp dd.p { min-height: 0; font-size: 16px; font-weight: 600; }
+.cmp .big { min-height: 44px; margin-top: 10px; font-size: 13.5px; }
+.sheet > .big { margin-top: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wc, .cbar { transition: none; animation: none; }
+  .cell[data-leaving] .wc { transform: none; }
+  .sheet[open], .sheet[open]::backdrop, .sheet[data-closing], .sheet[data-closing]::backdrop { animation: none; }
+}
+
+/* ── Tablets and open folds (600 to 1023px): three columns ──────────────────────────────────────── */
+@media (min-width: 600px) {
+  .wg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* From 1024px: the existing page instead (app/wishlist/page.tsx). */
+.desk { display: none; }
+@media (min-width: 1024px) { .desk { display: contents; } }
+
+/* The narrowest phones (under 360px): the bar's icons step aside so its words stay whole. */
+@media (max-width: 359.98px) {
+  .wt { font-size: 12px; }
+  .part:not(:first-child) svg { display: none; }
+  .wide { display: none; }
+  .narrow { display: inline; }
+  .nm { -webkit-line-clamp: 3; }
+}
