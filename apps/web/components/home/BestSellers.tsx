@@ -41,12 +41,12 @@ export function BestSellers() {
     <section
       id="packages"
       aria-label="Best-selling packages"
-      className="section container-av scroll-mt-[var(--header-sticky-h)] [font-family:var(--aj-sans),var(--font-body)] lg:scroll-mt-[calc(var(--header-utility-h)+var(--header-h))]"
+      className="section container-av lg:py-[calc(5rem*var(--fit))] scroll-mt-[var(--header-sticky-h)] [font-family:var(--aj-sans),var(--font-body)] lg:scroll-mt-[calc(var(--header-utility-h)+var(--header-h))]"
     >
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="max-w-2xl">
           <p className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-primary max-md:text-[length:var(--m-label)] max-md:tracking-[0.14em]">Best sellers</p>
-          <h2 className="mt-2 text-[clamp(28px,3.4vw,40px)] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#052943] [font-family:var(--font-body)] [text-wrap:balance] max-lg:text-[length:var(--m-h2)] max-lg:leading-[1.2]">Holiday packages travellers love</h2>
+          <h2 className="mt-2 text-[calc(clamp(28px,3.4vw,40px)*var(--fit))] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#052943] [font-family:var(--font-body)] [text-wrap:balance] max-lg:text-[length:var(--m-h2)] max-lg:leading-[1.2]">Holiday packages travellers love</h2>
           <p className="mt-2 text-[14.5px] text-ink-500 max-md:text-[length:var(--m-text-2)]">Hotels, transfers, sightseeing and breakfast included. Flights optional.</p>
         </div>
         <Link href="/tour-packages" className="text-small font-semibold text-primary underline-offset-4 hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">
@@ -56,7 +56,7 @@ export function BestSellers() {
 
       {/* Below 1024px (mobile M2): one row that swipes sideways, edge to edge, with a soft fade where more chips are
           hidden (useEdgeFade); the 4px padding holds the chips' 44px tap areas inside the scroll box. */}
-      <div ref={chipsRef} role="group" aria-label="Filter packages" className="mb-7 mt-[22px] flex flex-wrap gap-2 max-lg:no-scrollbar max-lg:mx-[calc(-1*var(--m-side))] max-lg:mb-5 max-lg:mt-4 max-lg:flex-nowrap max-lg:overflow-x-auto max-lg:overscroll-x-contain max-lg:px-[var(--m-side)] max-lg:py-1">
+      <div ref={chipsRef} role="group" aria-label="Filter packages" className="mb-[calc(1.75rem*var(--fit))] mt-[calc(22px*var(--fit))] flex flex-wrap gap-2 max-lg:no-scrollbar max-lg:mx-[calc(-1*var(--m-side))] max-lg:mb-5 max-lg:mt-4 max-lg:flex-nowrap max-lg:overflow-x-auto max-lg:overscroll-x-contain max-lg:px-[var(--m-side)] max-lg:py-1">
         {FILTERS.filter((f) => packages.some(f.match)).map((f) => (
           <button
             key={f.id}
@@ -103,7 +103,7 @@ function BestSellerCard({ pkg, showBooked, order }: { pkg: Package; showBooked: 
 
   return (
     <article className="group relative flex w-full flex-col">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-line max-lg:aspect-[16/10]">
+      <div className="relative aspect-[4/calc(3*var(--fit))] overflow-hidden rounded-[14px] bg-line max-lg:aspect-[16/10]">
         {/* Desktop: one photo, changed by the arrows on hover. Below 1024px (mobile M2): the photo strip, which swipes
             and slides on by itself (BestSellerPhotos). Each wrapper is display: none at the other size, so only its
             own (lazy) photos load. */}

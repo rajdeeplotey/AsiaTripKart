@@ -872,3 +872,12 @@
     background: none;
   }
 }
+
+/* Screen fit (desktop, wide but short windows; --fit in app/globals.css, 1 elsewhere): the section's and the stage's
+   least heights (so the section still fits under the header on a 600px-high window) and the theme name scale with --fit.
+   The section's own height already follows the window (above). */
+@media (min-width: 1024px) {
+  .section { min-height: calc((360px + 180px) * var(--fit)); }
+  .stage { min-height: calc(360px * var(--fit)); }
+  .name { font-size: calc(clamp(30px, 3.2vw, 46px) * var(--fit)); }
+}

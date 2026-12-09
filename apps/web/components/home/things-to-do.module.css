@@ -290,3 +290,8 @@ a.tile:focus-visible {
     transition: none;
   }
 }
+
+/* Screen fit (desktop, wide but short windows; --fit in app/globals.css, 1 elsewhere). */
+@media (min-width: 1024px) {
+  .heading { font-size: calc(var(--text-h2) * var(--fit)); }
+}

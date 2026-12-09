@@ -751,3 +751,10 @@
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   .hd-pager span { transition: none; }
 }
+
+/* Screen fit (desktop, wide but short windows; --fit in app/globals.css, 1 elsewhere): section padding and heading. The
+   banners themselves get smaller in HandpickedDeals.tsx (width × --fit, the same 2.45 shape). */
+@media (min-width: 1024px) {
+  .hd-section.section { padding-top: calc(64px * var(--fit)); padding-bottom: calc(5rem * var(--fit)); }
+  .hd-heading { font-size: calc(clamp(30px, 3.6vw, 46px) * var(--fit)); }
+}

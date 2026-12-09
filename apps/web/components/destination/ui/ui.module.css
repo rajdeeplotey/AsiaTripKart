@@ -11,7 +11,7 @@
 .kickerGold { color: var(--brand-gold); }
 .h2 {
   margin: 8px 0 0; font-family: var(--font-playfair), var(--font-display); font-weight: 500;
-  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.12; letter-spacing: -.01em; color: rgb(var(--ink-900-rgb));
+  font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * var(--dest-fit, 1)); line-height: 1.12; letter-spacing: -.01em; color: rgb(var(--ink-900-rgb));
   /* A destination's motif, drawn faintly behind the heading (none unless the page sets --dest-motif). */
   background: var(--dest-motif, none) repeat-x 0 78% / auto var(--dest-motif-size, 0px);
 }

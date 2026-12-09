@@ -392,3 +392,10 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Screen fit (desktop, wide but short windows; --fit in app/globals.css, 1 elsewhere): section padding and heading. */
+@media (min-width: 1024px) {
+  .scope { padding-block: calc(80px * var(--fit)) calc(48px * var(--fit)); }
+  .planSection { padding-block: calc(16px * var(--fit)) calc(80px * var(--fit)); }
+  .title { font-size: calc(clamp(1.75rem, 1.2rem + 2vw, 2.625rem) * var(--fit)); }
+}

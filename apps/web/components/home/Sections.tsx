@@ -31,7 +31,7 @@ export { WinterSale } from './WinterSale';
 /* 7 · Things to do */
 export function ThingsToDo() {
   return (
-    <section id="things-to-do" className="section bg-surface" aria-label="Things to do">
+    <section id="things-to-do" className="section bg-surface lg:py-[calc(5rem*var(--fit))]" aria-label="Things to do">
       <div className="container-av">
         <div className="mb-8 max-w-2xl lg:mb-10">
           <p className={ttd.eyebrow}>Things to do</p>
@@ -70,7 +70,7 @@ export function SeasonalPicks() {
   const m = new Date().getMonth() + 1;
   const picks = destinations.filter((d) => d.bestMonths.includes(m)).slice(0, 4);
   return (
-    <section className="section bg-surface" aria-label="Seasonal picks">
+    <section className="section bg-surface lg:py-[calc(5rem*var(--fit))]" aria-label="Seasonal picks">
       <div className="container-av">
         <SectionHeading eyebrow="Seasonal picks" title={`Where to go in ${MONTHS[m - 1]}`} subtitle="Built from best-season data, so the weather is on your side." />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -99,11 +99,11 @@ export function SeasonalPicks() {
 /* 11 · Reviews. Off the homepage for now (2026-11-19); to bring it back, add <Reviews /> after <PlanMyTrip /> in app/page.tsx. */
 export function Reviews() {
   return (
-    <section className="section container-av" aria-label="Traveller reviews">
+    <section className="section container-av lg:py-[calc(5rem*var(--fit))]" aria-label="Traveller reviews">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="eyebrow mb-2">Traveller reviews</p>
-          <h2 className="text-h2">Loved by travellers across India and beyond</h2>
+          <h2 className="text-h2 lg:[font-size:calc(var(--text-h2)*var(--fit))]">Loved by travellers across India and beyond</h2>
           <p className="mt-2 text-micro text-ink-500">Sample reviews for this preview. Verified reviews are connected in Phase 3.</p>
         </div>
         <div className="flex items-center gap-4 rounded-card bg-surface px-6 py-4 shadow-card">
@@ -153,7 +153,7 @@ const STORY_IMAGES: Record<string, { src: string; alt: string }> = {
 export function Stories() {
   return (
     <section
-      className="section bg-surface [font-family:var(--aj-sans)] [&_h2]:[font-family:var(--aj-sans)] [&_h2]:font-semibold [&_h2]:tracking-[-0.01em] [&_h3]:[font-family:var(--aj-sans)] [&_h3]:font-medium"
+      className="section bg-surface lg:py-[calc(5rem*var(--fit))] [font-family:var(--aj-sans)] [&_h2]:[font-family:var(--aj-sans)] [&_h2]:font-semibold [&_h2]:tracking-[-0.01em] [&_h3]:[font-family:var(--aj-sans)] [&_h3]:font-medium"
       aria-label="Travel stories"
     >
       <div className="container-av">
@@ -164,7 +164,7 @@ export function Stories() {
         <div className="mb-5 flex items-end justify-between gap-4 md:hidden">
           <div className="min-w-0">
             <p className="eyebrow mb-2">Travel stories</p>
-            <h2 className="text-h2">Guides from our destination experts</h2>
+            <h2 className="text-h2 lg:[font-size:calc(var(--text-h2)*var(--fit))]">Guides from our destination experts</h2>
           </div>
           <Link href="/#stories" className="inline-flex min-h-11 shrink-0 items-center text-[13.5px] font-semibold text-primary">
             View all stories →
@@ -176,7 +176,7 @@ export function Stories() {
             return (
               <li key={s.title} className="max-md:w-[min(78vw,340px)] max-md:shrink-0 max-md:snap-start">
                 <Link href="/#stories" className="group block">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-card">
+                  <div className="relative aspect-[16/calc(10*var(--fit))] overflow-hidden rounded-card">
                     <Image src={p.src} alt={p.alt} fill sizes="(max-width: 767px) min(78vw, 340px), 33vw" quality={88} className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <p className="eyebrow mt-4 max-md:mt-3 max-md:text-[11px]">{s.tag} · {s.minutes} min read</p>

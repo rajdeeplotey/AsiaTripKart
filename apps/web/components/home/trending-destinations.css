@@ -616,3 +616,20 @@
   .td-perks { font-size: 11px; grid-template-columns: repeat(3, minmax(max-content, 1fr)); }
   .td-perks li { padding-inline: 0; }
 }
+
+/* ---------- Screen fit (desktop only: a wide but short window; --fit in app/globals.css, 1 everywhere else) ----------
+   The section's padding, the heading and its gaps, and the arch cards scale with --fit. The cards keep their shape
+   (width × 1.45, so the names printed in the photos are never cropped): each card is --fit of its normal width and the
+   gaps take the rest, so the row still shows five (three below 1200px) cards edge to edge. With --fit 1 every value is
+   the one above. The slider reads the card width and gap from the page (TrendingDestinations.tsx), so its steps follow. */
+@media (min-width: 1024px) {
+  .td { padding: calc(54px * var(--fit)) 0 calc(50px * var(--fit)); }
+  .td-title { font-size: calc(clamp(34px, 3.3vw, 47px) * var(--fit)); margin: calc(12px * var(--fit)) 0 calc(18px * var(--fit)); }
+  .td-stage { margin-top: calc(24px * var(--fit)); }
+  .td-row { column-gap: calc((100% - var(--fit) * (100% - 2 * var(--td-gap))) / 2); }
+  .td-item { flex-basis: calc((100% - 2 * var(--td-gap)) / 3 * var(--fit)); }
+}
+@media (min-width: 1200px) {
+  .td-row { column-gap: calc((100% - var(--fit) * (100% - 4 * var(--td-gap))) / 4); }
+  .td-item { flex-basis: calc((100% - 4 * var(--td-gap)) / 5 * var(--fit)); }
+}

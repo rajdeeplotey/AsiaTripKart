@@ -417,3 +417,12 @@
   .otp-od__panel, .otp-od__backdrop { animation: none; }
   .otp-od__panel { max-height: 88dvh; overscroll-behavior: contain; }
 }
+
+/* Screen fit (desktop, wide but short windows; --fit in app/globals.css, 1 elsewhere): heading, gaps, section padding
+   and the passes' height scale; their text does not. */
+@media (min-width: 1024px) {
+  .otp.section { padding-block: calc(5rem * var(--fit)); }
+  .otp-head { margin-bottom: calc(28px * var(--fit)); }
+  .otp-title { font-size: calc(clamp(30px, 3.4vw, 42px) * var(--fit)); }
+  .otp-pass, .otp-card { min-height: calc(210px * var(--fit)); }
+}

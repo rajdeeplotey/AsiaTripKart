@@ -874,3 +874,9 @@
 @media (max-width: 339.98px) {
   .stores { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
+
+/* Screen fit (desktop, wide but short windows; --fit in app/globals.css, 1 elsewhere): the card's padding and heading. */
+@media (min-width: 1024px) {
+  .section { --pad: calc(clamp(28px, 4vw, 52px) * var(--fit)); }
+  .title { font-size: calc(clamp(28px, 3vw, 38px) * var(--fit)); }
+}

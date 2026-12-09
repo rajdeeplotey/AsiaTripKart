@@ -234,19 +234,28 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
-    let lastWidth = -1;
+    let last = '';
     const measure = () => {
       const width = viewport.clientWidth;
-      if (width === lastWidth) return;
-      lastWidth = width;
+      // --fit (app/globals.css): below 1 on a wide but short desktop window, so the banner (its width, and so its
+      // height, at the same 2.45 shape) gets smaller there; 1 everywhere else, which gives the same sizes as before.
+      const fit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fit')) || 1;
+      const key = `${width}|${fit}`;
+      if (key === last) return;
+      last = key;
       const desktop = window.matchMedia(DESKTOP_QUERY).matches;
       setAnimate(false);
-      setSize(desktop ? { viewport: width, slide: Math.floor(width * DESKTOP_RATIO), gap: GAP } : { viewport: width, slide: Math.min(PHONE_MAX, Math.floor(width * MOBILE_RATIO)), gap: PHONE_GAP });
+      setSize(desktop ? { viewport: width, slide: Math.floor(width * DESKTOP_RATIO * fit), gap: GAP } : { viewport: width, slide: Math.min(PHONE_MAX, Math.floor(width * MOBILE_RATIO)), gap: PHONE_GAP });
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(viewport);
-    return () => observer.disconnect();
+    // A height change alone can change --fit without changing the slider's width.
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
   }, []);
 
   // transitionend doesn't fire if the transition was interrupted or the tab was hidden, so a timer backs it up.

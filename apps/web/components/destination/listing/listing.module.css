@@ -2186,3 +2186,24 @@
 @keyframes cmpFadeIn { from { opacity: 0; } }
 /* The thumbnails row inside the compare bar is its own small scroller: on touch it must not take the swipe. */
 @media (max-width: 1023.98px) { .page .tray ul { touch-action: none; } }
+
+/* ── Screen fit (desktop, wide but short windows; --fit in app/globals.css, 1 everywhere else) ──────────────────────────
+   Section padding and the section headings (ui.module.css .h2 reads --dest-fit, set only here, so the trip pages are not
+   touched in this part), the facts strip's height and the cover's tagline and gaps. Text of 15px or less, the search
+   field and the buttons keep their sizes. With --fit 1 every value is the one above. */
+.page { --dest-fit: var(--fit); }
+@media (min-width: 1024px) {
+  .section { padding-block: calc(clamp(48px, 6vw, 88px) * var(--fit)) 0; }
+  .fact { padding-block: calc(22px * var(--fit)); }
+  .heroPosterFull .posterTag { font-size: calc(clamp(17px, 2vw, 27px) * var(--fit)); }
+  .heroPosterFull .posterBox { bottom: var(--cover-col-bottom, calc(32px + 18px * var(--fit))); gap: calc(9px * var(--fit)); }
+}
+/* A window under 880px high (not with the dev chip's "Off"): the full-width cover leaves room under it for the whole facts
+   strip (2px of border + 44px of text + its padding, less the 32px it overlaps the cover) and 12px × --fit below it,
+   or the destination's own --cover-cut if that is more. The picture stays top-anchored (only the water is cut), so the
+   cover word painted in it keeps its place and size relative to the photo. */
+@media (min-width: 1024px) and (max-height: 879.98px) {
+  :global(:where(html:not([data-fit='off']))) .heroPosterFull {
+    max-height: calc(100svh - var(--header-h) - max(var(--cover-cut, 40px), 14px + 56px * var(--fit)));
+  }
+}
