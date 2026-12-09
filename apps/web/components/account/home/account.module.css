@@ -1,6 +1,7 @@
 /* The signed-in Account page on phones (AccountHome.tsx), docs/account-pages-design "Account" (G, Gentle glass).
    Glass recipes: components/glass/glass.module.css (.card = Gentle, .sheet). Sizes are the reference's (drawn 393 wide).
-   Desktop (1024px and wider) is Part 6: until then the same column, centred. */
+   From 1024px this page is hidden and the desktop window shows instead (.desk, components/account/window, Part 6).
+   Between 768 and 1023px the phone design sits in a centred column up to 600px wide. */
 
 .page {
   --ink: #052943;
@@ -33,6 +34,18 @@
   .page { margin-top: calc(-1 * var(--header-sticky-h)); padding-top: var(--header-sticky-h); min-height: 100svh; }
 }
 
+@media (min-width: 1024px) {
+  .page { display: none; }
+}
+
+/* ---- Desktop: the account window's place (Part 6). Above the soft colours the header keeps behind it (z 38), below
+   the header (z 40). The footer is left out, as on phones: the window is the page. ---- */
+.desk { display: none; }
+@media (min-width: 1024px) {
+  .desk { position: relative; z-index: 39; display: block; min-height: calc(100vh - var(--header-h, 68px)); }
+  :global(body):has(.desk) :global(#footer) { display: none; }
+}
+
 /* ---- The hero photos as soft colour ---- */
 .bg {
   position: fixed;
@@ -58,6 +71,15 @@
   object-fit: cover;
   filter: blur(38px) saturate(135%) contrast(.88) brightness(.97);
 }
+/* Desktop: the same, behind a 72px blur, 150px past every edge (the reference's .dbg). */
+.tinyDesk {
+  position: absolute;
+  inset: -150px;
+  width: calc(100% + 300px);
+  height: calc(100% + 300px);
+  object-fit: cover;
+  filter: blur(72px) saturate(135%) contrast(.88) brightness(.97);
+}
 
 /* ---- The column ---- */
 .col {
@@ -67,6 +89,9 @@
   max-width: 480px;
   margin: 0 auto;
   padding: 16px var(--m-side, 16px) 24px;
+}
+@media (min-width: 768px) {
+  .col { max-width: 600px; }
 }
 
 .card { border-radius: 24px; padding: 16px 16px 14px; }
@@ -292,6 +317,25 @@
   cursor: pointer;
 }
 .save:focus-visible { outline: 2px solid #052943; outline-offset: 2px; }
+
+/* Desktop: the same sheet as a centred window (the page behind dimmed the same way). */
+@media (min-width: 1024px) {
+  .sheet {
+    inset: 0;
+    width: 480px;
+    height: fit-content;
+    max-height: min(88vh, 760px);
+    margin: auto;
+    padding: 18px 22px 22px;
+    border: 1px solid rgb(255 255 255 / .9);
+    border-radius: 24px;
+  }
+  .sheet .grab { display: none; }
+  .sheet[open] { animation: sheetIn .22s cubic-bezier(.3, .1, .2, 1); }
+  .sheet[data-closing] { animation: sheetOut .16s ease-in forwards; }
+}
+@keyframes sheetIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes sheetOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.97); } }
 
 @media (max-width: 339.98px) {
   .fd2 { grid-template-columns: 1fr; gap: 0; }

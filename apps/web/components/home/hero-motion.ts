@@ -27,3 +27,7 @@ export function readHeroSlide(count: number): number {
     return 0;
   }
 }
+
+/** From 1024px a slide change is the desktop hero's slower slide-over (the Account window's background uses it too). */
+export const MOVE_MS = 1000;
+export const MOVE_EASE = 'cubic-bezier(.65, .02, .2, 1)';

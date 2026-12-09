@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import { CODE_LENGTH, EMAIL_RE, type SendCodeAnswer, type VerifyAnswer } from '@/lib/account-login';
 import { WHATSAPP_HREF } from '@/lib/content';
 import { resetAccountMark } from '@/components/account/account-signal';
+import { beginLanding, signOutSession, startPreview } from '@/components/account/session';
 import { showWelcome } from '@/components/account/welcome/welcome-loader';
 import glass from '@/components/glass/glass.module.css';
 import { suggestEmail } from './email-fix';
@@ -90,7 +91,10 @@ export function LoginScreen({ returnTo, preview = false }: { returnTo: string; p
   const left = resend ? Math.max(0, Math.ceil((resend.at - now) / 1000)) : 0;
 
   // The login page means signed out: the task bar's Account icon is an outline here (account-signal.ts).
-  useEffect(() => resetAccountMark(), []);
+  useEffect(() => {
+    resetAccountMark();
+    signOutSession(); // and the header shows "Log in" (or nothing, on this page), never an account
+  }, []);
 
   // The "Send again" countdown (the wait is the server's).
   useEffect(() => {
@@ -141,6 +145,9 @@ export function LoginScreen({ returnTo, preview = false }: { returnTo: string; p
     if (res.ok) {
       codeRef.current?.blur(); // the keyboard closes and the task bar comes back for the landing
       setStep('done');
+      // The header's account button is drawn, hidden, for the initials to land on (desktop).
+      if (preview) startPreview({ landing: true });
+      else beginLanding(res);
       // The real work behind the loader: the next page is fetched. (TODO(login): also the account's own data.)
       const work = new Promise<void>((done) => {
         if (!preview) router.prefetch(returnTo);
@@ -175,6 +182,7 @@ export function LoginScreen({ returnTo, preview = false }: { returnTo: string; p
   // Preview only: jump to a step.
   const jump = (to: 'email' | 'code' | 'wrong' | 'loader') => {
     resetAccountMark();
+    signOutSession();
     setLanded(false);
     setError(null);
     setBusy(false);
@@ -193,6 +201,7 @@ export function LoginScreen({ returnTo, preview = false }: { returnTo: string; p
     }
     setWrong(null);
     setStep('done');
+    startPreview({ landing: true });
     void showWelcome({ firstName: null, initials: null, isNew: true }, Promise.resolve()).then(() => setLanded(true));
   };
 

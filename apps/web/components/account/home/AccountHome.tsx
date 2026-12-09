@@ -2,15 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { Check, ChevronRight, Heart, Luggage, LogOut, Map, MessageCircle, Tag, User, Users } from 'lucide-react';
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { type CSSProperties, type ReactNode } from 'react';
 import type { AccountSummary } from '@/lib/account-types';
 import { WHATSAPP_HREF } from '@/lib/content';
-import { useWishlist } from '@/lib/wishlist';
-import { markSignedIn, resetAccountMark } from '@/components/account/account-signal';
 import glass from '@/components/glass/glass.module.css';
-import { EditSheet, type Profile } from './EditSheet';
+import { plural } from '@/components/account/names';
+import { tint, type Tint } from '@/components/account/window/sections';
 import { HeroColour } from './HeroColour';
 import s from './account.module.css';
 
@@ -28,29 +26,8 @@ import s from './account.module.css';
  * are the trips saved on this phone; no next trip card.
  */
 
-const TINT = {
-  n: ['#E3EAF1', '#052943'],
-  o: ['#FDE7D6', '#C2540A'],
-  g: ['#DDF0EB', '#0F6B5C'],
-  a: ['#FFF0C7', '#8A5A00'],
-  b: ['#E1ECF9', '#2F6FB5'],
-} as const;
-const tint = (k: keyof typeof TINT) => ({ '--t': TINT[k][0], '--c': TINT[k][1] }) as CSSProperties;
 
-const initialsOf = (name: string) =>
-  name
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((w) => w[0]!)
-    .filter((_, i, a) => i === 0 || i === a.length - 1)
-    .join('')
-    .toUpperCase()
-    .slice(0, 2);
-
-const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
-
-function Row({ icon, label, note, k, href, onClick, external }: { icon: ReactNode; label: string; note?: string; k: keyof typeof TINT; href?: string; onClick?: () => void; external?: boolean }) {
+function Row({ icon, label, note, k, href, onClick, external }: { icon: ReactNode; label: string; note?: string; k: Tint; href?: string; onClick?: () => void; external?: boolean }) {
   const inner = (
     <>
       <span className={s.rowIcon} style={tint(k)} aria-hidden>
@@ -80,37 +57,15 @@ function Row({ icon, label, note, k, href, onClick, external }: { icon: ReactNod
   );
 }
 
-export function AccountHome({ account, preview = false }: { account: AccountSummary; preview?: boolean }) {
-  const router = useRouter();
-  const device = useWishlist();
-  const [profile, setProfile] = useState<Profile>({ fullName: account.fullName ?? '', mobile: account.mobile ?? '', city: account.city ?? '' });
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [leaving, setLeaving] = useState(false);
+export type PhoneProps = { account: AccountSummary; preview: boolean; name: string; initials: string; saved: number; onEdit: () => void; onLogOut: () => void; leaving: boolean };
 
-  // Signed in: the task bar's Account icon is filled on this page. The preview is not a real login: it lets go on leaving.
-  useEffect(() => {
-    markSignedIn();
-    return preview ? () => resetAccountMark() : undefined;
-  }, [preview]);
-
-  const name = profile.fullName.trim();
-  const initials = (name ? initialsOf(name) : account.initials) || '';
-  const saved = account.counts.savedTrips ?? device.count;
+export function AccountHome({ account, preview, name, initials, saved, onEdit, onLogOut, leaving }: PhoneProps) {
   const tiles = [
     account.counts.upcomingTrips !== null && { icon: <Luggage />, n: account.counts.upcomingTrips, label: plural(account.counts.upcomingTrips, 'Upcoming trip', 'Upcoming trips') },
     { icon: <Heart />, n: saved, label: plural(saved, 'Saved trip', 'Saved trips') },
     account.counts.travellers !== null && { icon: <Users />, n: account.counts.travellers, label: plural(account.counts.travellers, 'Traveller', 'Travellers') },
   ].filter(Boolean) as { icon: ReactNode; n: number; label: string }[];
   const trip = account.nextTrip;
-
-  const logOut = async () => {
-    if (leaving) return;
-    setLeaving(true);
-    if (!preview) await fetch('/api/account/logout', { method: 'POST' }).catch(() => {});
-    resetAccountMark();
-    router.replace('/account');
-    router.refresh();
-  };
 
   return (
     <div className={s.page}>
@@ -129,7 +84,7 @@ export function AccountHome({ account, preview = false }: { account: AccountSumm
                 <h1 className={s.name}>{name}</h1>
               ) : (
                 <h1 className={s.name}>
-                  <button type="button" className={s.addName} onClick={() => setSheetOpen(true)} aria-haspopup="dialog">
+                  <button type="button" className={s.addName} onClick={onEdit} aria-haspopup="dialog">
                     Add your name
                   </button>
                 </h1>
@@ -142,7 +97,7 @@ export function AccountHome({ account, preview = false }: { account: AccountSumm
                 </span>
               )}
             </div>
-            <button type="button" className={s.edit} onClick={() => setSheetOpen(true)} aria-haspopup="dialog" aria-label="Edit personal details">
+            <button type="button" className={s.edit} onClick={onEdit} aria-haspopup="dialog" aria-label="Edit personal details">
               Edit
             </button>
           </div>
@@ -200,7 +155,7 @@ export function AccountHome({ account, preview = false }: { account: AccountSumm
           <h2 id="acc-mine" className={s.lh}>
             My account
           </h2>
-          <Row icon={<User />} label="Personal details" k="n" onClick={() => setSheetOpen(true)} />
+          <Row icon={<User />} label="Personal details" k="n" onClick={onEdit} />
         </nav>
 
         <nav className={`${s.list} ${glass.card}`} aria-labelledby="acc-help">
@@ -212,20 +167,11 @@ export function AccountHome({ account, preview = false }: { account: AccountSumm
           <Row icon={<MessageCircle />} label="Help on WhatsApp" k="g" href={WHATSAPP_HREF} external />
         </nav>
 
-        <button type="button" className={`${s.logout} ${glass.card}`} onClick={logOut} aria-busy={leaving || undefined}>
+        <button type="button" className={`${s.logout} ${glass.card}`} onClick={onLogOut} aria-busy={leaving || undefined}>
           <LogOut aria-hidden />
           Log out
         </button>
       </div>
-
-      <EditSheet
-        open={sheetOpen}
-        onClose={() => setSheetOpen(false)}
-        email={account.email}
-        profile={profile}
-        preview={preview}
-        onSaved={setProfile}
-      />
     </div>
   );
 }

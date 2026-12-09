@@ -1,0 +1,159 @@
+/* The header's account button, its glass menu and the colour backdrop behind the account window (Part 6, desktop).
+   Sizes from docs/account-pages-design "Desktop account" (.acc, .ddm, F). Glass: components/glass/glass.module.css. */
+
+/* ---- The button: initials (34px, amber), first name, a small arrow ---- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px; /* the header's other buttons are 40px */
+  padding: 2px 12px 2px 2px;
+  border: 1px solid #14263B;
+  border-radius: 99px;
+  background: #fff;
+  color: #14110F;
+  font: 600 14.5px/1 var(--font-manrope), system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow .2s ease-out, background-color .2s;
+}
+.pill:hover { background: #F6F3EF; }
+.pill[data-light] { border-color: rgb(255 255 255 / .7); background: rgb(255 255 255 / .14); color: #fff; }
+.pill[data-light]:hover { background: rgb(255 255 255 / .22); }
+.pill[data-on] { box-shadow: 0 0 0 3px rgb(217 98 12 / .35); }
+.face {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #FCB213;
+  color: #2A1D06;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.face svg { width: 17px; height: 17px; }
+.first { max-width: 9em; overflow: hidden; text-overflow: ellipsis; }
+.arrow { width: 16px; height: 16px; flex: none; transition: transform .2s ease-out; }
+.pill[data-on] .arrow { transform: rotate(180deg); }
+
+/* ---- The menu: 324px, radius 24px, white 80%, 10px under the header, right edge on the header's content ---- */
+.menu {
+  position: fixed;
+  z-index: var(--z-header, 40);
+  width: 324px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 24px;
+  color: #052943;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  transform-origin: calc(100% - 60px) 0;
+}
+.menu[data-state] { background: rgb(255 255 255 / .8); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .menu[data-state] { background: rgb(255 255 255 / .94); }
+}
+.menu[data-state='open'] { animation: menuIn .22s cubic-bezier(.3, .1, .2, 1); }
+.menu[data-still] { animation: none; }
+.menu[data-state='measure'] { visibility: hidden; animation: none; }
+.menu[data-state='fading'] { pointer-events: none; animation: fadeOut .18s ease-out forwards; }
+@keyframes menuIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+.who { display: flex; align-items: center; gap: 12px; padding: 10px 10px 12px; }
+.who > span:last-child { min-width: 0; }
+.whoFace {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  margin: 4px;
+  border-radius: 50%;
+  background: #FCB213;
+  color: #2A1D06;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #D9620C;
+}
+.whoFace svg { width: 20px; height: 20px; }
+.who b, .who small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who b { font-size: 15.5px; font-weight: 600; }
+.who small { font-size: 12.5px; color: #33475B; }
+.hr { margin: 0 10px 6px; border: 0; border-top: 1px solid rgb(5 41 67 / .1); }
+.hr + .row { margin-top: 0; }
+.row + .hr { margin-top: 6px; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 7px 12px 7px 8px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+.row:hover { background: rgb(255 255 255 / .6); }
+.row:focus-visible { outline: 2px solid #052943; outline-offset: -2px; }
+.icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--t); color: var(--c); }
+.icon svg { width: 18px; height: 18px; }
+.label { flex: 1; }
+.note { font-size: 12.5px; color: #33475B; }
+.red { color: #991B1B; } /* the reference's #B3261E is too light over dark pages behind the glass */
+
+/* ---- The soft hero colours behind the account window ---- */
+.backdrop { position: fixed; left: 0; right: 0; bottom: 0; z-index: 38; animation: fadeIn .4s ease-out; }
+.backdrop[data-state='leaving'] { animation: fadeOut .3s ease-in forwards; }
+.backdrop > .bdInner { position: absolute; inset: 0; z-index: 0; }
+@media (max-width: 1023.98px) {
+  .backdrop, .menu { display: none; }
+}
+
+/* "Reduce motion": the menu and colours only fade, briefly. */
+@media (prefers-reduced-motion: reduce) {
+  .menu[data-state='open'] { animation: fadeIn .12s linear; }
+  .backdrop { animation-duration: .15s; }
+  .pill, .arrow { transition: none; }
+}
+
+/* The header slot: an ordinary item of the header's right-hand group, left of the heart. The header is already full
+   on small laptops (before Part 6 it was 24px too wide at 1024px), so the button gets smaller as the room shrinks:
+   - from 1220px: the pill (initials, first name, arrow); signed out, "Log in" in words from 1140px;
+   - 1100 to 1219px: a 40px circle like the heart (the initials; signed out, a person, named "Log in");
+   - below 1100px: not shown (the header stays as it was). */
+.slot { display: flex; flex: none; align-items: center; height: 40px; }
+/* Signed in, while the server's answer is on its way: an empty place the pill's size, so nothing moves when it lands. */
+.wait { width: 142px; height: 40px; }
+
+.loginRound { display: none; }
+@media (max-width: 1219.98px) {
+  .first, .arrow { display: none; }
+  .pill { gap: 0; padding: 2px; }
+  .wait { width: 40px; }
+}
+@media (max-width: 1139.98px) {
+  .slot .login { padding: 0; }
+  /* The words stay for screen readers. */
+  .loginWord { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .loginRound { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #F6F3EF; color: #14110F; }
+  .login[data-light] .loginRound { background: rgb(255 255 255 / .14); color: #fff; }
+  .loginRound svg { width: 17px; height: 17px; }
+}
+@media (max-width: 1099.98px) {
+  .slot { display: none; }
+}

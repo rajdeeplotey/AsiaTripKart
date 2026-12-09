@@ -12,6 +12,8 @@ import { Logo } from '@/components/ui/Logo';
 import { WHATSAPP_HREF } from '@/lib/content';
 import { isFullHeroPath } from '@/data/destinations/hero-layout';
 import { useWishBadge, WishlistHost, wishlistStyles as ws } from '@/components/wishlist/WishlistHost';
+import { AccountButton } from '@/components/account/menu/AccountButton';
+import { useSession } from '@/components/account/session';
 
 const SOLID_AFTER_PX = 80;
 
@@ -22,7 +24,10 @@ const SOLID_AFTER_PX = 80;
 export function Header({ variant, savedCount = 0, userName }: { variant?: 'transparent' | 'solid'; savedCount?: number; userName?: string }) {
   // Wishlist count from the shared store (lib/wishlist); bumps when a saved trip's thumbnail lands here.
   const wish = useWishBadge();
-  const saved = Math.max(wish.count, savedCount);
+  // Signed in: the account's own count of saved trips from the server, when it has one (Part 6).
+  const session = useSession();
+  const accountSaved = session.status === 'in' ? (session.account.counts.savedTrips ?? 0) : 0;
+  const saved = Math.max(wish.count, savedCount, accountSaved);
   // The home page, and destination pages with a full-screen cover (data/destinations/hero-layout.ts), start see-through.
   const path = usePathname();
   const overHero = path === '/' || isFullHeroPath(path);
@@ -72,7 +77,7 @@ export function Header({ variant, savedCount = 0, userName }: { variant?: 'trans
             <div className="flex h-full items-center gap-5">
               <CurrencyLanguageButton className={utilityLink} />
               <Link href="/#footer" className={utilityLink}>Find an office</Link>
-              <Link href="/#login" className={utilityLink}>{userName ?? 'Log in'}</Link>
+              <Link href="/account" className={utilityLink}>{session.status === 'in' ? 'My account' : (userName ?? 'Log in')}</Link>
             </div>
           </div>
         </div>
@@ -87,6 +92,8 @@ export function Header({ variant, savedCount = 0, userName }: { variant?: 'trans
             <MegaMenu inverted={transparent} onOpenChange={onMenuOpenChange} />
 
             <div className={`hidden shrink-0 items-center gap-2.5 lg:flex lg:justify-self-end ${manrope}`}>
+              {/* Desktop account (Part 6): "Log in", or the initials and first name that open the account menu. */}
+              <AccountButton transparent={transparent} ring={ring} />
               <Link href="/wishlist" data-wishlist-target="header" aria-label={saved > 0 ? `Wishlist, ${saved} saved` : 'Wishlist'} className={`${round} ${savedColors}`}>
                 <Heart key={wish.bump} aria-hidden size={17} className={wish.bump ? ws.bounce : undefined} />
                 {saved > 0 && (

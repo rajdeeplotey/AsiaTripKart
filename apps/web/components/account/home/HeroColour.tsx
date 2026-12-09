@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { heroSlides } from '@/lib/content';
 import { photo } from '@/lib/images';
-import { readHeroSlide, ROTATE_MS, SMALL_MOVE_EASE, SMALL_MOVE_MS, SMALL_OUT_SHIFT } from '@/components/home/hero-motion';
+import { MOVE_EASE, MOVE_MS, readHeroSlide, ROTATE_MS, SMALL_MOVE_EASE, SMALL_MOVE_MS, SMALL_OUT_SHIFT } from '@/components/home/hero-motion';
 import s from './account.module.css';
 
 /**
@@ -16,8 +16,11 @@ import s from './account.module.css';
  * - Starts on the slide last seen on the home hero (this tab), else the first. Pauses while the tab is hidden.
  *   "Reduce motion": one still slide.
  * Shown after the page has loaded (the slide number lives in this tab only), fading in over the cream page.
+ *
+ * `desk`: the desktop account window's background (Part 6): the same photos behind a 72px blur, changing with the
+ * desktop hero's own slide-over (MOVE_MS, MOVE_EASE). `className` places it (the header keeps one behind the window).
  */
-export function HeroColour() {
+export function HeroColour({ desk = false, className = '' }: { desk?: boolean; className?: string }) {
   const n = heroSlides.length;
   const [cur, setCur] = useState<number | null>(null);
   const [prev, setPrev] = useState<number | null>(null);
@@ -50,7 +53,7 @@ export function HeroColour() {
     if (cur === null || prev === null) return;
     const inEl = layers.current[cur];
     const outEl = layers.current[prev];
-    const t: KeyframeAnimationOptions = { duration: SMALL_MOVE_MS, easing: SMALL_MOVE_EASE };
+    const t: KeyframeAnimationOptions = desk ? { duration: MOVE_MS, easing: MOVE_EASE } : { duration: SMALL_MOVE_MS, easing: SMALL_MOVE_EASE };
     inEl?.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], t);
     const out = outEl?.animate([{ transform: 'none' }, { transform: `translateX(-${SMALL_OUT_SHIFT}%)` }], t);
     const done = () => setPrev(null);
@@ -59,10 +62,10 @@ export function HeroColour() {
     return () => {
       if (out) out.onfinish = null;
     };
-  }, [cur, prev]);
+  }, [cur, prev, desk]);
 
   return (
-    <div aria-hidden className={s.bg} data-on={cur !== null || undefined}>
+    <div aria-hidden className={`${s.bg} ${className}`} data-on={cur !== null || undefined}>
       {cur !== null &&
         heroSlides.map((slide, i) => {
           const p = photo(slide.photo);
@@ -76,7 +79,7 @@ export function HeroColour() {
               data-show={i === cur || i === prev || undefined}
               data-top={i === cur || undefined}
             >
-              <Image src={p.src} alt="" width={64} height={Math.round((64 * p.height) / p.width)} quality={75} loading={i === cur ? 'eager' : 'lazy'} className={s.tiny} />
+              <Image src={p.src} alt="" width={64} height={Math.round((64 * p.height) / p.width)} quality={75} loading={i === cur ? 'eager' : 'lazy'} className={desk ? s.tinyDesk : s.tiny} />
             </div>
           );
         })}

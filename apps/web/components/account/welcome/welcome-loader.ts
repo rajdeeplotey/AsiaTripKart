@@ -1,6 +1,7 @@
 'use client';
 
 import { markAccountLanded } from '@/components/account/account-signal';
+import { endLanding } from '@/components/account/session';
 import glassStyles from '@/components/glass/glass.module.css';
 import styles from './welcome.module.css';
 
@@ -67,7 +68,11 @@ function target(): DOMRect | null {
     const svg = document.querySelector('[data-tabbar] a[href="/account"] svg');
     return svg ? svg.getBoundingClientRect() : null;
   }
-  // The header has no account button yet: the circle lands just left of the wishlist heart, where it would sit.
+  // Desktop: the initials circle of the header's account button (Part 6), drawn but hidden until the circle lands.
+  const face = document.querySelector('header [data-account-face]');
+  const fr = face?.getBoundingClientRect();
+  if (fr && fr.width > 0) return fr; // not shown on small laptops: the heart's side, as before
+  // No button (yet): just left of the wishlist heart, where it would sit.
   const heart = document.querySelector('header [data-wishlist-target="header"]');
   if (!heart) return null;
   const r = heart.getBoundingClientRect();
@@ -126,6 +131,7 @@ export async function showWelcome(who: Welcome, work: Promise<unknown>, opts: { 
   if (reduce || !end) {
     opts.onLeave?.();
     markAccountLanded();
+    endLanding();
     veil.dataset.out = '';
     await sleep(reduce ? 0 : 350);
     veil.remove();
@@ -148,6 +154,7 @@ export async function showWelcome(who: Welcome, work: Promise<unknown>, opts: { 
     .animate([{ transform: 'translate(0, 0) scale(1)' }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }], { duration: FLY_MS, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'forwards' })
     .finished.catch(() => {});
   markAccountLanded();
+    endLanding();
   veil.remove();
   await fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).finished.catch(() => {});
   fly.remove();

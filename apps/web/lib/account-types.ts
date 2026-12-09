@@ -16,6 +16,13 @@ export type NextTrip = {
     balanceBy: string; // "31 Dec"
     payHref: string; // the server payment flow for this booking
   } | null;
+  /* Desktop window only (Part 6). Each is left out of the card when the server does not send it. */
+  /** The booking's state in plain words, e.g. "Confirming your trip"; tone picks the pill colour. */
+  status?: { label: string; tone: 'ok' | 'wait' | 'grey' } | null;
+  bookingRef?: string | null;
+  /** The four steps of a booking, in order, each done or not, as the server reports them. */
+  steps?: { label: string; done: boolean }[] | null;
+  invoiceHref?: string | null;
 };
 
 export type AccountSummary = {
@@ -34,6 +41,22 @@ export type AccountSummary = {
   };
   nextTrip: NextTrip | null;
 };
+
+/**
+ * What the header needs for its account button and menu on every page (GET /api/account/me), for the signed-in
+ * customer only. Made per request on the server; never cached (P1).
+ */
+export type AccountBrief = Pick<AccountSummary, 'fullName' | 'initials' | 'email'> & {
+  counts: Pick<AccountSummary['counts'], 'upcomingTrips' | 'savedTrips'>;
+};
+export type MeAnswer = { signedIn: false } | { signedIn: true; account: AccountBrief };
+
+/**
+ * A small cookie that only says "this browser has a session" (value 1, nothing personal), readable by the page so
+ * the header can hold its account place without showing "Log in" first. The login must set it next to the session
+ * cookie, with the same lifetime, and log out clears it. The session itself stays in its own httpOnly cookie.
+ */
+export const SIGNED_IN_HINT = 'atk_in';
 
 /** The fields the "Personal details" sheet may change (checked again on the server). */
 export const PROFILE_LIMITS = { name: 80, mobile: 20, city: 60 } as const;

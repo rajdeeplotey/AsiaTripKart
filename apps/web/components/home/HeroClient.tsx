@@ -14,14 +14,12 @@ import { HeroTrustBar } from './HeroTrustBar';
 import { HERO_FONTS } from './hero-fonts';
 import { whenPageIdle } from '@/hooks/useNearScreen';
 import css from './hero.module.css';
-import { ROTATE_MS, saveHeroSlide, SMALL_MOVE_EASE, SMALL_MOVE_MS, SMALL_OUT_SHIFT } from './hero-motion';
+import { MOVE_EASE, MOVE_MS, ROTATE_MS, saveHeroSlide, SMALL_MOVE_EASE, SMALL_MOVE_MS, SMALL_OUT_SHIFT } from './hero-motion';
 
 /** Every slide's display time (the search placeholder types each slide's country within it): ROTATE_MS, hero-motion.ts. */
 /** Space: a second press within this time scrolls down instead of pausing (the keyboard handler below). */
 const SPACE_DOUBLE_MS = 350;
-/** The slide-over between photos: its length and easing (the new photo covers the old one in this time). */
-const MOVE_MS = 1000;
-const MOVE_EASE = 'cubic-bezier(.65, .02, .2, 1)';
+/** The slide-over between photos: its length and easing (MOVE_MS, MOVE_EASE: hero-motion.ts). */
 /** How far into a move the dots, caption and data-slide switch to the new slide (and the autoplay re-arms). */
 const CAPTION_AT = 0.45;
 /** A move between two slides; dir 1: the new photo comes in from the right (forward), -1: from the left (back). */
