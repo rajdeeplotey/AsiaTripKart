@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>AsiaTripKart approved designs (reference)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Manrope:wght@400;500;600;700&family=Marcellus&family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600&family=Urbanist:wght@400;500;600;700&display=swap">
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #EFEAE1; color: #14263B; font: 14px/1.5 'Plus Jakarta Sans', system-ui, sans-serif; }
+button { font: inherit; color: inherit; }
+.page { max-width: 1280px; margin: 0 auto; padding-block: 24px 44px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.page > h1 { font-size: 21px; line-height: 1.25; margin: 0 0 6px; text-wrap: balance; }
+.page > p { margin: 0 0 14px; color: #5F6B78; max-width: 78ch; }
+.sw { display: inline-flex; flex-wrap: wrap; background: #E2DBCF; border-radius: 22px; padding: 3px; margin-bottom: 22px; }
+.sw button { cursor: pointer; border: 0; background: none; border-radius: 99px; padding: 8px 16px; font-size: 13.5px; font-weight: 500; }
+.sw button[aria-pressed="true"] { background: #14263B; color: #fff; }
+.sec { display: none; } .sec.on { display: block; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.bar[hidden] { display: none; }
+.bar > b { font-size: 13px; margin-bottom: 22px; }
+#out { --ff: 'Plus Jakarta Sans', system-ui, sans-serif; --ft: 'Plus Jakarta Sans', system-ui, sans-serif; --tw: 700; --ts: 23px; --tl: -.01em; }
+#out[data-text="pop"] { --ff: 'Poppins', system-ui, sans-serif; --ft: 'Poppins', system-ui, sans-serif; --tw: 600; --ts: 22.5px; }
+#out[data-text="out"] { --ff: 'Outfit', system-ui, sans-serif; --ft: 'Outfit', system-ui, sans-serif; --tw: 600; --ts: 24px; --tl: 0; }
+#out[data-text="mar"] { --ft: 'Marcellus', Georgia, serif; --tw: 400; --ts: 25px; --tl: 0; }
+#out[data-text="play"] { --ft: 'Playfair Display', Georgia, serif; --tw: 600; --ts: 24px; --tl: 0; }
+#out[data-text="dms"] { --ft: 'DM Serif Display', Georgia, serif; --tw: 400; --ts: 25px; --tl: 0; }
+#out[data-text="cor"] { --ft: 'Cormorant Garamond', Georgia, serif; --tw: 600; --ts: 28px; --tl: 0; }
+#out[data-text="fra"] { --ft: 'Fraunces', Georgia, serif; --tw: 600; --ts: 24px; }
+#out[data-text="man"] { --ff: 'Manrope', system-ui, sans-serif; --ft: 'Manrope', system-ui, sans-serif; }
+#out[data-text="urb"] { --ff: 'Urbanist', system-ui, sans-serif; --ft: 'Urbanist', system-ui, sans-serif; --ts: 24.5px; --tl: 0; }
+.ph, .desk { font-family: var(--ff); }
+.row { display: flex; flex-wrap: wrap; gap: 28px 26px; justify-content: center; }
+figure { margin: 0; width: 290px; max-width: 100%; }
+figcaption { margin-top: 10px; font-size: 13px; color: #5F6B78; }
+figcaption b { display: block; color: #14263B; font-size: 14px; }
+.fit { width: 290px; height: 590px; max-width: 100%; }
+/* phone: drawn at 393 x 800, shown at 73.8% */
+.ph { --cream: #FBF8F3; --line: #ECE7DF; --ink: #052943; --mut: #4B5563; --y: #FCB213; --yi: #2A1D06; --g: #0F6B5C; --or: #D9620C; --soft: #F3EFE8;
+  position: relative; width: 393px; height: 800px; transform: scale(.738); transform-origin: 0 0; overflow: hidden; border-radius: 34px; background: var(--cream); color: var(--ink); font-size: 14px; border: 1px solid #D9D1C3; }
+.ph svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; width: 18px; height: 18px; flex: none; }
+.scr { position: absolute; inset: 0; overflow-y: auto; padding-bottom: 96px; scrollbar-width: none; }
+.scr::-webkit-scrollbar { display: none; }
+.hd { position: sticky; top: 0; z-index: 3; height: 54px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.hd img { width: 116px; height: auto; margin-right: auto; }
+.cb { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; }
+.tb { position: absolute; left: 12px; right: 12px; bottom: 10px; height: 62px; z-index: 4; border-radius: 99px; display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px; background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.8); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); color: var(--mut); box-shadow: 0 8px 24px rgba(10,20,40,.14); }
+.tb span { display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 10.5px; font-weight: 500; border-radius: 99px; }
+.tb span.on { background: #fff; color: var(--g); font-weight: 600; box-shadow: 0 2px 8px rgba(10,20,40,.1); }
+.tb svg { width: 21px; height: 21px; }
+.pad { position: relative; z-index: 1; padding: 16px 16px 0; }
+.empty { position: relative; z-index: 1; }
+/* the website's faint Asia map, top right, behind the content */
+.wm { position: absolute; z-index: 0; top: 40px; right: -70px; width: 330px; aspect-ratio: 1000 / 632; background: url(asia-map.svg) center / contain no-repeat; opacity: .7; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 80%); mask-image: linear-gradient(180deg, #000 0%, #000 18%, transparent 80%); }
+#out[data-ex="glass"] .ex .wm { display: none; }
+.t1 em, .empty h3 em, .dbody h2 em { font-style: normal; color: #D9620C; }
+#out:is([data-text="play"], [data-text="dms"], [data-text="cor"], [data-text="fra"]) :is(.t1, .empty h3, .dbody h2) em { font-style: italic; }
+#out .ban .t1 em, #out .ban2 .t1 em { color: #FFC24A; }
+.eyb { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--mut); }
+.eyb::before { content: ""; width: 26px; height: 3px; border-radius: 3px; background: var(--y, #FCB213); }
+.t1 { font: var(--tw) var(--ts)/1.2 var(--ft); letter-spacing: var(--tl); margin: 6px 0 2px; }
+.sub { font-size: 13px; color: var(--mut); margin: 0; }
+.srch { display: flex; align-items: center; gap: 10px; height: 46px; margin-top: 14px; padding: 0 5px 0 16px; background: #fff; border: 1px solid var(--line); border-radius: 99px; color: var(--mut); font-size: 14.5px; }
+.srch span { flex: 1; }
+.srch i { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px 0; margin: 0 -16px; scrollbar-width: none; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-size: 12.5px; white-space: nowrap; }
+.chip svg { width: 13px; height: 13px; }
+.chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cats { display: flex; gap: 20px; overflow-x: auto; padding: 14px 16px 0; margin: 0 -16px; font-size: 13.5px; color: var(--mut); white-space: nowrap; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.cats span { padding-bottom: 9px; border-bottom: 2px solid transparent; }
+.cats span.on { color: var(--ink); font-weight: 600; border-color: var(--y); }
+.res { display: flex; align-items: center; justify-content: space-between; padding: 12px 0 10px; font-size: 13px; }
+.res b { font-weight: 600; }
+.res span { display: inline-flex; align-items: center; gap: 10px; color: var(--mut); }
+.vt { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; background: #fff; overflow: hidden; }
+.vt i { width: 32px; height: 30px; display: grid; place-items: center; }
+.vt i.on { background: var(--ink); color: #fff; }
+.list { display: grid; gap: 10px; }
+.rc { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 9px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.rc > img { width: 104px; height: 104px; border-radius: 11px; object-fit: cover; display: block; }
+.k { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+.nm { font-size: 14.5px; font-weight: 600; line-height: 1.3; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rt { font-size: 12px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.bt { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px; }
+.pr { font-size: 12px; color: var(--mut); } .pr b { font-size: 15px; font-weight: 600; color: var(--ink); }
+.go { display: inline-flex; align-items: center; height: 30px; padding: 0 13px; border-radius: 99px; background: var(--y); color: var(--yi); font-size: 12.5px; font-weight: 600; }
+.go.o { background: #fff; border: 1px solid var(--line); color: var(--ink); font-weight: 500; }
+.hb { position: absolute; left: 81px; top: 15px; width: 28px; height: 28px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--ink); }
+.hb svg { width: 15px; height: 15px; }
+.hb.f { color: var(--or); } .hb.f svg { fill: currentColor; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gc { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.gc > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.gc > div { padding: 9px 10px 11px; }
+.gc .nm { font-size: 13.5px; } .gc .hb { left: auto; right: 8px; top: 8px; }
+.gc .pr { display: block; margin-top: 6px; }
+/* Explore with iOS glass */
+.ban, .gn { display: none; }
+#out[data-ex="glass"] .ex .hd { background: rgba(255,255,255,.76); border-bottom-color: rgba(255,255,255,.45); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+#out[data-ex="glass"] .ex .cb { background: rgba(255,255,255,.55); border-color: rgba(255,255,255,.8); }
+#out[data-ex="glass"] .ex .ban { display: flex; flex-direction: column; justify-content: flex-end; height: 236px; margin-top: -54px; padding: 0 16px 40px; background: url(exb.jpg) center / cover; color: #fff; }
+#out[data-ex="glass"] .ex .ban .eyb, #out[data-ex="glass"] .ex .ban .sub { color: #fff; }
+#out[data-ex="glass"] .ex .xt { display: none; }
+#out[data-ex="glass"] .ex .pad { padding-top: 0; }
+#out[data-ex="glass"] .ex .srch { position: relative; z-index: 2; margin-top: -24px; height: 48px; color: var(--ink); background: rgba(255,255,255,.7); border-color: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 8px 22px rgba(10,20,40,.12); }
+#out[data-ex="glass"] .ex .stk { position: sticky; top: 54px; z-index: 2; margin: 0 -16px; padding: 0 16px 10px; background: rgba(251,248,243,.6); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); }
+#out[data-ex="glass"] .ex .chip:not(.on) { background: rgba(255,255,255,.62); border-color: rgba(255,255,255,.9); }
+#out[data-ex="glass"] .ex .cats { margin: 12px 0 0; padding: 4px; gap: 0; border: 1px solid rgba(255,255,255,.9); border-radius: 99px; background: rgba(255,255,255,.5); }
+#out[data-ex="glass"] .ex .cats span { padding: 7px 14px; border: 0; border-radius: 99px; }
+#out[data-ex="glass"] .ex .cats span.on { background: #fff; box-shadow: 0 2px 8px rgba(10,20,40,.1); }
+#out[data-ex="glass"] .ex .hb { color: #fff; background: rgba(255,255,255,.28); border: 1px solid rgba(255,255,255,.65); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
+#out[data-ex="glass"] .ex .gn { display: block; position: absolute; left: 8px; top: 8px; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 600; color: #fff; background: rgba(255,255,255,.26); border: 1px solid rgba(255,255,255,.6); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
+#out[data-ex="glass"] .ex .vt { background: rgba(255,255,255,.62); border-color: rgba(255,255,255,.9); }
+#out[data-ex="glass"] .ex .dim { background: rgba(20,38,59,.2); }
+#out[data-ex="glass"] .ex .sheet { background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%); border-top: 1px solid rgba(255,255,255,.9); }
+#out[data-ex="glass"] .ex .sheet .chip:not(.on) { background: rgba(255,255,255,.7); border-color: var(--line); }
+/* Explore design 2: enhanced glass */
+.e2 .ban2 { display: flex; flex-direction: column; justify-content: flex-end; height: 322px; margin-top: -54px; padding: 0 16px 44px; background: url(exb2.jpg) center / cover; color: #fff; }
+.e2 .ban2 .eyb, .e2 .ban2 .sub { color: #fff; }
+.e2 .ban2 .t1 { font-size: calc(var(--ts) + 3px); }
+.gst { display: flex; gap: 7px; margin-top: 12px; }
+.gst span { padding: 4px 11px; border-radius: 99px; font-size: 11.5px; font-weight: 600; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.55); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); }
+.pl { display: flex; gap: 13px; overflow-x: auto; margin: 0 -16px; padding: 16px 16px 2px; scrollbar-width: none; }
+.pl span { flex: none; width: 62px; text-align: center; font-size: 11.5px; font-weight: 500; }
+.pl img { display: block; width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); margin-bottom: 5px; }
+.pl span.on img { box-shadow: 0 0 0 2px var(--or); }
+.sh2 { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 0 10px; }
+.sh2 b { font: var(--tw) 18px/1.2 var(--ft); letter-spacing: var(--tl); } .sh2 b em { font-style: normal; color: #D9620C; }
+.sh2 span { font-size: 12.5px; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; }
+.fc { display: flex; gap: 12px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+.fcard { position: relative; flex: none; width: 232px; height: 292px; border-radius: 22px; overflow: hidden; background: center / cover; color: #fff; }
+.fcard .hb { left: auto; right: 10px; top: 10px; width: 34px; height: 34px; color: #fff; background: rgba(255,255,255,.26); border: 1px solid rgba(255,255,255,.6); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
+.fcard .hb svg { width: 17px; height: 17px; }
+.fcap { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 10px 10px 10px 13px; border-radius: 17px; background: rgba(14,30,50,.3); border: 1px solid rgba(255,255,255,.32); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
+.fcap .k { color: rgba(255,255,255,.86); } .fcap .nm { color: #fff; font-size: 14.5px; }
+.fcap .bt { margin-top: 6px; } .fcap .pr, .fcap .pr b { color: #fff; }
+.fcap i { width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; }
+.fcap i svg { width: 15px; height: 15px; stroke-width: 2.2; }
+.e2 .stk { padding-top: 2px; }
+/* Trips design 2: enhanced glass */
+.t2 .hd, .w2 .hd, .a2 .hd { background: rgba(255,255,255,.76); border-bottom-color: rgba(255,255,255,.45); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+.ban3 { display: flex; flex-direction: column; justify-content: flex-end; height: 318px; margin-top: -54px; padding: 0 12px 38px; background: url(tripb.jpg) center / cover; color: #fff; }
+.ban3.el { background-image: url(exb2.jpg); }
+.gcap { display: flex; align-items: center; gap: 12px; padding: 13px 13px 13px 15px; border-radius: 20px; background: rgba(14,30,50,.3); border: 1px solid rgba(255,255,255,.32); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
+.gcap > div { flex: 1; min-width: 0; }
+.gcap .eyb { color: rgba(255,255,255,.88); font-size: 10px; }
+.gcap .t1 { font: var(--tw) 19px/1.22 var(--ft); letter-spacing: var(--tl); margin: 5px 0 4px; color: #fff; }
+.gcap .t1 em { font-style: normal; color: #FFC24A; }
+.gcap p { margin: 0; font-size: 12.5px; color: rgba(255,255,255,.92); }
+.cd { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: rgba(255,255,255,.24); border: 1px solid rgba(255,255,255,.6); font-size: 10.5px; line-height: 1.1; }
+.cd b { display: block; font: 700 22px/1 var(--ft); }
+.t2 .stk, .w2 .stk { position: sticky; top: 54px; z-index: 2; margin: -24px -16px 0; padding: 0 16px 10px; }
+.t2 .stk.stuck, .t2 .scr[data-st] .stk, .w2 .scr[data-st] .stk { background: rgba(251,248,243,.6); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); }
+.t2 .seg { margin: 0; padding: 4px; background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.9); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 8px 22px rgba(10,20,40,.12); }
+.t2 .seg span { padding: 9px 0; color: var(--ink); }
+.t2 .seg span.on { box-shadow: 0 2px 8px rgba(10,20,40,.1); }
+.t2 .pad, .w2 .pad, .a2 .pad { padding-top: 0; }
+.sc { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 14px; margin-top: 6px; }
+.sc .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--mut); }
+.sc .stp { margin: 16px 0 0; }
+.pay { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
+.pay .ln { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; color: var(--mut); }
+.pay .ln b { color: var(--ink); font-weight: 600; font-size: 13.5px; }
+.pbar { height: 6px; border-radius: 6px; background: #EFE8DC; margin: 8px 0 9px; overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 25%; border-radius: 6px; background: var(--g); }
+.pay .ln.bal b { font-size: 16px; }
+.qa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; text-align: center; font-size: 11.5px; font-weight: 500; }
+.qa span { display: grid; justify-items: center; gap: 6px; }
+.qa i { width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink); }
+.qa i svg { width: 20px; height: 20px; }
+.dy { display: flex; gap: 9px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
+.dy span { flex: none; width: 128px; padding: 11px 12px 12px; border-radius: 16px; background: #fff; border: 1px solid var(--line); font-size: 12.5px; font-weight: 500; line-height: 1.3; }
+.dy small { display: block; margin-bottom: 4px; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--or); }
+.pc { position: relative; height: 178px; border-radius: 22px; overflow: hidden; background: center / cover; margin-top: 12px; color: #fff; }
+.pc:first-child { margin-top: 6px; }
+.pc .gcap { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 10px 10px 10px 13px; border-radius: 17px; background: rgba(14,30,50,.42); }
+.pc .gcap .k { color: rgba(255,255,255,.86); } .pc .gcap .nm { color: #fff; font-size: 14.5px; }
+.gbtn { flex: none; padding: 8px 13px; border-radius: 99px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; }
+.pc .dn2 { position: absolute; left: 12px; top: 12px; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; background: rgba(255,255,255,.26); border: 1px solid rgba(255,255,255,.6); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
+.t2 .dim, .w2 .dim, .a2 .dim { background: rgba(20,38,59,.2); }
+.t2 .sheet { top: 286px; }
+.t2 .sheet, .w2 .sheet, .a2 .sheet { background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%); border-top: 1px solid rgba(255,255,255,.9); }
+.t2 .sheet .sh small { font-size: 12px; color: var(--mut); font-weight: 500; }
+.bl { display: grid; gap: 7px; font-size: 13px; }
+.bl div { display: flex; justify-content: space-between; gap: 10px; } .bl span { color: var(--mut); }
+.bl .tt { padding-top: 8px; border-top: 1px solid var(--line); font-weight: 600; font-size: 14px; } .bl .tt span { color: var(--ink); }
+.pp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pp > span { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.75); border: 1px solid var(--line); font-size: 13px; font-weight: 500; }
+.pp > span > span { line-height: 1.25; } .pp small { display: block; font-size: 11px; font-weight: 400; color: var(--mut); }
+.cx { display: block; text-align: center; margin-top: 12px; font-size: 12.5px; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; }
+.t2 .big.fw { margin-top: 14px; }
+.fcard.s { width: 164px; height: 206px; border-radius: 20px; }
+.fcard.s .fcap { padding: 9px 9px 9px 11px; border-radius: 15px; } .fcard.s .fcap .nm { font-size: 12.5px; } .fcard.s .fcap i { display: none; } .fcard.s .fcap .pr { font-size: 11.5px; }
+.why { display: grid; gap: 10px; margin-top: 20px; font-size: 13px; }
+.why span { display: flex; align-items: center; gap: 11px; } .why svg { color: var(--g); }
+/* Wishlist A: glass */
+.ban3.mv { background-image: url(wishb.jpg); }
+.ban3.mv .gcap { background: rgba(14,30,50,.36); }
+.cd svg { width: 18px; height: 18px; margin: 0 auto 3px; fill: currentColor; stroke: none; }
+.wt { display: grid; grid-template-columns: 1.35fr 1fr 1fr; padding: 4px; border-radius: 99px; font-size: 12.5px; font-weight: 500; text-align: center; background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.9); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 8px 22px rgba(10,20,40,.12); }
+.wt span { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 0; border-radius: 99px; }
+.wt span + span { box-shadow: -1px 0 0 rgba(5,41,67,.1); }
+.wt span.on { background: var(--ink); color: #fff; box-shadow: none; }
+.wt svg { width: 14px; height: 14px; }
+.wg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.wc { position: relative; height: 236px; border-radius: 20px; overflow: hidden; background: center / cover; color: #fff; }
+.wc .hb { left: auto; right: 8px; top: 8px; width: 32px; height: 32px; background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.9); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
+.wc .fcap { left: 6px; right: 6px; bottom: 6px; padding: 9px 10px 10px 11px; border-radius: 15px; background: rgba(14,30,50,.36); }
+.wc .fcap .k { font-size: 9px; } .wc .fcap .nm { font-size: 13px; } .wc .fcap .pr { font-size: 11px; } .wc .fcap .pr b { font-size: 14px; }
+.ck { position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: transparent; background: rgba(255,255,255,.3); border: 1.5px solid #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.ck.on { background: #fff; color: var(--g); } .ck svg { width: 15px; height: 15px; stroke-width: 2.6; }
+.wc.sel { box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--ink); }
+.cbar { position: absolute; left: 12px; right: 12px; bottom: 82px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 7px 7px 18px; border-radius: 99px; font-size: 13px; font-weight: 600; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.9); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); box-shadow: 0 8px 24px rgba(10,20,40,.16); }
+.cbar span { padding: 9px 16px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 12.5px; }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.cmp > div > img { display: block; width: 100%; height: 96px; object-fit: cover; border-radius: 14px; }
+.cmp .nm { font-size: 13.5px; margin-top: 8px; min-height: 35px; }
+.cmp dl { margin: 8px 0 0; font-size: 12.5px; }
+.cmp dt { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mut); }
+.cmp dd { margin: 2px 0 0; font-weight: 500; min-height: 32px; } .cmp dd.p { font-size: 16px; font-weight: 600; min-height: 0; }
+.cmp .go { margin-top: 10px; width: 100%; justify-content: center; height: 36px; }
+.qg { position: relative; color: #fff; margin-top: 14px; border-radius: 22px; overflow: hidden; background: url(exb2.jpg) center 70% / cover; padding: 8px; }
+.qg .gcap { display: block; padding: 14px; } .qg .gcap b { display: block; font-size: 15px; font-weight: 600; } .qg .gcap p { margin-top: 3px; }
+.qg .big { height: 44px; margin-top: 12px; }
+/* Wishlist B: without glass */
+.wh { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding-top: 4px; }
+.wbr { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 10px; font-size: 13px; }
+.wbr > span:first-child { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; } .wbr svg { width: 14px; height: 14px; }
+.wk { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.wk > img { display: block; width: 100%; height: 150px; object-fit: cover; }
+.wk .hb { left: auto; right: 10px; top: 10px; width: 34px; height: 34px; box-shadow: 0 2px 8px rgba(10,20,40,.14); } .wk .hb svg { width: 17px; height: 17px; }
+.wk .ng { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 99px; background: #fff; font-size: 11.5px; font-weight: 600; }
+.wk > div { padding: 11px 14px 13px; } .wk .nm { font-size: 15.5px; }
+.wk .bt { margin-top: 9px; } .wk .pr b { font-size: 16px; } .wk .go { height: 34px; padding: 0 16px; }
+.wk.sel { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.wk .ck { color: transparent; background: #fff; border: 1.5px solid #C9C1B4; left: 10px; top: 10px; -webkit-backdrop-filter: none; backdrop-filter: none; } .wk .ck.on { background: var(--g); border-color: var(--g); color: #fff; }
+.qn { margin-top: 14px; padding: 16px; border-radius: 20px; background: var(--ink); color: #fff; }
+.qn b { display: block; font-size: 15px; font-weight: 600; } .qn span { font-size: 12.5px; color: rgba(255,255,255,.82); } .qn .big { height: 44px; margin-top: 13px; }
+.w3 .cbar { background: var(--ink); color: #fff; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; } .w3 .cbar span { background: var(--y); color: var(--yi); }
+/* Account design 2: enhanced glass */
+.ban3.vn { height: 348px; padding-bottom: 46px; background-image: url(acctb.jpg); }
+.pf.gcap { display: block; padding: 14px; background: rgba(14,30,50,.36); }
+.pf .me b { color: #fff; font-size: 19px; } .pf .me small { color: rgba(255,255,255,.9); }
+.pf .av { width: 52px; height: 52px; box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
+.ed { margin-left: auto; padding: 6px 13px; border-radius: 99px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.24); border: 1px solid rgba(255,255,255,.6); }
+.pst { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 13px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.28); text-align: center; font-size: 11px; color: rgba(255,255,255,.92); }
+.pst span + span { border-left: 1px solid rgba(255,255,255,.28); }
+.pst b { display: block; font: 700 18px/1.15 var(--ft); color: #fff; }
+.a2 .nx { position: relative; z-index: 2; margin-top: -30px; padding: 9px 12px 9px 9px; border-radius: 20px; background: rgba(255,255,255,.76); border-color: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 8px 22px rgba(10,20,40,.12); }
+.a2 .nx img { border-radius: 14px; } .a2 .nx em { display: block; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--or); }
+.qa i { position: relative; } .qa i em { position: absolute; top: -3px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 99px; background: var(--or); color: #fff; font: 700 10.5px/18px var(--ff); font-style: normal; box-shadow: 0 0 0 2px var(--cream); }
+.a2 .lg { border-radius: 20px; }
+.a2 .li { padding: 10px 14px 10px 10px; }
+.a2 .li > svg:first-child { box-sizing: border-box; width: 36px; height: 36px; padding: 9px; border-radius: 50%; background: var(--soft); color: var(--ink); }
+.a2 .li.red > svg:first-child { background: #FBEAE6; color: #B3261E; }
+.a2 .sh2 { margin: 20px 0 9px; } .a2 .sh2 b { font-size: 16.5px; }
+.pben { display: grid; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.28); font-size: 12.5px; }
+.pben span { display: flex; align-items: center; gap: 9px; } .pben svg { width: 15px; height: 15px; color: #FFC24A; stroke-width: 2.4; }
+.fd { margin-top: 12px; } .fd label { display: block; margin-bottom: 5px; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.fd div { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 14px; border-radius: 14px; background: rgba(255,255,255,.82); border: 1px solid var(--line); font-size: 14px; }
+.fd div small { font-size: 11.5px; color: var(--mut); } .fd.lk div { background: rgba(255,255,255,.45); color: var(--mut); }
+.fd2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Account without a photo on top */
+.a3 .hd { background: #fff; border-bottom-color: var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.a3 .pad { padding-top: 16px; }
+.nv { border-radius: 24px; background: var(--ink); color: #fff; padding: 16px 16px 14px; }
+.nv .me b { color: #fff; font-size: 19px; } .nv .me small { color: rgba(255,255,255,.82); }
+.nv .av { box-shadow: 0 0 0 2px rgba(255,255,255,.5); }
+.nv .ed { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.35); }
+.nv .pst, .nv .pben { border-top-color: rgba(255,255,255,.18); } .nv .pst span + span { border-left-color: rgba(255,255,255,.18); }
+.nv .eyb { color: rgba(255,255,255,.85); } .nv .t1 { font-size: 20px; color: #fff; margin: 6px 0 4px; } #out .nv .t1 em { color: #FFC24A; }
+.nv p { margin: 0; font-size: 13px; color: rgba(255,255,255,.88); } .nv .big { margin-top: 14px; height: 46px; }
+.a3 .nx { margin-top: 12px; background: #fff; border-color: var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.cp { text-align: center; padding-top: 6px; }
+.cp .av { width: 72px; height: 72px; font-size: 24px; margin: 0 auto 10px; box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--line); }
+.cp b { display: block; font: var(--tw) 21px/1.2 var(--ft); letter-spacing: var(--tl); } .cp small { font-size: 13px; color: var(--mut); }
+.edo { display: inline-block; margin-top: 10px; padding: 6px 16px; border-radius: 99px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; font-weight: 600; }
+.stw { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; padding: 12px 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; text-align: center; font-size: 11.5px; color: var(--mut); }
+.stw b { display: block; font: 700 19px/1.15 var(--ft); color: var(--ink); } .stw span + span { border-left: 1px solid var(--line); }
+.a3 .pc { margin-top: 12px; height: 150px; }
+.wb { display: grid; gap: 9px; margin-top: 16px; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 18px; font-size: 13px; text-align: left; }
+.wb span { display: flex; align-items: center; gap: 10px; } .wb svg { width: 16px; height: 16px; color: var(--g); stroke-width: 2.4; }
+/* Account: four more looks */
+.bigt { font: var(--tw) 28px/1.15 var(--ft); letter-spacing: var(--tl); margin: 2px 0 12px; }
+.prow { display: flex; align-items: center; gap: 13px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+.prow .av { width: 58px; height: 58px; font-size: 19px; }
+.prow b { display: block; font-size: 17px; font-weight: 600; } .prow small { display: block; font-size: 12.5px; color: var(--mut); }
+.prow > svg { margin-left: auto; width: 16px; height: 16px; color: #B5AC9C; }
+.ios .lg { border-radius: 18px; margin-top: 14px; }
+.ios .li { padding: 10px 14px 10px 12px; font-size: 14.5px; }
+.ios .li > svg:first-child { box-sizing: border-box; width: 30px; height: 30px; padding: 6px; border-radius: 9px; color: #fff; background: var(--c, var(--ink)); }
+.ios .lo { margin-top: 14px; padding: 13px; text-align: center; color: #B3261E; font-weight: 600; font-size: 14.5px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+.gl .scr { background: radial-gradient(250px 210px at 10% 7%, rgba(252,178,19,.6), transparent 70%), radial-gradient(270px 230px at 94% 16%, rgba(217,98,12,.4), transparent 70%), radial-gradient(300px 250px at 42% 47%, rgba(15,107,92,.3), transparent 70%), radial-gradient(260px 220px at 96% 78%, rgba(252,178,19,.32), transparent 70%), var(--cream); background-attachment: local; }
+.gl .hd { background: rgba(255,255,255,.6); border-bottom-color: rgba(255,255,255,.5); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+.gl .gk, .gl .nx, .gl .lg { background: rgba(255,255,255,.52); border: 1px solid rgba(255,255,255,.9); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); box-shadow: 0 8px 24px rgba(10,20,40,.08); }
+.gl .gk { border-radius: 24px; padding: 16px 16px 14px; }
+.gl .me b { font-size: 19px; }
+.gl .ed { background: rgba(255,255,255,.75); border-color: #fff; }
+.gl .pst { color: var(--mut); border-top-color: rgba(5,41,67,.1); } .gl .pst b { color: var(--ink); } .gl .pst span + span { border-left-color: rgba(5,41,67,.1); }
+.gl .nx { border-radius: 20px; padding: 9px 12px 9px 9px; } .gl .nx img { border-radius: 14px; }
+.gl .nx em { display: block; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--or); }
+.gl .qa i { background: rgba(255,255,255,.6); border-color: rgba(255,255,255,.95); -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%); box-shadow: 0 6px 16px rgba(10,20,40,.08); }
+.gl .lg { border-radius: 20px; } .gl .li { padding: 10px 14px 10px 10px; border-bottom-color: rgba(5,41,67,.08); }
+.gl .li > svg:first-child { box-sizing: border-box; width: 36px; height: 36px; padding: 9px; border-radius: 50%; background: rgba(255,255,255,.85); color: var(--ink); }
+.gl .li.red > svg:first-child { color: #B3261E; }
+.gl .sh2 { margin: 20px 0 9px; } .gl .sh2 b { font-size: 16.5px; }
+.hl { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.hl .t1 { font-size: 27px; } .hl .av { width: 48px; height: 48px; font-size: 16px; }
+.bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.bento .pc { grid-column: 1 / -1; margin: 0; height: 156px; }
+.bt2 { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 104px; padding: 13px 14px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+.bt2 b { display: block; font-size: 14.5px; font-weight: 600; } .bt2 small { font-size: 12px; color: var(--mut); }
+.bt2 > svg { box-sizing: border-box; width: 36px; height: 36px; padding: 9px; border-radius: 50%; background: var(--soft); }
+.stk3 { display: flex; } .stk3 img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -10px; box-shadow: 0 0 0 1px var(--line); } .stk3 img:first-child { margin-left: 0; }
+.bt2 .tt { display: flex; align-items: center; justify-content: space-between; } .bt2 .tt em { font-style: normal; min-width: 22px; padding: 0 7px; border-radius: 99px; background: #FDEBDD; color: var(--or); font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; }
+.tp { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.tp::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(#FCB213, #D9620C); }
+.tp .th { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px 0 22px; } .tp .th img { width: 92px; height: auto; } .tp .th .eyb { font-size: 9.5px; }
+.tp .me { padding: 12px 16px 14px 22px; } .tp .me b { font-size: 19px; }
+.edo2 { margin-left: auto; padding: 6px 13px; border-radius: 99px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; }
+.cut { position: relative; height: 0; margin: 0 18px; border-top: 2px dashed #E4DCCF; }
+.cut::before, .cut::after { content: ""; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--cream); border: 1px solid var(--line); z-index: 1; }
+.cut::before { left: -28px; } .cut::after { right: -28px; }
+.tpb { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 6px; padding: 12px 16px 14px 22px; }
+.tpb span { font-size: 9px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mut); } .tpb b { display: block; margin-top: 2px; font: 700 16px/1.2 var(--ft); letter-spacing: 0; text-transform: none; color: var(--ink); }
+/* Account G: the home hero photos slide behind glass */
+.hg { background: #0B1B2B; }
+.hbg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hbg i { position: absolute; inset: 0; background: center / cover; visibility: hidden; }
+.hbg i.on { visibility: visible; }
+#out[data-hb="soft"] .hbg i { inset: -14px; filter: blur(6px); }
+#out[data-hb="mist"] .hbg i { inset: -70px; filter: blur(38px) saturate(120%) brightness(.93); }
+#out[data-hb="mist"][data-lv="l"] .hbg i { filter: blur(38px) saturate(125%); }
+#out[data-hb="mist"][data-lv="d"] .hbg i { filter: blur(38px) saturate(120%) brightness(.74); }
+#out[data-hb="mist"] .hbg::after { content: ""; position: absolute; inset: 0; z-index: 3; background: rgba(251,248,243,.14); }
+#out[data-hb="mist"][data-lv="l"] .hbg::after { background: rgba(251,248,243,.45); }
+#out[data-hb="mist"][data-lv="d"] .hbg::after { background: rgba(8,24,40,.2); }
+#out[data-hb="mist"] .hg .gk, #out[data-hb="mist"] .hg .nx, #out[data-hb="mist"] .hg .lg, #out[data-hb="mist"] .hg .qa { background: rgba(255,255,255,.66); box-shadow: 0 10px 26px rgba(10,20,40,.12); }
+#out[data-hb="soft"] .hbg::after { content: ""; position: absolute; inset: 0; z-index: 3; background: rgba(255,255,255,.12); }
+.gl.hg .scr { z-index: 1; background: none; }
+.hg .hd { background: rgba(255,255,255,.6); border-bottom-color: rgba(255,255,255,.35); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+.hg .gk, .hg .nx, .hg .lg, .hg .qa { background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.8); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%); box-shadow: 0 10px 28px rgba(0,0,0,.16); }
+.hg .qa { margin-top: 12px; padding: 13px 6px 11px; border-radius: 22px; }
+.hg .qa i { background: rgba(255,255,255,.8); border-color: #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } .hg .qa i em { box-shadow: 0 0 0 2px #fff; }
+.hg .lg { margin-top: 12px; }
+.lh { padding: 12px 14px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #33475B; }
+.hg .me small, .hg .nx small, .hg .li small, .hg .pst, .hg .tip { color: #33475B; }
+.hg .dim { z-index: 5; background: rgba(10,20,35,.22); }
+.hg .sheet { background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%); border-top: 1px solid rgba(255,255,255,.9); }
+.hg .gk .t1 { font-size: 21px; margin: 6px 0 3px; } .hg .gk p { margin: 0; font-size: 13px; color: #33475B; }
+.hg .gk .pben { border-top-color: rgba(5,41,67,.12); } .hg .gk .pben svg { color: var(--g); }
+.hg .gk .big { height: 46px; margin-top: 14px; } .hg .gk .tip { margin-top: 8px; }
+/* Account G: improved content */
+.hg .av2 { width: 60px; height: 60px; font-size: 20px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--or); margin: 5px 3px 5px 5px; }
+.vf { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; padding: 2px 9px 2px 6px; border-radius: 99px; background: rgba(15,107,92,.13); color: var(--g); font-size: 11px; font-weight: 600; }
+.ph .vf svg { width: 12px; height: 12px; stroke-width: 2.6; }
+.st3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.st3 span { padding: 10px 4px 9px; border-radius: 16px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85); text-align: center; font-size: 11px; color: #33475B; }
+.st3 b { display: block; font: 700 19px/1.15 var(--ft); color: var(--ink); }
+.ph .st3 svg { display: block; width: 16px; height: 16px; margin: 0 auto 4px; color: var(--or); }
+.nt { margin-top: 12px; padding: 12px !important; border-radius: 22px !important; }
+.nt .r { display: flex; align-items: center; gap: 12px; }
+.nt .r img { width: 68px; height: 68px; border-radius: 16px; object-fit: cover; flex: none; }
+.nt em { display: block; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--or); }
+.nt .r b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; } .nt .r small { font-size: 12px; color: #33475B; }
+.nt .pbar { margin: 12px 0 6px; background: rgba(5,41,67,.1); }
+.npl { display: flex; justify-content: space-between; font-size: 12px; color: #33475B; } .npl b { color: var(--ink); font-weight: 600; }
+.nt .two { margin-top: 12px; } .hg .gk.nt .big { margin-top: 0; height: 44px; } .nt .two .big.o { background: rgba(255,255,255,.7); border-color: #fff; }
+.hg .qa.tn i, .hg .tl .li > svg:first-child { background: var(--t, rgba(255,255,255,.85)); color: var(--c, var(--ink)); border-color: transparent; }
+.lo2 { display: flex; align-items: center; gap: 8px; width: max-content; margin: 14px auto 0; padding: 10px 24px; border-radius: 99px; color: #B3261E; font-size: 13.5px; font-weight: 600; background: rgba(255,255,255,.66); border: 1px solid rgba(255,255,255,.8); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+.ph .lo2 svg { width: 16px; height: 16px; }
+/* Account G: brighter glass that never turns grey */
+#out[data-gl="b"][data-hb="mist"][data-lv="m"] .hbg i { filter: blur(38px) saturate(140%) contrast(.8) brightness(1.04); }
+#out[data-gl="b"] .hg .gk, #out[data-gl="b"] .hg .nx, #out[data-gl="b"] .hg .lg, #out[data-gl="b"] .hg .qa { background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.74)); border-color: rgba(255,255,255,.95); -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.14); backdrop-filter: blur(26px) saturate(190%) brightness(1.14); box-shadow: inset 0 1px 0 #fff, 0 10px 26px rgba(10,20,40,.12); }
+#out[data-gl="b"] .hg .hd { background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.12); backdrop-filter: blur(22px) saturate(190%) brightness(1.12); }
+#out[data-gl="b"] .hg .st3 span { background: rgba(255,255,255,.72); border-color: #fff; }
+#out[data-gl="b"] .hg .lo2 { background: rgba(255,255,255,.86); border-color: #fff; }
+#out[data-gl="b"] .hg .tb { background: rgba(255,255,255,.86); }
+#out[data-gl="b"] .hg .nt .two .big.o { background: #fff; }
+/* Account G: balanced glass, between soft and bright */
+#out[data-gl="m"][data-hb="mist"][data-lv="m"] .hbg i { filter: blur(38px) saturate(130%) contrast(.86) brightness(.98); }
+#out[data-gl="m"] .hg .gk, #out[data-gl="m"] .hg .nx, #out[data-gl="m"] .hg .lg, #out[data-gl="m"] .hg .qa { background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.68)); border-color: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(26px) saturate(185%) brightness(1.05); backdrop-filter: blur(26px) saturate(185%) brightness(1.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 10px 26px rgba(10,20,40,.12); }
+#out[data-gl="m"] .hg .hd { background: rgba(255,255,255,.68); -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.05); backdrop-filter: blur(22px) saturate(185%) brightness(1.05); }
+#out[data-gl="m"] .hg .st3 span { background: rgba(255,255,255,.62); border-color: rgba(255,255,255,.9); }
+#out[data-gl="m"] .hg .lo2 { background: rgba(255,255,255,.76); }
+#out[data-gl="m"] .hg .tb { background: rgba(255,255,255,.82); }
+#out[data-gl="m"] .hg .nt .two .big.o { background: rgba(255,255,255,.85); }
+/* Account G: gentle glass. Same whiteness as soft; only the grey on dark slides is removed */
+#out[data-gl="g"][data-hb="mist"][data-lv="m"] .hbg i { filter: blur(38px) saturate(135%) contrast(.88) brightness(.97); }
+#out[data-gl="g"] .hg .gk, #out[data-gl="g"] .hg .nx, #out[data-gl="g"] .hg .lg, #out[data-gl="g"] .hg .qa { background: rgba(255,255,255,.68); border-color: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(26px) saturate(200%); backdrop-filter: blur(26px) saturate(200%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 26px rgba(10,20,40,.12); }
+#out[data-gl="g"] .hg .hd { background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(22px) saturate(200%); backdrop-filter: blur(22px) saturate(200%); }
+/* Desktop account: drawn at 1280 wide and scaled to fit */
+.dfit { position: relative; width: 100%; overflow: hidden; border-radius: 18px; border: 1px solid #D9D1C3; }
+.dk { --cream: #FBF8F3; --line: #ECE7DF; --ink: #052943; --mut: #4B5563; --y: #FCB213; --yi: #2A1D06; --g: #0F6B5C; --or: #D9620C; --soft: #F3EFE8;
+  position: relative; width: 1280px; transform-origin: 0 0; overflow: hidden; background: #0B1B2B center / cover; color: var(--ink); font: 14px/1.5 var(--ff); }
+.dk svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; width: 18px; height: 18px; flex: none; }
+.dbg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.dbg i { position: absolute; inset: -150px; background: center / cover; visibility: hidden; filter: blur(72px) saturate(135%) contrast(.88) brightness(.97); }
+.dbg i.on { visibility: visible; }
+.dbg::after { content: ""; position: absolute; inset: 0; z-index: 3; background: rgba(251,248,243,.14); }
+.dg { background: rgba(255,255,255,.68); border: 1px solid rgba(255,255,255,.82); border-radius: 24px; -webkit-backdrop-filter: blur(26px) saturate(200%); backdrop-filter: blur(26px) saturate(200%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 26px rgba(10,20,40,.12); }
+.dkh { position: relative; z-index: 2; height: 72px; display: flex; align-items: center; gap: 30px; padding: 0 40px; font-size: 14.5px; font-weight: 500; background: rgba(255,255,255,.62); border-bottom: 1px solid rgba(255,255,255,.4); -webkit-backdrop-filter: blur(22px) saturate(200%); backdrop-filter: blur(22px) saturate(200%); }
+.dkh img { width: 158px; height: auto; margin-right: 18px; }
+.dkh .sp { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.dkh .ic { position: relative; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.8); border: 1px solid #fff; display: grid; place-items: center; }
+.dkh .ic em { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 99px; background: var(--or); color: #fff; font: 700 10.5px/18px var(--ff); font-style: normal; text-align: center; }
+.dkh .acc { border-color: #fff; background: rgba(255,255,255,.85); } .dkh .acc.on { box-shadow: 0 0 0 3px rgba(217,98,12,.35); }
+.dkb { position: relative; z-index: 1; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; padding: 28px 40px 32px; }
+.dkb > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; }
+.dth span, .d2 > div, .dtrip > div { min-width: 0; }
+.dk .me b { font-size: 19px; } .dk .me small { color: #33475B; }
+.dk .av2 { width: 60px; height: 60px; font-size: 20px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--or); margin: 5px 3px 5px 5px; }
+.dk .vf svg { width: 12px; height: 12px; stroke-width: 2.6; } .dk .st3 svg { display: block; width: 16px; height: 16px; margin: 0 auto 4px; color: var(--or); }
+.dk .ed { background: rgba(255,255,255,.75); border-color: #fff; cursor: default; }
+.dpf { padding: 18px; }
+.dnv { padding: 8px; }
+.dnv .lh { padding: 8px 10px 6px; }
+.dnv a { display: flex; align-items: center; gap: 12px; padding: 7px 12px 7px 8px; border-radius: 16px; font-size: 14px; }
+.dnv a svg:first-child, .dtl svg:first-child { box-sizing: border-box; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: var(--t); color: var(--c); }
+.dnv a span { flex: 1; } .dnv a small { font-size: 12.5px; color: #33475B; }
+.dnv a.on { background: rgba(255,255,255,.82); font-weight: 600; box-shadow: 0 2px 8px rgba(10,20,40,.06); }
+.dnv hr { border: 0; border-top: 1px solid rgba(5,41,67,.1); margin: 6px 10px; }
+.dnv a.red { color: #B3261E; }
+.dtrip { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; padding: 16px; }
+.dtrip .im { position: relative; min-height: 232px; border-radius: 18px; background: url(tripb.jpg) center / cover; }
+.dtrip .im span { position: absolute; left: 12px; top: 12px; padding: 4px 12px; border-radius: 99px; color: #fff; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.26); border: 1px solid rgba(255,255,255,.6); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
+.dtrip em, .dh3 em { font-style: normal; }
+.dtrip .lb { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--or); }
+.dtrip h3 { margin: 4px 0 2px; font: var(--tw) 23px/1.2 var(--ft); letter-spacing: var(--tl); }
+.dtrip p { margin: 0; font-size: 13px; color: #33475B; }
+.dtrip .stp { margin: 16px 0 0; font-size: 11.5px; } .dtrip .stp span::before { background: rgba(255,255,255,.9); }
+.dtrip .stp span.dn::before { background: var(--g); }
+.dtrip .pbar { margin: 16px 0 6px; background: rgba(5,41,67,.1); } .dtrip .npl { font-size: 12.5px; }
+.dbt { display: flex; gap: 10px; margin-top: 14px; }
+.dbt span { display: inline-flex; align-items: center; white-space: nowrap; height: 42px; padding: 0 20px; border-radius: 99px; font-size: 13.5px; font-weight: 600; background: rgba(255,255,255,.8); border: 1px solid #fff; }
+.dbt span.p { background: var(--y); border-color: var(--y); color: var(--yi); }
+.d2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dc { padding: 16px 18px 18px; }
+.dh3 { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.dh3 b { font: var(--tw) 17px/1.2 var(--ft); letter-spacing: var(--tl); } .dh3 b em { color: var(--or); }
+.dh3 span { font-size: 12.5px; color: #33475B; text-decoration: underline; text-underline-offset: 3px; }
+.dth { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.dth img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 13px; }
+.dth b { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dth small { font-size: 11.5px; color: #33475B; }
+.dpy { display: grid; gap: 10px; }
+.dpy div { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 16px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85); font-size: 13px; }
+.dpy span { flex: 1; } .dpy small { display: block; font-size: 11.5px; color: #33475B; } .dpy b { font-weight: 600; }
+.dch { display: flex; flex-wrap: wrap; gap: 8px; }
+.dch span { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 7px; border-radius: 99px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85); font-size: 13px; font-weight: 500; }
+.dch i { width: 30px; height: 30px; border-radius: 50%; background: var(--t); color: var(--c); display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; }
+.dch small { font-size: 12px; font-weight: 400; color: #33475B; } .dch span.ad { padding: 0 16px; color: #33475B; }
+.dtl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.dtl a { display: flex; align-items: center; gap: 11px; padding: 11px 12px; border-radius: 20px; font-size: 13.5px; font-weight: 500; }
+.dtl a span { flex: 1; } .dtl a svg:last-child { width: 14px; height: 14px; color: #8A93A0; }
+.ddm { position: absolute; z-index: 4; top: 82px; right: 40px; width: 324px; padding: 8px; background: rgba(255,255,255,.8); }
+.ddm .who { display: flex; gap: 12px; align-items: center; padding: 10px 10px 12px; }
+.ddm .who i { width: 46px; height: 46px; border-radius: 50%; background: var(--y); color: var(--yi); display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 15px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--or); margin: 4px; }
+.ddm .who b { display: block; font-size: 15.5px; font-weight: 600; } .ddm .who small { color: #33475B; font-size: 12.5px; }
+.dcap { margin: 26px 0 10px; font-size: 13px; color: #5F6B78; } .dcap:first-child { margin-top: 0; } .dcap b { display: block; color: #14263B; font-size: 14px; }
+/* Desktop look B: tabs on top */
+.dtabs { position: relative; z-index: 1; display: flex; justify-content: center; padding: 24px 40px 0; }
+.dtabs > div { display: inline-flex; gap: 2px; padding: 5px; border-radius: 99px; }
+.dtabs span { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 99px; font-size: 13.5px; font-weight: 500; }
+.dtabs span.on { background: #fff; font-weight: 600; box-shadow: 0 2px 8px rgba(10,20,40,.1); }
+.dtabs em, .rail em { font-style: normal; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--or); color: #fff; font: 700 10.5px/18px var(--ff); text-align: center; }
+.dB { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 22px 40px 32px; }
+.dB .r1 { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; }
+.dB .dtrip { grid-template-columns: 372px minmax(0, 1fr); } .dB .dtrip .im { min-height: 284px; } .dB .dtrip h3 { font-size: 25px; } .dB .dbt span { padding: 0 17px; } .dB .dtrip .stp { margin-top: 22px; } .dB .dtrip .dbt { margin-top: 20px; }
+.pfc { position: relative; padding: 22px 18px 18px; text-align: center; }
+.pfc .av2 { width: 76px; height: 76px; font-size: 25px; margin: 6px auto 12px; }
+.pfc .nm2 { display: block; font: var(--tw) 21px/1.2 var(--ft); letter-spacing: var(--tl); } .pfc > small { display: block; font-size: 13px; color: #33475B; }
+.pfc .vf { margin-top: 8px; } .pfc .st3 { margin-top: 18px; } .pfc .ed { position: absolute; right: 14px; top: 14px; }
+.dB .r2 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; } .dB .r2 > div { min-width: 0; }
+.dlk { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(5,41,67,.1); font-size: 13px; font-weight: 500; }
+.dlk small { color: #33475B; font-weight: 400; }
+/* Desktop look C: tiles with a side icon bar */
+.dC { position: relative; z-index: 1; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 24px; padding: 28px 40px 32px; }
+.rail { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; border-radius: 99px; align-self: start; }
+.rail a { position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.rail a.on { background: #fff; color: var(--g); box-shadow: 0 2px 8px rgba(10,20,40,.12); }
+.rail a svg { width: 20px; height: 20px; } .rail em { position: absolute; top: -2px; right: -4px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.rail hr { width: 28px; border: 0; border-top: 1px solid rgba(5,41,67,.14); margin: 4px 0; } .rail a.red { color: #B3261E; }
+.bn { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.bn > div { min-width: 0; padding: 18px 20px; }
+.bhi { grid-column: span 5; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.bhi h2 { margin: 6px 0 4px; font: var(--tw) 34px/1.1 var(--ft); letter-spacing: var(--tl); } .bhi h2 em { font-style: normal; color: var(--or); }
+.bhi .rw { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .bhi .rw > small { font-size: 13px; color: #33475B; }
+.bhi .av2 { width: 76px; height: 76px; font-size: 25px; margin: 5px; } .bhi .ed { display: inline-block; margin-top: 12px; }
+.bcd { grid-column: span 3; display: flex; align-items: center; gap: 14px; }
+.bcd small, .bpy small { display: block; font-size: 12.5px; color: #33475B; } .bcd b.t { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; margin: 2px 0; }
+.bpy { grid-column: span 4; display: flex; align-items: center; gap: 16px; }
+.bpy .x { flex: 1; min-width: 0; } .bpy .x b { display: block; font: 700 22px/1.2 var(--ft); } .bpy .dbt { margin-top: 10px; } .bpy .dbt span { height: 38px; padding: 0 16px; font-size: 13px; }
+.ring { position: relative; width: 92px; height: 92px; flex: none; }
+.dk .ring svg { width: 92px; height: 92px; transform: rotate(-90deg); stroke-width: 8; }
+.ring b { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font: 700 25px/1 var(--ft); }
+.ring b small { display: block; margin-top: 2px; font: 500 10.5px/1.2 var(--ff); color: #33475B; }
+.bn > .bph { grid-column: span 7; position: relative; min-height: 310px; padding: 0; overflow: hidden; border-radius: 24px; background: url(tripb.jpg) center / cover; color: #fff; box-shadow: 0 10px 26px rgba(10,20,40,.14); }
+.bph .tg { position: absolute; left: 14px; top: 14px; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.26); border: 1px solid rgba(255,255,255,.6); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
+.bph .gcap { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 14px 14px 14px 18px; border-radius: 20px; background: rgba(14,30,50,.36); }
+.bph .gcap h3 { margin: 4px 0 2px; font: var(--tw) 23px/1.2 var(--ft); letter-spacing: var(--tl); } .bph .gcap p { font-size: 13px; }
+.bph .gcap .k { color: rgba(255,255,255,.88); }
+.bph .gb { display: flex; gap: 8px; flex: none; } .bph .gb span { padding: 9px 18px; border-radius: 99px; font-size: 13px; font-weight: 600; background: #fff; color: var(--ink); }
+.bph .gb span + span { background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.6); color: #fff; }
+.bws { grid-column: span 5; }
+.dth2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.dth2 span { min-width: 0; } .dth2 img { display: block; width: 100%; height: 84px; object-fit: cover; border-radius: 13px; }
+.dth2 b { display: block; margin-top: 5px; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dth2 small { font-size: 11.5px; color: #33475B; }
+.b4 { grid-column: span 4; }
+.hl4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hl4 a { display: flex; align-items: center; gap: 9px; padding: 6px 10px 6px 6px; border-radius: 99px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.85); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.hl4 a svg { box-sizing: border-box; width: 30px; height: 30px; padding: 7px; border-radius: 50%; background: var(--t); color: var(--c); }
+/* Desktop look D: one large glass window */
+.dD { position: relative; z-index: 1; padding: 28px 40px 32px; }
+.win { display: grid; grid-template-columns: 272px minmax(0, 1fr); border-radius: 30px; overflow: hidden; background: rgba(255,255,255,.6); }
+.win aside { display: flex; flex-direction: column; padding: 20px 12px 12px; background: rgba(255,255,255,.28); border-right: 1px solid rgba(255,255,255,.75); }
+.win aside .me { padding: 0 6px 6px; } .win aside .me b { font-size: 16.5px; } .win aside .av2 { width: 50px; height: 50px; font-size: 17px; }
+.win aside .dnv { padding: 0; margin-top: 12px; } .win aside .dnv a.on { background: #fff; }
+.win aside .bot { margin-top: auto; }
+.win main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; min-width: 0; padding: 24px 26px 26px; }
+.wi { background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.95); border-radius: 22px; box-shadow: 0 4px 14px rgba(10,20,40,.05); min-width: 0; }
+.wtop { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.wtop h2 { margin: 4px 0 0; font: var(--tw) 28px/1.15 var(--ft); letter-spacing: var(--tl); } .wtop h2 em { font-style: normal; color: var(--or); }
+.wtop p { margin: 4px 0 0; font-size: 13.5px; color: #33475B; }
+.win .dtrip { grid-template-columns: 270px minmax(0, 1fr); padding: 14px; gap: 20px; } .win .dtrip .im { min-height: 222px; } .win .dtrip .stp { margin-top: 14px; }
+.wr3 { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 16px; } .wr3 .dc { padding: 14px 16px 16px; }
+.win .dtl { gap: 12px; } .win .dtl a { padding: 9px 10px; border-radius: 18px; font-size: 13px; }
+.win .dpy div, .win .dch span { background: rgba(255,255,255,.75); border-color: #fff; }
+/* Desktop look E: log in, loader, the exact C tiles menu, then it changes into the D window */
+.fx { --e: cubic-bezier(.3, .1, .2, 1); }
+.fx .dbg { opacity: 0; transition: opacity .5s; } .fx[data-st="menu"] .dbg, .fx[data-st="page"] .dbg { opacity: 1; }
+.fx-login { display: inline-flex; align-items: center; height: 42px; padding: 0 24px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; cursor: pointer; }
+.fx .acc { display: none; cursor: pointer; } .fx .dkh .ic em { display: none; }
+.fx:not([data-st="out"]):not([data-st="loading"]) .fx-login { display: none; }
+.fx:not([data-st="out"]):not([data-st="loading"]) .acc { display: flex; animation: fxpop .45s var(--e); }
+.fx:not([data-st="out"]):not([data-st="loading"]) .dkh .ic em { display: block; }
+.fx[data-st="menu"] .acc, .fx[data-st="page"] .acc { box-shadow: 0 0 0 3px rgba(217,98,12,.35); }
+@keyframes fxpop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
+.fx-ld { position: absolute; inset: 72px 0 0; z-index: 6; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .25s; background: rgba(11,27,43,.14); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.fx[data-st="loading"] .fx-ld { opacity: 1; }
+.fx-lc { padding: 26px 38px 24px; border-radius: 28px; text-align: center; background: rgba(255,255,255,.88); }
+.fx-lc b { display: block; font: var(--tw) 19px/1.2 var(--ft); letter-spacing: var(--tl); } .fx-lc small { font-size: 13px; color: #33475B; }
+.fx-spin { width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%; border: 5px solid rgba(5,41,67,.12); border-top-color: var(--or); animation: fxsp .8s linear infinite; }
+@keyframes fxsp { to { transform: rotate(360deg); } }
+/* the icon bar of C; it grows into the D window */
+.fx-box { position: absolute; z-index: 5; top: 100px; left: 40px; width: 64px; height: 499px; border-radius: 32px; overflow: hidden; display: grid; grid-template-columns: 62px minmax(0, 1fr);
+  opacity: 0; transform: scale(.96); transform-origin: 1180px -40px; pointer-events: none;
+  transition: opacity .25s, transform .28s var(--e), width .6s var(--e), height .6s var(--e), grid-template-columns .6s var(--e), border-radius .6s, background .6s; }
+.fx[data-st="menu"] .fx-box, .fx[data-st="page"] .fx-box { opacity: 1; transform: none; pointer-events: auto; }
+.fx[data-st="page"] .fx-box { width: 1200px; height: 830px; grid-template-columns: 272px minmax(0, 1fr); border-radius: 30px; background: rgba(255,255,255,.6); }
+.fx-side { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 10px; overflow: hidden; border-right: 1px solid transparent; transition: padding .6s var(--e), gap .6s var(--e), background .6s, border-color .6s; }
+.fx[data-st="page"] .fx-side { gap: 4px; padding: 20px 12px 12px; background: rgba(255,255,255,.28); border-right-color: rgba(255,255,255,.75); }
+.fx-pf { display: flex; align-items: center; gap: 13px; align-self: stretch; flex: none; max-height: 0; opacity: 0; overflow: hidden; white-space: nowrap; margin-bottom: -8px; transition: max-height .6s var(--e), opacity .3s, margin .6s var(--e); }
+.fx[data-st="page"] .fx-pf { max-height: 84px; opacity: 1; margin-bottom: 10px; transition-delay: 0s, .28s, 0s; }
+.fx-pf .av2 { width: 50px; height: 50px; font-size: 17px; flex: none; } .fx-pf b { display: block; font-size: 16.5px; font-weight: 600; } .fx-pf small { font-size: 12.5px; color: #33475B; }
+.fx-side a { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 0; flex: none; width: 44px; height: 44px; padding: 0 0 0 12px; border-radius: 22px; overflow: visible; font-size: 14px; white-space: nowrap; cursor: pointer; transition: width .6s var(--e), padding .6s var(--e), gap .6s var(--e), border-radius .6s, background .2s; }
+.fx-side a.on { background: #fff; color: var(--g); box-shadow: 0 2px 8px rgba(10,20,40,.12); }
+.fx[data-st="page"] .fx-side a { width: 100%; gap: 12px; padding: 0 12px 0 5px; border-radius: 16px; } .fx[data-st="page"] .fx-side a.on { color: var(--ink); font-weight: 600; }
+.fx-side a svg { box-sizing: border-box; width: 20px; height: 20px; padding: 0; border-radius: 50%; background: transparent; transition: width .6s var(--e), height .6s var(--e), padding .6s var(--e), background .6s, color .6s; }
+.fx[data-st="page"] .fx-side a svg { width: 34px; height: 34px; padding: 8px; background: var(--t); color: var(--c); }
+.fx-side a span, .fx-side a small { max-width: 0; opacity: 0; overflow: hidden; transition: opacity .15s, max-width .6s var(--e); } .fx-side a span { flex: 1; } .fx-side a small { font-size: 12.5px; color: #33475B; }
+.fx[data-st="page"] .fx-side a span, .fx[data-st="page"] .fx-side a small { max-width: 220px; opacity: 1; transition: opacity .3s .3s, max-width .6s var(--e); }
+.fx-side a em { position: absolute; top: -2px; right: -4px; font-style: normal; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--or); color: #fff; font: 700 10.5px/18px var(--ff); text-align: center; box-shadow: 0 0 0 2px rgba(255,255,255,.9); transition: opacity .2s; }
+.fx[data-st="page"] .fx-side a em { opacity: 0; }
+.fx-side hr { flex: none; width: 28px; border: 0; border-top: 1px solid rgba(5,41,67,.14); margin: 4px 0; transition: width .6s var(--e); }
+.fx[data-st="page"] .fx-side hr { width: 100%; margin: auto 0 4px; }
+.fx-side a.red { color: #B3261E; }
+.fx-body { position: relative; min-width: 0; overflow: hidden; }
+/* the tiles of C, exactly as in look C */
+.fx-tiles { position: absolute; z-index: 4; top: 100px; left: 128px; width: 1112px; opacity: 0; transform: scale(.96); transform-origin: 1092px -40px; pointer-events: none; transition: opacity .25s, transform .28s var(--e); }
+.fx-tiles .bn > div { cursor: pointer; }
+.fx[data-st="menu"] .fx-tiles { opacity: 1; transform: none; pointer-events: auto; }
+.fx[data-st="page"] .fx-tiles { transform: scale(.985); transform-origin: 0 0; transition: opacity .22s, transform .3s; }
+.fx-d { position: absolute; top: 0; left: 0; width: 928px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px 26px 26px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.fx[data-st="page"] .fx-d { opacity: 1; pointer-events: auto; transition: opacity .4s .3s; }
+.fx-d .dtrip { grid-template-columns: 270px minmax(0, 1fr); padding: 14px; gap: 20px; } .fx-d .dtrip .im { min-height: 222px; } .fx-d .dtrip .stp { margin-top: 14px; }
+.fx-d .dtl { gap: 12px; } .fx-d .dtl a { padding: 9px 10px; border-radius: 18px; font-size: 13px; }
+.fx-d .dpy div, .fx-d .dch span { background: rgba(255,255,255,.75); border-color: #fff; }
+.fx-rp { position: absolute; z-index: 9; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 3px solid var(--or); background: rgba(252,178,19,.25); pointer-events: none; animation: fxrp .6s ease-out forwards; }
+@keyframes fxrp { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.fxc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+.fxc .sw { margin: 0; }
+.fxn { margin: 14px 0 0; padding-left: 18px; color: #5F6B78; font-size: 13.5px; max-width: 92ch; } .fxn li { margin: 3px 0; } .fxn b { color: #14263B; }
+@media (prefers-reduced-motion: reduce) { .fx-box, .fx-side, .fx-side *, .fx-pf, .fx-tiles, .fx-d, .fx .dbg, .fx-ld { transition: none !important; } .fx .acc, .fx-rp { animation: none !important; } }
+/* The small tiles menu on the right side (first version of the idea), shown still for comparison */
+.v1 { position: absolute; z-index: 5; top: 84px; right: 40px; width: 620px; height: 536px; border-radius: 28px; overflow: hidden; display: grid; grid-template-columns: 64px minmax(0, 1fr); background: rgba(255,255,255,.78); }
+.v1-side { display: flex; flex-direction: column; gap: 4px; padding: 10px; background: rgba(255,255,255,.28); border-right: 1px solid rgba(255,255,255,.75); }
+.v1-side a { position: relative; display: flex; align-items: center; height: 44px; flex: none; padding-left: 5px; border-radius: 22px; }
+.v1-side a.on { background: #fff; box-shadow: 0 2px 8px rgba(10,20,40,.08); }
+.v1-side a svg { box-sizing: border-box; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: var(--t); color: var(--c); }
+.v1-side a em { position: absolute; left: 28px; top: 0; font-style: normal; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--or); color: #fff; font: 700 10.5px/18px var(--ff); text-align: center; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.v1-side hr { width: 100%; border: 0; border-top: 1px solid rgba(5,41,67,.12); margin: auto 0 4px; }
+.v1-c { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; align-content: start; } .v1-c .full { grid-column: 1 / -1; }
+.th1 { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; }
+.th1 h2 { margin: 3px 0 2px; font: var(--tw) 26px/1.1 var(--ft); letter-spacing: var(--tl); } .th1 h2 em { font-style: normal; color: var(--or); }
+.th1 small { font-size: 12.5px; color: #33475B; } .th1 .av2 { width: 54px; height: 54px; font-size: 18px; }
+.th2 { display: flex; align-items: center; gap: 12px; padding: 13px 14px; }
+.th2 small { display: block; font-size: 12px; color: #33475B; } .th2 b.t { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; } .th2 b.m { display: block; font: 700 18px/1.2 var(--ft); }
+.ring.s { width: 68px; height: 68px; } .dk .ring.s svg { width: 68px; height: 68px; } .ring.s b { font-size: 19px; } .ring.s b small { font-size: 9.5px; margin-top: 1px; }
+.th3 { position: relative; height: 150px; border-radius: 20px; overflow: hidden; background: url(tripb.jpg) center 40% / cover; color: #fff; }
+.th3 .gcap { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 10px 10px 10px 14px; border-radius: 16px; background: rgba(14,30,50,.36); }
+.th3 .gcap b { display: block; font: var(--tw) 17px/1.25 var(--ft); letter-spacing: var(--tl); } .th3 .gcap small { font-size: 12px; color: rgba(255,255,255,.9); }
+.th3 .gbtn { padding: 8px 15px; }
+.th4 { padding: 12px 14px 13px; } .th4 .dh3 { margin-bottom: 9px; } .th4 .dh3 b { font-size: 15px; }
+.th4 .dth img { aspect-ratio: 16 / 9; border-radius: 11px; } .th4 .dth b, .th4 .dth small { display: none; }
+/* Desktop look F: the first account menu (top right) opens, then grows to the left into the D window */
+.fx.fz[data-st="menu"] .dbg { opacity: 0; }
+.fz-box { display: grid; grid-template-columns: 306px minmax(0, 1fr); height: 546px; overflow: hidden; z-index: 5;
+  opacity: 0; transform: scale(.94); transform-origin: calc(100% - 60px) 0; pointer-events: none;
+  transition: opacity .2s, transform .22s var(--e), top .6s var(--e), width .6s var(--e), height .6s var(--e), padding .6s var(--e), grid-template-columns .6s var(--e), border-radius .6s, background .6s; }
+.fx[data-st="menu"] .fz-box, .fx[data-st="page"] .fz-box { opacity: 1; transform: none; pointer-events: auto; }
+.fx[data-st="page"] .fz-box { top: 100px; width: 1200px; height: 830px; padding: 0; grid-template-columns: 272px minmax(0, 1fr); border-radius: 30px; background: rgba(255,255,255,.6); }
+.fz-side { display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; border-right: 1px solid transparent; transition: padding .6s var(--e), background .6s, border-color .6s; }
+.fx[data-st="page"] .fz-side { padding: 14px 12px 12px; background: rgba(255,255,255,.28); border-right-color: rgba(255,255,255,.75); }
+.fz-side .who { flex: none; white-space: nowrap; }
+.fz-side a { flex: none; height: 48px; white-space: nowrap; cursor: pointer; overflow: hidden; transition: background .2s, max-height .6s var(--e), height .6s var(--e), padding .6s var(--e), opacity .3s; }
+.fz-side a:hover { background: rgba(255,255,255,.6); }
+.fz-side hr { flex: none; width: auto; align-self: stretch; transition: margin .6s var(--e), border-color .4s; }
+.fx[data-st="page"] .fz-side hr.h1 { border-top-color: transparent; margin: 0 10px; }
+.fx[data-st="page"] .fz-side hr.h2 { margin-top: auto; }
+.fz-side a.po { height: 0; padding-block: 0; opacity: 0; } .fx[data-st="page"] .fz-side a.po { height: 48px; padding-block: 7px; opacity: 1; transition-delay: 0s, 0s, 0s, 0s, .25s; }
+.fx[data-st="page"] .fz-side a.mo { height: 0; padding-block: 0; opacity: 0; }
+.fx[data-st="page"] .fz-side a.first { background: #fff; font-weight: 600; box-shadow: 0 2px 8px rgba(10,20,40,.08); }
+.sw2 { position: relative; flex: 1; } .sw2 i { font-style: normal; transition: opacity .25s; } .sw2 i + i { position: absolute; left: 0; top: 0; opacity: 0; }
+.fx[data-st="page"] .sw2 i { opacity: 0; } .fx[data-st="page"] .sw2 i + i { opacity: 1; transition-delay: .25s; }
+.fz-body { position: relative; min-width: 0; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .fz-box, .fz-side, .fz-side * { transition: none !important; } }
+/* Customer login, in the style of the team desk sign-in: straight on the photo */
+.lgd, .lgph { background: #0B1B2B; }
+.lgd::before, .lgph::before { content: ""; position: absolute; inset: 0; z-index: 0; background: url(dh1.jpg) center / cover; animation: lgzoom 26s ease-in-out infinite alternate; }
+.lgph::before { background-image: url(lgp.jpg); }
+#out[data-lp="fuji"] .lgd::before { background-image: url(lg2.jpg); } #out[data-lp="fuji"] .lgph::before { background-image: url(h2.jpg); }
+@keyframes lgzoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+.lgph .scr { z-index: 1; }
+.lgph .hd { background: rgba(255,255,255,.62); border-bottom-color: rgba(255,255,255,.4); -webkit-backdrop-filter: blur(22px) saturate(200%); backdrop-filter: blur(22px) saturate(200%); }
+.lgx { position: absolute; inset: 72px 0 0; z-index: 1; display: grid; place-items: center; }
+.lgb { width: 372px; margin-top: 44px; text-align: center; color: #fff; }
+.lgph .lgb { width: 312px; margin: 212px auto 0; } #out[data-lp="fuji"] .lgph .lgb { margin-top: 282px; } #out[data-lp="fuji"] .lgd .lgb { margin-top: 84px; }
+.lgb > * { animation: lgin .6s cubic-bezier(.2, .7, .2, 1) backwards; } .lgb > :nth-child(2) { animation-delay: .08s; } .lgb > :nth-child(n+3) { animation-delay: .16s; }
+@keyframes lgin { from { opacity: 0; transform: translateY(14px); } }
+.lgb > img { display: block; width: 280px; height: auto; margin: 0 auto; } .lgph .lgb > img { width: 236px; }
+.lgt { display: block; margin: 10px 0 26px; font-size: 11.5px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
+.lgi { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px; border-radius: 99px; text-align: left; font-size: 14.5px; color: #5F6B78; background: rgba(255,255,255,.76); border: 1px solid rgba(255,255,255,.85); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); transition: box-shadow .2s, background .2s; }
+.lgi:focus-within { background: rgba(255,255,255,.9); box-shadow: 0 0 0 3px rgba(255,255,255,.45); }
+.lgb .lgi svg { width: 17px; height: 17px; }
+.lgi input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; color: #1B2942; } .lgi input::placeholder { color: #5F6B78; }
+.lgi .okm { display: none; width: 22px; height: 22px; border-radius: 50%; background: #0F6B5C; color: #fff; place-items: center; flex: none; } .lgb .lgi .okm svg { width: 13px; height: 13px; stroke-width: 3; }
+.lgi.ok .okm { display: grid; }
+.lgfix { display: none; margin: 8px 0 0; font-size: 12.5px; } .lgfix.on { display: block; } .lgfix u { font-weight: 600; text-underline-offset: 3px; cursor: pointer; }
+.lgbtn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 210px; height: 46px; margin: 14px auto 0; border-radius: 99px; border: 1.5px solid #fff; background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 12.5px; font-weight: 600; letter-spacing: .18em; cursor: pointer; transition: background .25s, color .25s; }
+.lgbtn.ok { background: #fff; color: #052943; } .lgb .lgbtn svg { width: 15px; height: 15px; stroke-width: 2.2; }
+.lgq { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 7px 15px 7px 11px; border-radius: 99px; font-size: 12.5px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.45); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+.lgb .lgq svg { width: 15px; height: 15px; }
+.lgph .lgq { font-size: 11.5px; white-space: nowrap; padding: 7px 12px 7px 10px; gap: 6px; }
+.lgq.bad { background: rgba(255,255,255,.86); border-color: #fff; color: #B3261E; font-weight: 600; margin: 0 0 12px; }
+.lgn { margin: 10px 0 0; font-size: 12.5px; line-height: 1.65; } .lgn u { font-weight: 600; text-underline-offset: 3px; }
+.lgh { margin: 0 0 4px; font: var(--tw) 20px/1.3 var(--ft); letter-spacing: var(--tl); } .lgp { margin: 0 0 18px; font-size: 13.5px; } .lgp b { font-weight: 600; }
+.lgc { display: flex; justify-content: center; gap: 8px; }
+.lgc i { width: 46px; height: 56px; border-radius: 14px; display: grid; place-items: center; font: 700 22px/1 var(--ft); font-style: normal; color: #1B2942; background: rgba(255,255,255,.76); border: 1px solid rgba(255,255,255,.85); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
+.lgc i.cur { box-shadow: 0 0 0 3px rgba(255,255,255,.55); background: rgba(255,255,255,.9); } .lgph .lgc { gap: 6px; } .lgph .lgc i { width: 42px; height: 52px; }
+.lgr { display: inline-block; width: 13px; height: 13px; margin-right: 6px; vertical-align: -2px; border-radius: 50%; background: conic-gradient(#fff 0 62%, rgba(255,255,255,.3) 0); -webkit-mask: radial-gradient(circle, transparent 3.5px, #000 4px); mask: radial-gradient(circle, transparent 3.5px, #000 4px); }
+.lgw { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); margin: 0; white-space: nowrap; color: #fff; } .dk .lgw svg { width: 15px; height: 15px; }
+.ls2, .ls3, .lsw { display: none; } #out:not([data-ls="1"]) .ls1 { display: none; } #out[data-ls="2"] .ls2, #out[data-ls="2w"] .ls2 { display: block; }
+#out[data-ls="2w"] .lsw { display: inline-flex; } #out[data-ls="2w"] .lgc { animation: lgshake .45s; } #out[data-ls="2w"] .lgc i { border-color: #F2A99F; color: #B3261E; }
+@keyframes lgshake { 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+#out[data-ls="3"] .lgb, #out[data-ls="4"] .lgb { display: none; } #out[data-ls="3"] .ls3 { display: grid; }
+.lgd .fx-ld { opacity: 1; inset: 0; }
+.lgph .fx-ld { opacity: 1; inset: 0; z-index: 3; } .lgph .lgdn { top: 44%; }
+.lgph .tb span.on svg { transition: fill .25s; } .lgph.signed .tb span.on svg { fill: currentColor; animation: ldtab .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes ldtab { 0% { transform: scale(.6); } 100% { transform: none; } }
+.dkh.real { gap: 20px; font-size: 14px; } .dkh.real > span { white-space: nowrap; } .dkh.real img { margin-right: 6px; } .dkh.real > span:not(.sp) svg { width: 14px; height: 14px; margin-left: 4px; vertical-align: -2px; }
+.dkh.real .tk { display: inline-flex; align-items: center; white-space: nowrap; height: 42px; padding: 0 18px; border-radius: 99px; border: 1.5px solid var(--ink); background: rgba(255,255,255,.7); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .lgd::before, .lgph::before, .lgb > *, #out[data-ls="2w"] .lgc { animation: none !important; } }
+/* Loader, redesigned */
+.fx-ld { background: rgba(11,27,43,.3); -webkit-backdrop-filter: blur(9px) saturate(120%); backdrop-filter: blur(9px) saturate(120%); }
+.fx-ld.out { opacity: 0 !important; transition: opacity .35s; }
+.fx[data-st="loading"] .fx-login { display: none; } .fx[data-st="loading"] .acc { display: flex; visibility: hidden; animation: none; }
+.ld-av { text-align: center; color: #fff; animation: ldin .4s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes ldin { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+.ld-halo { position: relative; display: grid; place-items: center; width: 136px; height: 136px; margin: 0 auto 20px; border-radius: 50%; background: rgba(255,255,255,.3); border: 1px solid rgba(255,255,255,.6); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+.dk svg.ld-ring { position: absolute; inset: -1px; width: 136px; height: 136px; transform: rotate(-90deg); }
+.ld-ring circle { fill: none; stroke-width: 5; } .ld-ring .tr { stroke: rgba(255,255,255,.3); }
+.ld-ring .ar { stroke: #FCB213; stroke-dasharray: 339.3; stroke-dashoffset: 339.3; animation: ldring 1.35s cubic-bezier(.5, 0, .2, 1) .15s forwards; }
+@keyframes ldring { to { stroke-dashoffset: 0; } }
+.ld-halo .ld-a { width: 96px; height: 96px; font-size: 31px; box-shadow: 0 0 0 4px #fff; }
+.ld-ok { position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; border-radius: 50%; background: #0F6B5C; color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 3px #fff; transform: scale(0); animation: ldpop .4s 1.45s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+.dk .ld-ok svg { width: 16px; height: 16px; stroke-width: 3; }
+@keyframes ldpop { to { transform: scale(1); } }
+.ld-av b { display: block; font: var(--tw) 25px/1.2 var(--ft); letter-spacing: var(--tl); animation: ldin .5s .25s both; }
+.ld-av small { display: block; margin-top: 5px; font-size: 13.5px; animation: ldin .5s .4s both; }
+.ld-dots i { display: inline-block; width: 4px; height: 4px; margin-left: 4px; border-radius: 50%; background: #fff; animation: lddot 1s infinite; } .ld-dots i:nth-child(2) { animation-delay: .15s; } .ld-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes lddot { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+.ld-fly { position: absolute; z-index: 9; margin: 0; box-shadow: 0 0 0 4px #fff, 0 12px 30px rgba(10,20,40,.3); transform-origin: 50% 50%; }
+.dk.fx.landed[data-st] .acc, .dk.lgd.landed .acc { animation: ldgrow .4s cubic-bezier(.3, .1, .2, 1) both; }
+@keyframes ldgrow { from { clip-path: inset(0 calc(100% - 42px) 0 0 round 99px); } to { clip-path: inset(0 0 0 0 round 99px); } }
+.ld-fl { width: 372px; padding: 22px 30px 24px; border-radius: 30px; text-align: center; background: rgba(255,255,255,.86); animation: ldin .4s both; }
+.dk svg.ld-path { display: block; width: 300px; height: 92px; margin: 0 auto 10px; overflow: visible; }
+.ld-path .dsh { fill: none; stroke: rgba(5,41,67,.22); stroke-width: 2; stroke-dasharray: 2 7; }
+.ld-path .trl { fill: none; stroke: #D9620C; stroke-width: 2.5; stroke-dasharray: 330; stroke-dashoffset: 330; animation: ldtrail 1.5s cubic-bezier(.4, 0, .2, 1) .15s forwards; }
+@keyframes ldtrail { to { stroke-dashoffset: 0; } }
+.ld-path .o { fill: #052943; stroke: none; } .ld-path .d { fill: #fff; stroke: #0F6B5C; stroke-width: 3; }
+.ld-path .pl path { fill: #D9620C; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.ld-fl b { display: block; font: var(--tw) 20px/1.2 var(--ft); letter-spacing: var(--tl); } .ld-fl small { font-size: 13px; color: #33475B; }
+.ld-fl .ld-dots i { background: #33475B; }
+.lgd .acc { display: flex; visibility: hidden; } #out[data-ls="4"] .lgd .acc { visibility: visible; }
+.lgdn { display: none; position: absolute; left: 50%; top: 46%; transform: translateX(-50%); color: #fff; white-space: nowrap; } #out[data-ls="4"] .lgdn { display: inline-flex; }
+@media (prefers-reduced-motion: reduce) { .ld-av, .ld-av b, .ld-av small, .ld-fl, .ld-dots i { animation: none !important; } .ld-ring .ar, .ld-path .trl { animation: none !important; stroke-dashoffset: 0; } .ld-ok { animation: none !important; transform: none; } }
+/* Full working flow: login, code, loader, then the account, on desktop and phone together */
+.ff-fuji { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url(lg2.jpg) center / cover; opacity: 0; transition: opacity .5s; animation: lgzoom 26s ease-in-out infinite alternate; }
+.ff[data-st="login"] .ff-fuji, .ff[data-st="loading"] .ff-fuji { opacity: 1; }
+.ff .lgx { display: none; } .ff[data-st="login"] .lgx { display: grid; }
+.ff .lgb { margin-top: 124px; }
+.ff .lgw { display: none; } .ff[data-st="login"] .lgw { display: inline-flex; }
+.dk.fx.ff[data-st="login"] .fx-login { display: none; }
+.dk.fx.ff[data-st="login"] .acc { display: flex; visibility: hidden; animation: none; }
+.dk.fx.ff[data-st="login"] .dkh .ic em { display: none; }
+.ffp .ffa { display: none; } .ffp .hbg { opacity: 0; transition: opacity .5s; } .ffp::before { transition: opacity .5s; }
+#out[data-fl="in"] .ffp .ffa, #out[data-fl="menu"] .ffp .ffa, #out[data-fl="page"] .ffp .ffa { display: block; }
+#out[data-fl="in"] .ffp .ffl, #out[data-fl="menu"] .ffp .ffl, #out[data-fl="page"] .ffp .ffl { display: none; }
+#out[data-fl="in"] .ffp .hbg, #out[data-fl="menu"] .ffp .hbg, #out[data-fl="page"] .ffp .hbg { opacity: 1; }
+#out[data-fl="in"] .ffp::before, #out[data-fl="menu"] .ffp::before, #out[data-fl="page"] .ffp::before { opacity: 0; }
+.ffr { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; } .ffr .fxn { flex: 1; min-width: 260px; margin-top: 0; }
+/* reference build: only the approved designs are shown */
+#ebar, #tbar, #wbar, #abar, #hbar, #cbar, #gbar, #lbar, #mbar, #dbar, #pbar, #ldbar, .bar:has(#xsw) { display: none !important; }
+/* sheet */
+.dim { position: absolute; inset: 0; background: rgba(20,38,59,.4); z-index: 5; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: #fff; border-radius: 22px 22px 0 0; padding: 10px 16px 16px; }
+.sheet::before { content: ""; display: block; width: 38px; height: 4px; border-radius: 4px; background: #D9D1C3; margin: 0 auto 12px; }
+.sh { display: flex; justify-content: space-between; align-items: baseline; }
+.sh b { font-size: 17px; font-weight: 600; } .sh span { font-size: 13px; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; }
+.sheet h5 { margin: 16px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+.wrapc { display: flex; flex-wrap: wrap; gap: 8px; }
+.big { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 99px; background: var(--y); color: var(--yi); font-size: 14.5px; font-weight: 600; margin-top: 18px; }
+.big.o { background: #fff; border: 1px solid var(--line); color: var(--ink); font-weight: 500; margin-top: 8px; }
+.big.d { background: var(--ink); color: #fff; }
+/* trips */
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; background: #EFE8DC; border-radius: 99px; padding: 3px; margin-top: 14px; font-size: 13px; text-align: center; }
+.seg span { padding: 8px 0; border-radius: 99px; color: var(--mut); }
+.seg span.on { background: #fff; color: var(--ink); font-weight: 600; }
+.bk { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-top: 14px; }
+.bk > .im { position: relative; height: 118px; background: center / cover; }
+.wp { position: absolute; left: 12px; top: 12px; background: #fff; border-radius: 99px; padding: 4px 11px; font-size: 12px; font-weight: 600; }
+.bk > .bd { padding: 13px 14px 14px; }
+.bk .nm { font-size: 16.5px; }
+.meta { display: grid; gap: 4px; margin-top: 8px; font-size: 12.5px; color: var(--mut); }
+.meta span { display: flex; align-items: center; gap: 8px; } .meta svg { width: 15px; height: 15px; }
+.stp { display: grid; grid-template-columns: repeat(4, 1fr); margin: 14px 0 2px; font-size: 10.5px; color: var(--mut); text-align: center; }
+.stp span { position: relative; padding-top: 16px; }
+.stp span::before { content: ""; position: absolute; top: 0; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #fff; border: 2px solid #D9D1C3; z-index: 1; }
+.stp span::after { content: ""; position: absolute; top: 4px; left: -50%; width: 100%; height: 2px; background: #E4DCCF; }
+.stp span:first-child::after { display: none; }
+.stp span.dn { color: var(--ink); font-weight: 600; } .stp span.dn::before { background: var(--g); border-color: var(--g); } .stp span.dn::after { background: var(--g); }
+.due { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--mut); }
+.due b { font-size: 15px; color: var(--ink); font-weight: 600; }
+.two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-top: 12px; }
+.two .big { margin: 0; height: 44px; font-size: 13.5px; }
+.h2 { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); margin: 20px 0 9px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 99px; padding: 1px 9px; font-size: 11.5px; font-weight: 500; line-height: 20px; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill.ok { color: #1E7A4F; background: #E6F4EC; } .pill.wa { color: #8A5A00; background: #FFF1CF; } .pill.gr { color: #5F6B78; background: #EEF0F2; }
+.help { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--soft); font-size: 13px; }
+.help svg { width: 20px; height: 20px; color: var(--g); } .help b { display: block; font-weight: 600; }
+.empty { text-align: center; padding: 62px 26px 0; }
+.empty .ci { width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; margin: 0 auto 16px; color: var(--or); }
+.empty .ci svg { width: 26px; height: 26px; }
+.empty h3 { font: var(--tw) calc(var(--ts) - 3px)/1.25 var(--ft); letter-spacing: var(--tl); margin: 0 0 6px; }
+.empty p { margin: 0 auto; color: var(--mut); font-size: 13.5px; max-width: 280px; }
+.empty .big { margin: 20px auto 0; width: 220px; }
+/* wishlist */
+.tools { display: flex; gap: 8px; margin-top: 12px; }
+.tip { font-size: 12px; color: var(--mut); margin: 10px 0 0; text-align: center; }
+.quote { margin-top: 14px; padding: 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.quote b { display: block; font-size: 14.5px; font-weight: 600; } .quote span { font-size: 12.5px; color: var(--mut); }
+.quote .big { margin-top: 12px; height: 44px; }
+/* account */
+.me { display: flex; align-items: center; gap: 13px; }
+.av { width: 54px; height: 54px; border-radius: 50%; background: var(--y); color: var(--yi); display: grid; place-items: center; font-size: 18px; font-weight: 700; flex: none; }
+.me b { display: block; font: var(--tw) calc(var(--ts) - 5px)/1.2 var(--ft); letter-spacing: var(--tl); }
+.me small { font-size: 12.5px; color: var(--mut); }
+.me a { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--g); text-decoration: underline; text-underline-offset: 3px; }
+.q4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.q { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 13px; }
+.q svg { width: 20px; height: 20px; color: var(--g); }
+.q b { display: block; font-size: 14px; font-weight: 600; margin-top: 8px; } .q small { font-size: 12px; color: var(--mut); }
+.nx { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 9px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.nx img { width: 56px; height: 56px; border-radius: 11px; object-fit: cover; }
+.nx b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.3; } .nx small { font-size: 12px; color: var(--mut); }
+.nx .go { margin-left: auto; }
+.lg { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.li { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.li:last-child { border-bottom: 0; }
+.li svg:first-child { width: 19px; height: 19px; color: var(--mut); }
+.li span { flex: 1; } .li small { color: var(--mut); font-size: 12.5px; }
+.li svg:last-child { width: 15px; height: 15px; color: #B5AC9C; }
+.li.red, .li.red svg:first-child { color: #B3261E; }
+.ben { display: grid; gap: 9px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+.ben li { display: flex; gap: 10px; align-items: center; } .ben svg { color: var(--g); }
+/* desktop */
+.dscroll { overflow-x: auto; border-radius: 16px; border: 1px solid #D9D1C3; }
+.desk { position: relative; min-width: 1080px; height: 560px; background: #FBF8F3; overflow: hidden; color: #052943; }
+.desk .wm { top: 30px; right: -90px; width: 640px; }
+.desk .dbody, .desk .dm { z-index: 1; }
+.desk .dbody { position: relative; }
+.desk svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; width: 18px; height: 18px; flex: none; }
+.dh { position: relative; z-index: 1; height: 72px; display: flex; align-items: center; gap: 30px; padding: 0 40px; background: #fff; border-bottom: 1px solid #ECE7DF; font-size: 14.5px; font-weight: 500; }
+.dh img { width: 158px; height: auto; margin-right: 18px; }
+.dh .sp { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.dh .ic { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #ECE6DC; display: grid; place-items: center; }
+.dh .ic em { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 99px; background: #C4471B; color: #fff; font: 600 11px/18px 'Plus Jakarta Sans', sans-serif; text-align: center; }
+.acc { display: flex; align-items: center; gap: 9px; padding: 4px 12px 4px 4px; border-radius: 99px; border: 1px solid #14263B; background: #fff; }
+.acc i { width: 34px; height: 34px; border-radius: 50%; background: #FCB213; color: #2A1D06; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 13px; }
+.dm { position: absolute; top: 80px; right: 40px; width: 306px; background: #fff; border: 1px solid #ECE6DC; border-radius: 18px; box-shadow: 0 18px 44px -18px rgba(20,38,59,.35); overflow: hidden; }
+.dm .who { display: flex; gap: 12px; align-items: center; padding: 16px; border-bottom: 1px solid #ECE6DC; }
+.dm .who i { width: 44px; height: 44px; border-radius: 50%; background: #FCB213; color: #2A1D06; display: grid; place-items: center; font-style: normal; font-weight: 700; }
+.dm .who b { display: block; font-size: 15px; } .dm .who small { color: #5F6B78; font-size: 12.5px; }
+.dm a { display: flex; align-items: center; gap: 12px; padding: 10px 16px; font-size: 14px; color: inherit; text-decoration: none; }
+.dm a:hover { background: #F4EFE6; }
+.dm a svg { color: #5F6B78; } .dm a span { flex: 1; } .dm a small { color: #5F6B78; font-size: 12.5px; }
+.dm hr { border: 0; border-top: 1px solid #ECE6DC; margin: 6px 0; }
+.dm a.red, .dm a.red svg { color: #B3261E; }
+.dbody { padding: 46px 40px; max-width: 620px; }
+.dbody h2 { font: var(--tw) calc(var(--ts) + 15px)/1.15 var(--ft); letter-spacing: var(--tl); margin: 10px 0; }
+.dbody p { color: #5F6B78; font-size: 16px; }
+.note { margin-top: 26px; background: #fff; border: 1px solid #E3DCD0; border-radius: 14px; padding: 14px 18px; max-width: 86ch; }
+.note b { display: block; margin-bottom: 2px; }
+button:focus-visible { outline: 2px solid #C4471B; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>AsiaTripKart: approved designs (reference for the build)</h1>
+  <p>These are the designs the owner approved on 7 December 2026. "Full working flow" shows the whole journey (login, code, loader, account) on desktop and phone together. The other Page buttons show each page on its own: Explore, Trips, Wishlist, Account, Desktop account and Login page. Phones scroll: put the mouse on one and scroll. Every name, email, price, date, count and booking here is a fake sample. The header and menu items in these drawings are simplified: the real site keeps its own header.</p>
+  <div class="bar"><b>Page</b>
+  <span class="sw" id="sw" role="group" aria-label="Page">
+    <button type="button" data-v="flow" aria-pressed="true">Full working flow (final)</button>
+    <button type="button" data-v="explore" aria-pressed="false">Explore</button>
+    <button type="button" data-v="trips" aria-pressed="false">Trips</button>
+    <button type="button" data-v="wish" aria-pressed="false">Wishlist</button>
+    <button type="button" data-v="acct" aria-pressed="false">Account</button>
+    <button type="button" data-v="desk" aria-pressed="false">Desktop account</button>
+    <button type="button" data-v="login" aria-pressed="false">Login page</button>
+  </span></div>
+  <div class="bar" id="ebar"><b>Explore design</b>
+  <span class="sw" id="esw" role="group" aria-label="Explore design">
+    <button type="button" data-v="d2" aria-pressed="true">Design 2 · enhanced glass (chosen)</button>
+    <button type="button" data-v="d1" aria-pressed="false">Design 1 · glass</button>
+    <button type="button" data-v="simple" aria-pressed="false">Simple (first version)</button>
+  </span></div>
+  <div class="bar" id="tbar" hidden><b>Trips design</b>
+  <span class="sw" id="tsw" role="group" aria-label="Trips design">
+    <button type="button" data-v="d2" aria-pressed="true">Design 2 · enhanced glass (chosen)</button>
+    <button type="button" data-v="d1" aria-pressed="false">Design 1 (first version)</button>
+  </span></div>
+  <div class="bar" id="wbar" hidden><b>Wishlist design</b>
+  <span class="sw" id="wsw" role="group" aria-label="Wishlist design">
+    <button type="button" data-v="g" aria-pressed="true">A · Glass (chosen)</button>
+    <button type="button" data-v="c" aria-pressed="false">B · Without glass</button>
+    <button type="button" data-v="d1" aria-pressed="false">First version</button>
+  </span></div>
+  <div class="bar" id="pbar" hidden><b>Photo</b>
+  <span class="sw" id="psw" role="group" aria-label="Photo">
+    <button type="button" data-v="fuji" aria-pressed="true">Mount Fuji (chosen)</button>
+    <button type="button" data-v="nido" aria-pressed="false">El Nido</button>
+  </span></div>
+  <div class="bar" id="ldbar" hidden><b>Loader</b>
+  <span class="sw" id="ldsw" role="group" aria-label="Loader">
+    <button type="button" data-v="av" aria-pressed="true">A · Your initials with a ring (my pick)</button>
+    <button type="button" data-v="fl" aria-pressed="false">B · Flight path</button>
+  </span></div>
+  <div class="bar" id="dbar" hidden><b>Desktop look</b>
+  <span class="sw" id="dsw" role="group" aria-label="Desktop look">
+    <button type="button" data-v="f" aria-pressed="true">F · The first menu opens into D (new)</button>
+    <button type="button" data-v="cmp" aria-pressed="false">D and Tiles again</button>
+    <button type="button" data-v="e" aria-pressed="false">E · Your idea with animation (kept)</button>
+    <button type="button" data-v="d" aria-pressed="false">D · One glass window</button>
+    <button type="button" data-v="c" aria-pressed="false">C · Tiles with side icons</button>
+    <button type="button" data-v="b" aria-pressed="false">B · Tabs on top</button>
+    <button type="button" data-v="a" aria-pressed="false">A · First one</button>
+  </span></div>
+  <div class="bar" id="abar" hidden><b>Account design</b>
+  <span class="sw" id="asw" role="group" aria-label="Account design">
+    <button type="button" data-v="hero" aria-pressed="true">G · Hero colours behind glass (chosen)</button>
+    <button type="button" data-v="more" aria-pressed="false">Designs C, D, E, F</button>
+    <button type="button" data-v="nv" aria-pressed="false">A · Navy card</button>
+    <button type="button" data-v="ct" aria-pressed="false">B · Clean centred</button>
+    <button type="button" data-v="d2" aria-pressed="false">Photo on top (earlier)</button>
+    <button type="button" data-v="d1" aria-pressed="false">First version</button>
+  </span></div>
+  <div class="bar" id="hbar" hidden><b>Photo behind the glass</b>
+  <span class="sw" id="hsw" role="group" aria-label="Photo behind the glass">
+    <button type="button" data-v="mist" aria-pressed="true">Colours only (chosen)</button>
+    <button type="button" data-v="soft" aria-pressed="false">Soft blur</button>
+    <button type="button" data-v="clear" aria-pressed="false">Clear photo</button>
+  </span></div>
+  <div class="bar" id="cbar" hidden><b>Account content</b>
+  <span class="sw" id="csw" role="group" aria-label="Account content">
+    <button type="button" data-v="new" aria-pressed="true">Improved (chosen)</button>
+    <button type="button" data-v="old" aria-pressed="false">Before</button>
+  </span></div>
+  <div class="bar" id="gbar" hidden><b>Glass boxes</b>
+  <span class="sw" id="gsw" role="group" aria-label="Glass boxes">
+    <button type="button" data-v="o" aria-pressed="false">Soft (first one)</button>
+    <button type="button" data-v="g" aria-pressed="true">Gentle (chosen)</button>
+    <button type="button" data-v="m" aria-pressed="false">Balanced</button>
+    <button type="button" data-v="b" aria-pressed="false">Bright (last one)</button>
+  </span></div>
+  <div class="bar" id="lbar" hidden><b>Background brightness</b>
+  <span class="sw" id="lsw" role="group" aria-label="Background brightness">
+    <button type="button" data-v="l" aria-pressed="false">Light (first one)</button>
+    <button type="button" data-v="m" aria-pressed="true">Medium (chosen)</button>
+    <button type="button" data-v="d" aria-pressed="false">Dark (last one)</button>
+  </span></div>
+  <div class="bar" id="mbar" hidden><b>Background movement</b>
+  <span class="sw" id="msw" role="group" aria-label="Background movement">
+    <button type="button" data-v="push" aria-pressed="true">Push, like the home hero (chosen)</button>
+    <button type="button" data-v="still" aria-pressed="false">Still (does not move)</button>
+  </span></div>
+  <div class="bar"><b>Text style</b>
+  <span class="sw" id="xsw" role="group" aria-label="Text style">
+    <button type="button" data-v="man" aria-pressed="true">Manrope (chosen)</button>
+    <button type="button" data-v="play" aria-pressed="false">Website headings</button>
+    <button type="button" data-v="pjs" aria-pressed="false">Plus Jakarta Sans</button>
+    <button type="button" data-v="pop" aria-pressed="false">Poppins</button>
+    <button type="button" data-v="out" aria-pressed="false">Outfit</button>
+    <button type="button" data-v="mar" aria-pressed="false">Marcellus titles</button>
+    <button type="button" data-v="dms" aria-pressed="false">DM Serif titles</button>
+    <button type="button" data-v="cor" aria-pressed="false">Cormorant titles</button>
+    <button type="button" data-v="fra" aria-pressed="false">Fraunces titles</button>
+    <button type="button" data-v="urb" aria-pressed="false">Urbanist</button>
+  </span></div>
+  <div id="out"></div>
+</div>
+<script>
+const P = { search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5', filt: 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M16 4v4M10 10v4M18 16v4', down: 'M6 9l6 6 6-6', right: 'M9 6l6 6-6 6', heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+  home: 'M4 11l8-7 8 7v9H4zM10 20v-6h4v6', compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15 9l-1.6 4.4L9 15l1.6-4.4L15 9z', bag: 'M7 7h10v12H7zM10 7V4h4v3M10 10v6M14 10v6M9 19v2M15 19v2', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1',
+  chat: 'M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z', menu: 'M5 7h14M5 12h14M5 17h14', share: 'M12 15V4M8 8l4-4 4 4M5 13v6h14v-6', swap: 'M7 7h12l-3-3M17 17H5l3 3', list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', users: 'M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 20v-1a4 4 0 0 0-3-3.8M15.5 4.2a3.5 3.5 0 0 1 0 6.6', card: 'M3 6h18v12H3zM3 10h18M7 15h4', id: 'M3 5h18v14H3zM8 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 16a3 3 0 0 1 6 0M14 9h4M14 13h4',
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6', star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z', tag: 'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01', help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01', shield: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z',
+  out: 'M10 4H5v16h5M15 8l4 4-4 4M19 12H9', check: 'M5 12l5 5 9-10', hash: 'M5 9h14M5 15h14M10 4l-2 16M16 4l-2 16', map: 'M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14', cog: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z' };
+const ic = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const T = [
+  { id: 'thai', c: 'Thailand', n: 5, name: 'Phuket & Krabi Island Escape', route: 'Phuket · Phi Phi · Krabi', price: '₹28,999' },
+  { id: 'japan', c: 'Japan', n: 7, name: 'Japan Cherry Blossom Trail', route: 'Tokyo · Kyoto · Osaka', price: '₹1,64,999' },
+  { id: 'maldives', c: 'Maldives', n: 4, name: 'Maldives Water Villa Retreat', route: 'Malé · South Malé Atoll', price: '₹89,999' },
+  { id: 'dubai', c: 'Dubai', n: 4, name: 'Dubai City & Desert Lights', route: 'Dubai · Abu Dhabi', price: '₹41,999' },
+  { id: 'bali', c: 'Bali', n: 6, name: 'Bali Temples & Rice Terraces', route: 'Ubud · Seminyak', price: '₹34,999' },
+  { id: 'kashmir', c: 'Kashmir', n: 6, name: 'Srinagar, Gulmarg & Pahalgam', route: 'Srinagar · Gulmarg · Pahalgam', price: '₹24,999' },
+  { id: 'viet', c: 'Vietnam', n: 6, name: 'Hanoi, Ha Long & Ninh Binh', route: 'Hanoi · Ha Long · Ninh Binh', price: '₹38,999' },
+  { id: 'sri', c: 'Sri Lanka', n: 5, name: 'Sri Lanka Hill Country by Train', route: 'Kandy · Ella · Bentota', price: '₹32,999' }
+];
+const hd = () => `<div class="hd"><img src="logo.png" alt="AsiaTripKart"><span class="cb">${ic('chat')}</span><span class="cb">${ic('menu')}</span></div>`;
+const tb = (on) => `<div class="tb">${[['home', 'Home'], ['compass', 'Explore'], ['bag', 'Trips'], ['heart', 'Wishlist'], ['user', 'Account']].map(([i, l], k) => `<span${k === on ? ' class="on"' : ''}>${ic(i)}${l}</span>`).join('')}</div>`;
+const rc = (t, o = {}) => `<div class="rc"><img src="${t.id}.jpg" alt=""><span class="hb${o.fav ? ' f' : ''}">${ic('heart')}</span><div><div class="k">${t.c} · ${t.n} nights</div><div class="nm">${t.name}</div><div class="rt">${o.sub || t.route}</div><div class="bt">${o.left || `<span class="pr">from <b>${t.price}</b></span>`}${o.btn || '<span class="go">View</span>'}</div></div></div>`;
+const gc = (t) => `<div class="gc"><img src="${t.id}.jpg" alt=""><span class="gn">${t.n} nights</span><span class="hb">${ic('heart')}</span><div><div class="k">${t.c} · ${t.n} nights</div><div class="nm">${t.name}</div><span class="pr">from <b>${t.price}</b></span></div></div>`;
+const phone = (body, on, extra = '', cls = '', st = 0) => `<div class="fit"><div class="ph ${cls}"><div class="scr"${st ? ` data-st="${st}"` : ''}>${hd()}${body}</div>${tb(on)}${extra}</div></div>`;
+const fig = (inner, title, text) => `<figure>${inner}<figcaption><b>${title}</b>${text}</figcaption></figure>`;
+const exTop = (view) => `<div class="ban"><div class="eyb">Explore</div><div class="t1">Asia <em>tour packages</em></div><p class="sub">118 trips across 21 countries</p></div><div class="pad"><div class="xt"><div class="eyb">Explore</div><div class="t1">Asia <em>tour packages</em></div><p class="sub">118 trips across 21 countries</p></div>
+  <div class="srch">${ic('search')}<span>Search a place or trip</span><i>${ic('filt')}</i></div>
+  <div class="stk"><div class="chips"><span class="chip">Destination ${ic('down')}</span><span class="chip">Trip length ${ic('down')}</span><span class="chip">Budget ${ic('down')}</span><span class="chip">Month ${ic('down')}</span></div>
+  <div class="cats"><span class="on">All trips</span><span>Honeymoon</span><span>Family</span><span>Beach</span><span>Adventure</span><span>Culture</span></div></div>
+  <div class="res"><b>118 trips</b><span>Popular first ${ic('down')}<span class="vt"><i class="${view === 'l' ? 'on' : ''}">${ic('list')}</i><i class="${view === 'g' ? 'on' : ''}">${ic('grid')}</i></span></span></div>`;
+const P2 = [['thai', 'Thailand'], ['japan', 'Japan'], ['maldives', 'Maldives'], ['dubai', 'Dubai'], ['bali', 'Bali'], ['kashmir', 'Kashmir'], ['viet', 'Vietnam'], ['sri', 'Sri Lanka']];
+const fcard = (t) => `<div class="fcard" style="background-image:url(${t.id}.jpg)"><span class="hb">${ic('heart')}</span><div class="fcap"><div class="k">${t.c} · ${t.n} nights</div><div class="nm">${t.name}</div><div class="bt"><span class="pr">from <b>${t.price}</b></span><i>${ic('right')}</i></div></div></div>`;
+const ex2 = () => `<div class="ban2"><div class="eyb">Explore</div><div class="t1">Asia <em>tour packages</em></div><p class="sub">Handpicked trips, planned around you</p><div class="gst"><span>118 trips</span><span>21 countries</span><span>from ₹24,999</span></div></div>
+  <div class="pad"><div class="srch">${ic('search')}<span>Search a place or trip</span><i>${ic('filt')}</i></div>
+  <div class="pl">${P2.map(([id, n], i) => `<span${i === 0 ? ' class="on"' : ''}><img src="${id}.jpg" alt="">${n}</span>`).join('')}</div>
+  <div class="stk"><div class="cats"><span class="on">All trips</span><span>Honeymoon</span><span>Family</span><span>Beach</span><span>Adventure</span><span>Culture</span></div></div>
+  <div class="sh2"><b>This week's <em>top picks</em></b><span>See all</span></div>
+  <div class="fc">${[T[2], T[1], T[0], T[4]].map(fcard).join('')}</div>
+  <div class="res" style="margin-top:14px"><b>All 118 trips</b><span>Popular first ${ic('down')}<span class="vt"><i class="on">${ic('list')}</i><i>${ic('grid')}</i></span></span></div>
+  <div class="list">${T.map((t) => rc(t)).join('')}</div></div>`;
+const sheet = `<div class="dim"></div><div class="sheet"><div class="sh"><b>Filters</b><span>Clear all</span></div>
+  <h5>Destination</h5><div class="wrapc"><span class="chip on">Thailand</span><span class="chip">Bali</span><span class="chip">Vietnam</span><span class="chip">Japan</span><span class="chip on">Maldives</span><span class="chip">Dubai</span><span class="chip">+15 more</span></div>
+  <h5>Trip length</h5><div class="wrapc"><span class="chip">3 to 5 nights</span><span class="chip on">6 to 8 nights</span><span class="chip">9 nights or more</span></div>
+  <h5>Budget per person</h5><div class="wrapc"><span class="chip">Under ₹30,000</span><span class="chip">₹30,000 to ₹60,000</span><span class="chip">₹60,000 to ₹1,00,000</span><span class="chip">Above ₹1,00,000</span></div>
+  <h5>Travel month</h5><div class="wrapc"><span class="chip">Dec</span><span class="chip">Jan</span><span class="chip">Feb</span><span class="chip">Mar</span><span class="chip">Apr</span><span class="chip">May</span></div>
+  <div class="big">Show 42 trips</div></div>`;
+const bkCard = `<div class="bk"><div class="im" style="background-image:url(thai.jpg)"><span class="wp">In 38 days</span></div><div class="bd">
+  <div class="k">Thailand · 5 nights</div><div class="nm">Phuket & Krabi Island Escape</div>
+  <div class="meta"><span>${ic('cal')}Thu, 14 Jan to Tue, 19 Jan 2027</span><span>${ic('users')}2 adults</span><span>${ic('hash')}Booking ATK-2612-0147</span></div>
+  <div class="stp"><span class="dn">Booked</span><span class="dn">Deposit paid</span><span>Confirmed</span><span>Travel</span></div>
+  <div class="due"><span>Balance to pay by 31 Dec</span><b>₹49,498</b></div>
+  <div class="two"><span class="big">Pay balance</span><span class="big o">View booking</span></div></div></div>`;
+const banT = (cls, eb, t, p, cd = '') => `<div class="ban3 ${cls}"><div class="gcap"><div><div class="eyb">${eb}</div><div class="t1">${t}</div><p>${p}</p></div>${cd}</div></div>`;
+const segT = (k) => `<div class="stk"><div class="seg">${['Upcoming 1', 'Past 2', 'Cancelled'].map((x, i) => `<span${i === k ? ' class="on"' : ''}>${x}</span>`).join('')}</div></div>`;
+const nextBan = banT('', 'Your next trip', 'Phuket & Krabi <em>Island Escape</em>', 'Thu, 14 Jan to Tue, 19 Jan 2027 · 2 adults', '<span class="cd"><b>38</b>days to go</span>');
+const DY = ['Arrive in Phuket', 'Phi Phi islands by boat', 'Phuket to Krabi', 'Four islands tour', 'Free day at Ao Nang', 'Fly home'];
+const tUp = () => `${nextBan}<div class="pad">${segT(0)}
+  <div class="sc"><div class="top"><span>Booking ATK-2026-000147</span><span class="pill wa">Confirming your trip</span></div>
+    <div class="stp"><span class="dn">Payment received</span><span>Hotels confirmed</span><span>Vouchers sent</span><span>Ready to travel</span></div>
+    <div class="pay"><div class="ln"><span>Paid so far</span><b>₹14,500 of ₹57,998</b></div><div class="pbar"><i></i></div><div class="ln bal"><span>Balance · pay by 31 Dec</span><b>₹43,498</b></div></div>
+    <div class="two"><span class="big">Pay balance</span><span class="big o">View booking</span></div></div>
+  <div class="qa"><span><i>${ic('map')}</i>Itinerary</span><span><i>${ic('users')}</i>Travellers</span><span><i>${ic('card')}</i>Invoice</span><span><i>${ic('chat')}</i>Help</span></div>
+  <div class="sh2"><b>Day <em>by day</em></b><span>Full plan</span></div>
+  <div class="dy">${DY.map((d, i) => `<span><small>DAY ${i + 1}</small>${d}</span>`).join('')}</div>
+  <div class="help">${ic('chat')}<span><b>Need help with this trip?</b>Message us on WhatsApp, 9 am to 9 pm.</span></div></div>`;
+const pcard = (t, when, btn) => `<div class="pc" style="background-image:url(${t.id}.jpg)"><span class="dn2">Completed</span><div class="gcap"><div><div class="k">${t.c} · ${when}</div><div class="nm">${t.name}</div></div><span class="gbtn">${btn}</span></div></div>`;
+const tPast = () => `${nextBan}<div class="pad">${segT(1)}${pcard(T[5], '20 to 26 Dec 2025', 'Write a review')}${pcard(T[3], '2 to 6 Mar 2025', 'Book again')}
+  <div class="help">${ic('card')}<span><b>Invoices for past trips</b>Open a trip to download its invoice.</span></div></div>`;
+const bSheet = `<div class="dim"></div><div class="sheet"><div class="sh"><b>Booking details<br><small>ATK-2026-000147 · Phuket & Krabi Island Escape</small></b><span>Close</span></div>
+  <h5>Travellers</h5><div class="bl"><div><b>Meera Nair</b><span>Adult</span></div><div><b>Arjun Nair</b><span>Adult</span></div></div>
+  <h5>Price</h5><div class="bl"><div><span>2 adults × ₹28,999</span><b>₹57,998</b></div><div><span>Paid on 6 Dec · UPI</span><b>− ₹14,500</b></div><div class="tt"><span>Balance · pay by 31 Dec</span><b>₹43,498</b></div></div>
+  <h5>Papers</h5><div class="pp"><span>${ic('card')}<span>Invoice<small>Download</small></span></span><span>${ic('tag')}<span>Voucher<small>After confirmation</small></span></span></div>
+  <div class="big fw">Pay balance ₹43,498</div><span class="cx">Ask to cancel this booking</span></div>`;
+const ideas = `<div class="sh2"><b>Ideas for your <em>first trip</em></b><span>See all</span></div><div class="fc">${[T[2], T[0], T[4], T[1]].map(fcard).join('')}</div>`;
+const tEmpty = () => `${banT('el', 'My trips', 'No trips <em>yet</em>', 'When you book a trip, it appears here with your dates, payments and vouchers.')}<div class="pad"><div class="two" style="margin-top:-22px;position:relative;z-index:2"><span class="big">Explore trips</span><span class="big o">Plan a custom trip</span></div>${ideas}</div>`;
+const tOut = () => `${banT('el', 'My trips', 'Log in to see <em>your trips</em>', 'Your bookings, payments and vouchers are kept safely in your account.')}<div class="pad"><div class="big d" style="margin-top:-22px;position:relative;z-index:2">Log in with email</div><p style="margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--mut)">No password. We send a 6-number code.</p>
+  <div class="why"><span>${ic('cal')}Your dates and payments in one place</span><span>${ic('card')}Invoice and vouchers to download</span><span>${ic('chat')}Help on WhatsApp for every trip</span></div></div>`;
+const WL = [T[2], T[0], T[1], T[4]];
+const wcard = (t, m) => `<div class="wc${m === 2 ? ' sel' : ''}" style="background-image:url(${t.id}.jpg)">${m ? `<span class="ck${m === 2 ? ' on' : ''}">${ic('check')}</span>` : ''}<span class="hb f">${ic('heart')}</span><div class="fcap"><div class="k">${t.c} · ${t.n} nights</div><div class="nm">${t.name}</div><div class="bt"><span class="pr">from <b>${t.price}</b></span></div></div></div>`;
+const wBan = (t, p) => `<div class="ban3 mv"><div class="gcap"><div><div class="eyb">Wishlist</div><div class="t1">${t}</div><p>${p}</p></div><span class="cd">${ic('heart')}<b style="font-size:17px">4</b></span></div></div>`;
+const wTools = (k) => `<div class="stk"><div class="wt"><span>Recently saved ${ic('down')}</span><span${k ? ' class="on"' : ''}>${ic('swap')}Compare</span><span>${ic('share')}Share</span></div></div>`;
+const wGlass = (m) => `${wBan('Saved <em>trips</em>', '4 trips saved · from ₹28,999')}<div class="pad">${wTools(m)}<div class="wg">${WL.map((t, i) => wcard(t, m ? (i < 2 ? 2 : 1) : 0)).join('')}</div>
+  <div class="qg"><div class="gcap"><b>Like these trips?</b><p>Get one free quote for all four, with dates and prices for your group.</p><div class="big">Get a free quote</div></div></div>
+  <p class="tip">Tap a heart to remove a trip.</p></div>`;
+const cmpCol = (t) => `<div><img src="${t.id}.jpg" alt=""><div class="nm">${t.name}</div><dl><dt>Trip length</dt><dd>${t.n} nights</dd><dt>Places</dt><dd>${t.route}</dd><dt>Price from</dt><dd class="p">${t.price}</dd></dl><span class="go">View trip</span></div>`;
+const cSheet = `<div class="dim"></div><div class="sheet"><div class="sh"><b>Compare trips</b><span>Close</span></div><div class="cmp">${cmpCol(T[2])}${cmpCol(T[0])}</div><div class="big o" style="margin-top:14px">Get a quote for both</div></div>`;
+const wEmptyG = () => `<div class="ban3 el"><div class="gcap"><div><div class="eyb">Wishlist</div><div class="t1">Save trips <em>you like</em></div><p>Tap the heart on any trip and it will wait for you here.</p></div></div></div><div class="pad"><div class="big" style="margin-top:-22px;position:relative;z-index:2">Explore trips</div><div class="sh2"><b>Popular <em>right now</em></b><span>See all</span></div><div class="fc">${[T[2], T[0], T[4], T[1]].map(fcard).join('')}</div></div>`;
+const wk = (t, m) => `<div class="wk${m === 2 ? ' sel' : ''}"><img src="${t.id}.jpg" alt="">${m ? `<span class="ck${m === 2 ? ' on' : ''}">${ic('check')}</span>` : `<span class="ng">${t.n} nights</span>`}<span class="hb f">${ic('heart')}</span><div><div class="k">${t.c}${m ? ` · ${t.n} nights` : ''}</div><div class="nm">${t.name}</div><div class="rt">${t.route}</div><div class="bt"><span class="pr">from <b>${t.price}</b></span><span class="go">View trip</span></div></div></div>`;
+const wClean = (m) => `<div class="pad"><div class="wh"><div><div class="eyb">Wishlist</div><div class="t1">Saved <em>trips</em></div><p class="sub">4 trips saved</p></div><span class="cb">${ic('share')}</span></div>
+  <div class="wbr"><span>Recently saved ${ic('down')}</span><span class="chip${m ? ' on' : ''}">${ic('swap')}Compare</span></div>
+  <div class="list">${WL.map((t, i) => wk(t, m ? (i < 2 ? 2 : 1) : 0)).join('')}</div>
+  <div class="qn"><b>Like these trips?</b><span>Get one free quote for all four, with dates and prices for your group.</span><div class="big">Get a free quote</div></div>
+  <p class="tip">Tap a heart to remove a trip.</p></div>`;
+const wEmptyC = () => `<div class="empty" style="padding-top:44px"><div class="ci">${ic('heart')}</div><h3>Save trips <em>you like</em></h3><p>Tap the heart on any trip and it will wait for you here.</p><div class="big">Explore trips</div></div><div class="pad"><div class="sh2"><b>Popular <em>right now</em></b><span>See all</span></div><div class="grid">${[T[2], T[0], T[4], T[1]].map(gc).join('')}</div></div>`;
+const aList = `<div class="sh2"><b>My <em>account</em></b></div><div class="lg"><div class="li">${ic('user')}<span>Personal details</span>${ic('right')}</div><div class="li">${ic('mail')}<span>My enquiries</span><small>1 open</small>${ic('right')}</div><div class="li">${ic('star')}<span>My reviews</span>${ic('right')}</div><div class="li">${ic('shield')}<span>Login and security</span>${ic('right')}</div></div>`;
+const hList = `<div class="lg"><div class="li">${ic('tag')}<span>Offers for you</span>${ic('right')}</div><div class="li">${ic('map')}<span>Plan a custom trip</span>${ic('right')}</div><div class="li">${ic('chat')}<span>Help on WhatsApp</span>${ic('right')}</div><div class="li">${ic('help')}<span>Questions and policies</span>${ic('right')}</div></div>`;
+const aIn = () => `<div class="ban3 vn"><div class="gcap pf"><div class="me"><span class="av">MN</span><span><b>Meera Nair</b><small>meera@example.com</small></span><span class="ed">Edit</span></div>
+    <div class="pst"><span><b>1</b>Upcoming trip</span><span><b>4</b>Saved trips</span><span><b>2</b>Travellers</span></div></div></div>
+  <div class="pad"><div class="nx"><img src="thai.jpg" alt=""><span><em>Next trip · in 38 days</em><b>Phuket & Krabi Island Escape</b><small>Balance ₹43,498 · pay by 31 Dec</small></span><span class="go">Open</span></div>
+  <div class="qa"><span><i>${ic('bag')}<em>1</em></i>My trips</span><span><i>${ic('heart')}<em>4</em></i>Wishlist</span><span><i>${ic('card')}</i>Payments</span><span><i>${ic('id')}</i>Travellers</span></div>
+  ${aList}<div class="sh2"><b>Offers <em>and help</em></b></div>${hList}
+  <div class="lg" style="margin-top:14px"><div class="li red">${ic('out')}<span>Log out</span></div></div></div>`;
+const pSheet = `<div class="dim"></div><div class="sheet"><div class="sh"><b>Personal details</b><span>Close</span></div>
+  <div class="fd"><label>Full name</label><div>Meera Nair</div></div>
+  <div class="fd2"><div class="fd"><label>Mobile</label><div>+91 90000 00000</div></div><div class="fd"><label>City</label><div>Kochi</div></div></div>
+  <div class="fd lk"><label>Email</label><div>meera@example.com<small>Used to log in</small></div></div>
+  <div class="big" style="margin-top:16px">Save changes</div></div>`;
+const aOut = () => `<div class="ban3 vn"><div class="gcap pf"><div class="eyb">Account</div><div class="t1">Welcome to <em>AsiaTripKart</em></div><p>Log in to keep everything in one place.</p>
+    <div class="pben"><span>${ic('check')}Your bookings, payments and vouchers</span><span>${ic('check')}Your saved trips on every device</span><span>${ic('check')}Faster booking with saved travellers</span></div></div></div>
+  <div class="pad"><div class="big d" style="margin-top:-24px;position:relative;z-index:2">Log in with email</div><p class="tip">No password. We send a 6-number code.</p>
+  <div class="sh2"><b>Without <em>logging in</em></b></div>${hList}</div>`;
+const qaA = `<div class="qa"><span><i>${ic('bag')}<em>1</em></i>My trips</span><span><i>${ic('heart')}<em>4</em></i>Wishlist</span><span><i>${ic('card')}</i>Payments</span><span><i>${ic('id')}</i>Travellers</span></div>`;
+const restA = `${qaA}${aList}<div class="sh2"><b>Offers <em>and help</em></b></div>${hList}<div class="lg" style="margin-top:14px"><div class="li red">${ic('out')}<span>Log out</span></div></div>`;
+const aNv = () => `<div class="pad"><div class="nv"><div class="me"><span class="av">MN</span><span><b>Meera Nair</b><small>meera@example.com</small></span><span class="ed">Edit</span></div>
+    <div class="pst"><span><b>1</b>Upcoming trip</span><span><b>4</b>Saved trips</span><span><b>2</b>Travellers</span></div></div>
+  <div class="nx"><img src="thai.jpg" alt=""><span><em>Next trip · in 38 days</em><b>Phuket & Krabi Island Escape</b><small>Balance ₹43,498 · pay by 31 Dec</small></span><span class="go">Open</span></div>${restA}</div>`;
+const aNvOut = () => `<div class="pad"><div class="nv"><div class="eyb">Account</div><div class="t1">Welcome to <em>AsiaTripKart</em></div><p>Log in to keep everything in one place.</p>
+    <div class="pben"><span>${ic('check')}Your bookings, payments and vouchers</span><span>${ic('check')}Your saved trips on every device</span><span>${ic('check')}Faster booking with saved travellers</span></div><div class="big">Log in with email</div></div>
+  <p class="tip">No password. We send a 6-number code.</p><div class="sh2"><b>Without <em>logging in</em></b></div>${hList}</div>`;
+const aCt = () => `<div class="pad"><div class="cp"><span class="av">MN</span><b>Meera Nair</b><small>meera@example.com</small><br><span class="edo">Edit details</span></div>
+  <div class="stw"><span><b>1</b>Upcoming trip</span><span><b>4</b>Saved trips</span><span><b>2</b>Travellers</span></div>
+  <div class="pc" style="background-image:url(tripb.jpg)"><span class="dn2">In 38 days</span><div class="gcap"><div><div class="k">Next trip · balance ₹43,498</div><div class="nm">Phuket & Krabi Island Escape</div></div><span class="gbtn">Open</span></div></div>${restA}</div>`;
+const aCtOut = () => `<div class="empty" style="padding-top:34px"><div class="ci">${ic('user')}</div><h3>Welcome to <em>AsiaTripKart</em></h3><p>Log in to keep everything in one place.</p>
+    <div class="wb"><span>${ic('check')}Your bookings, payments and vouchers</span><span>${ic('check')}Your saved trips on every device</span><span>${ic('check')}Faster booking with saved travellers</span></div>
+    <div class="big d" style="width:auto">Log in with email</div><p class="tip" style="max-width:none">No password. We send a 6-number code.</p></div><div class="pad" style="padding-top:0"><div class="sh2"><b>Without <em>logging in</em></b></div>${hList}</div>`;
+const li = (i, t, sm = '', c = '') => `<div class="li"${c ? ` style="--c:${c}"` : ''}>${ic(i)}<span>${t}</span>${sm ? `<small>${sm}</small>` : ''}${ic('right')}</div>`;
+const nxRow = `<div class="nx"><img src="thai.jpg" alt=""><span><em>Next trip · in 38 days</em><b>Phuket & Krabi Island Escape</b><small>Balance ₹43,498 · pay by 31 Dec</small></span><span class="go">Open</span></div>`;
+const aC = () => `<div class="pad"><div class="bigt">Account</div>
+  <div class="prow"><span class="av">MN</span><span><b>Meera Nair</b><small>meera@example.com</small><small>Personal details, login and security</small></span>${ic('right')}</div>
+  <div class="lg">${li('bag', 'My trips', '1 upcoming', '#052943')}${li('heart', 'Wishlist', '4 saved', '#D9620C')}${li('card', 'Payments and receipts', '', '#0F6B5C')}${li('id', 'Saved travellers', '2', '#B7791F')}</div>
+  <div class="lg">${li('mail', 'My enquiries', '1 open', '#2F6FB5')}${li('star', 'My reviews', '', '#FCB213')}${li('tag', 'Offers for you', '', '#D9620C')}</div>
+  <div class="lg">${li('map', 'Plan a custom trip', '', '#0F6B5C')}${li('chat', 'Help on WhatsApp', '', '#1FA855')}${li('help', 'Questions and policies', '', '#6B7280')}</div>
+  <div class="lo">Log out</div></div>`;
+const aD = () => `<div class="pad" style="padding-top:16px"><div class="gk"><div class="me"><span class="av">MN</span><span><b>Meera Nair</b><small>meera@example.com</small></span><span class="ed">Edit</span></div>
+    <div class="pst"><span><b>1</b>Upcoming trip</span><span><b>4</b>Saved trips</span><span><b>2</b>Travellers</span></div></div>
+  <div style="margin-top:12px">${nxRow.replace('class="nx"', 'class="nx" style="margin-top:0"')}</div>${qaA}${aList}<div class="sh2"><b>Offers <em>and help</em></b></div>${hList}
+  <div class="lg" style="margin-top:14px"><div class="li red">${ic('out')}<span>Log out</span></div></div></div>`;
+const aE = () => `<div class="pad"><div class="hl"><div><div class="eyb">My account</div><div class="t1">Hello, <em>Meera</em></div><p class="sub">meera@example.com</p></div><span class="av">MN</span></div>
+  <div class="bento"><div class="pc" style="background-image:url(tripb.jpg)"><span class="dn2">In 38 days</span><div class="gcap"><div><div class="k">My trips · 1 upcoming</div><div class="nm">Phuket & Krabi Island Escape</div></div><span class="gbtn">Open</span></div></div>
+    <div class="bt2"><div class="tt"><span class="stk3"><img src="maldives.jpg" alt=""><img src="thai.jpg" alt=""><img src="japan.jpg" alt=""></span><em>4</em></div><div><b>Wishlist</b><small>Saved trips</small></div></div>
+    <div class="bt2">${ic('card')}<div><b>Payments</b><small>Receipts and refunds</small></div></div>
+    <div class="bt2"><div class="tt">${ic('id')}<em>2</em></div><div><b>Travellers</b><small>Saved for faster booking</small></div></div>
+    <div class="bt2"><div class="tt">${ic('mail')}<em>1</em></div><div><b>Enquiries</b><small>One open</small></div></div></div>
+  <div class="sh2"><b>More</b></div><div class="lg">${li('user', 'Personal details')}${li('star', 'My reviews')}${li('shield', 'Login and security')}${li('tag', 'Offers for you')}${li('chat', 'Help on WhatsApp')}${li('help', 'Questions and policies')}</div>
+  <div class="lg" style="margin-top:14px"><div class="li red">${ic('out')}<span>Log out</span></div></div></div>`;
+const aF = () => `<div class="pad"><div class="tp"><div class="th"><img src="logo.png" alt="AsiaTripKart"><div class="eyb">Traveller pass</div></div>
+    <div class="me"><span class="av">MN</span><span><b>Meera Nair</b><small>meera@example.com</small></span><span class="edo2">Edit</span></div>
+    <div class="cut"></div><div class="tpb"><span>Next trip<b>14 Jan</b></span><span>Upcoming<b>1</b></span><span>Saved<b>4</b></span><span>Travellers<b>2</b></span></div></div>
+  ${nxRow}${restA}</div>`;
+const hbg = (o) => `<div class="hbg" data-cur="${o}">${[1, 2, 3, 4, 5, 6].map((n, i) => `<i${i === o ? ' class="on"' : ''} style="background-image:url(h${n}.jpg)"></i>`).join('')}</div>`;
+const phoneH = (body, o, extra = '', st = 0) => `<div class="fit"><div class="ph gl hg">${hbg(o)}<div class="scr"${st ? ` data-st="${st}"` : ''}>${hd()}${body}</div>${tb(4)}${extra}</div></div>`;
+const gList = (h, rows) => `<div class="lg"><div class="lh">${h}</div>${rows}</div>`;
+const gA = li('user', 'Personal details') + li('mail', 'My enquiries', '1 open') + li('star', 'My reviews') + li('shield', 'Login and security');
+const gH = li('tag', 'Offers for you') + li('map', 'Plan a custom trip') + li('chat', 'Help on WhatsApp') + li('help', 'Questions and policies');
+const aG = () => `<div class="pad" style="padding-top:16px"><div class="gk"><div class="me"><span class="av">MN</span><span><b>Meera Nair</b><small>meera@example.com</small></span><span class="ed">Edit</span></div>
+    <div class="pst"><span><b>1</b>Upcoming trip</span><span><b>4</b>Saved trips</span><span><b>2</b>Travellers</span></div></div>
+  <div style="margin-top:12px">${nxRow.replace('class="nx"', 'class="nx" style="margin-top:0"')}</div>${qaA}${gList('My account', gA)}${gList('Offers and help', gH)}
+  <div class="lg"><div class="li red">${ic('out')}<span>Log out</span></div></div></div>`;
+const aGOut = () => `<div class="pad" style="padding-top:16px"><div class="gk"><div class="eyb">Account</div><div class="t1">Welcome to <em>AsiaTripKart</em></div><p>Log in to keep everything in one place.</p>
+    <div class="pben"><span>${ic('check')}Your bookings, payments and vouchers</span><span>${ic('check')}Your saved trips on every device</span><span>${ic('check')}Faster booking with saved travellers</span></div>
+    <div class="big d">Log in with email</div><p class="tip">No password. We send a 6-number code.</p></div>${gList('Without logging in', gH)}</div>`;
+const TN = { n: ['#E3EAF1', '#052943'], o: ['#FDE7D6', '#C2540A'], g: ['#DDF0EB', '#0F6B5C'], a: ['#FFF0C7', '#8A5A00'], b: ['#E1ECF9', '#2F6FB5'] };
+const tv = (k) => `style="--t:${TN[k][0]};--c:${TN[k][1]}"`;
+const li2 = (i, t, k, sm = '') => `<div class="li" ${tv(k)}>${ic(i)}<span>${t}</span>${sm ? `<small>${sm}</small>` : ''}${ic('right')}</div>`;
+const aG2 = () => `<div class="pad" style="padding-top:16px"><div class="gk"><div class="me"><span class="av av2">MN</span><span><b>Meera Nair</b><small>meera@example.com</small><br><span class="vf">${ic('check')}Email verified</span></span><span class="ed">Edit</span></div>
+    <div class="st3"><span>${ic('bag')}<b>1</b>Upcoming trip</span><span>${ic('heart')}<b>4</b>Saved trips</span><span>${ic('users')}<b>2</b>Travellers</span></div></div>
+  <div class="gk nt"><div class="r"><img src="thai.jpg" alt=""><span><em>Next trip · in 38 days</em><b>Phuket & Krabi Island Escape</b><small>14 to 19 Jan 2027 · 2 adults</small></span></div>
+    <div class="pbar"><i></i></div><div class="npl"><span>Paid <b>₹14,500</b> of ₹57,998</span><span>Balance by 31 Dec</span></div>
+    <div class="two"><span class="big">Pay balance ₹43,498</span><span class="big o">Open trip</span></div></div>
+  <div class="qa tn"><span><i ${tv('n')}>${ic('bag')}<em>1</em></i>My trips</span><span><i ${tv('o')}>${ic('heart')}<em>4</em></i>Wishlist</span><span><i ${tv('g')}>${ic('card')}</i>Payments</span><span><i ${tv('a')}>${ic('id')}</i>Travellers</span></div>
+  <div class="lg tl"><div class="lh">My account</div>${li2('user', 'Personal details', 'n')}${li2('mail', 'My enquiries', 'b', '1 open')}${li2('star', 'My reviews', 'a')}${li2('shield', 'Login and security', 'g')}</div>
+  <div class="lg tl"><div class="lh">Offers and help</div>${li2('tag', 'Offers for you', 'o')}${li2('map', 'Plan a custom trip', 'g')}${li2('chat', 'Help on WhatsApp', 'g')}${li2('help', 'Questions and policies', 'n')}</div>
+  <div class="lo2">${ic('out')}Log out</div></div>`;
+const S = {
+  explore: () => exd === 'd2' ? `<div class="row">
+    ${fig(phone(ex2(), 1, '', 'ex e2'), 'Design 2 · top of the page', 'A taller photo with glass labels, the glass search bar, round place photos, and large top-pick cards with a glass caption.')}
+    ${fig(phone(ex2(), 1, '', 'ex e2', 690), 'Design 2 · scrolled down', 'The glass category bar stays on top while the trips pass behind it. Below the top picks is the same small trip list as design 1.')}
+    ${fig(phone(ex2(), 1, sheet, 'ex e2'), 'Design 2 · filters', 'The same frosted glass filter sheet.')}
+  </div>` : `<div class="row">
+    ${fig(phone(exTop('l') + `<div class="list">${T.map((t) => rc(t)).join('')}</div></div>`, 1, '', 'ex'), 'Explore · list (my pick)', 'A photo on top with the title, a glass search bar on its edge, and small cards. Scroll the phone: the glass filter bar stays on top and the trips blur behind it.')}
+    ${fig(phone(exTop('g') + `<div class="grid">${T.map(gc).join('')}</div></div>`, 1, '', 'ex'), 'Explore · two columns', 'The same page with small photo cards. The heart and the nights label on each photo are glass too.')}
+    ${fig(phone(exTop('l') + `<div class="list">${T.slice(0, 4).map((t) => rc(t)).join('')}</div></div>`, 1, sheet, 'ex'), 'Explore · filters', 'The round button in the search bar opens all filters in one frosted glass sheet, with the page showing softly behind it.')}
+  </div>`,
+  trips: () => trd === 'd2' ? `<div class="row">
+    ${fig(phone(tUp(), 2, '', 't2'), 'Design 2 · upcoming trip', 'The trip photo on top with a glass label and the days left. Below: the four steps, what is paid, and one button for the balance. Scroll the phone to see the rest.')}
+    ${fig(phone(tPast(), 2, '', 't2', 96), 'Design 2 · past trips', 'The glass bar stays on top while the photo passes behind it. Past trips are photo cards with a glass caption and one button.')}
+    ${fig(phone(tUp(), 2, bSheet, 't2'), 'Design 2 · booking details', '"View booking" opens a frosted glass sheet: travellers, price, invoice and voucher.')}
+    ${fig(phone(tEmpty(), 2, '', 't2'), 'Design 2 · nothing booked', 'A calm page with two clear next steps and a few trip ideas.')}
+    ${fig(phone(tOut(), 2, '', 't2'), 'Design 2 · not logged in', 'Opens the login page, then comes back here.')}
+  </div>` : `<div class="row">
+    ${fig(phone(`<div class="pad"><div class="eyb">My trips</div><div class="t1">Your <em>trips</em></div><div class="seg"><span class="on">Upcoming 1</span><span>Past 2</span><span>Cancelled</span></div>${bkCard}
+      <div class="help">${ic('chat')}<span><b>Need help with this trip?</b>Message us on WhatsApp, 9 am to 9 pm.</span></div>
+      <div class="h2">Past trips</div><div class="list">${rc(T[5], { sub: '20 to 26 Dec 2025 · 3 travellers', left: '<span class="pill gr">Completed</span>', btn: '<span class="go o">Write a review</span>' })}${rc(T[3], { sub: '2 to 6 Mar 2025 · 2 travellers', left: '<span class="pill gr">Completed</span>', btn: '<span class="go o">Book again</span>' })}</div></div>`, 2), 'Trips · with bookings', 'The next trip on top with its dates, the four steps and the one thing to do now. Past trips below.')}
+    ${fig(phone(`<div class="empty"><div class="ci">${ic('bag')}</div><h3>No trips <em>yet</em></h3><p>When you book a trip, it appears here with your dates, payments and vouchers.</p><div class="big">Explore trips</div><div class="big o" style="width:220px;margin:8px auto 0">Plan a custom trip</div></div>`, 2), 'Trips · nothing booked', 'A calm empty page with one clear next step.')}
+    ${fig(phone(`<div class="empty"><div class="ci">${ic('user')}</div><h3>Log in to see <em>your trips</em></h3><p>Your bookings, payments and vouchers are kept safely in your account.</p><div class="big d">Log in with email</div><p style="margin-top:12px;font-size:12.5px">No password. We send a 6-number code.</p></div>`, 2), 'Trips · not logged in', 'Opens the login page, then comes back here.')}
+  </div>`,
+  wish: () => wld === 'g' ? `<div class="row">
+    ${fig(phone(wGlass(0), 3, '', 'w2'), 'A · Glass · saved trips', 'A photo on top with a glass label, a glass bar for sort, compare and share, and photo cards with a glass caption. Scroll the phone to see the quote card.')}
+    ${fig(phone(wGlass(1), 3, '<div class="cbar">2 trips chosen<span>Compare now</span></div>', 'w2', 96), 'A · Glass · choose to compare', 'Tap "Compare", tick two trips, and a glass bar appears above the task bar.')}
+    ${fig(phone(wGlass(1), 3, cSheet, 'w2'), 'A · Glass · compare', 'Two trips side by side in a frosted glass sheet.')}
+    ${fig(phone(wEmptyG(), 3, '', 'w2'), 'A · Glass · empty', 'One line, one button, and popular trips.')}
+  </div>` : wld === 'c' ? `<div class="row">
+    ${fig(phone(wClean(0), 3), 'B · Without glass · saved trips', 'A clean cream page with white photo cards. Sort and compare sit in one small row, share is the round button on top.')}
+    ${fig(phone(wClean(1), 3, '<div class="cbar">2 trips chosen<span>Compare now</span></div>', 'w3'), 'B · Without glass · choose to compare', 'Tick two trips and a solid bar appears above the task bar.')}
+    ${fig(phone(wClean(1), 3, cSheet, 'w3'), 'B · Without glass · compare', 'The same comparison in a plain white sheet.')}
+    ${fig(phone(wEmptyC(), 3), 'B · Without glass · empty', 'One line, one button, and popular trips as small cards.')}
+  </div>` : `<div class="row">
+    ${fig(phone(`<div class="pad"><div class="eyb">Wishlist</div><div class="t1">Saved <em>trips</em></div><p class="sub">4 trips saved on this phone</p>
+      <div class="tools"><span class="chip">Recently saved ${ic('down')}</span><span class="chip">${ic('swap')}Compare</span><span class="chip">${ic('share')}Share</span></div>
+      <div class="list" style="margin-top:12px">${[T[2], T[0], T[1], T[4]].map((t) => rc(t, { fav: 1, btn: '<span class="go">View trip</span>' })).join('')}</div>
+      <p class="tip">Swipe a trip to the left to remove it.</p>
+      <div class="quote"><b>Like these trips?</b><span>Get one free quote for all four, with dates and prices for your group.</span><div class="big">Get a free quote</div></div></div>`, 3), 'Wishlist · with saved trips', 'The same small cards as Explore, with a filled heart. Sort, compare and share stay, as small buttons.')}
+    ${fig(phone(`<div class="empty"><div class="ci">${ic('heart')}</div><h3>Save trips <em>you like</em></h3><p>Tap the heart on any trip and it will wait for you here.</p><div class="big">Explore trips</div></div><div class="pad"><div class="h2" style="text-align:center">Popular places</div><div class="wrapc" style="justify-content:center"><span class="chip">Thailand</span><span class="chip">Bali</span><span class="chip">Vietnam</span><span class="chip">Japan</span><span class="chip">Maldives</span><span class="chip">Dubai</span></div></div>`, 3), 'Wishlist · empty', 'One line, one button, and the popular places.')}
+  </div>`,
+  acct: () => acd === 'hero' ? `<div class="row">
+    ${fig(phoneH(acv === 'new' ? aG2() : aG(), 0), 'G · logged in', acv === 'new' ? 'Improved: a ring around the initials, an "Email verified" tick, three small number tiles, and a fuller next-trip card with what is paid and one button to pay the balance.' : 'The home hero photos sit far behind the page, so only their soft colours show through the glass. Every few seconds the next colours push in from the right, the same movement as the home hero.')}
+    ${fig(phoneH(acv === 'new' ? aG2() : aG(), 3, '', acv === 'new' ? 376 : 300), 'G · scrolled down', acv === 'new' ? 'Improved: each shortcut and list row has its own soft colour, and Log out is a small glass button.' : 'The lists are glass too, with the same soft colours behind them.')}
+    ${fig(phoneH(acv === 'new' ? aG2() : aG(), 2, pSheet), 'G · personal details', '"Edit" opens a frosted glass sheet over the same soft colours.')}
+    ${fig(phoneH(aGOut(), 4), 'G · not logged in', 'The same glass card says what the account gives, with the login button inside it.')}
+  </div>
+  <div class="note"><b>How it works on the real site</b>When someone taps Account, the page takes its colours from the hero photo they were looking at, and the next colours push in from the right every few seconds, with the same push movement and speed as the home hero. The photos themselves are not visible, and the hero text and search bar are not shown.</div>` : acd === 'more' ? `<div class="row">
+    ${fig(phone(aC(), 4, '', 'a3 ios'), 'C · iPhone settings style', 'A big "Account" title, one profile row, then short grouped lists with small coloured icons, like the Settings app on an iPhone.')}
+    ${fig(phone(aD(), 4, '', 'gl'), 'D · Glass on soft colours', 'No photo. A soft wash of your brand colours behind frosted glass cards, shortcuts and lists.')}
+    ${fig(phone(aE(), 4, '', 'a2 a3'), 'E · Hello tiles', 'A greeting in the home page heading style, then tiles: the next trip as a photo, and small tiles for wishlist, payments, travellers and enquiries.')}
+    ${fig(phone(aF(), 4, '', 'a2 a3'), 'F · Traveller pass', 'A card like a boarding pass with your logo, the name and four numbers, then the next trip, shortcuts and lists.')}
+  </div>` : acd === 'nv' ? `<div class="row">
+    ${fig(phone(aNv(), 4, '', 'a2 a3'), 'A · Navy card · logged in', 'No photo on top. One navy card with the name, email and three numbers, then the next trip and four round shortcuts.')}
+    ${fig(phone(aNv(), 4, '', 'a2 a3', 330), 'A · Navy card · scrolled down', 'Short, tidy lists with round icons. Log out is last.')}
+    ${fig(phone(aNv(), 4, pSheet, 'a2 a3'), 'A · Navy card · personal details', '"Edit" opens a frosted glass sheet. The login email cannot be changed here.')}
+    ${fig(phone(aNvOut(), 4, '', 'a2 a3'), 'A · Navy card · not logged in', 'The same navy card says what the account gives, with the login button inside it.')}
+  </div>` : acd === 'ct' ? `<div class="row">
+    ${fig(phone(aCt(), 4, '', 'a2 a3'), 'B · Clean centred · logged in', 'No photo on top. The initials, name and email in the centre on the cream page, three numbers, then the next trip as one photo card.')}
+    ${fig(phone(aCt(), 4, '', 'a2 a3', 470), 'B · Clean centred · scrolled down', 'The same short lists with round icons.')}
+    ${fig(phone(aCt(), 4, pSheet, 'a2 a3'), 'B · Clean centred · personal details', 'The same frosted glass sheet.')}
+    ${fig(phone(aCtOut(), 4, '', 'a2 a3'), 'B · Clean centred · not logged in', 'A calm welcome, what the account gives, and one login button.')}
+  </div>` : acd === 'd2' ? `<div class="row">
+    ${fig(phone(aIn(), 4, '', 'a2'), 'Design 2 · logged in', 'A photo on top with a glass card: name, email and three numbers. The next trip sits on the edge in glass, then four round shortcuts.')}
+    ${fig(phone(aIn(), 4, '', 'a2', 400), 'Design 2 · scrolled down', 'Short, tidy lists with round icons. Everything a customer has is one tap away. Log out is last.')}
+    ${fig(phone(aIn(), 4, pSheet, 'a2'), 'Design 2 · personal details', '"Edit" opens a frosted glass sheet. The login email is shown but cannot be changed here.')}
+    ${fig(phone(aOut(), 4, '', 'a2'), 'Design 2 · not logged in', 'Says what the account gives, one login button, and the things that work without logging in.')}
+  </div>` : `<div class="row">
+    ${fig(phone(`<div class="pad"><div class="me"><span class="av">MN</span><span><b>Meera Nair</b><small>meera@example.com</small></span><a>Edit</a></div>
+      <div class="q4"><div class="q">${ic('bag')}<b>My trips</b><small>1 upcoming</small></div><div class="q">${ic('heart')}<b>Wishlist</b><small>4 saved</small></div><div class="q">${ic('card')}<b>Payments</b><small>Receipts and refunds</small></div><div class="q">${ic('id')}<b>Travellers</b><small>2 saved</small></div></div>
+      <div class="nx"><img src="thai.jpg" alt=""><span><b>Phuket & Krabi Island Escape</b><small>In 38 days · balance ₹49,498</small></span><span class="go">Open</span></div>
+      <div class="h2">My account</div><div class="lg"><div class="li">${ic('user')}<span>Personal details</span>${ic('right')}</div><div class="li">${ic('mail')}<span>My enquiries</span><small>1 open</small>${ic('right')}</div><div class="li">${ic('star')}<span>My reviews</span>${ic('right')}</div><div class="li">${ic('shield')}<span>Login and security</span>${ic('right')}</div></div>
+      <div class="h2">Offers and help</div><div class="lg"><div class="li">${ic('tag')}<span>Offers for you</span>${ic('right')}</div><div class="li">${ic('map')}<span>Plan a custom trip</span>${ic('right')}</div><div class="li">${ic('chat')}<span>Help on WhatsApp</span>${ic('right')}</div><div class="li">${ic('help')}<span>Questions and policies</span>${ic('right')}</div></div>
+      <div class="lg" style="margin-top:14px"><div class="li red">${ic('out')}<span>Log out</span></div></div></div>`, 4), 'Account · logged in', 'Name on top, four big shortcuts, the next trip, then short lists. Everything a customer has is one tap away.')}
+    ${fig(phone(`<div class="pad" style="padding-top:26px"><div class="t1">Welcome to <em>AsiaTripKart</em></div><p class="sub" style="font-size:13.5px">Log in to keep everything in one place.</p>
+      <ul class="ben"><li>${ic('check')}Your bookings, payments and vouchers</li><li>${ic('check')}Your saved trips on every device</li><li>${ic('check')}Faster booking with saved travellers</li></ul>
+      <div class="big d">Log in with email</div><p class="tip">No password. We send a 6-number code.</p>
+      <div class="h2">Without logging in</div><div class="lg"><div class="li">${ic('tag')}<span>Offers for you</span>${ic('right')}</div><div class="li">${ic('map')}<span>Plan a custom trip</span>${ic('right')}</div><div class="li">${ic('chat')}<span>Help on WhatsApp</span>${ic('right')}</div><div class="li">${ic('help')}<span>Questions and policies</span>${ic('right')}</div></div></div>`, 4), 'Account · not logged in', 'Says what the account gives, one login button, and the things that work without logging in.')}
+  </div>`,
+  flow: () => { const keep = dkl; dkl = 'f'; const h = S.desk(); dkl = keep;
+    let fr = h.slice(h.indexOf('<div class="dfit"'), h.indexOf('<ol class="fxn">'));
+    const s1 = `<div class="ls1"><label class="lgi">${ic('mail')}<input type="email" class="lgmail" placeholder="Email address" autocomplete="off" aria-label="Email address"><span class="okm">${ic('check')}</span></label><p class="lgfix"></p><span class="lgbtn" data-ls="2">SEND CODE ${ic('right')}</span><br><span class="lgq">${ic('shield')}No password. We email you a 6-number code.</span><p class="lgn">New here? Your first login creates your account.</p></div>`;
+    const s2 = `<div class="ls2"><span class="lgq bad lsw">${ic('help')}That code is not right. 4 tries left.</span><p class="lgh">Enter your code</p><p class="lgp">We sent 6 numbers to <b>meera@gmail.com</b></p><div class="lgc"><i>4</i><i>1</i><i>9</i><i class="cur"></i><i></i><i></i></div><span class="lgbtn" data-ls="3">VERIFY</span><p class="lgn"><span class="lgr"></span>Send again in 0:28 · <u data-ls="1">Use a different email</u></p></div>`;
+    const box = `<div class="lgb"><img src="logo-white.png" alt="AsiaTripKart"><span class="lgt">My account</span>${s1}${s2}</div>`;
+    const head = `<div class="dkh real"><img src="logo.png" alt="AsiaTripKart"><span>Destinations${ic('down')}</span><span>Holidays${ic('down')}</span><span>Honeymoons${ic('down')}</span><span>Experiences</span><span>Stays</span><span>Deals${ic('down')}</span><span class="sp"><span class="ic">${ic('heart')}<em>4</em></span><span class="acc" data-go="toggle"><i>MN</i>Meera ${ic('down')}</span><span class="tk">Talk to an expert</span></span></div>
+    <div class="ff-fuji"></div><div class="lgx">${box}</div><span class="lgq lgw">${ic('chat')}Trouble logging in? Help on WhatsApp</span>`;
+    fr = fr.replace('class="dk fx fz" data-st="out"', 'class="dk fx fz ff" data-st="login"').replace(/<div class="dkh">[\s\S]*?<\/div>/, head);
+    const steps = `<div class="fxc"><span class="sw flsw" role="group" aria-label="Step"><button type="button" data-fl="play" aria-pressed="false">▶ Play all</button><button type="button" data-fl="email" aria-pressed="true">1 · Email</button><button type="button" data-fl="code" aria-pressed="false">2 · Code</button><button type="button" data-fl="wrong" aria-pressed="false">3 · Wrong code</button><button type="button" data-fl="loading" aria-pressed="false">4 · Loader</button><button type="button" data-fl="in" aria-pressed="false">5 · Logged in</button><button type="button" data-fl="menu" aria-pressed="false">6 · Account menu</button><button type="button" data-fl="page" aria-pressed="false">7 · Account page</button></span></div>`;
+    const ph = `<div class="fit"><div class="ph lgph gl hg ffp">${hbg(0)}<div class="scr">${hd()}<div class="ffl">${box}</div><div class="ffa">${aG2()}</div></div>${tb(4)}<div class="fx-ld ls3"></div></div></div>`;
+    return `<div class="dcap"><b>The full journey, working · desktop</b>Everything you chose, in one place: the Mount Fuji login, the code, the loader with your initials, and what comes after. It plays by itself once. Then use the buttons, or click inside the picture (type an email, press "SEND CODE", "VERIFY", then your initials, then any menu line).</div>
+  ${steps}${fr}
+  <div class="dcap"><b>The full journey, working · phone</b>The phone follows the same buttons at the same time, so you can compare each step. You can also tap inside it.</div>
+  ${steps}
+  <div class="ffr">${fig(ph, 'Phone', 'After the loader, your initials fly down to "Account" and the person icon fills green. Then the Account page opens, with the soft hero colours pushing behind the glass. Scroll inside the phone.')}
+  <ol class="fxn"><li><b>Email:</b> the logo, a glass email box and "SEND CODE" sit straight on the Mount Fuji photo, which zooms very slowly. The box shows a green tick and the button fills in white when the email is complete.</li><li><b>Code:</b> six glass boxes. The code checks itself on the sixth number.</li><li><b>Wrong code:</b> the boxes shake and a note says how many tries are left.</li><li><b>Loader:</b> the page blurs, your initials appear in a glass circle, a gold ring fills, a green tick pops, and "Welcome back" appears.</li><li><b>Logged in:</b> on desktop the initials fly up to the top right and become your account button, and the customer is back on the page they came from. On the phone they fly down to "Account" in the task bar, the person icon fills green, and the Account page opens.</li><li><b>Account menu (desktop):</b> clicking the initials opens the glass menu on the right.</li><li><b>Account page (desktop):</b> clicking any line makes the menu grow to the left into the account window, over the soft hero colours.</li></ol></div>
+  <div class="note"><b>These are the final choices</b>Login photo: Mount Fuji. Loader: your initials with a gold ring. Desktop: menu on the right that grows into the one-glass-window account. Phone: the glass Account page with hero colours behind it. Every name, email and amount here is a sample.</div>`; },
+  login: () => { const s1 = (live) => `<div class="ls1"><label class="lgi">${ic('mail')}${live ? '<input type="email" class="lgmail" placeholder="Email address" autocomplete="off" aria-label="Email address">' : '<span style="flex:1">Email address</span>'}<span class="okm">${ic('check')}</span></label>${live ? '<p class="lgfix"></p>' : ''}<span class="lgbtn" data-ls="2">SEND CODE ${ic('right')}</span><br><span class="lgq">${ic('shield')}No password. We email you a 6-number code.</span><p class="lgn">New here? Your first login creates your account.</p></div>`;
+    const s2 = `<div class="ls2"><span class="lgq bad lsw">${ic('help')}That code is not right. 4 tries left.</span><p class="lgh">Enter your code</p><p class="lgp">We sent 6 numbers to <b>meera@example.com</b></p><div class="lgc"><i>4</i><i>1</i><i>9</i><i class="cur"></i><i></i><i></i></div><span class="lgbtn" data-ls="3">VERIFY</span><p class="lgn"><span class="lgr"></span>Send again in 0:28 · <u data-ls="1">Use a different email</u></p></div>`;
+    const top = `<img src="logo-white.png" alt="AsiaTripKart"><span class="lgt">My account</span>`;
+    return `<div class="dcap"><b>Login page · desktop</b>Type an email in the box to see it react. Click "SEND CODE" and "VERIFY" in the picture, or use these buttons.</div>
+  <div class="fxc"><span class="sw lssw" id="lssw" role="group" aria-label="Step"><button type="button" data-ls="1" aria-pressed="true">1 · Email</button><button type="button" data-ls="2" aria-pressed="false">2 · Code</button><button type="button" data-ls="2w" aria-pressed="false">3 · Wrong code</button><button type="button" data-ls="3" aria-pressed="false">4 · Loader (play)</button><button type="button" data-ls="4" aria-pressed="false">5 · Logged in</button></span></div>
+  <div class="dfit" data-h="760"><div class="dk lgd" style="height:760px">
+    <div class="dkh real"><img src="logo.png" alt="AsiaTripKart"><span>Destinations${ic('down')}</span><span>Holidays${ic('down')}</span><span>Honeymoons${ic('down')}</span><span>Experiences</span><span>Stays</span><span>Deals${ic('down')}</span><span class="sp"><span class="ic">${ic('heart')}</span><span class="acc"><i>MN</i>Meera ${ic('down')}</span><span class="tk">Talk to an expert</span></span></div>
+    <div class="lgx"><div class="lgb">${top}${s1(1)}${s2}</div><div class="fx-ld ls3"></div></div>
+    <span class="lgq lgdn">${ic('check')}Logged in. The account opens now.</span>
+    <span class="lgq lgw">${ic('chat')}Trouble logging in? Help on WhatsApp</span></div></div>
+  <ol class="fxn"><li><b>The photo moves very slowly</b> (a gentle zoom), so the page feels alive. The logo, box and button rise into place when the page opens.</li><li><b>The email box reacts:</b> it glows when you click it, and a green tick appears when the email is complete.</li><li><b>The button fills in white</b> as soon as the email is complete, so it is clear what to press. Before that it stays outlined.</li><li><b>Spelling help:</b> if someone types a common mistake such as "gmial.com", a small line offers the right spelling. Try it.</li><li><b>Glass notes:</b> "No password" sits in a small glass pill with a shield, and a "Trouble logging in?" glass pill at the bottom opens WhatsApp help.</li><li><b>The new loader:</b> after the code is right, your initials appear in a glass circle while a gold ring fills around them. A green tick pops, "Welcome back" appears, and the initials fly up to the top right and become the account button. Press "4 · Loader (play)" to watch it. The "Loader" switch above also has a second idea, a small plane flying a path.</li><li><b>Code screen:</b> the code checks itself when the sixth number is typed, a small ring shows the wait before "Send again", and a wrong code shakes the boxes and says how many tries are left.</li></ol>
+  <div class="dcap"><b>Login page · phone, the same flow</b>The phone has the same steps and the same animations as the desktop. One difference: after the loader, your initials fly down to "Account" in the task bar, and the person icon fills with the green colour, like the heart does on Wishlist. Click inside the phone, or use these buttons.</div>
+  <div class="fxc"><span class="sw lssw" role="group" aria-label="Step"><button type="button" data-ls="1" aria-pressed="true">1 · Email</button><button type="button" data-ls="2" aria-pressed="false">2 · Code</button><button type="button" data-ls="2w" aria-pressed="false">3 · Wrong code</button><button type="button" data-ls="3" aria-pressed="false">4 · Loader (play)</button><button type="button" data-ls="4" aria-pressed="false">5 · Logged in</button></span></div>
+  <div class="row">${fig(phone(`<div class="lgb">${top}${s1(1)}${s2}</div>`, 4, `<div class="fx-ld ls3"></div><span class="lgq lgdn">${ic('check')}Logged in</span>`, 'lgph'), 'Phone · working', 'Type an email, press "SEND CODE", then "VERIFY". Watch the initials fly down to the task bar.')}</div>
+  <div class="note"><b>What stays the same</b>It is still login by email and a 6-number code, with no password and no "create account" form: the first login creates the account. Nothing changes in the backend or in security. People who switch off animations get the same page with no movement.</div>`; },
+  desk: () => { const nv = (i, t, k, sm = '', cls = '') => `<a class="${cls}" ${tv(k)}>${ic(i)}<span>${t}</span>${sm ? `<small>${sm}</small>` : ''}</a>`;
+    const head = (on) => `<div class="dkh"><img src="logo.png" alt="AsiaTripKart"><span>Destinations</span><span>Tour packages</span><span>Offers</span><span>Plan my trip</span>
+      <span class="sp"><span class="ic">${ic('heart')}<em>4</em></span><span class="acc${on ? ' on' : ''}"><i>MN</i>Meera ${ic('down')}</span></span></div>`;
+    const bg = `<div class="dbg" data-cur="0">${[1, 2, 3, 4, 5, 6].map((n, i) => `<i${i === 0 ? ' class="on"' : ''} style="background-image:url(h${n}.jpg)"></i>`).join('')}</div>`;
+    const menu = `${nv('user', 'My account', 'n')}${nv('bag', 'My trips', 'n', '1 upcoming')}${nv('heart', 'Wishlist', 'o', '4 saved')}${nv('card', 'Payments and receipts', 'g')}${nv('id', 'Saved travellers', 'a', '2')}${nv('mail', 'My enquiries', 'b', '1 open')}${nv('star', 'My reviews', 'a')}`;
+    const side = `${nv('home', 'Overview', 'n', '', 'on')}${nv('bag', 'My trips', 'n', '1 upcoming')}${nv('heart', 'Wishlist', 'o', '4 saved')}${nv('card', 'Payments and receipts', 'g')}${nv('id', 'Saved travellers', 'a', '2')}${nv('mail', 'My enquiries', 'b', '1 open')}${nv('star', 'My reviews', 'a')}${nv('shield', 'Login and security', 'g')}`;
+    const lo = `<a class="red" style="--t:#FBEAE6;--c:#B3261E">${ic('out')}<span>Log out</span></a>`;
+    const me = `<div class="me"><span class="av av2">MN</span><span><b>Meera Nair</b><small>meera@example.com</small><br><span class="vf">${ic('check')}Email verified</span></span><span class="ed">Edit</span></div>`;
+    const st3 = `<div class="st3"><span>${ic('bag')}<b>1</b>Upcoming trip</span><span>${ic('heart')}<b>4</b>Saved trips</span><span>${ic('users')}<b>2</b>Travellers</span></div>`;
+    const trip = (c = 'dg') => `<div class="${c} dtrip"><div class="im"><span>In 38 days</span></div><div><div class="lb"><span>Next trip</span><span class="pill wa" style="letter-spacing:0;text-transform:none">Confirming your trip</span></div>
+        <h3>Phuket & Krabi Island Escape</h3><p>Thu, 14 Jan to Tue, 19 Jan 2027 · 2 adults · Booking ATK-2026-000147</p>
+        <div class="stp"><span class="dn">Payment received</span><span>Hotels confirmed</span><span>Vouchers sent</span><span>Ready to travel</span></div>
+        <div class="pbar"><i></i></div><div class="npl"><span>Paid <b>₹14,500</b> of ₹57,998</span><span>Balance <b>₹43,498</b> · pay by 31 Dec</span></div>
+        <div class="dbt"><span class="p">Pay balance ₹43,498</span><span>Open trip</span><span>Invoice</span></div></div></div>`;
+    const saved = `<div class="dh3"><b>Saved <em>trips</em></b><span>See all 4</span></div><div class="dth">${WL.map((t) => `<span><img src="${t.id}.jpg" alt=""><b>${t.name}</b><small>from ${t.price}</small></span>`).join('')}</div>`;
+    const pays = `<div class="dh3"><b>Payments</b><span>See all</span></div><div class="dpy"><div><span>Booking amount<small>6 Dec 2026 · UPI</small></span><b>₹14,500</b><span class="pill ok" style="flex:none">Paid</span></div><div><span>Balance<small>Pay by 31 Dec 2026</small></span><b>₹43,498</b><span class="pill wa" style="flex:none">Due</span></div></div>`;
+    const travF = (add) => `<div class="dh3"><b>Saved <em>travellers</em></b><span>Manage</span></div><div class="dch"><span><i ${tv('a')}>MN</i>Meera Nair</span><span><i ${tv('b')}>AN</i>Arjun Nair</span>${add ? '<span class="ad">+ Add</span>' : ''}</div>`; const trav = travF(1);
+    const enq = `<div class="dh3"><b>My <em>enquiries</em></b><span>See all</span></div><div class="dpy"><div style="height:44px;padding-block:0"><span>Bali honeymoon · Feb 2027<small>Sent 2 Dec 2026</small></span><span class="pill wa" style="flex:none">Open</span></div></div>`;
+    const help = (c) => `<div class="dtl"><a class="${c}" ${tv('o')}>${ic('tag')}<span>Offers for you</span>${ic('right')}</a><a class="${c}" ${tv('g')}>${ic('map')}<span>Plan a custom trip</span>${ic('right')}</a><a class="${c}" ${tv('g')}>${ic('chat')}<span>Help on WhatsApp</span>${ic('right')}</a><a class="${c}" ${tv('n')}>${ic('help')}<span>Questions and policies</span>${ic('right')}</a></div>`;
+    const ring = (pc, col, inner) => `<span class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" style="stroke:rgba(5,41,67,.1)"/><circle cx="50" cy="50" r="42" style="stroke:${col}" stroke-dasharray="${(pc * 2.639).toFixed(1)} 264"/></svg><b>${inner}</b></span>`;
+    const L = {
+      a: [852, 'A · First one', 'The menu is a glass card on the left; the next trip and smaller cards are on the right.', `<div class="dkb"><div><div class="dg dpf">${me}${st3}</div><div class="dg dnv"><div class="lh">My account</div>${side}<hr>${lo}</div></div><div>${trip()}
+        <div class="d2"><div class="dg dc">${saved}</div><div class="dg dc">${pays}</div></div><div class="d2"><div class="dg dc">${trav}</div><div class="dg dc">${enq}</div></div>${help('dg')}</div></div>`],
+      b: [832, 'B · Tabs on top', 'No side menu. One glass tab bar in the centre, a wide next-trip card with a large photo, and the profile beside it. Calm and spacious.', `<div class="dtabs"><div class="dg"><span class="on">Overview</span><span>My trips <em>1</em></span><span>Wishlist <em>4</em></span><span>Payments</span><span>Travellers</span><span>Enquiries <em>1</em></span><span>Reviews</span><span>Login and security</span></div></div>
+        <div class="dB"><div class="r1">${trip()}<div class="dg pfc"><span class="ed">Edit</span><span class="av av2">MN</span><b class="nm2">Meera Nair</b><small>meera@example.com</small><span class="vf">${ic('check')}Email verified</span>${st3}</div></div>
+        <div class="r2"><div class="dg dc">${saved}</div><div class="dg dc">${pays}</div><div class="dg dc">${travF(0)}<div class="dlk"><span>My enquiries</span><small>1 open ›</small></div></div></div>${help('dg')}</div>`],
+      c: [850, 'C · Tiles with side icons', 'A slim glass icon bar on the left. A big "Hello, Meera", a days-left ring, a payment ring, the trip as a large photo tile, and small tiles for the rest.', `<div class="dC"><div class="dg rail"><a class="on">${ic('home')}</a><a>${ic('bag')}<em>1</em></a><a>${ic('heart')}<em>4</em></a><a>${ic('card')}</a><a>${ic('id')}</a><a>${ic('mail')}<em>1</em></a><a>${ic('star')}</a><a>${ic('shield')}</a><hr><a class="red">${ic('out')}</a></div>
+        <div class="bn"><div class="dg bhi"><div><div class="eyb">My account</div><h2>Hello, <em>Meera</em></h2><small style="font-size:13px;color:#33475B">meera@example.com</small> <span class="vf">${ic('check')}Email verified</span><br><span class="ed">Edit details</span></div><span class="av av2">MN</span></div>
+          <div class="dg bcd">${ring(62, '#D9620C', '38<small>days to go</small>')}<span><small>Next trip</small><b class="t">Phuket & Krabi</b><small>14 Jan 2027</small></span></div>
+          <div class="dg bpy">${ring(25, '#0F6B5C', '25%<small>paid</small>')}<div class="x"><small>Balance · pay by 31 Dec</small><b>₹43,498</b><div class="dbt"><span class="p">Pay balance</span></div></div></div>
+          <div class="bph"><span class="tg">Confirming your trip</span><div class="gcap"><div><div class="k">Thailand · 5 nights · Booking ATK-2026-000147</div><h3>Phuket & Krabi Island Escape</h3><p>Thu, 14 Jan to Tue, 19 Jan 2027 · 2 adults</p></div><span class="gb"><span>Open trip</span><span>Invoice</span></span></div></div>
+          <div class="dg bws"><div class="dh3"><b>Saved <em>trips</em></b><span>See all 4</span></div><div class="dth2">${WL.map((t) => `<span><img src="${t.id}.jpg" alt=""><b>${t.name}</b><small>from ${t.price}</small></span>`).join('')}</div></div>
+          <div class="dg b4">${travF(0)}</div><div class="dg b4">${enq}</div>
+          <div class="dg b4"><div class="dh3"><b>Offers <em>and help</em></b></div><div class="hl4"><a ${tv('o')}>${ic('tag')}Offers</a><a ${tv('g')}>${ic('map')}Custom trip</a><a ${tv('g')}>${ic('chat')}WhatsApp</a><a ${tv('n')}>${ic('help')}Questions</a></div></div></div></div>`],
+      d: [960, 'D · One glass window', 'The whole account is one large frosted glass window, like an app. The menu is inside it on the left, and clean white cards sit inside on the right.', `<div class="dD"><div class="dg win"><aside>${me.replace('<span class="ed">Edit</span>', '')}<div class="dnv">${side}</div><div class="dnv bot"><hr>${lo}</div></aside>
+        <main><div class="wtop"><div><div class="eyb">My account</div><h2>Hello, <em>Meera</em></h2><p>Your next trip starts in 38 days.</p></div><span class="ed">Edit details</span></div>${trip('wi')}
+          <div class="d2" style="gap:18px"><div class="wi dc">${saved}</div><div class="wi dc">${pays}</div></div><div class="d2" style="gap:18px"><div class="wi dc">${trav}</div><div class="wi dc">${enq}</div></div>${help('wi')}</main></div></div>`] };
+    if (dkl === 'f') { const mr = (i, t, k, sm = '', cls = '') => `<a class="${cls}" data-go="page" ${tv(k)}>${ic(i)}<span${t[0] === '<' ? ' class="sw2"' : ''}>${t}</span>${sm ? `<small>${sm}</small>` : ''}</a>`;
+      return `<div class="dcap"><b>F · The first menu opens into D</b>Click inside the picture, or use these buttons. It also plays by itself once.</div>
+  <div class="fxc"><span class="sw" id="fxsw" role="group" aria-label="Step"><button type="button" data-fx="play" aria-pressed="false">▶ Play again</button><button type="button" data-fx="out" aria-pressed="false">1 · Before login</button><button type="button" data-fx="loading" aria-pressed="false">2 · Loader</button><button type="button" data-fx="in" aria-pressed="false">3 · Logged in</button><button type="button" data-fx="menu" aria-pressed="false">4 · Account menu</button><button type="button" data-fx="page" aria-pressed="false">5 · Account page (D)</button></span></div>
+  <div class="dfit" data-h="962"><div class="dk fx fz" data-st="out" style="height:962px;background-image:url(dh1.jpg)">${bg}
+    <div class="dkh"><img src="logo.png" alt="AsiaTripKart"><span>Destinations</span><span>Tour packages</span><span>Offers</span><span>Plan my trip</span>
+      <span class="sp"><span class="ic">${ic('heart')}<em>4</em></span><span class="fx-login" data-go="loading">Log in</span><span class="acc" data-go="toggle"><i>MN</i>Meera ${ic('down')}</span></span></div>
+    <div class="fx-ld"></div>
+    <div class="dg ddm fz-box"><div class="dnv fz-side"><div class="who"><i>MN</i><span><b>Meera Nair</b><small>meera@example.com</small></span></div><hr class="h1" style="margin-top:0">
+        ${mr('user', '<i>My account</i><i>Overview</i>', 'n', '', 'first')}${mr('bag', 'My trips', 'n', '1 upcoming')}${mr('heart', 'Wishlist', 'o', '4 saved')}${mr('card', 'Payments and receipts', 'g')}${mr('id', 'Saved travellers', 'a', '2')}${mr('mail', 'My enquiries', 'b', '1 open')}${mr('star', 'My reviews', 'a')}${mr('shield', 'Login and security', 'g', '', 'po')}
+        <hr class="h2">${mr('chat', 'Help on WhatsApp', 'g', '', 'mo')}<a class="red" data-go="out" style="--t:#FBEAE6;--c:#B3261E">${ic('out')}<span>Log out</span></a></div>
+      <div class="fz-body"><div class="fx-d"><div class="wtop"><div><div class="eyb">My account</div><h2>Hello, <em>Meera</em></h2><p>Your next trip starts in 38 days.</p></div><span class="ed">Edit details</span></div>${trip('wi')}
+          <div class="d2" style="gap:18px"><div class="wi dc">${saved}</div><div class="wi dc">${pays}</div></div><div class="d2" style="gap:18px"><div class="wi dc">${trav}</div><div class="wi dc">${enq}</div></div>${help('wi')}</div></div></div></div></div>
+  <ol class="fxn"><li><b>Log in.</b> A small loader appears in the centre while the account opens.</li><li><b>Your initials appear</b> at the top right, with the wishlist heart and its number.</li><li><b>Click the initials:</b> the account menu opens on the right. It is the menu from the very first desktop design, unchanged: name, email, My account, My trips, Wishlist, Payments and receipts, Saved travellers, My enquiries, My reviews, Help on WhatsApp and Log out.</li><li><b>Click any option:</b> the same box grows to the left and down and becomes the D window. The menu slides to the left side and stays as the window's menu, and the cards appear beside it.</li><li><b>Click the initials again</b> and it folds back into the small menu on the right.</li></ol>
+  <div class="note"><b>Good to know</b>The change takes a little over half a second. Each option opens its own part of the window (here the picture always shows the overview). The address changes to the account page when the window opens, so the Back button and refresh work as normal. People who switch off animations get the same screens with no movement. On phones this is not used: the phone keeps the Account page you approved.</div>`; }
+    if (dkl === 'cmp') { const vi = (i, k, n = '', cls = '') => `<a class="${cls}" ${tv(k)}>${ic(i)}${n ? `<em>${n}</em>` : ''}</a>`;
+      const rs = (pc, col, inner) => ring(pc, col, inner).replace('class="ring"', 'class="ring s"');
+      const fr = (k) => `<div class="dfit" data-h="${L[k][0]}"><div class="dk" style="height:${L[k][0]}px">${bg}${head(0)}${L[k][3]}</div></div>`;
+      return `<div class="dcap"><b>1 · D · One glass window</b>The account page: the menu with names on the left, the cards on the right.</div>${fr('d')}
+  <div class="dcap"><b>2 · Tiles with side icons</b>The tiles design as I first showed it: the slim icon bar on the left and the tiles filling the page.</div>${fr('c')}
+  <div class="dcap"><b>3 · Tiles menu on the right side</b>The smaller tiles box that opens under your initials at the top right, with its icon bar. This is the one I made first for your idea.</div>
+  <div class="dfit" data-h="660"><div class="dk" style="height:660px;background-image:url(dh1.jpg)">${head(1)}
+    <div class="dg v1"><div class="v1-side">${vi('home', 'n', '', 'on')}${vi('bag', 'n', '1')}${vi('heart', 'o', '4')}${vi('card', 'g')}${vi('id', 'a')}${vi('mail', 'b', '1')}${vi('star', 'a')}${vi('shield', 'g')}<hr><a style="--t:#FBEAE6;--c:#B3261E">${ic('out')}</a></div>
+      <div class="v1-c"><div class="wi th1 full"><div><div class="eyb">My account</div><h2>Hello, <em>Meera</em></h2><small>meera@example.com</small> <span class="vf">${ic('check')}Email verified</span></div><span class="av av2">MN</span></div>
+        <div class="wi th2">${rs(62, '#D9620C', '38<small>days to go</small>')}<span><small>Next trip</small><b class="t">Phuket & Krabi</b><small>14 Jan 2027</small></span></div>
+        <div class="wi th2">${rs(25, '#0F6B5C', '25%<small>paid</small>')}<span><small>Balance · by 31 Dec</small><b class="m">₹43,498</b></span></div>
+        <div class="th3 full"><div class="gcap"><div><b>Phuket & Krabi Island Escape</b><small>Thu, 14 Jan to Tue, 19 Jan 2027 · 2 adults</small></div><span class="gbtn">Open trip</span></div></div>
+        <div class="wi th4 full"><div class="dh3"><b>Saved <em>trips</em></b><span>See all 4</span></div><div class="dth">${WL.map((t) => `<span><img src="${t.id}.jpg" alt=""></span>`).join('')}</div></div></div></div></div></div>
+  <div class="note"><b>Which Tiles do you mean?</b>Tell me 2 or 3. If it is neither, tell me where the tiles box should sit and what should be inside it, and I will make exactly that. The animated version (E) is kept as it is.</div>`; }
+    if (dkl === 'e') { const sd = (i, t, k, sm = '', n = '', cls = '') => `<a class="${cls}" data-go="page" ${tv(k)}>${ic(i)}${n ? `<em>${n}</em>` : ''}<span>${t}</span>${sm ? `<small>${sm}</small>` : ''}</a>`;
+      const cBody = L.c[3]; const cTiles = cBody.slice(cBody.indexOf('<div class="bn">'), cBody.lastIndexOf('</div>'));
+      return `<div class="dcap"><b>E · Your idea, working</b>Click inside the picture, or use these buttons. It also plays by itself once.</div>
+  <div class="fxc"><span class="sw" id="fxsw" role="group" aria-label="Step"><button type="button" data-fx="play" aria-pressed="false">▶ Play again</button><button type="button" data-fx="out" aria-pressed="false">1 · Before login</button><button type="button" data-fx="loading" aria-pressed="false">2 · Loader</button><button type="button" data-fx="in" aria-pressed="false">3 · Logged in</button><button type="button" data-fx="menu" aria-pressed="false">4 · Tiles menu (C)</button><button type="button" data-fx="page" aria-pressed="false">5 · Account page (D)</button></span></div>
+  <div class="dfit" data-h="962"><div class="dk fx" data-st="out" style="height:962px;background-image:url(dh1.jpg)">${bg}
+    <div class="dkh"><img src="logo.png" alt="AsiaTripKart"><span>Destinations</span><span>Tour packages</span><span>Offers</span><span>Plan my trip</span>
+      <span class="sp"><span class="ic">${ic('heart')}<em>4</em></span><span class="fx-login" data-go="loading">Log in</span><span class="acc" data-go="toggle"><i>MN</i>Meera ${ic('down')}</span></span></div>
+    <div class="fx-ld"></div>
+    <div class="fx-tiles">${cTiles}</div>
+    <div class="dg fx-box"><div class="fx-side"><div class="fx-pf"><span class="av av2">MN</span><span><b>Meera Nair</b><small>meera@example.com</small></span></div>
+        ${sd('home', 'Overview', 'n', '', '', 'on')}${sd('bag', 'My trips', 'n', '1 upcoming', '1')}${sd('heart', 'Wishlist', 'o', '4 saved', '4')}${sd('card', 'Payments and receipts', 'g')}${sd('id', 'Saved travellers', 'a', '2')}${sd('mail', 'My enquiries', 'b', '1 open', '1')}${sd('star', 'My reviews', 'a')}${sd('shield', 'Login and security', 'g')}
+        <hr><a class="red" data-go="out" style="--t:#FBEAE6;--c:#B3261E">${ic('out')}<span>Log out</span></a></div>
+      <div class="fx-body"><div class="fx-d"><div class="wtop"><div><div class="eyb">My account</div><h2>Hello, <em>Meera</em></h2><p>Your next trip starts in 38 days.</p></div><span class="ed">Edit details</span></div>${trip('wi')}
+          <div class="d2" style="gap:18px"><div class="wi dc">${saved}</div><div class="wi dc">${pays}</div></div><div class="d2" style="gap:18px"><div class="wi dc">${trav}</div><div class="wi dc">${enq}</div></div>${help('wi')}</div></div></div></div></div>
+  <ol class="fxn"><li><b>Log in.</b> A small loader appears in the centre while the account opens. It shows only for the real waiting time, so it is never slower than needed.</li><li><b>Your initials appear</b> at the top right, with the wishlist heart and its number.</li><li><b>Click the initials:</b> the tiles menu opens. It is the C design exactly as you saw it before, with nothing changed: the icon bar, "Hello, Meera", the two rings, the large trip photo, saved trips and the three small tiles.</li><li><b>Click any icon or tile:</b> the icon bar grows into the full menu with names, the glass window spreads across the page, and the tiles change into the D page.</li><li><b>Click the initials again</b> and it goes back to the tiles menu. Log out is the last icon.</li></ol>
+  <div class="note"><b>Good to know</b>The change from tiles to the account page takes a little over half a second, so it feels smooth and not slow. The address changes to the account page when the window opens, so the Back button and refresh work as normal. People who switch off animations on their computer get the same screens with no movement. On phones this is not used: the phone keeps the Account page you approved.</div>`; }
+    const [h, t, d, body] = L[dkl];
+    return `<div class="dcap"><b>1 · Desktop account page · ${t}</b>${d} The soft hero colours push in from the right behind the glass, as on the phone.</div>
+  <div class="dfit" data-h="${h}"><div class="dk" style="height:${h}px">${bg}${head(0)}${body}</div></div>
+  <div class="dcap"><b>2 · The account button, on any page</b>After login, the "Log in" button in the header becomes the initials and first name. One click opens this glass menu with everything, including the wishlist. The heart beside it opens the wishlist directly and shows how many trips are saved. (Shown here on the home page; the hero text is not drawn.)</div>
+  <div class="dfit" data-h="640"><div class="dk" style="height:640px;background-image:url(dh1.jpg)">${head(1)}
+    <div class="dg dnv ddm"><div class="who"><i>MN</i><span><b>Meera Nair</b><small>meera@example.com</small></span></div><hr style="margin-top:0">${menu}<hr>${nv('chat', 'Help on WhatsApp', 'g')}${lo}</div></div></div>
+  <div class="note"><b>Not logged in on desktop</b>The header keeps its "Log in" button. It opens the login page you already have a prompt for, then returns to the page the customer was on.</div>`; }
+};
+const out = document.getElementById('out');
+const fitDesk = () => document.querySelectorAll('.dfit').forEach((f) => { const sc = f.clientWidth / 1280; f.firstElementChild.style.transform = `scale(${sc})`; f.style.height = `${+f.dataset.h * sc}px`; });
+addEventListener('resize', fitDesk);
+const show = (k) => { if (typeof fxStop === 'function' && fxT) { fxStop(); lgT.forEach(clearTimeout); lgT = []; if (!['1', '2', '2w'].includes(out.dataset.ls)) out.dataset.ls = '1'; } bars(k); out.innerHTML = `<div class="sec on">${S[k]()}</div>`; fitDesk(); if (k === 'desk' && (dkl === 'e' || dkl === 'f')) setTimeout(() => fxPlay(), 0); if (k === 'flow') setTimeout(() => flPlay(), 0); else delete out.dataset.fl; out.querySelectorAll('.scr[data-st]').forEach((x) => { x.scrollTop = +x.dataset.st; }); };
+out.dataset.ex = 'glass'; out.dataset.text = 'man'; out.dataset.hb = 'mist'; out.dataset.ls = '1'; out.dataset.lp = 'fuji'; out.dataset.lv = 'm'; let exd = 'd2'; let trd = 'd2'; let wld = 'g'; let acd = 'hero';
+const bars = (k) => { document.getElementById('ebar').hidden = k !== 'explore'; document.getElementById('tbar').hidden = k !== 'trips'; document.getElementById('wbar').hidden = k !== 'wish'; document.getElementById('abar').hidden = k !== 'acct'; document.getElementById('hbar').hidden = !(k === 'acct' && acd === 'hero'); document.getElementById('mbar').hidden = document.getElementById('hbar').hidden; document.getElementById('lbar').hidden = document.getElementById('hbar').hidden; document.getElementById('cbar').hidden = document.getElementById('hbar').hidden; document.getElementById('gbar').hidden = document.getElementById('hbar').hidden; document.getElementById('dbar').hidden = k !== 'desk'; document.getElementById('pbar').hidden = k !== 'login'; document.getElementById('ldbar').hidden = !(k === 'login' || (k === 'desk' && (dkl === 'e' || dkl === 'f'))); };
+document.getElementById('psw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); out.dataset.lp = b.dataset.v; });
+document.getElementById('lsw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); out.dataset.lv = b.dataset.v; });
+let hmove = true; let acv = 'new'; let dkl = 'f';
+document.getElementById('dsw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); dkl = b.dataset.v; show('desk'); }); out.dataset.gl = 'g';
+document.getElementById('gsw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); out.dataset.gl = b.dataset.v; });
+document.getElementById('csw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); acv = b.dataset.v; show('acct'); });
+document.getElementById('msw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); hmove = b.dataset.v === 'push'; });
+document.getElementById('hsw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); out.dataset.hb = b.dataset.v; });
+document.getElementById('asw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); acd = b.dataset.v; show('acct'); });
+document.getElementById('wsw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); wld = b.dataset.v; show('wish'); });
+document.getElementById('tsw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); trd = b.dataset.v; show('trips'); });
+document.getElementById('esw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); exd = b.dataset.v; out.dataset.ex = exd === 'simple' ? 'simple' : 'glass'; document.querySelectorAll('#sw button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === 'explore'))); show('explore'); });
+document.getElementById('xsw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); out.dataset.text = b.dataset.v; });
+document.getElementById('sw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); show(b.dataset.v); });
+const pushHero = () => { if (!hmove) return; const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.hbg, .dbg').forEach((h) => { const dk = h.classList.contains('dbg'); const sl = h.children; const from = +h.dataset.cur; const to = (from + 1) % sl.length; const a = sl[from]; const b = sl[to];
+    h.dataset.cur = to; b.classList.add('on'); b.style.zIndex = 2; a.style.zIndex = 1;
+    const done = () => { a.classList.remove('on'); a.style.zIndex = ''; b.style.zIndex = ''; };
+    if (reduce) { done(); return; }
+    const t = dk ? { duration: 1000, easing: 'cubic-bezier(.65, .02, .2, 1)' } : { duration: 350, easing: 'cubic-bezier(.3, .1, .2, 1)' };
+    a.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-16%)' }], t);
+    b.animate([{ transform: 'translateX(100%)', boxShadow: '-40px 0 60px -30px rgba(0,0,0,.55)' }, { transform: 'translateX(0)', boxShadow: '-40px 0 60px -30px rgba(0,0,0,.55)' }], t).onfinish = done; }); };
+setInterval(pushHero, 4000);
+const lgFix = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'outlok.com': 'outlook.com' };
+const lgCheck = (inp) => { const v = inp.value.trim(); const ok = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v); const d = (v.split('@')[1] || '').toLowerCase(); const fx = inp.closest('.lgb').querySelector('.lgfix'); const box = inp.closest('.lgi');
+  const sug = lgFix[d]; box.classList.toggle('ok', ok && !sug); box.parentElement.querySelector('.lgbtn').classList.toggle('ok', ok && !sug);
+  if (fx) { fx.classList.toggle('on', !!sug); fx.innerHTML = sug ? `Did you mean <u data-fixmail="${v.split('@')[0]}@${sug}">${v.split('@')[0]}@${sug}</u>?` : ''; } };
+out.addEventListener('input', (e) => { if (e.target.classList.contains('lgmail')) lgCheck(e.target); });
+out.addEventListener('click', (e) => { const u = e.target.closest('[data-fixmail]'); if (u) { const i = u.closest('.lgb').querySelector('.lgmail'); i.value = u.dataset.fixmail; lgCheck(i); i.focus(); } });
+let ldv = 'av'; let lgT = [];
+const ldHTML = () => ldv === 'fl'
+  ? `<div class="dg ld-fl"><svg class="ld-path" viewBox="0 0 300 92" aria-hidden="true"><path class="dsh" d="M22 74 Q150 -22 278 74"/><path class="trl" d="M22 74 Q150 -22 278 74"/><circle class="o" cx="22" cy="74" r="5"/><circle class="d" cx="278" cy="74" r="6"/><g class="pl"><path d="M11 0 L-9 -8 L-4 0 L-9 8 Z"/><animateMotion dur="1.5s" begin="0.15s" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1" path="M22 74 Q150 -22 278 74"/></g></svg><b>Welcome back, Meera</b><small>Opening your account<span class="ld-dots"><i></i><i></i><i></i></span></small></div>`
+  : `<div class="ld-av"><span class="ld-halo"><svg class="ld-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="54"/><circle class="ar" cx="60" cy="60" r="54"/></svg><span class="av ld-a">MN</span><i class="ld-ok">${ic('check')}</i></span><b>Welcome back, Meera</b><small>Opening your account<span class="ld-dots"><i></i><i></i><i></i></span></small></div>`;
+const ldRender = (d) => { const h = d && d.querySelector('.fx-ld'); if (h) { h.classList.remove('out'); h.innerHTML = ldHTML(); } };
+const ldFly = (d, done) => { const ph = d.classList.contains('ph'); const a = d.querySelector('.ld-a'); const t = d.querySelector(ph ? '.tb span:last-child svg' : '.acc i'); const h = d.querySelector('.fx-ld');
+  if (!a || !t || matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+  const sc = d.getBoundingClientRect().width / (ph ? 393 : 1280); const ra = a.getBoundingClientRect(); const rt = t.getBoundingClientRect(); const rd = d.getBoundingClientRect();
+  const c = document.createElement('span'); c.className = 'av ld-fly'; c.textContent = 'MN'; const w = ra.width / sc;
+  c.style.cssText = `left:${(ra.left - rd.left) / sc}px;top:${(ra.top - rd.top) / sc}px;width:${w}px;height:${w}px;font-size:31px`;
+  d.appendChild(c); a.style.visibility = 'hidden'; h.classList.add('out');
+  const dx = (rt.left + rt.width / 2 - ra.left - ra.width / 2) / sc; const dy = (rt.top + rt.height / 2 - ra.top - ra.height / 2) / sc;
+  c.animate([{ transform: 'translate(0, 0) scale(1)' }, { transform: `translate(${dx}px, ${dy}px) scale(${rt.width / ra.width})` }], { duration: 560, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'forwards' }).onfinish = () => { d.classList.add('landed'); if (ph) d.classList.add('signed'); done(); c.remove(); setTimeout(() => d.classList.remove('landed'), 700); }; };
+const lgMark = (v) => { out.dataset.ls = v; document.querySelectorAll('.lssw button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.ls === v))); if (v !== '4') document.querySelectorAll('.lgph.signed').forEach((x) => x.classList.remove('signed')); };
+const lgLoad = () => { lgT.forEach(clearTimeout); lgT = []; lgMark('3'); document.querySelectorAll('.dk.lgd, .ph.lgph').forEach((d) => { ldRender(d); lgT.push(setTimeout(() => ldFly(d, () => lgMark('4')), 2150)); }); };
+document.getElementById('ldsw').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.currentTarget.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); ldv = b.dataset.v;
+  if (document.querySelector('.dk.lgd')) lgLoad(); else if (fxEl()) { fxStop(); fxSet('out'); fxGo('loading'); } });
+const FLLS = { email: '1', code: '2', wrong: '2w', loading: '3' };
+const flSet = (st) => { out.dataset.fl = st; out.dataset.ls = FLLS[st] || 'x'; const d = document.querySelector('.dk.ff'); const p = document.querySelector('.ph.ffp'); const acct = ['in', 'menu', 'page'].includes(st);
+  if (d) d.dataset.st = FLLS[st] ? (st === 'loading' ? 'loading' : 'login') : st;
+  if (p) { p.classList.toggle('signed', acct); if (acct && st === 'in') p.querySelector('.scr').scrollTop = 0; }
+  document.querySelectorAll('.flsw button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fl === st))); };
+const flLoad = () => { flSet('loading'); document.querySelectorAll('.dk.ff, .ph.ffp').forEach((f) => { ldRender(f); fxT.push(setTimeout(() => ldFly(f, () => { if (out.dataset.fl === 'loading') flSet('in'); }), 2150)); }); };
+const flType = (txt) => document.querySelectorAll('.ff .lgmail, .ffp .lgmail').forEach((inp) => { inp.value = ''; lgCheck(inp); [...txt].forEach((c, i) => fxT.push(setTimeout(() => { inp.value = txt.slice(0, i + 1); lgCheck(inp); }, 60 * i))); });
+const flPlay = () => { fxStop(); flSet('email'); const at = (ms, f) => fxT.push(setTimeout(f, ms));
+  at(900, () => flType('meera@gmail.com')); at(2500, () => fxRip('.ls1 .lgbtn')); at(2750, () => flSet('code'));
+  at(4500, () => fxRip('.ls2 .lgbtn')); at(4750, () => flLoad());
+  at(9000, () => fxRip('.acc')); at(9250, () => flSet('menu'));
+  at(11200, () => fxRip('.fz-side a')); at(11450, () => flSet('page')); };
+let fxT = [];
+const fxStop = () => { fxT.forEach(clearTimeout); fxT = []; };
+const fxEl = () => document.querySelector('.dk.fx');
+const fxMark = (st) => document.querySelectorAll('#fxsw button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fx === st)));
+const fxSet = (st) => { const d = fxEl(); if (!d) return; d.dataset.st = st; fxMark(st); };
+const fxRip = (sel) => { const d = fxEl(); const el = d && d.querySelector(sel); if (!el) return; const sc = d.getBoundingClientRect().width / 1280; const a = el.getBoundingClientRect(); const b = d.getBoundingClientRect();
+  const r = document.createElement('i'); r.className = 'fx-rp'; r.style.left = `${(a.left + a.width / 2 - b.left) / sc}px`; r.style.top = `${(a.top + a.height / 2 - b.top) / sc}px`; d.appendChild(r); setTimeout(() => r.remove(), 650); };
+const fxGo = (to) => { const d = fxEl(); if (!d) return; const st = d.dataset.st;
+  if (to === 'toggle') to = st === 'menu' ? 'in' : 'menu';
+  if (to === 'loading') { fxSet('loading'); ldRender(d); fxT.push(setTimeout(() => ldFly(d, () => fxSet('in')), 2150)); return; }
+  fxSet(to); };
+const fxPlay = () => { fxStop(); fxSet('out'); const at = (ms, f) => fxT.push(setTimeout(f, ms));
+  at(1100, () => fxRip('.fx-login')); at(1350, () => { fxSet('loading'); ldRender(fxEl()); }); at(3500, () => ldFly(fxEl(), () => fxSet('in')));
+  at(5200, () => fxRip('.acc')); at(5450, () => fxSet('menu'));
+  at(7600, () => fxRip('.fx-side a:nth-of-type(2), .fz-side a')); at(7850, () => fxSet('page')); };
+out.addEventListener('click', (e) => { const fb = e.target.closest('[data-fl]'); if (fb && fb.tagName === 'BUTTON') { fxStop(); const v = fb.dataset.fl; if (v === 'play') flPlay(); else if (v === 'loading') flLoad(); else flSet(v); return; }
+  const l = e.target.closest('#out [data-ls]'); if (l && l.closest('.ff, .ffp')) { fxStop(); const v = l.dataset.ls; if (v === '3') flLoad(); else flSet(v === '2' ? 'code' : 'email'); return; }
+  if (l) { lgT.forEach(clearTimeout); lgT = []; if (l.dataset.ls === '3') lgLoad(); else { lgMark(l.dataset.ls); if (l.dataset.ls === '4') document.querySelectorAll('.ph.lgph').forEach((x) => x.classList.add('signed')); } return; }
+  const b = e.target.closest('[data-fx]'); if (b) { fxStop(); if (b.dataset.fx === 'play') fxPlay(); else if (b.dataset.fx === 'loading') { fxSet('out'); fxGo('loading'); } else fxSet(b.dataset.fx); return; }
+  const g = e.target.closest('[data-go]'); if (g && g.closest('.ff')) { fxStop(); const v = g.dataset.go; flSet(v === 'toggle' ? (out.dataset.fl === 'menu' ? 'in' : 'menu') : v === 'out' ? 'email' : v); return; }
+  if (g && g.closest('.fx')) { fxStop(); fxGo(g.dataset.go); return; }
+  if (e.target.closest('.fx-tiles .bn > div')) { fxStop(); fxGo('page'); } });
+show('flow');
+</script>
+</body>
+</html>
