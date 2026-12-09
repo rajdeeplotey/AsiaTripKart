@@ -14,6 +14,7 @@ import { isFullHeroPath } from '@/data/destinations/hero-layout';
 import { useWishBadge, WishlistHost, wishlistStyles as ws } from '@/components/wishlist/WishlistHost';
 import { AccountButton } from '@/components/account/menu/AccountButton';
 import { useSession } from '@/components/account/session';
+import { FitSwitch } from '@/components/dev/FitSwitch';
 
 const SOLID_AFTER_PX = 80;
 
@@ -126,6 +127,8 @@ export function Header({ variant, savedCount = 0, userName }: { variant?: 'trans
       <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
       {/* Wishlist burst, flying thumbnail, toast and live region: one per page (the header is on every page). */}
       <WishlistHost />
+      {/* Development only: the screen-fit strength chip (never in a production build; the branch is removed there). */}
+      {process.env.NODE_ENV === 'development' && <FitSwitch />}
     </>
   );
 }
