@@ -19,38 +19,38 @@ html {
 
    THE STRENGTH IS SET HERE, IN ONE PLACE. Three ladders (value at 730px high; lowest value in brackets):
      A Gentle 0.90 (0.86) · B Medium 0.84 (0.78) · C Strong 0.78 (0.72, the PC's own proportions)
-   The plain :root ladder is the one the site uses (B for now). The html[data-fit] ladders exist only for the dev chip
+   The plain :root ladder is the one the site uses: C (chosen 9 Dec 2026). The html[data-fit] ladders exist only for the dev chip
    (components/dev/FitSwitch.tsx), which sets data-fit="off|A|B|C" in development; production never sets it. */
 :root { --fit: 1; }
 @media (min-width: 1024px) and (max-height: 879.98px) {
-  :root,           html[data-fit='B'] { --fit: 0.97; }  html[data-fit='A'] { --fit: 0.98; }  html[data-fit='C'] { --fit: 0.96; }
+  html[data-fit='B'] { --fit: 0.97; }  html[data-fit='A'] { --fit: 0.98; }  :root, html[data-fit='C'] { --fit: 0.96; }
 }
 @media (min-width: 1024px) and (max-height: 854.98px) {
-  :root,           html[data-fit='B'] { --fit: 0.94; }  html[data-fit='A'] { --fit: 0.96; }  html[data-fit='C'] { --fit: 0.92; }
+  html[data-fit='B'] { --fit: 0.94; }  html[data-fit='A'] { --fit: 0.96; }  :root, html[data-fit='C'] { --fit: 0.92; }
 }
 @media (min-width: 1024px) and (max-height: 829.98px) {
-  :root,           html[data-fit='B'] { --fit: 0.91; }  html[data-fit='A'] { --fit: 0.95; }  html[data-fit='C'] { --fit: 0.88; }
+  html[data-fit='B'] { --fit: 0.91; }  html[data-fit='A'] { --fit: 0.95; }  :root, html[data-fit='C'] { --fit: 0.88; }
 }
 @media (min-width: 1024px) and (max-height: 804.98px) {
-  :root,           html[data-fit='B'] { --fit: 0.88; }  html[data-fit='A'] { --fit: 0.94; }  html[data-fit='C'] { --fit: 0.85; }
+  html[data-fit='B'] { --fit: 0.88; }  html[data-fit='A'] { --fit: 0.94; }  :root, html[data-fit='C'] { --fit: 0.85; }
 }
 @media (min-width: 1024px) and (max-height: 779.98px) {
-  :root,           html[data-fit='B'] { --fit: 0.86; }  html[data-fit='A'] { --fit: 0.92; }  html[data-fit='C'] { --fit: 0.815; }
+  html[data-fit='B'] { --fit: 0.86; }  html[data-fit='A'] { --fit: 0.92; }  :root, html[data-fit='C'] { --fit: 0.815; }
 }
 @media (min-width: 1024px) and (max-height: 754.98px) { /* 730px high (the HP laptop) falls in this band */
-  :root,           html[data-fit='B'] { --fit: 0.84; }  html[data-fit='A'] { --fit: 0.90; }  html[data-fit='C'] { --fit: 0.78; }
+  html[data-fit='B'] { --fit: 0.84; }  html[data-fit='A'] { --fit: 0.90; }  :root, html[data-fit='C'] { --fit: 0.78; }
 }
 @media (min-width: 1024px) and (max-height: 729.98px) {
-  :root,           html[data-fit='B'] { --fit: 0.82; }  html[data-fit='A'] { --fit: 0.89; }  html[data-fit='C'] { --fit: 0.76; }
+  html[data-fit='B'] { --fit: 0.82; }  html[data-fit='A'] { --fit: 0.89; }  :root, html[data-fit='C'] { --fit: 0.76; }
 }
 @media (min-width: 1024px) and (max-height: 699.98px) {
-  :root,           html[data-fit='B'] { --fit: 0.80; }  html[data-fit='A'] { --fit: 0.88; }  html[data-fit='C'] { --fit: 0.74; }
+  html[data-fit='B'] { --fit: 0.80; }  html[data-fit='A'] { --fit: 0.88; }  :root, html[data-fit='C'] { --fit: 0.74; }
 }
 @media (min-width: 1024px) and (max-height: 669.98px) {
-  :root,           html[data-fit='B'] { --fit: 0.79; }  html[data-fit='A'] { --fit: 0.87; }  html[data-fit='C'] { --fit: 0.73; }
+  html[data-fit='B'] { --fit: 0.79; }  html[data-fit='A'] { --fit: 0.87; }  :root, html[data-fit='C'] { --fit: 0.73; }
 }
 @media (min-width: 1024px) and (max-height: 639.98px) { /* the lowest value, from 639px high down (620 and less included) */
-  :root,           html[data-fit='B'] { --fit: 0.78; }  html[data-fit='A'] { --fit: 0.86; }  html[data-fit='C'] { --fit: 0.72; }
+  html[data-fit='B'] { --fit: 0.78; }  html[data-fit='A'] { --fit: 0.86; }  :root, html[data-fit='C'] { --fit: 0.72; }
 }
 html[data-fit='off'] { --fit: 1; }
 

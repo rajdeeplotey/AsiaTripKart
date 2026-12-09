@@ -2198,12 +2198,17 @@
   .heroPosterFull .posterTag { font-size: calc(clamp(17px, 2vw, 27px) * var(--fit)); }
   .heroPosterFull .posterBox { bottom: var(--cover-col-bottom, calc(32px + 18px * var(--fit))); gap: calc(9px * var(--fit)); }
 }
-/* A window under 880px high (not with the dev chip's "Off"): the full-width cover leaves room under it for the whole facts
-   strip (2px of border + 44px of text + its padding, less the 32px it overlaps the cover) and 12px × --fit below it,
-   or the destination's own --cover-cut if that is more. The picture stays top-anchored (only the water is cut), so the
-   cover word painted in it keeps its place and size relative to the photo. */
-@media (min-width: 1024px) and (max-height: 879.98px) {
+/* Every desktop window (not with the dev chip's "Off"): the full-width cover leaves room under it for the whole facts
+   strip (2px of border + 44px of text + its 2 × 22px × --fit padding, less the 32px it overlaps the cover) and 3px below it,
+   or the destination's own --cover-cut if that is more. Below 1136px wide the strip's labels take two lines (24px
+   more), so the room grows by that much. It is only a cap: a cover that already leaves that room is not touched.
+   The picture stays top-anchored (only the water is cut), so the cover word painted in it keeps its place and size
+   relative to the photo. */
+@media (min-width: 1024px) {
   :global(:where(html:not([data-fit='off']))) .heroPosterFull {
-    max-height: calc(100svh - var(--header-h) - max(var(--cover-cut, 40px), 14px + 56px * var(--fit)));
+    max-height: calc(100svh - var(--header-h) - max(var(--cover-cut, 40px), 17px + 44px * var(--fit) + var(--strip-wrap, 0px)));
   }
+}
+@media (min-width: 1024px) and (max-width: 1135.98px) {
+  .heroPosterFull { --strip-wrap: 24px; }
 }

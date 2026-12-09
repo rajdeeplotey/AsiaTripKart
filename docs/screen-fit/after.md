@@ -569,3 +569,17 @@ Screenshots: [home-1536x730-off-A-B-C.jpg](home-1536x730-off-A-B-C.jpg), [dubai-
 | Country cover + facts strip | 16px | fits (needs 218px, room 600px) |
 | Get your free quote card | 24px | fits: card 440px, room 460px |
 
+
+## Strength C chosen (9 Dec 2026), and every desktop size
+
+C is now the site's own ladder (`:root` in `app/globals.css`) and the dev chip's default: 0.96 just under 880px high, 0.78 at 730, 0.72 from 639 down.
+
+Checked with C on 28 desktop windows, home page and Dubai page each: 1024x500, 1093x490, 1024x600, 1100x620, 1135x600, 1024x768, 1152x648, 1280x600, 1280x720, 1280x800, 1280x950, 1366x650, 1366x768, 1440x560, 1440x790, 1440x900, 1536x730, 1536x864, 1600x770, 1600x900, 1680x950, 1905x945, 1920x880, 1920x1080, 2048x1000, 2560x1080, 2560x1300, 2560x1440 (plus 1199x700, 1199x779, 1024x800, 1199x850 for the narrow range).
+
+- **Every window 600px high or more passes the one-screen rule** on both pages, with no horizontal scroll and no clipped text.
+- **Fixed for this:**
+  - **Arches, 1024–1199px wide:** the cards are never taller than the window allows. Under 780px high, four share the row instead of three, so the gaps stay normal (24–55px) instead of 100–170px.
+  - **Dubai cover on every desktop height:** the facts strip is always fully on screen. It was cut by 18px at 1905x945, 1920x880, 1920x945, 2048x1000 and 2560x1080, and that was already the case before part 1. Below 1136px wide the strip's labels take two lines, so the cover leaves room for that.
+  - **Quote card on every desktop height:** it never runs past the window. It was 40–60px too tall at 1440x900, 1600x900 and 1920x880. Its form scrolls inside, and the button stays visible.
+- **Nothing else changes.** The layout dumps of C against Off (today's sizes) are identical on the home page at every tall size and on phones and tablets (390x844, 768x1024). The Dubai page changes only at the sizes listed above, where something was cut or ran off the screen.
+- **Under 600px high** (for example 1093x490, a 1366x768 laptop at 125%): everything scales down cleanly, but the home hero (built-in minimum height of 560px) and "Where travellers are heading" (one row of arches at their 200px minimum, which the price line needs) take a little more than one screen. Fitting those would mean dropping parts of the sections, which is a redesign.

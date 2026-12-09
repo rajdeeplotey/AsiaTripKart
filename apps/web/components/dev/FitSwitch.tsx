@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
  * DEVELOPMENT ONLY (Header.tsx renders it only when NODE_ENV is 'development'; a production build leaves it out).
  * A small chip in the bottom-right corner for choosing the screen-fit strength (--fit in app/globals.css) on a real
  * screen: it shows the window size live (CSS pixels) and sets html[data-fit] to off (today's sizes), A, B or C.
- * The choice lasts for the browser tab's session (sessionStorage), so it holds while browsing. Default B.
+ * The choice lasts for the browser tab's session (sessionStorage), so it holds while browsing. Default C (the site's own ladder).
  */
 const KEY = 'av-fit';
 const CHOICES = [
@@ -24,11 +24,11 @@ function readChoice(): Choice {
   } catch {
     // storage blocked: default
   }
-  return 'B';
+  return 'C';
 }
 
 export function FitSwitch() {
-  const [choice, setChoice] = useState<Choice>('B');
+  const [choice, setChoice] = useState<Choice>('C');
   const [size, setSize] = useState('');
   const [fit, setFit] = useState('');
 
