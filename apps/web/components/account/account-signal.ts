@@ -49,3 +49,10 @@ export function useAccountMark(): Mark {
     () => SERVER,
   );
 }
+
+/** The Account page itself, opened while signed in (no loader): the icon is filled at once, without a pop. */
+export function markSignedIn() {
+  if (mark.signedIn) return;
+  mark = { ...mark, signedIn: true };
+  emit();
+}

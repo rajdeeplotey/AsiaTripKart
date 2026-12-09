@@ -38,6 +38,6 @@ export const NOT_READY_MESSAGE = 'Login is not switched on yet. Please ask us on
 export function safeReturnPath(raw: unknown, fallback = '/account'): string {
   if (typeof raw !== 'string' || raw.length > 300) return fallback;
   if (!raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\') || /[\u0000-\u001f]/.test(raw)) return fallback;
-  if (raw.startsWith('/account/login-preview')) return fallback;
+  if (raw.startsWith('/account/login-preview') || raw.startsWith('/account/preview')) return fallback;
   return raw;
 }

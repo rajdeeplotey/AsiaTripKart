@@ -89,6 +89,9 @@ export function LoginScreen({ returnTo, preview = false }: { returnTo: string; p
   const fix = suggestEmail(email);
   const left = resend ? Math.max(0, Math.ceil((resend.at - now) / 1000)) : 0;
 
+  // The login page means signed out: the task bar's Account icon is an outline here (account-signal.ts).
+  useEffect(() => resetAccountMark(), []);
+
   // The "Send again" countdown (the wait is the server's).
   useEffect(() => {
     if (!resend) return;

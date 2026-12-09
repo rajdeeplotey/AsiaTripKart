@@ -14,9 +14,9 @@ import { HeroTrustBar } from './HeroTrustBar';
 import { HERO_FONTS } from './hero-fonts';
 import { whenPageIdle } from '@/hooks/useNearScreen';
 import css from './hero.module.css';
+import { ROTATE_MS, saveHeroSlide, SMALL_MOVE_EASE, SMALL_MOVE_MS, SMALL_OUT_SHIFT } from './hero-motion';
 
-/** Every slide's display time (the search placeholder types each slide's country within it). */
-const ROTATE_MS = 6000;
+/** Every slide's display time (the search placeholder types each slide's country within it): ROTATE_MS, hero-motion.ts. */
 /** Space: a second press within this time scrolls down instead of pausing (the keyboard handler below). */
 const SPACE_DOUBLE_MS = 350;
 /** The slide-over between photos: its length and easing (the new photo covers the old one in this time). */
@@ -31,7 +31,7 @@ const SWIPE_PX = 40;
 /** Below 1024px (phones and tablets) the hero has its own design (prompt C5); desktop keeps its own. */
 const PHONE_QUERY = '(max-width: 1023.98px)';
 /** Below 1024px a slide change is one quick move: photo and headline group together (prompt C5). */
-const SMALL_MOVE_MS = 350;
+// SMALL_MOVE_MS, SMALL_MOVE_EASE and SMALL_OUT_SHIFT: hero-motion.ts (shared with the Account page background).
 const SMALL_COPY_OUT_MS = 140;
 const SMALL_COPY_IN_MS = 150;
 /** Phones (below 768px): each slide's headline has its own place on the photo (copy.phoneAt) and plays its desktop
@@ -282,6 +282,8 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
   };
   const current = heroSlides[slide]!;
   const view = heroSlideView(current);
+  // The Account page starts its soft-colour background on the slide last seen here (hero-motion.ts).
+  useEffect(() => saveHeroSlide(slide), [slide]);
 
   // Photos: only the first is loaded up front (priority). Every other one is put in the page one slide ahead, so it has
   // arrived before the slider moves on, and stays once shown (no re-fetch when the slider comes round again); a dot
@@ -343,7 +345,7 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = window.matchMedia(PHONE_QUERY).matches;
     const moveMs = small ? SMALL_MOVE_MS : MOVE_MS;
-    const timing: KeyframeAnimationOptions = reduce ? { duration: 200, easing: 'linear' } : { duration: moveMs, easing: small ? 'cubic-bezier(.3, .1, .2, 1)' : MOVE_EASE };
+    const timing: KeyframeAnimationOptions = reduce ? { duration: 200, easing: 'linear' } : { duration: moveMs, easing: small ? SMALL_MOVE_EASE : MOVE_EASE };
     const anims: Animation[] = [];
     const edge = `${move.dir > 0 ? -40 : 40}px 0 60px -30px rgba(0, 0, 0, 0.55)`;
     if (inEl) {
@@ -355,7 +357,7 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
     }
     if (outEl && !reduce) {
       outEl.style.willChange = 'transform';
-      anims.push(outEl.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${move.dir * -16}%)` }], timing));
+      anims.push(outEl.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${move.dir * -(small ? SMALL_OUT_SHIFT : 16)}%)` }], timing));
     }
     const caption = window.setTimeout(() => setSlide(move.to), (reduce ? 200 : moveMs) * CAPTION_AT);
     // The copy block: the current one fades out now (it may still be finishing its own entrance: it simply fades with
