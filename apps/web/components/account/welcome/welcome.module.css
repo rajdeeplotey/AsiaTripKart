@@ -1,0 +1,93 @@
+/* The welcome loader after a correct login code (docs/account-pages-design "Login page", loader A).
+   Built by welcome-loader.ts straight into <body>, so it stays while the next page opens under it.
+   Layers: under the header and the task bar (they stay sharp, z 39); the flying circle above everything (--z-fly). */
+
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  color: #fff;
+  animation: veilIn .25s ease-out backwards;
+}
+.veil[data-out] { opacity: 0; transition: opacity .35s ease-out; }
+@keyframes veilIn { from { opacity: 0; } }
+
+.box { text-align: center; animation: rise .4s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+
+.halo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 136px;
+  height: 136px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+}
+
+.ring { position: absolute; inset: -1px; width: 136px; height: 136px; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 5; }
+.track { stroke: rgb(255 255 255 / .3); }
+/* The gold ring: its length is set by welcome-loader.ts from the real progress (339.3 = the circle's length). */
+.arc { stroke: #FCB213; stroke-dasharray: 339.3; stroke-dashoffset: 339.3; stroke-linecap: round; }
+
+.face {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #FCB213;
+  color: #2A1D06;
+  font-weight: 700;
+  font-size: 31px;
+  letter-spacing: .01em;
+  box-shadow: 0 0 0 4px #fff;
+}
+.face svg { width: 40px; height: 40px; }
+
+.ok {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0F6B5C;
+  color: #fff;
+  box-shadow: 0 0 0 3px #fff;
+  transform: scale(0);
+}
+.ok svg { width: 16px; height: 16px; }
+.ok[data-on] { transform: none; animation: pop .4s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes pop { from { transform: scale(0); } }
+
+.title { display: block; margin: 0; font-size: 25px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; animation: rise .5s .25s both; }
+.sub { display: block; margin-top: 5px; font-size: 13.5px; animation: rise .5s .4s both; }
+
+.dots i { display: inline-block; width: 4px; height: 4px; margin-left: 4px; border-radius: 50%; background: #fff; animation: dot 1s infinite; }
+.dots i:nth-child(2) { animation-delay: .15s; }
+.dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+
+/* The initials on their way to Account (task bar on phones, header on desktop). */
+.fly {
+  position: fixed;
+  z-index: var(--z-fly, 1150);
+  margin: 0;
+  pointer-events: none;
+  box-shadow: 0 0 0 4px #fff, 0 12px 30px rgb(10 20 40 / .3);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veil, .box, .title, .sub, .dots i, .ok[data-on] { animation: none; }
+  .veil[data-out] { transition: none; }
+}

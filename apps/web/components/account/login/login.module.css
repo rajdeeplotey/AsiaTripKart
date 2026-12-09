@@ -1,0 +1,357 @@
+/* The customer login page (LoginScreen.tsx), docs/account-pages-design "Login page". Phone and desktop.
+   Glass recipes: components/glass/glass.module.css (field, outline, note, alert). Text: Manrope, white on the photo.
+
+   Where the form sits: on Mount Fuji's dark slopes, below the snow (the snow ends 38% down the photo, the slopes and
+   ridges are dark down to about 80%, then bright orange trees). The photo covers the page, so on screens narrower than
+   16:9 its height IS the page's height and the form's top is simply --fy of the page; on wider screens the photo is
+   cropped top and bottom, and the same point of the photo is 50% + (--fy - 50%) × the photo's height (56.25vw). */
+
+.page {
+  --fy: .435;
+  --cw: 372px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* One screen; the page starts under the header (whose own space the header reserves above it). */
+  min-height: 100svh;
+  margin-top: calc(-1 * var(--header-sticky-h));
+  background: #0B1B2B;
+  color: #fff;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+@media (min-width: 1024px) {
+  .page { margin-top: calc(-1 * var(--header-h)); }
+}
+
+/* Exception (a): on this page the real header is frosted glass (white 62%, blur 22px, saturate 200%). Only its
+   background changes. The site footer is left out (the photo is the whole page), and the page needs no space kept
+   for the task bar under it: the task bar floats over the photo. */
+:global(body):has(.page) > :global(header) > div:last-child {
+  background: rgb(255 255 255 / .62);
+  -webkit-backdrop-filter: blur(22px) saturate(200%);
+  backdrop-filter: blur(22px) saturate(200%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :global(body):has(.page) > :global(header) > div:last-child { background: rgb(255 255 255 / .94); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :global(body):has(.page) > :global(header) > div:last-child { background: rgb(255 255 255 / .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+:global(body):has(.page) :global(#footer) { display: none; }
+:global(body[class]):has(.page) { padding-bottom: 0; }
+
+/* The photo: fills the page, zooms very slowly (1 to 1.07 over 26s, back and forth). */
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: zoom 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.photo img { object-fit: cover; object-position: 50% 50%; }
+@keyframes zoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+.form {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--fy) * 100%);
+  width: min(var(--cw), calc(100% - 28px));
+  margin-inline: auto;
+  text-align: center;
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 16/9) {
+  .form { top: calc(50% + (var(--fy) - .5) * 56.25vw); }
+}
+/* Phones and tablets: the photo is at least 820px tall, so its dark slopes (39% to 80% of it) always have room for the
+   whole form; on short screens it moves up (--pt) so the form, the help pill and the task bar (468px together, below
+   the snow) fit on one screen. The form's top is the same point of the photo: --pt + --fy × the photo's height. */
+@media (max-width: 1023.98px) {
+  .page { --hp: max(100svh, 820px); --pt: min(0px, calc(100svh - 468px - .39 * var(--hp))); }
+  .photo { inset: auto 0; top: var(--pt); height: var(--hp); }
+  .form { top: calc(var(--pt) + var(--fy) * var(--hp)); }
+}
+/* Short phones (old folds, small Androids): a taller photo (its slopes are 41% of it) and slightly tighter spacing, so
+   even the tallest step (a wrong code with a message) stays on the slopes and above the help pill and the task bar. */
+@media (max-width: 1023.98px) and (max-height: 760px) and (orientation: portrait) {
+  .page { --fy: .40; --hp: 940px; --pt: min(0px, calc(100svh - 540px - .39 * var(--hp))); }
+  .label { margin: 8px 0 18px; }
+}
+/* Phones on their side: the page scrolls; the photo is placed so its slopes start just under the header. */
+@media (max-width: 1023.98px) and (orientation: landscape) and (max-height: 520px) {
+  .page { min-height: 600px; --hp: 1100px; --pt: calc(var(--header-sticky-h) + 6px - .39 * var(--hp)); }
+}
+.page[data-step='done'] .form { visibility: hidden; }
+
+/* Opening: the logo, then the label, then the box and button rise into place (0.6s, 80ms apart). */
+.form > *, .step > * { animation: rise .6s cubic-bezier(.2, .7, .2, 1) backwards; }
+.form > :nth-child(2) { animation-delay: .08s; }
+.step > * { animation-delay: .16s; }
+.step > :nth-child(n+3) { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+.logo { display: block; width: 280px; max-width: 100%; height: auto; margin: 0 auto; }
+
+.label, .h { font-family: inherit; color: inherit; }
+.label {
+  display: block;
+  margin: 10px 0 26px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+.step { margin: 0; }
+
+/* The email box: a 50px glass pill. */
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 14px 0 22px;
+  border-radius: 99px;
+  text-align: left;
+  font-size: 14.5px;
+  color: #4B5563;
+  cursor: text;
+  transition: box-shadow .2s, background-color .2s;
+}
+.field:focus-within { background: rgb(255 255 255 / .9); box-shadow: 0 0 0 3px rgb(255 255 255 / .45); }
+.fieldIcon { width: 17px; height: 17px; flex: none; }
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px; /* no zoom on iPhones */
+  color: #1B2942;
+}
+.field input::placeholder { color: #4B5563; opacity: 1; }
+.tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0F6B5C;
+  color: #fff;
+  animation: tickIn .3s cubic-bezier(.3, 1.6, .5, 1);
+}
+.tick svg { width: 13px; height: 13px; }
+@keyframes tickIn { from { transform: scale(0); } }
+
+.fix { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; }
+
+/* Text buttons (the suggestion, Send again, Use a different email): 44px tall to the finger. */
+.textBtn {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.textBtn::after { content: ''; position: absolute; inset: -14px -4px; }
+.textBtn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+
+/* SEND CODE / VERIFY: 210 × 46, outlined; white with navy text once the email or the code is complete. */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 210px;
+  height: 46px;
+  margin: 14px auto 0;
+  border-radius: 99px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .25s, color .25s;
+}
+.btn svg { width: 15px; height: 15px; }
+.btn[aria-disabled='true'] { cursor: default; }
+.btn[data-ok] { background: #fff; color: #052943; }
+.btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* "No password …": a small glass pill with a shield. */
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 7px 15px 7px 11px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.note svg { width: 15px; height: 15px; flex: none; }
+
+.small { margin: 10px 0 0; font-size: 12.5px; line-height: 1.65; }
+
+/* Server messages and the wrong code: a light glass pill. */
+.alert {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 7px 15px 7px 11px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-align: left;
+}
+.alert svg { width: 15px; height: 15px; flex: none; }
+.step > .alert:first-child { margin: 0 0 12px; }
+
+/* The code step. */
+.h { margin: 0 0 4px; font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+.p { margin: 0 0 18px; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.p b { font-weight: 600; }
+
+.boxes { position: relative; display: flex; justify-content: center; gap: 8px; }
+.box {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 56px;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: #1B2942;
+  transition: box-shadow .15s, background-color .15s;
+}
+.box[data-cur] { background: rgb(255 255 255 / .9); box-shadow: 0 0 0 3px rgb(255 255 255 / .55); }
+.boxes[data-wrong] .box { border-color: #F2A99F; color: #B3261E; background: rgb(255 255 255 / .92); }
+/* One real input over the six boxes: typing, pasting and the phone's code offer all land in it. */
+.codeInput {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  letter-spacing: 2em;
+  -webkit-text-fill-color: transparent;
+}
+.codeInput::selection { background: transparent; }
+.boxes:has(.codeInput:focus-visible) { outline: 2px solid #fff; outline-offset: 5px; border-radius: 18px; }
+
+.wait { display: inline-flex; align-items: center; }
+.waitRing { width: 13px; height: 13px; margin-right: 6px; transform: rotate(-90deg); }
+.waitRing circle { fill: none; stroke-width: 3.5; }
+.waitTrack { stroke: rgb(255 255 255 / .3); }
+.waitArc { stroke: #fff; stroke-dasharray: 37.7; }
+
+/* "Trouble logging in? Help on WhatsApp": a glass pill at the bottom centre (12px above the task bar on phones). */
+.help {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px 7px 11px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: #fff;
+  text-decoration: none;
+  transform: translateX(-50%);
+}
+.help { --cap-a: .36; }
+.help::after { content: ''; position: absolute; inset: -7px 0; }
+.help svg { width: 15px; height: 15px; flex: none; }
+.help:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Preview only. */
+.done {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin-inline: auto;
+  top: 46%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 28px);
+  padding: 7px 15px 7px 11px;
+  border-radius: 20px;
+  text-align: left;
+  font-size: 12.5px;
+
+}
+.done svg { width: 15px; height: 15px; flex: none; }
+.previewBar {
+  position: absolute;
+  top: calc(var(--header-sticky-h) + 8px);
+  left: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.previewBar span { padding: 0 6px; font-weight: 600; }
+.previewBar button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 99px;
+  background: rgb(5 41 67 / .78);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (min-width: 1024px) { .previewBar { top: calc(var(--header-h) + 10px); } }
+
+/* Phones and tablets: the form sits lower, where the thumb reaches; the task bar floats below it. */
+@media (max-width: 1023.98px) {
+  .page { --fy: .43; }
+  .help { bottom: calc(var(--tabbar-top) + 12px); }
+}
+@media (max-width: 767.98px) {
+  .page { --cw: 312px; }
+  .logo { width: 236px; }
+  .note, .help { gap: 6px; padding: 7px 12px 7px 10px; font-size: 11.5px; }
+  .boxes { gap: 6px; }
+  .box { width: 42px; height: 52px; }
+}
+/* Very narrow (280 to 330): six boxes share the width. */
+@media (max-width: 339.98px) {
+  .box { width: calc((100% - 30px) / 6); }
+  .note { white-space: normal; text-align: left; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .photo, .form > *, .step > *, .tick { animation: none; }
+  .field, .box, .btn { transition: none; }
+}

@@ -75,3 +75,67 @@
     backdrop-filter: none;
   }
 }
+
+/* ---- Login page (/account when logged out) and the welcome loader: glass straight on the Mount Fuji photo ----
+   Values from docs/account-pages-design "Login page". White text sits only on the mountain's dark slopes. */
+
+/* The email box and the six code boxes: white 76%, blur 16px. */
+.field {
+  background: rgb(255 255 255 / .76);
+  border: 1px solid rgb(255 255 255 / .85);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+}
+
+/* The outlined button: white 1.5px border, a little white inside. */
+.outline {
+  background: rgb(255 255 255 / .07); /* the reference has 14%; 7% keeps its white text at 4.5:1 or more on every screen */
+  border: 1.5px solid #fff;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+}
+
+/* A small glass note on the photo ("No password …"): a little white, border white 45%. */
+.note {
+  background: rgb(255 255 255 / .08); /* the reference has 16%; 8% keeps its white text at 4.5:1 or more */
+  border: 1px solid rgb(255 255 255 / .45);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  color: #fff;
+}
+
+/* A light pill for a message (server errors, wrong code): white 86%, red text. */
+.alert {
+  background: rgb(255 255 255 / .86);
+  border: 1px solid #fff;
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  color: #B3261E;
+}
+
+/* The loader's glass circle around the initials. */
+.halo {
+  background: rgb(255 255 255 / .3);
+  border: 1px solid rgb(255 255 255 / .6);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+}
+
+/* The page behind the loader: blur 9px with a light navy tint. */
+.veil {
+  background: rgb(11 27 43 / .3);
+  -webkit-backdrop-filter: blur(9px) saturate(120%);
+  backdrop-filter: blur(9px) saturate(120%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .field, .alert { background: rgb(255 255 255 / .94); }
+  .outline, .note, .halo { background: rgb(14 30 50 / .72); }
+  .veil { background: rgb(11 27 43 / .72); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .field, .alert { background: rgb(255 255 255 / .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .outline, .note, .halo { background: rgb(14 30 50 / .72); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .veil { background: rgb(11 27 43 / .72); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

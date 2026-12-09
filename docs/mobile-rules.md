@@ -148,7 +148,12 @@ there is no task bar.
   weight 600. Each item fills its column (about 72 × 52px at 393px wide), well over 44px.
 - Bubble: one element under the current item, its column's width, 52px high, white at 92%, a 1px white border,
   shadow `0 2px 8px rgb(10 20 40 / .1)`. Pressed it lifts: scale 1.08, white at 60%, a brighter double rim, a deeper
-  shadow, 120ms. When no item matches the address (an offer page, the account page) the bubble is hidden.
+  shadow, 120ms. When no item matches the address (an offer page) the bubble is hidden. Account opens `/account` (the
+  login page while logged out) and the bubble sits under it there.
+- Filled icons: the Wishlist heart is filled while on Wishlist. The Account person is an outline until a login
+  completes, even on the login page; it fills green with a pop (scale .6 → 1, 450ms) at the moment the welcome
+  loader's initials land on it, then stays filled while on Account (`components/account/account-signal.ts`). A
+  login started elsewhere shows it filled for 0.6s, then the page the customer returns to. (Part 4, 2026-12-09)
 - Contrast measured 2026-12-05: labels 4.67:1 or better over every hero slide, a white page, a dark photo and the
   footer. With ink-500 they fell to 3.1 to 3.4:1 over the hero and the dark footer, so ink-600 is the muted grey.
 
@@ -156,7 +161,7 @@ there is no task bar.
 
 - Tap: the bubble glides to the tapped item in 420ms with a soft spring (`cubic-bezier(.3, 1.4, .5, 1)`, a very small
   overshoot), stretching like liquid on the way (scale 1.14 × 0.94 at 45% of the trip); the tapped icon pops (1 → 1.08
-  → 1, 260ms); the page opens at once. Trips and Account still open home-page anchors, so after the glide the bubble
+  → 1, 260ms); the page opens at once. Trips still opens a home-page anchor, so after the glide the bubble
   goes on to the item the address really matches (Home).
 - Press and slide: the bubble lifts on press; after 8px it follows the finger with no lag; the item under it turns
   the brand colour, its icon grows to 1.1 and Android phones give an 8ms vibration per new item. On release the

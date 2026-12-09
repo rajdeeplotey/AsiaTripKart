@@ -6,16 +6,18 @@ import { Compass, Heart, House, Luggage, User } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { useWishBadge, wishlistStyles as ws } from '@/components/wishlist/WishlistHost';
 import { GLIDE_MS, glideBubble, placeBubble, popIcon, useBubbleDrag } from '@/components/ui/glassBubble';
+import { useAccountMark } from '@/components/account/account-signal';
 import s from './tab-bar.module.css';
 
 // Mirrors the future app's bottom tabs (sitemap §6).
-// Trips and Account have no pages yet (they need login), so they still point at the home page anchors.
+// Account opens the account (the login page while logged out). Trips has no page yet, so it still points at a home
+// page anchor.
 const TABS = [
   { href: '/', label: 'Home', Icon: House, match: (p: string) => p === '/' },
   { href: '/tour-packages', label: 'Explore', Icon: Compass, match: (p: string) => /^\/(tour-packages|packages|destinations)(\/|$)/.test(p) },
   { href: '/#trips', label: 'Trips', Icon: Luggage, match: () => false },
   { href: '/wishlist', label: 'Wishlist', Icon: Heart, match: (p: string) => p.startsWith('/wishlist') },
-  { href: '/#account', label: 'Account', Icon: User, match: () => false },
+  { href: '/account', label: 'Account', Icon: User, match: (p: string) => p === '/account' || p.startsWith('/account/') },
 ];
 const indexFor = (path: string) => TABS.findIndex((t) => t.match(path));
 
@@ -25,7 +27,7 @@ const indexFor = (path: string) => TABS.findIndex((t) => t.match(path));
  * - The bubble follows the real page address: the server render and every page opened another way (the browser's
  *   back button) put it on the current item without animation.
  * - A tap glides it to the tapped item (420ms spring with a liquid stretch) and pops that icon; the page opens at once
- *   (the link's own navigation). Trips and Account still open home-page anchors, so after the glide the bubble goes on
+ *   (the link's own navigation). Trips still opens a home-page anchor, so after the glide the bubble goes on
  *   to the item the address really matches (Home).
  * - Press and slide: the bubble lifts, follows the finger across the bar, the item under it is highlighted, and on
  *   release the nearest item opens; lifted more than 40px above the bar, nothing opens and the bubble goes back.
@@ -36,6 +38,7 @@ export function MobileTabBar() {
   const path = usePathname();
   const router = useRouter();
   const wish = useWishBadge();
+  const acct = useAccountMark();
   const real = indexFor(path);
   const row = useRef<HTMLUListElement>(null);
   const bubble = useRef<HTMLSpanElement>(null);
@@ -48,7 +51,7 @@ export function MobileTabBar() {
   const [none, setNone] = useState(real < 0);
 
   // After a tap or a slide the bubble has gone where the finger chose; once that glide has landed, it goes on to the
-  // item the page address really matches (Trips and Account open home-page anchors).
+  // item the page address really matches (Trips opens a home-page anchor).
   const settleSoon = () => {
     window.clearTimeout(settle.current);
     settle.current = window.setTimeout(() => {
@@ -102,6 +105,14 @@ export function MobileTabBar() {
   }, [real]);
 
   useEffect(() => () => window.clearTimeout(settle.current), []);
+
+  // The welcome loader's initials have landed on Account: its icon fills with a small pop (account-signal.ts).
+  useEffect(() => {
+    if (!acct.bump) return;
+    const svg = icons.current[TABS.length - 1]?.querySelector('svg');
+    if (!svg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    svg.animate([{ transform: 'scale(.6)' }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.3, 1.6, .5, 1)' });
+  }, [acct.bump]);
 
   // The on-screen keyboard: a text field has focus, or the visible area is much shorter than the window.
   useEffect(() => {
@@ -167,6 +178,9 @@ export function MobileTabBar() {
                         <Icon aria-hidden fill={active ? 'currentColor' : 'none'} />
                         {wish.text && <span aria-hidden className={ws.badge}>{wish.text}</span>}
                       </span>
+                    ) : label === 'Account' ? (
+                      // Outline until a login completes; filled while on Account after that (account-signal.ts).
+                      <Icon aria-hidden fill={(acct.signedIn && active) || acct.flash ? 'currentColor' : 'none'} />
                     ) : (
                       <Icon aria-hidden />
                     )}
