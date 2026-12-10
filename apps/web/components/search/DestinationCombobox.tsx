@@ -9,6 +9,36 @@ import { FIELD_LABEL, FIELD_VALUE, fieldClass, SearchPanel } from './SearchPanel
 import { TypewriterPlaceholder } from './TypewriterPlaceholder';
 
 const DEBOUNCE_MS = 150;
+
+async function suggest(query: string, signal?: AbortSignal) {
+  const res = await fetch(`/api/destinations/suggest?q=${encodeURIComponent(query)}`, { signal });
+  if (!res.ok) throw new Error(`Suggest request failed: ${res.status}`);
+  return ((await res.json()) as { items: DestinationSuggestion[] }).items;
+}
+
+/** Popular destinations (the list for an empty query), kept for the visit once loaded. */
+let popular: DestinationSuggestion[] | null = null;
+let popularLoad: Promise<DestinationSuggestion[]> | null = null;
+
+/** Loads Popular destinations ahead of time (the search screen then opens with them, not half a second later). */
+export function prefetchPopular(signal?: AbortSignal): Promise<DestinationSuggestion[]> {
+  if (popular) return Promise.resolve(popular);
+  if (!popularLoad) {
+    popularLoad = suggest('').then(
+      (items) => (popular = items),
+      (err: unknown) => {
+        popularLoad = null;
+        throw err;
+      },
+    );
+  }
+  if (!signal) return popularLoad;
+  // A caller that gives up (closes the screen) only stops waiting; the shared load carries on.
+  return new Promise((resolve, reject) => {
+    signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+    popularLoad!.then(resolve, reject);
+  });
+}
 const TYPE_LABEL: Record<DestinationType, string> = { country: 'Country', region: 'Region', 'trip-style': 'Trip style' };
 
 function Highlighted({ text, query }: { text: string; query: string }) {
@@ -73,7 +103,8 @@ export const DestinationCombobox = forwardRef<
     typed?: { word: string; ms?: number; until?: number | null };
   }
 >(function DestinationCombobox({ value, open, active = false, inline = false, onTextChange, onSelect, onOpen, onClose, typed }, ref) {
-  const [items, setItems] = useState<DestinationSuggestion[] | null>(null);
+  // Popular destinations (the empty query) may be known already (prefetchPopular), so the search screen opens with them.
+  const [items, setItems] = useState<DestinationSuggestion[] | null>(() => (open && !value.trim() ? popular : null));
   const [highlight, setHighlight] = useState(-1);
   const [focused, setFocused] = useState(false);
   const animating = !value && !focused;
@@ -87,14 +118,16 @@ export const DestinationCombobox = forwardRef<
 
   useEffect(() => {
     if (!open) return;
+    if (!query && popular) {
+      setItems(popular);
+      return;
+    }
     const controller = new AbortController();
     const timer = setTimeout(
       async () => {
         try {
-          const res = await fetch(`/api/destinations/suggest?q=${encodeURIComponent(query)}`, { signal: controller.signal });
-          if (!res.ok) throw new Error(`Suggest request failed: ${res.status}`);
-          const body = (await res.json()) as { items: DestinationSuggestion[] };
-          setItems(body.items);
+          const items = query ? await suggest(query, controller.signal) : await prefetchPopular(controller.signal);
+          setItems(items);
         } catch {
           if (!controller.signal.aborted) setItems([]);
         }

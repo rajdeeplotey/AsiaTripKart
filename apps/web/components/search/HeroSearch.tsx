@@ -18,7 +18,7 @@ import {
   type SearchField,
   type SearchState,
 } from '@/lib/search-types';
-import { DestinationCombobox } from './DestinationCombobox';
+import { DestinationCombobox, prefetchPopular } from './DestinationCombobox';
 import { MobileSearchSheet } from './MobileSearchSheet';
 import { PopularChips } from './PopularChips';
 import { FIELD_LABEL, FIELD_VALUE, fieldClass } from './SearchPanel';
@@ -140,6 +140,20 @@ export function HeroSearch({ typed, onSummary }: { typed?: { word: string; ms?: 
   useEffect(() => {
     const saved = loadLastSearch();
     if (saved) setSearch(saved);
+  }, []);
+
+  // Below 1024px the search screen opens with Popular destinations: load them once the page is quiet, so they are part
+  // of the screen's first content rather than arriving after it.
+  useEffect(() => {
+    if (window.matchMedia(DESKTOP_QUERY).matches) return;
+    const load = () => void prefetchPopular().catch(() => {});
+    if (typeof window.requestIdleCallback !== 'function') {
+      // Safari before 18 has no idle callback.
+      const t = setTimeout(load, 1);
+      return () => clearTimeout(t);
+    }
+    const id = window.requestIdleCallback(load, { timeout: 3000 });
+    return () => window.cancelIdleCallback(id);
   }, []);
 
   const closeSheet = useCallback(() => {
@@ -341,7 +355,10 @@ export function HeroSearch({ typed, onSummary }: { typed?: { word: string; ms?: 
           ref={phoneBar}
           type="button"
           data-pressed={pressed ? '' : undefined}
-          onPointerDown={(e) => { if (e.isPrimary) setPressed(true); }}
+          onPointerDown={(e) => {
+            if (e.isPrimary) setPressed(true);
+            void prefetchPopular().catch(() => {});
+          }}
           onPointerUp={() => setPressed(false)}
           onPointerCancel={() => setPressed(false)}
           onPointerLeave={() => setPressed(false)}

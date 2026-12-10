@@ -1,23 +1,38 @@
-/* Phone search screen (MobileSearchSheet.tsx). It sits exactly over the visible part of the screen (its top, left,
-   width and height are set from window.visualViewport), so it never reaches under the on-screen keyboard.
+/* Phone search screen (MobileSearchSheet.tsx). It fills the layout viewport (inset 0), which the iOS keyboard does not
+   shrink, and its white layer reaches the large viewport's foot, so the page behind is never seen: not with the
+   keyboard up, not while it moves, not after it has gone. With the keyboard up the lower part of the list is simply
+   behind the keyboard. Only the button moves with the keyboard (a transform set by the component).
    The white screen is its own layer (.layer), which the component grows out of the search capsule with the Web
    Animations API (transform, plus the corner radius so it starts as the capsule); the content fades in over it. */
 .sheet {
+  inset: 0;
   isolation: isolate;
 }
 .layer {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: max(100%, 100lvh);
   background: #fff;
   transform-origin: 0 0;
 }
-/* The button's bottom space: the phone's home bar area, except with the keyboard up (the button then sits right on
-   the keyboard). */
+/* The button's bar sits on the screen's foot, over the list; the component lifts it onto the keyboard. Its bottom
+   space is the phone's home-bar area (the lift drops that space when the button sits on the keyboard). */
 .foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
   padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  will-change: transform;
 }
-.sheet[data-keyboard] .foot {
-  padding-bottom: 0.75rem;
+/* The scroll area that holds the rows runs under the button (and the keyboard): its bottom padding is the space they
+   cover, so the last row can always be scrolled into view above them. Only the innermost scroll area gets it (the Where
+   list scrolls inside the body). */
+.sheet [data-sheet-scroll]:not(:has([data-sheet-scroll])) {
+  padding-bottom: calc(var(--sheet-pad, 5rem) + 0.5rem);
 }
 /* Closing: nothing on the screen reacts to taps, so a second tap on ✕ can't act. The screen itself still catches them,
    so they don't fall through to whatever is under it either (e.g. the header's menu button). */

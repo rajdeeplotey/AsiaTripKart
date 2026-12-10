@@ -12,19 +12,48 @@ const GROW_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 /** The capsule's corner radius, so the white layer starts as the capsule itself. */
 const CAPSULE_R = 23;
 
+/** The button's ride with the on-screen keyboard: about the iOS keyboard's own time, with an ease-out. */
+const KB_MS = 250;
+const KB_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+/** Less than this between the visible area and the layout viewport is a browser bar, not a keyboard. */
+const KB_MIN = 120;
+/** How long a guess made from focus outranks a visual viewport that has not caught up yet (iOS reports the new size
+ *  only after the keyboard has finished moving, about 300 to 500ms later). */
+const GUESS_MS = 1000;
+/** The last keyboard height seen in this visit, per orientation, so the next focus can lift the button at once. */
+const lastKeyboard = { portrait: 0, landscape: 0 };
+
 type Content = { title: string; footerLabel: string; focusOnOpen: boolean; children: React.ReactNode };
-type Box = { top: number; left: number; width: number; height: number; keyboard: boolean };
 
 function reducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** The part of the screen the visitor can see: the visual viewport (above the on-screen keyboard), not 100vh. */
-function visibleBox(): Box {
+/** A field that brings up the on-screen keyboard. */
+function typingField(el: EventTarget | null): el is HTMLElement {
+  if (!(el instanceof HTMLElement)) return false;
+  if (el.isContentEditable || el instanceof HTMLTextAreaElement) return true;
+  return el instanceof HTMLInputElement && /^(text|search|email|tel|url|number|password)$/.test(el.type);
+}
+
+/** The layout viewport's height: what `position: fixed; inset: 0` fills. iOS keeps it when the keyboard opens; a
+ *  browser that resizes the page for the keyboard (Android, resizes-content) shrinks it, and then nothing is lifted. */
+function layoutHeight() {
+  return document.documentElement.clientHeight;
+}
+
+function orientation(): keyof typeof lastKeyboard {
+  return window.innerWidth > layoutHeight() ? 'landscape' : 'portrait';
+}
+
+/** The visual viewport now: its pan offset, and how much of the layout viewport the keyboard covers (0: none). Null
+ *  while pinch-zoomed, when its size says nothing about a keyboard. */
+function viewportNow() {
   const vv = window.visualViewport;
-  const full = window.innerHeight;
-  if (!vv) return { top: 0, left: 0, width: window.innerWidth, height: full, keyboard: false };
-  return { top: vv.offsetTop, left: vv.offsetLeft, width: vv.width, height: vv.height, keyboard: vv.height < full - 120 };
+  if (!vv) return { top: 0, left: 0, keyboard: 0 };
+  if (vv.scale > 1.01) return null;
+  const cover = layoutHeight() - vv.height;
+  return { top: vv.offsetTop, left: vv.offsetLeft, keyboard: cover > KB_MIN ? Math.round(cover) : 0 };
 }
 
 /** Is this element a scroll area of the sheet that can still scroll the way the finger is moving? */
@@ -40,9 +69,15 @@ function canScroll(el: Element | null, dy: number) {
  * Full-screen search screen (phones and tablets). Rendered in <body> so it sits above the header and tab bar, outside
  * the hero's stacking context.
  *
- * - It is exactly the visible part of the screen (window.visualViewport: its height and offset, followed on its resize
- *   and scroll events), so with the on-screen keyboard up the title, ✕ and typing box stay at the top, only the list
- *   scrolls, and the button sits just above the keyboard.
+ * - Its white layer always covers the whole screen (the large viewport, behind the keyboard too), and the list always
+ *   runs to the bottom of the screen with all its rows; with the keyboard up its lower part is simply behind the
+ *   keyboard (bottom padding keeps the last row scrollable above the keyboard and the button). So when the keyboard
+ *   leaves, nothing has to grow, arrive or fade in, and the page behind is never seen.
+ * - Only the button moves: a transform lifts it onto the keyboard. It starts moving the moment focus says the keyboard
+ *   is coming or going (focusin / focusout of a typing field), because iOS tells the page the new visual viewport only
+ *   after the keyboard has finished moving; the visual viewport's resize and scroll events then correct where it ends,
+ *   eased. Written straight to the elements, no React render per event. The title, ✕ and typing box follow the visual
+ *   viewport's offset, so they stay at the top while iOS pans.
  * - It opens in place (nothing is ever below the screen), so focusing the typing box never makes the browser scroll:
  *   a white layer grows out of the search capsule (`growFrom`) into the screen and the content fades in, 280ms; closing
  *   plays the same backwards. Reduced motion: no grow.
@@ -81,9 +116,10 @@ export function MobileSearchSheet({
   const panelRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const footRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [mounted, setMounted] = useState(open);
-  const [box, setBox] = useState<Box | null>(null);
   const anims = useRef<Animation[]>([]);
   const closing = useRef(false);
   const content = useRef<Content>({ title, footerLabel, focusOnOpen, children });
@@ -141,22 +177,21 @@ export function MobileSearchSheet({
     };
   }, [open, mounted, finishClose]);
 
-  // Opening: size to the visible screen, then the grow (from the capsule) and the content's fade.
+  // Opening: the grow (from the capsule) and the content's fade.
   useLayoutEffect(() => {
     if (!mounted) return;
-    const first = visibleBox();
-    setBox(first);
     const layer = layerRef.current;
     const panel = panelRef.current;
     if (!layer || !panel || reducedMotion()) return;
     const from = growFrom?.();
     const body = panel.querySelector<HTMLElement>('[data-sheet-content]');
     const list: Animation[] = [];
-    if (from && from.width > 0) {
-      const sx = from.width / first.width;
-      const sy = from.height / first.height;
-      const tx = from.left - first.left;
-      const ty = from.top - first.top;
+    const to = layer.getBoundingClientRect();
+    if (from && from.width > 0 && to.width > 0) {
+      const sx = from.width / to.width;
+      const sy = from.height / to.height;
+      const tx = from.left - to.left;
+      const ty = from.top - to.top;
       list.push(
         layer.animate(
           [
@@ -178,23 +213,116 @@ export function MobileSearchSheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted]);
 
-  // Follow the visual viewport (the keyboard coming and going, iOS panning) while on the page.
-  useEffect(() => {
+  // Follow the keyboard: only the button moves (a transform), and the top follows iOS's pan. Focus starts the button's
+  // move at once; the visual viewport's late events correct where it ends. No React state: written to the elements.
+  useLayoutEffect(() => {
     if (!mounted) return;
-    const vv = window.visualViewport;
+    const panel = panelRef.current;
+    const content = contentRef.current;
+    const foot = footRef.current;
+    if (!panel || !content || !foot) return;
+    let lift = -1; // the button's lift above the screen's foot (the keyboard's height); -1 until first placed
+    let pad = -1;
+    let guess: { up: boolean; until: number } | null = null;
     let raf = 0;
-    const update = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setBox(visibleBox()));
+    let shrink = 0;
+    let recheck = 0;
+
+    // The list's bottom padding: the button plus the keyboard. Grows at once; shrinks once the button has moved, and
+    // only if no row in view would move (a list scrolled to its very end keeps the space until the next change).
+    const setPad = (next: number) => {
+      clearTimeout(shrink);
+      if (next >= pad) {
+        pad = next;
+        panel.style.setProperty('--sheet-pad', `${next}px`);
+        return;
+      }
+      shrink = window.setTimeout(() => {
+        const cut = pad - next;
+        const areas = [...panel.querySelectorAll<HTMLElement>('[data-sheet-scroll]')];
+        if (areas.some((a) => a.scrollHeight > a.clientHeight + 1 && a.scrollTop + a.clientHeight > a.scrollHeight - cut - 1)) return;
+        pad = next;
+        panel.style.setProperty('--sheet-pad', `${next}px`);
+      }, KB_MS + 20);
     };
-    vv?.addEventListener('resize', update);
-    vv?.addEventListener('scroll', update);
-    window.addEventListener('resize', update);
+
+    const setLift = (next: number, eased: boolean) => {
+      if (next === lift) return;
+      const first = lift < 0;
+      lift = next;
+      foot.style.transition = eased && !first && !reducedMotion() ? `transform ${KB_MS}ms ${KB_EASE}` : 'none';
+      // On the keyboard the home-bar space under the button goes too: it sits right on the keyboard.
+      foot.style.transform = next > 0 ? `translate3d(0, calc(${-next}px - env(safe-area-inset-bottom)), 0)` : 'translate3d(0, 0, 0)';
+      setPad(foot.offsetHeight + next);
+    };
+
+    const setTop = (top: number, left: number) => {
+      content.style.transform = top || left ? `translate3d(${left}px, ${top}px, 0)` : '';
+    };
+
+    // The truth, from the visual viewport. A guess made from focus wins while the viewport has not caught up with it.
+    const measure = () => {
+      raf = 0;
+      const vv = viewportNow();
+      if (!vv) return;
+      setTop(vv.top, vv.left);
+      if (vv.keyboard) lastKeyboard[orientation()] = vv.keyboard;
+      if (guess && performance.now() < guess.until && guess.up !== vv.keyboard > 0) return;
+      guess = null;
+      setLift(vv.keyboard, true);
+    };
+    const onViewport = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+    const settleLater = () => {
+      clearTimeout(recheck);
+      recheck = window.setTimeout(measure, GUESS_MS + 20);
+    };
+
+    const goUp = () => {
+      const known = lastKeyboard[orientation()];
+      if (!known) return; // the first time in this visit: follow the visual viewport as it reports
+      guess = { up: true, until: performance.now() + GUESS_MS };
+      setLift(known, true);
+      settleLater();
+    };
+    const goDown = () => {
+      if (lift <= 0 && !guess?.up) return;
+      guess = { up: false, until: performance.now() + GUESS_MS };
+      setLift(0, true);
+      settleLater();
+    };
+
+    const onFocusIn = (e: FocusEvent) => {
+      if (typingField(e.target)) goUp();
+      else goDown(); // focus went to a button or the screen itself: the keyboard is leaving
+    };
+    const onFocusOut = (e: FocusEvent) => {
+      if (!typingField(e.target) || typingField(e.relatedTarget)) return; // one field to another: the keyboard stays
+      goDown();
+    };
+
+    // The first place, before the first paint. The typing box may have focus already (it takes it as the screen mounts).
+    const now = viewportNow();
+    if (now) setTop(now.top, now.left);
+    setLift(now?.keyboard ?? 0, false);
+    if (typingField(document.activeElement) && panel.contains(document.activeElement) && !now?.keyboard) goUp();
+
+    const vv = window.visualViewport;
+    vv?.addEventListener('resize', onViewport);
+    vv?.addEventListener('scroll', onViewport);
+    window.addEventListener('resize', onViewport);
+    panel.addEventListener('focusin', onFocusIn);
+    panel.addEventListener('focusout', onFocusOut);
     return () => {
       cancelAnimationFrame(raf);
-      vv?.removeEventListener('resize', update);
-      vv?.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      clearTimeout(shrink);
+      clearTimeout(recheck);
+      vv?.removeEventListener('resize', onViewport);
+      vv?.removeEventListener('scroll', onViewport);
+      window.removeEventListener('resize', onViewport);
+      panel.removeEventListener('focusin', onFocusIn);
+      panel.removeEventListener('focusout', onFocusOut);
     };
   }, [mounted]);
 
@@ -283,9 +411,6 @@ export function MobileSearchSheet({
 
   if (!mounted) return null;
 
-  // Until the first measure (same frame), the whole layout viewport.
-  const place: React.CSSProperties = box ? { top: box.top, left: box.left, width: box.width, height: box.height } : { top: 0, left: 0, right: 0, bottom: 0 };
-
   return createPortal(
     <div
       ref={panelRef}
@@ -293,22 +418,21 @@ export function MobileSearchSheet({
       aria-modal="true"
       aria-label={c.title}
       aria-hidden={open ? undefined : true}
-      data-keyboard={box?.keyboard ? '' : undefined}
-      style={place}
       className={`${s.sheet} ${open ? '' : s.closing} fixed z-drawer text-[#14110F] [--focus-ring:#14110F] [font-family:var(--font-manrope)] lg:hidden`}
     >
       {/* The white screen itself: grows out of the search capsule. */}
       <div ref={layerRef} aria-hidden className={s.layer} />
-      <div data-sheet-content className="relative flex h-full flex-col">
+      <div ref={contentRef} data-sheet-content className="relative flex h-full flex-col">
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#E3DDD5] pl-4 pr-2">
           <h2 className="font-[inherit] text-[1.125rem] font-bold text-[#14110F]">{c.title}</h2>
           <button ref={closeRef} type="button" aria-label="Close" onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full">
             <X aria-hidden size={24} />
           </button>
         </div>
-        {/* The body scrolls (When, Travellers); the Where list scrolls inside itself, under its fixed typing box. */}
+        {/* The body scrolls (When, Travellers); the Where list scrolls inside itself, under its fixed typing box. Both
+            run to the bottom of the screen, under the button and the keyboard (their bottom padding: --sheet-pad). */}
         <div ref={bodyRef} data-sheet-scroll className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-2">{c.children}</div>
-        <div className={`${s.foot} shrink-0 border-t border-[#E3DDD5] p-3`}>
+        <div ref={footRef} className={`${s.foot} border-t border-[#E3DDD5] p-3`}>
           <button type="button" onClick={onSubmit} className="h-[3.375rem] w-full rounded-xl bg-[#C4401A] text-[1rem] font-bold text-white transition-colors hover:bg-[#A8361A]">
             {c.footerLabel}
           </button>
