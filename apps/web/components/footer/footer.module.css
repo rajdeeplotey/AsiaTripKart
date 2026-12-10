@@ -281,3 +281,16 @@ a.cp:hover { background: rgb(244 238 226 / .13); border-color: color-mix(in srgb
   .col ul li a::after { inset: -6px 0; }
   .logo::after { inset: -14px 0; }
 }
+
+/* Screen fit (desktop; --fit in app/globals.css, docs/screen-rules.md): on a wide but short window the footer's band
+   spacing and its heading (never under 20px) shrink with --fit; its text and links keep their sizes. With --fit 1
+   every value is the one above. */
+@media (min-width: 1024px) {
+  .top { padding-block: calc(36px * var(--fit)) calc(30px * var(--fit)); }
+  .h2 { font-size: max(20px, calc(clamp(21px, 2.1vw, 26px) * var(--fit))); }
+  .explore { padding-block: calc(24px * var(--fit)); }
+  .cols { padding-block: calc(30px * var(--fit)); }
+}
+@media (min-width: 1440px) {
+  .h2 { font-size: max(20px, calc(32px * var(--fit))); }
+}

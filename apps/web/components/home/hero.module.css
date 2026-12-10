@@ -150,17 +150,10 @@
     --trust-pb: 1.25rem;
   }
 }
-/* The second pair, where the site's rem is 110% (app/globals.css: 1440px wide AND 880px high; the dev chip's "Off"
-   keeps the old width-only rule, so it keeps this pair too). */
+/* The second pair, where the site's rem is 110% (app/globals.css: 1440px wide AND 880px high). */
 @media (min-width: 1440px) and (min-height: 880px) {
   section.hero {
     --group-gap: 20px; /* see .group and .dots above */
-    --dots-gap: 0px;
-  }
-}
-@media (min-width: 1440px) {
-  :global(html[data-fit='off']) section.hero {
-    --group-gap: 20px;
     --dots-gap: 0px;
   }
 }

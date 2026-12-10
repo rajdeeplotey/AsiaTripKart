@@ -36,9 +36,9 @@
 .sharedHead h2 { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: 1.5rem; font-weight: 500; }
 .sharedHead p { margin: 4px 0 0; font-size: 14px; color: var(--ink-600); }
 
-.empty { display: grid; justify-items: center; gap: 10px; margin-top: 40px; padding: 48px 20px; border-radius: 24px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--brand-gold) 40%, transparent); text-align: center; }
+.empty { display: grid; justify-items: center; gap: 10px; margin-top: calc(40px * var(--fit)); padding: calc(48px * var(--fit)) 20px; border-radius: 24px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--brand-gold) 40%, transparent); text-align: center; }
 .emptyArt { margin-bottom: 4px; }
-.empty h2 { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: 1.8rem; font-weight: 500; }
+.empty h2 { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: calc(1.8rem * var(--fit)); font-weight: 500; }
 .empty > p { margin: 0 0 8px; font-size: 15px; color: var(--ink-600); }
 .popularLabel { margin: 18px 0 0 !important; font-size: 12px !important; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-500) !important; }
 .popular { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -82,4 +82,11 @@
 @media (max-width: 1023.98px) {
   :global(body[class]):has(.cta) { padding-bottom: calc(var(--tabbar-h) + var(--m-bar-h) + 16px); }
   :global(body[class]):has(.cta) .ctaSpacer { display: none; }
+}
+
+/* Screen fit (desktop; --fit in app/globals.css, docs/screen-rules.md): the page's spacing and the big title shrink
+   with --fit on a wide but short window. With --fit 1 every value is the one above. */
+@media (min-width: 1024px) {
+  .page { padding-block: calc(clamp(32px, 5vw, 64px) * var(--fit)) calc(clamp(56px, 7vw, 96px) * var(--fit)); }
+  .title { font-size: calc(clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem) * var(--fit)); }
 }

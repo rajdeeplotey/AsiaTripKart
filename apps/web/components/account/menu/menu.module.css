@@ -131,28 +131,19 @@
   .pill, .arrow { transition: none; }
 }
 
-/* The header slot: an ordinary item of the header's right-hand group, left of the heart. The header is already full
-   on small laptops (before Part 6 it was 24px too wide at 1024px), so the button gets smaller as the room shrinks:
-   - from 1220px: the pill (initials, first name, arrow); signed out, "Log in" in words from 1140px;
-   - 1100 to 1219px: a 40px circle like the heart (the initials; signed out, a person, named "Log in");
+/* The header slot (signed in only; signed out there is no button here): an ordinary item of the header's right-hand
+   group, left of the heart. The header is already full on small laptops, so the button gets smaller as the room shrinks:
+   - from 1220px: the pill (initials, first name, arrow);
+   - 1100 to 1219px: a 40px circle like the heart (the initials);
    - below 1100px: not shown (the header stays as it was). */
 .slot { display: flex; flex: none; align-items: center; height: 40px; }
 /* Signed in, while the server's answer is on its way: an empty place the pill's size, so nothing moves when it lands. */
 .wait { width: 142px; height: 40px; }
 
-.loginRound { display: none; }
 @media (max-width: 1219.98px) {
   .first, .arrow { display: none; }
   .pill { gap: 0; padding: 2px; }
   .wait { width: 40px; }
-}
-@media (max-width: 1139.98px) {
-  .slot .login { padding: 0; }
-  /* The words stay for screen readers. */
-  .loginWord { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .loginRound { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #F6F3EF; color: #14110F; }
-  .login[data-light] .loginRound { background: rgb(255 255 255 / .14); color: #fff; }
-  .loginRound svg { width: 17px; height: 17px; }
 }
 @media (max-width: 1099.98px) {
   .slot { display: none; }

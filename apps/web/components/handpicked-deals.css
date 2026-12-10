@@ -758,3 +758,12 @@
   .hd-section.section { padding-top: calc(64px * var(--fit)); padding-bottom: calc(5rem * var(--fit)); }
   .hd-heading { font-size: calc(clamp(30px, 3.6vw, 46px) * var(--fit)); }
 }
+
+/* Screen fit: the banners get smaller on a short window, and their small print with them (in cqw). There it never goes
+   under 11.5px, so it stays readable (docs/screen-rules.md). Tall windows and phones keep the sizes above. */
+@media (min-width: 1024px) and (max-height: 879.98px) {
+  .hd-section .hd-badge { font-size: max(11.5px, 1.2cqw); }
+  .hd-section .hd-offer { font-size: max(11.5px, 1.05cqw); }
+  .hd-section .hd-terms { font-size: max(11.5px, 0.95cqw); }
+  .hd-section .hd-price-suffix { font-size: max(11.5px, 1.3cqw); }
+}

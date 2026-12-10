@@ -628,23 +628,23 @@
   .td-title { font-size: calc(clamp(34px, 3.3vw, 47px) * var(--fit)); margin: calc(12px * var(--fit)) 0 calc(18px * var(--fit)); }
   .td-stage { margin-top: calc(24px * var(--fit)); }
 }
-/* The card width and gap only where --fit can be under 1 (a window under 880px high, not the dev chip's Off): the gap is
+/* The card width and gap only where --fit can be under 1 (a window under 880px high): the gap is
    worked out by subtraction, which could land a hair off 24px at --fit 1, so tall windows keep the rules above exactly.
    Three to a row (1024-1199px wide) the cards are also never taller than the window allows: width at most
    (window height - 304px) / 1.45, the room left by the header, title row, links and gaps (the arch is 1 : 1.45). */
 @media (min-width: 1024px) and (max-height: 879.98px) {
-  :where(html:not([data-fit='off'])) .td-row { --td-cw: max(200px, min(calc((100% - 2 * var(--td-gap)) / 3 * var(--fit)), calc((100svh - 304px) / 1.45))); column-gap: calc((100% - 3 * var(--td-cw)) / 2); }
-  :where(html:not([data-fit='off'])) .td-item { flex-basis: var(--td-cw); }
+  .td-row { --td-cw: max(200px, min(calc((100% - 2 * var(--td-gap)) / 3 * var(--fit)), calc((100svh - 304px) / 1.45))); column-gap: calc((100% - 3 * var(--td-cw)) / 2); }
+  .td-item { flex-basis: var(--td-cw); }
 }
-/* 1024-1199px wide in a window under 780px high, on the site's own ladder (C; not the dev chip's Off, A or B): three
+/* 1024-1199px wide in a window under 780px high, on the site's ladder (C): three
    shrunken arches would leave gaps of 100-170px, so four share the row instead, the same size or a little smaller
    (never under 200px, never taller than the window allows), with gaps of at least the usual 24px. */
 @media (min-width: 1024px) and (max-width: 1199.98px) and (max-height: 779.98px) {
-  :where(html:not([data-fit='off']):not([data-fit='A']):not([data-fit='B'])) .td-row {
+  .td-row {
     --td-cw: max(200px, min(calc((100% - 2 * var(--td-gap)) / 3 * var(--fit)), calc((100svh - 304px) / 1.45), calc((100% - 3 * var(--td-gap)) / 4)));
     column-gap: calc((100% - 4 * var(--td-cw)) / 3);
   }
 }
 @media (min-width: 1200px) and (max-height: 879.98px) {
-  :where(html:not([data-fit='off'])) .td-row { --td-cw: max(200px, calc((100% - 4 * var(--td-gap)) / 5 * var(--fit))); column-gap: calc((100% - 5 * var(--td-cw)) / 4); }
+  .td-row { --td-cw: max(200px, calc((100% - 4 * var(--td-gap)) / 5 * var(--fit))); column-gap: calc((100% - 5 * var(--td-cw)) / 4); }
 }

@@ -19,7 +19,7 @@
 
 /* ── Media ───────────────────────────────────────────────────────── */
 /* the photo area clips (not the card), so the card's hover shadow is not cut off */
-.media { position: relative; aspect-ratio: 4 / 3; flex: none; overflow: hidden; border-radius: 19px 19px 0 0; }
+.media { position: relative; aspect-ratio: 4 / calc(3 * var(--fit)); flex: none; overflow: hidden; border-radius: 19px 19px 0 0; }
 .gallery, .slides { position: absolute; inset: 0; }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
 .slides::-webkit-scrollbar { display: none; }

@@ -229,34 +229,15 @@ export function AccountButton({ transparent, ring }: { transparent: boolean; rin
     }
   };
 
-  const loginLink = `flex h-10 items-center whitespace-nowrap px-1.5 text-[14.5px] font-semibold underline-offset-4 hover:underline ${transparent ? 'text-white' : 'text-[#14110F]'} ${ring}`;
 
   const slot = (child: ReactNode) => <span className={m.slot}>{child}</span>;
 
   if (!signedIn) {
     // Loaded, with the "signed in" hint, the server's answer on its way: a pill-sized empty place.
     if (sess.status === 'unknown' && mounted) return slot(<span aria-hidden className={m.wait} />);
-    // Being drawn on the server (nothing known yet), or on the account pages themselves (the login is the page): the
-    // place of "Log in" is held, invisibly.
-    const words = (
-      <>
-        <span className={m.loginWord}>Log in</span>
-        <span className={m.loginRound} aria-hidden>
-          <User />
-        </span>
-      </>
-    );
-    if (sess.status === 'unknown' || path.startsWith('/account'))
-      return slot(
-        <span aria-hidden className={`${loginLink} ${m.login} invisible`}>
-          {words}
-        </span>,
-      );
-    return slot(
-      <Link href={`/account?next=${encodeURIComponent(path)}`} className={`${loginLink} ${m.login}`} data-light={transparent || undefined}>
-        {words}
-      </Link>,
-    );
+    // Signed out: no "Log in" button in the header (owner's request, 10 Dec 2026); the wishlist heart is the first
+    // button. Login stays reachable from the utility bar's "Log in" link and from /account.
+    return null;
   }
 
   const a = sess.account;

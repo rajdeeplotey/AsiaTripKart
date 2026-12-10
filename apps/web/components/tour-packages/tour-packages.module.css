@@ -207,3 +207,15 @@ select.control, .sortSelect {
   .helpTitle, .emptyTitle { font-size: var(--m-h3); }
   .helpText { font-size: var(--m-text-2); }
 }
+
+/* ── Screen fit (desktop; --fit in app/globals.css, docs/screen-rules.md) ──────────────────────────────────────────
+   On a wide but short window the top area's spacing, the heading and the cards' photos shrink with --fit (the photo
+   keeps the card's width and gets shorter), so the first row of trips shows under the search bar. Text of 15px or
+   less, the search bar and the buttons keep their sizes. With --fit 1 every value is the one above. */
+@media (min-width: 1024px) {
+  .top { padding: calc(40px * var(--fit)) 0 calc(36px * var(--fit)); }
+  .h1 { font-size: calc(clamp(32px, 3.6vw, 46px) * var(--fit)); }
+  .search { margin-top: calc(24px * var(--fit)); }
+  .results { padding: calc(28px * var(--fit)) 0 calc(64px * var(--fit)); }
+  .photo { aspect-ratio: 3 / calc(2 * var(--fit)); }
+}

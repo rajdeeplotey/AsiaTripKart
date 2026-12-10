@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 /** Full terms for every offer; each offer's details popup links to its own section (#offer-id). */
 export default function OfferTermsPage() {
   return (
-    <div className="container-av py-12 lg:py-16">
-      <h1 className="text-h1">Offer terms and conditions</h1>
+    <div className="container-av py-12 lg:py-[calc(4rem*var(--fit))]">
+      <h1 className="text-h1 lg:[font-size:calc(var(--text-h1)*var(--fit))]">Offer terms and conditions</h1>
       <p className="mt-3 max-w-2xl text-body text-ink-600">The full conditions for each offer shown on the AsiaTripKart homepage.</p>
       {OFFER_TABS.map((t) => (
         <section key={t.id} className="mt-10" aria-labelledby={`terms-${t.id}`}>

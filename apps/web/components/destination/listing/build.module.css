@@ -39,7 +39,7 @@
 .actions { grid-area: actions; }
 .kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--brand-gold); }
 .kicker::before { content: ''; width: 24px; height: 1px; background: var(--brand-gold); }
-.title { margin: 10px 0 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem); font-weight: 500; line-height: 1.1; letter-spacing: -.01em; }
+.title { margin: 10px 0 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-size: calc((clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem)) * var(--fit)); font-weight: 500; line-height: 1.1; letter-spacing: -.01em; }
 .title em { font-style: italic; color: var(--brand-gold); }
 .sub { max-width: 46ch; margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: rgb(255 255 255 / .8); }
 .steps { grid-area: steps; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 10px 0 0; padding: 0; list-style: none; }
@@ -86,7 +86,7 @@
   .archPhoto { aspect-ratio: 1.05; }
   .map { right: -10%; height: 90%; top: 10%; }
   .plane { width: 34px; height: 34px; }
-  .title { font-size: 1.7rem; }
+  .title { font-size: calc((1.7rem) * var(--fit)); }
   .sub { font-size: 14.5px; }
   .steps { flex-direction: column; align-items: stretch; gap: 6px; }
   .steps li + li::before { content: none; }
@@ -141,10 +141,10 @@
 /* Bhutan (Tenor Sans, wider than the serif): 2px smaller where the title would take one more line than before (keyed
    on the page, as the Maldives share the face). */
 @media (max-width: 366.98px), (min-width: 568px) and (max-width: 601.98px) {
-  [data-dest-page='bhutan'] .title { font-size: calc(1.7rem - 2px); }
+  [data-dest-page='bhutan'] .title { font-size: calc((calc(1.7rem - 2px)) * var(--fit)); }
 }
 @media (min-width: 641px) and (max-width: 671.98px), (min-width: 1162px) and (max-width: 1213.98px) {
-  [data-dest-page='bhutan'] .title { font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px); }
+  [data-dest-page='bhutan'] .title { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px)) * var(--fit)); }
 }
 /* Sri Lanka's heading face (Outfit): 500, upright, -0.01em, at the serif's size. */
 [data-dest-layout='standard'][data-dest-heading='outfit'] .title { font-weight: 500; letter-spacing: -.01em; }
@@ -153,47 +153,47 @@
 /* … a little wider than the serif: in three narrow width ranges the title would take one more line than before; there
    it is 2px smaller (the owner's limit) and keeps its line count (measured at 360–1920px against the serif). */
 @media (min-width: 384px) and (max-width: 394.98px), (min-width: 604px) and (max-width: 619.98px) {
-  [data-dest-layout='standard'][data-dest-heading='marcellus'] .title { font-size: calc(1.7rem - 2px); }
+  [data-dest-layout='standard'][data-dest-heading='marcellus'] .title { font-size: calc((calc(1.7rem - 2px)) * var(--fit)); }
 }
 @media (min-width: 719px) and (max-width: 739.98px), (min-width: 1256px) and (max-width: 1274.98px) {
-  [data-dest-layout='standard'][data-dest-heading='marcellus'] .title { font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px); }
+  [data-dest-layout='standard'][data-dest-heading='marcellus'] .title { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px)) * var(--fit)); }
 }
 /* Kashmir's heading face (Jost): 500, upright, letter-spacing 0. */
 [data-dest-layout='standard'][data-dest-heading='jost'] .title { font-weight: 500; letter-spacing: 0; }
 /* Bali's heading face (Poppins): 600, upright, letter-spacing 0, about 8% smaller. */
-[data-dest-layout='standard'][data-dest-heading='poppins'] .title { font-weight: 600; letter-spacing: 0; font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * .92); }
+[data-dest-layout='standard'][data-dest-heading='poppins'] .title { font-weight: 600; letter-spacing: 0; font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * .92)) * var(--fit)); }
 @media (max-width: 640px) {
-  [data-dest-layout='standard'][data-dest-heading='poppins'] .title { font-size: calc(1.7rem * .92); }
+  [data-dest-layout='standard'][data-dest-heading='poppins'] .title { font-size: calc((calc(1.7rem * .92)) * var(--fit)); }
 /* … and on Bali's page 2px smaller still where it would take one more line than before (524-532px; at 1039-1051px it still takes
    one more line even 2px smaller, the brief's limit, so it keeps its size there). */
 @media (min-width: 524px) and (max-width: 532.98px) {
-  [data-dest-layout='standard'][data-dest-page='bali'] .title { font-size: calc(1.7rem * .92 - 2px); }
+  [data-dest-layout='standard'][data-dest-page='bali'] .title { font-size: calc((calc(1.7rem * .92 - 2px)) * var(--fit)); }
 }
 /* Uzbekistan: 2px smaller still where the build block's title would take one more line than before (395-405px,
    614-626px; at 746-776px it still takes one more line even 2px smaller, the brief's limit, so it keeps its size). */
 @media (min-width: 395px) and (max-width: 405.98px), (min-width: 614px) and (max-width: 626.98px) {
-  [data-dest-layout='standard'][data-dest-page='uzbekistan'] .title { font-size: calc(1.7rem * .92 - 2px); }
+  [data-dest-layout='standard'][data-dest-page='uzbekistan'] .title { font-size: calc((calc(1.7rem * .92 - 2px)) * var(--fit)); }
 }
 }
 /* Turkey's heading face (El Messiri): 600, upright, letter-spacing 0, about 6% larger. */
-[data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-weight: 600; letter-spacing: 0; font-synthesis: none; font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * 1.06); }
+[data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-weight: 600; letter-spacing: 0; font-synthesis: none; font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * 1.06)) * var(--fit)); }
 @media (max-width: 640px) {
-  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: calc(1.7rem * 1.06); }
+  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: calc((calc(1.7rem * 1.06)) * var(--fit)); }
 }
 /* … back to the serif's size where the larger size would take one more line (563–579, 641 and 1146–1181px). */
 @media (min-width: 563px) and (max-width: 579.98px) {
-  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: 1.7rem; }
+  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: calc((1.7rem) * var(--fit)); }
 }
 @media (min-width: 641px) and (max-width: 641.98px), (min-width: 1146px) and (max-width: 1181.98px) {
-  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem); }
+  [data-dest-layout='standard'][data-dest-heading='el-messiri'] .title { font-size: calc((clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem)) * var(--fit)); }
 }
 /* Nepal's heading face (Mukta): 600, upright, -0.005em. */
 [data-dest-layout='standard'][data-dest-heading='mukta'] .title { font-weight: 600; letter-spacing: -.005em; }
 /* Malaysia's heading face (Lexend): 500, upright, -0.01em, 6% smaller (Lexend is wide). */
 /* … and 1px more, so it keeps its line count at every width (around 680px it would take one more line). */
-[data-dest-layout='standard'][data-dest-heading='lexend'] .title { font-weight: 500; letter-spacing: -.01em; font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * .94 - 1px); }
+[data-dest-layout='standard'][data-dest-heading='lexend'] .title { font-weight: 500; letter-spacing: -.01em; font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) * .94 - 1px)) * var(--fit)); }
 @media (max-width: 640px) {
-  [data-dest-layout='standard'][data-dest-heading='lexend'] .title { font-size: calc(1.7rem * .94 - 1px); }
+  [data-dest-layout='standard'][data-dest-heading='lexend'] .title { font-size: calc((calc(1.7rem * .94 - 1px)) * var(--fit)); }
 }
 /* theme.whiteAccent (Malaysia): on the orange block the highlights are white: the label at 85%, "10 minutes" white
    with a 2px underline (5px below, as the title is white too), the step circles white with accentInk numbers, the
@@ -230,7 +230,7 @@
 /* A little wider than the serif: on a narrow phone (below 414px) the title would take one more line; 2px smaller keeps
    its line count (the owner's limit). */
 @media (max-width: 413.98px) {
-  [data-dest-layout='standard'][data-dest-heading='plus-jakarta-sans'] .title { font-size: calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px); }
+  [data-dest-layout='standard'][data-dest-heading='plus-jakarta-sans'] .title { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem) - 2px)) * var(--fit)); }
 }
 
 /* ── Dubai look (theme.ornament 'star'): a small, calm card on the pale sky tint. No pattern, gradient, glow or map;
@@ -249,7 +249,7 @@
 [data-dest-ornament] .plane { color: var(--dest-theme-primary); }
 [data-dest-ornament] .kicker { gap: 0; font-size: 12px; color: var(--dest-theme-primary); }
 [data-dest-ornament] .kicker::before { content: none; }
-[data-dest-ornament] .title { margin: 6px 0 0; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: rgb(var(--ink-900-rgb)); }
+[data-dest-ornament] .title { margin: 6px 0 0; font-size: calc((22px) * var(--fit)); font-weight: 600; line-height: 1.2; letter-spacing: 0; color: rgb(var(--ink-900-rgb)); }
 [data-dest-ornament] .title em { font-style: normal; color: var(--dest-theme-primary); }
 [data-dest-ornament] .sub { max-width: 60ch; margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-600); }
 [data-dest-ornament] .steps { align-self: start; gap: 6px; margin: 0; }
@@ -279,7 +279,7 @@
 @media (max-width: 640px) {
   [data-dest-ornament] .card { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'steps' 'actions'; margin-top: 0; padding: 18px; gap: 12px; }
   [data-dest-ornament] .archWrap { display: none; }
-  [data-dest-ornament] .title { font-size: 18px; }
+  [data-dest-ornament] .title { font-size: calc((18px) * var(--fit)); }
   [data-dest-ornament] .steps { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
   [data-dest-ornament] .cta { justify-content: center; width: auto; }
 }
@@ -360,4 +360,13 @@
   }
   .cSteps[data-fade-start] { --fade-s: 28px; }
   .cSteps[data-fade-end] { --fade-e: 36px; }
+}
+
+/* Screen fit (desktop; --fit in app/globals.css, docs/screen-rules.md): on a wide but short window the card's top and
+   bottom padding and the arch photo (its width, so its height too, at the same shape) shrink with --fit (the title
+   sizes above are × --fit where they are set).
+   With --fit 1 every value is the one above. */
+@media (min-width: 1024px) {
+  .card { padding-block: calc(34px * var(--fit)) calc(30px * var(--fit)); }
+  .archWrap { width: min(100%, calc(270px * var(--fit))); }
 }

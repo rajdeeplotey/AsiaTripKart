@@ -112,3 +112,21 @@
   :global(body[class]):has(.bar) { padding-bottom: calc(var(--tabbar-h) + var(--m-bar-h) + 16px); }
   :global(body[class]):has(.bar) .barSpacer { display: none; }
 }
+
+/* ── Screen fit (desktop; --fit in app/globals.css, docs/screen-rules.md) ──────────────────────────────────────────
+   Display sizes shrink with --fit on a wide but short window: the page's padding, the title (never under 20px), the
+   step bar's spacing, the gaps between blocks and the summary's photo strip. Text of 15px or less, fields and buttons
+   keep their sizes. With --fit 1 every value is the one above. */
+@media (min-width: 1024px) {
+  .wrap { padding-block: calc(18px * var(--fit)) calc(56px * var(--fit)); }
+  .title { font-size: max(20px, calc(27px * var(--fit))); }
+  .steps { margin: calc(18px * var(--fit)) 0 calc(26px * var(--fit)); }
+  .step { gap: calc(22px * var(--fit)); }
+  .strip { height: calc(118px * var(--fit)); }
+  .sumBody { gap: calc(14px * var(--fit)); }
+}
+/* The sticky summary card is never taller than the room under the header (its top and 8px below it): on a short window
+   its list scrolls inside it. A card that fits is unchanged. */
+@media (min-width: 1024px) and (max-height: 879.98px) {
+  .summary { max-height: calc(100svh - var(--th-head) - 16px - 8px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+}

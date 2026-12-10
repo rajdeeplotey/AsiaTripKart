@@ -15,44 +15,26 @@ html {
    gets shorter (25-30px bands, at most 4% a step). Sections multiply their display sizes by it: big headings and cover
    words, cards, tiles, arches and photo boxes, section padding and large gaps. Text of 15px or less, borders, small
    icons and button heights (at least 36px) do not use it. Phones and tablets (below 1024px) and tall desktop windows
-   (880px high or more) always get 1, so they are pixel-identical to before.
+   (880px high or more) always get 1, so they are pixel-identical to before. The rules: docs/screen-rules.md.
 
-   THE STRENGTH IS SET HERE, IN ONE PLACE. Three ladders (value at 730px high; lowest value in brackets):
-     A Gentle 0.90 (0.86) · B Medium 0.84 (0.78) · C Strong 0.78 (0.72, the PC's own proportions)
-   The plain :root ladder is the one the site uses: C (chosen 9 Dec 2026). The html[data-fit] ladders exist only for the dev chip
-   (components/dev/FitSwitch.tsx), which sets data-fit="off|A|B|C" in development; production never sets it. */
+   THE STRENGTH IS SET HERE, IN ONE PLACE: strength C "Strong" (chosen 9 Dec 2026), 0.78 at 730px high, 0.72 lowest.
+   To change it, replace the numbers below band by band (each band applies under the window height in its query):
+     band          <880   <855   <830   <805   <780   <755   <730   <700   <670   <640
+     C (in use)    0.96   0.92   0.88   0.85   0.815  0.78   0.76   0.74   0.73   0.72
+     B Medium      0.97   0.94   0.91   0.88   0.86   0.84   0.82   0.80   0.79   0.78
+     A Gentle      0.98   0.96   0.95   0.94   0.92   0.90   0.89   0.88   0.87   0.86
+   To turn the fit off everywhere, set every value to 1. */
 :root { --fit: 1; }
-@media (min-width: 1024px) and (max-height: 879.98px) {
-  html[data-fit='B'] { --fit: 0.97; }  html[data-fit='A'] { --fit: 0.98; }  :root, html[data-fit='C'] { --fit: 0.96; }
-}
-@media (min-width: 1024px) and (max-height: 854.98px) {
-  html[data-fit='B'] { --fit: 0.94; }  html[data-fit='A'] { --fit: 0.96; }  :root, html[data-fit='C'] { --fit: 0.92; }
-}
-@media (min-width: 1024px) and (max-height: 829.98px) {
-  html[data-fit='B'] { --fit: 0.91; }  html[data-fit='A'] { --fit: 0.95; }  :root, html[data-fit='C'] { --fit: 0.88; }
-}
-@media (min-width: 1024px) and (max-height: 804.98px) {
-  html[data-fit='B'] { --fit: 0.88; }  html[data-fit='A'] { --fit: 0.94; }  :root, html[data-fit='C'] { --fit: 0.85; }
-}
-@media (min-width: 1024px) and (max-height: 779.98px) {
-  html[data-fit='B'] { --fit: 0.86; }  html[data-fit='A'] { --fit: 0.92; }  :root, html[data-fit='C'] { --fit: 0.815; }
-}
-@media (min-width: 1024px) and (max-height: 754.98px) { /* 730px high (the HP laptop) falls in this band */
-  html[data-fit='B'] { --fit: 0.84; }  html[data-fit='A'] { --fit: 0.90; }  :root, html[data-fit='C'] { --fit: 0.78; }
-}
-@media (min-width: 1024px) and (max-height: 729.98px) {
-  html[data-fit='B'] { --fit: 0.82; }  html[data-fit='A'] { --fit: 0.89; }  :root, html[data-fit='C'] { --fit: 0.76; }
-}
-@media (min-width: 1024px) and (max-height: 699.98px) {
-  html[data-fit='B'] { --fit: 0.80; }  html[data-fit='A'] { --fit: 0.88; }  :root, html[data-fit='C'] { --fit: 0.74; }
-}
-@media (min-width: 1024px) and (max-height: 669.98px) {
-  html[data-fit='B'] { --fit: 0.79; }  html[data-fit='A'] { --fit: 0.87; }  :root, html[data-fit='C'] { --fit: 0.73; }
-}
-@media (min-width: 1024px) and (max-height: 639.98px) { /* the lowest value, from 639px high down (620 and less included) */
-  html[data-fit='B'] { --fit: 0.78; }  html[data-fit='A'] { --fit: 0.86; }  :root, html[data-fit='C'] { --fit: 0.72; }
-}
-html[data-fit='off'] { --fit: 1; }
+@media (min-width: 1024px) and (max-height: 879.98px) { :root { --fit: 0.96; } }
+@media (min-width: 1024px) and (max-height: 854.98px) { :root { --fit: 0.92; } }
+@media (min-width: 1024px) and (max-height: 829.98px) { :root { --fit: 0.88; } }
+@media (min-width: 1024px) and (max-height: 804.98px) { :root { --fit: 0.85; } }
+@media (min-width: 1024px) and (max-height: 779.98px) { :root { --fit: 0.815; } }
+@media (min-width: 1024px) and (max-height: 754.98px) { :root { --fit: 0.78; } } /* 730px high (the HP laptop) */
+@media (min-width: 1024px) and (max-height: 729.98px) { :root { --fit: 0.76; } }
+@media (min-width: 1024px) and (max-height: 699.98px) { :root { --fit: 0.74; } }
+@media (min-width: 1024px) and (max-height: 669.98px) { :root { --fit: 0.73; } }
+@media (min-width: 1024px) and (max-height: 639.98px) { :root { --fit: 0.72; } } /* the lowest: 639px high and less */
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -60,10 +42,6 @@ html[data-fit='off'] { --fit: 1; }
      880 high or more). A wide but short window (a 1920 x 1080 laptop at Windows 125%: about 1520 x 730) stays at 100%. */
   @media (min-width: 1440px) and (min-height: 880px) {
     html { font-size: 110%; }
-  }
-  /* The dev-only screen-fit chip's "Off" (today's sizes): the old width-only rule. Never set in production. */
-  @media (min-width: 1440px) {
-    html[data-fit='off'] { font-size: 110%; }
   }
   body {
     @apply bg-surface-warm font-body text-body text-ink-600 antialiased;

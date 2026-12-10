@@ -3,6 +3,8 @@
 Every mobile change to the site (apps/web) obeys this page. Later mobile prompts redesign single sections; they keep
 these rules and this size scale.
 
+Desktop windows (1024px wide and up) have their own rules for wide but short screens: [screen-rules.md](screen-rules.md).
+
 ## Hard rules
 
 1. **Desktop does not change.** At 1024px wide and above every page looks exactly as it did. Mobile rules end at

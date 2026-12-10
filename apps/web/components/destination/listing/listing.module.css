@@ -232,7 +232,7 @@
 }
 
 /* ── Discover ─────────────────────────────────────────────────────── */
-.discover { display: grid; gap: 36px; padding-block: clamp(56px, 7vw, 96px) 0; }
+.discover { display: grid; gap: 36px; padding-block: calc(clamp(56px, 7vw, 96px) * var(--fit)) 0; }
 @media (min-width: 1024px) { .discover { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: start; } }
 .discoverText .lead { max-width: 60ch; }
 .discoverIntro { max-width: 60ch; margin: 0 0 28px; font-size: 16px; line-height: 1.7; color: var(--ink-700, rgb(var(--ink-900-rgb))); }
@@ -248,7 +248,7 @@
   border: 1px solid color-mix(in srgb, var(--brand-gold) 40%, transparent); border-radius: 20px; background: var(--surface);
 }
 @media (min-width: 640px) { .where { grid-template-columns: minmax(0, 1fr) 180px; } }
-.whereTitle { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: 1.35rem; font-weight: 500; }
+.whereTitle { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: calc((1.35rem) * var(--fit)); font-weight: 500; }
 .whereText { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-600); }
 .places { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
 .places button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface-warm); font-size: 12.5px; font-weight: 600; }
@@ -259,8 +259,8 @@
 .whereReset { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--brand-primary-800); text-decoration: underline; text-underline-offset: 3px; }
 .whereMap { max-height: 320px; }
 
-.mosaic { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: repeat(2, minmax(150px, 1fr)); gap: 14px; min-height: 380px; }
-@media (min-width: 1024px) { .mosaic { min-height: 560px; } }
+.mosaic { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: repeat(2, minmax(150px, 1fr)); gap: 14px; min-height: calc(380px * var(--fit)); }
+@media (min-width: 1024px) { .mosaic { min-height: calc(560px * var(--fit)); } }
 .tile { position: relative; margin: 0; overflow: hidden; border-radius: 20px; }
 .tileTall { grid-row: span 2; }
 .tile img { object-fit: cover; transition: transform .7s var(--ease-standard); }
@@ -271,7 +271,7 @@
 }
 
 /* ── Results layout: results 68% + sticky quote card ─────────────── */
-.resultsWrap { display: grid; gap: 32px; padding-block: clamp(56px, 7vw, 96px) 0; scroll-margin-top: calc(var(--header-sticky-h) + 8px); }
+.resultsWrap { display: grid; gap: 32px; padding-block: calc(clamp(56px, 7vw, 96px) * var(--fit)) 0; scroll-margin-top: calc(var(--header-sticky-h) + 8px); }
 .aside { display: none; }
 @media (min-width: 1024px) {
   .resultsWrap { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
@@ -371,15 +371,15 @@
 .fadeIn { animation: resultsIn .45s var(--ease-standard) both; }
 .loadMore { display: flex; justify-content: center; margin-top: 28px; }
 .empty { margin-top: 24px; padding: 40px 24px; border: 1px dashed color-mix(in srgb, var(--brand-gold) 70%, transparent); border-radius: 20px; background: var(--surface); text-align: center; }
-.empty h3 { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: 1.5rem; font-weight: 500; }
+.empty h3 { margin: 0; font-family: var(--font-playfair), var(--font-display); font-size: calc((1.5rem) * var(--fit)); font-weight: 500; }
 .empty p { margin: 8px 0 0; color: var(--ink-600); }
 .emptyActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
 
 /* Inserted: lead card (green) */
-.lead { display: grid; gap: 20px; padding: clamp(22px, 3vw, 32px); border-radius: 20px; background: var(--brand-primary-800); color: #fff; box-shadow: var(--shadow-card); }
+.lead { display: grid; gap: calc(20px * var(--fit)); padding: calc(clamp(22px, 3vw, 32px) * var(--fit)); border-radius: 20px; background: var(--brand-primary-800); color: #fff; box-shadow: var(--shadow-card); }
 @media (min-width: 768px) { .lead { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 32px; } }
 .leadText p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: rgb(255 255 255 / .85); }
-.leadTitle { margin: 6px 0 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); font-weight: 500; line-height: 1.15; }
+.leadTitle { margin: 6px 0 0; color: #fff; font-family: var(--font-playfair), var(--font-display); font-size: calc((clamp(1.6rem, 1.3rem + 1vw, 2.1rem)) * var(--fit)); font-weight: 500; line-height: 1.15; }
 .leadTitle em { font-style: italic; color: var(--brand-gold); }
 .leadForm { display: grid; gap: 12px; }
 .leadForm p[role='alert'] { color: #FFD2C2; }
@@ -534,19 +534,19 @@
    is 2px smaller (the owner's limit) and keeps its line count (measured at 360–1920px against the serif). Keyed on the
    page, as the Maldives share the face. */
 @media (min-width: 1279px), (min-width: 768px) and (max-width: 818.98px) {
-  .recolour[data-dest-page='bhutan'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
+  .recolour[data-dest-page='bhutan'] .leadTitle { font-size: calc((calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px)) * var(--fit)); }
 }
 @media (max-width: 364.98px) {
-  .recolour[data-dest-page='bhutan'] :global(#best-time-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+  .recolour[data-dest-page='bhutan'] :global(#best-time-title) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px)) * var(--fit)); }
 }
 @media (min-width: 371px) and (max-width: 398.98px) {
-  .recolour[data-dest-page='bhutan'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+  .recolour[data-dest-page='bhutan'] :global(#faq-title) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px)) * var(--fit)); }
 }
 @media (min-width: 488px) and (max-width: 532.98px) {
-  .recolour[data-dest-page='bhutan'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+  .recolour[data-dest-page='bhutan'] :global(#why-title) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px)) * var(--fit)); }
 }
 @media (min-width: 397px) and (max-width: 408.98px) {
-  .recolour[data-dest-page='bhutan'] .whereTitle { font-size: calc(1.35rem - 2px); }
+  .recolour[data-dest-page='bhutan'] .whereTitle { font-size: calc((calc(1.35rem - 2px)) * var(--fit)); }
 }
 @media (min-width: 768px) and (max-width: 806.98px) {
   .recolour[data-dest-page='bhutan'] .tip h3 { font-size: 13px; }
@@ -558,13 +558,13 @@
    smaller (the owner's limit) and keeps its line count: "Best time to visit Singapore", "Frequently asked questions"
    and "Why book Singapore with AsiaTripKart" (2px), "New Singapore trips are being added" (2px), "Where you'll go" (1px). */
 @media (max-width: 759.98px) {
-  .recolour[data-dest-heading='plus-jakarta-sans'] :is(:global(#best-time-title), :global(#faq-title), :global(#why-title)) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
-  .recolour[data-dest-heading='plus-jakarta-sans'] .empty h3 { font-size: calc(1.5rem - 2px); }
-  .recolour[data-dest-heading='plus-jakarta-sans'] .whereTitle { font-size: calc(1.35rem - 1px); }
+  .recolour[data-dest-heading='plus-jakarta-sans'] :is(:global(#best-time-title), :global(#faq-title), :global(#why-title)) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px)) * var(--fit)); }
+  .recolour[data-dest-heading='plus-jakarta-sans'] .empty h3 { font-size: calc((calc(1.5rem - 2px)) * var(--fit)); }
+  .recolour[data-dest-heading='plus-jakarta-sans'] .whereTitle { font-size: calc((calc(1.35rem - 1px)) * var(--fit)); }
 }
 /* Likewise "Let us help you decide" (it would take two lines at 1280px) and the best-time summary titles ("May – Oct:
    hot with short showers" would take two lines around 900px): 2px and 1px smaller. */
-.recolour[data-dest-heading='plus-jakarta-sans'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
+.recolour[data-dest-heading='plus-jakarta-sans'] .leadTitle { font-size: calc((calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px)) * var(--fit)); }
 .recolour[data-dest-heading='plus-jakarta-sans'] .tip h3 { font-size: 14px; }
 /* Sri Lanka's heading face (Outfit): 500, upright, -0.01em, at the serif's sizes. */
 .recolour[data-dest-heading='outfit'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .heroPosterLow .posterTag) { font-weight: 500; letter-spacing: -.01em; }
@@ -574,60 +574,60 @@
 /* … a little wider than the serif, so in a few width ranges a heading would take one more line than before; there it is
    2px smaller (the owner's limit) and keeps its line count (measured at 360–1920px against the serif). */
 @media (min-width: 1279px) and (max-width: 1439.98px) {
-  .recolour[data-dest-heading='marcellus'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
+  .recolour[data-dest-heading='marcellus'] .leadTitle { font-size: calc((calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px)) * var(--fit)); }
 }
 @media (min-width: 370px) and (max-width: 379.98px) {
-  .recolour[data-dest-heading='marcellus'] :global(#best-time-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+  .recolour[data-dest-heading='marcellus'] :global(#best-time-title) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px)) * var(--fit)); }
 }
 @media (min-width: 540px) and (max-width: 554.98px) {
-  .recolour[data-dest-heading='marcellus'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+  .recolour[data-dest-heading='marcellus'] :global(#why-title) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px)) * var(--fit)); }
 }
 @media (min-width: 397px) and (max-width: 404.98px) {
-  .recolour[data-dest-heading='marcellus'] .whereTitle { font-size: calc(1.35rem - 2px); }
+  .recolour[data-dest-heading='marcellus'] .whereTitle { font-size: calc((calc(1.35rem - 2px)) * var(--fit)); }
 }
 @media (min-width: 481px) and (max-width: 489.98px) {
-  .recolour[data-dest-heading='marcellus'] .empty h3 { font-size: calc(1.5rem - 2px); }
+  .recolour[data-dest-heading='marcellus'] .empty h3 { font-size: calc((calc(1.5rem - 2px)) * var(--fit)); }
 }
 /* Kashmir's heading face (Jost): 500, upright, letter-spacing 0 (the phone title too). */
 .recolour[data-dest-heading='jost'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .heroPosterLow .posterTag) { font-weight: 500; letter-spacing: 0; }
 /* Bali's heading face (Poppins, the site's instance): 600, upright, letter-spacing 0, each about 8% smaller than before
    (Poppins is wider than the Philosopher it replaces). The cover's name keeps Philosopher (low.sky). */
 .recolour[data-dest-heading='poppins'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 600; letter-spacing: 0; }
-.recolour[data-dest-heading='poppins'] .whereTitle { font-size: calc(1.35rem * .92); }
-.recolour[data-dest-heading='poppins'] .empty h3 { font-size: calc(1.5rem * .92); }
-.recolour[data-dest-heading='poppins'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92); }
+.recolour[data-dest-heading='poppins'] .whereTitle { font-size: calc((calc(1.35rem * .92)) * var(--fit)); }
+.recolour[data-dest-heading='poppins'] .empty h3 { font-size: calc((calc(1.5rem * .92)) * var(--fit)); }
+.recolour[data-dest-heading='poppins'] .leadTitle { font-size: calc((calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92)) * var(--fit)); }
 .recolour[data-dest-heading='poppins'] .tip h3 { font-size: calc(15px * .92); }
 .recolour[data-dest-heading='poppins'] .why h3 { font-size: calc(16px * .92); }
 /* … and on Bali's page 2px smaller still (the brief's limit) only where a heading would take one more line than before (measured 1px at
    a time, 360-1920px): "Frequently asked questions" 383-393px, "Why book Bali…" 435-447px, the best-time titles at
    768px, "Let us help you decide" 1262-1439px (the build block's title is in build.module.css). */
 @media (min-width: 383px) and (max-width: 393.98px) {
-  .recolour[data-dest-page='bali'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+  .recolour[data-dest-page='bali'] :global(#faq-title) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px)) * var(--fit)); }
 }
 @media (min-width: 435px) and (max-width: 447.98px) {
-  .recolour[data-dest-page='bali'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+  .recolour[data-dest-page='bali'] :global(#why-title) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px)) * var(--fit)); }
 }
 @media (min-width: 768px) and (max-width: 768.98px) {
   .recolour[data-dest-page='bali'] .tip h3 { font-size: calc(15px * .92 - 2px); }
 }
 @media (min-width: 1262px) and (max-width: 1439.98px) {
-  .recolour[data-dest-page='bali'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92 - 2px); }
+  .recolour[data-dest-page='bali'] .leadTitle { font-size: calc((calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92 - 2px)) * var(--fit)); }
 }
 /* Uzbekistan (Poppins too): 2px smaller still only where a heading would take one more line than before (measured 1px
    at a time and on fresh pages): FAQs 371-393px, "Best time to visit…" 380-397px, "Where you'll go" 397-401px, "Why
    book…" 555-581px, the third best-time title at 833-835px and the first at 902-921px, "Let us help you decide" 1279-1439px (the build
    block's title is in build.module.css). */
 @media (min-width: 371px) and (max-width: 393.98px) {
-  .recolour[data-dest-page='uzbekistan'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+  .recolour[data-dest-page='uzbekistan'] :global(#faq-title) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px)) * var(--fit)); }
 }
 @media (min-width: 380px) and (max-width: 397.98px) {
-  .recolour[data-dest-page='uzbekistan'] :global(#best-time-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+  .recolour[data-dest-page='uzbekistan'] :global(#best-time-title) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px)) * var(--fit)); }
 }
 @media (min-width: 397px) and (max-width: 401.98px) {
-  .recolour[data-dest-page='uzbekistan'] .whereTitle { font-size: calc(1.35rem * .92 - 2px); }
+  .recolour[data-dest-page='uzbekistan'] .whereTitle { font-size: calc((calc(1.35rem * .92 - 2px)) * var(--fit)); }
 }
 @media (min-width: 555px) and (max-width: 581.98px) {
-  .recolour[data-dest-page='uzbekistan'] :global(#why-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px); }
+  .recolour[data-dest-page='uzbekistan'] :global(#why-title) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .92 - 2px)) * var(--fit)); }
 }
 @media (min-width: 833px) and (max-width: 835.98px) {
   .recolour[data-dest-page='uzbekistan'] .tip:nth-child(3) h3 { font-size: calc(15px * .92 - 2px); }
@@ -636,42 +636,42 @@
   .recolour[data-dest-page='uzbekistan'] .tip:nth-child(1) h3 { font-size: calc(15px * .92 - 2px); }
 }
 @media (min-width: 1279px) and (max-width: 1439.98px) {
-  .recolour[data-dest-page='uzbekistan'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92 - 2px); }
+  .recolour[data-dest-page='uzbekistan'] .leadTitle { font-size: calc((calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .92 - 2px)) * var(--fit)); }
 }
 /* … where "Where you'll go" would take one more line than with the serif (397–398px), 2px smaller (the owner's limit). */
 @media (min-width: 397px) and (max-width: 398.98px) {
-  .recolour[data-dest-heading='jost'] .whereTitle { font-size: calc(1.35rem - 2px); }
+  .recolour[data-dest-heading='jost'] .whereTitle { font-size: calc((calc(1.35rem - 2px)) * var(--fit)); }
   /* Vietnam (Jost too) keeps its size here: at its full size it wraps as it did before. */
-  .recolour[data-dest-page='vietnam'] .whereTitle { font-size: 1.35rem; }
+  .recolour[data-dest-page='vietnam'] .whereTitle { font-size: calc((1.35rem) * var(--fit)); }
 }
 /* Turkey's heading face (El Messiri): 600, upright, letter-spacing 0, about 6% larger than the serif (it looks small);
    the phone title keeps its 30px. */
 .recolour[data-dest-heading='el-messiri'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .heroPosterLow .posterTag) { font-weight: 600; letter-spacing: 0; font-synthesis: none; }
-.recolour[data-dest-heading='el-messiri'] .whereTitle { font-size: calc(1.35rem * 1.06); }
-.recolour[data-dest-heading='el-messiri'] .empty h3 { font-size: calc(1.5rem * 1.06); }
-.recolour[data-dest-heading='el-messiri'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * 1.06); }
+.recolour[data-dest-heading='el-messiri'] .whereTitle { font-size: calc((calc(1.35rem * 1.06)) * var(--fit)); }
+.recolour[data-dest-heading='el-messiri'] .empty h3 { font-size: calc((calc(1.5rem * 1.06)) * var(--fit)); }
+.recolour[data-dest-heading='el-messiri'] .leadTitle { font-size: calc((calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * 1.06)) * var(--fit)); }
 .recolour[data-dest-heading='el-messiri'] .tip h3 { font-size: 16px; }
 .recolour[data-dest-heading='el-messiri'] .why h3 { font-size: 17px; }
 /* … back to the serif's size only where the larger size would take one more line than the serif (measured 1px at a time,
    360–1920px): "Frequently asked questions", "Where you'll go", the empty-state title, "Why book Turkey…", the best-time
    titles and "Let us help you decide" (the build block's title is in build.module.css). */
 @media (min-width: 371px) and (max-width: 384.98px) {
-  .recolour[data-dest-heading='el-messiri'] :global(#faq-title) { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); }
+  .recolour[data-dest-heading='el-messiri'] :global(#faq-title) { font-size: calc((clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)) * var(--fit)); }
 }
 @media (min-width: 397px) and (max-width: 399.98px) {
-  .recolour[data-dest-heading='el-messiri'] .whereTitle { font-size: 1.35rem; }
+  .recolour[data-dest-heading='el-messiri'] .whereTitle { font-size: calc((1.35rem) * var(--fit)); }
 }
 @media (min-width: 445px) and (max-width: 451.98px) {
-  .recolour[data-dest-heading='el-messiri'] .empty h3 { font-size: 1.5rem; }
+  .recolour[data-dest-heading='el-messiri'] .empty h3 { font-size: calc((1.5rem) * var(--fit)); }
 }
 @media (min-width: 481px) and (max-width: 502.98px) {
-  .recolour[data-dest-heading='el-messiri'] :global(#why-title) { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); }
+  .recolour[data-dest-heading='el-messiri'] :global(#why-title) { font-size: calc((clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)) * var(--fit)); }
 }
 @media (min-width: 902px) and (max-width: 925.98px) {
   .recolour[data-dest-heading='el-messiri'] .tip h3 { font-size: 15px; }
 }
 @media (min-width: 1279px) and (max-width: 1439.98px) {
-  .recolour[data-dest-heading='el-messiri'] .leadTitle { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); }
+  .recolour[data-dest-heading='el-messiri'] .leadTitle { font-size: calc((clamp(1.6rem, 1.3rem + 1vw, 2.1rem)) * var(--fit)); }
 }
 /* Nepal's heading face (Mukta): 600, upright, -0.005em (the cover title too, at clamp(20px, 2vw, 27px) on the bar). */
 .recolour[data-dest-heading='mukta'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3, .posterFrostTitle) { font-weight: 600; letter-spacing: -.005em; }
@@ -680,12 +680,12 @@
 }
 /* Malaysia's heading face (Lexend): 500, upright, -0.01em, each about 6% smaller than the serif (Lexend is wide). */
 .recolour[data-dest-heading='lexend'] :is(.whereTitle, .leadTitle, .tip h3, .why h3, .empty h3) { font-weight: 500; letter-spacing: -.01em; }
-.recolour[data-dest-heading='lexend'] .whereTitle { font-size: calc(1.35rem * .94); }
-.recolour[data-dest-heading='lexend'] .empty h3 { font-size: calc(1.5rem * .94); }
+.recolour[data-dest-heading='lexend'] .whereTitle { font-size: calc((calc(1.35rem * .94)) * var(--fit)); }
+.recolour[data-dest-heading='lexend'] .empty h3 { font-size: calc((calc(1.5rem * .94)) * var(--fit)); }
 /* … and 1px more where a heading would still wrap differently (the owner's limit is 2px): "Let us help you decide",
    "Best time to visit Malaysia", "Frequently asked questions" (here) and the build block's title (build.module.css). */
-.recolour[data-dest-heading='lexend'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .94 - 1px); }
-.recolour[data-dest-heading='lexend'] :is(:global(#best-time-title), :global(#faq-title)) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .94 - 1px); }
+.recolour[data-dest-heading='lexend'] .leadTitle { font-size: calc((calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) * .94 - 1px)) * var(--fit)); }
+.recolour[data-dest-heading='lexend'] :is(:global(#best-time-title), :global(#faq-title)) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) * .94 - 1px)) * var(--fit)); }
 .recolour[data-dest-heading='lexend'] .tip h3 { font-size: 14px; }
 .recolour[data-dest-heading='lexend'] .why h3 { font-size: 15px; }
 /* theme.whiteAccent with theme.textPrimary (Malaysia): small primary-coloured text ("Read more", "Show all places", the
@@ -726,10 +726,10 @@
 /* Vietnam's heading face (Be Vietnam Pro) is a little wider than the serif: two headings would wrap onto a second line
    ("Let us help you decide" in the help block, "Frequently asked questions" on phones), so they are set 2px smaller
    (the owner's limit) and keep their one line. */
-.recolour[data-dest-heading='be-vietnam-pro'] .leadTitle { font-size: calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px); }
-.recolour[data-dest-heading='be-vietnam-pro'] :global(#faq-title) { font-size: calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px); }
+.recolour[data-dest-heading='be-vietnam-pro'] .leadTitle { font-size: calc((calc(clamp(1.6rem, 1.3rem + 1vw, 2.1rem) - 2px)) * var(--fit)); }
+.recolour[data-dest-heading='be-vietnam-pro'] :global(#faq-title) { font-size: calc((calc(clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem) - 2px)) * var(--fit)); }
 /* "Let us help you decide" as its own pale panel after "Why book" (Results.tsx LeadCard panel). */
-.helpWrap { padding-block: clamp(48px, 6vw, 88px) 0; }
+.helpWrap { padding-block: calc(clamp(48px, 6vw, 88px) * var(--fit)) 0; }
 .helpPanel {
   display: grid; gap: 20px; padding: clamp(22px, 3vw, 30px); border-radius: 20px;
   background: var(--dest-theme-tint, var(--brand-primary-50)); border: 1px solid color-mix(in srgb, var(--dest-theme-accent, var(--brand-gold)) 45%, #fff);
@@ -755,7 +755,7 @@
   background: #E4DED3;
   box-shadow: 0 0 0 3px var(--surface-warm), 0 0 0 6px var(--ring), 0 18px 28px -20px rgb(8 37 82 / .6);
 }
-@media (min-width: 640px) { .seasonCard { height: 230px; } }
+@media (min-width: 640px) { .seasonCard { height: calc(230px * var(--fit)); } }
 .seasonCard::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(8 37 82 / 0) 25%, rgb(8 37 82 / .92) 100%); }
 /* The clip's first frame as a photo, always at the bottom: whatever the videos do, the card shows a picture.
    Same box, fit and crop as the videos, so a video fading in over it lines up exactly. */
@@ -825,13 +825,13 @@
   overflow: hidden; border-radius: 999px 999px 14px 14px; text-align: center; color: #fff; background: var(--brand-primary-800);
   box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--dest-theme-accent, var(--brand-gold)), 0 20px 30px -22px rgb(5 41 67 / .6);
 }
-@media (min-width: 1024px) { .place { height: 250px; } }
+@media (min-width: 1024px) { .place { height: calc(250px * var(--fit)); } }
 .place img { z-index: -2; object-fit: cover; }
 .place::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, color-mix(in srgb, var(--brand-primary-800) 35%, transparent), color-mix(in srgb, var(--brand-primary-800) 20%, transparent) 35%, color-mix(in srgb, var(--brand-primary) 95%, transparent));
 }
-.placeNative { position: absolute; top: 30px; left: 0; right: 0; font: 600 30px/1 var(--dest-font-jp, serif); text-shadow: 0 2px 14px rgb(8 37 82 / .7); }
+.placeNative { position: absolute; top: 30px; left: 0; right: 0; font: 600 calc(30px * var(--fit))/1 var(--dest-font-jp, serif); text-shadow: 0 2px 14px rgb(8 37 82 / .7); }
 .place b { font-size: 19px; font-weight: 700; line-height: 1.2; }
 .place small { margin-top: 3px; font-size: 12px; line-height: 1.4; opacity: .92; }
 .placeLink { transition: transform .3s var(--ease-standard); }
@@ -938,7 +938,7 @@
 /* hero.poster.firstScreen (Thailand), desktop and tablet: the cover and the facts strip in one block (ListingHero's
    section, then #th-facts; app/destinations/[destination]/page.tsx wraps them) that ends exactly at the bottom of the
    first screen: at most the window's height less the site header's own height (the same tokens that reserve the fixed
-   header's room above the page: --header-sticky-h below 1024px, --header-h from 1024px), never less than 560px (a very
+   header's room above the page: --header-sticky-h below 1024px, --header-h from 1024px), never less than 560px × --fit (a very
    short window then scrolls to the strip). A column: the cover first, at its natural height (full width ÷ the photo's
    ratio, never taller), shrinking to whatever the strip leaves (min-height 0); the strip after it at its own height,
    overlapping the cover by its usual 32px. Pure CSS from known sizes, so the block has its height before the photo
@@ -949,7 +949,7 @@
   .firstScreen > :global(#th-facts) { flex: none; }
 }
 @media (min-width: 1024px) {
-  .firstScreen { max-height: max(560px, calc(100svh - var(--header-h))); }
+  .firstScreen { max-height: max(calc(560px * var(--fit)), calc(100svh - var(--header-h))); }
 }
 /* firstScreen with a column of its own (Vietnam's centreCol, Bali's leftCol): on a window too short for the whole
    column, the description goes first, so the label, title, search bar and buttons keep clear of the facts strip. */
@@ -1199,7 +1199,7 @@
   height: 210px; padding: 0 10px 16px; border-radius: 0 0 16px 16px; box-shadow: none;
   -webkit-mask: var(--dest-arch) center / 100% 100% no-repeat; mask: var(--dest-arch) center / 100% 100% no-repeat;
 }
-@media (min-width: 1024px) { .themed[data-dest-ornament] .place { height: 250px; } }
+@media (min-width: 1024px) { .themed[data-dest-ornament] .place { height: calc(250px * var(--fit)); } }
 .themed[data-dest-ornament] .place::before { background: linear-gradient(180deg, rgb(4 30 70 / 0) 40%, rgb(4 30 70 / .88) 100%); }
 .themed[data-dest-ornament] .place b { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
 .themed[data-dest-ornament] .place small { font-size: 12.5px; }
@@ -1222,7 +1222,7 @@
   padding: 0 6px 16px; overflow: hidden; text-align: center; color: #fff; background: var(--dest-theme-primary, var(--brand-primary-800));
   -webkit-mask: var(--dest-arch) center / 100% 100% no-repeat; mask: var(--dest-arch) center / 100% 100% no-repeat;
 }
-@media (min-width: 640px) { .world { height: 240px; padding-inline: 12px; padding-bottom: 18px; } }
+@media (min-width: 640px) { .world { height: calc(240px * var(--fit)); padding-inline: 12px; padding-bottom: 18px; } }
 .world img { z-index: -2; object-fit: cover; }
 .world::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(10 10 10 / 0) 30%, rgb(10 10 10 / .88)); }
 .world::after { content: ''; position: absolute; inset: 5px 5px -2px; background: var(--dest-archline) center / 100% 100% no-repeat; pointer-events: none; }
@@ -2016,7 +2016,7 @@
 /* The form in the pop-up: the block's text and form on the dialog's white, in the page's colours. */
 .leadDialog { display: grid; gap: 16px; padding-top: 4px; }
 .leadDialog .leadText > p:first-child { padding-right: 44px; color: var(--dest-theme-primary, var(--brand-primary)); }
-.leadDialog .leadTitle { margin-top: 4px; font-size: 24px; color: rgb(var(--ink-900-rgb)); }
+.leadDialog .leadTitle { margin-top: 4px; font-size: calc((24px) * var(--fit)); color: rgb(var(--ink-900-rgb)); }
 .leadDialog .leadTitle em { color: var(--dest-theme-primary, var(--brand-primary-800)); }
 .leadDialog .leadText p:not(:first-child) { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-600); }
 .leadDialog .leadDone { color: var(--success-text); }
@@ -2198,17 +2198,36 @@
   .heroPosterFull .posterTag { font-size: calc(clamp(17px, 2vw, 27px) * var(--fit)); }
   .heroPosterFull .posterBox { bottom: var(--cover-col-bottom, calc(32px + 18px * var(--fit))); gap: calc(9px * var(--fit)); }
 }
-/* Every desktop window (not with the dev chip's "Off"): the full-width cover leaves room under it for the whole facts
+/* Every desktop window: the full-width cover leaves room under it for the whole facts
    strip (2px of border + 44px of text + its 2 × 22px × --fit padding, less the 32px it overlaps the cover) and 3px below it,
    or the destination's own --cover-cut if that is more. Below 1136px wide the strip's labels take two lines (24px
    more), so the room grows by that much. It is only a cap: a cover that already leaves that room is not touched.
    The picture stays top-anchored (only the water is cut), so the cover word painted in it keeps its place and size
    relative to the photo. */
 @media (min-width: 1024px) {
-  :global(:where(html:not([data-fit='off']))) .heroPosterFull {
+  .heroPosterFull {
     max-height: calc(100svh - var(--header-h) - max(var(--cover-cut, 40px), 17px + 44px * var(--fit) + var(--strip-wrap, 0px)));
   }
 }
 @media (min-width: 1024px) and (max-width: 1135.98px) {
   .heroPosterFull { --strip-wrap: 24px; }
+}
+
+/* Screen fit, the 'poster' cover (Japan; .heroPoster above): on a window under 880px high the cover is never taller than
+   the room that leaves the whole facts strip on the first screen (the same room as the full-width covers above). Its
+   height is padding, so the padding is capped. The frame keeps the full width and its own height and hangs from the
+   cover's top instead of its bottom, so the painted word, the birds and the picture stay together exactly as before and
+   only the bottom of the picture (the trees) is cut. Tall windows keep the poster whole. */
+@media (min-width: 1024px) and (max-height: 879.98px) {
+  .heroPoster { padding-top: min(calc(var(--band) + 100% / var(--poster-r)), calc(100svh - var(--header-h) - 17px - 44px * var(--fit) - var(--strip-wrap, 0px))); }
+  .heroPoster .posterFrame { top: 0; bottom: auto; width: 100cqw; }
+}
+@media (min-width: 1024px) and (max-width: 1135.98px) and (max-height: 879.98px) {
+  .heroPoster { --strip-wrap: 24px; }
+}
+/* … and its centred block (tagline, search bar, buttons) sits just above the facts strip, its tagline and gaps × --fit,
+   so on the shorter cover it stays clear of the painted word. */
+@media (min-width: 1024px) and (max-height: 879.98px) {
+  .heroPoster .posterBox { top: auto; bottom: calc(32px + 16px * var(--fit)); gap: calc(14px * var(--fit)); }
+  .heroPoster:not(.heroPosterFull) .posterTag { font-size: calc(clamp(22px, 2.2vw, 31px) * var(--fit)); height: calc(1.2 * clamp(18px, 2.2vw, 30px) * var(--fit)); }
 }
