@@ -1,0 +1,317 @@
+<title>Phone menu animation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root { --bg: #fbf8f3; --ink: #052943; --mute: #4b5563; --line: #ece7df; --card: #ffffff; --orange: #d9620c; --red: #c5281c; --green: #0f6b5c; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; }
+  .wrap { max-width: 980px; margin: 0 auto; padding-block: 0 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top .wrap { padding-block: 12px; }
+  .kick { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .row + .row { margin-top: 8px; }
+  .row > span.l { font-size: 12.5px; color: var(--mute); margin-right: 4px; }
+  button.b { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 13px/1 'Plus Jakarta Sans', system-ui, sans-serif; padding: 10px 14px; border-radius: 999px; cursor: pointer; }
+  button.b[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  button.b small { font-size: 10px; font-weight: 700; margin-left: 6px; padding: 2px 6px; border-radius: 999px; background: #fcb213; color: #2a1d06; }
+  button.play { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+  .stage { display: grid; grid-template-columns: minmax(0, 393px) minmax(0, 1fr); gap: 36px; align-items: start; padding-top: 22px; }
+  .fit { width: 100%; max-width: 393px; }
+  .read { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 13.5px; min-height: 48px; }
+  .read b { font-weight: 700; }
+  .read i { font-style: normal; display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 12px; margin-right: 6px; background: #eef1f4; color: var(--ink); }
+  .read i.tap { background: #fff1d6; color: #7a4b00; } .read i.scroll { background: #dbeafe; color: #1e40af; } .read i.close { background: #dcf3ec; color: #0b5347; } .read i.back { background: #f1ede6; color: #4b5563; }
+  .side h3 { margin: 0 0 8px; font-size: 17px; }
+  .side h4 { margin: 18px 0 6px; font-size: 14px; }
+  .side p { margin: 0 0 10px; color: var(--mute); font-size: 13.5px; }
+  .side ol, .side ul { margin: 0; padding-left: 20px; color: var(--mute); font-size: 13.5px; }
+  .side li + li { margin-top: 6px; }
+  .side b { color: var(--ink); font-weight: 600; }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 10px 0 0; font-size: 12.5px; color: var(--mute); }
+  .key span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .key .g::before { background: rgba(15,107,92,.35); border: 1px solid #0f6b5c; } .key .s::before { background: rgba(37,99,235,.25); border: 1px solid #2563eb; }
+
+  /* ── The phone ── */
+  .phone { --k: 1; --to: 720ms; --tc: 460ms; --td: 190ms; --ts: 50ms; --tsc: 40ms; --tcd: 220ms; --ios: cubic-bezier(.32, .72, 0, 1); position: relative; width: 393px; height: 700px; overflow: hidden; border-radius: 30px; background: #000; color: #fff; isolation: isolate; user-select: none; -webkit-user-select: none; }
+  .page { position: absolute; inset: 0; overflow: hidden; background: #0b2233; }
+  .page > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 51% 50%; }
+  .hd { position: absolute; top: 18px; left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .hd img { height: 19px; width: auto; }
+  .hd div { display: flex; gap: 10px; }
+  .rb { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 0; cursor: pointer; }
+  svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sr { position: absolute; top: 63px; left: 16px; right: 16px; height: 44px; border-radius: 22px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 14.5px; background: rgba(255,255,255,.17); border: 1px solid rgba(255,255,255,.34); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); }
+  .cp { position: absolute; top: 188px; left: 16px; right: 16px; text-align: center; }
+  .cp p { margin: 0 0 12px; font-size: 9.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+  .cp h1 { margin: 0; font-family: 'El Messiri', Georgia, serif; font-weight: 600; font-size: 22.6px; line-height: 1.08; }
+  .cp h1 em { font-style: normal; color: #ffd98a; }
+  .lk { position: absolute; top: 528px; left: 16px; font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; }
+  .of { position: absolute; top: 558px; left: 12px; right: 12px; height: 58px; border-radius: 29px; background: #fff; color: #10231f; display: flex; align-items: center; justify-content: space-between; padding: 0 7px 0 20px; }
+  .of small { display: block; font-size: 11px; color: #6b7280; }
+  .of b { font-size: 16px; font-weight: 600; }
+  .of span { width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 18px; }
+  .tb { position: absolute; top: 630px; left: 12px; right: 12px; height: 60px; border-radius: 30px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 0 5px; color: #4b5563; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.85); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); }
+  .tb div { display: grid; justify-items: center; gap: 3px; font-size: 10px; font-weight: 500; padding: 7px 0; border-radius: 24px; }
+  .tb div.on { background: rgba(255,255,255,.92); color: #0f6b5c; font-weight: 700; }
+  .scrim { position: absolute; inset: 0; z-index: 2; background: rgba(5, 20, 35, .38); opacity: 0; pointer-events: none; transition: opacity calc(var(--tc) * var(--k)) ease; }
+
+  /* ── The glass menu ── */
+  .menu { position: absolute; inset: 0 0 auto 0; max-height: 640px; z-index: 3; display: flex; flex-direction: column; color: var(--ink); visibility: hidden;
+    background: rgba(255,255,255,.80); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%);
+    border-radius: 0 0 30px 30px; border-bottom: 1px solid rgba(255,255,255,.9); box-shadow: 0 18px 40px rgba(5,20,35,.22);
+    transform: translateY(-104%); transition: transform calc(var(--tc) * var(--k)) var(--ios) calc(var(--tcd) * var(--k)), visibility 0s linear calc((var(--tcd) + var(--tc)) * var(--k)); touch-action: none; }
+  .open .menu { visibility: visible; transform: none; transition: transform calc(var(--to) * var(--k)) cubic-bezier(.3, 1.18, .5, 1), visibility 0s; }
+  .open .scrim { opacity: .7; pointer-events: auto; }
+  .phone:not(.open) .scrim { transition-delay: calc(var(--tcd) * var(--k)); }
+  .menu.drag { transition: none !important; }
+  .scrim.drag { transition: none !important; }
+  .phone.swipe:not(.open) .menu { transition-delay: 0s, calc(var(--tc) * var(--k)) !important; }
+  .phone.swipe:not(.open) .scrim { transition-delay: 0s !important; }
+
+  .mhd { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 18px 16px 10px; }
+  .mhd img { height: 21px; width: auto; pointer-events: none; }
+  .x { width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .x svg { width: 20px; height: 20px; transition: transform calc(420ms * var(--k)) var(--ios); transform: rotate(-90deg) scale(.6); }
+  .open .x svg { transform: none; }
+  .x svg.live { transition: none; }
+  .list { list-style: none; margin: 0; padding: 4px 16px 0; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .list::-webkit-scrollbar { display: none; }
+  .menu.has-open .list { touch-action: pan-y; }
+  .list > li { border-bottom: 1px solid rgba(5,41,67,.09); }
+  .rowb { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 50px; padding: 0; border: 0; background: none; color: inherit; font: 500 15px/1 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; text-align: left; }
+  .rowb svg { width: 16px; height: 16px; color: #6b7280; transition: transform .3s var(--ios); }
+  li.is-open > .rowb svg { transform: rotate(180deg); }
+  li.is-open > .rowb { font-weight: 700; }
+  .sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .36s var(--ios); }
+  li.is-open > .sub { grid-template-rows: 1fr; }
+  .sub > div { overflow: hidden; }
+  .sub a { display: flex; align-items: center; height: 42px; padding-left: 14px; font-size: 14px; color: #1f3b52; border-top: 1px solid rgba(5,41,67,.06); }
+  .mft { flex: none; padding: 12px 16px 6px; display: grid; gap: 10px; }
+  .cta { height: 44px; border-radius: 22px; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .two span { height: 40px; border-radius: 20px; border: 1.5px solid var(--green); color: var(--green); background: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+  .grabz { flex: none; height: 26px; display: grid; place-items: center; cursor: grab; }
+  .grabz i { width: 38px; height: 5px; border-radius: 3px; background: rgba(5,41,67,.3); }
+
+  /* Rows arrive one after another; on closing they leave last-first */
+  .st { opacity: 0; transform: translateY(-10px); transition: opacity calc(170ms * var(--k)) ease calc((7 - var(--i)) * var(--tsc) * var(--k)), transform calc(260ms * var(--k)) ease calc((7 - var(--i)) * var(--tsc) * var(--k)); }
+  .open .st { opacity: 1; transform: none; transition: opacity calc(260ms * var(--k)) ease calc((var(--td) + var(--i) * var(--ts)) * var(--k)), transform calc(460ms * var(--k)) var(--ios) calc((var(--td) + var(--i) * var(--ts)) * var(--k)); }
+
+  /* Where a swipe closes (shown on request) */
+  .zone { position: absolute; left: 0; right: 0; z-index: 4; pointer-events: none; display: none; align-items: center; justify-content: center; font: 700 11px/1.2 'Plus Jakarta Sans', sans-serif; text-align: center; padding: 0 12px; }
+  .zones .zone { display: flex; }
+  .zone.g { background: rgba(15,107,92,.20); outline: 1.5px dashed #0f6b5c; outline-offset: -2px; color: #0b5347; }
+  .zone.s { background: rgba(37,99,235,.14); outline: 1.5px dashed #2563eb; outline-offset: -2px; color: #1e3a8a; }
+  .zone span { background: rgba(255,255,255,.92); padding: 5px 10px; border-radius: 999px; }
+
+  @media (max-width: 820px) { .stage { grid-template-columns: minmax(0, 1fr); justify-items: center; } .side, .left { width: 100%; max-width: 393px; } }
+  @media (prefers-reduced-motion: reduce) { .phone *, .phone { transition-duration: .01ms !important; transition-delay: 0s !important; } }
+</style>
+
+<div class="top">
+  <div class="wrap">
+    <p class="kick">Phone menu &middot; glass from the top &middot; opening, closing and the swipe</p>
+    <div class="row" role="group" aria-label="Speed">
+      <span class="l">Speed:</span>
+      <button class="b" type="button" data-sp="quick" aria-pressed="false">Quick</button>
+      <button class="b" type="button" data-sp="balanced" aria-pressed="false">Balanced</button>
+      <button class="b" type="button" data-sp="relaxed" aria-pressed="true">Relaxed <small>Chosen</small></button>
+      <span class="l" id="spsay"></span>
+    </div>
+    <div class="row">
+      <button class="b play" type="button" id="play">&#9654; Open and close</button>
+      <button class="b" type="button" id="slow" aria-pressed="false">Slow motion</button>
+      <button class="b" type="button" id="zones" aria-pressed="false">Show where a swipe closes</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stage">
+    <div class="left">
+      <div class="fit">
+        <div class="phone" id="phone">
+          <div class="page">
+            <img src="kl.jpg" alt="">
+            <div class="hd"><img src="logo-white.png" alt="AsiaTripKart"><div>
+              <span class="rb"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></span>
+              <button class="rb" type="button" id="burger" aria-label="Open the menu"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
+            </div></div>
+            <div class="sr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Search destinations or trips</span></div>
+            <div class="cp"><p>Petronas Twin Towers &middot; Malaysia</p><h1>Twin towers over<br>Kuala <em>Lumpur</em></h1></div>
+            <div class="lk">or plan a custom trip</div>
+            <div class="of"><div><small>Malaysia &middot; new trips soon</small><b>Plan a tailor-made trip</b></div><span>&rarr;</span></div>
+            <div class="tb"><div class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Explore</div><div><svg viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4h6v3M10 11v5M14 11v5"/></svg>Trips</div><div><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg>Wishlist</div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</div></div>
+          </div>
+          <div class="scrim" id="scrim"></div>
+          <div class="menu" id="menu">
+            <div class="mhd" data-zone="edge"><img src="logo.png" alt="AsiaTripKart"><button class="x" type="button" id="close" aria-label="Close the menu"><svg id="xi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <ul class="list" id="list"></ul>
+            <div class="mft" data-zone="edge">
+              <div class="cta st" style="--i:6">Talk to an expert</div>
+              <div class="two st" style="--i:7"><span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>Call</span><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>WhatsApp</span></div>
+            </div>
+            <div class="grabz" data-zone="edge"><i></i></div>
+            <div class="zone g" id="zTop"><span></span></div>
+            <div class="zone s" id="zList"><span></span></div>
+            <div class="zone g" id="zBot"><span></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="read" id="read"><i>Try it</i> Open the menu, tap "Honeymoons", then drag inside the list and drag the handle.</p>
+    </div>
+
+    <div class="side">
+      <h3>How the phone tells a tap, a scroll and a closing swipe apart</h3>
+      <p>The box under the phone shows what the system understood each time. With a mouse, press and drag as if it were your finger.</p>
+      <ol>
+        <li><b>A tap</b> (the finger hardly moves): it opens or closes a category, or follows a link. A tap never closes the menu.</li>
+        <li><b>No category open:</b> the menu is short and nothing needs scrolling, so a swipe up <b>anywhere</b> on the panel closes it.</li>
+        <li><b>A category is open</b> (Honeymoons, Holidays, Destinations, Deals): the list scrolls. Dragging up or down <b>inside the list only scrolls it</b>. It can never close the menu, even at the very end of the list.</li>
+        <li><b>With a category open, the menu closes</b> only by: the cross, a tap outside, or a swipe up that starts on the <b>handle strip</b> at the bottom (the buttons area) or on the <b>top bar</b> (logo and cross).</li>
+        <li><b>The swipe must be clear:</b> mostly upward, and either long enough or quick. A short or slow drag springs back.</li>
+      </ol>
+      <div class="key"><span class="g">A swipe up here closes</span><span class="s">Scrolls only</span></div>
+
+      <h4>The cross</h4>
+      <ul>
+        <li>Tap it: it turns as the menu leaves.</li>
+        <li>Swipe to close: the cross <b>turns with your finger</b> while you drag, and finishes turning as the menu leaves. If the menu springs back, the cross turns back too.</li>
+      </ul>
+
+      <h4>Opening and closing</h4>
+      <ul>
+        <li>Opening: the glass drops with a soft bounce and the rows arrive one after another.</li>
+        <li>Closing by the cross or a tap outside: the rows leave last-first, then the glass rises.</li>
+        <li>Closing by swipe: the glass follows the finger and leaves at once.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  var phone = document.getElementById('phone'), menu = document.getElementById('menu'), list = document.getElementById('list'), scrim = document.getElementById('scrim'), xi = document.getElementById('xi'), read = document.getElementById('read');
+  var CH = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+  var ITEMS = [
+    ['Destinations', ['Thailand', 'Bali', 'Maldives', 'Dubai', 'Japan', 'Vietnam', 'Singapore', 'Sri Lanka']],
+    ['Holidays', ['Family holidays', 'Beach holidays', 'Adventure trips', 'Group tours', 'Luxury escapes']],
+    ['Honeymoons', ['Maldives honeymoon', 'Bali honeymoon', 'Thailand honeymoon', 'Kerala honeymoon', 'Kashmir honeymoon', 'Sri Lanka honeymoon']],
+    ['Experiences', null], ['Stays', null],
+    ['Deals', ['Winter sale', 'Early-bird offers', 'Last-minute trips', 'Group discounts']]
+  ];
+  list.innerHTML = ITEMS.map(function (it, i) {
+    return '<li class="st" style="--i:' + i + '"><button type="button" class="rowb"' + (it[1] ? ' data-acc' : '') + '>' + it[0] + (it[1] ? CH : '') + '</button>' +
+      (it[1] ? '<div class="sub"><div>' + it[1].map(function (t) { return '<a>' + t + '</a>'; }).join('') + '</div></div>' : '') + '</li>';
+  }).join('');
+
+  function say(kind, label, text) { read.innerHTML = '<i class="' + kind + '">' + label + '</i> ' + text; }
+  function anyOpen() { return !!list.querySelector('li.is-open'); }
+  function setOpen(o) {
+    if (o) { phone.classList.remove('swipe'); list.scrollTop = 0; }
+    phone.classList.toggle('open', o);
+    if (!o) setTimeout(function () { if (!phone.classList.contains('open')) { list.querySelectorAll('li.is-open').forEach(function (l) { l.classList.remove('is-open'); }); menu.classList.remove('has-open'); zones(); } }, 700);
+  }
+  function toggleAcc(li) {
+    var was = li.classList.contains('is-open');
+    list.querySelectorAll('li.is-open').forEach(function (l) { l.classList.remove('is-open'); });
+    if (!was) li.classList.add('is-open');
+    menu.classList.toggle('has-open', anyOpen());
+    setTimeout(zones, 380);
+    return !was;
+  }
+
+  /* ── One place decides what a touch means ── */
+  var g = null, swallow = false;
+  function z() { return parseFloat(phone.style.zoom) || 1; }
+  menu.addEventListener('pointerdown', function (e) {
+    if (!phone.classList.contains('open') || e.button > 0) return;
+    g = { x: e.clientX, y: e.clientY, t: performance.now(), mode: '', inList: !!e.target.closest('#list'), top: list.scrollTop, id: e.pointerId, dy: 0 };
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!g) return;
+    var dx = (e.clientX - g.x) / z(), dy = (e.clientY - g.y) / z(); g.dy = dy;
+    if (!g.mode) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;                 /* still a tap */
+      if (Math.abs(dx) > Math.abs(dy)) { g.mode = 'none'; return; }       /* sideways: nothing */
+      if (anyOpen() && g.inList) g.mode = 'scroll';                       /* a category is open: the list only scrolls */
+      else g.mode = 'pull';                                               /* a pull on the panel */
+      swallow = true;
+      if (g.mode === 'pull') { menu.classList.add('drag'); scrim.classList.add('drag'); xi.classList.add('live'); try { menu.setPointerCapture(g.id); } catch (err) {} }
+    }
+    if (g.mode === 'scroll') {
+      if (e.pointerType !== 'touch') list.scrollTop = g.top - dy;         /* mouse stands in for the finger */
+      say('scroll', 'Scroll', 'The list moved. The menu stays open, however far or fast you drag here.');
+    } else if (g.mode === 'pull') {
+      var up = -dy, move = up > 0 ? up : up * 0.18, p = Math.max(0, Math.min(1, up / 220));
+      menu.style.transform = 'translateY(' + (-move) + 'px)';
+      scrim.style.opacity = .7 * (1 - Math.max(0, Math.min(1, up / menu.offsetHeight)));
+      xi.style.transform = 'rotate(' + (-90 * p) + 'deg) scale(' + (1 - .4 * p) + ')';
+    }
+  });
+  function end() {
+    if (!g) return; var q = g; g = null;
+    if (q.mode !== 'pull') return;
+    var up = -q.dy, v = up / Math.max(1, performance.now() - q.t);
+    menu.classList.remove('drag'); scrim.classList.remove('drag'); xi.classList.remove('live');
+    menu.style.transform = ''; scrim.style.opacity = ''; xi.style.transform = '';
+    if (up > 80 || (up > 24 && v > 0.45)) { phone.classList.add('swipe'); setOpen(false); say('close', 'Swipe up', 'A clear swipe up on the panel: the menu closed and the cross turned with your finger.'); }
+    else say('back', 'Too short', 'A short or slow drag: the menu sprang back and stayed open.');
+  }
+  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+  menu.addEventListener('click', function (e) {
+    if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); return; }
+    var acc = e.target.closest('[data-acc]');
+    if (acc) { var opened = toggleAcc(acc.parentNode); say('tap', 'Tap', opened ? '"' + acc.textContent.trim() + '" opened. Now drag inside the list: it only scrolls. Drag the handle up to close.' : '"' + acc.textContent.trim() + '" closed. The menu stays open.'); return; }
+    if (e.target.closest('#close')) { setOpen(false); say('close', 'Tap on the cross', 'The rows left last-first, then the glass rose.'); return; }
+    if (e.target.closest('.rowb, .sub a, .cta, .two span')) say('tap', 'Tap', 'A tap on a link. On the real site this opens that page.');
+  }, true);
+  window.addEventListener('pointerdown', function () { swallow = false; }, true);
+  scrim.addEventListener('click', function () { setOpen(false); say('close', 'Tap outside', 'The menu closed.'); });
+  document.getElementById('burger').addEventListener('click', function () { setOpen(true); say('', 'Open', 'Tap "Honeymoons", then try dragging inside the list and on the handle.'); });
+
+  /* ── Zones overlay ── */
+  function zones() {
+    var on = phone.classList.contains('zones'), o = anyOpen();
+    var hd = menu.querySelector('.mhd'), ft = menu.querySelector('.mft'), gz = menu.querySelector('.grabz');
+    var zt = document.getElementById('zTop'), zl = document.getElementById('zList'), zb = document.getElementById('zBot');
+    if (!on) return;
+    if (o) {
+      zt.style.cssText = 'top:0;height:' + hd.offsetHeight + 'px'; zt.firstChild.textContent = 'Swipe up here closes';
+      zl.style.cssText = 'display:flex;top:' + list.offsetTop + 'px;height:' + list.offsetHeight + 'px'; zl.firstChild.textContent = 'Scrolls only. Never closes.';
+      zb.style.cssText = 'display:flex;top:' + ft.offsetTop + 'px;height:' + (ft.offsetHeight + gz.offsetHeight) + 'px'; zb.firstChild.textContent = 'Swipe up here closes';
+    } else {
+      zt.style.cssText = 'top:0;height:' + menu.offsetHeight + 'px'; zt.firstChild.textContent = 'No category open: a swipe up anywhere closes';
+      zl.style.cssText = 'display:none'; zb.style.cssText = 'display:none';
+    }
+  }
+  document.getElementById('zones').addEventListener('click', function () {
+    var on = !phone.classList.contains('zones'); phone.classList.toggle('zones', on); this.setAttribute('aria-pressed', String(on));
+    if (on && !phone.classList.contains('open')) setOpen(true);
+    setTimeout(zones, 50);
+  });
+
+  /* ── Speed, slow motion, play ── */
+  var SP = { quick: [400, 280, 90, 28, 22, 110], balanced: [560, 380, 140, 38, 30, 160], relaxed: [720, 460, 190, 50, 40, 220] };
+  function speed(k) {
+    var v = SP[k];
+    ['--to', '--tc', '--td', '--ts', '--tsc', '--tcd'].forEach(function (n, i) { phone.style.setProperty(n, v[i] + 'ms'); });
+    document.querySelectorAll('[data-sp]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sp') === k)); });
+    document.getElementById('spsay').textContent = 'Opens in ' + (v[0] / 1000).toFixed(2) + ' s, closes in ' + ((v[1] + v[5]) / 1000).toFixed(2) + ' s.';
+  }
+  document.querySelectorAll('[data-sp]').forEach(function (b) { b.addEventListener('click', function () { speed(b.getAttribute('data-sp')); setOpen(false); setTimeout(function () { setOpen(true); }, 600); }); });
+  var timer;
+  document.getElementById('play').addEventListener('click', function () {
+    clearTimeout(timer);
+    var k = phone.classList.contains('slow') ? 3 : 1, wait = phone.classList.contains('open') ? 900 * k : 150;
+    setOpen(false);
+    setTimeout(function () { setOpen(true); timer = setTimeout(function () { setOpen(false); }, 1700 * k); }, wait);
+  });
+  document.getElementById('slow').addEventListener('click', function () {
+    var on = !phone.classList.contains('slow'); phone.classList.toggle('slow', on); phone.style.setProperty('--k', on ? 3 : 1); this.setAttribute('aria-pressed', String(on));
+  });
+  function fit() { var f = document.querySelector('.fit'); phone.style.zoom = Math.min(1, f.clientWidth / 393); }
+  addEventListener('resize', fit); fit(); speed('relaxed');
+  setTimeout(function () { setOpen(true); }, 800);
+</script>
