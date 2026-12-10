@@ -1,0 +1,219 @@
+
+393x852
+  PASS  the menu opens
+  PASS  tapping a category opens it  (Destinations)
+  PASS  the open category makes the list scroll (a tall tablet may not need to)  (can scroll 175px)
+  PASS  list drag up 300px slowly: the menu stays open
+  PASS  list drag up 300px slowly: the list scrolled  (0 → 175)
+  PASS  list drag up 300px fast: the menu stays open
+  PASS  list drag up 300px fast: the list scrolled  (0 → 175)
+  PASS  list drag down 300px: the menu stays open
+  PASS  list drag down 300px: the list scrolled  (175 → 0)
+  PASS  list drag up 300px slowly at the end of the list: the menu stays open
+  PASS  list drag up 300px slowly at the end of the list: the list scrolled (already at that end)  (175 → 175)
+  PASS  list drag up 300px fast at the end of the list: the menu stays open
+  PASS  list drag up 300px fast at the end of the list: the list scrolled (already at that end)  (175 → 175)
+  PASS  list drag down 300px at the end of the list: the menu stays open
+  PASS  list drag down 300px at the end of the list: the list scrolled  (175 → 0)
+  PASS  a fast flick down at the very top: the menu stays open
+  PASS  a fast flick up at the very end: the menu stays open
+  PASS  handle dragged up 30px slowly: stays open
+  PASS  handle dragged up 120px (category open): closes
+  PASS  reopened with no category open  (nothing to scroll)
+  PASS  no category open: swipe up from a menu row closes
+  PASS  finger moved 6px on a category row: a tap, the category opens  (Holidays)
+  PASS  a sideways drag: nothing happens
+  PASS  category open: swipe up on the top bar closes
+  PASS  tapping a link changes the address at once  (/tour-packages?q=Japan after 128ms)
+  PASS  the menu has gone (hidden, at rest) after the link
+  PASS  20 fast taps: still on the same page  (http://localhost:3100/)
+  PASS  20 fast taps on the menu button: ends in the state of the last tap, fully  (last tap → closed, end closed)
+  PASS  no console errors
+
+360x640
+  PASS  the menu opens
+  PASS  tapping a category opens it  (Destinations)
+  PASS  the open category makes the list scroll (a tall tablet may not need to)  (can scroll 387px)
+  PASS  list drag up 300px slowly: the menu stays open
+  PASS  list drag up 300px slowly: the list scrolled  (0 → 285)
+  PASS  list drag up 300px fast: the menu stays open
+  PASS  list drag up 300px fast: the list scrolled  (0 → 285)
+  PASS  list drag down 300px: the menu stays open
+  PASS  list drag down 300px: the list scrolled  (387 → 102)
+  PASS  list drag up 300px slowly at the end of the list: the menu stays open
+  PASS  list drag up 300px slowly at the end of the list: the list scrolled (already at that end)  (387 → 387)
+  PASS  list drag up 300px fast at the end of the list: the menu stays open
+  PASS  list drag up 300px fast at the end of the list: the list scrolled (already at that end)  (387 → 387)
+  PASS  list drag down 300px at the end of the list: the menu stays open
+  PASS  list drag down 300px at the end of the list: the list scrolled  (387 → 102)
+  PASS  a fast flick down at the very top: the menu stays open
+  PASS  a fast flick up at the very end: the menu stays open
+  PASS  handle dragged up 30px slowly: stays open
+  PASS  handle dragged up 120px (category open): closes
+  PASS  reopened with no category open  (nothing to scroll)
+  PASS  no category open: swipe up from a menu row closes
+  PASS  finger moved 6px on a category row: a tap, the category opens  (Holidays)
+  PASS  a sideways drag: nothing happens
+  PASS  category open: swipe up on the top bar closes
+  PASS  tapping a link changes the address at once  (/tour-packages?q=Japan after 117ms)
+  PASS  the menu has gone (hidden, at rest) after the link
+  PASS  20 fast taps: still on the same page  (http://localhost:3100/)
+  PASS  20 fast taps on the menu button: ends in the state of the last tap, fully  (last tap → closed, end closed)
+  PASS  no console errors
+
+280x653
+  PASS  the menu opens
+  PASS  tapping a category opens it  (Destinations)
+  PASS  the open category makes the list scroll (a tall tablet may not need to)  (can scroll 374px)
+  PASS  list drag up 300px slowly: the menu stays open
+  PASS  list drag up 300px slowly: the list scrolled  (0 → 285)
+  PASS  list drag up 300px fast: the menu stays open
+  PASS  list drag up 300px fast: the list scrolled  (0 → 374)
+  PASS  list drag down 300px: the menu stays open
+  PASS  list drag down 300px: the list scrolled  (374 → 89)
+  PASS  list drag up 300px slowly at the end of the list: the menu stays open
+  PASS  list drag up 300px slowly at the end of the list: the list scrolled (already at that end)  (374 → 374)
+  PASS  list drag up 300px fast at the end of the list: the menu stays open
+  PASS  list drag up 300px fast at the end of the list: the list scrolled (already at that end)  (374 → 374)
+  PASS  list drag down 300px at the end of the list: the menu stays open
+  PASS  list drag down 300px at the end of the list: the list scrolled  (374 → 66)
+  PASS  a fast flick down at the very top: the menu stays open
+  PASS  a fast flick up at the very end: the menu stays open
+  PASS  handle dragged up 30px slowly: stays open
+  PASS  handle dragged up 120px (category open): closes
+  PASS  reopened with no category open  (nothing to scroll)
+  PASS  no category open: swipe up from a menu row closes
+  PASS  finger moved 6px on a category row: a tap, the category opens  (Holidays)
+  PASS  a sideways drag: nothing happens
+  PASS  category open: swipe up on the top bar closes
+  PASS  tapping a link changes the address at once  (/tour-packages?q=Japan after 123ms)
+  PASS  the menu has gone (hidden, at rest) after the link
+  PASS  20 fast taps: still on the same page  (http://localhost:3100/)
+  PASS  20 fast taps on the menu button: ends in the state of the last tap, fully  (last tap → closed, end closed)
+  PASS  no console errors
+
+320x568
+  PASS  the menu opens
+  PASS  tapping a category opens it  (Destinations)
+  PASS  the open category makes the list scroll (a tall tablet may not need to)  (can scroll 459px)
+  PASS  list drag up 300px slowly: the menu stays open
+  PASS  list drag up 300px slowly: the list scrolled  (0 → 254)
+  PASS  list drag up 300px fast: the menu stays open
+  PASS  list drag up 300px fast: the list scrolled  (0 → 254)
+  PASS  list drag down 300px: the menu stays open
+  PASS  list drag down 300px: the list scrolled  (459 → 190)
+  PASS  list drag up 300px slowly at the end of the list: the menu stays open
+  PASS  list drag up 300px slowly at the end of the list: the list scrolled (already at that end)  (459 → 459)
+  PASS  list drag up 300px fast at the end of the list: the menu stays open
+  PASS  list drag up 300px fast at the end of the list: the list scrolled (already at that end)  (459 → 459)
+  PASS  list drag down 300px at the end of the list: the menu stays open
+  PASS  list drag down 300px at the end of the list: the list scrolled  (459 → 205)
+  PASS  a fast flick down at the very top: the menu stays open
+  PASS  a fast flick up at the very end: the menu stays open
+  PASS  handle dragged up 30px slowly: stays open
+  PASS  handle dragged up 120px (category open): closes
+  PASS  reopened with no category open  (the list still scrolls 1px: a short screen)
+  PASS  no category open: swipe up from a menu row closes
+  PASS  finger moved 6px on a category row: a tap, the category opens  (Holidays)
+  PASS  a sideways drag: nothing happens
+  PASS  category open: swipe up on the top bar closes
+  PASS  tapping a link changes the address at once  (/tour-packages?q=Japan after 111ms)
+  PASS  the menu has gone (hidden, at rest) after the link
+  PASS  20 fast taps: still on the same page  (http://localhost:3100/)
+  PASS  20 fast taps on the menu button: ends in the state of the last tap, fully  (last tap → closed, end closed)
+  PASS  no console errors
+
+430x932
+  PASS  the menu opens
+  PASS  tapping a category opens it  (Destinations)
+  PASS  the open category makes the list scroll (a tall tablet may not need to)  (can scroll 95px)
+  PASS  list drag up 300px slowly: the menu stays open
+  PASS  list drag up 300px slowly: the list scrolled  (0 → 95)
+  PASS  list drag up 300px fast: the menu stays open
+  PASS  list drag up 300px fast: the list scrolled  (0 → 95)
+  PASS  list drag down 300px: the menu stays open
+  PASS  list drag down 300px: the list scrolled  (95 → 0)
+  PASS  list drag up 300px slowly at the end of the list: the menu stays open
+  PASS  list drag up 300px slowly at the end of the list: the list scrolled (already at that end)  (95 → 95)
+  PASS  list drag up 300px fast at the end of the list: the menu stays open
+  PASS  list drag up 300px fast at the end of the list: the list scrolled (already at that end)  (95 → 95)
+  PASS  list drag down 300px at the end of the list: the menu stays open
+  PASS  list drag down 300px at the end of the list: the list scrolled  (95 → 0)
+  PASS  a fast flick down at the very top: the menu stays open
+  PASS  a fast flick up at the very end: the menu stays open
+  PASS  handle dragged up 30px slowly: stays open
+  PASS  handle dragged up 120px (category open): closes
+  PASS  reopened with no category open  (nothing to scroll)
+  PASS  no category open: swipe up from a menu row closes
+  PASS  finger moved 6px on a category row: a tap, the category opens  (Holidays)
+  PASS  a sideways drag: nothing happens
+  PASS  category open: swipe up on the top bar closes
+  PASS  tapping a link changes the address at once  (/tour-packages?q=Japan after 99ms)
+  PASS  the menu has gone (hidden, at rest) after the link
+  PASS  20 fast taps: still on the same page  (http://localhost:3100/)
+  PASS  20 fast taps on the menu button: ends in the state of the last tap, fully  (last tap → closed, end closed)
+  PASS  no console errors
+
+852x393
+  PASS  the menu opens
+  PASS  tapping a category opens it  (Destinations)
+  PASS  the open category makes the list scroll (a tall tablet may not need to)  (can scroll 639px)
+  PASS  list drag up 300px slowly: the menu stays open
+  PASS  list drag up 300px slowly: the list scrolled  (0 → 78)
+  PASS  list drag up 300px fast: the menu stays open
+  PASS  list drag up 300px fast: the list scrolled  (0 → 118)
+  PASS  list drag down 300px: the menu stays open
+  PASS  list drag down 300px: the list scrolled  (639 → 561)
+  PASS  list drag up 300px slowly at the end of the list: the menu stays open
+  PASS  list drag up 300px slowly at the end of the list: the list scrolled (already at that end)  (639 → 639)
+  PASS  list drag up 300px fast at the end of the list: the menu stays open
+  PASS  list drag up 300px fast at the end of the list: the list scrolled (already at that end)  (639 → 639)
+  PASS  list drag down 300px at the end of the list: the menu stays open
+  PASS  list drag down 300px at the end of the list: the list scrolled  (639 → 561)
+  PASS  a fast flick down at the very top: the menu stays open
+  PASS  a fast flick up at the very end: the menu stays open
+  PASS  handle dragged up 30px slowly: stays open
+  PASS  handle dragged up 120px (category open): closes
+  PASS  reopened with no category open  (the list still scrolls 177px: a short screen)
+  PASS  short screen, no category open: a swipe up from a row only scrolls the list  (scrolled to 135)
+  PASS  finger moved 6px on a category row: a tap, the category opens  (Holidays)
+  PASS  a sideways drag: nothing happens
+  PASS  category open: swipe up on the top bar closes
+  PASS  tapping a link changes the address at once  (/tour-packages?q=Japan after 114ms)
+  PASS  the menu has gone (hidden, at rest) after the link
+  PASS  20 fast taps: still on the same page  (http://localhost:3100/)
+  PASS  20 fast taps on the menu button: ends in the state of the last tap, fully  (last tap → closed, end closed)
+  PASS  no console errors
+
+820x1180
+  PASS  the menu opens
+  PASS  tapping a category opens it  (Destinations)
+  PASS  the open category makes the list scroll (a tall tablet may not need to)  (can scroll 0px)
+  PASS  list drag up 300px slowly: the menu stays open
+  PASS  list drag up 300px slowly: the list scrolled (already at that end)  (0 → 0)
+  PASS  list drag up 300px fast: the menu stays open
+  PASS  list drag up 300px fast: the list scrolled (already at that end)  (0 → 0)
+  PASS  list drag down 300px: the menu stays open
+  PASS  list drag down 300px: the list scrolled (already at that end)  (0 → 0)
+  PASS  list drag up 300px slowly at the end of the list: the menu stays open
+  PASS  list drag up 300px slowly at the end of the list: the list scrolled (already at that end)  (0 → 0)
+  PASS  list drag up 300px fast at the end of the list: the menu stays open
+  PASS  list drag up 300px fast at the end of the list: the list scrolled (already at that end)  (0 → 0)
+  PASS  list drag down 300px at the end of the list: the menu stays open
+  PASS  list drag down 300px at the end of the list: the list scrolled (already at that end)  (0 → 0)
+  PASS  a fast flick down at the very top: the menu stays open
+  PASS  a fast flick up at the very end: the menu stays open
+  PASS  handle dragged up 30px slowly: stays open
+  PASS  handle dragged up 120px (category open): closes
+  PASS  reopened with no category open  (nothing to scroll)
+  PASS  no category open: swipe up from a menu row closes
+  PASS  finger moved 6px on a category row: a tap, the category opens  (Holidays)
+  PASS  a sideways drag: nothing happens
+  PASS  category open: swipe up on the top bar closes
+  PASS  tapping a link changes the address at once  (/tour-packages?q=Japan after 143ms)
+  PASS  the menu has gone (hidden, at rest) after the link
+  PASS  20 fast taps: still on the same page  (http://localhost:3100/)
+  PASS  20 fast taps on the menu button: ends in the state of the last tap, fully  (last tap → closed, end closed)
+  PASS  no console errors
+
+all passed

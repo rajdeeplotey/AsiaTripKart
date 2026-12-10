@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Heart, Menu, MessageCircle } from 'lucide-react';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useScrolled } from '@/hooks/useScrolled';
 import { CurrencyLanguageButton } from './CurrencyLanguageButton';
 import { MegaMenu } from './MegaMenu';
@@ -36,6 +36,9 @@ export function Header({ variant, savedCount = 0, userName }: { variant?: 'trans
   const scrolled = useScrolled(SOLID_AFTER_PX);
   const [menuOpen, setMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // The phone menu stays on the page while it closes, then gives focus back to this button.
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
   const onMenuOpenChange = useCallback((open: boolean) => setMenuOpen(open), []);
   const solid = resolved === 'solid' || scrolled;
@@ -117,14 +120,14 @@ export function Header({ variant, savedCount = 0, userName }: { variant?: 'trans
               <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp an expert" className={`${round} ${mobileColors}`}>
                 <MessageCircle aria-hidden size={18} />
               </a>
-              <button type="button" aria-label="Open menu" onClick={() => setDrawerOpen(true)} className={`${round} ${mobileColors}`}>
+              <button ref={menuButton} type="button" aria-label="Open menu" onClick={() => setDrawerOpen(true)} className={`${round} ${mobileColors}`}>
                 <Menu aria-hidden size={18} />
               </button>
             </div>
           </div>
         </div>
       </header>
-      <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <MobileDrawer open={drawerOpen} onClose={closeDrawer} returnFocusTo={menuButton} />
       {/* Wishlist burst, flying thumbnail, toast and live region: one per page (the header is on every page). */}
       <WishlistHost />
       {/* Development only: the screen-fit strength chip (never in a production build; the branch is removed there). */}

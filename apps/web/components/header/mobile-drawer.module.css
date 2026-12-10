@@ -1,0 +1,225 @@
+/* Phone and tablet menu (MobileDrawer.tsx): a frosted glass panel that drops from the top of the screen.
+   Design: docs/phone-menu-design/index.html ("Relaxed" speed). States, all CSS transitions so that a movement turns
+   around from wherever it is:
+   - [data-open] on .root: open. Without it: closed (the component keeps the menu on the page until the closing ends).
+   - [data-close] says how it is closing: "cross" (the cross, a tap outside, Escape: the rows leave last-first, then the
+     glass rises), "swipe" (the glass leaves at once from where the finger left it), "fade" (a link was tapped: the new
+     page opens at once and the menu simply fades out).
+   - [data-dragging]: a finger pulls the panel; the component writes transform / opacity straight to the elements.
+   Only transform and opacity move. Blur, height and shadows never animate. */
+
+.root {
+  --ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --open-ms: 720ms;
+  --close-ms: 460ms;
+  --close-delay: 220ms;
+  --row-delay: 190ms;
+  --row-step: 50ms;
+  --row-step-out: 40ms;
+  position: fixed;
+  inset: 0;
+}
+/* Closing: taps go straight through to the page (the menu button reopens it, turning the movement around). */
+.root:not([data-open]) {
+  pointer-events: none;
+}
+/* At rest (built ahead, not open, not closing): hidden, so nothing inside can be reached or seen. */
+.root:not([data-open]):not([data-close]) {
+  visibility: hidden;
+}
+
+/* The page behind, dimmed. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(5 20 35 / 0.38);
+  opacity: 0;
+  transition: opacity var(--close-ms) ease var(--close-delay);
+  touch-action: none;
+}
+.root[data-open] .scrim {
+  opacity: 0.7;
+  transition: opacity var(--close-ms) ease;
+}
+
+/* The glass. Its height fits its content, at most the screen minus 60px so the page stays visible under it. */
+.panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 60px);
+  max-height: calc(100dvh - 60px);
+  padding-top: env(safe-area-inset-top);
+  background: rgb(255 255 255 / 0.8);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  border-radius: 0 0 30px 30px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: 0 18px 40px rgb(5 20 35 / 0.22);
+  transform: translateY(-104%);
+  transition: transform var(--close-ms) var(--ios) var(--close-delay);
+  touch-action: none;
+  will-change: transform;
+}
+/* The same glass above the panel's top edge, so the soft bounce at the end of the opening (and a pull downward) never
+   shows a gap above it. */
+.panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 120px;
+  background: inherit;
+  -webkit-backdrop-filter: inherit;
+  backdrop-filter: inherit;
+  pointer-events: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel { background: rgb(255 255 255 / 0.96); }
+}
+.root[data-open] .panel {
+  transform: none;
+  transition: transform var(--open-ms) cubic-bezier(0.3, 1.18, 0.5, 1);
+}
+
+/* A swipe closes at once, from where the finger left the panel; the dim layer goes with it. */
+.root[data-close='swipe']:not([data-open]) .panel,
+.root[data-close='swipe']:not([data-open]) .scrim {
+  transition-delay: 0s;
+}
+/* While a finger pulls: no transition, the panel is exactly under the finger. */
+.root[data-dragging] .panel,
+.root[data-dragging] .scrim,
+.root[data-dragging] .crossIcon {
+  transition: none;
+}
+
+/* Top bar: logo and cross. */
+.top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+.cross {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -3px; /* centred where the menu button is */
+  border-radius: 999px;
+}
+.crossIcon {
+  transform: rotate(-90deg) scale(0.6);
+  transition: transform 420ms var(--ios);
+}
+.root[data-open] .crossIcon {
+  transform: none;
+}
+
+/* The menu items: the only part that scrolls. With no category open and nothing to scroll, a drag here pulls the panel
+   (touch-action none); otherwise it only ever scrolls the list (pan-y, overscroll contained). */
+.list {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 16px 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: none;
+}
+.list::-webkit-scrollbar { display: none; }
+.panel[data-list-scroll] .list { touch-action: pan-y; }
+.list > li { border-bottom: 1px solid rgb(5 41 67 / 0.09); }
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 50px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+}
+.row[aria-expanded='true'] { font-weight: 700; }
+
+/* The buttons, on the glass (no background of their own), and the handle strip. */
+.foot {
+  flex: none;
+  display: grid;
+  gap: 10px;
+  padding: 12px 16px 6px;
+}
+.handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 26px;
+}
+.handle::after {
+  content: '';
+  width: 38px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(5 41 67 / 0.3);
+}
+
+/* Items and buttons arrive one after another (--i: 0 the first row … --n the last button); closing, they leave
+   last-first. */
+.step {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 170ms ease calc((var(--n) - var(--i)) * var(--row-step-out)),
+    transform 260ms ease calc((var(--n) - var(--i)) * var(--row-step-out));
+}
+.root[data-open] .step {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 260ms ease calc(var(--row-delay) + var(--i) * var(--row-step)),
+    transform 460ms var(--ios) calc(var(--row-delay) + var(--i) * var(--row-step));
+}
+
+/* A link was tapped: the new page opens at once; the menu stays as it is and simply fades out. */
+.root[data-close='fade']:not([data-open]) {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.root[data-close='fade']:not([data-open]) .panel,
+.root[data-close='fade']:not([data-open]) .step,
+.root[data-close='fade']:not([data-open]) .crossIcon {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.root[data-close='fade']:not([data-open]) .scrim {
+  opacity: 0.7;
+  transition: none;
+}
+
+/* Reduce motion: nothing moves. The menu and its items appear and disappear with a 150ms fade; a swipe still closes it,
+   without following the finger. (!important: globals.css cuts every transition to 0.01ms under reduced motion.) */
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    opacity: 0;
+    transition: opacity 150ms linear !important;
+  }
+  .root[data-open] { opacity: 1; }
+  .panel,
+  .step,
+  .crossIcon,
+  .scrim {
+    transform: none !important;
+    transition: none !important;
+  }
+  .step { opacity: 1; }
+  .scrim { opacity: 0.7; }
+}
