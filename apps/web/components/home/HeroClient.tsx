@@ -128,6 +128,30 @@ function enterCopy(block: HTMLElement, fx: HeroCopy['fx']) {
   block.querySelector<HTMLElement>('[data-go]')?.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { ...o, duration: 600, delay: 900 });
 }
 
+/** Phones (below 768px), a slide with copy.phoneAt.boatCentre (the Maldives): the photo's crop that puts the boat's
+ *  point (copy.boat.x of the drawn width) exactly in the hero's horizontal centre at every screen shape. The photo's
+ *  left edge = half the hero's width − boat.x × the drawn width, where the drawn width is max(hero width, hero height ×
+ *  photo ratio) (object-fit: cover), held between the photo's own edges so no empty strip ever shows. The browser works
+ *  it out from the photo box's size (cqw, cqh: .photos is a size container), so it holds on entrance, resize and
+ *  rotation and is in place before the photo is shown; the photo never moves once on screen. The vertical focus stays
+ *  focusPhone's. Tablets and desktop keep focusPhone and focus (hero.module.css --focus-small, phones only). */
+function boatCentreFocus(s: (typeof heroSlides)[number]): Record<string, string> {
+  const c = heroCopy(s);
+  if (!c.phoneAt?.boatCentre || !c.boat) return {};
+  const p = photo(s.photo);
+  const y = ('focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus).split(' ')[1] ?? '50%';
+  const dw = `max(100cqw, 100cqh * var(--nat-ratio, ${(p.width / p.height).toFixed(5)}))`;
+  return { '--focus-small': `clamp(100cqw - ${dw}, 50cqw - ${c.boat.x} * ${dw}, 0px) ${y}` };
+}
+/** The same crop as a plain "x% y%" for a hero of this size (boatAt reads it), held to 0–100%. */
+function boatCentreFocusPct(s: (typeof heroSlides)[number], boatX: number, hero: DOMRect, y: string, img?: HTMLImageElement | null): string {
+  const p = photo(s.photo);
+  const ratio = img?.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : p.width / p.height;
+  const dw = Math.max(hero.width, hero.height * ratio);
+  const x = dw - hero.width > 0.5 ? Math.min(100, Math.max(0, ((hero.width / 2 - boatX * dw) / (hero.width - dw)) * 100)) : 50;
+  return `${x}% ${y}`;
+}
+
 /* Phones (below 768px): where a slide's headline block sits (copy.phoneAt; hero.module.css "Phones"), worked out from
    the real layout on entrance and on every resize or rotation, in the copy box's coordinates (the box is the space
    between the search row and the link row; b: its rectangle, secR: the hero's):
@@ -139,6 +163,61 @@ function enterCopy(block: HTMLElement, fx: HeroCopy['fx']) {
      block gets data-fallback: two centred lines under the search bar (hero.module.css), entering with the rise.
    Every block keeps PHONE_CLEAR (14px) from the search bar and from the link row; data-nudge records how far a block
    had to move for that (0 when it sits exactly where asked). */
+/* The Maldives on phones (copy.phoneAt.boatCentre): both halves exactly T wide (T: from the screen's edge, g in, to g
+   before the hull, g = the hull gap), so the four gaps (screen edge, half, hull, half, screen edge) are all g.
+   1. One shared size for both halves: today's clamp(17px, 5.6vw, 22px), scaled so the wider half comes as close to T as
+      it can without passing it, never under 17px or over 24px (--split-fs).
+   2. Each half then reaches exactly T with letter-spacing: (T − its width) ÷ (its characters − 1), the space after its
+      last letter taken back (a negative right margin). At most 0.08em: a half that would need more stops there and is
+      centred in its T-wide row. A half within 0.5px of T keeps no letter-spacing (and so its ligatures).
+   Done before the entrance starts (placeCopy runs first) and again on every resize or rotation; the slide's font is in
+   before its block is put in place (fontReady). Returns each half's drawn width, for the edge check. */
+const SPLIT_FS_MIN = 17;
+const SPLIT_FS_MAX = 24;
+const SPLIT_LS_MAX = 0.08; // em
+function clearSplitFit(block: HTMLElement, lis: HTMLElement[]) {
+  block.style.removeProperty('--split-fs');
+  for (const li of lis) {
+    li.style.letterSpacing = '';
+    li.style.marginRight = '';
+    if (li.parentElement) li.parentElement.style.width = '';
+  }
+  delete block.dataset.fit;
+}
+function fitSplit(block: HTMLElement, lis: HTMLElement[], T: number): number[] {
+  clearSplitFit(block, lis);
+  const width = () => lis.map((li) => li.getBoundingClientRect().width);
+  let fs = parseFloat(getComputedStyle(lis[0] ?? block).fontSize) || 20;
+  let ws = width();
+  // Widths follow the size almost exactly; two refinements absorb rounding, and the wider half never passes T.
+  for (let k = 0; k < 3; k++) {
+    const next = Math.min(SPLIT_FS_MAX, Math.max(SPLIT_FS_MIN, (fs * T) / Math.max(...ws, 1)));
+    if (Math.abs(next - fs) < 0.005 && Math.max(...ws) <= T + 0.01) break;
+    fs = Math.floor(next * 1000) / 1000;
+    block.style.setProperty('--split-fs', `${fs}px`);
+    ws = width();
+  }
+  const out = lis.map((li, i) => {
+    let w = ws[i] ?? 0;
+    const n = [...(li.textContent ?? '')].length;
+    let ls = 0;
+    // Browsers drop a font's ligatures (Cormorant's "Th") as soon as a line has any letter-spacing, which makes it a
+    // little wider: a half that already fills T keeps none (and its ligature); one that needs spacing is measured
+    // without ligatures first.
+    if (n > 1 && T - w > 0.5) {
+      li.style.letterSpacing = '0.001px';
+      w = li.getBoundingClientRect().width - 0.001 * n;
+      ls = Math.min(SPLIT_LS_MAX * fs, Math.max(0, (T - w) / (n - 1)));
+    }
+    li.style.letterSpacing = ls ? `${ls}px` : '';
+    li.style.marginRight = ls ? `${-ls}px` : '';
+    const drawn = w + ls * (n - 1);
+    if (li.parentElement && drawn <= T + 0.5) li.parentElement.style.width = `${T}px`;
+    return Math.max(drawn, T); // the row is T wide, or the half itself when wider
+  });
+  block.dataset.fit = JSON.stringify({ T: +T.toFixed(2), fs, ls: lis.map((li) => li.style.letterSpacing || '0px') });
+  return out;
+}
 function placePhoneCopy(
   block: HTMLElement,
   c: HeroCopy,
@@ -167,12 +246,15 @@ function placePhoneCopy(
     // Each half's own width at the split's size (the inline-block inside its row), so the split layout first: a block
     // that fell back earlier (before a rotation, say) is measured again as a split.
     delete block.dataset.fallback;
-    const [w0 = 0, w1 = 0] = [...block.querySelectorAll<HTMLElement>('[data-li]')].map((el) => el.offsetWidth);
+    const lis = [...block.querySelectorAll<HTMLElement>('[data-li]')];
+    const fit = ph.boatCentre ? fitSplit(block, lis, Math.min(b.left + lEnd - gap, window.innerWidth - gap - (b.left + rStart))) : null;
+    const [w0 = 0, w1 = 0] = fit ?? lis.map((el) => el.offsetWidth);
     fallback = b.left + lEnd - w0 < 14 || b.left + rStart + w1 > window.innerWidth - 14;
     if (!fallback) {
       block.dataset.nudge = '0';
       return;
     }
+    if (fit) clearSplitFit(block, lis);
   }
   if (fallback) block.dataset.fallback = '';
   else delete block.dataset.fallback;
@@ -406,8 +488,10 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
     const secR = sec.getBoundingClientRect();
     // Where the boat lands on screen: from the photo's drawn size (object-fit: cover over the hero) and the slide's
     // focus (desktop) or phone focus (a plain "x% y%"), in the copy box's own coordinates.
+    // Phones with a boat-centred crop measure the served file's own shape (boatCentreFocus does the same in CSS).
+    const img = smallPhone && c.phoneAt?.boatCentre ? photoEls.current[Number(block.dataset.idx)] : null;
     const boatAt = (focus: string, boat: { x: number; y: number }) => {
-      const p = photo(s.photo);
+      const p = img?.naturalWidth && img.naturalHeight ? { width: img.naturalWidth, height: img.naturalHeight } : photo(s.photo);
       const [fx = 50, fy = 50] = focus.split(' ').map(parseFloat);
       const k = Math.max(secR.width / p.width, secR.height / p.height);
       const dw = p.width * k;
@@ -418,7 +502,10 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
     };
     if (smallPhone) {
       const bar = [...(searchRef.current?.querySelectorAll<HTMLElement>('button, form[role="search"] > div') ?? [])].find((d) => d.offsetHeight >= 40);
-      placePhoneCopy(block, c, 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus, b, secR, boatAt, bar?.getBoundingClientRect(), linkRowRef.current?.getBoundingClientRect());
+      let focus = 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus;
+      // The Maldives: the crop that centres the boat (boatCentreFocus, the photo's own --focus-small), as a plain x% y%.
+      if (c.phoneAt?.boatCentre && c.boat) focus = boatCentreFocusPct(s, c.boat.x, secR, focus.split(' ')[1] ?? '50%', photoEls.current[Number(block.dataset.idx)]);
+      placePhoneCopy(block, c, focus, b, secR, boatAt, bar?.getBoundingClientRect(), linkRowRef.current?.getBoundingClientRect());
       return;
     }
     if (c.at === 'split' && c.boat) {
@@ -450,7 +537,9 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
     const block = copyRef.current;
     if (!copy.on || !block) return;
     placeCopy();
-    enterCopy(block, heroCopy(heroSlides[copy.idx]!).fx);
+    // Phones may have their own entrance (copy.phoneAt.fx); desktop always plays fx, tablets their one short fade.
+    const c = heroCopy(heroSlides[copy.idx]!);
+    enterCopy(block, window.matchMedia(SMALL_PHONE_QUERY).matches && c.phoneAt?.fx ? c.phoneAt.fx : c.fx);
   }, [copy, placeCopy]);
 
   // First load: the first slide's block enters once its photo is fully loaded and decoded (and its font is in), so the
@@ -632,7 +721,7 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
         };
         // Phones show the same photo file; only its crop (focusPhone) may differ (lib/hero-slide.ts).
         const phoneFocus = 'focusPhone' in s && s.focusPhone ? s.focusPhone : s.focus;
-        const focus = { '--focus': guardLeft(desktopFocus), '--focus-phone': guardLeft(phoneFocus) } as CSSProperties;
+        const focus = { '--focus': guardLeft(desktopFocus), '--focus-phone': guardLeft(phoneFocus), ...boatCentreFocus(s) } as CSSProperties;
         // The photo covers a box one screen tall (object-fit: cover), so on a window narrower than the photo's own
         // shape its full height shows and it is drawn wider than the window: then it needs (window height × photo
         // ratio) pixels across, or phones and tall windows get a blurry small copy. Otherwise the window's width.
@@ -672,7 +761,13 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
             // The first slide's photo is preloaded; the others load lazily, when put in the page one slide ahead (above).
             priority={i === 0}
             fetchPriority={i === 0 ? 'high' : undefined}
-            onLoad={() => markLoaded(i)}
+            onLoad={(e) => {
+              // The served file's own shape (a resized copy can round a pixel off the original's), for crops worked out
+              // from the drawn photo (boatCentreFocus).
+              const t = e.currentTarget;
+              if (t.naturalWidth && t.naturalHeight) t.style.setProperty('--nat-ratio', String(t.naturalWidth / t.naturalHeight));
+              markLoaded(i);
+            }}
             onError={onPhotoError}
             sizes={sizes}
             // 92 (allowed in next.config images.qualities); served as WebP, see next.config images.formats.

@@ -358,7 +358,12 @@ export type HeroCopy = {
    *  always at least 14px below the search bar and 14px above the "or plan a custom trip" row.
    *  `lines`: the headline's phone line breaks, the same words as `lines` in more lines. `oneLineLabel`: the label never
    *  wraps. `tablet` (768–1023px, prompt C5): 'top' (centred, about 16px under the search bar), 'middle' (centred in the
-   *  photo's middle) or 'top-left' (a narrow left column under the search bar); default middle. */
+   *  photo's middle) or 'top-left' (a narrow left column under the search bar); default middle.
+   *  `fx`: the headline's entrance on phones only (the same choices as `fx`); default `fx`. Desktop always plays `fx`,
+   *  tablets their one short fade (HeroClient enterCopy).
+   *  `boatCentre` (split only): on phones the photo is placed so the boat sits exactly in the screen's horizontal centre
+   *  at every screen shape (HeroClient: a phone-only crop worked out from the drawn photo), and both halves of the line
+   *  are made the same width, so the four gaps (screen edge, half, boat, half, screen edge) are equal. */
   phoneAt?: {
     at: 'middle' | 'centre' | 'left' | 'split';
     top?: number;
@@ -366,6 +371,8 @@ export type HeroCopy = {
     hull?: { w: number; tip: number };
     oneLineLabel?: boolean;
     tablet?: 'top' | 'middle' | 'top-left';
+    fx?: 'rise' | 'left' | 'split' | 'focus' | 'settle' | 'wipe';
+    boatCentre?: boolean;
   };
 };
 /** A slide's copy block; a slide with none gets the brand line for its country, placed and animated as El Nido's. */
@@ -419,7 +426,7 @@ export const heroSlides = [
   // 50% 60% on phones. previousPhoto: 'hero_japan' is kept on purpose, owner's request, not used: switch back by
   // replacing this line with the one in its "was" note.
   { photo: 'hero_japan_fuji_enhanced', previousPhoto: 'hero_japan', name: 'Mount Fuji', country: 'Japan', destination: 'japan', focus: '50% 62%', focusPhone: '50% 60%', sizes: '100vw', original: true,
-    copy: { label: 'Mount Fuji · Japan', lines: ['Autumn at the foot', 'of Mount *Fuji*'], font: 'shippori', size: 60, accent: '#FFB7CD', at: 'left', top: 0.48, fx: 'left', link: { slug: 'japan', name: 'Japan' }, phoneAt: { at: 'middle', tablet: 'middle' } } satisfies HeroCopy },
+    copy: { label: 'Mount Fuji · Japan', lines: ['Autumn at the foot', 'of Mount *Fuji*'], font: 'shippori', size: 60, accent: '#FFB7CD', at: 'left', top: 0.48, fx: 'left', link: { slug: 'japan', name: 'Japan' }, phoneAt: { at: 'centre', top: 0.4514, fx: 'focus', tablet: 'middle' } } satisfies HeroCopy },
   // Removed from the hero (owner's request); kept here so it can come back in one line:
   // { photo: 'hero_taj', name: 'Taj Mahal', country: 'India', destination: null, focus: '50% 50%' },
   // Maldives, Dubai and Singapore: the owner's photos (public/MALDIVES.jpg, public/DUBAI.jpg, public/singapore.jpg; the two
@@ -437,7 +444,7 @@ export const heroSlides = [
   // evening sky at the left. previousPhoto: 'hero_dubai_downtown' is kept on purpose, owner's request, not used:
   // switch back by replacing this line with the one in its "was" note.
   { photo: 'hero_dubai_burj_enhanced', previousPhoto: 'hero_dubai_downtown', name: 'Burj Al Arab', country: 'Dubai', destination: 'dubai', focus: '50% 55%', tipGuard: { y: 0.058, gap: 12 }, focusPhone: '72% 55%', sizes: '100vw', original: true,
-    copy: { label: 'Burj Al Arab · Dubai', lines: ['Evenings on the', 'Arabian *Gulf*'], font: 'reemKufi', size: 60, accent: '#FFC857', at: 'left', top: 0.32, fx: 'focus', link: { slug: 'dubai', name: 'Dubai' }, phoneAt: { at: 'left', top: 0.23, lines: ['Evenings', 'on the', 'Arabian *Gulf*'], tablet: 'top-left' } } satisfies HeroCopy },
+    copy: { label: 'Burj Al Arab · Dubai', lines: ['Evenings on the', 'Arabian *Gulf*'], font: 'reemKufi', size: 60, accent: '#FFC857', at: 'left', top: 0.32, fx: 'focus', link: { slug: 'dubai', name: 'Dubai' }, phoneAt: { at: 'left', top: 0.23, lines: ['Evenings', 'on the', 'Arabian *Gulf*'], fx: 'left', tablet: 'top-left' } } satisfies HeroCopy },
   // was: { photo: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '55% 50%' },
   // was (kept on purpose, owner's request): { photo: 'hero_maldives_lagoon', previousPhoto: 'hero_maldives', name: 'Turquoise lagoon', country: 'Maldives', destination: 'maldives', focus: '60% 70%', focusPhone: '67% 50%', sizes: '(max-width: 767px) 356vw, 100vw' },
   //   (its file, public/MALDIVES.jpg, now holds the boat photo below; the beach-villas original is in git history and
@@ -451,7 +458,7 @@ export const heroSlides = [
   // previousPhoto: 'hero_japan_lakes_enhanced' is kept on purpose, owner's request, not used: switch back by
   // replacing this line with the one in its "was" note.
   { photo: 'hero_maldives_boat', previousPhoto: 'hero_japan_lakes_enhanced', name: 'Maldives', country: '', destination: 'maldives', focus: '50% 35%', focusPhone: '48% 40%', sizes: '100vw', original: true,
-    copy: { label: 'Indian Ocean', lines: ['The *Maldives*', 'is calling'], font: 'cormorant', size: 74, accent: '#FFE2A8', at: 'split', boat: { x: 0.48, y: 0.457, w: 0.06 }, fx: 'split', link: { slug: 'maldives', name: 'Maldives' }, phoneAt: { at: 'split', hull: { w: 0.039, tip: 0.3717 }, tablet: 'top' } } satisfies HeroCopy },
+    copy: { label: 'Indian Ocean', lines: ['The *Maldives*', 'is calling you'], font: 'cormorant', size: 74, accent: '#FFE2A8', at: 'split', boat: { x: 0.48, y: 0.457, w: 0.06 }, fx: 'split', link: { slug: 'maldives', name: 'Maldives' }, phoneAt: { at: 'split', hull: { w: 0.039, tip: 0.3717 }, boatCentre: true, tablet: 'top' } } satisfies HeroCopy },
   // Vietnam, Singapore and Malaysia: the owner's photos public/VEITNAM.jpg, public/SINGAPORE1.jpg and public/MALAYSIA.jpg,
   // served from 3200px copies in public/images/hero. Same fields as above (focus / focusPhone / sizes). previousPhoto is
   // kept on purpose (owner's request), not used: switch back by replacing the line with the one in its "was:" note.
@@ -486,7 +493,7 @@ export const heroSlides = [
   // the centre, its top ring below the header, its glowing pool behind the search bar; 52% 45% on phones. Its bright
   // roof sits behind the header, so this slide has a stronger, taller top shade (hero.module.css).
   { photo: 'hero_singapore_jewel_enhanced', name: 'Jewel Changi Airport', country: 'Singapore', destination: 'singapore', focus: '50% 40%', focusPhone: '43% 45%', sizes: '100vw', original: true,
-    copy: { label: 'Jewel Changi · Singapore', lines: ['A *waterfall*', 'under a glass sky'], font: 'outfit', size: 60, accent: '#F0B4FF', at: 'left-low', gap: 55, fx: 'settle', link: { slug: 'singapore', name: 'Singapore' }, phoneAt: { at: 'left', top: 0.34, lines: ['A *waterfall*', 'under a', 'glass sky'], oneLineLabel: true, tablet: 'top-left' } } satisfies HeroCopy },
+    copy: { label: 'Jewel Changi · Singapore', lines: ['A *waterfall*', 'under a glass sky'], font: 'outfit', size: 60, accent: '#F0B4FF', at: 'left-low', gap: 55, fx: 'settle', link: { slug: 'singapore', name: 'Singapore' }, phoneAt: { at: 'left', top: 0.385, lines: ['A *waterfall*', 'under a', 'glass sky'], oneLineLabel: true, tablet: 'top-left' } } satisfies HeroCopy },
   // Last, after Singapore, as the typewriter's last word (lib/search-config.ts). `country` holds the city here so the
   // caption reads "Petronas Twin Towers, Kuala Lumpur"; the typewriter word "Malaysia" matches it by its destination.
   { photo: 'hero_malaysia_petronas', name: 'Petronas Twin Towers', country: 'Kuala Lumpur', destination: 'malaysia', focus: '50% 0%', focusPhone: '51% 50%', sizes: '(max-width: 767px) 301vw, 100vw',

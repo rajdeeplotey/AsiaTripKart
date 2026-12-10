@@ -314,6 +314,13 @@
     object-position: var(--focus-phone, var(--focus, 50% 50%));
   }
 }
+/* Phones only (below 768px): a slide may give a crop worked out from the photo box's size (--focus-small, HeroClient
+   boatCentreFocus: the Maldives' boat exactly in the screen's centre). Tablets keep --focus-phone. */
+@media (max-width: 767.98px) {
+  .photo {
+    object-position: var(--focus-small, var(--focus-phone, var(--focus, 50% 50%)));
+  }
+}
 
 /* ---------- The per-slide copy block (HeroClient: label, two-line headline, link) ----------
    Each slide's own text, headline font (--hf, --fw), accent (--acc) and size at a 1920px window (--size), set by
@@ -660,11 +667,12 @@
   .ln { display: block; white-space: pre-line; }
   .li { white-space: pre; }
 
-  /* The Maldives: "The Maldives" ends --l-end from the box's left edge and "is calling" starts at --r-start, both
+  /* The Maldives: "The Maldives" ends --l-end from the box's left edge and "is calling you" starts at --r-start, both
      centred on the hull's middle (--by); the label is centred on the boat (--bx), 14px above its front tip (--tip),
      with a 16px accent line on each side. */
   .copy[data-ph='split'] {
-    --fs: clamp(17px, 5.6vw, 22px);
+    /* --split-fs: the shared size HeroClient fitSplit picks so both halves fill their equal spaces (17–24px). */
+    --fs: var(--split-fs, clamp(17px, 5.6vw, 22px));
     top: 0;
     bottom: 0;
     pointer-events: none;
@@ -673,6 +681,7 @@
     position: absolute;
     top: var(--by);
     translate: 0 -50%;
+    text-align: center; /* a half given its T-wide row (fitSplit) that stops short of T sits in the row's middle */
   }
   .copy[data-ph='split'] .ln:first-child { right: calc(100% - var(--l-end)); }
   .copy[data-ph='split'] .ln:last-child { left: var(--r-start); }
