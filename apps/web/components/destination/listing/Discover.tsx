@@ -1,4 +1,4 @@
-import Image from '@/components/ui/Image';
+import PhotoImage from '@/components/ui/PhotoImage';
 import type { DestinationData } from '@/lib/destinations';
 import { focalStyle } from '../focal';
 import { DiscoverMap, ReadMore } from './DiscoverClient';
@@ -38,10 +38,10 @@ export function Discover({ d }: { d: DestinationData }) {
         {config.discover.mosaic.map(({ image, label }, i) => {
           const im = images[image]!;
           return (
-            <figure key={image} className={`${s.tile} ${i === 0 ? s.tileTall : ''} ${u.shimmer}`}>
+            <figure key={image} className={`${s.tile} ${i === 0 ? s.tileTall : ''} ${u.photo}`} data-photo-box>
               {/* sizes: the width a 3:2 photo is drawn at to cover the tile (object-fit: cover; the tall tile is 560px
                   tall, 380px on phones), not the tile's own width, which would fetch a file smaller than is drawn. */}
-              <Image src={im.src} alt={im.alt} fill sizes={i === 0 ? '(min-width: 1024px) 750px, 510px' : '(min-width: 1024px) 410px, 340px'} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} style={focalStyle(im)} />
+              <PhotoImage src={im.src} alt={im.alt} fill sizes={i === 0 ? '(min-width: 1024px) 750px, 510px' : '(min-width: 1024px) 410px, 340px'} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} style={focalStyle(im)} />
               <figcaption>{label}</figcaption>
             </figure>
           );

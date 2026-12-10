@@ -9,6 +9,7 @@ import { useEffect, useRef, useState, type MouseEvent, type RefObject } from 're
 import { discountPercent, formatINR, packages, type Inclusion, type Package } from '@/lib/content';
 import { photo } from '@/lib/images';
 import { BestSellerPhotos } from './BestSellerPhotos';
+import bs from './best-sellers.module.css';
 
 type Filter = 'all' | Package['type'] | 'honeymoon';
 
@@ -102,8 +103,8 @@ function BestSellerCard({ pkg, showBooked, order }: { pkg: Package; showBooked: 
   };
 
   return (
-    <article className="group relative flex w-full flex-col">
-      <div className="relative aspect-[4/calc(3*var(--fit))] overflow-hidden rounded-[14px] bg-line max-lg:aspect-[16/10]">
+    <article className={`group relative flex w-full flex-col ${bs.card}`}>
+      <div className={`relative aspect-[4/calc(3*var(--fit))] overflow-hidden rounded-[14px] bg-line max-lg:aspect-[16/10] ${bs.photo}`}>
         {/* Desktop: one photo, changed by the arrows on hover. Below 1024px (mobile M2): the photo strip, which swipes
             and slides on by itself (BestSellerPhotos). Each wrapper is display: none at the other size, so only its
             own (lazy) photos load. */}
@@ -114,11 +115,11 @@ function BestSellerCard({ pkg, showBooked, order }: { pkg: Package; showBooked: 
             alt={pkg.title}
             fill
             sizes="(min-width: 981px) 33vw, (min-width: 601px) 50vw, 100vw"
-            className="animate-fade object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className="animate-fade object-cover"
           />
         </div>
         <div className="lg:hidden">
-          <BestSellerPhotos photos={pkg.photos.map((k) => ({ src: photo(k).src }))} href="/tour-packages" alt={pkg.title} offset={order * 1300} />
+          <BestSellerPhotos photos={pkg.photos.map((k) => ({ src: photo(k).src }))} href="/tour-packages" alt={pkg.title} />
         </div>
         <span className="absolute left-3 top-3 rounded-pill bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#111827] max-lg:pointer-events-none max-lg:z-[3]">
           {pkg.nights}N/{pkg.nights + 1}D

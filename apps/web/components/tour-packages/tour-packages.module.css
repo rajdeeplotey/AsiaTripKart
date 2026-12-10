@@ -1,5 +1,5 @@
-/* "Asia tour packages" (/tour-packages) only. Simple and still: no animation, no shadows, no blur; a hover changes a
-   colour and nothing else. The page's own colours as local values. Poppins is the site's --aj-sans (app/layout.tsx). */
+/* "Asia tour packages" (/tour-packages) only. Simple and still: no blur; buttons change
+   colour on hover, and the trip cards lift (see Cards). The page's own colours as local values. Poppins is the site's --aj-sans (app/layout.tsx). */
 
 .page {
   --tp-cream: #FBF7F0;
@@ -118,7 +118,15 @@ input.control { cursor: text; }
   display: flex; flex-direction: column; width: 100%; overflow: hidden; border: 1px solid var(--tp-line); border-radius: 14px;
   background: #fff; color: var(--tp-ink); text-decoration: none;
 }
-.card:hover, .card:focus-visible { border-color: var(--tp-ink); }
+/* "Still" (10 Dec 2026), the same rule as the country pages' trip cards: the photo and colours never change on hover;
+   with a real cursor only, the card lifts 4px with a soft shadow. Phones, tablets and "reduce motion": nothing lifts.
+   The keyboard focus keeps its dark border. */
+.card { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(16 35 31 / .14); }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+.card:focus-visible { border-color: var(--tp-ink); }
 .card:focus-visible { outline: 2px solid var(--tp-ink); outline-offset: 2px; }
 .photo { position: relative; display: block; aspect-ratio: 3 / 2; background: #EFE8DC; }
 .photo img { object-fit: cover; }

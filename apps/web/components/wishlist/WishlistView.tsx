@@ -1,6 +1,7 @@
 'use client';
 
 import Image from '@/components/ui/Image';
+import PhotoImage from '@/components/ui/PhotoImage';
 import Link from 'next/link';
 import { ArrowRight, Check, Share2, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
@@ -35,8 +36,8 @@ function WishCard({ item, saved, compare }: { item: Snap; saved: boolean; compar
         aria-labelledby={`w-${item.id}`}
       >
         <div className={card.media}>
-          <div className={`${card.slide} ${u.shimmer}`} style={{ position: 'absolute', inset: 0 }}>
-            <Image src={item.image} alt={item.imageAlt ?? ''} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 100vw" className={card.mainPhoto} />
+          <div className={`${card.slide} ${u.photo}`} data-photo-box style={{ position: 'absolute', inset: 0 }}>
+            <PhotoImage src={item.image} alt={item.imageAlt ?? ''} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 100vw" className={card.mainPhoto} />
           </div>
           {item.badge && <span className={card.badge}>{item.badge}</span>}
           {saved ? (

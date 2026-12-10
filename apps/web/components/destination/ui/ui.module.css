@@ -80,6 +80,19 @@
 }
 @keyframes shimmer { to { transform: translateX(100%); } }
 
+/* ── A photo's box while that photo loads ──────────────────────────
+   The same cream shimmer, but UNDER the photo, and only until the photo has loaded (or failed): PhotoImage then marks
+   the box data-loaded, the shimmer is removed for good, and the photo fades in over 0.3s. The box needs data-photo-box.
+   (.shimmer above stays for placeholders that are not photos.) */
+.photo { position: relative; overflow: hidden; background: color-mix(in srgb, var(--brand-gold) 10%, var(--surface-warm)); }
+.photo:not([data-loaded])::before {
+  content: ''; position: absolute; inset: 0; transform: translateX(-100%); pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .65), transparent);
+  animation: shimmer 1.4s infinite;
+}
+.photo[data-wait]:not([data-loaded]) > img { opacity: 0; }
+.photo[data-wait][data-loaded] > img { transition: opacity .3s ease; }
+
 /* ── Dialog ───────────────────────────────────────────────────────── */
 .dialog { position: fixed; inset: 0; z-index: var(--z-dialog); display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
 .backdrop { position: absolute; inset: 0; background: rgb(17 24 39 / .55); animation: fadeIn .22s ease-out; }
@@ -148,6 +161,8 @@
   .backdrop, .panel, .dialog--drawer .panel, .dialog--sheet .panel { animation: none !important; }
   .accPanel, .accChevron, .btn, .btnArrow svg { transition: none; }
   .shimmer::after { animation: none; }
+  .photo:not([data-loaded])::before { animation: none; }
+  .photo[data-wait][data-loaded] > img { transition: none; }
 }
 
 /* Themed destination (components/destination/theme.ts): eyebrows carry a short accent line. */

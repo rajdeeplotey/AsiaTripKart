@@ -3,7 +3,7 @@
 // Kept on purpose, owner's request: part of the previous trip page, no longer rendered (the trip page is now
 // components/trip-page). Its exported helpers may still be used there.
 
-import Image from '@/components/ui/Image';
+import PhotoImage from '@/components/ui/PhotoImage';
 import { Bus, Hotel, MapPin, StickyNote, Utensils } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ItineraryDay, Meal } from '@/data/destinations/types';
@@ -48,8 +48,8 @@ function DayBody({ day }: { day: ItineraryDay }) {
               const im = x.image ? img(x.image) : null;
               return (
                 <li key={x.name}>
-                  <span className={`${s.sightImg} ${u.shimmer}`}>
-                    {im ? <Image src={im.src} alt={im.alt} fill sizes="120px" /> : <MapPin aria-hidden size={22} />}
+                  <span className={`${s.sightImg} ${u.photo}`} data-photo-box data-loaded={im ? undefined : ''}>
+                    {im ? <PhotoImage src={im.src} alt={im.alt} fill sizes="120px" /> : <MapPin aria-hidden size={22} />}
                   </span>
                   <span><strong>{x.name}</strong><span className={s.clamp2}>{x.description}</span></span>
                 </li>

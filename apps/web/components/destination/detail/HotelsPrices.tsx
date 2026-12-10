@@ -3,7 +3,7 @@
 // Kept on purpose, owner's request: the previous trip page's hotels, prices and price card. No longer rendered by the
 // trip page (components/trip-page); its calculator now calls the shared lib/trip-price.ts.
 
-import Image from '@/components/ui/Image';
+import PhotoImage from '@/components/ui/PhotoImage';
 import { CalendarDays, CheckCircle2, ChevronDown, MessageCircle } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import type { RoomType, Tier } from '@/data/destinations/types';
@@ -169,7 +169,7 @@ export function HotelsPrices() {
             const im = cityImg ? img(cityImg) : null;
             return (
               <li key={h.city + h.name}>
-                <span className={`${s.hotelThumb} ${u.shimmer}`}>{im && <Image src={im.src} alt="" fill sizes="96px" />}<em>{h.city}</em></span>
+                <span className={`${s.hotelThumb} ${u.photo}`} data-photo-box data-loaded={im ? undefined : ''}>{im && <PhotoImage src={im.src} alt="" fill sizes="96px" />}<em>{h.city}</em></span>
                 <span>
                   <strong>{h.name}</strong>
                   <span className={s.stars} aria-label={`${h.stars} star`}>{'★'.repeat(h.stars)}</span>

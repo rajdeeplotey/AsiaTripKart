@@ -1,6 +1,6 @@
 'use client';
 
-import Image from '@/components/ui/Image';
+import PhotoImage from '@/components/ui/PhotoImage';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Bed, Check, Bus, Camera, ChevronLeft, ChevronRight, Plane, Stamp, UserRound, Utensils } from 'lucide-react';
@@ -24,16 +24,10 @@ export const INCLUSION_META: Record<InclusionKey, { label: string; Icon: Compone
 };
 
 
-/** Seconds between photos when they move on by themselves (phones and tablets), and the slide's own length. */
-const AUTO_MS = 5000;
-const SLIDE_MS = 500;
-const AFTER_TOUCH_MS = 5000;
-
 /**
  * Photo carousel: native swipe (scroll-snap), round arrows on hover, dots. Index updates only when it changes.
- * Below 1024px a trip with two or more photos also moves on by itself, slowly (every 5s, a 500ms slide), only while the
- * card is on screen, never with "reduce motion", each card starting at its own moment; a finger on the photos holds
- * it. There the photos sit above the card's link, so a swipe moves the photos only, and a plain tap opens the trip.
+ * "Still" (10 Dec 2026): the photos never move by themselves; only a swipe, the arrows or the dots change them.
+ * Below 1024px the photos sit above the card's link, so a swipe moves the photos only, and a plain tap opens the trip.
  */
 function Gallery({ pkg, eager, sizes, onOpen }: { pkg: Package; eager: boolean; sizes: string; onOpen?: () => void }) {
   const { img } = useDest();
@@ -41,63 +35,6 @@ function Gallery({ pkg, eager, sizes, onOpen }: { pkg: Package; eager: boolean; 
   const track$ = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const count = pkg.images.length;
-  useEffect(() => {
-    const el = track$.current;
-    if (!el || count < 2) return;
-    const small = window.matchMedia('(max-width: 1023.98px)');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let onScreen = false;
-    let touching = false;
-    let heldUntil = 0;
-    let anim = 0;
-    const stop = () => {
-      if (!anim) return;
-      cancelAnimationFrame(anim);
-      anim = 0;
-      el.style.removeProperty('scroll-snap-type');
-    };
-    const slideTo = (i: number) => {
-      stop();
-      const from = el.scrollLeft;
-      const to = i * el.clientWidth;
-      const t0 = performance.now();
-      // Snapping would pull each frame back to a photo edge: it is off while the slide runs.
-      el.style.scrollSnapType = 'none';
-      const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-      const frame = (now: number) => {
-        const t = Math.min(1, (now - t0) / SLIDE_MS);
-        el.scrollLeft = from + (to - from) * ease(t);
-        if (t < 1) anim = requestAnimationFrame(frame);
-        else { anim = 0; el.style.removeProperty('scroll-snap-type'); }
-      };
-      anim = requestAnimationFrame(frame);
-    };
-    const tick = () => {
-      if (!small.matches || reduce.matches || !onScreen || touching || document.hidden || Date.now() < heldUntil) return;
-      const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
-      slideTo((i + 1) % count);
-    };
-    // Each card starts at its own moment (from its trip's name), so a list of cards never turns in step.
-    const offset = [...pkg.slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % AUTO_MS, 7);
-    let timer = 0;
-    const start = window.setTimeout(() => { tick(); timer = window.setInterval(tick, AUTO_MS); }, 1500 + offset);
-    const io = new IntersectionObserver(([e]) => { onScreen = !!e && e.intersectionRatio >= 0.6; }, { threshold: [0, 0.6, 1] });
-    io.observe(el);
-    const down = () => { touching = true; stop(); };
-    const up = () => { touching = false; heldUntil = Date.now() + AFTER_TOUCH_MS; };
-    el.addEventListener('touchstart', down, { passive: true });
-    el.addEventListener('touchend', up, { passive: true });
-    el.addEventListener('touchcancel', up, { passive: true });
-    return () => {
-      window.clearTimeout(start);
-      window.clearInterval(timer);
-      io.disconnect();
-      stop();
-      el.removeEventListener('touchstart', down);
-      el.removeEventListener('touchend', up);
-      el.removeEventListener('touchcancel', up);
-    };
-  }, [count, pkg.slug]);
   useEffect(() => {
     const el = track$.current;
     if (!el) return;
@@ -146,8 +83,8 @@ function Gallery({ pkg, eager, sizes, onOpen }: { pkg: Package; eager: boolean; 
         {pkg.images.map((key, i) => {
           const im = img(key);
           return (
-            <div key={key} className={`${s.slide} ${u.shimmer}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}: ${im.caption}`}>
-              <Image
+            <div key={key} className={`${s.slide} ${u.photo}`} data-photo-box role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}: ${im.caption}`}>
+              <PhotoImage
                 src={im.src} alt={i === 0 ? im.alt : ''} fill sizes={sizes} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL}
                 loading={eager && i === 0 ? 'eager' : 'lazy'} className={i === 0 ? s.mainPhoto : undefined} style={focalStyle(im)}
               />

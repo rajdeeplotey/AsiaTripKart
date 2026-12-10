@@ -4,6 +4,7 @@
 // longer rendered (components/trip-page); its Lightbox, Place pop-overs and galleryOf are used by the new trip page.
 
 import Image from '@/components/ui/Image';
+import PhotoImage from '@/components/ui/PhotoImage';
 import { Building2, Camera, ChevronLeft, ChevronRight, Landmark, PartyPopper, PawPrint, Plane, ShoppingBag, Sunset, TreePalm, Utensils, Waves } from 'lucide-react';
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import type { ImageKey, InclusionKey, Package } from '@/data/destinations/types';
@@ -135,8 +136,8 @@ export function Overview({ pkg }: { pkg: Package }) {
         {shown.map((k, i) => {
           const im = img(k);
           return (
-            <button key={k} type="button" className={`${s.gItem} ${i === 0 ? s.gMain : ''} ${u.shimmer}`} onClick={() => setLb(i)} aria-label={`Open photo: ${im.caption}`}>
-              <Image src={im.src} alt={im.alt} fill sizes={i === 0 ? '(min-width: 1024px) 520px, 100vw' : '(min-width: 1024px) 200px, 50vw'} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} style={focalStyle(im)} />
+            <button key={k} type="button" className={`${s.gItem} ${i === 0 ? s.gMain : ''} ${u.photo}`} data-photo-box onClick={() => setLb(i)} aria-label={`Open photo: ${im.caption}`}>
+              <PhotoImage src={im.src} alt={im.alt} fill sizes={i === 0 ? '(min-width: 1024px) 520px, 100vw' : '(min-width: 1024px) 200px, 50vw'} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} style={focalStyle(im)} />
             </button>
           );
         })}

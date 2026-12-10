@@ -1,6 +1,6 @@
 'use client';
 
-import Image from '@/components/ui/Image';
+import PhotoImage from '@/components/ui/PhotoImage';
 import { CheckCircle2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
@@ -96,8 +96,8 @@ export function CallbackModal() {
   return (
     <Dialog open={open} onClose={close} title={`Talk to a ${config.name} specialist`} hideTitle size="lg" variant="center" className={s.cbPanel} rootClassName={u.dialogSoft}>
       <div className={s.cbGrid}>
-        <div className={`${s.cbPhoto} ${u.shimmer}`}>
-          <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 700px) 380px, 0px" />
+        <div className={`${s.cbPhoto} ${u.photo}`} data-photo-box>
+          <PhotoImage src={photo.src} alt={photo.alt} fill sizes="(min-width: 700px) 380px, 0px" />
         </div>
         <div className={s.cbForm}>
           <p className={u.kicker}>Free callback</p>
