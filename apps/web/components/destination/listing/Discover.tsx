@@ -1,6 +1,7 @@
 import PhotoImage from '@/components/ui/PhotoImage';
 import type { DestinationData } from '@/lib/destinations';
 import { focalStyle } from '../focal';
+import { captionStyle } from './caption-strength';
 import { DiscoverMap, ReadMore } from './DiscoverClient';
 import { PlacesSlider } from './PlacesSlider';
 import u from '../ui/ui.module.css';
@@ -42,7 +43,7 @@ export function Discover({ d }: { d: DestinationData }) {
               {/* sizes: the width a 3:2 photo is drawn at to cover the tile (object-fit: cover; the tall tile is 560px
                   tall, 380px on phones), not the tile's own width, which would fetch a file smaller than is drawn. */}
               <PhotoImage src={im.src} alt={im.alt} fill sizes={i === 0 ? '(min-width: 1024px) 750px, 510px' : '(min-width: 1024px) 410px, 340px'} placeholder={im.blurDataURL ? 'blur' : 'empty'} blurDataURL={im.blurDataURL} style={focalStyle(im)} />
-              <figcaption>{label}</figcaption>
+              <figcaption className={s.glassCaption} style={captionStyle(im.src)}>{label}</figcaption>
             </figure>
           );
         })}

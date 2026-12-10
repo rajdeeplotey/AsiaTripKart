@@ -261,13 +261,29 @@
 
 .mosaic { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: repeat(2, minmax(150px, 1fr)); gap: 14px; min-height: calc(380px * var(--fit)); }
 @media (min-width: 1024px) { .mosaic { min-height: calc(560px * var(--fit)); } }
-.tile { position: relative; margin: 0; overflow: hidden; border-radius: 20px; }
+/* "Still" (10 Dec 2026): the photo never zooms, shines or changes colour. With a real cursor only, the tile lifts 4px
+   with the trip cards' shadow and timing, and returns the same way. Phones, tablets and "reduce motion": nothing lifts. */
+.tile { position: relative; margin: 0; overflow: hidden; border-radius: 20px; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s cubic-bezier(.2,.7,.2,1); }
 .tileTall { grid-row: span 2; }
-.tile img { object-fit: cover; transition: transform .7s var(--ease-standard); }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .tile:hover img { transform: scale(1.05); } }
-.tile figcaption {
-  position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: var(--radius-pill);
-  background: rgb(var(--surface-rgb) / .94); font-size: 12.5px; font-weight: 600; color: rgb(var(--ink-900-rgb)); box-shadow: 0 4px 12px rgb(0 0 0 / .14);
+.tile img { object-fit: cover; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tile:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(16 35 31 / .14); }
+}
+
+/* The Discover photos' place name (desktop tiles and the phones' "Popular places" row, every country): a glass caption,
+   always visible, 8px in from the photo's left, right and bottom. One shared style, so every country matches.
+   The owner approved glass on these photos on phones too (docs/mobile-rules.md exception, 10 Dec 2026): a small frosted
+   panel with white text, never a tint over the whole photo. --cap-a: the panel's strength; Discover.tsx raises it
+   (up to .46) only for a photo whose white text would fall under 4.5:1. */
+.glassCaption {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 1; margin: 0; padding: 9px 13px; border-radius: 13px;
+  background: rgb(14 30 50 / var(--cap-a, .34)); border: 1px solid rgb(255 255 255 / .32);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  font-size: 12px; font-weight: 500; line-height: 1.3; color: #fff;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glassCaption { background: rgb(14 30 50 / .72); }
 }
 
 /* ── Results layout: results 68% + sticky quote card ─────────────── */
@@ -477,7 +493,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .searchWord, .grid, .fadeIn, .tray, .scrollCue svg { animation: none; }
-  .more, .tile img, .switch, .switch::after, .chip, .heroBtn { transition: none; }
+  .more, .tile, .switch, .switch::after, .chip, .heroBtn { transition: none; }
 }
 
 /* ── Destination theme (config.theme, components/destination/theme.ts; Japan) ──────────────────────────────────
@@ -1952,11 +1968,6 @@
     background: var(--surface-warm); scroll-snap-align: start; box-shadow: 0 14px 26px -20px rgb(5 41 67 / .55);
   }
   .placeCard img { object-fit: cover; }
-  .placeLabel {
-    position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 6px 12px; border-radius: var(--radius-pill);
-    background: #fff; font-size: 13px; font-weight: 600; line-height: 1.25; color: rgb(var(--ink-900-rgb));
-    box-shadow: 0 4px 12px rgb(0 0 0 / .16); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
 }
 @media (min-width: 600px) and (max-width: 1023.98px) {
   .placeCard { flex-basis: calc((100% - 2 * 12px) / 2.3); }
