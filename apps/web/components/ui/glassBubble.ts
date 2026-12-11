@@ -13,7 +13,8 @@ import { useCallback, useRef, type PointerEvent as ReactPointerEvent, type RefOb
  *   the finger with no lag (pointer capture), the item under it is reported (onHover) and, if asked, a short vibration
  *   marks each new item (Android; iPhones have no vibration API). On release it springs to the nearest item, which is
  *   picked (onPick); released more than 40px above the row, it springs back to the current item and nothing is picked.
- *   Less than 8px is a tap: the item's own click handles it.
+ *   Less than 8px is a tap: the item's own click handles it. The task bar widens that to 10px within 300ms and opens
+ *   a touch tap on release itself (onTap, tapSlop), so a tap with a little finger movement is never lost.
  * Reduced motion: no stretch and no lift; a glide is a 150ms fade at the new place; press and slide still works.
  */
 export const GLIDE_MS = 420;
@@ -59,7 +60,7 @@ export function popIcon(el: Element | null | undefined) {
 const canVibrate = () =>
   typeof navigator !== 'undefined' && 'vibrate' in navigator && /Android/i.test(navigator.userAgent);
 
-type Drag = { id: number; x0: number; moved: boolean; over: number; left: number; top: number; width: number; w: number };
+type Drag = { id: number; x0: number; t0: number; moved: boolean; over: number; left: number; top: number; width: number; w: number };
 
 /**
  * Press and slide on a row of `count` equal items. `row` is the element the items fill (the bubble's 0–100% track);
@@ -75,6 +76,8 @@ export function useBubbleDrag({
   onHover,
   vibrate = false,
   pad = 0,
+  onTap,
+  tapSlop,
 }: {
   count: number;
   current: number;
@@ -85,11 +88,18 @@ export function useBubbleDrag({
   vibrate?: boolean;
   /** Inner padding of `row` around the items (px). */
   pad?: number;
+  /** Touch and pen: a press that never became a slide opens its item from here, on release, instead of waiting for
+   *  the browser's click (which a browser may drop when the finger moved a little). The click that follows is
+   *  swallowed. Mouse and keyboard still use the items' own click. */
+  onTap?: (i: number) => void;
+  /** A press is still a tap while the finger has moved at most `px`, or at most TAP_PX after `ms` (the phone task
+   *  bar: 10px within 300ms). Without it: TAP_PX. */
+  tapSlop?: { px: number; ms: number };
 }) {
   const drag = useRef<Drag | null>(null);
   const swallowClick = useRef(false);
-  const latest = useRef({ count, current, onPick, onHover, vibrate, pad });
-  latest.current = { count, current, onPick, onHover, vibrate, pad };
+  const latest = useRef({ count, current, onPick, onHover, vibrate, pad, onTap, tapSlop });
+  latest.current = { count, current, onPick, onHover, vibrate, pad, onTap, tapSlop };
 
   const lift = (on: boolean) => {
     const b = bubble.current;
@@ -119,7 +129,7 @@ export function useBubbleDrag({
     const rect = r.getBoundingClientRect();
     const p = latest.current.pad;
     const width = rect.width - 2 * p;
-    drag.current = { id: e.pointerId, x0: e.clientX, moved: false, over: latest.current.current, left: rect.left + p, top: rect.top, width, w: width / latest.current.count };
+    drag.current = { id: e.pointerId, x0: e.clientX, t0: e.timeStamp, moved: false, over: latest.current.current, left: rect.left + p, top: rect.top, width, w: width / latest.current.count };
     lift(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [row]);
@@ -128,7 +138,9 @@ export function useBubbleDrag({
     const d = drag.current;
     if (!d || e.pointerId !== d.id) return;
     if (!d.moved) {
-      if (Math.abs(e.clientX - d.x0) < TAP_PX) return;
+      const dx = Math.abs(e.clientX - d.x0);
+      const slop = latest.current.tapSlop;
+      if (slop ? dx <= slop.px && (dx < TAP_PX || e.timeStamp - d.t0 < slop.ms) : dx < TAP_PX) return;
       d.moved = true;
       (e.currentTarget as HTMLElement).setPointerCapture(d.id);
       bubble.current?.getAnimations().forEach((a) => a.cancel());
@@ -144,7 +156,17 @@ export function useBubbleDrag({
     if (!d || e.pointerId !== d.id) return;
     const el = e.currentTarget as HTMLElement;
     if (el.hasPointerCapture(d.id)) el.releasePointerCapture(d.id);
-    if (!d.moved) return; // a tap: the item's click does the rest
+    if (!d.moved) {
+      // A tap. With onTap (touch and pen), it opens here; otherwise the item's click does the rest.
+      const tap = latest.current.onTap;
+      if (!cancelled && tap && e.pointerType !== 'mouse') {
+        swallowClick.current = true;
+        // The browser's click for this tap comes at once, if at all; later clicks (the keyboard) are not swallowed.
+        window.setTimeout(() => (swallowClick.current = false), 1000);
+        tap(Math.max(0, Math.min(latest.current.count - 1, Math.floor((d.x0 - d.left) / d.w))));
+      }
+      return;
+    }
     swallowClick.current = true;
     latest.current.onHover?.(-1);
     const b = bubble.current;

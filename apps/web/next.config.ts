@@ -1,6 +1,10 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // staleTimes.dynamic: a page made per visit (Trips, Account) that this browser has just opened is kept, in this tab's
+  // memory only, for 2 minutes, so going back to it from the phone task bar is instant (the same as the full site,
+  // where a return took 0.9s on a phone without it). Nothing is cached on a server or shared.
+  experimental: { staleTimes: { dynamic: 120 } },
   images: {
     // WebP only (owner's decision): Next encodes AVIF at quality × 50/80 (q=90 → AVIF 56), which kept only 77–79% of the
     // hero photos' fine detail at any quality, against 98–99% for WebP (measured on the Vietnam slide).

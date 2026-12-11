@@ -1,0 +1,79 @@
+/* The loading views of the task bar's pages (BarLoading.tsx, used by the loading.tsx of /, /tour-packages, /trips,
+   /wishlist and /account). Each is drawn with its page's own frame (the same photo banner, caption and cards), so
+   nothing moves when the real page takes its place; the parts that wait for data are soft placeholders.
+   Movement: a slow fade of the placeholders (opacity only), none with "reduce motion". */
+
+/* A line of text still to come, inside a real heading or line (it takes that line's height). */
+.line {
+  display: inline-block;
+  height: 0.8em;
+  border-radius: 6px;
+  vertical-align: middle;
+  background: rgb(255 255 255 / 0.55);
+}
+
+/* A card or row still to come, on the cream page. */
+.block {
+  border-radius: 18px;
+  background: #ece7df;
+}
+
+.pulse {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Under the phone pages' content: rows of blocks with the pages' own gaps. */
+.stack {
+  display: grid;
+  gap: 14px;
+  padding: 18px 0 8px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.row > * {
+  flex: none;
+}
+
+/* Desktop (1024px+): a calm empty area the height of the screen, so the footer does not jump up while it loads. */
+.desk {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .desk {
+    display: block;
+    min-height: 100svh;
+  }
+}
+
+/* Home: the hero's own box, in the colour behind its photos. */
+.hero {
+  background: #1d2b36;
+}
+
+/* The account window (signed in, desktop): the glass window, empty. */
+.window {
+  min-height: min(720px, calc(100svh - 160px));
+}
+
+/* Signed-out login: the space the form takes, so the help line below does not move. */
+.form {
+  min-height: 236px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

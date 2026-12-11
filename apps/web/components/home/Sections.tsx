@@ -25,7 +25,7 @@ export { BestSellers } from './BestSellers';
 export { TravelByTheme } from './travel-by-theme/TravelByTheme';
 
 /* 6 · Winter Sale: a client component, for its scroll-driven fly-in window and countdown.
-   Off the homepage for now (2026-11-17); to bring it back, add <WinterSale /> after <TravelByTheme /> in app/page.tsx. */
+   Off the homepage for now (2026-11-17); to bring it back, add <WinterSale /> after <TravelByTheme /> in app/(home)/page.tsx. */
 export { WinterSale } from './WinterSale';
 
 /* 7 · Things to do */
@@ -65,7 +65,7 @@ export function ThingsToDo() {
 /* 8 · Why book with us: its own file (decoration, icons and the card styles) */
 export { WhyUs } from './WhyUs';
 
-/* 10 · Seasonal picks. Off the homepage for now (2026-11-19); to bring it back, add <SeasonalPicks /> after <PlanMyTrip /> in app/page.tsx. */
+/* 10 · Seasonal picks. Off the homepage for now (2026-11-19); to bring it back, add <SeasonalPicks /> after <PlanMyTrip /> in app/(home)/page.tsx. */
 export function SeasonalPicks() {
   const m = new Date().getMonth() + 1;
   const picks = destinations.filter((d) => d.bestMonths.includes(m)).slice(0, 4);
@@ -96,7 +96,7 @@ export function SeasonalPicks() {
   );
 }
 
-/* 11 · Reviews. Off the homepage for now (2026-11-19); to bring it back, add <Reviews /> after <PlanMyTrip /> in app/page.tsx. */
+/* 11 · Reviews. Off the homepage for now (2026-11-19); to bring it back, add <Reviews /> after <PlanMyTrip /> in app/(home)/page.tsx. */
 export function Reviews() {
   return (
     <section className="section container-av lg:py-[calc(5rem*var(--fit))]" aria-label="Traveller reviews">

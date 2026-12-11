@@ -163,8 +163,21 @@ there is no task bar.
 
 - Tap: the bubble glides to the tapped item in 420ms with a soft spring (`cubic-bezier(.3, 1.4, .5, 1)`, a very small
   overshoot), stretching like liquid on the way (scale 1.14 × 0.94 at 45% of the trip); the tapped icon pops (1 → 1.08
-  → 1, 260ms); the page opens at once. Trips still opens a home-page anchor, so after the glide the bubble
-  goes on to the item the address really matches (Home).
+  → 1, 260ms); the page opens at once. Trips opens /trips and Account opens /account (the login page when signed
+  out). The bubble then stays on the tapped item while its page opens, however long that takes; it moves again only
+  when another item is tapped, when the address arrives and matches another item (a redirect), or when the page could
+  not be opened (no connection, or nothing after 15 seconds): then it goes back to the page still on screen and a calm
+  note shows above the bar for 4 seconds, "Could not open the page. Check your connection." Quick taps on several
+  items: the last one wins. A tap on the item of the page already on screen does not open it again (the home hero
+  does not restart); the page scrolls back to the top.
+- A press that moves at most 10px (or 8px after 300ms) is a tap, never a slide; on touch it opens on release, so a
+  tap with a little finger movement is never lost.
+- Pages ready before the tap: while the browser is idle (after each page change), and again when a finger touches an
+  item, the bar fetches the other items' pages ahead. For Trips and Account (made per customer) only their loading
+  view is fetched ahead, never the customer's data. Each bar page has a loading view in its own frame
+  (components/glass/BarLoading.tsx), shown the moment its page is tapped. Explore and Wishlist are built ahead
+  (static); an address with choices (?q=, ?theme=…, ?ids=…) is made on the visit by a twin route, as before. A page
+  opened again from the bar comes back at the place it was scrolled to.
 - Press and slide: the bubble lifts on press; after 8px it follows the finger with no lag; the item under it turns
   the brand colour, its icon grows to 1.1 and Android phones give an 8ms vibration per new item. On release the
   nearest item opens; released more than 40px above the bar, nothing opens and the bubble springs back.

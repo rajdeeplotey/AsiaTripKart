@@ -1,0 +1,239 @@
+/* "My trips" (/trips) under 1024px: the phone design "Trips" (docs/account-pages-design, design 2, drawn at 393px).
+   Glass from components/glass/glass.module.css. From 1024px this view is hidden (app/trips/page.tsx shows the
+   desktop list instead). Text: Manrope. Nothing is smaller than 11px (docs/mobile-rules.md): the reference's 10 to
+   10.5px labels are 11px here. Tap areas reach 44px. Movement: the booking sheet only (transform and opacity), none
+   with "reduce motion". The --x-* colours are the same names as Explore's, so its photo cards (TopPickCards) fit. */
+
+.root {
+  --x-cream: #FBF8F3;
+  --x-line: #ECE7DF;
+  --x-ink: #052943;
+  --x-mut: #4B5563;
+  --x-green: #0F6B5C;
+  --x-amber: #FCB213;
+  --x-on-amber: #2A1D06;
+  --x-orange: #D9620C;
+  --x-gold: #FFC24A;
+  --x-chip-line: #D9D1C3;
+  --x-soft: #F3EFE8;
+  min-height: 60vh;
+  padding-bottom: 8px;
+  background: var(--x-cream);
+  color: var(--x-ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+@media (min-width: 1024px) { .root { display: none; } }
+
+/* The site header turns to glass on this page only, under 1024px (owner's exception a): its background only. */
+@media (max-width: 1023.98px) {
+  :global(body):has(.root) :global(header.z-header > div:last-child) {
+    background-color: rgb(255 255 255 / .76);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :global(body):has(.root) :global(header.z-header > div:last-child) { background-color: rgb(255 255 255 / .94); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :global(body):has(.root) :global(header.z-header > div:last-child) {
+    background-color: rgb(255 255 255 / .94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:where(.root, .sheet) button { font: inherit; }
+/* The site's headings are serif and dark (globals.css); here they are Manrope, in the colour around them. */
+.root :is(h1, h2, h3), .sheet :is(h2, h3) { font-family: inherit; color: inherit; }
+.root :is(button, a):focus-visible, .sheet :is(button, a):focus-visible { outline: 2px solid var(--x-ink); outline-offset: 2px; }
+.root [data-photo] :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px var(--x-ink); }
+
+/* ── Photo banner: 318px, starts behind the glass header ────────────────────────────────────────── */
+.ban {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 318px;
+  margin-top: calc(-1 * var(--header-sticky-h)); padding: calc(var(--header-sticky-h) + 16px) 12px 38px; overflow: hidden; color: #fff;
+  background: #2B3A44;
+}
+.ban img { object-fit: cover; }
+/* The words sit on a glass caption (owner's exception b), so they read on every part of the photo. */
+.cap { position: relative; display: flex; align-items: center; gap: 12px; padding: 13px 13px 13px 15px; border-radius: 20px; }
+.capText { flex: 1; min-width: 0; }
+.eyb { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgb(255 255 255 / .9); }
+.eyb::before { content: ''; flex: none; width: 26px; height: 3px; border-radius: 3px; background: var(--x-amber); }
+.t1 { margin: 5px 0 4px; font-size: 19px; font-weight: 700; line-height: 1.22; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.t1 em { font-style: normal; color: var(--x-gold); }
+.sub { margin: 0; font-size: 12.5px; color: rgb(255 255 255 / .92); }
+/* Days to go: a round glass counter. */
+.cd {
+  flex: none; display: grid; place-content: center; width: 64px; height: 64px; margin: 0; border-radius: 50%;
+  text-align: center; font-size: 11px; line-height: 1.1; color: #fff;
+}
+.cd b { display: block; font-size: 22px; font-weight: 700; line-height: 1; }
+.cd span { display: block; margin-top: 2px; }
+.cdToday b { font-size: 15px; }
+
+/* ── Content ────────────────────────────────────────────────────────────────────────────────────── */
+.pad { position: relative; z-index: 1; padding: 0 var(--m-side); }
+
+.big {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0; padding: 0 18px;
+  border: 0; border-radius: 99px; background: var(--x-amber); color: var(--x-on-amber); font-size: 14.5px; font-weight: 600;
+  text-align: center; text-decoration: none; cursor: pointer;
+}
+.big:disabled { opacity: .6; cursor: default; }
+.navy { background: var(--x-ink); color: #fff; }
+.white { border: 1px solid var(--x-line); background: #fff; color: var(--x-ink); font-weight: 500; }
+.two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-top: 12px; }
+.two .big { min-height: 44px; padding: 0 10px; font-size: 13.5px; }
+.sc > .big { margin-top: 12px; min-height: 44px; font-size: 13.5px; }
+/* The first button (or pair) overlaps the photo's edge by 22px. */
+.lift { position: relative; z-index: 2; margin-top: -22px; }
+.note { margin: 10px 0 0; text-align: center; font-size: 12.5px; color: var(--x-mut); }
+.why { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.why li { display: flex; align-items: center; gap: 11px; }
+.why svg { flex: none; color: var(--x-green); }
+
+.sh2 { margin: 20px 0 10px; font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.sh2 em { font-style: normal; color: var(--x-orange); }
+.shRow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.link { position: relative; padding: 0; border: 0; background: none; font-size: 12.5px; color: var(--x-mut); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link::after { content: ''; position: absolute; inset: -14px -8px; }
+.center { display: block; margin: 16px auto 4px; }
+
+/* ── Upcoming / Past / Cancelled: one glass capsule; sticks under the header on the sticky strip ─── */
+.stk {
+  position: sticky; top: var(--header-sticky-h); z-index: var(--z-subnav, 30);
+  margin: -24px calc(-1 * var(--m-side)) 0; padding: 0 var(--m-side) 10px;
+}
+/* Each part is at least as wide as its words (with the count), so nothing is cut on the narrowest phones. */
+.seg { display: grid; grid-template-columns: repeat(3, minmax(max-content, 1fr)); padding: 0 4px; border-radius: 99px; font-size: 13px; text-align: center; }
+.segBtn { display: grid; align-items: center; height: 46px; padding: 0; border: 0; background: none; color: var(--x-ink); cursor: pointer; }
+.segBtn span { display: block; padding: 9px 6px; border-radius: 99px; white-space: nowrap; }
+.segBtn[aria-pressed='true'] span { background: #fff; font-weight: 600; box-shadow: 0 2px 8px rgb(10 20 40 / .1); }
+.segBtn:focus-visible { outline-offset: -2px; }
+
+/* ── The next trip's booking card ───────────────────────────────────────────────────────────────── */
+.sc { margin-top: 6px; padding: 14px; border: 1px solid var(--x-line); border-radius: 20px; background: #fff; }
+.scTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; }
+.ref { margin: 0; font-size: 12px; font-weight: 500; color: var(--x-mut); }
+.status { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 500; line-height: 20px; color: #1E7A4F; background: #E6F4EC; }
+.status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status[data-tone='wait'] { color: #7A4F00; background: #FFF1CF; }
+.status[data-tone='off'] { color: #4B5563; background: #EEF0F2; }
+.scNote { margin: 8px 0 0; font-size: 12.5px; color: var(--x-mut); }
+.scNote + .bl { margin-top: 10px; }
+.stp { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); margin: 16px 0 2px; padding: 0; list-style: none; font-size: 11px; line-height: 1.3; color: var(--x-mut); text-align: center; }
+.stp li { position: relative; padding: 16px 3px 0; }
+.stp li::before { content: ''; position: absolute; top: 0; left: 50%; z-index: 1; width: 10px; height: 10px; margin-left: -5px; border: 2px solid var(--x-chip-line); border-radius: 50%; background: #fff; }
+.stp li::after { content: ''; position: absolute; top: 4px; left: -50%; width: 100%; height: 2px; background: #E4DCCF; }
+.stp li:first-child::after { display: none; }
+.stp li[data-done] { color: var(--x-ink); font-weight: 600; }
+.stp li[data-done]::before { border-color: var(--x-green); background: var(--x-green); }
+.stp li[data-done]::after { background: var(--x-green); }
+.pay { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--x-line); }
+.ln { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin: 0; font-size: 12.5px; color: var(--x-mut); }
+.ln b { font-size: 13.5px; font-weight: 600; color: var(--x-ink); white-space: nowrap; }
+.bal b { font-size: 16px; }
+.pbar { height: 6px; margin: 8px 0 9px; overflow: hidden; border-radius: 6px; background: #EFE8DC; }
+.pbar i { display: block; height: 100%; border-radius: 6px; background: var(--x-green); }
+.alert { margin: 10px 0 0; font-size: 13px; color: #B3261E; }
+.ok { display: flex; gap: 8px; align-items: flex-start; margin: 16px 0 4px; font-size: 13px; color: var(--x-green); }
+.ok svg { flex: none; margin-top: 2px; }
+
+/* Four round shortcuts. */
+.qa { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; text-align: center; }
+.qaBtn { display: grid; justify-items: center; gap: 6px; width: 100%; padding: 0 0 2px; border: 0; background: none; color: var(--x-ink); font-size: 11.5px; font-weight: 500; text-decoration: none; cursor: pointer; }
+.qaBtn i { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--x-line); border-radius: 50%; background: #fff; color: var(--x-ink); }
+
+/* Day by day: small cards scrolling sideways inside themselves. */
+.dy {
+  display: flex; gap: 9px; margin: 0 calc(-1 * var(--m-side)); padding: 0 var(--m-side) 2px; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.dy::-webkit-scrollbar { display: none; }
+.dy li { flex: none; width: 128px; padding: 11px 12px 12px; border: 1px solid var(--x-line); border-radius: 16px; background: #fff; font-size: 12.5px; font-weight: 500; line-height: 1.3; }
+.dy small { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--x-orange); }
+
+/* Help row. */
+.help { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--x-soft); color: var(--x-ink); font-size: 13px; text-decoration: none; }
+.help svg { flex: none; color: var(--x-green); }
+.help p { margin: 0; }
+.help b { display: block; font-weight: 600; }
+
+.empty { display: grid; justify-items: center; gap: 4px; margin-top: 10px; padding: 22px 18px; border: 1px solid var(--x-line); border-radius: 16px; background: #fff; text-align: center; }
+.emptyTitle { margin: 0; font-size: 16px; font-weight: 700; }
+.emptyText { margin: 0 0 12px; font-size: 13px; color: var(--x-mut); }
+
+/* ── Past, cancelled, later upcoming: photo cards 178px tall ────────────────────────────────────── */
+.pcs { display: grid; gap: 12px; margin: 6px 0 0; padding: 0; list-style: none; }
+.pc { position: relative; isolation: isolate; height: 178px; overflow: hidden; border-radius: 22px; background: #2B3A44; color: #fff; }
+.pc img { object-fit: cover; }
+.cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.pcPill { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; pointer-events: none; }
+.pcCap { --cap-a: .36; position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 0; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 13px; border-radius: 17px; }
+.k { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgb(255 255 255 / .86); }
+.nm { margin: 2px 0 0; font-size: 14.5px; font-weight: 600; line-height: 1.3; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pcSub { margin: 1px 0 0; font-size: 12px; color: rgb(255 255 255 / .9); }
+.gbtn { position: relative; z-index: 2; flex: none; display: inline-flex; align-items: center; min-height: 34px; padding: 0 13px; border-radius: 99px; background: #fff; color: var(--x-ink); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.gbtn::after { content: ''; position: absolute; inset: -5px -2px; }
+
+/* ── Booking details: frosted sheet from the bottom ─────────────────────────────────────────────── */
+.sheet {
+  position: fixed; inset: auto 0 0 0; width: 100%; max-width: 640px; max-height: min(88dvh, 760px); margin: 0 auto;
+  padding: 10px var(--m-side) calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain;
+  border: 0; border-top: 1px solid rgb(255 255 255 / .9); border-radius: 22px 22px 0 0; color: var(--x-ink);
+  font-family: var(--font-manrope), system-ui, sans-serif; font-size: 14px; line-height: 1.5;
+  --x-line: #ECE7DF; --x-ink: #052943; --x-mut: #4B5563; --x-amber: #FCB213; --x-on-amber: #2A1D06; --x-green: #0F6B5C; --x-chip-line: #D9D1C3;
+}
+.sheet::backdrop { background: rgb(20 38 59 / .2); }
+.sheet[open] { animation: sheetUp .32s cubic-bezier(.2, .8, .2, 1); }
+.sheet[open]::backdrop { animation: fadeIn .32s ease-out; }
+.sheet[data-closing] { animation: sheetDown .2s ease-in forwards; }
+.sheet[data-closing]::backdrop { animation: fadeOut .2s ease-in forwards; }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheetDown { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+.grab { display: block; width: 38px; height: 4px; margin: 0 auto 12px; border-radius: 4px; background: var(--x-chip-line); }
+.sh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sh h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.sh h2 small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--x-mut); }
+.h5 { margin: 16px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--x-mut); scroll-margin-top: 12px; }
+.bl { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.bl li { display: flex; justify-content: space-between; gap: 10px; }
+.bl span { color: var(--x-mut); }
+.bl b { font-weight: 600; white-space: nowrap; }
+.bl li:has(> b:first-child) span { flex: none; }
+.bl .tt { padding-top: 8px; border-top: 1px solid var(--x-line); font-size: 14px; font-weight: 600; }
+.bl .tt span { color: var(--x-ink); }
+.pp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pp a { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--x-line); border-radius: 14px; background: rgb(255 255 255 / .75); color: var(--x-ink); font-size: 13px; font-weight: 500; line-height: 1.25; text-decoration: none; }
+.pp small { display: block; font-size: 11px; font-weight: 400; color: var(--x-mut); }
+.sheet > .big { margin-top: 16px; }
+.cancel { margin-top: 8px; }
+.cancel .big { margin-top: 12px; }
+.rules { margin: 0; padding-left: 18px; font-size: 13px; color: var(--x-mut); }
+.rules li + li { margin-top: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open], .sheet[open]::backdrop, .sheet[data-closing], .sheet[data-closing]::backdrop { animation: none; }
+}
+
+/* ── Tablets and open folds (600 to 1023px): photo cards in two columns ─────────────────────────── */
+@media (min-width: 600px) {
+  .pcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* From 1024px: the existing My bookings list instead (app/trips/page.tsx). */
+.desk { display: none; }
+@media (min-width: 1024px) { .desk { display: contents; } }
+
+/* The narrowest phones (under 340px): the two buttons stack, so each label stays on one line. */
+@media (max-width: 339.98px) {
+  .two { grid-template-columns: minmax(0, 1fr); }
+}

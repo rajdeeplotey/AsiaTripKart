@@ -2,8 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { inr } from '@/lib/trips';
 import { ExploreMobile, type ExploreStats } from './ExploreMobile';
 import { HelpDialog } from './HelpDialog';
@@ -17,6 +16,23 @@ import s from './tour-packages.module.css';
 // "Asia tour packages" (/tour-packages). The choices live in the page address: changing one updates the cards at
 // once and rewrites the address (history.replaceState for typing, pushState for everything else, so Back steps
 // through choices and a copied address opens the same view). Nothing typed is ever inserted as HTML.
+
+/** The address's query, as useSearchParams().toString() gave it; it changes with Back and Forward (popstate). */
+const readAddress = () => new URLSearchParams(window.location.search).toString();
+const onAddress = (changed: () => void) => {
+  window.addEventListener('popstate', changed);
+  return () => window.removeEventListener('popstate', changed);
+};
+
+/** Desktop (1024px+) or not; null in the server render and while hydrating (then both views are there, as the server
+ *  sent them). After that only the view this screen shows is made: on a phone the desktop list (hidden there) is not
+ *  built at all, which halves the work of opening Explore. Crossing 1024px makes the other view. */
+const WIDE = '(min-width: 1024px)';
+const onWidth = (changed: () => void) => {
+  const q = window.matchMedia(WIDE);
+  q.addEventListener('change', changed);
+  return () => q.removeEventListener('change', changed);
+};
 
 type Props = {
   trips: ListingTrip[];
@@ -35,15 +51,17 @@ type Props = {
 export function TourPackagesView({ trips, categories, destinations, initial, places, stats, banner }: Props) {
   const [c, setC] = useState<Choices>(initial);
   const [dialog, setDialog] = useState<'' | 'callback' | 'quote'>('');
-  const params = useSearchParams();
   const known = useMemo(() => ({ destinations: destinations.map((d) => d.slug), categories: categories.map((x) => x.slug) }), [destinations, categories]);
   const lastWritten = useRef(toQuery(initial));
   const typing = useRef<number | undefined>(undefined);
   const results = useRef<HTMLDivElement>(null);
   const id = useId();
 
-  // Back and Forward (and links to this page with other choices): the address leads, the page follows.
-  const addr = params.toString();
+  // Back and Forward (and links to this page with other choices): the address leads, the page follows. Read from the
+  // address itself, not useSearchParams(): /tour-packages is built ahead, and that hook would make the whole list
+  // render in the browser only. In the server render the address is the choices the page was made with.
+  const addr = useSyncExternalStore(onAddress, readAddress, () => toQuery(initial));
+  const wide = useSyncExternalStore<boolean | null>(onWidth, () => window.matchMedia(WIDE).matches, () => null);
   useEffect(() => {
     if (addr === lastWritten.current) return;
     const next = parseChoices(new URLSearchParams(addr), known);
@@ -97,7 +115,7 @@ export function TourPackagesView({ trips, categories, destinations, initial, pla
   return (
     <>
     <div className={s.page}>
-      <div className={s.desk}>
+      {wide !== false && <div className={s.desk}>
       <div className={s.wrap}>
         <header className={s.top}>
           <span className={s.bar} aria-hidden />
@@ -209,11 +227,11 @@ export function TourPackagesView({ trips, categories, destinations, initial, pla
           )}
         </div>
       </div>
-      </div>
+      </div>}
 
       <HelpDialog kind={dialog} onClose={() => setDialog('')} />
     </div>
-    <ExploreMobile
+    {wide !== true && <ExploreMobile
       c={c}
       results={view.results}
       categories={view.categories}
@@ -226,7 +244,7 @@ export function TourPackagesView({ trips, categories, destinations, initial, pla
       flush={flush}
       clearAll={clearAll}
       onHelp={(kind) => setDialog(kind)}
-    />
+    />}
     </>
   );
 }

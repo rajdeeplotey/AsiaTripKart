@@ -1,5 +1,5 @@
 /**
- * The signed-in customer's Account page data (app/account/page.tsx, components/account/home).
+ * The signed-in customer's Account page data (app/account/(overview)/page.tsx, components/account/home).
  *
  * Everything here is made on the server for the one customer whose session it is (P1, P2): never cached publicly,
  * never built ahead. Money arrives as finished text and a paid share from the server's own calculation (P3): the
