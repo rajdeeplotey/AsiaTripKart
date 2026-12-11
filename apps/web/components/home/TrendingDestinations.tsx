@@ -9,6 +9,7 @@ import { TRENDING, TRENDING_INCLUDED, TRENDING_TABS, trendingHref, type Trending
 import { formatINR, WHATSAPP_HREF } from '@/lib/content';
 import { headingSans } from './trending-fonts';
 import { BrandPlane } from '@/components/BrandPlane';
+import { ownsArrowKeys } from '@/lib/carousel-keys';
 import { nameFont } from './trending-name-fonts';
 import './trending-destinations.css';
 
@@ -296,7 +297,8 @@ export function TrendingDestinations() {
         return;
       }
       const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!dir) return;
+      // Only the slider nearest the window's middle takes the arrows (lib/carousel-keys.ts).
+      if (!dir || !ownsArrowKeys(stage.current)) return;
       e.preventDefault();
       // First press: ring the first card in view (without moving); after that, one card per press.
       const firstInView = () => {
@@ -359,7 +361,7 @@ export function TrendingDestinations() {
           </div>
         </div>
 
-        <div ref={stage} className="td-stage relative">
+        <div ref={stage} data-arrow-carousel="" className="td-stage relative">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={tab}

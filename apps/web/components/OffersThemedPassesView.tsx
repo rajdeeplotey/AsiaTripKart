@@ -8,6 +8,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type Keyboard
 import { MAX_OFFERS_PER_TAB, OFFER_TABS, type BankRef, type Offer, type OfferTab } from '@/data/offers';
 import { formatOfferDate } from '@/lib/offer-terms';
 import { useDetentFeedback } from '@/hooks/useDetentFeedback';
+import { arrowDir, ownsArrowKeys } from '@/lib/carousel-keys';
 import { OfferDetails } from './OfferDetails';
 import { OfferSegments } from './OfferSegments';
 import './offers-themed-passes.css';
@@ -290,6 +291,23 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
     e.preventDefault();
     scrollColumns(dir);
   };
+  // The same arrows while the slider is on screen, before anything in it has focus (owner's request), when it is the
+  // slider nearest the window's middle (lib/carousel-keys.ts). Not while an offer's details are open.
+  const scrollColumnsRef = useRef(scrollColumns);
+  scrollColumnsRef.current = scrollColumns;
+  const detailOpen = detail !== null;
+  useEffect(() => {
+    if (detailOpen) return;
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      const el = box.current;
+      const dir = arrowDir(e, el);
+      if (!dir || !el || !ownsArrowKeys(el)) return;
+      e.preventDefault();
+      scrollColumnsRef.current(dir);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [detailOpen]);
 
   // Touch (mobile M2): a tap opens the card under the finger at once, even while the cards are still settling after a
   // swipe. Tap or drag is told by movement only (under 8px and 300ms is a tap), never by waiting for the scroll to end.
@@ -626,7 +644,7 @@ export function OffersThemedPassesView({ offers, title, accent, subtitle, viewAl
             <OfferSegments tabs={tabs} value={tab} onChange={selectSegment} idPrefix={baseId} panelId={`${baseId}-panel`} />
           </div>
         )}
-        <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} ref={box} className="otp-slider">
+        <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${tab}`} ref={box} data-arrow-carousel="" className="otp-slider">
           <div
             ref={track}
             role="region"

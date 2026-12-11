@@ -18,6 +18,11 @@ import s from './ThemeHorizon.module.css';
 import { PhotoRow, panelSizes, useThemeWipe } from './PhotoRow';
 import { ThemeRow } from './ThemeRow';
 import { PhoneThemes } from './PhoneThemes';
+import { useSwipe } from '@/hooks/useSwipe';
+import { arrowDir, ownsArrowKeys } from '@/lib/carousel-keys';
+
+/** The desktop layout (the photo panels and the slim row); 900px and narrower is the phone layout (PhoneThemes). */
+const WIDE_QUERY = '(min-width: 901px)';
 
 /**
  * Travel by theme ("Horizon"): the active theme's top three packages as full-height panels, with the arch ring of
@@ -306,11 +311,31 @@ export function ThemeHorizon({ themes, start = 0 }: { themes: ThemeView[]; start
     stage.go(Math.round(stage.target.current) + delta);
   };
 
+  // Desktop (owner's request): a swipe across the photos, by finger or by mouse (press and drag sideways), turns to
+  // the next theme (to the left) or the previous one (to the right), like the row's arrows; so do the Left and Right
+  // arrow keys while the section is the slider nearest the window's middle (lib/carousel-keys.ts). Phones: PhoneThemes.
+  const pickRef = useRef(pick);
+  pickRef.current = pick;
+  useSwipe(stageRef, (dir) => pickRef.current(dir), () => window.matchMedia(WIDE_QUERY).matches);
+  const rootRef = stage.rootRef;
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      const root = rootRef.current;
+      if (!root || !window.matchMedia(WIDE_QUERY).matches) return;
+      const dir = arrowDir(e, root);
+      if (!dir || !ownsArrowKeys(root)) return;
+      e.preventDefault();
+      pickRef.current(dir);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [rootRef]);
+
   const n = text.count;
   const trips = `${n} ${n === 1 ? 'trip' : 'trips'}`;
 
   return (
-    <section ref={stage.rootRef} className={`${c.root} ${s.section} ${headingSans.variable}`} style={vars} {...stage.rootProps} aria-label="Travel by theme">
+    <section ref={stage.rootRef} data-arrow-carousel="" className={`${c.root} ${s.section} ${headingSans.variable}`} style={vars} {...stage.rootProps} aria-label="Travel by theme">
       {/* The heading pill, centred in the photo's top row: the "TRAVEL BY THEME" chip (the eyebrow) and the section's
           real <h2>, "Trips for {phrase}", which follows the active theme. The pill's width follows the phrase. */}
       <div ref={bandRef} className={s.band}>

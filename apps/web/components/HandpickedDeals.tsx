@@ -8,6 +8,7 @@ import { flushSync } from 'react-dom';
 import { deals, type Deal, type DealLayout } from '@/data/deals';
 import { poppinsLightBold } from './handpicked-fonts';
 import { useNearScreen } from '@/hooks/useNearScreen';
+import { arrowDir, ownsArrowKeys } from '@/lib/carousel-keys';
 import './handpicked-deals.css';
 
 const COUNT = deals.length;
@@ -294,8 +295,9 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
     return () => window.clearTimeout(timer);
   }, [autoplay, paused, realIndex, go]);
 
-  // While the slider is mostly on screen the arrow keys move it, even before anything inside it has focus.
-  // Only when nothing else is focused, so arrows still work as usual in fields, tabs and other widgets.
+  // While the slider is mostly on screen the arrow keys move it, even before anything inside it has focus, and also
+  // after a click elsewhere on the page has left focus on a button or link. Fields, tabs and other widgets keep their
+  // arrows, and only the slider nearest the window's middle moves (lib/carousel-keys.ts).
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport || !CAN_LOOP) return;
@@ -303,17 +305,16 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
     const observer = new IntersectionObserver(([entry]) => (inView = !!entry?.isIntersecting), { threshold: 0.5 });
     observer.observe(viewport);
     const onKey = (e: KeyboardEvent) => {
-      if (!inView || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      const active = document.activeElement;
-      if (active && active !== document.body && active !== document.documentElement) return;
+      if (!inView) return;
+      const dir = arrowDir(e, viewport);
+      if (!dir || !ownsArrowKeys(viewport)) return;
       e.preventDefault();
-      go(e.key === 'ArrowRight' ? 1 : -1);
+      go(dir);
     };
-    document.addEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey);
     return () => {
       observer.disconnect();
-      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKey);
     };
   }, [go]);
 
@@ -410,6 +411,7 @@ export function HandpickedDeals({ autoplay = 5000 }: { autoplay?: number | false
       </div>
       <div
         ref={viewportRef}
+        data-arrow-carousel=""
         className="hd-viewport"
         role="group"
         aria-roledescription="carousel"

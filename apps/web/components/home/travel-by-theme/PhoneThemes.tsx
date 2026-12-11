@@ -2,7 +2,9 @@
 
 import Image from '@/components/ui/Image';
 import Link from 'next/link';
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useSwipe } from '@/hooks/useSwipe';
+import { arrowDir, CAROUSEL_ATTR, ownsArrowKeys } from '@/lib/carousel-keys';
 import type { ThemeView, TripView } from './data';
 import type { QuickFade } from './quickFade';
 import s from './ThemeHorizon.module.css';
@@ -15,6 +17,8 @@ const WIPE_EASE = 'cubic-bezier(.22, .61, .36, 1)';
 const MAX_TRIPS = 3;
 
 const mod = (n: number, k: number) => ((n % k) + k) % k;
+/** This layout: 900px and narrower (ThemeHorizon shows its desktop design from 901px). */
+const PHONE_QUERY = '(max-width: 900px)';
 
 type Layer = { id: number; i: number; dir: 1 | -1 };
 
@@ -77,13 +81,33 @@ export function PhoneThemes({ themes, start, fade, colours }: { themes: ThemeVie
     return () => window.removeEventListener('resize', fit);
   }, [active]);
 
+  // A swipe across the photo, by finger or by mouse (press and drag sideways), turns to the next theme (to the left)
+  // or the previous one (to the right), like the arrows; so do the Left and Right arrow keys while the section is the
+  // slider nearest the window's middle (lib/carousel-keys.ts; the section is the marked box). Only in this layout.
+  const photosRef = useRef<HTMLDivElement>(null);
+  const goRef = useRef(go);
+  goRef.current = go;
+  useSwipe(photosRef, (dir) => goRef.current(dir), () => window.matchMedia(PHONE_QUERY).matches);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const root = photosRef.current?.closest(`[${CAROUSEL_ATTR}]`) ?? null;
+      if (!root || !window.matchMedia(PHONE_QUERY).matches) return;
+      const dir = arrowDir(e, root);
+      if (!dir || !ownsArrowKeys(root)) return;
+      e.preventDefault();
+      goRef.current(dir);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   const prev = themes[mod(active - 1, n)]!;
   const next = themes[mod(active + 1, n)]!;
   const trips = `${theme.count} ${theme.count === 1 ? 'trip' : 'trips'}`;
 
   return (
     <div data-phone-themes className={m.block} style={colours(theme.slug)}>
-      <div className={m.photos}>
+      <div ref={photosRef} className={m.photos}>
         <div className={m.stage}>
           {layers.map((l, k) => (
             <ThemeLayer

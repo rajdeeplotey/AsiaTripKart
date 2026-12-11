@@ -13,6 +13,7 @@ import { inr } from '@/lib/trips';
 import { HeroTrustBar } from './HeroTrustBar';
 import { HERO_FONTS } from './hero-fonts';
 import { whenPageIdle } from '@/hooks/useNearScreen';
+import { arrowDir, ownsArrowKeys } from '@/lib/carousel-keys';
 import css from './hero.module.css';
 import { MOVE_EASE, MOVE_MS, ROTATE_MS, saveHeroSlide, SMALL_MOVE_EASE, SMALL_MOVE_MS, SMALL_OUT_SHIFT } from './hero-motion';
 
@@ -26,6 +27,8 @@ const CAPTION_AT = 0.45;
 type Move = { from: number; to: number; dir: 1 | -1 };
 /** Phone swipe: the least horizontal travel that counts, and it must be clearly more sideways than up or down. */
 const SWIPE_PX = 40;
+/** A mouse swipe starts on the photo or the headline, never on these (the search, links, buttons and their pickers). */
+const NO_MOUSE_SWIPE = 'a[href], button, input, textarea, select, label, form, [role="dialog"], [role="listbox"], [contenteditable]';
 /** Below 1024px (phones and tablets) the hero has its own design (prompt C5); desktop keeps its own. */
 const PHONE_QUERY = '(max-width: 1023.98px)';
 /** Below 1024px a slide change is one quick move: photo and headline group together (prompt C5). */
@@ -306,7 +309,10 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
   const searchRef = useRef<HTMLDivElement>(null);
   // Phones: the link row ("or plan a custom trip" and the slide marks), the lowest a headline may reach.
   const linkRowRef = useRef<HTMLDivElement>(null);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  // A finger on the hero (at every width): where it went down, and whether that was the phone layout (below 1024px).
+  const touchStart = useRef<{ x: number; y: number; phone: boolean } | null>(null);
+  // A mouse press on the photo (not on the search, a link or a button), followed to see whether it becomes a swipe.
+  const mouseSwipe = useRef<{ x: number; y: number; id: number; moved: boolean } | null>(null);
   // Phones: a finger resting on the hero holds the slideshow (it goes on when the finger lifts).
   const [holding, setHolding] = useState(false);
   // Phones: a tap on the pill, read from the finger itself (see the pill below).
@@ -599,13 +605,12 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
     let pendingToggle: number | undefined;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-        const t = e.target as HTMLElement | null;
-        if (t?.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="dialog"], [role="listbox"], [role="combobox"], [role="grid"], [role="slider"], [role="tablist"], [role="tab"], [role="menu"], [role="menubar"], [role="menuitem"], [role="radiogroup"], [role="option"]')) return;
+        // Only the slider nearest the window's middle takes the keys (lib/carousel-keys.ts).
+        const dir = e.repeat ? 0 : arrowDir(e);
         const section = sectionRef.current;
-        if (!section || window.scrollY > section.offsetHeight / 2) return;
+        if (!dir || !section || window.scrollY > section.offsetHeight / 2 || !ownsArrowKeys(section)) return;
         e.preventDefault();
-        if (e.key === 'ArrowRight') request(shownRef.current + 1, 'forward');
+        if (dir > 0) request(shownRef.current + 1, 'forward');
         else request(shownRef.current - 1, 'back');
         return;
       }
@@ -655,10 +660,14 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
       aria-label="Discover Asia"
       ref={sectionRef}
       data-slide={heroSlides[slide]?.photo}
+      data-arrow-carousel=""
+      // A swipe changes the slide at every width. Phones (below 1024px): a finger resting on the hero holds the
+      // slideshow, and a swipe stops it for good (goTo). From 1024px (an iPad held sideways) a swipe is like the Next
+      // button: the slideshow keeps playing.
       onTouchStart={(e) => {
         const t = e.touches[0];
         const phone = window.matchMedia(PHONE_QUERY).matches;
-        touchStart.current = t && phone ? { x: t.clientX, y: t.clientY } : null;
+        touchStart.current = t && e.touches.length === 1 ? { x: t.clientX, y: t.clientY, phone } : null;
         if (phone) setHolding(true);
       }}
       onTouchCancel={() => {
@@ -673,7 +682,43 @@ export function HeroClient({ links, pills }: { links: (HeroLink | null)[]; pills
         if (!start || !t) return;
         const dx = t.clientX - start.x;
         const dy = t.clientY - start.y;
-        if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(shownRef.current + (dx < 0 ? 1 : -1), dx < 0 ? 'forward' : 'back');
+        if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+        if (start.phone) goTo(shownRef.current + (dx < 0 ? 1 : -1), dx < 0 ? 'forward' : 'back');
+        else request(shownRef.current + (dx < 0 ? 1 : -1), dx < 0 ? 'forward' : 'back');
+      }}
+      // Mouse (owner's request): press on the photo and drag sideways, like a finger swipe; released at least SWIPE_PX
+      // to the left shows the next slide, to the right the previous one. Like the Next button, the slideshow keeps
+      // playing. The search, links and buttons keep their own press; while dragging no text is selected.
+      onPointerDown={(e) => {
+        mouseSwipe.current = null;
+        if (e.pointerType !== 'mouse' || e.button !== 0 || (e.target as HTMLElement).closest(NO_MOUSE_SWIPE)) return;
+        mouseSwipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false };
+      }}
+      onPointerMove={(e) => {
+        const d = mouseSwipe.current;
+        if (!d || d.moved || e.pointerId !== d.id || Math.abs(e.clientX - d.x) < 6) return;
+        d.moved = true;
+        e.currentTarget.setPointerCapture(d.id);
+        Object.assign(e.currentTarget.style, { cursor: 'grabbing', userSelect: 'none' });
+        window.getSelection()?.removeAllRanges();
+      }}
+      onPointerUp={(e) => {
+        const d = mouseSwipe.current;
+        mouseSwipe.current = null;
+        if (!d?.moved || e.pointerId !== d.id) return;
+        if (e.currentTarget.hasPointerCapture(d.id)) e.currentTarget.releasePointerCapture(d.id);
+        Object.assign(e.currentTarget.style, { cursor: '', userSelect: '' });
+        const dx = e.clientX - d.x;
+        const dy = e.clientY - d.y;
+        if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) request(shownRef.current + (dx < 0 ? 1 : -1), dx < 0 ? 'forward' : 'back');
+      }}
+      onPointerCancel={(e) => {
+        mouseSwipe.current = null;
+        Object.assign(e.currentTarget.style, { cursor: '', userSelect: '' });
+      }}
+      // The photos (and the headline) are never picked up and dragged away by the browser; the search keeps its own.
+      onDragStart={(e) => {
+        if (!(e.target as HTMLElement).closest?.(NO_MOUSE_SWIPE)) e.preventDefault();
       }}
       className={`${css.hero} relative isolate z-[1] flex min-h-[max(30rem,calc(100svh-var(--tabbar-h,calc(4rem+env(safe-area-inset-bottom)))))] flex-col pt-[calc(var(--header-sticky-h)+0.75rem)] max-lg:pt-[calc(var(--header-sticky-h)+4px)] max-lg:[touch-action:pan-y_pinch-zoom] lg:min-h-[max(35rem,100svh)] lg:pt-[calc(var(--header-utility-h)+var(--header-h)+1rem)]`}>
       {/* A size container (hero.module.css .photos), so a slide's focus can be worked out from the photo's drawn size. */}

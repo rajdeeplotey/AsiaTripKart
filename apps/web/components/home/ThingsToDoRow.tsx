@@ -6,6 +6,7 @@ import { BadgeCheck, ChevronLeft, ChevronRight, Clock, X, Zap } from 'lucide-rea
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Rating } from '@/components/ui/Primitives';
+import { ownsArrowKeys } from '@/lib/carousel-keys';
 import s from './things-to-do.module.css';
 
 export type ActivityPhoto = { src: string; alt: string };
@@ -137,6 +138,8 @@ export function ThingsToDoRow({ label, items }: { label: string; items: Activity
       const t = e.target as HTMLElement | null;
       const inRow = !!t && !!region.current?.contains(t);
       if (!inRow && t && t !== document.body && t.closest('input, textarea, select, [contenteditable], [role="slider"], [role="tablist"], [role="dialog"], [role="listbox"], [role="menu"]')) return;
+      // Focus in the row: its arrows. Otherwise only the slider nearest the window's middle moves (lib/carousel-keys.ts).
+      if (!inRow && !ownsArrowKeys(region.current)) return;
       e.preventDefault();
       scrollRail(e.key === 'ArrowLeft' ? -1 : 1);
     };
@@ -212,7 +215,7 @@ export function ThingsToDoRow({ label, items }: { label: string; items: Activity
 
   return (
     <>
-      <div ref={region} className="relative" role="region" aria-roledescription="carousel" aria-label={label} aria-keyshortcuts="ArrowLeft ArrowRight">
+      <div ref={region} data-arrow-carousel="" className="relative" role="region" aria-roledescription="carousel" aria-label={label} aria-keyshortcuts="ArrowLeft ArrowRight">
         <div
           ref={rail}
           onScroll={updateEdges}
